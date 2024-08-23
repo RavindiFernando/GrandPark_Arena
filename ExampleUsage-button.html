@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Example</title>
+    <link rel="stylesheet" href="./components/buttons/buttons.css">
+</head>
+<body>
+    <h1>Button Example</h1>
+    <div id="button-container"></div>
+    <script type="module" src="./components/buttons/buttons.js"></script>
+    <script type="module">
+        import { createButton } from './components/buttons/buttons.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('button-container');
+            container.appendChild(createButton('Primary Button', 'primary'));
+            container.appendChild(createButton('Secondary Button', 'secondary'));
+            container.appendChild(createButton('Alt Button', 'alt'));
+        });
+    </script>
+</body>
+</html>
