@@ -56,10 +56,10 @@
 }
 
 /* Positioning Lower Navbar Text Items */
-.box .text-wrapper { left: 184px; }
-.box .div { left: 493px; }
-.box .text-wrapper-2 { left: 835px; }
-.box .text-wrapper-3 { left: 1156px; }
+.box .text-wrapper { left: 184px; cursor: pointer; }
+.box .div { left: 493px; cursor: pointer;}
+.box .text-wrapper-2 { left: 835px; cursor: pointer;}
+.box .text-wrapper-3 { left: 1156px; cursor: pointer; }
 
 /* Upper Navbar */
 .box .upper-navbar {
@@ -106,6 +106,7 @@
   font-size: 18px;
   letter-spacing: 0;
   line-height: normal;
+  cursor: pointer;
 }
 
 .box .img {
@@ -142,6 +143,7 @@
   font-size: 18px;
   letter-spacing: 0;
   line-height: normal;
+  cursor: pointer;
 }
 
 .box .call {
@@ -172,6 +174,8 @@
   font-size: 18px;
   letter-spacing: 0;
   line-height: normal;
+  cursor: pointer;
+  
 }
 
 .box .ask-question {
@@ -218,6 +222,7 @@
   font-size: 18px;
   letter-spacing: 0;
   line-height: normal;
+  cursor: pointer;
 }
 
 /* Login Button */
@@ -256,6 +261,7 @@
   letter-spacing: 0;
   line-height: normal;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 /* Gallery Item */
@@ -278,6 +284,7 @@
   font-size: 18px;
   letter-spacing: 0;
   line-height: normal;
+  cursor: pointer;
 }
 
 .box .picture {
