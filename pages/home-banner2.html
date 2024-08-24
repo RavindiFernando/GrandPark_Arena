@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Banner - Image Carousel</title>
+    <link rel="stylesheet" href="../components/banner/banner.css">
+</head>
+<body>
+    <h1>Home Banner - Image Carousel Example</h1>
+    <div id="banner-container"></div>
+    <script type="module">
+        import { createBanner } from '../components/banner/banner.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('banner-container').appendChild(
+                createBanner('Welcome to Our Site!', ['../images/arena.jpg', '../images/image2.jpg', '../images/image3.jpg'], '', 'image-carousel')
+            );
+        });
+    </script>
+</body>
+</html>
