@@ -1,0 +1,54 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 200vh;
+}
+
+.content {
+    flex-grow: 1; /* Make the content take up the remaining space */
+    padding: 20px;
+    text-align: center;
+}
+
+.slider {
+    width: 100vw; /* Full screen width */
+    height: 50vh; /* Increased to 30% of the screen height */
+    overflow: hidden;
+    bottom: 0; /* Align to the bottom */
+    left: 0;
+    z-index: 10; /* Ensure it's above other content if necessary */
+}
+
+.slides {
+    display: flex;
+    width: calc(100vw * 8); /* Width = screen width * number of images */
+    animation: slide 32s linear infinite; /* Updated to 32 seconds for a total of 8 images, making the sliding slower */
+}
+
+.slide {
+    width: 100vw; /* Each slide takes the full width of the screen */
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%; /* Increased to 150% of the screen width for larger images */
+    height: 100%;
+    object-fit: cover; /* Cover the entire area without stretching */
+}
+
+@keyframes slide {
+    0% { transform: translateX(0); }
+    12.5% { transform: translateX(-100vw); }  /* 100vw for each slide */
+    25% { transform: translateX(-200vw); }
+    37.5% { transform: translateX(-300vw); }
+    50% { transform: translateX(-400vw); }
+    62.5% { transform: translateX(-500vw); }
+    75% { transform: translateX(-600vw); }
+    87.5% { transform: translateX(-700vw); }
+    100% { transform: translateX(0); }
+}
