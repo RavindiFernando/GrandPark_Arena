@@ -1,4 +1,10 @@
 /* Box Container */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 .box {
   position: relative;
   width: 100%; /* Adjusted to fit the screen width */
