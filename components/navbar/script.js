@@ -1,51 +1,83 @@
 
-document.getElementById("home").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
-
-document.getElementById("contact-us").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
-
-document.getElementById("FAQ").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
-
-document.getElementById("gallery").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
 
 
-document.getElementById("register-button").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
 
-document.getElementById("login-button").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("home");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
 
-document.getElementById("SESSIONS").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("FAQ");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
 
-document.getElementById("TOURNAMENTS").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("gallery");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
 
-document.getElementById("ACADEMY").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("register-button");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
 
-document.getElementById("EVENTS").onclick = function () {
-    window.location.href = "home.html"; // Navigates to details.html
-      
-};
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("login-button");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
+
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("SESSIONS");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
+
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("TOURNAMENTS");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
+
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("ACADEMY");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
+
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("EVENTS");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
+
+document.addEventListener("DOMContentLoaded",function(){
+    const request=document.getElementById("contact-us");
+    request.addEventListener("click",function(event){
+        event.preventDefault();
+        window.location.href="home.html"
+    });
+});
