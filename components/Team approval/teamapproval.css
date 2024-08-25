@@ -1,0 +1,150 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.team-approval-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #e6e6e6;
+    border-radius: 10px;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.tab.active {
+    border-bottom: 2px solid red;
+}
+
+.filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.filter {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    width: 48%;
+}
+
+.team-list {
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.team-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.team-info {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+}
+
+.date,
+.tournament-name,
+.team-name {
+    margin-bottom: 5px;
+}
+
+.view-info-btn {
+    padding: 10px 20px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.accept-btn,
+.decline-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.accept-btn {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.decline-btn {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.bulk-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.accept-all-btn,
+.decline-all-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.accept-all-btn {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.decline-all-btn {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.completed-tournament-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.completed-tournament-table th,
+.completed-tournament-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.completed-tournament-table th {
+    background-color: #f2f2f2;
+}
+
+.completed-tournament-table tr:hover {
+    background-color: #f1f1f1;
+}
