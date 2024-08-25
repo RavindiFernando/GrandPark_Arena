@@ -1,60 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="globals.css">
-  <link rel="stylesheet" href="styleguide.css">
-  <link rel="stylesheet" href="navbar.css">
-  <title>Responsive Navbar</title>
-</head>
-<body>
-  <div class="box">
-      <div class="upper-navbar">
-        <img class="output" src="../../images/Navbar_logo/output-onlinepngtools-1.png" alt="Logo">
-        <div class="nav-item" id="home">
-          <img class="icon" src="../../images/Navbar_logo/home.png" alt="Home Icon">
-          <div class="text-wrapper">Home</div>
-        </div>
-        <div class="nav-item" id="contact-us">
-          <img class="icon" src="../../images/Navbar_logo/call.png" alt="Contact Us Icon">
-          <div class="text-wrapper">Contact Us</div>
-        </div>
-        <div class="nav-item" id="FAQ">
-          <img class="icon" src="../../images/Navbar_logo/ask-question.png" alt="FAQ Icon">
-          <div class="text-wrapper">FAQ</div>
-        </div>
-        <div class="nav-item" id="gallery">
-          <img class="icon" src="../../images/Navbar_logo/picture.png" alt="Gallery Icon">
-          <div class="text-wrapper">Gallery</div>
-        </div>
-        <div class="nav-item" id="register-button">
-          <button class="register-button">
-            <div class="text-wrapper1">Register</div>
-          </button>
-        </div>
-        <div class="nav-item" id="login-button">
-          <button class="login-button">
-            <div class="text-wrapper2">Login</div>
-          </button>
-        </div>
-      </div>
-      <div class="rectangle-2"></div>
-      <div class="lower-navbar">
-        <div class="nav-item" id="SESSIONS">
-          <div class="text-wrapper">SESSIONS</div>
-        </div>
-        <div class="nav-item" id="TOURNAMENTS">
-          <div class="text-wrapper">TOURNAMENTS</div>
-        </div>
-        <div class="nav-item" id="ACADEMY">
-          <div class="text-wrapper">ACADEMY</div>
-        </div>
-        <div class="nav-item" id="EVENTS">
-          <div class="text-wrapper">EVENTS</div>
-        </div>
-      </div>
+<nav id="navbar">
+  <div class="navbar__logo">
+      <img src="../../images/logo.png" alt="GPA Cricket Logo">
   </div>
-  <script src="script.js"></script>
-</body>
-</html>
+  <ul id="navbar-links" class="navbar__links">
+      <!-- Links will be inserted here based on the user role -->
+  </ul>
+  <div id="navbar-actions" class="navbar__actions">
+      <!-- Actions will be inserted here based on the user role -->
+  </div>
+</nav>
+
+<!-- New section for secondary navigation links -->
+<div id="secondary-navbar" class="secondary-navbar">
+  <ul id="navbar-secondary-links" class="navbar__secondary-links">
+      <!-- Secondary Links for registered users -->
+  </ul>
+</div>

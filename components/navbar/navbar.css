@@ -1,146 +1,109 @@
-/* Default Styles (Desktop) */
-* {
+/* Navbar Container */
+#navbar {
+  background-color: #1c1c1c; /* Darker background for contrast */
+  color: #fff; /* White text color for visibility */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  height: 55px;
+  max-width: 100%; /* Set a max-width to control the width */
+  margin: 0 auto; /* Center the navbar */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Slight shadow for depth */
+  border-bottom: 3px solid #d32f2f;
+  font-family: 'Poppins', sans-serif; /* Set font family to Poppins */
+}
+
+/* Logo */
+.navbar__logo img {
+  max-width: 150px; /* Increased width for better visibility */
+  margin-left: 20px;
+  margin-top: 15px;
+}
+
+/* Main Links */
+.navbar__links {
+  display: flex;
+  list-style: none;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-
-.box {
-  position: relative;
-  width: 100%;
-}
-
-/* Upper Navbar */
-.box .upper-navbar {
-  display: flex;
-  align-items: center; /* Center items vertically */
-  justify-content: space-between; /* Spread items across the width */
-  background-color: black;
-  padding: 5px 0; /* Reduce padding to minimize gaps */
-  width: 100%;
-  top: 0;
-  left: 0;
-}
-
-.box .nav-item {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  margin: 0 10px; /* Reduce margin between nav items */
-}
-
-.box .text-wrapper {
-  font-family: "Poppins-SemiBold", Helvetica;
-  font-weight: 600;
-  color: white;
-  font-size: 16px;
-  margin-left: 5px; /* Reduce space between icon and text */
-}
-
-.box .text-wrapper1,
-.box .text-wrapper2 {
-  font-family: "Poppins-SemiBold", Helvetica;
-  font-weight: 600;
-  color: black;
+  gap: 40px;
   font-size: 14px;
 }
 
-.box .icon {
-  width: 30px;
-  height: 25px;
+.navbar__links li {
+  margin: 0 15px;
+  font-weight: 520; /* Slightly bolder text */
+  color: #fff;
+  cursor: pointer; /* Pointer cursor to indicate clickable links */
+  position: relative; /* For underline hover effect */
+  transition: color 0.3s;
 }
 
-.box .register-button,
-.box .login-button {
-  all: unset;
-  box-sizing: border-box;
-  width: 90px;
-  height: 28px;
-  background-color: white;
-  border-radius: 15px;
-  text-align: center;
-  cursor: pointer;
+.navbar__links li:hover {
+  color: #d32f2f; /* Red color on hover for emphasis */
 }
 
-/* Adjusted Logo */
-.box .output {
-  height: 60px;
-  width: auto;
-  margin-left: 100px; /* Aligns the logo to the right */
-  margin-right: 50px; /* Add space between logo and nav items */
+.navbar__links li::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #d32f2f; /* Red underline */
+  transition: width 0.3s;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
 }
 
-/* Optionally, add a flex spacer to push items further apart */
-.box .flex-spacer {
-  flex-grow: 1; /* Takes up remaining space, pushing other items apart */
+.navbar__links li:hover::after {
+  width: 100%; /* Expand underline on hover */
 }
 
-/* Red Line Separator */
-.box .rectangle-2 {
-  height: 5px;
-  background-color: #9b0000;
-  width: 100%;
-}
-
-/* Lower Navbar */
-.box .lower-navbar {
+/* Action Items (e.g., icons) */
+.navbar__actions {
   display: flex;
-  justify-content: space-around;
   align-items: center;
-  background-color: #000000c7;
+  margin-right: 60px;
+  gap: 20px;
+}
+
+.navbar__actions i, .navbar__actions button {
+  font-size: 18px;
+  color: #fff;
+  margin-left: 20px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.navbar__actions i:hover, .navbar__actions button:hover {
+  color: #d32f2f; /* Change color on hover */
+}
+
+/* New Section for Secondary Links */
+.secondary-navbar {
+  background-color: #000000c4; /* Light grey background */
   padding: 10px 0;
-  width: 100%;
-  top: 0;
-  left: 0;
+  height: 12px;
 }
 
-.box .text-wrapper {
-  font-size: 14px;
-  color: white;
+#navbar-secondary-links {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  gap: 220px;
 }
 
-/* Responsive Styles */
-
-/* Tablet */
-/* @media (max-width: 1024px) {
-  .box .upper-navbar {
-    flex-direction: column;
-    align-items: center; 
-  }
-
-  /* .box .lower-navbar {
-    flex-direction: column;
-  }
-
-  .box .text-wrapper {
-    font-size: 16px;
-  } 
+#navbar-secondary-links li {
+  margin: 0 20px;
+  color: #fffdfd; /* Darker text color */
+  font-weight: 500;
+  cursor: pointer;
 }
 
-/* 
-@media (max-width: 768px) {
-  .box .navbar {
-    flex-direction: column;
-  }
-
-  .box .upper-navbar,
-  .box .lower-navbar {
-    flex-direction: column;
-    align-items: center;
-    padding: 10px 0;
-  }
-
-  .box .nav-item {
-    margin-bottom: 10px;
-  }
-
-  .box .text-wrapper {
-    font-size: 14px;
-  }
-
-  .box .output {
-    width: 100%;
-    height: auto;
-    margin-left: 0; 
-  }
-} */
+#navbar-secondary-links li:hover {
+  color: #d32f2f; /* Change color on hover */
+}
