@@ -1,24 +1,25 @@
-// button.js
-
-/**
- * Creates a button element with the specified text and variant.
- * 
- * @param {string} text - The text to display on the button.
- * @param {string} variant - The variant of the button (e.g., 'primary', 'secondary', 'alt').
- * @returns {HTMLButtonElement} - The created button element.
- */console.log('buttons.js loaded');
+// Function to create a button element with the specified text and variant
 function createButton(text, variant) {
-    // Create a new button element
     const button = document.createElement('button');
-
-    // Set the button's text
     button.textContent = text;
-
-    // Add the base class and the variant class
     button.classList.add('custom-button', `button-${variant}`);
-
     return button;
 }
 
-// Export the createButton function to be used in other scripts
-export { createButton };
+// Function to initialize the buttons
+function initializeButtons() {
+    const container = document.getElementById('button-container');
+    const buttonDataElements = container.getElementsByClassName('button-data');
+
+    // Iterate over each element with the class "button-data"
+    Array.from(buttonDataElements).forEach(buttonData => {
+        const text = buttonData.getAttribute('data-text');
+        const variant = buttonData.getAttribute('data-variant');
+        const button = createButton(text, variant);
+        container.appendChild(button);
+        buttonData.remove(); // Remove the data placeholder element after creating the button
+    });
+}
+
+// Initialize buttons when the document is fully loaded
+document.addEventListener('DOMContentLoaded', initializeButtons);
