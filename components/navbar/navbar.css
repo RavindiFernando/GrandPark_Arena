@@ -1,4 +1,4 @@
-/* Box Container */
+/* Default Styles (Desktop) */
 * {
   margin: 0;
   padding: 0;
@@ -7,13 +7,12 @@
 
 .box {
   position: relative;
-  width: 100%; /* Adjusted to fit the screen width */
+  width: 100%;
   height: 187px;
 }
 
-/* Navbar Container */
 .box .navbar {
-  width: 100%; /* Adjusted to fit the screen width */
+  width: 100%;
   height: 187px;
   top: 0;
   left: 0;
@@ -22,286 +21,128 @@
 /* Lower Navbar */
 .box .lower-navbar {
   position: absolute;
-  width: 100%; /* Adjusted to fit the screen width */
+  width: 100%;
   height: 78px;
   top: 109px;
   left: 0;
 }
 
-/* Overlap Group (Lower Navbar) */
 .box .overlap-group {
   position: relative;
-  width: 100%; /* Ensures full width */
+  width: 100%;
   height: 78px;
 }
 
-/* Lower Navbar Rectangle */
 .box .rectangle {
   height: 61px;
   top: 0;
   left: 0;
   background-color: #000000c7;
   position: absolute;
-  width: 100%; /* Adjusted to fit the screen width */
+  width: 100%;
 }
 
-/* Lower Navbar Text Items */
-.box .text-wrapper,
-.box .div,
-.box .text-wrapper-2,
-.box .text-wrapper-3 {
+.box .nav-item {
   position: absolute;
-  width: 193px;
-  top: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.box .text-wrapper {
   font-family: "Poppins-SemiBold", Helvetica;
   font-weight: 600;
   color: #ffffff;
   font-size: 20px;
-  letter-spacing: 0;
-  line-height: normal;
 }
 
-/* Positioning Lower Navbar Text Items */
-.box .text-wrapper { left: 184px; cursor: pointer; }
-.box .div { left: 493px; cursor: pointer;}
-.box .text-wrapper-2 { left: 835px; cursor: pointer;}
-.box .text-wrapper-3 { left: 1156px; cursor: pointer; }
+.box .text-wrapper1 {
+  font-family: "Poppins-SemiBold", Helvetica;
+  font-weight: 600;
+  color: black;
+  font-size: 20px;
+  padding-left: 5px;
+}
+
+.box .text-wrapper2 {
+  font-family: "Poppins-SemiBold", Helvetica;
+  font-weight: 600;
+  color: black;
+  font-size: 20px;
+  padding-left: 18px;
+}
+
+/* Define positions for nav items */
+.box #SESSIONS { left: 184px; }
+.box #TOURNAMENTS { left: 493px; }
+.box #ACADEMY { left: 835px; }
+.box #EVENTS { left: 1156px; }
+
+.box .icon {
+  width: 37px;
+  height: 30px;
+  margin-right: 8px; /* Adjust as needed */
+}
 
 /* Upper Navbar */
 .box .upper-navbar {
   position: absolute;
-  width: 100%; /* Adjusted to fit the screen width */
+  width: 100%;
   height: 104px;
   top: 0;
   left: 0;
   background-color: black;
 }
 
-/* Overlap (Upper Navbar) */
 .box .overlap {
   position: relative;
-  width: 100%; /* Adjusted to fit the screen width */
+  width: 100%;
   height: 104px;
-  left: 0; /* Aligns to the left */
+  left: 0;
   background-color: #00000033;
 }
 
-/* Home Item in Upper Navbar */
-.box .home {
-  width: 111px;
-  top: 37px;
-  left: 459px;
+.box .nav-item {
   position: absolute;
-  height: 30px;
-}
-
-.box .overlap-group-2 {
-  position: relative;
-  width: 109px;
-  height: 30px;
-}
-
-.box .text-wrapper-4 {
-  width: 61px;
-  top: 3px;
-  left: 43px;
-  font-family: "Poppins-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  position: absolute;
-  font-size: 18px;
-  letter-spacing: 0;
-  line-height: normal;
+  display: flex;
+  align-items: center;
   cursor: pointer;
 }
 
-.box .img {
-  width: 37px;
-  top: 0;
-  left: 0;
-  position: absolute;
-  height: 30px;
-}
+.box #home { left: 459px; }
+.box #contact-us { left: 607px; }
+.box #FAQ { left: 803px; }
+.box #register-button { left: 1280px; }
+.box #login-button { left: 1400px; }
+.box #gallery { left: 941px; }
 
-/* Contact Us Item */
-.box .contact-us {
-  position: absolute;
-  width: 150px;
-  height: 30px;
-  top: 37px;
-  left: 607px;
-}
-
-.box .overlap-2 {
-  position: relative;
-  width: 148px;
-  height: 30px;
-}
-
-.box .text-wrapper-5 {
-  position: absolute;
-  width: 107px;
-  top: 3px;
-  left: 41px;
-  font-family: "Poppins-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 18px;
-  letter-spacing: 0;
-  line-height: normal;
-  cursor: pointer;
-}
-
-.box .call {
-  position: absolute;
-  width: 37px;
-  height: 30px;
-  top: 0;
-  left: 0;
-}
-
-/* FAQ Item */
-.box .FAQ {
-  position: absolute;
-  width: 84px;
-  height: 30px;
-  top: 37px;
-  left: 803px;
-}
-
-.box .text-wrapper-6 {
-  position: absolute;
-  width: 42px;
-  top: 3px;
-  left: 40px;
-  font-family: "Poppins-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 18px;
-  letter-spacing: 0;
-  line-height: normal;
-  cursor: pointer;
-  
-}
-
-.box .ask-question {
-  position: absolute;
-  width: 37px;
-  height: 30px;
-  top: 0;
-  left: 0;
-}
-
-/* Register Button */
-.box .register-button {
-  all: unset;
-  box-sizing: border-box;
-  position: absolute;
-  width: 95px;
-  height: 32px;
-  top: 41px;
-  left: 1280px;
-  background-color: white;
-  border-radius: 15px;
-  cursor: pointer;
-}
-
-.box .div-wrapper {
-  position: relative;
-  width: 101px;
-  height: 40px;
-  left: -4px;
-  background-image: url(./img/rectangle-17.svg);
-  background-size: 100% 100%;
-}
-
-.box .text-wrapper-7 {
-  width: 83px;
-  top: 1px;
-  left: 9px;
-  font-family: "Poppins-Regular", Helvetica;
-  font-weight: 400;
-  color: #000000;
-  text-align: center;
-  white-space: nowrap;
-  position: absolute;
-  font-size: 18px;
-  letter-spacing: 0;
-  line-height: normal;
-  cursor: pointer;
-}
-
-/* Login Button */
+.box .register-button,
 .box .login-button {
   all: unset;
   box-sizing: border-box;
-  position: absolute;
   width: 95px;
   height: 32px;
-  top: 41px;
-  left: 1400px;
   background-color: white;
   border-radius: 15px;
   cursor: pointer;
 }
 
-.box .overlap-3 {
-  position: relative;
-  width: 101px;
-  height: 40px;
-  left: -4px;
-  background-image: url(./img/image.svg);
-  background-size: 100% 100%;
+.box .register-button {
+  left: 1280px;
 }
 
-.box .text-wrapper-8 {
-  position: absolute;
-  width: 67px;
-  top: 3px;
-  left: 18px;
+.box .login-button {
+  left: 1400px;
+}
+
+.box .text-wrapper {
   font-family: "Poppins-Regular", Helvetica;
   font-weight: 400;
-  color: #000000;
-  font-size: 18px;
+  color: white;
   text-align: center;
-  letter-spacing: 0;
-  line-height: normal;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-/* Gallery Item */
-.box .gallery {
-  position: absolute;
-  width: 112px;
-  height: 30px;
-  top: 39px;
-  left: 941px;
-}
-
-.box .text-wrapper-9 {
-  position: absolute;
-  width: 74px;
-  top: 1px;
-  left: 40px;
-  font-family: "Poppins-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
   font-size: 18px;
-  letter-spacing: 0;
-  line-height: normal;
-  cursor: pointer;
 }
 
-.box .picture {
-  position: absolute;
-  width: 37px;
-  height: 28px;
-  top: 0;
-  left: 0;
-}
-
-/* Logo/Image in Navbar */
 .box .output {
   position: absolute;
   width: 164px;
@@ -311,12 +152,65 @@
   object-fit: cover;
 }
 
-/* Lower Navbar Divider */
 .box .rectangle-2 {
   height: 5px;
   top: 104px;
   left: 0;
   background-color: #9b0000;
   position: absolute;
-  width: 100%; /* Adjusted to fit the screen width */
+  width: 100%;
+}
+
+/* Responsive Styles */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .box .text-wrapper {
+    font-size: 16px;
+  }
+
+  .box #home { left: 10%; }
+  .box #contact-us { left: 30%; }
+  .box #FAQ { left: 50%; }
+  .box #register-button { left: 70%; }
+  .box #login-button { left: 80%; }
+  .box #gallery { left: 90%; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .box .navbar {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .box .upper-navbar,
+  .box .lower-navbar {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .box .text-wrapper {
+    font-size: 14px;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .box .nav-item {
+    margin-bottom: 10px;
+  }
+
+  .box #home, .box #contact-us, .box #FAQ, .box #register-button, .box #login-button, .box #gallery {
+    position: relative;
+    left: auto;
+    margin-bottom: 10px;
+  }
+
+  .box .output {
+    width: 100%;
+    height: auto;
+  }
 }
