@@ -6,7 +6,7 @@ function loadNavbar() {
     console.log('User Role:', userRole); // Debugging
 
     // Fetch the navbar HTML and inject it into the page
-    fetch('components/navbar/navbar.html')
+    fetch('../../../components/navbar/navbar.html')
         .then(response => response.text())
         .then(data => {
             document.getElementById('navbar-container').innerHTML = data;
