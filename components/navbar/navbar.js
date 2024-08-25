@@ -27,16 +27,16 @@ function setNavbar(userRole) {
 
     if (userRole === 'manager' || userRole === 'admin') {
         navbarLinks.innerHTML = `
-            <li>SESSIONS</li>
-            <li>TOURNAMENTS</li>
-            <li>ACADEMY</li>
-            <li>EVENTS</li>
+            <li><a href="/sessions">SESSIONS</a></li>
+            <li><a href="/tournaments">TOURNAMENTS</a></li>
+            <li><a href="/academy">ACADEMY</a></li>
+            <li><a href="/events">EVENTS</a></li>
         `;
 
         navbarActions.innerHTML = `
-            <i class="fas fa-home"></i>
-            <i class="fas fa-bell"></i>
-            <i class="fas fa-sign-out-alt"></i>
+            <a href="/"><i class="fas fa-home"></i></a>
+            <a href="/notifications"><i class="fas fa-bell"></i></a>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
         `;
 
         // Hide secondary links for manager or admin
@@ -44,16 +44,16 @@ function setNavbar(userRole) {
         
     } else if (userRole === 'guest') {
         navbarLinks.innerHTML = `
-            <li><i class="fas fa-home"></i> HOME</li>
-            <li><i class="fas fa-info-circle"></i> ABOUT US</li>
-            <li><i class="fas fa-phone"></i> CONTACT US</li>
-            <li><i class="fas fa-question-circle"></i> FAQ</li>
-            <li><i class="fas fa-images"></i> GALLERY</li>
+            <li><a href="/"><i class="fas fa-home"></i> HOME</a></li>
+            <li><a href="/about"><i class="fas fa-info-circle"></i> ABOUT US</a></li>
+            <li><a href="/contact"><i class="fas fa-phone"></i> CONTACT US</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+            <li><a href="/gallery"><i class="fas fa-images"></i> GALLERY</a></li>
         `;
 
         navbarActions.innerHTML = `
-            <i class="fas fa-user-plus"></i>
-            <i class="fas fa-sign-in-alt"></i>
+            <a href="/register"><i class="fas fa-user-plus"></i></a>
+            <a href="/login"><i class="fas fa-sign-in-alt"></i></a>
         `;
 
         // Hide secondary links for guest
@@ -61,23 +61,23 @@ function setNavbar(userRole) {
 
     } else { // Registered users
         navbarLinks.innerHTML = `
-            <li><i class="fas fa-home"></i> HOME</li>
-            <li><i class="fas fa-info-circle"></i> ABOUT US</li>
-            <li><i class="fas fa-phone"></i> CONTACT US</li>
-            <li><i class="fas fa-question-circle"></i> FAQ</li>
-            <li><i class="fas fa-images"></i> GALLERY</li>
+            <li><a href="/"><i class="fas fa-home"></i> HOME</a></li>
+            <li><a href="/about"><i class="fas fa-info-circle"></i> ABOUT US</a></li>
+            <li><a href="/contact"><i class="fas fa-phone"></i> CONTACT US</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+            <li><a href="/gallery"><i class="fas fa-images"></i> GALLERY</a></li>
         `;
 
         navbarActions.innerHTML = `
-            <i class="fas fa-user"></i>
-            <i class="fas fa-sign-out-alt"></i>
+            <a href="/profile"><i class="fas fa-user"></i></a>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
         `;
 
         navbarSecondaryLinks.innerHTML = `
-            <li>SESSIONS</li>
-            <li>TOURNAMENTS</li>
-            <li>ACADEMY</li>
-            <li>EVENTS</li>
+            <li><a href="/sessions">SESSIONS</a></li>
+            <li><a href="/tournaments">TOURNAMENTS</a></li>
+            <li><a href="/academy">ACADEMY</a></li>
+            <li><a href="/events">EVENTS</a></li>
         `;
 
         // Show secondary links for registered users
