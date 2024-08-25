@@ -8,209 +8,139 @@
 .box {
   position: relative;
   width: 100%;
-  height: 187px;
 }
 
-.box .navbar {
+/* Upper Navbar */
+.box .upper-navbar {
+  display: flex;
+  align-items: center; /* Center items vertically */
+  justify-content: space-between; /* Spread items across the width */
+  background-color: black;
+  padding: 5px 0; /* Reduce padding to minimize gaps */
   width: 100%;
-  height: 187px;
   top: 0;
   left: 0;
-}
-
-/* Lower Navbar */
-.box .lower-navbar {
-  position: absolute;
-  width: 100%;
-  height: 78px;
-  top: 109px;
-  left: 0;
-}
-
-.box .overlap-group {
-  position: relative;
-  width: 100%;
-  height: 78px;
-}
-
-.box .rectangle {
-  height: 61px;
-  top: 0;
-  left: 0;
-  background-color: #000000c7;
-  position: absolute;
-  width: 100%;
 }
 
 .box .nav-item {
-  position: absolute;
   display: flex;
   align-items: center;
   cursor: pointer;
+  margin: 0 10px; /* Reduce margin between nav items */
 }
 
 .box .text-wrapper {
   font-family: "Poppins-SemiBold", Helvetica;
   font-weight: 600;
-  color: #ffffff;
-  font-size: 20px;
+  color: white;
+  font-size: 16px;
+  margin-left: 5px; /* Reduce space between icon and text */
 }
 
-.box .text-wrapper1 {
-  font-family: "Poppins-SemiBold", Helvetica;
-  font-weight: 600;
-  color: black;
-  font-size: 20px;
-  padding-left: 5px;
-}
-
+.box .text-wrapper1,
 .box .text-wrapper2 {
   font-family: "Poppins-SemiBold", Helvetica;
   font-weight: 600;
   color: black;
-  font-size: 20px;
-  padding-left: 18px;
+  font-size: 14px;
 }
-
-/* Define positions for nav items */
-.box #SESSIONS { left: 184px; }
-.box #TOURNAMENTS { left: 493px; }
-.box #ACADEMY { left: 835px; }
-.box #EVENTS { left: 1156px; }
 
 .box .icon {
-  width: 37px;
-  height: 30px;
-  margin-right: 8px; /* Adjust as needed */
+  width: 30px;
+  height: 25px;
 }
-
-/* Upper Navbar */
-.box .upper-navbar {
-  position: absolute;
-  width: 100%;
-  height: 104px;
-  top: 0;
-  left: 0;
-  background-color: black;
-}
-
-.box .overlap {
-  position: relative;
-  width: 100%;
-  height: 104px;
-  left: 0;
-  background-color: #00000033;
-}
-
-.box .nav-item {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-}
-
-.box #home { left: 459px; }
-.box #contact-us { left: 607px; }
-.box #FAQ { left: 803px; }
-.box #register-button { left: 1280px; }
-.box #login-button { left: 1400px; }
-.box #gallery { left: 941px; }
 
 .box .register-button,
 .box .login-button {
   all: unset;
   box-sizing: border-box;
-  width: 95px;
-  height: 32px;
+  width: 90px;
+  height: 28px;
   background-color: white;
   border-radius: 15px;
+  text-align: center;
   cursor: pointer;
 }
 
-.box .register-button {
-  left: 1280px;
+/* Adjusted Logo */
+.box .output {
+  height: 60px;
+  width: auto;
+  margin-left: 100px; /* Aligns the logo to the right */
+  margin-right: 50px; /* Add space between logo and nav items */
 }
 
-.box .login-button {
-  left: 1400px;
+/* Optionally, add a flex spacer to push items further apart */
+.box .flex-spacer {
+  flex-grow: 1; /* Takes up remaining space, pushing other items apart */
+}
+
+/* Red Line Separator */
+.box .rectangle-2 {
+  height: 5px;
+  background-color: #9b0000;
+  width: 100%;
+}
+
+/* Lower Navbar */
+.box .lower-navbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #000000c7;
+  padding: 10px 0;
+  width: 100%;
+  top: 0;
+  left: 0;
 }
 
 .box .text-wrapper {
-  font-family: "Poppins-Regular", Helvetica;
-  font-weight: 400;
+  font-size: 14px;
   color: white;
-  text-align: center;
-  font-size: 18px;
-}
-
-.box .output {
-  position: absolute;
-  width: 164px;
-  height: 104px;
-  top: 0;
-  left: 0;
-  object-fit: cover;
-}
-
-.box .rectangle-2 {
-  height: 5px;
-  top: 104px;
-  left: 0;
-  background-color: #9b0000;
-  position: absolute;
-  width: 100%;
 }
 
 /* Responsive Styles */
 
 /* Tablet */
-@media (max-width: 1024px) {
-  .box .text-wrapper {
-    font-size: 16px;
+/* @media (max-width: 1024px) {
+  .box .upper-navbar {
+    flex-direction: column;
+    align-items: center; 
   }
 
-  .box #home { left: 10%; }
-  .box #contact-us { left: 30%; }
-  .box #FAQ { left: 50%; }
-  .box #register-button { left: 70%; }
-  .box #login-button { left: 80%; }
-  .box #gallery { left: 90%; }
+  /* .box .lower-navbar {
+    flex-direction: column;
+  }
+
+  .box .text-wrapper {
+    font-size: 16px;
+  } 
 }
 
-/* Mobile */
+/* 
 @media (max-width: 768px) {
   .box .navbar {
-    height: auto;
-    display: flex;
     flex-direction: column;
   }
 
   .box .upper-navbar,
   .box .lower-navbar {
-    height: auto;
-    display: flex;
     flex-direction: column;
     align-items: center;
-  }
-
-  .box .text-wrapper {
-    font-size: 14px;
-    text-align: center;
-    margin: 10px 0;
+    padding: 10px 0;
   }
 
   .box .nav-item {
     margin-bottom: 10px;
   }
 
-  .box #home, .box #contact-us, .box #FAQ, .box #register-button, .box #login-button, .box #gallery {
-    position: relative;
-    left: auto;
-    margin-bottom: 10px;
+  .box .text-wrapper {
+    font-size: 14px;
   }
 
   .box .output {
     width: 100%;
     height: auto;
+    margin-left: 0; 
   }
-}
+} */
