@@ -6,13 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../components/navbar/navbar.css" />
+    <link rel="stylesheet" href="../../../../components/buttons/buttons.css">
     <title>Booking Event Form</title>
 </head>
 <body>
 
-    <div class="navbar-container">
-        <iframe src="../../../../components/navbar/navbar.html" style="width: 100%; height: 190px; border: none;"></iframe>
-    </div>
+
 
     <div class="booking-form-container">
         <div class="booking-form">
@@ -74,7 +73,13 @@
                     <label for="email">Email</label>
                     <input type="email" id="email" placeholder="Email">
                 </div>
-                <button type="submit" id="submit-button" class="submit-button">Request booking</button>
+                <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
+                <div id="button-container">
+                    
+                    <div class="button-data" data-text="Send Request" data-variant="secondary"></div>
+                    <script type="module" src="../../../../components/buttons/buttons.js"></script>
+                    <!-- Add more buttons as needed -->
+                </div>
             </form>
         </div>
     </div>
