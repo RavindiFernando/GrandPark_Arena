@@ -23,9 +23,13 @@ h2 {
 
 .tabs {
     display: flex;
-    margin-bottom: 0;
-    padding-left: 5.6%;
-    width: 30%;
+    justify-content: space-around; /* Ensure buttons are evenly spaced */
+    margin-top: 30px;
+    height: 7vh;
+    padding-top: 10px;
+    width:30%;
+    margin-left: 150px;
+    
 }
 
 .tab {
@@ -40,11 +44,8 @@ h2 {
 }
 
 .tab.active {
-    border-bottom: 2px solid #e60000;
-    background-color: black;
+    background-color: #e60000;
     color: white;
-    margin-left: 9%;
-    border-radius: 5px;
 }
 
 .filters {
@@ -84,7 +85,7 @@ h2 {
     padding: 10px;
 }
 
-table {
+.table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0 20px;
@@ -100,6 +101,7 @@ th, td {
     border-bottom: 1px solid #ddd;
     height: 6vh;
     border-radius: 5px;
+    width: 250px;
 }
 
 .highlight-row {
@@ -111,7 +113,7 @@ th, td {
 }
 
 .status.confirmed {
-    color: #2f8f46;
+    color: #0eb034;
 }
 
 .payment.pending {
@@ -122,7 +124,7 @@ th, td {
     color: #2f8f46;
 }
 
-.pay-btn, .cancel-btn {
+.pay-btn, .cancel-btn, .review-btn {
     padding: 10px 20px;
     border: none;
     cursor: pointer;
@@ -136,13 +138,16 @@ th, td {
     width: 100px;
 }
 
-.cancel-btn {
+.cancel-btn, .review-btn {
     background-color: #000;
     color: #fff;
     width: 100px;
 }
 
-.date-filter {
-    background-color: #D9D9D9;
-    height: 10vh;
+.tab-content {
+    display: none;
+}
+
+.tab-content.active-content {
+    display: block;
 }
