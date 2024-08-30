@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheduled Sessions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Scheduled Sessions</h2>
+    <div class="tabs">
+        <button class="tab active" id="upcoming">Upcoming</button>
+        <button class="tab" id="completed">Completed</button>
+    </div>
+    <div class="container">
+        <div class="filters">
+            <div class="filter">
+                <br>
+                <select id="date-filter">
+                    <option value="" disabled selected>Date</option> 
+                    <option value="2024-07-26">26 Jul 2024 (Mon)</option>
+                    <!-- Add more dates as needed -->
+                </select>
+            </div>
+            <div class="filter" id="fil">
+                <br>
+                <select id="type-filter">
+                    <option value="" disabled selected>Type</option> 
+                    <option value="singing-event">Singing Event</option>
+                    <!-- Add more types as needed -->
+                </select>
+            </div>
+            <button id="clear-filters">Clear All</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Venue</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td>26 Jul 2024 (Mon) 15:00-16:00</td>
+                    <td>Singing Event</td>
+                    <td>Indoor Ground</td>
+                    <td class="status pending">Pending</td>
+                    <td class="payment pending">Pending</td>
+                    <td>
+                        <button class="pay-btn">Pay</button>
+                        <button class="cancel-btn">Cancel</button>
+                    </td>
+                    
+                </tr>
+                <tr class="highlight-row">
+                    <td>26 Jul 2024 (Mon) 15:00-16:00</td>
+                    <td>Entertainment Games</td>
+                    <td>Indoor Ground</td>
+                    <td class="status confirmed">Confirmed</td>
+                    <td class="payment paid">Fully Paid</td>
+                    <td>
+                        <button class="pay-btn">Pay</button>
+                        <button class="cancel-btn">Cancel</button>
+                    </td>
+                </tr>
+                <!-- Add more rows as needed -->
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
