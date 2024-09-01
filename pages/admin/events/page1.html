@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings</title>
+    <link rel="stylesheet" href="page1.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1 class="text1">BOOKINGS</h1>
+    </div>
+    <div class="tabs">
+        <button class="tab active" id="request-tab" onclick="showContent('request')">Request Booking</button>
+        <button class="tab" id="previous-tab" onclick="showContent('previous')">Previous Bookings</button>
+    </div>
+    <div class="tab-contents">
+        <div id="request-content" class="tab-content active-content">
+            <!-- Request Booking content goes here -->
+            <div class="booking-table">
+                <div class="table-header">
+                    <span id="span1">Date</span>
+                    <span id="span2">Time</span>
+                    <span id="span3">Amount Paid</span>
+                </div>
+                <div class="table-row">
+                    <span>26/07 (Mon)</span>
+                    <span>3:00pm - 4:00pm</span>
+                    <div class="action-buttons">
+                        <button class="accept-button">accept</button>
+                        <button class="decline-button">decline</button>
+                    </div>
+                    <span><input type="number"></span>
+                </div>
+
+                <div class="table-row">
+                    <span>26/07 (Mon)</span>
+                    <span>3:00pm - 4:00pm</span>
+                    <div class="action-buttons">
+                        <button class="accept-button">accept</button>
+                        <button class="decline-button">decline</button>
+                    </div>
+                    <span><input type="number"></span>
+                </div>
+                <!-- Additional rows as needed -->
+            </div>
+        </div>
+        <div id="previous-content" class="tab-content">
+            <!-- Previous Bookings content goes here -->
+            <div class="booking-table">
+                <div class="table-header">
+                    <span id="span1">Date</span>
+                    <span id="span2">Time</span>
+                    <span id="span3">Amount Paid</span>
+                </div>
+                <div class="table-row">
+                    <span>26/14 (Mon)</span>
+                    <span>3:00pm - 4:00pm</span>
+                    <div class="action-buttons">
+                        <button class="accept-button">accept</button>
+                        <button class="decline-button">decline</button>
+                    </div>
+                    <span><input type="number"></span>
+                </div>
+        </div>
+    </div>
+
+    <script src="page1.js"></script>
+</body>
+</html>
