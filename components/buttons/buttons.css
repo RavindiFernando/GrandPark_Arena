@@ -2,8 +2,9 @@
     padding: 8px 15px;
     margin: 10px;
     border: 1px solid transparent;
-    border-radius: 20px;
+    border-radius: 10px;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     box-shadow: 1px 1px 0px #888888;
     transition: background-color 0.3s, box-shadow 0.3s;

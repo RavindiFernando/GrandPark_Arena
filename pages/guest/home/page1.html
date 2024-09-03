@@ -12,17 +12,19 @@
     <link rel="stylesheet" href="./../../../styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="./../../../components/buttons/buttons.css">
+    <link rel="stylesheet" href="./../../../components/homecard/homecard.css">
 </head>
 
 <body>
     <script>
-        localStorage.setItem('userRole', 'guest'); // Set the user role as GuestUser
+        localStorage.setItem('userRole', 'guest'); 
     </script>
     
     <!-- Navbar container where the navbar.html content will be injected -->
     <div id="navbar-container"></div>
 
     <script src="./../../../components/navbar/navbar.js"></script>
+
     <div id="banner-section"></div>
         <script src="./../../../components/banner/banner.js"></script><!-- Link to external JavaScript -->
     <script>
@@ -36,46 +38,52 @@
         const bannerElement = createBanner(homeBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
     </script>
-    <h1>Button Example</h1>
-    <div id="button-container"></div>
-    <script type="module" src="./../../../components/buttons/buttons.js"></script>
-    <section class="cards">
-        <div class="card">
-            <img src="net-coaching.jpg" alt="Net Coaching">
-            <div class="card-content">
-                <h2>Get private coaching with our experts or book your own session at our Premier Cricket Nets at GPA</h2>
-                <p>Elevate your skills today!</p>
-                <button class="book-btn">Book Now</button>
-            </div>
+    
+    <div class="promo-container promo-container-black">
+        <div class="image-container">
+            <img id="promo-image-black" src="your_image_path_here.jpg" alt="Promo Image">
         </div>
-
-        <div class="card">
-            <img src="academy.jpg" alt="Cricket Academy">
-            <div class="card-content">
-                <h2>Unlock your potential with top-notch coaching and exceptional sessions at GPA Cricket Academy</h2>
-                <p>Start your journey to excellence today!</p>
-                <button class="join-btn">Join Now</button>
-            </div>
+        <div class="text-container">
+            <p>Get private coaching with our experts or book your own session at</p>
+            <h2>Our Premier Cricket Nets at GPA</h2>
+            <p>Elevate your skills today!</p>
+            <button class="book-now">Book Now</button>
         </div>
-
-        <div class="card">
-            <img src="tournaments.jpg" alt="Tournaments">
-            <div class="card-content">
-                <h2>Unleash your Team! Make your mark on the game in our Upcoming Tournaments</h2>
-                <p>Register your team now!</p>
-                <button class="join-btn">Join Now</button>
-            </div>
+    </div>
+    <div class="promo-container promo-container-grey">
+        <div class="image-container">
+            <img id="promo-image-grey" src="your_image_path_here.jpg" alt="Promo Image">
         </div>
-
-        <div class="card">
-            <img src="events.jpg" alt="Outdoor Venue">
-            <div class="card-content">
-                <h2>Create Unforgettable Moments! Book our spacious outdoor venue for thrilling softball matches, vibrant parties, or special celebrations.</h2>
-                <button class="book-btn">Book Now</button>
-            </div>
+        <div class="text-container">
+            <p>Unlock your potential with top-notch coaching and exceptional sessions at </p>
+            <h2>GPA Cricket Academy</h2>
+            <p>Start your journey to excellence today!</p>
+            <button class="book-now">Join Now</button>
         </div>
-    </section>
-
+    </div>
+    <div class="promo-container promo-container-black">
+        <div class="image-container">
+            <img id="promo-image-black" src="your_image_path_here.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <p>Unleash your Team! Make your mark on the game in our</p>
+            <h2>Upcoming Tournaments</h2>
+            <p>Register your team now!</p>
+            <button class="book-now">Join Now</button>
+        </div>
+    </div>
+    <div class="promo-container promo-container-grey">
+        <div class="image-container">
+            <img id="promo-image-grey" src="your_image_path_here.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <p>Create Unforgettable Moments! </p>
+            <h2>Book our spacious outdoor venue </h2>
+            <p>for thrilling softball matches, vibrant parties, or special celebrations.</p>
+            <button class="book-now">Book Now</button>
+        </div>
+    </div>
+    <script src="homecard.js"></script>
     <script src="scripts.js"></script>
 </body>
 

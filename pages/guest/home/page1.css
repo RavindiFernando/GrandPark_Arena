@@ -1,7 +1,6 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
@@ -11,34 +10,7 @@ body {
 }
 
 
-.cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
 
-}
-
-.card {
-    background-color: #333;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-}
-
-.card img {
-    width: 200px;
-    height: auto;
-    margin-right: 20px;
-}
-
-.card-content h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.card-content p {
-    margin-bottom: 20px;
-}
 
 .book-btn, .join-btn {
     padding: 10px 20px;
