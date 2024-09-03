@@ -25,7 +25,7 @@ body {
 
 /* Grey Background Version */
 .promo-container-grey {
-    background-color: #424242; /* Grey background */
+    background-color: #282828; /* Grey background */
     flex-direction: row; /* Image on the left */
 }
 
