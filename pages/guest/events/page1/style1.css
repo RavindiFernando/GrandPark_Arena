@@ -42,8 +42,9 @@ body {
 .booking-arena {
     display: flex;
     align-items: center;
-    padding: 50px;
+    padding: 100px;
     background-color: white;
+    
 }
 
 .booking-arena .content {
