@@ -1,6 +1,6 @@
 /* Navbar Container */
 #navbar {
-  background-color: #1c1c1c; /* Darker background for contrast */
+  background-color: #000000; /* Darker background for contrast */
   color: #fff; /* White text color for visibility */
   display: flex;
   justify-content: space-between;
