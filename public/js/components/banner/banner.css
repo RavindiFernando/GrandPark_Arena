@@ -1,0 +1,104 @@
+/* In banner.css */
+.banner-container {
+    position: relative;
+    width: 100%;
+    height: 500px; /* Adjust height as needed */
+    overflow: hidden;
+    text-align: center;
+    color: #ffffff;
+}
+
+.banner-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.banner-text {
+    font-size: 4em;
+    font-weight: bold;
+    color: inherit;
+
+}
+
+.banner-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.banner-slide.active {
+    opacity: 1;
+}
+
+.banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure image covers the container */
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    animation: none;
+}
+
+.banner-image.animate {
+    animation: zoomInOut 5s ease-in-out forwards; /* Apply animation when .animate is added */
+}
+
+.banner-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Ensure full height coverage */
+    object-fit: cover; /* Ensure video covers the container */
+    z-index: 0;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Black overlay with 50% opacity */
+    z-index: 1;
+}
+
+.banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.);
+    padding: 10px;
+    cursor: pointer;
+    z-index: 3;
+    color: white;
+    font-size: 50px;
+}
+
+.prev-arrow {
+    left: 10px;
+}
+
+.next-arrow {
+    right: 10px;
+}
+
+/* Animation for images */
+@keyframes zoomInOut {
+    0% {
+        transform: scale(1.3); /* Start zoomed in */
+    }
+    
+    60% {
+        transform: scale(1); /* End zoomed in */
+    }
+}
