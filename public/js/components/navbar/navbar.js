@@ -6,7 +6,7 @@ function loadNavbar() {
     console.log('User Role:', userRole); // Debugging
 
     // Fetch the navbar HTML and inject it into the page
-    fetch('../../../components/navbar/navbar.html')
+    fetch('../../../../../app/views/components/navbar/navbar.html')
         .then(response => response.text())
         .then(data => {
             document.getElementById('navbar-container').innerHTML = data;
@@ -70,6 +70,7 @@ function setNavbar(userRole) {
 
         navbarActions.innerHTML = `
             <a href="/profile"><i class="fas fa-user"></i></a>
+            <a href="/notifications"><i class="fa-solid fa-bell"></i></a>
             <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
         `;
 
@@ -84,7 +85,6 @@ function setNavbar(userRole) {
         document.getElementById('secondary-navbar').style.display = 'block';
     }
 }
-
 
 // Call the function to load the navbar when the document is ready
 document.addEventListener('DOMContentLoaded', loadNavbar);
