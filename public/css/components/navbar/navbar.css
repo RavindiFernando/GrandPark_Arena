@@ -6,7 +6,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 10px 20px;
-  height: 55px;
+  height: 50px;
   max-width: 100%; /* Set a max-width to control the width */
   margin: 0 auto; /* Center the navbar */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Slight shadow for depth */
@@ -16,7 +16,8 @@
 
 /* Logo */
 .navbar__logo img {
-  max-width: 150px; /* Increased width for better visibility */
+  max-width: 130px;
+/* Increased width for better visibility */
   margin-left: 20px;
   margin-top: 15px;
 }

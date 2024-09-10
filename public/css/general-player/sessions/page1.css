@@ -1,0 +1,107 @@
+/* Cricket Training Facilities Page Specific Styles */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.quote {
+    background-color: #000;
+    display: flex;
+    align-items: center;
+}
+
+.quote img {
+    width: 50%;
+    height: auto;
+}
+
+.quote-text {
+    padding: 20px;
+    font-style: italic;
+    font-size: 1.2em;
+}
+
+.quote-text span {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+}
+
+
+.image-container {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.text-container {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.text-container h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.text-container p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+.outdoor-space {
+    background-color: #333;
+    text-align: center;
+    padding: 20px;
+}
+
+.outdoor-space p {
+    margin-bottom: 10px;
+}
+.book-now {
+    padding: 10px 20px;
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.book-now:hover {
+    background-color: #cc0000;
+}
+
+/* Responsive design */
+/* @media (max-width: 768px) {
+    .promo-container {
+        flex-direction: column;
+    }
+
+    .image-container, .text-container {
+        width: 100%;
+        padding: 0;
+    }
+
+    .image-container {
+        margin-bottom: 20px;
+    }
+} */
+
+/* Additional styles to ensure consistency with the banner and navbar */
+/* #banner-section {
+    margin-bottom: 20px;
+}
+
+#navbar-container {
+    margin-bottom: 20px;
+} */
