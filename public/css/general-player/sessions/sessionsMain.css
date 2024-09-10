@@ -3,99 +3,79 @@ body {
     background-color: #222;
     margin: 0;
     padding: 0;
-    color: white;
 }
 
+/* Quote Section */
 .quote {
-    background-color: #000;
+    position: relative;
+    background-color: #040404;
     display: flex;
     align-items: center;
-}
-
-.quote img {
-    width: 50%;
-    height: auto;
+    justify-content: space-between;
+    padding: 40px 300px;
+    z-index: 2; /* Ensure the quote section is above other sections */
 }
 
 .quote-text {
-    width: 50%;
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     font-style: italic;
     font-size: 1.4em;
     line-height: 1.4;
+    color: #fff;
 }
+
 .quote-text p {
     margin: 0;
+    font-size: 1.5em;
 }
 
 .quote-text span {
     display: block;
     text-align: right;
     margin-top: 20px;
-    font-size: 0.8em;
+    font-size: 1em;
+    color: #999;
 }
 
-
-.image-container {
-    flex: 1;
-    padding-right: 20px;
+.quote-image-wrapper {
+    width: 13%;
+    position: absolute; /* Make the image position absolute */
+    top: 5%; /* Adjust this value to control the vertical positioning */
+    right: 20%; /* Adjust this value to control horizontal positioning */
+    z-index: 1; /* Layer the image properly */
 }
 
-.image-container img {
+.quote-image-wrapper img {
     width: 100%;
     height: auto;
-    border-radius: 10px;
+    object-fit: cover;
+    z-index: 1;
 }
 
-.text-container {
-    flex: 1;
-    padding-left: 20px;
+.promo-card {
+    position: relative;
+    z-index: 0;
+    margin-top: -60px; /* Overlaps with the image */
 }
 
-.text-container h2 {
-    font-size: 2em;
-    margin-bottom: 15px;
-}
-
-.text-container p {
-    font-size: 1.1em;
-    margin-bottom: 10px;
-}
+/* Outdoor Space Section */
 .outdoor-space {
-    background-color: #333;
+    background-color: #605f5f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 20px;
+    padding: 40px 20px;
+    height: 100px; /* Adjust height as needed */
+    z-index: 1;
 }
 
 .outdoor-space p {
-    margin-bottom: 10px;
+    margin: 0 0 10px;
+    font-size: 1.2em;
+    line-height: 1.2;
+    color: #fff;
 }
 
 
-/* Responsive design */
-/* @media (max-width: 768px) {
-    .promo-container {
-        flex-direction: column;
-    }
 
-    .image-container, .text-container {
-        width: 100%;
-        padding: 0;
-    }
-
-    .image-container {
-        margin-bottom: 20px;
-    }
-} */
-
-/* Additional styles to ensure consistency with the banner and navbar */
-/* #banner-section {
-    margin-bottom: 20px;
-}
-
-#navbar-container {
-    margin-bottom: 20px;
-} */
