@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Academy Store</title>
+    <link rel="stylesheet" href="../../../../public/css/components/navbar/navbar.css">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../public/css/academy-player/academy/academystore.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+        <h1>Welcome to GPA Academy Store !!</h1>
+        </div>
+        
+        <div class="header-buttons">
+            <button id="view-orders">View Orders</button>
+            <button id="view-cart">View Cart</button>
+            <input type="text" id="search" placeholder="Search your item">
+        </div>
+    </header>
+
+    <main>
+        
+        <div class="product-grid">
+            <?php
+                // Sample product data
+                $products = [
+                    ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                    ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "../../../../public/images/academy/gloves.jpg"],
+                   
+                   
+                    // Add more products here...
+                ];
+
+                // Render product cards
+                foreach ($products as $product) {
+                    echo "<div class='product-item'>";
+                    echo "<img src='" . $product['image'] . "' alt='" . $product['name'] . "'>";
+                    echo "<h2>" . $product['name'] . "</h2>";
+                    echo "<p>" . $product['price'] . "</p>";
+                    echo "<button class='add-to-cart'>Add to Cart</button>";
+                    echo "<button class='add-to-cart'>Buy Now</button>";
+                    echo "</div>";
+                }
+            ?>
+        </div>
+    </main>
+    <script src="../../../../public/js/components/navbar/navbar.js"></script>
+    <script >
+         localStorage.setItem('userRole', 'registered');
+        document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("search");
+
+    // Search functionality (simplified)
+    searchInput.addEventListener("input", function () {
+        const searchTerm = searchInput.value.toLowerCase();
+        const products = document.querySelectorAll(".product-item");
+
+        products.forEach((product) => {
+            const productName = product.querySelector("h2").textContent.toLowerCase();
+            if (productName.includes(searchTerm)) {
+                product.style.display = "block";
+            } else {
+                product.style.display = "none";
+            }
+        });
+    });
+});
+
+    </script>
+</body>
+</html>
