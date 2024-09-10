@@ -1,0 +1,43 @@
+[
+    {
+      "name": "Vajira Sampath",
+      "image": "/public/images/coach1.jpg",
+      "quote": "MY SESSIONS ARE FUN, INTERESTING AND PLAYER CENTERED...",
+      "specialities": ["Batting", "Wicket Keeping", "Fielding"],
+      "credentials": ["ECB Level 3 Coach", "ECB Coach Education Tutor and Assessor", "8+ years of coaching experience"],
+      "charges": 2000
+    },
+    {
+      "name": "Another Coach",
+      "image": "/public/images/coach2.jpg",
+      "quote": "Focusing on player improvement and techniques.",
+      "specialities": ["Bowling", "Fielding"],
+      "credentials": ["ECB Level 2 Coach", "10+ years of coaching experience"],
+      "charges": 2500
+    },
+    {
+      "name": "Vajira Sampath",
+      "image": "/public/images/coach3.jpeg",
+      "quote": "MY SESSIONS ARE FUN, INTERESTING AND PLAYER CENTERED...",
+      "specialities": ["Batting", "Wicket Keeping", "Fielding"],
+      "credentials": ["ECB Level 3 Coach", "ECB Coach Education Tutor and Assessor", "8+ years of coaching experience"],
+      "charges": 2000
+    },
+    {
+      "name": "Vajira Sampath",
+      "image": "/public/images/coach3.jpeg",
+      "quote": "MY SESSIONS ARE FUN, INTERESTING AND PLAYER CENTERED...",
+      "specialities": ["Batting", "Wicket Keeping", "Fielding"],
+      "credentials": ["ECB Level 3 Coach", "ECB Coach Education Tutor and Assessor", "8+ years of coaching experience"],
+      "charges": 2000
+    },
+    {
+      "name": "Another Coach",
+      "image": "/public/images/coach4.jpeg",
+      "quote": "Focusing on player improvement and techniques.",
+      "specialities": ["Bowling", "Fielding"],
+      "credentials": ["ECB Level 2 Coach", "10+ years of coaching experience"],
+      "charges": 2500
+    }
+  ]
+  
