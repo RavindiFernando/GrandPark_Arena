@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cricket Training Facilities at GPA</title>
-    <link rel="stylesheet" href="../../../../public/css/guest/home/home.css">
+    <link rel="stylesheet" href="../../../../public/css/general-player/sessions/sessionsMain.css">
     <link rel="stylesheet" href="../../../../public/css/components/banner/banner.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -17,7 +17,7 @@
 
 <body>
     <script>
-        localStorage.setItem('userRole', 'guest'); 
+        localStorage.setItem('userRole', 'player'); 
     </script>
     
     <div id="navbar-container"></div>
@@ -27,9 +27,9 @@
     <script src="../../../../public/js/components/banner/banner.js"></script>
     <script>
         const sessionBannerItems = [
-            { text: "Discover the finest cricket training facilities at GPA!", src: "../../../../public/images/sessions1.jpg", type: "image" },
-            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "../../../../public/images/sessions1.jpg", type: "image" },
-            { text: "Experience world-class training", src: "../../../../public/images/sessions1.jpg", type: "image" }
+            { text: "Discover the finest cricket training facilities at GPA!", src: "../../../../public/images/sessions1.jpeg", type: "image" },
+            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "../../../../public/images/sessions1.jpeg", type: "image" },
+            { text: "Experience world-class training", src: "../../../../public/images/sessions1.jpeg", type: "image" }
         ];
 
         const bannerElement = createBanner(sessionBannerItems, false);
@@ -37,17 +37,19 @@
     </script>
     
     <section class="quote">
-        <img src="../../../../public/images/quote.webp" alt="Cricketer">
+        <div class="quote-image-wrapper">
+            <img src="../../../../public/images/quote.webp" alt="Cricketer">
+        </div>
         <div class="quote-text">
             <p>"PRACTICE DOESN'T MAKE PERFECT</p>
             <p>PERFECT PRACTICE MAKES PERFECT"</p>
-            <span>- Lombardi</span>
+            <span>- Vince Lombardi</span>
         </div>
     </section>
 
     <div class="promo-container promo-container-grey">
         <div class="image-container">
-            <img id="promo-image-black" src="../../../../public/images/private_coaching.jpg" alt="Private Coaching">
+            <img id="promo-image-black" src="../../../../public/images/privateCoaching.jpg" alt="Private Coaching">
         </div>
         <div class="text-container">
             <h2>Private Coaching</h2>
@@ -61,7 +63,7 @@
 
     <div class="promo-container promo-container-black">
         <div class="image-container">
-            <img id="promo-image-grey" src="../../../../public/images/net_booking.jpg" alt="Net Booking">
+            <img id="promo-image-grey" src="../../../../public/images/netBooking.jpg" alt="Net Booking">
         </div>
         <div class="text-container">
             <h2>Net Booking</h2>
@@ -74,10 +76,10 @@
     </div>
 
     <section class="outdoor-space">
-        <p>Looking for an outdoor space to play a friendly game of cricket?</p>
+        <p>Looking for an outdoor space to play a friendly game of cricket or practice your skills?</p>
         <p>We've got the perfect pitch for it!</p>
         <div class="button-container">
-            <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
+            <div class="button-data" data-text="Book Now" data-variant="primary"></div>
         </div>
     </section>
 
