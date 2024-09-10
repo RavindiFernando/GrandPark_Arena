@@ -1,0 +1,207 @@
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #aaaaaa;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Header Background */
+.header-background {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    background-color: black;
+    overflow: hidden;
+}
+
+.header-background img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    z-index: 1;
+}
+
+.header-text {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+.header-text h2 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.header-text p {
+    font-size: 1.5rem;
+    margin-top: 60px;
+}
+
+/* Container for Coach Cards */
+.coaches-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Coach Card */
+.card {
+    max-width: 700px;
+    background-color: #333;
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Card Header */
+.card-header {
+    background-color: black;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: left;
+    padding: 10px;
+    width: 100%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* Card Body */
+.card-body {
+    display: flex;
+    padding: 20px;
+}
+
+/* Image Section */
+.image-section {
+    flex: 1;
+    text-align: center;
+}
+
+.image-section img {
+    border-radius: 10%;
+    width: 100%;
+    max-width: 150px;
+}
+
+.image-section p {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* Details Section */
+.details-section {
+    flex: 2;
+    padding-left: 20px;
+}
+
+.details-section h3 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    color: #cbcbcb;
+}
+
+.details-section p, .details-section ul {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.details-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.details-section ul li {
+    background: url('path_to_tick_icon/tick.svg') no-repeat left center;
+    background-size: 15px 15px;
+    padding-left: 25px;
+    margin-bottom: 10px;
+}
+
+/* Charges Section */
+.charges {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.charges .charging {
+    font-weight: bold;
+    color: #e50000;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.buttons .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 15px;
+    background-color: white;
+    color: #e50000;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 0.9rem;
+}
+
+.buttons .btn:hover {
+    background-color: #ff4c4c;
+}
+
+.btn.enquire-now {
+    background-color: #dcd8d2;
+    color: white;
+}
+
+.btn.enquire-now:hover {
+    background-color: #a09e9c;
+}
+
+/* Footer Link */
+.card-footer {
+    background-color: #000;
+    text-align: left;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.card-footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .coaches-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        max-width: 90%;
+    }
+}
