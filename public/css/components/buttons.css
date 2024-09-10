@@ -47,10 +47,10 @@
 
 .button-alt:hover {
     background-color: #f8f9fa;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
 
 .button-alt:active {
     background-color: #e9ecef;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
 }

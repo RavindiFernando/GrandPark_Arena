@@ -79,3 +79,32 @@ body {
 
 
 
+.promo-header {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+}
+
+.promo-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background-color: red;
+    transition: width 0.5s ease-in-out;
+}
+
+.promo-header:hover::after {
+    width: 100%;
+}
+
+@keyframes drawLine {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
