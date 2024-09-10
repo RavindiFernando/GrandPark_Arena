@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../../../public/css/components/buttons/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/components/homecard/homecard.css">
+    <link rel="stylesheet" href="../../../../public/css/components/buttons/buttons.css">
 </head>
 
 <body>
@@ -19,7 +20,6 @@
         localStorage.setItem('userRole', 'guest'); 
     </script>
     
-    <!-- Navbar container where the navbar.html content will be injected -->
     <div id="navbar-container"></div>
     <script src="../../../../public/js/components/navbar/navbar.js"></script>
 
@@ -27,9 +27,9 @@
     <script src="../../../../public/js/components/banner/banner.js"></script>
     <script>
         const sessionBannerItems = [
-            { text: "Discover the finest cricket training facilities at GPA!", src: "../../../../public/images/cricket_nets.jpg", type: "image" },
-            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "../../../../public/images/coaching.jpg", type: "image" },
-            { text: "Experience world-class training", src: "../../../../public/videos/training_video.mp4", type: "video" }
+            { text: "Discover the finest cricket training facilities at GPA!", src: "../../../../public/images/sessions1.jpg", type: "image" },
+            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "../../../../public/images/sessions1.jpg", type: "image" },
+            { text: "Experience world-class training", src: "../../../../public/images/sessions1.jpg", type: "image" }
         ];
 
         const bannerElement = createBanner(sessionBannerItems, false);
@@ -37,7 +37,7 @@
     </script>
     
     <section class="quote">
-        <img src="path_to_cricketer_image.jpg" alt="Cricketer in action">
+        <img src="../../../../public/images/quote.webp" alt="Cricketer">
         <div class="quote-text">
             <p>"PRACTICE DOESN'T MAKE PERFECT</p>
             <p>PERFECT PRACTICE MAKES PERFECT"</p>
@@ -45,7 +45,7 @@
         </div>
     </section>
 
-    <div class="promo-container promo-container-black">
+    <div class="promo-container promo-container-grey">
         <div class="image-container">
             <img id="promo-image-black" src="../../../../public/images/private_coaching.jpg" alt="Private Coaching">
         </div>
@@ -53,11 +53,13 @@
             <h2>Private Coaching</h2>
             <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
             <p>Hire our top professional coaches for private coaching sessions.</p>
-            <button class="book-now">View Coaches</button>
+            <div class="button-container">
+                <div class="button-data" data-text="Book Now" data-variant="alt"></div>
+            </div>
         </div>
     </div>
 
-    <div class="promo-container promo-container-grey">
+    <div class="promo-container promo-container-black">
         <div class="image-container">
             <img id="promo-image-grey" src="../../../../public/images/net_booking.jpg" alt="Net Booking">
         </div>
@@ -65,7 +67,9 @@
             <h2>Net Booking</h2>
             <p>Need a place to practice? Our full-length cricket lanes provide everything you need to sharpen your game.</p>
             <p>Book an hour today and you'll be on your way to improve!</p>
-            <button class="book-now">Book Now</button>
+            <div class="button-container">
+                <div class="button-data" data-text="Book Now" data-variant="alt"></div>
+            </div>
         </div>
     </div>
 
@@ -75,6 +79,7 @@
         <button class="book-btn">Book Now</button>
     </section>
 
+    <script type="module" src="../../../../public/js/components/buttons/buttons.js"></script>
     <script src="../../../../public/js/components/HomeCard/homecard.js"></script>
 </body>
 
