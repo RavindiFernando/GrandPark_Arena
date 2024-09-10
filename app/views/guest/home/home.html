@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Park Arena</title>
+    <link rel="stylesheet" href="../../../../public/css/guest/home/home.css">
+    <link rel="stylesheet" href="../../../../public/css/components/banner/banner.css"> <!-- Link to external CSS -->
+    <link rel="stylesheet" href="../../../../public/css/components/navbar/navbar.css" />
+    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../public/css/components/buttons/buttons.css">
+    <link rel="stylesheet" href="../../../../public/css/components/homecard/homecard.css">
+</head>
+
+<body>
+    <script>
+        localStorage.setItem('userRole', 'guest'); 
+    </script>
+    
+    <!-- Navbar container where the navbar.html content will be injected -->
+    <div id="navbar-container"></div>
+
+    <script src="../../../../public/js/components/navbar/navbar.js"></script>
+
+    <div id="banner-section"></div>
+        <script src="../../../../public/js/components/banner/banner.js"></script><!-- Link to external JavaScript -->
+    <script>
+        // Example usage
+        const homeBannerItems = [
+            { text: "Welcome to Our Platform", src: "../../../../public/images/image3.jpg", type: "image" },
+            { text: "Discover Our Services", src: "../../../../public/images/image2.jpg", type: "image" },
+            { text: "Experience the Best", src: "../../../../public/videos/video1.mp4", type: "video" }
+        ];
+
+        const bannerElement = createBanner(homeBannerItems, false);
+        document.getElementById('banner-section').appendChild(bannerElement);
+    </script>
+    
+    <div class="promo-container promo-container-black">
+        <div class="image-container">
+            <img id="promo-image-black" src="your_image_path_here.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <p>Get private coaching with our experts or book your own session at</p>
+            <h2>Our Premier Cricket Nets at GPA</h2>
+            <p>Elevate your skills today!</p>
+            <button class="book-now">Book Now</button>
+        </div>
+    </div>
+    <div class="promo-container promo-container-grey">
+        <div class="image-container">
+            <img id="promo-image-grey" src="your_image_path_here.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <p>Unlock your potential with top-notch coaching and exceptional sessions at </p>
+            <h2>GPA Cricket Academy</h2>
+            <p>Start your journey to excellence today!</p>
+            <button class="book-now">Join Now</button>
+        </div>
+    </div>
+    <div class="promo-container promo-container-black">
+        <div class="image-container">
+            <img id="promo-image-black" src="your_image_path_here.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <p>Unleash your Team! Make your mark on the game in our</p>
+            <h2>Upcoming Tournaments</h2>
+            <p>Register your team now!</p>
+            <button class="book-now">Join Now</button>
+        </div>
+    </div>
+    <div class="promo-container promo-container-grey">
+        <div class="image-container">
+            <img id="promo-image-grey" src="your_image_path_here.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <p>Create Unforgettable Moments! </p>
+            <h2>Book our spacious outdoor venue </h2>
+            <p>for thrilling softball matches, vibrant parties, or special celebrations.</p>
+            <button class="book-now">Book Now</button>
+        </div>
+    </div>
+    <script src="../../../../public/js/components/HomeCard/homecard.js"></script>
+</body>
+
+</html>

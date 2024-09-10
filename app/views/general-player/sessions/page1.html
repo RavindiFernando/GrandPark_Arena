@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Training Facilities at GPA</title>
+    <link rel="stylesheet" href="../../../../public/css/guest/home/home.css">
+    <link rel="stylesheet" href="../../../../public/css/components/banner/banner.css">
+    <link rel="stylesheet" href="../../../../public/css/components/navbar/navbar.css" />
+    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../public/css/components/buttons/buttons.css">
+    <link rel="stylesheet" href="../../../../public/css/components/homecard/homecard.css">
+</head>
+
+<body>
+    <script>
+        localStorage.setItem('userRole', 'guest'); 
+    </script>
+    
+    <!-- Navbar container where the navbar.html content will be injected -->
+    <div id="navbar-container"></div>
+    <script src="../../../../public/js/components/navbar/navbar.js"></script>
+
+    <div id="banner-section"></div>
+    <script src="../../../../public/js/components/banner/banner.js"></script>
+    <script>
+        const sessionBannerItems = [
+            { text: "Discover the finest cricket training facilities at GPA!", src: "../../../../public/images/cricket_nets.jpg", type: "image" },
+            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "../../../../public/images/coaching.jpg", type: "image" },
+            { text: "Experience world-class training", src: "../../../../public/videos/training_video.mp4", type: "video" }
+        ];
+
+        const bannerElement = createBanner(sessionBannerItems, false);
+        document.getElementById('banner-section').appendChild(bannerElement);
+    </script>
+    
+    <section class="quote">
+        <img src="path_to_cricketer_image.jpg" alt="Cricketer in action">
+        <div class="quote-text">
+            <p>"PRACTICE DOESN'T MAKE PERFECT</p>
+            <p>PERFECT PRACTICE MAKES PERFECT"</p>
+            <span>- Lombardi</span>
+        </div>
+    </section>
+
+    <div class="promo-container promo-container-black">
+        <div class="image-container">
+            <img id="promo-image-black" src="../../../../public/images/private_coaching.jpg" alt="Private Coaching">
+        </div>
+        <div class="text-container">
+            <h2>Private Coaching</h2>
+            <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
+            <p>Hire our top professional coaches for private coaching sessions.</p>
+            <button class="book-now">View Coaches</button>
+        </div>
+    </div>
+
+    <div class="promo-container promo-container-grey">
+        <div class="image-container">
+            <img id="promo-image-grey" src="../../../../public/images/net_booking.jpg" alt="Net Booking">
+        </div>
+        <div class="text-container">
+            <h2>Net Booking</h2>
+            <p>Need a place to practice? Our full-length cricket lanes provide everything you need to sharpen your game.</p>
+            <p>Book an hour today and you'll be on your way to improve!</p>
+            <button class="book-now">Book Now</button>
+        </div>
+    </div>
+
+    <section class="outdoor-space">
+        <p>Looking for an outdoor space to play a friendly game of cricket?</p>
+        <p>We've got the perfect pitch for it!</p>
+        <button class="book-btn">Book Now</button>
+    </section>
+
+    <script src="../../../../public/js/components/HomeCard/homecard.js"></script>
+</body>
+
+</html>
