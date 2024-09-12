@@ -1,0 +1,14 @@
+<?php 
+  class M_Pages {
+    private $db;
+    public function __construct(){
+        $this->db = new Database();
+    } 
+
+    public function getUsers() {
+        $this->db->query('SELECT * FROM users');
+        return $this->db->resultSet();
+    }
+  }
+?>
+<!-- whenever this page is called , need to instantiate this database class here.Need to connect this model with the pages controller -->

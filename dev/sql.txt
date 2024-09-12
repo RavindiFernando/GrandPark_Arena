@@ -1,0 +1,9 @@
+CREATE TABLE Users (
+    id INT AUTO_INCREMENT,
+    email varchar(70) NOT NULL,
+    password varchar(20) NOT NULL,
+    PRIMARY KEY(id)
+);
+
+INSERT INTO Users Values(email,password) VALUES ('abinaiakugan@gmail.com', '230469');
+

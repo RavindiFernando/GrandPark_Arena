@@ -1,8 +1,5 @@
-<html>
-    <head>
-        <title><?php echo SITENAME;?></title>
-    </head>
-    <body>
-        <h1>GroupProject</h1>
-    </body>
-</html> 
+
+<h1>Users hi</h1>
+<?php foreach($data['users'] as $user): ?>
+    <p><?php echo $user->email; ?></p>
+<?php endforeach; ?>
