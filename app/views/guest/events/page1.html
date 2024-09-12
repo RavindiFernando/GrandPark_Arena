@@ -20,6 +20,23 @@
     </script>
     <div id="navbar-container"></div>
 
+    <div id="banner-section"></div>
+    <script src="../../../../../public/js/components/banner.js"></script>
+    <section class="slider">
+        <div class="slides">
+    <script>
+        // Example usage
+        const homeBannerItems = [
+            { text: "Welcome to Our Platform", src: "../../../../../public/images/image3.jpg", type: "image" },
+            { text: "Discover Our Services", src: "../../../../../public/images/image2.jpg", type: "image" },
+            { text: "Experience the Best", src: "../../../../../public/videos/video1.mp4", type: "video" }
+        ];
+
+        const bannerElement = createBanner(homeBannerItems, false);
+        document.getElementById('banner-section').appendChild(bannerElement);
+    </script>
+    </div>
+    </section>
 
 
 
@@ -53,7 +70,7 @@
             <img src="../../../../../public/images/grand-park-arena.png" alt="Booking Arena">
         </div>
     </section>
-    <div id="banner-section"></div>
+   <!--<div id="banner-section"></div>
     <script src="../../../../../public/js/components/banner.js"></script>
     <section class="slider">
         <div class="slides">
@@ -70,6 +87,7 @@
     </script>
     </div>
     </section>
+    --> 
 
     <!--
     <section class="slider">
