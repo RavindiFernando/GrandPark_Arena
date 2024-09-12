@@ -43,7 +43,6 @@
             <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
             <div class="button-container">
                 <div class="button-data" data-text="Register as a team" data-variant="secondary"></div>
-                <!-- Add more buttons as needed -->
             </div>
         </div>
     </div>
@@ -56,7 +55,6 @@
             <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
             <div class="button-container">
                 <div class="button-data" data-text="View More" data-variant="secondary"></div>
-                <!-- Add more buttons as needed -->
             </div>
         </div>
     </div>
