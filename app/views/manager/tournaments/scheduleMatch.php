@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>scheduleMatch page</title>
+    <title>Schedule Match</title>
     <link rel="stylesheet" href="../../../../public/css/manager/tournaments/scheduleMatch.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -12,9 +12,9 @@
 </head>
 
 <body>
-<?php include '../../components/navbar.php'; ?>     
+<?php include '../../components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'admin'); 
+        localStorage.setItem('userRole', 'admin');
     </script>
 
     <div class="tournament-container">
@@ -34,28 +34,28 @@
                 <h3>League Stage</h3>
                 <div class="match">
                     <label>Match 1</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 2</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 3</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 4</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 5</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
             </div>
 
@@ -64,13 +64,13 @@
                 <h3>Semi Finals</h3>
                 <div class="match">
                     <label>Semi Final 1</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Semi Final 2</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
             </div>
 
@@ -79,15 +79,60 @@
                 <h3>Final</h3>
                 <div class="match">
                     <label>Final</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
             </div>
         </div>
 
         <button class="update-btn">Submit</button>
     </div>
-    </div>
+
+    <script>
+        // Fetch the data from the local JSON file
+        async function loadTeams() {
+            try {
+                const response = await fetch('scheduleMatch.json');
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Error loading teams:', error);
+            }
+        }
+
+        // Populate the team dropdowns based on the selected tournament
+        async function populateTeams() {
+            const data = await loadTeams();
+            const tournamentSelect = document.getElementById('tournament');
+            const selectedTournament = tournamentSelect.value;
+            const teams = data.tournaments[selectedTournament];
+
+            // Get all the team dropdowns
+            const teamSelects = document.querySelectorAll('.team-select');
+            teamSelects.forEach(select => {
+                // Clear current options
+                select.innerHTML = '';
+
+                // Add new options from the teams array
+                teams.forEach(team => {
+                    const option = document.createElement('option');
+                    option.value = team;
+                    option.textContent = team;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Initial load when the page loads
+        window.onload = function() {
+            populateTeams();
+
+            // When the tournament is changed, repopulate the teams
+            const tournamentSelect = document.getElementById('tournament');
+            tournamentSelect.addEventListener('change', populateTeams);
+        };
+    </script>
+    
 </body>
 
 </html>
