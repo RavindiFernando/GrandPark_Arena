@@ -1,9 +1,9 @@
-<?php
+  <?php
     class Core {
         // URL format -- > /controller/method/params
         protected $currentController = 'Pages';
         protected $currentMethod = 'index';
-        protected $param = [];
+        protected $param = []; //array to store parameters
         
         public function __construct() {
             //print_r($this->getURL());
