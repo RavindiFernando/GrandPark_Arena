@@ -38,29 +38,6 @@
                 <div class="table-cell head">Category</div>
                 <div class="table-cell head">No of Teams</div>
             </div>
-
-            <!-- Repeat this block for each row in the Upcoming table -->
-            <div class="table-row">
-                <div class="table-cell period">26 Jul 2024 - 28 Jul 2024</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell category">U15</div>
-                <div class="table-cell teams">10</div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell period">26 Jul 2024 - 28 Jul 2024</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell category">U15</div>
-                <div class="table-cell teams">10</div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell period">26 Jul 2024 - 28 Jul 2024</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell category">U15</div>
-                <div class="table-cell teams">10</div>
-            </div>
-            <!-- End of repeat -->
         </div>
         <div class="tournament-table" id="completed-section" style="display:none;">
             <div class="table-row">
@@ -69,34 +46,73 @@
                 <div class="table-cell head">Category</div>
                 <div class="table-cell head">No of Teams</div>
             </div>
-            
-            <!-- Repeat this block for each row in the Completed table -->
-            <div class="table-row">
-                <div class="table-cell period">15 Jun 2024 - 17 Jun 2024</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell category">U17</div>
-                <div class="table-cell teams">12</div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell period">15 Jun 2024 - 17 Jun 2024</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell category">U17</div>
-                <div class="table-cell teams">12</div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell period">15 Jun 2024 - 17 Jun 2024</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell category">U17</div>
-                <div class="table-cell teams">12</div>
-            </div>
-            <!-- End of repeat -->
         </div>
     </div>
-    </div>
 
-    <script src="../../../../public/js/components/table.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const upcomingSection = document.getElementById('upcoming-section');
+            const completedSection = document.getElementById('completed-section');
+            const upcomingButton = document.getElementById('upcoming-button');
+            const completedButton = document.getElementById('completed-button');
+
+            // Function to fetch data from the JSON file
+            function fetchTournamentData() {
+                fetch('upcominTournament.json') // Adjust this path if needed
+                    .then(response => response.json())
+                    .then(data => {
+                        updateTable('upcoming', data.upcoming, upcomingSection);
+                        updateTable('completed', data.completed, completedSection);
+                    })
+                    .catch(error => console.error('Error fetching data:', error));
+            }
+
+            // Function to update the table
+            function updateTable(type, tournaments, section) {
+                // Clear existing rows (but keep the header)
+                section.innerHTML = `
+                    <div class="table-row">
+                        <div class="table-cell head">Period</div>
+                        <div class="table-cell head">Tournament name</div>
+                        <div class="table-cell head">Category</div>
+                        <div class="table-cell head">No of Teams</div>
+                    </div>
+                `;
+
+                // Add rows dynamically from the data
+                tournaments.forEach(tournament => {
+                    const row = `
+                        <div class="table-row">
+                            <div class="table-cell period">${tournament.period}</div>
+                            <div class="table-cell name">${tournament.name}</div>
+                            <div class="table-cell category">${tournament.category}</div>
+                            <div class="table-cell teams">${tournament.teams}</div>
+                        </div>
+                    `;
+                    section.innerHTML += row;
+                });
+            }
+
+            // Event listeners for the tabs
+            upcomingButton.addEventListener('click', () => {
+                upcomingSection.style.display = 'block';
+                completedSection.style.display = 'none';
+                upcomingButton.classList.add('active');
+                completedButton.classList.remove('active');
+            });
+
+            completedButton.addEventListener('click', () => {
+                upcomingSection.style.display = 'none';
+                completedSection.style.display = 'block';
+                completedButton.classList.add('active');
+                upcomingButton.classList.remove('active');
+            });
+
+            // Fetch data on load
+            fetchTournamentData();
+        });
+    </script>
+
 </body>
 
 </html>
