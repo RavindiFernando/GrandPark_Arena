@@ -13,14 +13,10 @@
 </head>
 
 <body>
+<?php include '../../components/navbar.php'; ?> 
     <script>
         localStorage.setItem('userRole', 'admin'); 
     </script>
-    
-    <!-- Navbar container where the navbar.html content will be injected -->
-    <div id="navbar-container"></div>
-
-    <script src="../../../../public/js/components/navbar.js"></script>
 
 
     <div class="booking-form-container">
