@@ -12,17 +12,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/components/homecard.css">
+    <link rel="stylesheet" href="./public/css/components/buttons.css">
 </head>
 
 <body>
+<?php include '../../components/navbar.php'; ?>     
     <script>
         localStorage.setItem('userRole', 'guest'); 
     </script>
-    
-    <!-- Navbar container where the navbar.html content will be injected -->
-    <div id="navbar-container"></div>
-
-    <script src="../../../../public/js/components/navbar.js"></script>
 
     <div id="banner-section"></div>
         <script src="../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
@@ -44,7 +41,10 @@
         <div class="text-container">
             <h2>Register Teams for upcoming tournaments</h2>
             <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
-            <button class="book-now">Register as a team</button>
+            <div class="button-container">
+                <div class="button-data" data-text="Register as a team" data-variant="secondary"></div>
+                <!-- Add more buttons as needed -->
+            </div>
         </div>
     </div>
     <div class="promo-container promo-container-grey">
@@ -54,11 +54,15 @@
         <div class="text-container">
             <h2>Past tournaments & Matches</h2>
             <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
-            <button class="book-now">View more</button>
+            <div class="button-container">
+                <div class="button-data" data-text="View More" data-variant="secondary"></div>
+                <!-- Add more buttons as needed -->
+            </div>
         </div>
     </div>
     </div>
     <script src="../../../../public/js/components/homecard.js"></script>
+    <script type="module" src="../../../../public/js/components/buttons.js"></script>
 </body>
 
 </html>

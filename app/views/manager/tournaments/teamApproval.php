@@ -12,14 +12,10 @@
 </head>
 
 <body>
+<?php include '../../components/navbar.php'; ?>     
     <script>
         localStorage.setItem('userRole', 'manager'); 
     </script>
-    
-    <!-- Navbar container where the navbar.html content will be injected -->
-    <div id="navbar-container"></div>
-
-    <script src="../../../../public/js/components/navbar.js"></script>
 
     <div class="team-approval-container">
         <div class="tabs">
