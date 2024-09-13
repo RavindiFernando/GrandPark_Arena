@@ -76,13 +76,13 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'registered-u
             margin-right: 60px;
             gap: 20px;
         }
-        .navbar__actions i, .navbar__actions button {
+        .navbar_actions i, .navbar_actions button {
             font-size: 18px;
             color: #fff;
             cursor: pointer;
             transition: color 0.3s;
         }
-        .navbar__actions i:hover, .navbar__actions button:hover {
+        .navbar_actions i:hover, .navbar_actions button:hover {
             color: #d32f2f;
         }
         .secondary-navbar {
@@ -179,7 +179,7 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'registered-u
 
             navbarActions.innerHTML = `
                 <a href="/register"><i class="fas fa-user-plus"></i></a>
-                <a href="<?php echo URLROOT?>/Users/login"><i class="fas fa-sign-in-alt"></i></a>
+                <a href="/login"><i class="fas fa-sign-in-alt"></i></a>
             `;
 
             document.getElementById('secondary-navbar').style.display = 'none';
