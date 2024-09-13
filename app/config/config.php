@@ -8,7 +8,7 @@
     define('APPROOT', dirname(dirname(__FILE__)));
 
     //URLROOT
-    define('URLROOT', 'http://localhost/GroupProject');
+    define('URLROOT', 'http://localhost/xampp/htdocs/GPA-FrontEnd');
 
     //WEBSITE_NAME
     define('SITENAME', 'GPA');
