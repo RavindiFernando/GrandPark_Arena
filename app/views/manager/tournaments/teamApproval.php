@@ -12,7 +12,7 @@
 </head>
 
 <body>
-<?php include '../../components/navbar.php'; ?>     
+    <?php include '../../components/navbar.php'; ?>     
     <script>
         localStorage.setItem('userRole', 'manager'); 
     </script>
@@ -23,34 +23,19 @@
             <button class="tab" id="completed-tab">Completed</button>
         </div>
 
+        <!-- Pending Teams Section -->
         <div class="content" id="teams-content">
             <div class="filters">
                 <select class="filter" id="date-filter">
                     <option>Date</option>
-                    <!-- Add more date filter options here -->
                 </select>
                 <select class="filter" id="tournament-filter">
                     <option>Tournament name</option>
-                    <!-- Add more tournament filter options here -->
                 </select>
             </div>
 
-            <div class="team-list">
-                <!-- Team Entry 1 -->
-                <div class="team-entry">
-                    <div class="team-info">
-                        <div class="date">26 Jul 2024 (Mon) 15:00-16:00</div>
-                        <div class="tournament-name">GPA Super 8's</div>
-                        <div class="team-name">Sunrises Hyderabad</div>
-                    </div>
-                    <button class="view-info-btn">View info</button>
-                    <div class="action-buttons">
-                        <button class="accept-btn">Accept</button>
-                        <button class="decline-btn">Decline</button>
-                    </div>
-                </div>
-
-                <!-- Additional team entries can be added here -->
+            <div class="team-list" id="pending-teams-list">
+                <!-- Dynamic team entries will be added here -->
             </div>
 
             <div class="bulk-actions">
@@ -59,6 +44,7 @@
             </div>
         </div>
 
+        <!-- Completed Tournaments Section -->
         <div class="content" id="completed-content" style="display: none;">
             <table class="completed-tournament-table">
                 <thead>
@@ -68,20 +54,96 @@
                         <th>Winner</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>26 Jul 2024 (Mon)</td>
-                        <td>GPA Super 8's</td>
-                        <td>Sunrises Hyderabad</td>
-                    </tr>
-                    <!-- Additional completed tournament entries can be added here -->
+                <tbody id="completed-tournament-list">
+                    <!-- Dynamic completed tournament entries will be added here -->
                 </tbody>
             </table>
         </div>
     </div>
-    </div>
 
-    <script src="../../../../public/js/components/teamapproval.js"></script>
+    <!-- JavaScript for fetching and updating the page content -->
+    <script>
+        // Fetch the data from a local JSON file
+        async function fetchData() {
+            try {
+                const response = await fetch('teamApproval.json');  // URL to your JSON file
+                const data = await response.json();
+
+                updatePendingTeams(data.pendingTeams);
+                updateCompletedTournaments(data.completedTournaments);
+            } catch (error) {
+                console.error('Error fetching the data:', error);
+            }
+        }
+
+        // Function to update the pending teams section
+        function updatePendingTeams(teams) {
+            const teamList = document.getElementById('pending-teams-list');
+            teamList.innerHTML = ''; // Clear any existing content
+
+            teams.forEach(team => {
+                const teamEntry = document.createElement('div');
+                teamEntry.classList.add('team-entry');
+                teamEntry.innerHTML = `
+                    <div class="team-info">
+                        <div class="date">${team.date}</div>
+                        <div class="tournament-name">${team.tournamentName}</div>
+                        <div class="team-name">${team.teamName}</div>
+                    </div>
+                    <button class="view-info-btn">View info</button>
+                    <div class="action-buttons">
+                        <button class="accept-btn">Accept</button>
+                        <button class="decline-btn">Decline</button>
+                    </div>
+                `;
+                teamList.appendChild(teamEntry);
+            });
+        }
+
+        // Function to update the completed tournaments section
+        function updateCompletedTournaments(tournaments) {
+            const completedList = document.getElementById('completed-tournament-list');
+            completedList.innerHTML = ''; // Clear any existing content
+
+            tournaments.forEach(tournament => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${tournament.date}</td>
+                    <td>${tournament.tournamentName}</td>
+                    <td>${tournament.winner}</td>
+                `;
+                completedList.appendChild(row);
+            });
+        }
+
+        // Function to handle tab switching between Teams and Completed sections
+        function setupTabs() {
+            const teamsTab = document.getElementById('teams-tab');
+            const completedTab = document.getElementById('completed-tab');
+            const teamsContent = document.getElementById('teams-content');
+            const completedContent = document.getElementById('completed-content');
+
+            teamsTab.addEventListener('click', function () {
+                teamsTab.classList.add('active');
+                completedTab.classList.remove('active');
+                teamsContent.style.display = 'block';
+                completedContent.style.display = 'none';
+            });
+
+            completedTab.addEventListener('click', function () {
+                completedTab.classList.add('active');
+                teamsTab.classList.remove('active');
+                teamsContent.style.display = 'none';
+                completedContent.style.display = 'block';
+            });
+        }
+
+        // Call fetchData and setupTabs when the page loads
+        window.onload = function () {
+            fetchData();
+            setupTabs();
+        };
+    </script>
 </body>
 
 </html>
