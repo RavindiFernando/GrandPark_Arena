@@ -1,0 +1,31 @@
+{
+    "upcoming": [
+      {
+        "period": "26 Jul 2024 - 28 Jul 2024",
+        "name": "GPA Super 8's",
+        "category": "U15",
+        "teams": 10
+      },
+      {
+        "period": "03 Aug 2024 - 05 Aug 2024",
+        "name": "GPA Premier League",
+        "category": "U18",
+        "teams": 8
+      }
+    ],
+    "completed": [
+      {
+        "period": "15 Jun 2024 - 17 Jun 2024",
+        "name": "GPA Super 8's",
+        "category": "U17",
+        "teams": 12
+      },
+      {
+        "period": "01 May 2024 - 03 May 2024",
+        "name": "GPA Championship",
+        "category": "U21",
+        "teams": 6
+      }
+    ]
+  }
+  

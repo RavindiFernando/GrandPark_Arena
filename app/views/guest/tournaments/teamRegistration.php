@@ -4,26 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Park Arena</title>
+    <title>teamRegistration page</title>
     <link rel="stylesheet" href="../../../../public/css/guest/tournaments/teamRegistration.css">
-    <link rel="stylesheet" href="../../../../public/css/components/banner/banner.css"> <!-- Link to external CSS -->
-    <link rel="stylesheet" href="../../../../public/css/components/navbar/navbar.css" />
+    <link rel="stylesheet" href="../../../../public/css/components/banner.css"> <!-- Link to external CSS -->
+    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons/buttons.css">
-    <link rel="stylesheet" href="../../../../public/css/components/homecard/homecard.css">
+    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="../../../../public/css/components/homecard.css">
 </head>
 
 <body>
+<?php include '../../components/navbar.php'; ?>     
     <script>
         localStorage.setItem('userRole', 'guest'); 
     </script>
     
-    <!-- Navbar container where the navbar.html content will be injected -->
-    <div id="navbar-container"></div>
-
-    <script src="../../../../public/js/components/navbar/navbar.js"></script>
-
     <div class="booking-form-container">
         <div class="box">
             <div class="rectangle">

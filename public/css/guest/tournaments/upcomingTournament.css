@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.tournament-container {
+    width: 80%;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+}
+
+.tab-header {
+    display: flex;
+    margin-bottom: 20px;
+    justify-content: flex-start;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background-color: #878383;
+    border-radius: 10px 10px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.tab-button.active {
+    background-color: red;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.category-filter {
+    display: flex;
+    align-items: center;
+}
+
+#category {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    background-color: #fff;
+    margin-right: 15px;
+    border: 1px solid #ccc;
+    width: 200px;
+}
+
+.clear-all {
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+.tournament-table {
+    width: 100%;
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    background-color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.table-cell {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    color: #333;
+}
+
+.table-cell.head {
+    font-weight: bold;
+    color: #333;
+}
+
+.head-row {
+    background-color: transparent;
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.name {
+    flex: 2;
+}
