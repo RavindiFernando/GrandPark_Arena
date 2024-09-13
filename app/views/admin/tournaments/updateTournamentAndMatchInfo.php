@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>updateTournamentAndMatchInfo page</title>
+    <title>Update Tournament and Match Info</title>
     <link rel="stylesheet" href="../../../../public/css/admin/tournaments/updateTournamentAndMatchInfo.css">
     <link rel="stylesheet" href="../../../../public/css/components/banner.css"> 
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
@@ -13,20 +13,18 @@
 </head>
 
 <body>
-<?php include '../../components/navbar.php'; ?>     
+    <?php include '../../components/navbar.php'; ?>     
     <script>
         localStorage.setItem('userRole', 'admin'); 
     </script>
 
     <div id="banner-section"></div>
-        <script src="../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
+    <script src="../../../../public/js/components/banner.js"></script>
     <script>
-        // Example usage
         const homeBannerItems = [
             { text: "Admin Portal<br/> Update Tournament & Match Info", src: "../../../../public/images/tournament/MSC_Cricket_003.jpg", type: "image" },
             { text: "Admin Portal<br/> Update Tournament & Match Info", src: "../../../../public/images/tournament/poonaclubltd-slider-img-3.jpg", type: "image" }
         ];
-
         const bannerElement = createBanner(homeBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
     </script>
@@ -43,37 +41,51 @@
                 <div class="table-cell head">Update</div>
             </div>
 
-            <!-- Example of the table rows -->
-            <div class="table-row">
-                <div class="table-cell">26/07 (Mon)</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell">U15</div>
-                <div class="table-cell">
-                    <button class="update-button">Update</button>
-                </div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell">26/07 (Mon)</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell">U15</div>
-                <div class="table-cell">
-                    <button class="update-button">Update</button>
-                </div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell">26/07 (Mon)</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell">U15</div>
-                <div class="table-cell">
-                    <button class="update-button">Update</button>
-                </div>
-            </div>
+            <!-- Table rows will be populated dynamically here -->
         </div>
     </div>
 
-    <script src="../../../../public/js/components/table.js"></script>
-</body>
+    <script>
+        // Function to fetch data (simulate with a JSON file for now)
+        async function fetchTournamentData() {
+            try {
+                const response = await fetch('updateTournamentAndMatchInfo.json');  // Fetching JSON data
+                const tournaments = await response.json();
 
+                // Clear existing rows
+                const tournamentSection = document.getElementById('upcoming-section');
+                tournamentSection.innerHTML = `
+                    <div class="table-row">
+                        <div class="table-cell head">Date</div>
+                        <div class="table-cell head">Tournament name</div>
+                        <div class="table-cell head">Category</div>
+                        <div class="table-cell head">Update</div>
+                    </div>
+                `;
+
+                // Loop through the data and add rows
+                tournaments.forEach((tournament) => {
+                    const row = document.createElement('div');
+                    row.classList.add('table-row');
+                    row.innerHTML = `
+                        <div class="table-cell">${tournament.date}</div>
+                        <div class="table-cell name">${tournament.name}</div>
+                        <div class="table-cell">${tournament.category}</div>
+                        <div class="table-cell">
+                            <button class="update-button">Update</button>
+                        </div>
+                    `;
+                    tournamentSection.appendChild(row);
+                });
+
+            } catch (error) {
+                console.error('Error fetching the tournament data:', error);
+            }
+        }
+
+        // Call the function on page load to populate the table
+        window.onload = fetchTournamentData;
+    </script>
+
+</body>
 </html>
