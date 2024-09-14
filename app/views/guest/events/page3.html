@@ -168,11 +168,7 @@
         
                 
                 <div class="button-container">
-                    <div class="button-data" data-text="Proceed To Payment" data-variant="primary"></div>
-                    
-
-                  
-                    
+                    <div class="button-data" data-text="Payment process" data-variant="primary"></div>
                     <button class="close-btn" onclick="closePopup()">Close</button>
 
                    
@@ -245,7 +241,7 @@
                 paymentButton.style.display = 'inline-block';; // Hide payment button if status is Pending
                 console.log('Payment button hidden');
             } else {
-                paymentButton.style.display = 'none'; // Show payment button for other statuses
+                paymentButton.style.visibility = 'hidden' // Show payment button for other statuses
                 console.log('Payment button shown');
             }
         } else {

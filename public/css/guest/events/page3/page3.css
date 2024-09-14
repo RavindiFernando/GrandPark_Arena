@@ -171,6 +171,7 @@ body {
 
 .table-row {
     display: flex;
+    
 justify-content: space-between;
 background-color: #fff;
 padding: 15px;
@@ -192,7 +193,7 @@ box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 
 .table-cell {
     flex: 1;
-text-align: center; /* Align text to the left */
+text-align: center; 
 font-size: 16px;
 color: #333;
 padding: 10px;
@@ -294,6 +295,47 @@ margin-bottom: 10px;
 }
 
 .button-primary1 {
-width: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    width: 100px; /* Set a fixed width */
+    text-align: center;
+    visibility: visible; 
 }
+}
+
+.button-alt {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.close-btn{
+    background-color: #ffffff;
+    color: #b01a1a;
+}
+
+.close-btn:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.close-btn:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
