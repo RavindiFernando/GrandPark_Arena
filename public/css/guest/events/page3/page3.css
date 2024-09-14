@@ -249,6 +249,14 @@ padding-left: 0;
     cursor: pointer;
 }
 
+
+
+.button-primary:active {
+    background-color: #000000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+
 .close-btn:hover {
     background-color: red;
 }
@@ -339,3 +347,34 @@ margin-bottom: 10px;
     background-color: #e9ecef;
     box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
+
+.paying {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+
+
+        .paying {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        
+        .paying:hover {
+            background-color: #000000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+        
+        .paying:active {
+            background-color: #000000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }

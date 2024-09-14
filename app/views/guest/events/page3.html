@@ -168,7 +168,8 @@
         
                 
                 <div class="button-container">
-                    <div class="button-data" data-text="Payment process" data-variant="primary"></div>
+                    <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
+                    <button class="paying" onclick="dis()" >payment process</button>
                     <button class="close-btn" onclick="closePopup()">Close</button>
 
                    
@@ -182,92 +183,75 @@
             const popup = document.getElementById('popup');
             popup.style.display = 'flex';
         }
-
+    
         function closePopup() {
             const popup = document.getElementById('popup');
             popup.style.display = 'none';
         }
 
+        function dis(){
+            console.log('Payment process button clicked');
+            window.location.href = './page4.html'; 
+        }
+    
+        function updatePaymentButtons() {
+            const rows = document.querySelectorAll('.table-row');
+            rows.forEach(row => {
+                const statusCell = row.querySelector('.status'); // Select the status cell
+                const paymentButton = row.querySelector('.button-primary1'); // Ensure this is the correct selector
+                const paymentCell = row.querySelector('.payment'); 
+    
+                if (statusCell && paymentButton && paymentCell) {
+                    const status = statusCell.textContent.trim(); // Get the status text
+                    const payment = paymentCell.textContent.trim();
+    
+                    if (status === 'Confirmed' && payment === 'Pending') {
+                        paymentButton.style.display = 'inline-block'; // Show payment button
+                    } else {
+                        paymentButton.style.visibility = 'hidden'; // Hide payment button
+                    }
+                }
+            });
+        }
+    
         document.addEventListener('DOMContentLoaded', function() {
             const upcomingButton = document.getElementById('upcoming-button');
             const completedButton = document.getElementById('completed-button');
             const upcomingSection = document.getElementById('upcoming-section');
             const completedSection = document.getElementById('completed-section');
-        
+            
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
                 upcomingButton.classList.add('active');
                 completedButton.classList.remove('active');
             });
-        
+            
             completedButton.addEventListener('click', () => {
                 completedSection.style.display = 'block';
                 upcomingSection.style.display = 'none';
                 completedButton.classList.add('active');
                 upcomingButton.classList.remove('active');
             });
-        
+    
             // Event Delegation for "Payment" Buttons
             document.body.addEventListener('click', function(event) {
-                // Check if the clicked element has the class 'button-primary' and text 'Payment'
-                //if (event.target.matches('.button-primary1') && event.target.textContent.trim().toLowerCase() === 'payment') 
-                if (event.target.matches('.button-primary1') ) {
+                if (event.target.matches('.button-primary1')) {
                     showPopup();
                 }
+    
+                if (event.target.matches('#paying')) {
+                    console.log('Payment process button clicked');
+                    window.location.href = './page4.html'; 
+                    
+                }
             });
-
- 
+    
+            // Update payment button visibility based on status and payment
+            updatePaymentButtons();
         });
-
-        function updatePaymentButtons() {
-    const rows = document.querySelectorAll('.table-row');
-    rows.forEach(row => {
-        const statusCell = row.querySelector('.status'); // Select the status cell
-        const paymentButton = row.querySelector('.button-primary1'); // Ensure this is the correct selector
-        const paymentCell = row.querySelector('.payment'); 
-        
-        console.log('Row:', row);
-        console.log('Status Cell:', statusCell);
-        console.log('Payment Button:', paymentButton);
-
-        if (statusCell && paymentButton && paymentCell) {
-            const status = statusCell.textContent.trim(); // Get the status text
-            const payment = paymentCell.textContent.trim();
-            console.log(`Status: ${status}`); // Debug: check the status being retrieved
-            console.log(`Payment Button Display: ${paymentButton.style.display}`); 
-
-            if (status === 'Confirmed' && payment === 'Pending') {
-                paymentButton.style.display = 'inline-block';; // Hide payment button if status is Pending
-                console.log('Payment button hidden');
-            } else {
-                paymentButton.style.visibility = 'hidden' // Show payment button for other statuses
-                console.log('Payment button shown');
-            }
-        } else {
-            console.warn('Status cell or payment button not found in row');
-        }
-    });
-}
-
-// Call the function on page load
-document.addEventListener('DOMContentLoaded', updatePaymentButtons);
-
-
-
-   
-
-// Call the function on page load
-document.addEventListener('DOMContentLoaded', updatePaymentButtons);
-        
-
-
-
-
- 
-
-  
     </script>
+    
 
 
 
