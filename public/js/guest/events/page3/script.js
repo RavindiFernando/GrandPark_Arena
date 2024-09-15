@@ -51,9 +51,9 @@ function showContent(tabId) {
                 const payment = currentSelectedRow.querySelector('.pay').textContent.trim();
     
                 // Update the popup content with these details
-                document.querySelector('.day').textContent = new Date(date).toLocaleString('en-us', { weekday: 'long' });
+                
                 document.querySelector('.month-year').textContent = date;
-                document.querySelector('.time').textContent = time;
+                document.querySelector('.type').textContent = type;
                 document.querySelector('.location').textContent = venue;
                 document.querySelector('.price').textContent = payment;
     
@@ -115,7 +115,7 @@ function showContent(tabId) {
                     if (status === 'Confirmed' && payment === 'Pending') {
                         paymentButton.style.display = 'inline-block'; // Show payment button
                     } else {
-                        paymentButton.style.display = 'none'; // Hide payment button
+                        paymentButton.style.visibility = 'hidden';// Hide payment button
                     }
                 }
             });
