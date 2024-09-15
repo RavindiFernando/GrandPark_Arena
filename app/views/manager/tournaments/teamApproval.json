@@ -1,0 +1,27 @@
+{
+    "pendingTeams": [
+      {
+        "date": "26 Jul 2024 (Mon) 15:00-16:00",
+        "tournamentName": "GPA Super 8's",
+        "teamName": "Sunrises Hyderabad"
+      },
+      {
+        "date": "27 Jul 2024 (Tue) 12:00-13:00",
+        "tournamentName": "Summer Bash",
+        "teamName": "Chennai Kings"
+      }
+    ],
+    "completedTournaments": [
+      {
+        "date": "26 Jul 2024 (Mon)",
+        "tournamentName": "GPA Super 8's",
+        "winner": "Sunrises Hyderabad"
+      },
+      {
+        "date": "28 Jul 2024 (Wed)",
+        "tournamentName": "Summer Bash",
+        "winner": "Chennai Kings"
+      }
+    ]
+  }
+  

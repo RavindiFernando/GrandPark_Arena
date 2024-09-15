@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Sent</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../../public/css/components/buttons.css">
+</head>
+<body>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #D3D3D3; /* light grey */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            height: 40vh;
+        }
+
+        .request-sent {
+            margin-bottom: 30px;
+        }
+
+        .success-message {
+            font-size: 24px;
+            font-weight: bold;
+            color: #32CD32; /* green color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-message .icon {
+            font-size: 30px;
+            margin-right: 10px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            font-weight: bolder;
+        }
+
+        .event-details {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-item {
+            text-align: center;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .detail-item .day {
+            font-weight: bold;
+            display: block;
+        }
+
+        .detail-item .icon {
+            font-size: 18px;
+            margin-right: 5px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .payment-btn {
+            background-color: #000;
+            color: #fff;
+            font-size: 14px;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-btn:hover {
+            background-color: #333;
+        }
+
+        /* Add CSS to reduce the size of clock.png and location.png */
+        .detail-item img {
+            width: 20px; /* Adjust width */
+            height: 20px; /* Adjust height */
+        }
+
+    </style>
+
+    <div class="container">
+        <div class="request-sent">
+            <div class="success-message">
+                <span class="icon">&#10004;</span>
+                <span class="text">Request Sent!</span>
+            </div>
+            <p class="info-text">Your request for Event has been sent successfully. <br>We will notify you once the manager confirms availability.</p>
+        </div>
+
+        <div class="event-details">
+            <div class="detail-item">
+                <span class="day">Saturday</span>
+                <span class="month-year">July 2024</span>
+            </div>
+            <div class="detail-item">
+                <span class="icon"><img src="../../../public/images/clock.png"></span>
+                <span class="time">10:00 - 11:00</span>
+            </div>
+            <div class="detail-item">
+                <span class="icon"><img src="../../../public/images/location.png"></span>
+                <span class="location">Ground</span>
+            </div>
+            <div class="detail-item">
+                <span class="price">Rs. 1500.00</span>
+            </div>
+        </div>
+
+        
+        <div class="button-container">
+            <div class="button-data" data-text="Proceed To Payment" data-variant="primary"></div>
+
+            <!-- Add more buttons as needed -->
+        </div>
+    </div>
+    <script type="module" src="../../../public/js/components/buttons.js"></script>
+</body>
+</html>

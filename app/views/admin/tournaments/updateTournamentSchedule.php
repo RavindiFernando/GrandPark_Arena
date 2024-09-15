@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>updateTournamentSchedule page</title>
+    <title>Update Tournament Schedule</title>
     <link rel="stylesheet" href="../../../../public/css/admin/tournaments/updateTournamentSchedule.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -12,7 +12,7 @@
 </head>
 
 <body>
-<?php include '../../components/navbar.php'; ?>     
+    <?php include '../../components/navbar.php'; ?>     
     <script>
         localStorage.setItem('userRole', 'admin'); 
     </script>
@@ -35,28 +35,28 @@
                 <h3>League Stage</h3>
                 <div class="match">
                     <label>Match 1</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 2</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 3</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 4</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Match 5</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
             </div>
 
@@ -65,13 +65,13 @@
                 <h3>Semi Finals</h3>
                 <div class="match">
                     <label>Semi Final 1</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
                 <div class="match">
                     <label>Semi Final 2</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
             </div>
 
@@ -80,15 +80,41 @@
                 <h3>Final</h3>
                 <div class="match">
                     <label>Final</label>
-                    <select><option>Team 1</option></select> vs
-                    <select><option>Team 1</option></select>
+                    <select class="team-select"></select> vs
+                    <select class="team-select"></select>
                 </div>
             </div>
         </div>
 
         <button class="update-btn">Update</button>
     </div>
-    </div>
+
+    <script>
+        // Function to fetch teams data from a file
+        async function fetchTeams() {
+            try {
+                const response = await fetch('updateTournamentSchedule.json');  // Fetching the teams from a JSON file
+                const data = await response.json();
+
+                // Populate all team dropdowns with the team data
+                const teamSelects = document.querySelectorAll('.team-select');
+                teamSelects.forEach(select => {
+                    select.innerHTML = '';  // Clear any existing options
+                    data.teams.forEach(team => {
+                        const option = document.createElement('option');
+                        option.value = team;
+                        option.textContent = team;
+                        select.appendChild(option);
+                    });
+                });
+            } catch (error) {
+                console.error('Error fetching the team data:', error);
+            }
+        }
+
+        // Call the function on page load to populate the dropdowns
+        window.onload = fetchTeams;
+    </script>
 </body>
 
 </html>

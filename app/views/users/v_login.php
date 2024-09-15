@@ -17,7 +17,7 @@
             <!-- password -->
             <div class="form-input-title">Password</div>
             <input type="password" name="password" id="password" class="password" value="<?php echo $data['password' ]; ?>">
-            <span class="form-invalid"> value="<?php echo $data['password_err']; ?>"</span>
+            <span class="form-invalid"><?php echo $data['password_err']; ?></span>
 
             <br>
             <input type="submit" value="Login" class="form-btn">
