@@ -8,7 +8,7 @@
     define('APPROOT', dirname(dirname(__FILE__)));
 
     //URLROOT
-    define('URLROOT', 'http://localhost/GrandParkArena-FrontEnd');
+    define('URLROOT', 'http://localhost/GPA-FrontEnd');
 
     //WEBSITE_NAME
     define('SITENAME', 'GrandParkArena-FrontEnd');

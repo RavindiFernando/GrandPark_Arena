@@ -12,7 +12,7 @@
             <!-- email -->
             <div class="form-input-title">Email</div>
             <input type="text" name="email" id="email" class="email" value="<?php echo $data['email']; ?>">
-            <span class="form-invalid"><?php echo $data['email_err']; ?></span>
+            <span class="form-invalid">value="<?php echo $data['email_err']; ?>"</span>
 
             <!-- password -->
             <div class="form-input-title">Password</div>

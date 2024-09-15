@@ -1,0 +1,219 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e6deeca8;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.lg-container {
+    background-color: black;
+    width: 800px;
+    height: fit-content;
+    border-radius: 8px;
+    display: flex;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.lg-container .left-c {
+    padding: 25px 20px;
+    flex: 2.5;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.header {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.lg-link {
+    justify-content: center;
+    display: flex;
+    font-size: 16px;
+    margin-bottom: 20px;
+    gap: 50px;
+    width: 100%;
+}
+
+.lg-i {
+    color: #fff;
+    font-weight: 600;
+    font-size: larger;
+    position: relative;
+    cursor: pointer;
+
+}
+
+.lg-i::after {
+    content: "";
+    background-color: #fff;
+    position: absolute;
+    height: 3.5px;
+    width: 0%;
+    bottom: -6px;
+    left: 0px;
+    border-radius: 5px;
+    transition: all 0.6s ease;
+
+}
+
+.lg-i:hover {
+    color: #fff;
+    transition: all 0.6s ease;
+}
+
+.lg-i:hover::after {
+    width: 75%;
+}
+
+.lg-i.active::after {
+    color: #fff;
+    transition: all 0.6s ease;
+    width: 75%;
+}
+
+.lg-i.active{
+    color: #fff;
+}
+
+.content {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+}
+
+.signup-container {
+    position: relative;
+    transition: all 0.8s ease;
+    position: relative;
+    width: 100%;
+}
+
+.signup-container .sg-b{
+  font-family: "Inter";
+  line-height: 1.1;
+}
+
+.login-container {
+    transition: all 0.8s ease;
+    position: absolute;
+    transform: translateX(110%);
+    width: 100%;
+}
+
+.lg-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.lg-container form input {
+    border: none;
+    outline: none;
+    font-size: medium;
+    background-color: #F6F5F7;
+    font-family: 'Inter';
+}
+
+.lg-container .input-icon {
+    border-radius: 5px;
+    padding: 15px;
+    background-color: #F6F5F7;
+    font-size: medium;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(0, 0, 0, 0.532);
+}
+
+.lg-container form button {
+    padding: 15px;
+    border: none;
+    outline: none;
+    background-color: #9B0000;
+    color: white;
+    border-radius: 5px;
+    font-size: medium;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.6s ease;
+}
+
+.lg-container form button:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+    transition: all 0.6s ease;
+}
+
+
+.lg-container .right-c {
+    display: grid;
+    place-items: center;
+    flex: 3;
+    position: relative;
+    background-image: url(../../images/components/cricket.jpg);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.lg-container .right-c::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(50, 52, 50, 0.5);
+    /* Adjust opacity as needed */
+    z-index: 1;
+}
+
+.right-c .content {
+    display: none;
+    flex-direction: column;
+    position: relative;
+    gap: 25px;
+    text-align: center;
+    z-index: 2;
+    color: white;
+    padding: 20px;
+}
+
+.right-c .content.active{
+    display: flex;
+}
+
+.lg-container .right-c .content .right-btn {
+    padding: 15px;
+    border: none;
+    outline: none;
+    background-color: white;
+    color: #9B0000;
+    border-radius: 5px;
+    font-size: larger;
+    cursor: pointer;
+    align-self: center;
+    width: 200px;
+    transition: all 0.6s ease;
+}
+
+.lg-container .right-c .content .right-btn:hover {
+    color: white;
+    background-color: #9B0000;
+    transform: scale(1.1);
+    transition: all 0.6s ease;
+}
+
