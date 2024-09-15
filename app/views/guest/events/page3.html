@@ -58,7 +58,7 @@
                 <div class="table-cell head2 pay">Rs. 15000</div>
                 <div class="button-container">
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
-                    <button class="button-primary1">Payment</button>
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
                     <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div>--> 
                     <button class="cancel-button">Cancel</button>
                     
@@ -76,7 +76,7 @@
                 <div class="table-cell head2 pay">Rs. 20000</div>
                 <div class="button-container">
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
-                    <button class="button-primary1">Payment</button>
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
                     <!-- <div class="button-data" data-text="Cancel" data-variant="secondary"></div> -->
                     <button class="cancel-button">Cancel</button>
                     
@@ -93,7 +93,7 @@
                 <div class="table-cell head2 pay">Rs. 25000</div>
                 <div class="button-container">
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
-                    <button class="button-primary1">Payment</button>
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
                     <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div>--> 
                     <button class="cancel-button">Cancel</button>
                     
@@ -175,12 +175,12 @@
         
                 <div class="event-details">
                     <div class="detail-item">
-                        <span class="day">Saturday</span>
+                        <span class="day"></span>
                         <span class="month-year">July 2024</span>
                     </div>
                     <div class="detail-item">
                         <span class="icon"><img src="../../../../public/images/clock.png"></span>
-                        <span class="time">10:00 - 11:00</span>
+                        <span class="time"></span>
                     </div>
                     <div class="detail-item">
                         <span class="icon"><img src="../../../../public/images/location.png"></span>
@@ -194,8 +194,8 @@
                 
                 <div class="button-container">
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
-                    <button class="paying" onclick="dis()" >payment process</button>
-                    <button class="close-btn" onclick="closePopup()">Close</button>
+                    <button class="paying " >payment process</button>
+                    <button class="close-btn" onclick="closePopup(event)">Close</button>
 
                    
 
@@ -203,124 +203,6 @@
             </div>
         </div>
     </div>
-    <script>
-        function showPopup() {
-            const popup = document.getElementById('popup');
-            popup.style.display = 'flex';
-        }
-    
-        function closePopup() {
-            const popup = document.getElementById('popup');
-            popup.style.display = 'none';
-        }
-    
-        function dis() {
-            // Get the selected row details (modify selectors to match your table structure)
-            const selectedRow = document.querySelector('.table-row'); // Select the active row
-            //const date = selectedRow.querySelector('.head1').textContent.trim();
-            const date = selectedRow.querySelector('.head1.date').textContent.trim();
-            const time = selectedRow.querySelector('.head1.time').textContent.trim();
-            const type = selectedRow.querySelector('.type').textContent.trim();
-            const venue = selectedRow.querySelector('.venue').textContent.trim();
-            const status = selectedRow.querySelector('.status').textContent.trim();
-            const paymentStatus = selectedRow.querySelector('.payment').textContent.trim();
-            const payment = selectedRow.querySelector('.pay').textContent.trim();
-    
-            // Store these details in localStorage
-            const sessionDetails = {
-                date: date,
-                time: time,
-                type: type,
-                venue: venue,
-                status: status,
-                paymentStatus: paymentStatus,
-                payment: payment
-            };
-            localStorage.setItem('sessionDetails', JSON.stringify(sessionDetails));
-    
-            // Redirect to page4.html
-            window.location.href = './page4.html';
-        }
-    
-        function updatePaymentButtons() {
-            const rows = document.querySelectorAll('.table-row');
-            rows.forEach(row => {
-                const statusCell = row.querySelector('.status'); // Select the status cell
-                const paymentButton = row.querySelector('.button-primary1'); // Ensure this is the correct selector
-                const paymentCell = row.querySelector('.payment'); 
-    
-                if (statusCell && paymentButton && paymentCell) {
-                    const status = statusCell.textContent.trim(); // Get the status text
-                    const payment = paymentCell.textContent.trim();
-    
-                    if (status === 'Confirmed' && payment === 'Pending') {
-                        paymentButton.style.display = 'inline-block'; // Show payment button
-                    } else {
-                        paymentButton.style.visibility = 'hidden'; // Hide payment button
-                    }
-                }
-            });
-        }
-    
-        document.addEventListener('DOMContentLoaded', function () {
-            const upcomingButton = document.getElementById('upcoming-button');
-            const completedButton = document.getElementById('completed-button');
-            const upcomingSection = document.getElementById('upcoming-section');
-            const completedSection = document.getElementById('completed-section');
-    
-            upcomingButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'block';
-                completedSection.style.display = 'none';
-                upcomingButton.classList.add('active');
-                completedButton.classList.remove('active');
-            });
-    
-            completedButton.addEventListener('click', () => {
-                completedSection.style.display = 'block';
-                upcomingSection.style.display = 'none';
-                completedButton.classList.add('active');
-                upcomingButton.classList.remove('active');
-            });
-    
-            // Event Delegation for "Payment" Buttons
-            document.body.addEventListener('click', function (event) {
-                if (event.target.matches('.button-primary1')) {
-                    showPopup();
-                }
-    
-                if (event.target.matches('.paying')) {
-                    dis(); // Call the dis() function when the payment process button is clicked
-                }
-            });
-    
-            // Update payment button visibility based on status and payment
-            updatePaymentButtons();
-        });
-    
-    
-
-        /*
-        document.addEventListener('DOMContentLoaded', function() {
-        // Select all cancel buttons
-        const cancelButtons = document.querySelectorAll('.cancel-button');
-
-        cancelButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                // Remove the parent row of the clicked cancel button
-                const row = this.closest('.table-row');
-                row.remove();
-            });
-        });
-        
-    });
-    */
-</script>
-   
-    
-
-
-
-
     
     <script src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/guest/events/page3/script.js"></script>
