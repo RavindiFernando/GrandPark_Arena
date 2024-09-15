@@ -26,5 +26,7 @@
             // Load the view with data
             $this->view('v_about', $data);
         }
+
     }
+
 
