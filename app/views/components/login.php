@@ -56,8 +56,8 @@
                         <input class="input-i" type="password" name="confirm_password" required placeholder="Confirm password">
                         <i class="fas fa-lock"></i>
                     </div>
-                    <button type="submit" name="signup">Sign up</button>
-                    <span class="sg-b">Already have an account ? <a href="" id="lga">Login</a></span>
+                    <button type="submit" name="signup" style="color: white;">Sign up</button>
+                    <span class="sg-b" style="color: white;">Already have an account ? <a href="" id="lga">Login</a></span>
                 </form>
 
                 <form class="login-container" id="login" method="POST" action="">
@@ -69,9 +69,9 @@
                         <input class="input-i" type="password" name="password" required placeholder="Enter password">
                         <i class="fas fa-lock"></i>
                     </div>
-                    <span>Forgot your password?</span>
-                    <button type="submit" name="login">Login</button>
-                    <span>Don't have an account? <a href="" id="sga">Sign up</a></span>
+                    <span style="color: white;">Forgot your password?</span>
+                    <button type="submit" name="login" style="color: white;">Login</button>
+                    <span style="color: white;">Don't have an account? <a href="" id="sga">Sign up</a></span>
                 </form>
             </div>
         </div>
@@ -82,7 +82,7 @@
            </div>
            <div class="content" id="sign-in">
             <h1>Don't you have an account</h1>
-            <button class="right-btn" id="lgbt1">Create your account</button>
+            <button class="right-btn" id="lgbt1">Create account</button>
           </div>
         </div>
     </div>
