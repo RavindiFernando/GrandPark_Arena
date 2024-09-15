@@ -9,7 +9,7 @@
         /* Styling for the player profile */
         
         body {
-    background-image: url(../../../../public/images/academy/image.png);
+    background-image: url(../../../../public/images/academy/image1.png);
     background-size: cover;
     background-position: center;
     font-family: Arial, sans-serif;
