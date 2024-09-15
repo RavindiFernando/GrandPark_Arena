@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Table_scheduleMatch page</title>
+    <title>Table_scheduleMatch Page</title>
     <link rel="stylesheet" href="../../../../public/css/manager/tournaments/Table_scheduleMatch.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -12,7 +12,7 @@
 </head>
 
 <body>
-<?php include '../../components/navbar.php'; ?>     
+    <?php include '../../components/navbar.php'; ?>     
     <script>
         localStorage.setItem('userRole', 'manager'); 
     </script>
@@ -21,49 +21,53 @@
         <div class="tab-header">
             <button class="tab-button active" id="upcoming-button">Upcoming Tournaments</button>
         </div>
+
         <div class="tournament-table" id="upcoming-section">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
-                <div class="table-cell head">Tournament name</div>
+                <div class="table-cell head">Tournament Name</div>
                 <div class="table-cell head">Category</div>
-                <div class="table-cell head">Number of teams</div>
+                <div class="table-cell head">Number of Teams</div>
                 <div class="table-cell head"> </div>
-            </div>
-
-            <!-- Example of the table rows -->
-            <div class="table-row">
-                <div class="table-cell">26/07 (Mon)</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell">U15</div>
-                <div class="table-cell">10</div>
-                <div class="table-cell">
-                    <button class="update-button">Schedule Matches</button>
-                </div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell">26/07 (Mon)</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell">U15</div>
-                <div class="table-cell">10</div>
-                <div class="table-cell">
-                    <button class="update-button">Schedule Matches</button>
-                </div>
-            </div>
-
-            <div class="table-row">
-                <div class="table-cell">26/07 (Mon)</div>
-                <div class="table-cell name">GPA Super 8's</div>
-                <div class="table-cell">U15</div>
-                <div class="table-cell">10</div>
-                <div class="table-cell">
-                    <button class="update-button">Schedule Matches</button>
-                </div>
             </div>
         </div>
     </div>
 
-    <script src="../../../../public/js/components/table.js"></script>
+    <script>
+        // Function to fetch tournament data and populate the table
+        async function fetchTournaments() {
+            try {
+                const response = await fetch('Table_scheduleMatch.json');  // Replace with your backend API if needed
+                const data = await response.json();
+
+                const upcomingSection = document.getElementById('upcoming-section');
+
+                // Populate the table with the fetched data
+                data.tournaments.forEach(tournament => {
+                    const row = document.createElement('div');
+                    row.classList.add('table-row');
+
+                    row.innerHTML = `
+                        <div class="table-cell">${tournament.date}</div>
+                        <div class="table-cell name">${tournament.name}</div>
+                        <div class="table-cell">${tournament.category}</div>
+                        <div class="table-cell">${tournament.teams}</div>
+                        <div class="table-cell">
+                            <button class="update-button">Schedule Matches</button>
+                        </div>
+                    `;
+
+                    upcomingSection.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error fetching the tournaments data:', error);
+            }
+        }
+
+        // Call the function to fetch and display tournaments when the page loads
+        window.onload = fetchTournaments;
+    </script>
+
 </body>
 
 </html>

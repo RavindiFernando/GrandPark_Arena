@@ -5,5 +5,8 @@ CREATE TABLE Users (
     PRIMARY KEY(id)
 );
 
-INSERT INTO Users Values(email,password) VALUES ('abinaiakugan@gmail.com', '230469');
+INSERT INTO Users(email,password) VALUES ('abinaiakugan@gmail.com', '230469');
+INSERT INTO Users(email,password) VALUES ('ravindi3@gmail.com', '221053');
+INSERT INTO Users(email,password) VALUES ('malin@gmail.com', 'ME123');
+INSERT INTO Users(email,password) VALUES ('kavindu@gmail.com', 'K123456');
 

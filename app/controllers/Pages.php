@@ -1,14 +1,12 @@
 <?php
-require_once '../libraries/Controller.php';
-    class Pages extends Controller {
+    class Pages extends Controller{
         public function __construct() {
-            // Load the model
             $this->pagesModel = $this->model('M_Pages');
         }
 
         public function index() {
-            // Index method (currently empty)
-        }
+            
+        } 
 
         public function about() {
             // Fetch users from the model
@@ -28,5 +26,7 @@ require_once '../libraries/Controller.php';
             // Load the view with data
             $this->view('v_about', $data);
         }
-    }    
-?>
+
+    }
+
+
