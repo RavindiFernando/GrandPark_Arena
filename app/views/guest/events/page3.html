@@ -39,6 +39,7 @@
         <div class="tournament-table" id="upcoming-section">
             <div class="table-row1">
                 <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
                 <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Status</div>
@@ -48,12 +49,13 @@
             </div>
             
             <div class="table-row">
-                <div class="table-cell head1">26 Jul 2024 (Mon) 15:00-16:00</div>
-                <div class="table-cell head1">Singing Event</div>
-                <div class="table-cell head2">Indoor Ground</div>
+                <div class="table-cell head1 date">26 Jul 2024 </div>
+                <div class="table-cell head1 time"> 15:00-16:00</div>
+                <div class="table-cell head1 type">Singing Event</div>
+                <div class="table-cell head2 venue">Indoor Ground</div>
                 <div class="table-cell head2 status" >Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2">Rs. 15000</div>
+                <div class="table-cell head2 pay">Rs. 15000</div>
                 <div class="button-container">
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
                     <button class="button-primary1">Payment</button>
@@ -65,12 +67,13 @@
 
             <!-- Additional rows from your previous table -->
             <div class="table-row">
-                <div class="table-cell head1">29 Jul 2024 (Thu) 10:00-11:00</div>
-                <div class="table-cell head1">Dancing Event</div>
-                <div class="table-cell head2">Main Hall</div>
+                <div class="table-cell head1 date">29 Jul 2024  </div>
+                <div class="table-cell head1 time">10:00-11:00</div>
+                <div class="table-cell head1 type">Dancing Event</div>
+                <div class="table-cell head2 venue">Main Hall</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment ">Paid</div>
-                <div class="table-cell head2">Rs. 15000</div>
+                <div class="table-cell head2 pay">Rs. 20000</div>
                 <div class="button-container">
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
                     <button class="button-primary1">Payment</button>
@@ -81,12 +84,13 @@
             </div>
 
             <div class="table-row">
-                <div class="table-cell head1">30 Jul 2024 (Fri) 12:00-13:00</div>
-                <div class="table-cell head1">Cooking Class</div>
-                <div class="table-cell head2">Outdoor Kitchen</div>
+                <div class="table-cell head1 date">30 Jul 2024 </div> 
+                <div class="table-cell head1 time"> 12:00-13:00</div>
+                <div class="table-cell head1 type">Cooking Class</div>
+                <div class="table-cell head2 venue">Outdoor Kitchen</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2">Rs. 15000</div>
+                <div class="table-cell head2 pay">Rs. 25000</div>
                 <div class="button-container">
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
                     <button class="button-primary1">Payment</button>
@@ -102,6 +106,7 @@
              
             <div class="table-row1">
                 <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
                 <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Status</div>
@@ -110,13 +115,14 @@
                 <!--<div class="table-cell head">Action</div>-->
             </div>
             
-            <div class="table-row">
-                <div class="table-cell head1">26 Jul 2024 (Mon) 15:00-16:00</div>
+            <div class="table-row2">
+                <div class="table-cell head1 date">26 Jul 2024</div>
+                <div class="table-cell head1 time">15:00-16:00</div>
                 <div class="table-cell head1">Singing Event</div>
                 <div class="table-cell head2">Indoor Ground</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2">Rs. 12500</div>
+                <div class="table-cell head2 pay">Rs. 12500</div>
                 
                 <div class="button-container">
                     <!--
@@ -130,13 +136,14 @@
             </div>
         
             <!-- Additional rows from your previous table -->
-            <div class="table-row">
-                <div class="table-cell head1">29 Jul 2024 (Thu) 10:00-11:00</div>
+            <div class="table-row2">
+                <div class="table-cell head1 date">29 Jul 2024 </div>
+                <div class="table-cell head1 time"> 10:00-11:00</div>
                 <div class="table-cell head1">Dancing Event</div>
                 <div class="table-cell head2">Main Hall</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Paid</div>
-                <div class="table-cell head2">Rs. 15000</div>
+                <div class="table-cell head2 pay">Rs. 15000</div>
                 
                 <div class="button-container">
                     <!--
@@ -206,10 +213,33 @@
             const popup = document.getElementById('popup');
             popup.style.display = 'none';
         }
-
-        function dis(){
-            console.log('Payment process button clicked');
-            window.location.href = './page4.html'; 
+    
+        function dis() {
+            // Get the selected row details (modify selectors to match your table structure)
+            const selectedRow = document.querySelector('.table-row'); // Select the active row
+            //const date = selectedRow.querySelector('.head1').textContent.trim();
+            const date = selectedRow.querySelector('.head1.date').textContent.trim();
+            const time = selectedRow.querySelector('.head1.time').textContent.trim();
+            const type = selectedRow.querySelector('.type').textContent.trim();
+            const venue = selectedRow.querySelector('.venue').textContent.trim();
+            const status = selectedRow.querySelector('.status').textContent.trim();
+            const paymentStatus = selectedRow.querySelector('.payment').textContent.trim();
+            const payment = selectedRow.querySelector('.pay').textContent.trim();
+    
+            // Store these details in localStorage
+            const sessionDetails = {
+                date: date,
+                time: time,
+                type: type,
+                venue: venue,
+                status: status,
+                paymentStatus: paymentStatus,
+                payment: payment
+            };
+            localStorage.setItem('sessionDetails', JSON.stringify(sessionDetails));
+    
+            // Redirect to page4.html
+            window.location.href = './page4.html';
         }
     
         function updatePaymentButtons() {
@@ -232,19 +262,19 @@
             });
         }
     
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const upcomingButton = document.getElementById('upcoming-button');
             const completedButton = document.getElementById('completed-button');
             const upcomingSection = document.getElementById('upcoming-section');
             const completedSection = document.getElementById('completed-section');
-            
+    
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
                 upcomingButton.classList.add('active');
                 completedButton.classList.remove('active');
             });
-            
+    
             completedButton.addEventListener('click', () => {
                 completedSection.style.display = 'block';
                 upcomingSection.style.display = 'none';
@@ -253,21 +283,21 @@
             });
     
             // Event Delegation for "Payment" Buttons
-            document.body.addEventListener('click', function(event) {
+            document.body.addEventListener('click', function (event) {
                 if (event.target.matches('.button-primary1')) {
                     showPopup();
                 }
     
-                if (event.target.matches('#paying')) {
-                    console.log('Payment process button clicked');
-                    window.location.href = './page4.html'; 
-                    
+                if (event.target.matches('.paying')) {
+                    dis(); // Call the dis() function when the payment process button is clicked
                 }
             });
     
             // Update payment button visibility based on status and payment
             updatePaymentButtons();
         });
+    
+    
 
         /*
         document.addEventListener('DOMContentLoaded', function() {
@@ -284,7 +314,8 @@
         
     });
     */
-    </script>
+</script>
+   
     
 
 
