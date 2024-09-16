@@ -107,6 +107,7 @@ function showContent(tabId) {
                 const statusCell = row.querySelector('.status'); // Select the status cell
                 const paymentButton = row.querySelector('.button-primary1'); // Ensure this is the correct selector
                 const paymentCell = row.querySelector('.payment');
+                const button=row.querySelector('.cancel-button');
     
                 if (statusCell && paymentButton && paymentCell) {
                     const status = statusCell.textContent.trim(); // Get the status text
@@ -116,6 +117,14 @@ function showContent(tabId) {
                         paymentButton.style.display = 'inline-block'; // Show payment button
                     } else {
                         paymentButton.style.visibility = 'hidden';// Hide payment button
+                    }
+
+                    if (status === 'Confirmed') {
+                        button.style.display = 'inline-block'; // Show payment button
+                    } else {
+                        button.style.cursor = 'not-allowed'; // Change cursor to "not allowed"
+                        button.style.pointerEvents = 'none'; // Disable pointer events (clicks)
+                        button.style.opacity = '0.5'; // Make the button look disabled
                     }
                 }
             });
