@@ -35,6 +35,10 @@
     </script>
     
 
+        $bookingType = 'netBooking';
+        include 'calendar.php';
+
+
    
 
     

@@ -1,7 +1,8 @@
+// File: coachesList.js
+
 // Function to fetch coach data (from JSON for now)
 async function fetchCoaches() {
     try {
-        // Currently fetching from a static JSON file
         const response = await fetch('../../../../public/js/general-player/sessions/coachData.json');
         const coaches = await response.json();
         return coaches;
@@ -35,9 +36,9 @@ function renderCoaches(coaches) {
                             <p>Charges per hour:</p>
                             <p class="charging">Rs. ${coach.charges.toFixed(2)}</p>
                         </div>
-                        <div class="buttons">
-                            <button class="btn book-now">Book Now</button>
-                            <button class="btn enquire-now">Enquire Now</button>
+                        <div class="button-container">
+                            <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
+                            <div class="button-data" data-text="Enquire Now" data-variant="secondary"></div>
                         </div>
                     </div>
                 </div>
@@ -48,7 +49,14 @@ function renderCoaches(coaches) {
         `;
         container.innerHTML += card;
     });
+
+    // Call initializeButtons after a short delay to ensure DOM is updated
+    setTimeout(initializeButtons, 0);
 }
 
-// Fetch and render coaches when the page loads
-fetchCoaches().then(coaches => renderCoaches(coaches));
+// Main execution
+document.addEventListener('DOMContentLoaded', () => {
+    fetchCoaches().then(coaches => {
+        renderCoaches(coaches);
+    });
+});
