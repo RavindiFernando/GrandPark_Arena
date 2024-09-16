@@ -89,7 +89,7 @@ function showContent(tabId) {
                 localStorage.setItem('sessionDetails', JSON.stringify(sessionDetails));
     
                 // Redirect to page4.html
-                window.location.href = './page4.html';
+                window.location.href = './page4.php';
             } else {
                 console.log('No selected row');
             }

@@ -9,6 +9,6 @@ document.addEventListener("DOMContentLoaded", function() {
         event.preventDefault();
         
         // Navigate to home.html
-        window.location.href = "../../../../components/navbar/home.html";
+        window.location.href = "../../../../components/navbar/home.php";
     });
 });
