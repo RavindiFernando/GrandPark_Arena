@@ -9,14 +9,44 @@
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../public/css/components/calendar.css">
+    <link rel="stylesheet" href="../../../../public/css/general-player/events/page2/booking.css">
     <title>Booking Event Form</title>
 </head>
 <body>
 
     <script>
-        localStorage.setItem('userRole', 'Manager'); // Set the user role as GuestUser
+        localStorage.setItem('userRole', 'player'); // Set the user role as GuestUser
     </script>
     <div id="navbar-container"></div>
+    <div class="venue-select-container">
+        <div id="venue-select">
+        Indoor Ground
+</div>
+    </div>
+
+    <div class="booking-container">
+        <!-- Include the calendar component -->
+
+            <?php include '../../components/calendar.php'; ?>
+
+        <!-- Booking Details -->
+        <div class="booking-details-section">
+            <h3>Booking Details</h3>
+            <ul id="booking-details-list"></ul>
+            <div class="total-price">
+                <span>Total Price:</span>
+                <span id="total-price-value">Rs. 0.00</span>
+            </div>
+            <div class="button-container">
+                <div class="button-data" data-text="Continue" data-variant="primary"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+
 
     <div class="booking-form-container">
         <div class="booking-form">
@@ -92,6 +122,9 @@
     </div>
     <script src="../../../../public/js/general-player/events/page2/page2.js"></script>
     <script src="../../../../public/js/components/navbar.js"></script>
+    <script src="../../../../public/js/components/calendar.js"></script>
+    <script src="../../../../public/js/general-player/events/page2/booking.js"></script>
+    <script src="../../../../public/js/components/homecard.js"></script>
 
 </body>
 </html>
