@@ -1,10 +1,9 @@
 body {
     font-family: Arial, sans-serif;
-    display: flex;
+    display: list-item;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    margin: 0;
     background-color: #f4f4f4;
 }
 
@@ -12,23 +11,11 @@ body {
     background-color: white;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     width: 420px;
-    border: 2px solid #d81b60;
+    border: 2px solid #bb1010;
     overflow: hidden;
 }
 
-.venue-select-container {
-    padding: 10px;
-}
 
-#venue-select {
-    width: 100%;
-    padding: 8px;
-    border: 2px solid #d81b60;
-    border-radius: 4px;
-    font-size: 14px;
-    color: #333;
-    background-color: white;
-}
 
 .calendar-header {
     display: flex;
@@ -98,31 +85,32 @@ body {
 }
 
 .calendar-day.selected {
-    background-color: #d81b60;
+    background-color: #bb1010;
     color: white;
 }
 
 .time-slots {
-    padding: 10px;
+    padding: 15px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
+    gap: 10px;
 }
 
 .time-slot {
     padding: 8px 0;
     text-align: center;
     background-color: white;
-    border: 2px solid #d81b60;
+    border: 2px solid #bb1010;
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 .time-slot:hover {
     background-color: #f0f0f0;
 }
+
 
 .time-slot.disabled {
     color: #ccc;

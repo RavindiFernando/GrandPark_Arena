@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../../../../public/css/components//banner.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="../../../../public/css/components/calendar.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
 </head>
@@ -34,13 +36,41 @@
         document.getElementById('banner-section').appendChild(bannerElement);
     </script>
     
-
-   
-
+    <div class="venue-select-container">
+        <select id="venue-select">
+            <option value="Net A">Net A (With Bowling Machine)</option>
+            <option value="Net A">Net A</option>
+            <option value="Net B">Net B</option>
+            <option value="Net C">Net C</option>
+            <option value="Net D">Net D</option>
+        </select>
+    </div>
     
+    <!-- Container for calendar and booking details -->
+    <div class="booking-container">
+        <!-- Include the calendar component -->
 
+            <?php include '../../components/calendar.php'; ?>
+
+        <!-- Booking Details -->
+        <div class="booking-details-section">
+            <h3>Booking Details</h3>
+            <ul id="booking-details-list"></ul>
+            <div class="total-price">
+                <span>Total Price:</span>
+                <span id="total-price-value">Rs. 0.00</span>
+            </div>
+            <div class="button-container">
+                <div class="button-data" data-text="Continue" data-variant="primary"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="../../../../public/js/components/buttons.js"></script>
+    <script src="../../../../public/js/components/calendar.js"></script>
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/components/homecard.js"></script>
+    <script src="../../../../public/js/general-player/sessions/netBooking.js"></script> <!-- Net Booking specific logic -->
 </body>
 
 </html>

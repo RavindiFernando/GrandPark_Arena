@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+
+
+}
+
+.booking-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tab-header {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background-color: #878383;
+    border-radius: 10px 10px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.tab-button.active {
+    background-color: red;
+}
+
+.filter-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.filter-dropdown {
+    display: flex;
+    align-items: center;
+}
+
+#date-filter,
+#type-filter {
+    padding: 7px;
+    font-size: 12px;
+    border-radius: 5px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    width: 130px;
+}
+
+.clear-all {
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 13px;
+    padding: 0;
+}
+
+.booking-table {
+    width: 100%;
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    background-color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+}
+
+.table-cell {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    color: #333;
+    padding: 5px 0;
+}
+
+.table-cell.head {
+    font-weight: bold;
+    color: #333;
+}
+
+.table-cell.date, 
+.table-cell.type,
+.table-cell.venue,
+.table-cell.coach,
+.table-cell.status,
+.table-cell.payment {
+    flex: 1;
+}
+
+.table-cell.actions {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.name {
+    flex: 2;
+}
+
+@media (max-width: 768px) {
+    .tab-header {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    #date-filter,
+    #type-filter {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
