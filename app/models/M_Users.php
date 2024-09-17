@@ -21,17 +21,22 @@
 
     // Login the user
     public function login($email, $password) {
+        // Query the user by email
         $this->db->query('SELECT * FROM Users WHERE email = :email');
         $this->db->bind(':email', $email);
-
+    
+        // Fetch the single row for the user
         $row = $this->db->single();
-
-        if(password_verify($password, $row->password)) {
+    
+        // Check if the plain text password matches the one in the database
+        if($row && $password === $row->password) {
+            // Password matches, return the user object
             return $row;
-        }
-        else {
+        } else {
+            // Password does not match
             return false;
         }
-    } 
+    }
+    
 }
 ?>

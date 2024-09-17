@@ -1,18 +1,18 @@
 <html>
     <head>
-        <title><?php echo SITENAME;?></title>
+        <title>hello</title>
     </head>
     <body>
     <div class="form-contaier">
         <div class="form-header">
             <center><h1>User Login</h1></center>
-                <p><b>Please fill the correct credentials to login .< /b></p>
+                <p><b>Please fill the correct credentials to login .</b></p>
         </div>
         <form action="" method="POST">
             <!-- email -->
             <div class="form-input-title">Email</div>
-            <input type="text" name="email" id="email" class="email" value="<?php echo $data['email']; ?>">
-            <span class="form-invalid">value="<?php echo $data['email_err']; ?>"</span>
+            <input type="text" name="email" id="email" class="email" <?php echo $data['email']; ?>>
+            <span class="form-invalid"><?php echo $data['email_err']; ?></span>
 
             <!-- password -->
             <div class="form-input-title">Password</div>
@@ -25,3 +25,4 @@
     </div>
     </body>
 </html> 
+
