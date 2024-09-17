@@ -43,7 +43,8 @@ body {
     display: flex;
     align-items: center;
     padding: 100px;
-    background-color: white;
+    background-color: black;
+
     
 }
 
@@ -61,7 +62,7 @@ body {
 .booking-arena p {
     font-size: 1rem;
     line-height: 1.6;
-    color: #333;
+    color:white;
     margin-bottom: 20px;
 }
 
@@ -82,11 +83,12 @@ body {
 .booking-arena .image {
     flex: 1;
     text-align: center;
+    opacity: 0.5; 
 }
 
 .booking-arena .image img {
     width: 100%;
-    max-width: 500px;
+    max-width: 660px;
     height: auto;
     border-radius: 10px;
 }
