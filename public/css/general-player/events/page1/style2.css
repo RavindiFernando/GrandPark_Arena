@@ -1,0 +1,42 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensure the body height is 100% of the viewport height */
+    
+}
+
+.content {
+    flex-grow: 1; /* Make the content take up the remaining space */
+    padding: 20px;
+    text-align: center;
+}
+
+.slider {
+    width: 100vw; /* Full screen width */
+    height: 0%; /* Set the slider height to 20% of the screen height */
+     /* Fix it to the bottom of the viewport */
+    bottom: 0; /* Align to the bottom */
+    left: 0;
+    z-index: 10; /* Ensure it's above other content if necessary */
+    overflow: hidden; /* Hide any overflow */
+}
+
+
+
+.slide {
+    width: 100vw; /* Each slide takes the full width of the screen */
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%; /* Make the image take the full width of the slide */
+    height: 100%;
+    object-fit: cover; /* Cover the entire area without stretching */
+}
+
+

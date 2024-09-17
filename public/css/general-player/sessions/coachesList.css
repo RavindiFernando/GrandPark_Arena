@@ -10,7 +10,7 @@ body {
 .header-background {
     position: relative;
     width: 100%;
-    height: 480px;
+    height: 460px;
     background-color: black;
     overflow: hidden;
 }
@@ -46,43 +46,57 @@ body {
     margin-top: 60px;
 }
 
-/* Container for Coach Cards */
 .coaches-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     padding: 20px;
     gap: 20px;
+    align-items: stretch; /* Makes sure all cards have the same height */
 }
 
 /* Coach Card */
 .card {
-    max-width: 700px;
+    width: 600px;
+    height: 465px;
     background-color: #333;
     color: #fff;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     overflow: hidden;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
 }
+
 
 /* Card Header */
 .card-header {
     background-color: black;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    height: 35px;
     color: #ffffff;
     font-size: 1rem;
     font-weight: bold;
     text-align: left;
-    padding: 10px;
-    width: 100%;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
-    border-radius: 5px;
-    margin-bottom: 10px;
+    padding: 15px 20px 10px 25px; /* Adjust padding to position text */
+    line-height: 0; /* Ensures proper line height */
 }
 
 /* Card Body */
 .card-body {
     display: flex;
-    padding: 20px;
+    padding: 30px;
+    flex-grow: 1 /* Ensures the body takes up available space */
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-start; /* Align buttons to the left */
+    gap: 120px; /* Add a gap between buttons */
+    margin-top: 10px; /* Optional: Add some space above the button container */
 }
 
 /* Image Section */
@@ -92,21 +106,22 @@ body {
 }
 
 .image-section img {
-    border-radius: 10%;
-    width: 100%;
-    max-width: 150px;
+    width: 180px;
+    height: 200px;
+    object-fit: cover;
 }
 
 .image-section p {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     margin-top: 10px;
+    margin-bottom: 10px;
     color: #ccc;
 }
 
 /* Details Section */
 .details-section {
     flex: 2;
-    padding-left: 20px;
+    padding-left: 40px;
 }
 
 .details-section h3 {
@@ -123,7 +138,6 @@ body {
 
 .details-section ul {
     list-style-type: none;
-    padding: 0;
 }
 
 .details-section ul li {
@@ -137,43 +151,12 @@ body {
 .charges {
     display: flex;
     justify-content: space-between;
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
 .charges .charging {
     font-weight: bold;
-    color: #e50000;
-}
-
-/* Buttons */
-.buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-}
-
-.buttons .btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 15px;
-    background-color: white;
-    color: #e50000;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    font-size: 0.9rem;
-}
-
-.buttons .btn:hover {
-    background-color: #ff4c4c;
-}
-
-.btn.enquire-now {
-    background-color: #dcd8d2;
-    color: white;
-}
-
-.btn.enquire-now:hover {
-    background-color: #a09e9c;
+    color: #ffffff;
 }
 
 /* Footer Link */
@@ -182,12 +165,14 @@ body {
     text-align: left;
     padding: 10px;
     font-size: 0.9rem;
+    margin-top: auto; /* Pushes the footer to the bottom */
 }
 
 .card-footer a {
     color: white;
     text-decoration: none;
     font-weight: bold;
+    margin-left: 20px;
 }
 
 .card-footer a:hover {

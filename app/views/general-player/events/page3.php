@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheduled Sessions</title>
+    <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
+    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/page3.css">
+</head>
+<body>
+
+
+<script>
+    localStorage.setItem('userRole', 'Manager'); // Set the user role as GuestUser
+</script>
+
+    <div id="navbar-container"></div>
+    <h2>Scheduled Sessions</h2>
+
+    <div class="tournament-container">
+        <div class="tab-header">
+            <button class="tab-button active" id="upcoming-button">Upcoming</button>
+            <button class="tab-button" id="completed-button">Completed</button>
+        </div>
+        <div class="header">
+            <div class="category-filter">
+                <select name="category" id="category">
+                    <option value="" disabled selected>Date</option>
+                    <!-- Add more options as needed -->
+                </select>
+                <button class="clear-all">Clear All</button>
+            </div>
+        </div>
+        
+        <div class="tournament-table" id="upcoming-section">
+            <div class="table-row1">
+                <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
+                <div class="table-cell head">Type</div>
+                <div class="table-cell head">Venue</div>
+                <div class="table-cell head">Status</div>
+                <div class="table-cell head">Pay Status</div>
+                <div class="table-cell head">Payment</div>
+                <div class="table-cell head">Action</div>
+            </div>
+            
+            <div class="table-row">
+                <div class="table-cell head1 date">26 Jul 2024 </div>
+                <div class="table-cell head1 time"> 15:00-16:00</div>
+                <div class="table-cell head1 type">Singing Event</div>
+                <div class="table-cell head2 venue">Indoor Ground</div>
+                <div class="table-cell head2 status" >pending</div>
+                <div class="table-cell head2 payment">Pending</div>
+                <div class="table-cell head2 pay">Rs. 15000</div>
+                <div class="button-container">
+                    <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                    <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div>-->
+                    <button class="cancel-button">Cancel</button>
+                    
+                </div>
+            </div>
+
+            <!-- Additional rows from your previous table -->
+            <div class="table-row">
+                <div class="table-cell head1 date">29 Jul 2024  </div>
+                <div class="table-cell head1 time">10:00-11:00</div>
+                <div class="table-cell head1 type">Dancing Event</div>
+                <div class="table-cell head2 venue">Main Hall</div>
+                <div class="table-cell head2 status">Confirmed</div>
+                <div class="table-cell head2 payment ">Paid</div>
+                <div class="table-cell head2 pay">Rs. 20000</div>
+                <div class="button-container">
+                    <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                     <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div> -->
+                    <button class="cancel-button">Cancel</button>
+                    
+                </div>
+            </div>
+
+            <div class="table-row">
+                <div class="table-cell head1 date">30 Jul 2024 </div> 
+                <div class="table-cell head1 time"> 12:00-13:00</div>
+                <div class="table-cell head1 type">Cooking Class</div>
+                <div class="table-cell head2 venue">Outdoor Kitchen</div>
+                <div class="table-cell head2 status">Confirmed</div>
+                <div class="table-cell head2 payment">Pending</div>
+                <div class="table-cell head2 pay">Rs. 25000</div>
+                <div class="button-container">
+                    <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                    <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div>-->
+                    <button class="cancel-button">Cancel</button>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="tournament-table" id="completed-section" style="display:none;">
+            <!-- Completed section content -->
+             
+            <div class="table-row3">
+                <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
+                <div class="table-cell head">Type</div>
+                <div class="table-cell head">Venue</div>
+                <div class="table-cell head">Status</div>
+                <div class="table-cell head">Pay status</div>
+                <div class="table-cell head">Payment</div>
+                <!--<div class="table-cell head">Action</div>-->
+            </div>
+            
+            <div class="table-row4">
+                <div class="table-cell head1 date">26 Jul 2024</div>
+                <div class="table-cell head1 time">15:00-16:00</div>
+                <div class="table-cell head1">Singing Event</div>
+                <div class="table-cell head2">Indoor Ground</div>
+                <div class="table-cell head2 status">Confirmed</div>
+                <div class="table-cell head2 payment">Pending</div>
+                <div class="table-cell head2 pay">Rs. 12500</div>
+                
+                <div class="button-container">
+                    <!--
+                    <div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>
+                    <button class="button-primary1">Payment</button>
+                    <div class="button-data" data-text="Cancel" data-variant="secondary"></div>
+                    <button class="cancel-button">Cancel</button>
+                    -->
+                </div>
+        
+            </div>
+        
+            <!-- Additional rows from your previous table -->
+            <div class="table-row4">
+                <div class="table-cell head1 date">29 Jul 2024 </div>
+                <div class="table-cell head1 time"> 10:00-11:00</div>
+                <div class="table-cell head1">Dancing Event</div>
+                <div class="table-cell head2">Main Hall</div>
+                <div class="table-cell head2 status">Confirmed</div>
+                <div class="table-cell head2 payment">Paid</div>
+                <div class="table-cell head2 pay">Rs. 15000</div>
+                
+                <div class="button-container">
+                    <!--
+                    <div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>
+                    <button class="button-primary1">Payment</button>
+                    <div class="button-data cancel-button" data-text="Cancel" data-variant="secondary"></div> 
+                    <button class="cancel-button">Cancel</button>
+
+                -->
+                </div>
+            </div>
+        
+
+        </div>
+        </div>
+    </div>
+
+    <!-- Popup message -->
+    <div id="popup" class="popup-overlay">
+        <div class="popup-message">
+            <div class="container">
+                <div class="request-sent">
+                    <div class="success-message">
+                        <span class="icon">&#10004;</span>
+                        <span class="text">Request Sent!</span>
+                    </div>
+                    <p class="info-text">Your request for Event has been sent successfully. <br>We will notify you once the manager confirms availability.</p>
+                </div>
+        
+                <div class="event-details">
+                    <div class="detail-item">
+                        <span class="day"></span>
+                        <span class="month-year"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="icon"><img src="../../../../public/images/location.png"></span>
+                        <span class="location"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="price"></span>
+                    </div>
+
+                </div>
+        
+                
+                <div class="button-container">
+                    <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
+                    <button class="paying " >payment process</button>
+                    <button class="close-btn" onclick="closePopup(event)">Close</button>
+
+                   
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../../../../public/js/components/buttons.js"></script>
+    <script src="../../../../public/js/general-player/events/page3/page3.js"></script>
+    <script src="../../../../public/js/components/navbar.js"></script>
+</body>
+</html>
+

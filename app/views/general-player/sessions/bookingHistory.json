@@ -1,0 +1,54 @@
+{
+    "upcoming": [
+        {
+            "date": "2024-09-20",
+            "type": "Training",
+            "venue": "Grand Park Arena",
+            "coach": "John Doe",
+            "status": "Scheduled",
+            "payment": "$200"
+        },
+        {
+            "date": "2024-09-25",
+            "type": "Tournament",
+            "venue": "Downtown Stadium",
+            "coach": "Jane Smith",
+            "status": "Pending",
+            "payment": "$500"
+        },
+        {
+            "date": "2024-10-01",
+            "type": "Workshop",
+            "venue": "City Hall",
+            "coach": "Emily Johnson",
+            "status": "Scheduled",
+            "payment": "$150"
+        }
+    ],
+    "completed": [
+        {
+            "date": "2024-08-15",
+            "type": "Friendly Match",
+            "venue": "Grand Park Arena",
+            "coach": "Michael Brown",
+            "status": "Completed",
+            "payment": "$300"
+        },
+        {
+            "date": "2024-07-30",
+            "type": "Training",
+            "venue": "Neighborhood Gym",
+            "coach": "Lisa White",
+            "status": "Completed",
+            "payment": "$100"
+        },
+        {
+            "date": "2024-07-10",
+            "type": "Tournament",
+            "venue": "Central Park",
+            "coach": "Tom Clark",
+            "status": "Completed",
+            "payment": "$400"
+        }
+    ]
+}

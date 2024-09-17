@@ -1,0 +1,92 @@
+[
+  {
+      "sessionID": "NB001",
+      "date": "2024-09-18",
+      "timeSlots": "08:00 - 09:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB002",
+      "date": "2024-09-18",
+      "timeSlots": "09:00 - 10:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB003",
+      "date": "2024-09-18",
+      "timeSlots": "10:00 - 11:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB004",
+      "date": "2024-09-18",
+      "timeSlots": "11:00 - 12:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB005",
+      "date": "2024-09-18",
+      "timeSlots": "12:00 - 13:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB006",
+      "date": "2024-09-18",
+      "timeSlots": "13:00 - 14:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB007",
+      "date": "2024-09-18",
+      "timeSlots": "14:00 - 15:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB008",
+      "date": "2024-09-18",
+      "timeSlots": "15:00 - 16:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB009",
+      "date": "2024-09-18",
+      "timeSlots": "16:00 - 17:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB010",
+      "date": "2024-09-18",
+      "timeSlots": "18:00 - 19:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "NB011",
+      "date": "2024-09-18",
+      "timeSlots": "19:00 - 20:00",
+      "venue": "Net A"
+  },
+  {
+      "sessionID": "PC001",
+      "date": "2024-09-19",
+      "timeSlots": "09:00 - 10:00",
+      "venue": "Net C"
+  },
+  {
+      "sessionID": "AC001",
+      "date": "2024-09-20",
+      "timeSlots": "08:00 - 09:00",
+      "venue": "Net D"
+  },
+  {
+      "sessionID": "EV001",
+      "date": "2024-09-21",
+      "timeSlots": "09:00 - 11:00",
+      "venue": "Outdoor Area"
+  },
+  {
+      "sessionID": "OT001",
+      "date": "2024-09-22",
+      "timeSlots": "08:00 - 11:00",
+      "venue": "Net A"
+  }
+]
