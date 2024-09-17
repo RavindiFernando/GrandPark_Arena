@@ -1,3 +1,4 @@
+@media screen  {
 body {
     margin: 0;
     padding: 0;
@@ -43,4 +44,4 @@ body {
     object-fit: cover; /* Cover the entire area without stretching */
 }
 
-
+}
