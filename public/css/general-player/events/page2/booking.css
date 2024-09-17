@@ -1,5 +1,6 @@
 /* netBooking.css */
 /* Container for calendar and booking details */
+@media screen  {
 .booking-container {
     display: flex;
     justify-content: space-between;
@@ -92,4 +93,5 @@
 #button-container:disabled {
     background-color: #ccc;
     cursor: not-allowed;
+}
 }
