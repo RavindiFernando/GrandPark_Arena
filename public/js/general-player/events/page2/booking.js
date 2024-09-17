@@ -18,7 +18,7 @@ const allTimeSlots = [
 // Fetching net booking data
 async function fetchNetBookingData() {
     try {
-        const response = await fetch('../../../../app/views/general-player/sessions/schedule.json'); // Update with your actual endpoint
+        const response = await fetch('../../../../app/views/general-player/events/schedule.json'); // Update with your actual endpoint
         if (!response.ok) throw new Error('Failed to fetch data');
         const data = await response.json();
         // Return data directly, we will filter in the update functions
