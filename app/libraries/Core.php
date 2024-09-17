@@ -4,8 +4,51 @@
         protected $currentController = 'Pages';
         protected $currentMethod = 'index';
         protected $param = [];
-        
         public function __construct() {
+            // Get the URL from the request
+            $url = $this->getURL();
+        
+            // Check if the URL array has at least one element
+            if (!empty($url) && file_exists('../app/controllers/'.ucwords($url[0]).'.php')) {
+                // If the controller exists, then load it
+                $this->currentController = ucwords($url[0]);
+        
+                // Unset the controller in the URL
+                unset($url[0]);
+        
+                // Call the controller
+                require_once '../app/controllers/'.$this->currentController.'.php';
+        
+                // Instantiate the controller
+                $this->currentController = new $this->currentController;
+        
+                // Check whether the method exists in the controller or not
+                if (isset($url[1])) {
+                    if (method_exists($this->currentController, $url[1])) {
+                        $this->currentMethod = $url[1];
+                        unset($url[1]);
+                    }
+                }
+        
+                // Get parameter list
+                $this->param = $url ? array_values($url) : [];
+        
+                // Call method and pass the parameter list
+                call_user_func_array([$this->currentController, $this->currentMethod], $this->param);
+            } else {
+                // Handle the case where the controller does not exist
+                // You might want to load a default controller or show a 404 error
+                // For example:
+                require_once '../app/controllers/Pages.php';
+                $this->currentController = new Pages;
+                $this->currentMethod = 'index';
+                $this->param = [];
+                call_user_func_array([$this->currentController, $this->currentMethod], $this->param);
+            }
+        }
+        
+        
+        /* public function __construct() {
             //print_r($this->getURL());
 
             $url = $this->getURL();
@@ -33,13 +76,13 @@
                 }
 
                 // Get parameter list
-                $this->params = $url ? array_values($url) : [];
+                $this->param= $url ? array_values($url) : [];
 
                 // Call method and pass the parameter list
-                call_user_func_array([$this->currentController, $this->currentMethod], $this->params);
+                call_user_func_array([$this->currentController, $this->currentMethod], $this->param);
             }
-        }
-        public function getURL() {
+        } */
+       /*  public function getURL() {
             if(isset($_GET['url'])) {
                 $url = rtrim($_GET['url'],'/');
                 $url = filter_var($url, FILTER_SANITIZE_URL);
@@ -48,6 +91,18 @@
                 return $url;
             }
 
+        } */
+        public function getURL() {
+            if (isset($_GET['url'])) {
+                $url = rtrim($_GET['url'], '/');
+                $url = filter_var($url, FILTER_SANITIZE_URL);
+                $url = explode('/', $url);
+        
+                return $url;
+            } else {
+                return []; // Return an empty array if 'url' is not set
+            }
         }
+        
     }
 ?>

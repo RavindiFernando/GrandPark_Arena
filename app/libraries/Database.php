@@ -50,14 +50,8 @@
          }
          //execute the prepared statement. result can be single record or multiple record
          public function execute() {
-            if ($this->statement->execute()) {
-                return true;
-            } else {
-                print_r($this->statement->errorInfo()); // Print SQL error information
-                return false;
-            }
-        }
-        
+            return $this->statement->execute();
+         }
 
          //get multiple record as the result
          public function resultSet() {
