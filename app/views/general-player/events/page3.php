@@ -91,6 +91,7 @@
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>
                 <div class="table-cell head2 pay">Rs. 25000</div>
+               
                 <div class="button-container" >
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
                     <button class="button-primary1" onclick="showPopup(event)">Payment</button>
@@ -99,6 +100,7 @@
                     <!--<button class="cancel-button">Cancel</button>-->
                     
                 </div> 
+                
  
             </div>
         </div>
