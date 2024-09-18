@@ -1,4 +1,4 @@
-<html>
+ <html>
     <head>
         <title>hello</title>
     </head>
@@ -9,12 +9,12 @@
                 <p><b>Please fill the correct credentials to login .</b></p>
         </div>
         <form action="" method="POST">
-            <!-- email -->
+           
             <div class="form-input-title">Email</div>
             <input type="text" name="email" id="email" class="email" <?php echo $data['email']; ?>>
             <span class="form-invalid"><?php echo $data['email_err']; ?></span>
 
-            <!-- password -->
+           
             <div class="form-input-title">Password</div>
             <input type="password" name="password" id="password" class="password" value="<?php echo $data['password' ]; ?>">
             <span class="form-invalid"><?php echo $data['password_err']; ?></span>
@@ -25,4 +25,3 @@
     </div>
     </body>
 </html> 
-
