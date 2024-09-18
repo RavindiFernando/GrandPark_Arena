@@ -317,7 +317,30 @@ font-weight: 600;
 cursor: pointer;
 box-shadow: 1px 1px 1px #000000;
 transition: background-color 0.3s, box-shadow 0.3s;
+margin-left: 0;
 }
+
+.button-container {
+    display: flex; /* Use flexbox for horizontal layout */
+    align-items: center; /* Vertically align the items */
+     /* Set the gap between the buttons */
+}
+
+
+
+#button-container1 {
+    padding-right: 30%;
+    gap: 50px;
+    /* Remove margin-left to prevent extra spacing */
+}
+
+
+
+
+
+
+
+
 
 .button-primary1:hover {
 background-color: #000000;

@@ -154,3 +154,8 @@ th, td {
 .tab-content.active-content {
     display: block;
 }
+
+#button-container1{
+    padding-right: 30%;
+    margin-left: 10px;
+}
