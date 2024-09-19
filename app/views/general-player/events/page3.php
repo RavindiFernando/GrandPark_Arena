@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/page3.css">
+    <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/popup2.css">
 </head>
 <body>
 
@@ -60,7 +61,7 @@
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
                     <button class="button-primary1" onclick="showPopup(event)">Payment</button>
                     <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div>-->
-                    <button class="cancel-button">Cancel</button>
+                    <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
                     
                 </div>
             </div>
@@ -78,7 +79,7 @@
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
                     <button class="button-primary1" onclick="showPopup(event)">Payment</button>
                      <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div> -->
-                    <button class="cancel-button">Cancel</button>
+                     <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
                     
                 </div>
             </div>
@@ -95,9 +96,9 @@
                 <div class="button-container" >
                     <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
                     <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                    <div class="button-data" id="cancel1" data-text="Cancel" data-variant="secondary"></div>
+                   <!-- <div class="button-data" id="cancel1" data-text="Cancel" data-variant="secondary"></div>-->
                     
-                    <!--<button class="cancel-button">Cancel</button>-->
+                   <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
                     
                 </div> 
                 
@@ -122,8 +123,8 @@
             <div class="table-row4">
                 <div class="table-cell head1 date">26 Jul 2024</div>
                 <div class="table-cell head1 time">15:00-16:00</div>
-                <div class="table-cell head1">Singing Event</div>
-                <div class="table-cell head2">Indoor Ground</div>
+                <div class="table-cell head1 type">Singing Event</div>
+                <div class="table-cell head2 venue">Indoor Ground</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>
                 <div class="table-cell head2 pay">Rs. 12500</div>
@@ -143,8 +144,8 @@
             <div class="table-row4">
                 <div class="table-cell head1 date">29 Jul 2024 </div>
                 <div class="table-cell head1 time"> 10:00-11:00</div>
-                <div class="table-cell head1">Dancing Event</div>
-                <div class="table-cell head2">Main Hall</div>
+                <div class="table-cell head1 type">Dancing Event</div>
+                <div class="table-cell head2 venue">Main Hall</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Paid</div>
                 <div class="table-cell head2 pay">Rs. 15000</div>
@@ -205,6 +206,63 @@
             </div>
         </div>
     </div>
+
+
+    <!--second popup message-->
+
+    <div class="popup-overlay" id="popupOverlay">
+  <div class="popup-container">
+    <div class="event-details">
+      <div class="event-row">
+        <span class="label">Event Name</span>
+        <span class="typing"></span>
+      </div>
+      <br><br><br>
+      <div class="event-row">
+        <span class="label">Booking Date</span>
+        <span class="dating"></span>
+      </div>
+      <br>
+      <div class="event-row">
+        <span class="label">Event Date</span>
+        <span class="price"></span>
+      </div>
+    </div>
+
+    <div class="booking-details">
+      <h3>BOOKING DETAILS</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking Venue</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="location"></td>
+            <td class="timing"></td>
+            <td class="staying"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="button-container" >
+                <div class="button-data" data-text="Cancel Request" data-variant="alt"> </div>
+            </div>
+   <!-- 
+
+    <button class="close-btn1" id="closePopup">Close</button>
+  </div>-->
+  <div class="button-container" id="closePopup">
+                <div class="button-data" data-text="Cancel" data-variant="secondary"> </div>
+            </div>   
+</div>
+
+
+ <!--background color of popup-overlay  is affect to the black color of the backgrounf of popup message-->
     
     <script src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/general-player/events/page3/page3.js"></script>

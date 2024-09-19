@@ -21,6 +21,7 @@ function showContent(tabId) {
 }
 
 //only for testing purpose
+/*
 document.addEventListener("DOMContentLoaded", function() {
     const cancelButton = document.querySelector(".button-data[data-text='Cancel']");
     cancelButton.addEventListener("click", function(event) {
@@ -28,8 +29,9 @@ document.addEventListener("DOMContentLoaded", function() {
       window.location.href = "../../../../../app/views/general-player/events/page2.php";
     });
   });
+*/
 
-
+  
 
 
 
@@ -172,3 +174,72 @@ document.addEventListener("DOMContentLoaded", function() {
             updatePaymentButtons();
         });
     
+
+        function showPopup1(event) {
+            // Display the popup
+            const popup = document.getElementById("popupOverlay");
+            popup.style.display = "flex"; 
+        
+            const row = event.target.closest('.table-row'); 
+        
+            if (row) {
+                const date = row.querySelector('.head1.date').textContent;
+                const venue = row.querySelector('.venue').textContent;
+                const price = row.querySelector('.pay').textContent;
+                const type1 = row.querySelector('.type').textContent;
+                const time1 = row.querySelector('.time').textContent;
+                const status1 = row.querySelector('.status').textContent;
+               
+                console.log(`${date}`);
+                console.log(`${venue}`);
+                console.log(`${price}`);
+                console.log(`${type1}`);
+                
+                
+                // Use more specific query selectors to avoid conflicts
+                const popupContainer = popup.querySelector('.popup-container');
+                //const dayElement = popupContainer.querySelector('.day');
+                const locationElement = popupContainer.querySelector('.location');
+                const priceElement = popupContainer.querySelector('.price');
+                const typeElement = popupContainer.querySelector('.typing');
+                const dateElement = popupContainer.querySelector('.dating');
+                const timeElement = popupContainer.querySelector('.timing');
+                const statusElement = popupContainer.querySelector('.staying');
+
+               
+
+                //console.log(`${dayElement}`);
+                console.log(`${locationElement}`);
+                console.log(`${priceElement }`);
+                console.log(`${typeElement}`);
+                // Ensure the elements are found before updating
+                if (locationElement && priceElement && typeElement && dateElement && timeElement && statusElement) {
+                    //dayElement.textContent = date;
+                    locationElement.textContent = venue;
+                    priceElement.textContent = price;
+                    typeElement.textContent=type1;
+                    dateElement.textContent=date;
+                    timeElement.textContent=time1;
+                    statusElement.textContent=status1;
+        
+                    console.log("Popup updated successfully!");
+                } else {
+                    console.error("Popup elements not found.");
+                }
+            } else {
+                console.error("Row not found.");
+            }
+        }
+        
+        
+        // Event listener to open popup
+        document.getElementById('openPopup').addEventListener('click', function () {
+            document.getElementById('popupOverlay').style.display = 'flex';
+        });
+        
+        // Event listener to close popup
+        document.getElementById('closePopup').addEventListener('click', function () {
+            document.getElementById('popupOverlay').style.display = 'none';
+        });
+        
+        
