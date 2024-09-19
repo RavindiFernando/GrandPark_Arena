@@ -180,6 +180,9 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
     gap:120px;
+   
+    
+
 }
 .table-row1 {
     display: flex;
@@ -190,7 +193,8 @@ body {
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
-   
+    gap: 50px;
+    
 }
 
 .table-row2 {
@@ -354,7 +358,7 @@ visibility: hidden; /* Keeps space but hides the button */
 }
 
 @media screen and (max-width: 768px) {
-.table-row, .table-row1 {
+.table-row, .table-row1,.table-row2,.table-row3 {
 flex-direction: column;
 align-items: flex-start;
 }
@@ -478,4 +482,143 @@ margin-bottom: 10px;
             text-align: center;
             padding-left: -20px;
         }
-    
+    #upcoming-section{
+        
+        table-layout: fixed;
+        gap:5%;
+    }
+
+
+
+
+
+    /* The Modal (background) */
+.cancelationModal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal Content */
+.cancelationContainer {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+    width: 400px;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.cancelTitle {
+    color: red;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.cancelSubtitle {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.sessionDetails {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.sessionDate, .sessionTime, .sessionVenue, .sessionInstructor {
+    flex: 1;
+    font-weight: 600;
+}
+
+.cancelPolicy {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.paymentInfo {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.amountPaid, .refundableAmount {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.amountValue {
+    font-weight: bold;
+}
+
+.reasonLabel {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.cancelReasonInput {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    font-size: 14px;
+    resize: none;
+}
+
+.policyDetails {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.cancelButtons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.backButton {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.backButton:hover {
+    background-color: #444;
+}
+
+.confirmCancelButton {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.confirmCancelButton:hover {
+    background-color: #b30000;
+}

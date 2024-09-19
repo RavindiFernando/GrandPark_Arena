@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
         // Function to show or hide the popup for payment
         function showPopup(event) {
-            currentSelectedRow = event.target.closest('.table-row');
+            currentSelectedRow = event.target.closest('.table-row2');
     
             if (currentSelectedRow) {
                 const date = currentSelectedRow.querySelector('.head1.date').textContent.trim();
@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
         // Function to update the visibility of payment buttons based on session status and payment status
         function updatePaymentButtons() {
-            const rows = document.querySelectorAll('.table-row');
+            const rows = document.querySelectorAll('.table-row2');
             rows.forEach(row => {
                 const statusCell = row.querySelector('.status'); // Select the status cell
                 const paymentButton = row.querySelector('.button-primary1'); // Ensure this is the correct selector
@@ -180,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex"; 
         
-            const row = event.target.closest('.table-row'); 
+            const row = event.target.closest('.table-row2'); 
         
             if (row) {
                 const date = row.querySelector('.head1.date').textContent;
@@ -243,3 +243,36 @@ document.addEventListener("DOMContentLoaded", function() {
         });
         
         
+
+
+
+
+        
+// Function to open the modal
+function openModal() {
+
+    document.getElementById('clicking').addEventListener('click', function () {
+        document.getElementById('cancelModal').style.display = 'flex';
+    });
+    document.getElementById('cancelModal').style.display = 'flex';
+    console.log("Modal is open");
+}
+
+// Function to close the modal
+function closeModal() {
+    document.getElementById('cancelModal').style.display = 'none';
+    console.log("Modal is closed");
+}
+
+// Event listener for closing the modal when clicking outside the content
+window.onclick = function(event) {
+    const modal = document.getElementById('clicking');
+    if (event.target == modal) {
+        closeModal();
+    }
+}
+
+
+    // You can add an event listener to close the modal when clicking outside the container
+ 
+

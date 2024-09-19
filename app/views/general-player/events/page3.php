@@ -49,7 +49,7 @@
                 <div class="table-cell head">Action</div>
             </div>
             
-            <div class="table-row">
+            <div class="table-row2">
                 <div class="table-cell head1 date">26 Jul 2024 </div>
                 <div class="table-cell head1 time"> 15:00-16:00</div>
                 <div class="table-cell head1 type">Singing Event</div>
@@ -67,7 +67,7 @@
             </div>
 
             <!-- Additional rows from your previous table -->
-            <div class="table-row">
+            <div class="table-row2">
                 <div class="table-cell head1 date">29 Jul 2024  </div>
                 <div class="table-cell head1 time">10:00-11:00</div>
                 <div class="table-cell head1 type">Dancing Event</div>
@@ -84,7 +84,7 @@
                 </div>
             </div>
 
-            <div class="table-row">
+            <div class="table-row2">
                 <div class="table-cell head1 date">30 Jul 2024 </div> 
                 <div class="table-cell head1 time"> 12:00-13:00</div>
                 <div class="table-cell head1 type">Cooking Class</div>
@@ -102,9 +102,10 @@
                     
                 </div> 
                 
- 
+                
             </div>
         </div>
+        
 
         <div class="tournament-table" id="completed-section" style="display:none;">
             <!-- Completed section content -->
@@ -160,11 +161,12 @@
                 -->
                 </div>
             </div>
-        
+            
 
         </div>
         </div>
     </div>
+    
 
     <!-- Popup message -->
     <div id="popup" class="popup-overlay">
@@ -249,7 +251,7 @@
       </table>
     </div>
 
-    <div class="button-container" >
+    <div class="button-container" id="clicking">
                 <div class="button-data" data-text="Cancel Request" data-variant="alt"> </div>
             </div>
    <!-- 
@@ -261,9 +263,52 @@
             </div>   
 </div>
 
-
  <!--background color of popup-overlay  is affect to the black color of the backgrounf of popup message-->
     
+
+
+<!--3rd popup message-->
+<!--
+<div class="cancelationModal"  >
+    <div class="cancelationContainer">
+        <h2 class="cancelTitle">Confirm Cancellation!</h2>
+        <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
+
+        <div class="sessionDetails">
+            <div class="sessionDate">Sunday <br> 11 Aug 24</div>
+            <div class="sessionTime">10:00 - 11:00</div>
+            <div class="sessionVenue">Net A</div>
+            <div class="sessionInstructor">Vajira Sampath</div>
+        </div>
+
+        <p class="cancelPolicy">
+            Once cancelled, this time slot will be made available to others. Depending on our cancellation policy, charges may apply.
+        </p>
+
+        <div class="paymentInfo">
+            <div class="amountPaid">Amount Paid: <span class="amountValue">Rs. 3000.00</span></div>
+            <div class="refundableAmount">Refundable Amount: <span class="amountValue">Rs. 3000.00</span></div>
+        </div>
+
+        <label for="cancelReason" class="reasonLabel">Please let us know why you're cancelling?</label>
+        <textarea id="cancelReason" class="cancelReasonInput" rows="2"></textarea>
+
+        <p class="policyDetails">
+            <small>* Cancellations made at least 2 days in advance will be fully refunded. If cancelled less than 2 days before the session, a 30% fee will apply.</small>
+        </p>
+
+        <div class="cancelButtons">
+            <button class="backButton" onclick="closeModal()">Back</button>
+            <button class="confirmCancelButton">Cancel</button>
+        </div>
+    </div>
+</div>
+-->
+
+
+
+
+
     <script src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/general-player/events/page3/page3.js"></script>
     <script src="../../../../public/js/components/navbar.js"></script>
