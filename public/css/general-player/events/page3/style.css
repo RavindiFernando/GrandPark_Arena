@@ -155,11 +155,12 @@ th, td {
     display: block;
 }
 
-.payment.pending {
-    color: red;
-  }
-  
-  .payment.paid {
-    color: green;
-  }
-  
+
+
+
+
+
+
+
+
+/* Fullscreen overlay */
