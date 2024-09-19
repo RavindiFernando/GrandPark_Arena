@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>upcomingTournament page</title>
+    <title>Upcoming Tournament Page</title>
     <link rel="stylesheet" href="../../../../public/css/guest/tournaments/upcomingTournament.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -37,6 +37,7 @@
                 <div class="table-cell head">Tournament name</div>
                 <div class="table-cell head">Category</div>
                 <div class="table-cell head">No of Teams</div>
+                <div class="table-cell head"></div> <!-- Empty cell for the Register button -->
             </div>
         </div>
         <div class="tournament-table" id="completed-section" style="display:none;">
@@ -76,6 +77,7 @@
                         <div class="table-cell head">Tournament name</div>
                         <div class="table-cell head">Category</div>
                         <div class="table-cell head">No of Teams</div>
+                        ${type === 'upcoming' ? '<div class="table-cell head"></div>' : ''} <!-- Empty cell for the Register button only in upcoming -->
                     </div>
                 `;
 
@@ -87,6 +89,7 @@
                             <div class="table-cell name">${tournament.name}</div>
                             <div class="table-cell category">${tournament.category}</div>
                             <div class="table-cell teams">${tournament.teams}</div>
+                            ${type === 'upcoming' ? '<div class="table-cell"><button class="register-button">Register a Team</button></div>' : ''}
                         </div>
                     `;
                     section.innerHTML += row;
@@ -112,6 +115,22 @@
             fetchTournamentData();
         });
     </script>
+
+    <style>
+        /* Styling for the Register button */
+        .register-button {
+            padding: 8px 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background-color: #218838;
+        }
+    </style>
 
 </body>
 
