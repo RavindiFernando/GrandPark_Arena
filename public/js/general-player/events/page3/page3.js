@@ -20,7 +20,14 @@ function showContent(tabId) {
     activeContent.classList.add('active-content');
 }
 
-
+//only for testing purpose
+document.addEventListener("DOMContentLoaded", function() {
+    const cancelButton = document.querySelector(".button-data[data-text='Cancel']");
+    cancelButton.addEventListener("click", function(event) {
+      event.preventDefault();
+      window.location.href = "../../../../../app/views/general-player/events/page2.php";
+    });
+  });
 
 
 
