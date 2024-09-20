@@ -22,14 +22,42 @@
             <th>Sunday</th>
         </tr>
         <?php
+        // Connect to the database
+        $servername = "localhost";
+        $username = "root";
+        $password = "";
+        $dbname = "gpa_db";
+
+        $conn = new mysqli($servername, $username, $password, $dbname);
+
+        if ($conn->connect_error) {
+            die("Connection failed: " . $conn->connect_error);
+        }
+
+        // Get the saved schedule data
+        $scheduleQuery = "SELECT * FROM academy_schedule";
+        $result = $conn->query($scheduleQuery);
+
+        // Create an array to store the fetched schedule data
+        $savedSchedule = [];
+        if ($result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                $savedSchedule[$row['day']][$row['time_slot']] = $row['age_category'];
+            }
+        }
+
         $timeslots = ["8.00 to 10.00", "10.00 to 12.00", "13.00 to 15.00", "15.00 to 17.00", "17.00 to 19.00"];
         foreach ($timeslots as $timeslot) {
             echo "<tr><td>$timeslot</td>";
             for ($i = 1; $i <= 7; $i++) {
-                echo "<td contenteditable='true' data-day='$i' data-time='$timeslot'></td>";
+                // Check if there is a saved value for this day and timeslot
+                $ageCategory = isset($savedSchedule[$i][$timeslot]) ? $savedSchedule[$i][$timeslot] : '';
+                echo "<td contenteditable='true' data-day='$i' data-time='$timeslot'>$ageCategory</td>";
             }
             echo "</tr>";
         }
+
+        $conn->close();
         ?>
     </table>
 

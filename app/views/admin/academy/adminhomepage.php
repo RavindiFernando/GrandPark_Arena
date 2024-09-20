@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GPA Academy Management System</title>
     <link rel="stylesheet" href="../../../../public/css/admin/academy/adminhomepage.css">
+    <link rel="stylesheet" href="../../../../public/css/components/calendar.css"> <!-- Add calendar stylesheet -->
 </head>
 <body>
     <div class="dashboard-container">
@@ -36,74 +37,14 @@
                 <button class="btn">View Orders</button>
             </div>
         </div>
-
+        
+        <!-- Include the calendar component here -->
         <div class="calendar-container">
-            <div id="calendar">
-                <table>
-                    <caption>July 2024</caption>
-                    <thead>
-                        <tr>
-                            <th>Mo</th>
-                            <th>Tu</th>
-                            <th>We</th>
-                            <th>Th</th>
-                            <th>Fr</th>
-                            <th>Sa</th>
-                            <th>Su</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Calendar dates can be filled dynamically -->
-                        <tr>
-                            <td>01</td>
-                            <td>02</td>
-                            <td>03</td>
-                            <td>04</td>
-                            <td>05</td>
-                            <td>06</td>
-                            <td>07</td>
-                        </tr>
-                        <tr>
-                            <td>08</td>
-                            <td>09</td>
-                            <td>10</td>
-                            <td>11</td>
-                            <td>12</td>
-                            <td>13</td>
-                            <td>14</td>
-                        </tr>
-                        <tr>
-                            <td>15</td>
-                            <td>16</td>
-                            <td>17</td>
-                            <td>18</td>
-                            <td>19</td>
-                            <td>20</td>
-                            <td>21</td>
-                        </tr>
-                        <tr>
-                            <td>22</td>
-                            <td>23</td>
-                            <td>24</td>
-                            <td>25</td>
-                            <td>26</td>
-                            <td>27</td>
-                            <td>28</td>
-                        </tr>
-                        <tr>
-                            <td>29</td>
-                            <td>30</td>
-                            <td>31</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <?php include '../../components/calendar.php'; ?>
         </div>
     </div>
+
     <script src="../../../../public/js/admin/academy/adminhomepage.js"></script>
+    <script src="../../../../public/js/components/calendar.js"></script> <!-- Add calendar script -->
 </body>
 </html>
