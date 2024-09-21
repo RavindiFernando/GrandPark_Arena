@@ -227,32 +227,40 @@ document.addEventListener("DOMContentLoaded", function() {
                     timeElement.textContent=time1;
                     statusElement.textContent=status1;
 
-                    const sessionDetails = {
-                        date: date,
-                        time: time1,
-                        type: type1,
-                        venue: venue,
-                        status: status1,
-                        paymentStatus: paymentStatus, // Add these two lines
-                        
-                    };
-                    console.log("Session Details being sent:", sessionDetails);
 
-                    console.log("Popup updated successfully!");
-                    fetch('../../../../../app/views/general-player/events/page5.php', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(sessionDetails)
-                    })
-                    .then(response => response.text())
-                    .then(data => {
-                        console.log("Success:", data);
-                    })
-                    .catch((error) => {
-                        console.error("Error:", error);
-                    });
+
+                    
+                   
+                        const sessionDetails = {
+                            date: date,
+                            time: time1,
+                            type: type1,
+                            venue: venue,
+                            status: status1,
+                            paymentStatus: paymentStatus, 
+                            
+                        };
+                        console.log("Session Details being sent:", sessionDetails);
+    
+                        /*
+                        fetch('../../../../../app/views/general-player/events/page5.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(sessionDetails)
+                        })
+                        const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
+                        window.location.href = `page5.php?data=${sessionData}`; 
+                    */
+
+                        const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
+
+// You can use local storage or session storage instead
+localStorage.setItem('sessionData', sessionData);
+
+// Optionally, you can notify that the data is ready for use
+console.log("Session data stored in local storage.",sessionData);
 
 
 
@@ -283,6 +291,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 
                 event.preventDefault();
                 window.location.href = "../../../../../app/views/general-player/events/page5.php"; // Use the relative path to the home.html page
+                
             });
         });
         
