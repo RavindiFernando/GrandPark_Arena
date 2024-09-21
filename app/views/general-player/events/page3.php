@@ -29,10 +29,9 @@
         </div>
         <div class="header">
             <div class="category-filter">
-                <select name="category" id="category">
-                    <option value="" disabled selected>Date</option>
-                    <!-- Add more options as needed -->
-                </select>
+            <label for="category">Select Date:</label>
+<input type="date" id="category" name="category">
+
                 <button class="clear-all">Clear All</button>
             </div>
         </div>

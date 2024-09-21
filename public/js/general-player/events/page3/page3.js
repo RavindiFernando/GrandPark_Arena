@@ -99,6 +99,9 @@ document.addEventListener("DOMContentLoaded", function() {
     
                 // Redirect to page4.html
                 window.location.href = './page4.php';
+
+
+
             } else {
                 console.log('No selected row');
             }
@@ -189,6 +192,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 const type1 = row.querySelector('.type').textContent;
                 const time1 = row.querySelector('.time').textContent;
                 const status1 = row.querySelector('.status').textContent;
+                const paymentStatus = row.querySelector('.payment').textContent.trim();
+                 
                
                 console.log(`${date}`);
                 console.log(`${venue}`);
@@ -221,8 +226,37 @@ document.addEventListener("DOMContentLoaded", function() {
                     dateElement.textContent=date;
                     timeElement.textContent=time1;
                     statusElement.textContent=status1;
-        
+
+                    const sessionDetails = {
+                        date: date,
+                        time: time1,
+                        type: type1,
+                        venue: venue,
+                        status: status1,
+                        paymentStatus: paymentStatus, // Add these two lines
+                        
+                    };
+                    console.log("Session Details being sent:", sessionDetails);
+
                     console.log("Popup updated successfully!");
+                    fetch('../../../../../app/views/general-player/events/page5.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(sessionDetails)
+                    })
+                    .then(response => response.text())
+                    .then(data => {
+                        console.log("Success:", data);
+                    })
+                    .catch((error) => {
+                        console.error("Error:", error);
+                    });
+
+
+
+
                 } else {
                     console.error("Popup elements not found.");
                 }
@@ -241,36 +275,21 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('closePopup').addEventListener('click', function () {
             document.getElementById('popupOverlay').style.display = 'none';
         });
+        // cncel request of second popup
+        document.addEventListener("DOMContentLoaded", function() {
+            const request = document.getElementById("clicking");
+            
+            request.addEventListener("click", function(event) {
+                
+                event.preventDefault();
+                window.location.href = "../../../../../app/views/general-player/events/page5.php"; // Use the relative path to the home.html page
+            });
+        });
         
-        
 
 
 
 
-        
-// Function to open the modal
-function openModal() {
-
-    document.getElementById('clicking').addEventListener('click', function () {
-        document.getElementById('cancelModal').style.display = 'flex';
-    });
-    document.getElementById('cancelModal').style.display = 'flex';
-    console.log("Modal is open");
-}
-
-// Function to close the modal
-function closeModal() {
-    document.getElementById('cancelModal').style.display = 'none';
-    console.log("Modal is closed");
-}
-
-// Event listener for closing the modal when clicking outside the content
-window.onclick = function(event) {
-    const modal = document.getElementById('clicking');
-    if (event.target == modal) {
-        closeModal();
-    }
-}
 
 
     // You can add an event listener to close the modal when clicking outside the container
