@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,55 +8,64 @@
     <title>Document</title>
 </head>
 <body>
-<?php
-// Accept and process the JSON data sent via Fetch
-$data = json_decode(file_get_contents('php://input'), true);
+<!--
+<script>
+    // Retrieve the data when needed in page5.php
+const storedSessionData = localStorage.getItem('sessionData');
 
-if ($data) {
-    // Access the details
-    $date = $data['date'];
-    $time = $data['time'];
-    $type = $data['type'];
-    $venue = $data['venue'];
-    $status = $data['status'];
-    $paymentStatus = $data['paymentStatus'];
-    $payment = $data['payment'];
-
-    // Example: echo or store these details in the database
-    echo json_encode([
-        'success' => true,
-        'message' => "Data received: $date, $time, $type, $venue, $status, $paymentStatus, $payment"
-    ]);
-} else {
-    // Prepare an error message
-    $errorMessage = "No data received.";
-    
-    // Log the raw input for debugging
-    error_log("Received data: " . file_get_contents('php://input')); // Logs to the PHP error log
-
-    // Send error message as JSON response
-    echo json_encode([
-        'success' => false,
-        'message' => $errorMessage,
-        'rawInput' => file_get_contents('php://input') // Optionally include raw input for more context
-    ]);
+if (storedSessionData) {
+    const sessionDetails = JSON.parse(decodeURIComponent(storedSessionData));
+    console.log("Retrieved session details:", sessionDetails);
+    // Use sessionDetails as needed in your code
 }
-?>
+
+    </script>
+-->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const storedSessionData = localStorage.getItem('sessionData');
+    if (storedSessionData) {
+        const sessionDetails = JSON.parse(decodeURIComponent(storedSessionData));
+        const container = document.getElementById('session-details-container');
+        if (container) {
+            const sessionHTML = `
+                <div>
+                    <p><strong>Date:</strong> ${sessionDetails.date}</p>
+                    <p><strong>Time:</strong> ${sessionDetails.time}</p>
+                    <p><strong>Venue:</strong> ${sessionDetails.venue}</p>
+                </div>
+            `;
+            container.innerHTML = sessionHTML;
+        } else {
+            console.error("Session details container not found.");
+        }
+    } else {
+        console.log("No session data found in local storage.");
+    }
+});
+
+    </script>
 
 
 
+<!--
 
-<div class="cancelationModal"  >
-    <div class="cancelationContainer">
-        <h2 class="cancelTitle">Confirm Cancellation!</h2>
-        <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
+<div class="cancelationContainer">
+    <h2 class="cancelTitle">Confirm Cancellation!</h2>
+    <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
 
-        <div class="sessionDetails">
-            <div class="sessionDate">Sunday <br> 11 Aug 24</div>
-            <div class="sessionTime">10:00 - 11:00</div>
-            <div class="sessionVenue">Net A</div>
-            <div class="sessionInstructor">Vajira Sampath</div>
-        </div>
+   
+    <div id="session-details-container">
+       
+    </div>
+
+    <div class="sessionDetails">
+        <div class="sessionDate">Sunday <br> 11 Aug 24</div>
+        <div class="sessionTime">10:00 - 11:00</div>
+        <div class="sessionVenue">Net A</div>
+        <div class="sessionInstructor"></div>
+    </div>
 
         <p class="cancelPolicy">
             Once cancelled, this time slot will be made available to others. Depending on our cancellation policy, charges may apply.
@@ -75,10 +83,7 @@ if ($data) {
             <small>* Cancellations made at least 2 days in advance will be fully refunded. If cancelled less than 2 days before the session, a 30% fee will apply.</small>
         </p>
 
-       <!-- <div class="cancelButtons">
-            <button class="backButton" onclick="closeModal()">Back</button>
-            <button class="confirmCancelButton">Cancel</button>
-        </div>-->
+
         <div class="but">
         <div class="button-container" id="button-container2">
                 <div class="button-data" data-text="Back" data-variant="primary"> </div>
@@ -92,6 +97,29 @@ if ($data) {
             </div>
     </div>
 </div>
+-->
+
+
+
+<div class="cancelationContainer">
+        <h2 class="cancelTitle">Confirm Cancellation!</h2>
+        <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
+        <div id="session-details-container">
+            <!-- Session details will appear here -->
+        </div>
+       
+        <div class="but">
+        <div class="button-container" id="button-container2">
+                <div class="button-data" data-text="Back" data-variant="primary"> </div>
+                
+            </div> 
+            <br>
+        <div class="button-container" id="button-container3">
+                <div class="button-data" data-text="Submit" data-variant="secondary"> </div>
+                
+            </div>
+    </div>
+
 
 
 
