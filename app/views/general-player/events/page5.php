@@ -102,12 +102,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <div class="cancelationContainer">
-        <h2 class="cancelTitle">Confirm Cancellation!</h2>
-        <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
+        <h2 class="cancelTitle">Cancellation!</h2>
+        
         <div id="session-details-container">
             <!-- Session details will appear here -->
         </div>
-       
+        <b><p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p></b>
+        <label for="cancelReason" class="reasonLabel">Please let us know why you're cancelling?</label>
+        <textarea id="cancelReason" class="cancelReasonInput" rows="2"></textarea>
         <div class="but">
         <div class="button-container" id="button-container2">
                 <div class="button-data" data-text="Back" data-variant="primary"> </div>
