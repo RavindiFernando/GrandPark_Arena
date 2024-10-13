@@ -94,7 +94,7 @@ body {
     </div>
     <div class="promo-container promo-container-black">
         <div class="image-container">
-            <img id="promo-image-black" src="../../../../public/images/academy/image.png" alt="Promo Image">
+            <img id="promo-image-black" src="../../../../public/images/academy/kits.png" alt="Promo Image">
         </div>
         <div class="text-container">
             <h2>Having a mood to purchase something? </h2>
