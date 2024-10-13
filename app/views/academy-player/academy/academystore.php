@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GPA Academy Store</title>
-    <!-- <link rel="stylesheet" href="../../../../public/css/components/navbar/navbar.css">
-    <link rel="stylesheet" href="./styles.css"> -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
     <link rel="stylesheet" href="../../../../public/css/academy-player/academy/academystore.css"> 
+    <link rel="stylesheet" href="../../../../public/css/components/footer.css"> 
 </head>
 <body>
 <?php include '../../components/navbar.php'; ?> 
@@ -46,17 +46,21 @@
                 ];
 
                 // Render product cards
-                foreach ($products as $product) {
-                    echo "<div class='product-item'>";
-                    echo "<img src='" . $product['image'] . "' alt='" . $product['name'] . "'>";
-                    echo "<h2>" . $product['name'] . "</h2>";
-                    echo "<p>" . $product['price'] . "</p>";
-                    echo "<button class='add-to-cart'>Add to Cart</button>";
-                    echo "<button class='add-to-cart'>Buy Now</button>";
-                    echo "</div>";
-                }
+                // Render product cards
+             foreach ($products as $product) {
+             echo "<div class='product-item'>";
+             echo "<img src='" . $product['image'] . "' alt='" . $product['name'] . "'>";
+             echo "<h2>" . $product['name'] . "</h2>";
+             echo "<p>" . $product['price'] . "</p>";
+             echo "<button class='add-to-cart'><i class='fa fa-shopping-cart' aria-hidden='true'></i></button>";
+             echo "<button class='add-to-cart'><i class='fa fa-shopping-bag' aria-hidden='true'></i></button>";
+             echo "</div>";
+             }
+
             ?>
         </div>
+        
+
     </main>
     <script >
          localStorage.setItem('userRole', 'registered');
@@ -80,5 +84,6 @@
 });
 
     </script>
+    <?php include '../../components/footer.php'; ?>
 </body>
 </html>

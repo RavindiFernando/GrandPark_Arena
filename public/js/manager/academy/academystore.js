@@ -1,6 +1,17 @@
 // Sample product data
 let products = [
-    { id: 1, name: "Whole Cricket Pack", price: 8000, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" }
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Gloves", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" },
+    { id: 1, name: "Whole Cricket Pack", price: 8000.00, quantity: 25, image: "../../../../public/images/academy/gloves.jpg" }
+    
+    
 ];
 
 // Function to render products

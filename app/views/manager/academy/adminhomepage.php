@@ -14,8 +14,6 @@
             <div class="header-content">
                 <h1>Welcome to GPA Academy Management System</h1>
                 <p>04/08/2024</p>
-                <p>Sunday</p>
-                <p>22.03.15 p.m.</p>
             </div>
         </div>
 
@@ -25,15 +23,15 @@
                 <button class="btn">Update Schedule</button>
             </div>
             <div class="menu-item">
-                <img src="../../../../public/images/academy/admin1.png" alt="Payments">
+                <img src="../../../../public/images/academy/managerhomepageicon2.png" alt="Payments">
                 <button class="btn">View Payments</button>
             </div>
             <div class="menu-item">
-                <img src="../../../../public/images/academy/admin1.png" alt="Inventory">
+                <img src="../../../../public/images/academy/managerhomepageicon3.png" alt="Inventory">
                 <button class="btn">Manage Inventory</button>
             </div>
             <div class="menu-item">
-                <img src="../../../../public/images/academy/admin1.png" alt="Orders">
+                <img src="../../../../public/images/academy/managerhomepageicon4.png" alt="Orders">
                 <button class="btn">View Orders</button>
             </div>
         </div>

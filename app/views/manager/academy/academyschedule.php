@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../../../public/css/manager/academy/academyschedule.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
     <title>Academy Schedule</title>
 </head>
 <body>
+<?php include '../../components/navbar.php'; ?> 
 
-    <h1>Academy Schedule</h1>
+    <h1>GPA Academy Schedule</h1>
 
     <table id="schedule">
         <tr>
@@ -64,6 +66,11 @@
     <button id="saveSchedule">Save Schedule</button>
 
     <script src="../../../../public/js/manager/academy/academyschedule.js"></script>
+    <script >
+         localStorage.setItem('userRole', 'registered');
+        document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("search");
+    </script>
 
 </body>
 </html>

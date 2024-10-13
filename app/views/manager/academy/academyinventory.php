@@ -7,13 +7,13 @@
     <!-- Use Font Awesome 4.7.0 for consistent icon usage -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/manager/academy/academystore.css">
+    <link rel="stylesheet" href="../../../../public/css/manager/academy/academyinventory.css">
 </head>
 <body>
     <?php include '../../components/navbar.php'; ?> 
     <header>
         <div class="logo">
-            <h1>Welcome to GPA Academy Store !!</h1>
+            <h1>GPA Academy Inventory !!</h1>
         </div>
         <div class="header-buttons">
             <button id="add-item"><i class="fa fa-cart-plus"></i> Add item</button>
@@ -26,9 +26,10 @@
         <?php
             // Sample product data
             $products = [
-                ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "quantity" => 25, "image" => "../../../../public/images/academy/gloves.jpg"],
-                // Add more products here...
+                ["name" => "Whole Cricket Pack", "price" => 8000.00, "quantity" => 25, "image" => "../../../../public/images/academy/gloves.jpg"],
+                //this is not working.It is defined in js file
             ];
+            
 
             // Render product cards
             foreach ($products as $product) {
