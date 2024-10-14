@@ -1,25 +1,25 @@
 .box {
     width: 1569px;
-    height: 155px;
+    height: 145px;
   }
   
   .box .group {
     position: fixed;
     width: 1469px;
-    height: 155px;
+    height: 145px;
     bottom: 0;
     left: 0;
   }
   
   .box .overlap {
     position: relative;
-    height: 155px;
+    height: 145px;
   }
   
   .box .rectangle {
     position: absolute;
     width: 1569px;
-    height: 155px;
+    height: 145px;
     bottom: 0;
     left: 0;
     background-color: #000000;
@@ -29,7 +29,7 @@
     position: absolute;
     width: 233px;
     height: 90px;
-    top: 44px;
+    top: 30px;
     left: 1236px;
   }
   

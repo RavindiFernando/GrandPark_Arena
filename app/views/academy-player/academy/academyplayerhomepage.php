@@ -79,10 +79,9 @@ body {
             <img src="../../../../public/images/academy/image2.png" alt="Cricket Player">
         </div>
     </div>
-   <br>
    <div class="promo-container promo-container-grey">
         <div class="image-container">
-            <img id="promo-image-grey" src="../../../../public/images/tournament/banuka.jpg" alt="Promo Image">
+            <img id="promo-image-grey" src="../../../../public/images/academy/cricketplayer.png" alt="Promo Image">
         </div>
         <div class="text-container">
             <h2>Don't forget your<br>session schedule</h2>
@@ -94,7 +93,7 @@ body {
     </div>
     <div class="promo-container promo-container-black">
         <div class="image-container">
-            <img id="promo-image-black" src="../../../../public/images/academy/kits.png" alt="Promo Image">
+            <img id="promo-image-black" src="../../../../public/images/academy/academykit.png" alt="Promo Image">
         </div>
         <div class="text-container">
             <h2>Having a mood to purchase something? </h2>
@@ -106,7 +105,7 @@ body {
     </div>
     <div class="promo-container promo-container-grey">
         <div class="image-container">
-            <img id="promo-image-grey" src="../../../../public/images/academy/card.png" alt="Promo Image">
+            <img id="promo-image-grey" src="../../../../public/images/academy/academyhomepage2.png" alt="Promo Image">
         </div>
         <div class="text-container">
             <h2>Wanna pay your <br>monthly fees?</h2>

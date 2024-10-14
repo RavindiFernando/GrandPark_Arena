@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
     <link rel="stylesheet" href="../../../../public/css/academy-player/academy/academystore.css"> 
     <link rel="stylesheet" href="../../../../public/css/components/footer.css"> 
+    <link rel="stylesheet" href="../../../../public/css/components/navbar.css"> 
 </head>
 <body>
 <?php include '../../components/navbar.php'; ?> 

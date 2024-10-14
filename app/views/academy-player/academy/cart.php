@@ -5,17 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GPA Academy Store - Cart</title>
     <link rel="stylesheet" href="../../../../public/css/academy-player/academy/cart.css">
+    <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../../public/css/components/footer.css"> 
 </head>
 <body>
-
+    <?php include '../../components/navbar.php'; ?> 
     <div class="container">
         <!-- Header Section -->
         <header>
-            <h1>Welcome to GPA Academy Store !!</h1>
+            <h1>Welcome to your cart page !!</h1>
             <div class="header-buttons">
                 <button class="header-btn">View Orders</button>
-                <button class="header-btn active">View Cart</button>
                 <input type="text" placeholder="Search your item" class="search-bar">
             </div>
         </header>
@@ -36,8 +37,8 @@
                     <!-- First Cart Item -->
                     <tr class="cart-item">
                         <td>
-                            <input type="checkbox">
-                            <img src="path_to_your_image.png" alt="SS Gloves" class="cart-image">
+                            <input class="check_box" type="checkbox">
+                            <img src="../../../../public/images/academy/gloves.jpg" alt="SS Gloves" class="cart-image">
                         </td>
                         <td>SS Gloves</td>
                         <td>Rs.1500.00</td>
@@ -54,8 +55,8 @@
                     <!-- Repeat for more items if necessary -->
                     <tr class="cart-item">
                         <td>
-                            <input type="checkbox">
-                            <img src="path_to_your_image.png" alt="SS Gloves" class="cart-image">
+                            <input class="check_box" type="checkbox">
+                            <img src="../../../../public/images/academy/gloves.jpg" alt="SS Gloves" class="cart-image">
                         </td>
                         <td>SS Gloves</td>
                         <td>Rs.1500.00</td>
@@ -79,6 +80,13 @@
             <button class="cart-btn checkout-btn">Check Out</button>
         </div>
     </div>
-<script src="../../../../public/js/academyplayer/academy/cart.js"></script>
+    <script src="../../../../public/js/academyplayer/academy/cart.js"></script>
+    <script>
+        localStorage.setItem('userRole', 'registered');
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("search");
+        });
+    </script>
+    <?php include '../../components/footer.php'; ?>
 </body>
 </html>
