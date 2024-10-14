@@ -6,6 +6,8 @@
     <title>Bookings</title>
     <link rel="stylesheet" href="../../../../../public/css/manager/events/page2/page2.css">
     <link rel="stylesheet" href="../../../components/buttons/buttons.css">
+    <link rel="stylesheet" href="../../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
     <div class="navbar">
@@ -35,9 +37,10 @@
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
                         <div class="action-buttons">
-                            <!--<button type="button" class="accept-button">Accept</button>-->
-                            <button type="button" class="accept-button">Refund</button>
+                        <div class="button-container" id="button-container2">
+                <div class="button-data" data-text="Refund" data-variant="alt"> </div>
                         </div>
+            </div> 
                         <span>
                             
                         <div class="input-group">
@@ -56,9 +59,10 @@
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
                         <div class="action-buttons">
-                            <!--<button type="button" class="decline-button">Accept</button>-->
-                            <button type="button" class="accept-button">Refund</button>
+                        <div class="button-container" id="button-container2">
+                <div class="button-data" data-text="Refund" data-variant="alt"> </div>
                         </div>
+            </div> 
                         
                         <span>
                         <div class="input-group">
@@ -81,7 +85,7 @@
         </div>
         
     </div>
-
+    <script type="module" src="../../../../../public/js/components/buttons.js"></script>
     <script src="../../../../../public/js/manager/events/page2/ page2.js"></script>
 </body>
 </html>

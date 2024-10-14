@@ -6,6 +6,8 @@
     <title>Bookings</title>
     <link rel="stylesheet" href="../../../../../public/css/admin/events/page1/page1.css">
     <link rel="stylesheet" href="../../../components/buttons/buttons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../../public/css/components/buttons.css">
 </head>
 <body>
     <div class="navbar">
@@ -32,10 +34,18 @@
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
-                        <div class="action-buttons">
-                            <button type="button" class="accept-button">Update</button>
-                            <button type="button" class="decline-button">Delete</button>
+                        <div class="action-buttons">                     
+<div class="button-container" id="button-container2">
+                <div class="button-data" data-text="accept" data-variant="primary"> </div>
+                
+            </div> 
+            <div class="button-container" id="button-container3">
+                <div class="button-data" data-text="declene" data-variant="alt"> </div>
+        </div> 
                         </div>
+   
+            
+            
                         <span>
                         <div class="input-group">
                             <!--<input type="number" class="amount-input" id="input1" required>-->
@@ -51,9 +61,14 @@
                         <span>workout</span>
                         <span>26/14 (Mon)</span>
                         <span>2:00pm - 4:00pm</span>
-                        <div class="action-buttons">
-                            <button type="button" class="accept-button">Accept</button>
-                            <button type="button" class="decline-button">Decline</button>
+                        <div class="action-buttons">                     
+<div class="button-container" id="button-container2">
+                <div class="button-data" data-text="accept" data-variant="primary"> </div>
+                
+            </div> 
+            <div class="button-container" id="button-container3">
+                <div class="button-data" data-text="declene" data-variant="alt"> </div>
+        </div>
                         </div>
                         <span>
                         <div class="input-group">
@@ -94,7 +109,7 @@
             </div>
         </div>
     </div>
-
+    <script type="module" src="../../../../../public/js/components/buttons.js"></script>
     <script src="../../../../../public/js/admin/events/page1/page1.js"></script>
 </body>
 </html>
