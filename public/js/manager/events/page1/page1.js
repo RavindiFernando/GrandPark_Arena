@@ -80,3 +80,43 @@ function editRow(button) {
     // Hide the "Edit" button
     button.style.display = 'none';
 }
+
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Get the accept and decline buttons by their IDs
+    const acceptButton = document.getElementById("button-container2");
+    const declineButton = document.getElementById("button-container3");
+
+    // Add event listener for click event on the accept button
+    acceptButton.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        // Display the confirmation modal
+        document.getElementById('confirmationModal').style.display = 'flex';
+    });
+
+    // Add event listener for the 'No' button in the modal to close it
+    document.getElementById('confirmNo').addEventListener('click', function() {
+        document.getElementById('confirmationModal').style.display = 'none';
+    });
+
+    // Add event listener for the 'Yes' button in the modal
+    document.getElementById('confirmYes').addEventListener('click', function() {
+        // Add your logic for accepting the booking here
+        alert("Booking accepted!");
+
+        // Close the modal after accepting
+        document.getElementById('confirmationModal').style.display = 'none';
+    });
+
+    // Add event listener for the decline button (if needed)
+    declineButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        // Optionally, add logic for declining the booking here
+        
+    });
+});
+
+

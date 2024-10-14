@@ -42,15 +42,15 @@
                         <span>
 -->   
 <div class="action-buttons">
-<div class="button-container" id="button-container2">
-                <div class="button-data" data-text="accept" data-variant="primary"> </div>
-                
-            </div> 
-            <br>
-        <div class="button-container" id="button-container3">
-                <div class="button-data" data-text="declene" data-variant="secondary"> </div>
-        </div>             
-            </div>
+    <div class="button-container" id="button-container2">
+        <div class="button-data" data-text="accept" data-variant="primary" id="acceptButton">Accept</div>
+    </div>
+    <br>
+    <div class="button-container" id="button-container3">
+        <div class="button-data" data-text="decline" data-variant="secondary" id="declineButton">Decline</div>
+    </div>
+</div>
+
                         <div class="output1">
                             <!--<input type="number" class="amount-input" id="input1" required>-->
                             <!--<button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>-->
@@ -110,21 +110,32 @@
                     <span>Playing Games</span>
                     <span>26/14 (Mon)</span>
                     <span>3:00pm - 4:00pm</span>
-                    <div class="action-buttons">
-<div class="button-container" id="button-container2">
-                <div class="button-data" data-text="accept" data-variant="primary"> </div>
-                
-            </div> 
-            <br>
-        <div class="button-container" id="button-container3">
-                <div class="button-data" data-text="declene" data-variant="secondary"> </div>
-        </div>             
-            </div>
+
                     <span>25000</span>
                 </div>
             </div>
         </div>
     </div>
+
+
+
+
+
+    <!-- Popup Modal -->
+<div id="confirmationModal" class="modal">
+    <div id="modal-content">
+        <p>Are you sure you want to accept?</p>
+        <div class="modal-buttons">
+            <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+            <button id="confirmNo" class="confirm-button no-button">No</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
 
     <script src="../../../../../public/js/manager/events/page1/page1.js"></script>
     <script type="module" src="../../../../../public/js/components/buttons.js"></script>
