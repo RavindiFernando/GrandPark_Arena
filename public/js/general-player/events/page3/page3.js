@@ -295,10 +295,43 @@ console.log("Session data stored in local storage.",sessionData);
             });
         });
         
-
-
-
-
+        function filterByDate() {
+            // Get the selected date from the date input (in YYYY-MM-DD format)
+            const selectedDate = document.getElementById('category').value;
+        
+            // Get all rows in the table (excluding the header row)
+            const rows = document.querySelectorAll('.table-row2');
+        
+            rows.forEach(row => {
+                // Extract the date from the table row (format like "26 Jul 2024")
+                const rowDateText = row.querySelector('.date').textContent.trim();
+                
+                // Manually parse the row date (e.g., "26 Jul 2024")
+                const [day, month, year] = rowDateText.split(' ');
+                
+                // Convert month abbreviation to a numerical month (e.g., "Jul" to "07")
+                const months = {
+                    'Jan': '01', 'Feb': '02', 'Mar': '03', 'Apr': '04',
+                    'May': '05', 'Jun': '06', 'Jul': '07', 'Aug': '08',
+                    'Sep': '09', 'Oct': '10', 'Nov': '11', 'Dec': '12'
+                };
+                const monthNumber = months[month];
+        
+                // Format the row date as YYYY-MM-DD
+                const formattedRowDate = `${year}-${monthNumber}-${day.padStart(2, '0')}`;
+                
+                // Compare the selected date with the row date
+                if (selectedDate === formattedRowDate) {
+                    // If the dates match, show the row
+                    row.style.display = 'flex'; // or 'table-row' if using a table element
+                } else {
+                    // If the dates do not match, hide the row
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        
 
 
     // You can add an event listener to close the modal when clicking outside the container
