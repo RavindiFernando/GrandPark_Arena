@@ -30,7 +30,7 @@
         <div class="header">
             <div class="category-filter">
             <label for="category">Select Date:</label>
-<input type="date" id="category" name="category">
+<input type="date" id="category" name="category" onchange="filterByDate()">
 
                 <button class="clear-all">Clear All</button>
             </div>
