@@ -79,8 +79,10 @@ body {
 }
 
 .action-buttons {
-    flex: 2;
+    
     text-align: center;
+    display: flex; 
+    gap:10px; 
 }
 
 .accept-button, .decline-button {
@@ -233,3 +235,30 @@ body {
     border-radius: 5px; /* Optional: Add border radius to match your design */
     border: 1px solid #ccc; /* Optional: Define the border for the input */
 }
+
+
+#wspan01{
+    margin-left: 10%;
+}
+
+#wspan02{
+    margin-left: 7%;
+}
+
+
+#wspan1{
+    margin-left: 1%;
+    
+}
+
+#wspan2{
+    margin-left: 10%;
+    
+}
+
+#wspan3{
+    margin-right: 6.5%;
+    
+}
+
+  
