@@ -27,57 +27,43 @@
                         <span id="span02">Booking Event Type</span>
                         <span id="span1">Date</span>
                         <span id="span2">Time</span>
-                        <span id="span3"></span>
+                        <span id="span3">Amount</span>
+                        
                     </div>
                     <div class="table-row">
                         <span>kavindu</span>
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
-                        <div class="action-buttons">                     
-<div class="button-container" id="button-container2">
-                <div class="button-data" data-text="accept" data-variant="primary"> </div>
-                
-            </div> 
-            <div class="button-container" id="button-container3">
-                <div class="button-data" data-text="declene" data-variant="alt"> </div>
-        </div> 
-                        </div>
+
    
             
             
                         <span>
                         <div class="input-group">
-                            <!--<input type="number" class="amount-input" id="input1" required>-->
-                            <!--<button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>-->
+                            <input type="number" class="amount-input" id="input1" required>
+                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
                         </div>
                         <div class="output1"></div>
                         <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
                 </span>
 
-                    <div class="table-row">
-                        <span>nimal</span>
-                        <span>workout</span>
-                        <span>26/14 (Mon)</span>
-                        <span>2:00pm - 4:00pm</span>
-                        <div class="action-buttons">                     
-<div class="button-container" id="button-container2">
-                <div class="button-data" data-text="accept" data-variant="primary"> </div>
-                
-            </div> 
-            <div class="button-container" id="button-container3">
-                <div class="button-data" data-text="declene" data-variant="alt"> </div>
-        </div>
-                        </div>
+                <div class="table-row">
+                        <span>kavindu</span>
+                        <span>Playing Games</span>
+                        <span>26/07 (Mon)</span>
+                        <span>3:00pm - 4:00pm</span>
+
+   
+            
+            
                         <span>
                         <div class="input-group">
-                            <!--<input type="number" class="amount-input" id="input2" required>-->
-                            <!--<button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>-->
+                            <input type="number" class="amount-input" id="input1" required>
+                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
                         </div>
-                        <span>
                         <div class="output1"></div>
-                        <div class="input-group">
                         <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
                 </span>
