@@ -1,0 +1,49 @@
+{
+    "upcoming": [
+      {
+        "date": "2024-10-20",
+        "time": "10:00 AM",
+        "venue": "Grand Park Arena",
+        "player": "John Doe",
+        "payment": "Paid"
+      },
+      {
+        "date": "2024-10-22",
+        "time": "3:00 PM",
+        "venue": "City Sports Complex",
+        "player": "Sarah Lee",
+        "payment": "Unpaid"
+      }
+    ],
+    "completed": [
+      {
+        "date": "2024-09-15",
+        "time": "4:00 PM",
+        "venue": "North Field",
+        "player": "Chris Paul",
+        "focus": "Batting Practice"
+      },
+      {
+        "date": "2024-09-18",
+        "time": "5:30 PM",
+        "venue": "East Side Ground",
+        "player": "Alex Smith",
+        "focus": "Bowling Session"
+      }
+    ],
+    "pending": [
+      {
+        "date": "2024-10-25",
+        "time": "11:00 AM",
+        "venue": "South Stadium",
+        "player": "Emma Watson"
+      },
+      {
+        "date": "2024-10-26",
+        "time": "2:00 PM",
+        "venue": "Downtown Sports Center",
+        "player": "David Clark"
+      }
+    ]
+  }
+  

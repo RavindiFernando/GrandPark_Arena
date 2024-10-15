@@ -16,7 +16,8 @@ body {
     width: 100%;
     max-width: 1200px;
     margin: auto;
-    background-color: #f0f0f0;
+    margin-top: 20px;
+    background-color: #dbdbdb;
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
@@ -30,11 +31,12 @@ body {
 
 .tab-button {
     flex: 1;
+    max-width: 300px;
     padding: 10px;
     border: none;
-    background-color: #878383;
+    background-color: #565656;
     border-radius: 10px 10px 0 0;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
     color: white;
     cursor: pointer;
@@ -43,7 +45,8 @@ body {
 }
 
 .tab-button.active {
-    background-color: red;
+    background-color: rgb(9, 9, 9);
+    outline: 2px solid rgb(206, 2, 2);
 }
 
 .filter-section {

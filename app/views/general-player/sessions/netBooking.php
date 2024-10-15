@@ -4,21 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cricket Training Facilities at GPA</title>
+    <title>Net Booking</title>
     <link rel="stylesheet" href="../../../../public/css/general-player/sessions/netBooking.css">
-    <link rel="stylesheet" href="../../../../public/css/components//banner.css">
+    <link rel="stylesheet" href="../../../../public/css/components/banner.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/components/calendar.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
 </head>
 
 <body>
-    <script>
-        localStorage.setItem('userRole', 'player'); 
-    </script>
+    <?php
+    // Assuming you'd like to set user role dynamically
+    echo "<script>
+        localStorage.setItem('userRole', 'player');
+    </script>";
+    ?>
     
     <div id="navbar-container"></div>
     <script src="../../../../public/js/components/navbar.js"></script>
@@ -38,7 +40,7 @@
     
     <div class="venue-select-container">
         <select id="venue-select">
-            <option value="Net A">Net A (With Bowling Machine)</option>
+            <option value="Net A - Machine">Net A (With Bowling Machine)</option>
             <option value="Net A">Net A</option>
             <option value="Net B">Net B</option>
             <option value="Net C">Net C</option>
@@ -49,7 +51,6 @@
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->
-
             <?php include '../../components/calendar.php'; ?>
 
         <!-- Booking Details -->
@@ -63,12 +64,35 @@
             <div class="button-container">
                 <div class="button-data" data-text="Continue" data-variant="primary"></div>
             </div>
+            <!-- Payment Section (Initially Hidden) -->
+            <div id="payment-section" class="payment-section" style="display: none;">
+                <div class="payment-details">
+                    <div class="total">
+                        <span>Total:</span>
+                        <span id="total-amount">Rs. 6000.00</span>
+                    </div>
+                    <div class="amount-due-now">
+                        <span>Amount Due Now (40%):</span>
+                        <span id="due-now-amount">Rs. 2400.00</span>
+                    </div>
+                    <div class="amount-pay">
+                        <label for="amount-pay-input">Amount You Wish to Pay:</label>
+                        <input type="number" id="amount-pay-input" class="amount-input" value="2400.00" disabled>
+                    </div>
+                    <div class="note">
+                        <span class="note-text">A minimum payment of 40% is required to confirm your booking*</span>
+                    </div>
+                    <div class="button-container">
+                        <div class="button-data" data-text="Continue" data-variant="primary"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
     
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/components/calendar.js"></script>
-    <script type="module" src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/components/homecard.js"></script>
     <script src="../../../../public/js/general-player/sessions/netBooking.js"></script> <!-- Net Booking specific logic -->
 </body>
