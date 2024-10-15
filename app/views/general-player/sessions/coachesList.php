@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cricket Training Facilities at GPA</title>
+    <title>Coaches</title>
     <link rel="stylesheet" href="../../../../public/css/general-player/sessions/coachesList.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -13,9 +13,12 @@
 </head>
 
 <body>
-    <script>
-        localStorage.setItem('userRole', 'player'); 
-    </script>
+    <?php
+    // Assuming you'd like to set user role dynamically
+    echo "<script>
+        localStorage.setItem('userRole', 'player');
+    </script>";
+    ?>
     
     <div id="navbar-container"></div>
     <script src="../../../../public/js/components/navbar.js"></script>

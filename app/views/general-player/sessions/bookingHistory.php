@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>upcomingTournament page</title>
+    <title>Booking History</title>
     <link rel="stylesheet" href="../../../../public/css/general-player/sessions/bookingHistory.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -43,17 +43,19 @@
         <div class="booking-table" id="upcoming-section">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
                 <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Coach</div>
                 <div class="table-cell head">Status</div>
                 <div class="table-cell head">Payment</div>
-                <div class="table-cell head">Actions</div>
+                <div class="table-cell head"></div>
             </div>
         </div>
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
                 <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Coach</div>
@@ -89,18 +91,20 @@
                     section.innerHTML = `
                         <div class="table-row">
                             <div class="table-cell head">Date</div>
+                            <div class="table-cell head">Time</div>
                             <div class="table-cell head">Type</div>
                             <div class="table-cell head">Venue</div>
                             <div class="table-cell head">Coach</div>
                             <div class="table-cell head">Status</div>
                             <div class="table-cell head">Payment</div>
-                            <div class="table-cell head">Actions</div>
+                            <div class="table-cell head"></div>
                         </div>
                     `;
                 } else {
                     section.innerHTML = `
                         <div class="table-row">
                             <div class="table-cell head">Date</div>
+                            <div class="table-cell head">Time</div>
                             <div class="table-cell head">Type</div>
                             <div class="table-cell head">Venue</div>
                             <div class="table-cell head">Coach</div>
@@ -122,6 +126,7 @@
                     const row = `
                         <div class="table-row">
                             <div class="table-cell date">${booking.date}</div>
+                            <div class="table-cell head">${booking.time}</div>
                             <div class="table-cell type">${booking.type}</div>
                             <div class="table-cell venue">${booking.venue}</div>
                             <div class="table-cell coach">${booking.coach}</div>

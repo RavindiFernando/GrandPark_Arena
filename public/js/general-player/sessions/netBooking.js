@@ -200,3 +200,12 @@ function updateTotalPrice() {
     const continueButton = document.getElementById('button-container');
     continueButton.disabled = selectedBookings.length === 0;
 }
+
+// Button event for showing payment section
+document.querySelector('.button-data').addEventListener('click', function() {
+    // Display the payment section when the Continue button is clicked
+    document.getElementById('payment-section').style.display = 'block';
+
+    // Optionally, scroll to the payment section
+    document.getElementById('payment-section').scrollIntoView({ behavior: 'smooth' });
+});

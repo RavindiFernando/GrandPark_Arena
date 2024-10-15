@@ -5,6 +5,7 @@ body {
     align-items: center;
     height: 100vh;
     background-color: #f4f4f4;
+    margin-bottom: 50px;
 }
 
 .calendar-container {
@@ -13,9 +14,8 @@ body {
     width: 420px;
     border: 2px solid #bb1010;
     overflow: hidden;
+    
 }
-
-
 
 .calendar-header {
     display: flex;
