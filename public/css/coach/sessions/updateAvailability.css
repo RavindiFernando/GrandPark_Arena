@@ -1,0 +1,72 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.availability-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.date-selection, .days-selection, .time-selection {
+    margin-bottom: 20px;
+}
+
+.date-selection label, 
+.days-selection p, 
+.time-selection p {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.date-selection input, 
+.days-selection input, 
+.time-selection input {
+    margin-bottom: 10px;
+}
+
+.days label {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.time-slots label {
+    display: flex;
+    align-items: center;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.clear-all, .save-availability {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.clear-all {
+    background-color: #f44336; /* Red */
+    color: white;
+}
+
+.save-availability {
+    background-color: #4CAF50; /* Green */
+    color: white;
+}
