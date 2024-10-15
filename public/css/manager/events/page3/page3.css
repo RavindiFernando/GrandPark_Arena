@@ -1,0 +1,102 @@
+/* Modal (popup) container */
+.modal {
+    display: flex; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 100; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Modal content box */
+#modal-content {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Adjust size to fit the page width */
+    max-width: 500px; /* Optional: set a maximum width */
+    text-align: center;
+    border-radius: 10px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center; /* Center the button horizontally */
+    margin-top: 15px; /* Add some space above the button */
+}
+
+/* Styling the button */
+.confirm-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 0; /* Remove space between buttons (if there are multiple buttons) */
+}
+
+/* Styling for the yes-button */
+.yes-button {
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 5px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    align-items: center;
+}
+
+.yes-button:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.yes-button:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Optional styling for additional no-button if you want to add it */
+.no-button {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.no-button:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.no-button:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+#cla{
+    color:green;
+}
+
+
+
+
+
+
+

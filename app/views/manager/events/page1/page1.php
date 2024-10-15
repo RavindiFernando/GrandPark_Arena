@@ -19,7 +19,7 @@
     </div>
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
-            <!-- Request Booking content goes here -->
+            <!-- Request Booking content -->
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
@@ -34,69 +34,28 @@
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
-                        <!--
                         <div class="action-buttons">
-                            <button type="button" class="accept-button">Accept</button>
-                            <button type="button" class="decline-button">Decline</button>
+                            <div class="button-container accept-button">Accept</div>
+                            <br>
+                            <div class="button-container decline-button">Decline</div>
                         </div>
-                        <span>
--->   
-<div class="action-buttons">
-    <div class="button-container" id="button-container2">
-        <div class="button-data" data-text="accept" data-variant="primary" id="acceptButton">Accept</div>
-    </div>
-    <br>
-    <div class="button-container" id="button-container3">
-        <div class="button-data" data-text="decline" data-variant="secondary" id="declineButton">Decline</div>
-    </div>
-</div>
-
-                        <div class="output1">
-                            <!--<input type="number" class="amount-input" id="input1" required>-->
-                            <!--<button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>-->
-                        </div>
-
                     </div>
-                    
-                </span>
-                <div class="table-row">
+                    <div class="table-row">
                         <span>kavindu</span>
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
-                        <!--
                         <div class="action-buttons">
-                            <button type="button" class="accept-button">Accept</button>
-                            <button type="button" class="decline-button">Decline</button>
+                            <div class="button-container accept-button">Accept</div>
+                            <br>
+                            <div class="button-container decline-button">Decline</div>
                         </div>
-                        <span>
--->   
-<div class="action-buttons">
-<div class="button-container" id="button-container2">
-                <div class="button-data" data-text="accept" data-variant="primary"> </div>
-                
-            </div> 
-            <br>
-        <div class="button-container" id="button-container3">
-                <div class="button-data" data-text="declene" data-variant="secondary"> </div>
-        </div>             
-            </div>
-                        <div class="input-group">
-                            <!--<input type="number" class="amount-input" id="input1" required>-->
-                            <!--<button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>-->
-                        </div>
-
                     </div>
-                    
-                </span>
-                    
-                     
-                
                 </div>
             </form>
         </div>
         <div id="previous-content" class="tab-content">
-            <!-- Previous Bookings content goes here -->
+            <!-- Previous Bookings content -->
             <div class="booking-table">
                 <div class="table-header">
                     <span id="span01">Name</span>
@@ -110,34 +69,34 @@
                     <span>Playing Games</span>
                     <span>26/14 (Mon)</span>
                     <span>3:00pm - 4:00pm</span>
-
                     <span>25000</span>
                 </div>
             </div>
         </div>
     </div>
 
-
-
-
-
     <!-- Popup Modal -->
-<div id="confirmationModal" class="modal">
-    <div id="modal-content">
-        <p>Are you sure you want to accept?</p>
-        <div class="modal-buttons">
-            <button id="confirmYes" class="confirm-button yes-button">Yes</button>
-            <button id="confirmNo" class="confirm-button no-button">No</button>
+    <div id="confirmationModal" class="modal">
+        <div id="modal-content">
+            <p>Are you sure you want to accept?</p>
+            <div class="modal-buttons">
+                <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+                <button id="confirmNo" class="confirm-button no-button">No</button>
+            </div>
         </div>
     </div>
-</div>
 
-
-
-
-
+    <!-- Popup Modal2 -->
+    <div id="confirmationModal2" class="modal2">
+        <div id="modal-content2">
+            <p>Are you sure you want to decline?</p>
+            <div class="modal-buttons2">
+                <button id="confirmYes2" class="confirm-button yes-button2">Yes</button>
+                <button id="confirmNo2" class="confirm-button no-button2">No</button>
+            </div>
+        </div>
+    </div>
 
     <script src="../../../../../public/js/manager/events/page1/page1.js"></script>
-    <script type="module" src="../../../../../public/js/components/buttons.js"></script>
 </body>
 </html>
