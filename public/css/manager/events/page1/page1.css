@@ -95,17 +95,50 @@ body {
 }
 
 .accept-button {
-    background-color: green;
-    height: 5vh;
-    width: 120px;
-    border-radius: 20px;
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.accept-button:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.accept-button:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .decline-button {
-    background-color: red;
-    height: 5vh;
-    width: 120px;
-    border-radius: 20px;
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.decline-button:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.decline-button:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
 
 .text1 {
@@ -202,7 +235,7 @@ body {
 }
 
 #span01{
-    margin-left: 7%;
+    margin-left:8.5%;
 }
 
 #span02{
@@ -211,12 +244,12 @@ body {
 
 
 #span1{
-    margin-left: 1%;
+    margin-left: 0%;
     
 }
 
 #span2{
-    margin-right: 15%;
+    margin-right: 6%;
     
 }
 
@@ -347,6 +380,99 @@ body {
 }
 
 .no-button:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+
+
+
+
+/* Modal (popup) container */
+.modal2 {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 100; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Modal content box */
+#modal-content2 {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Adjust size to fit the page width */
+    max-width: 500px; /* Optional: set a maximum width */
+    text-align: center;
+    border-radius: 10px;
+}
+
+.modal-buttons2 {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px; /* Add some space above buttons */
+}
+
+.confirm-button2 {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    flex: 1; /* Make buttons flexible to take up equal space */
+    margin: 0 5px; /* Space between buttons */
+}
+
+.yes-button2 {
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.yes-button2:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.yes-button2:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.no-button2 {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.no-button2:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.no-button2:active {
     background-color: #e9ecef;
     box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
