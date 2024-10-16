@@ -25,12 +25,9 @@
             <button class="tab-button" id="pending-button">Pending</button>
         </div>
         <div class="filter-section">
-            <div class="filter-dropdown">
-                <select name="date-filter" id="date-filter">
-                    <option value="" disabled selected>Date</option>
-                    <!-- Add more options as needed -->
-                </select>
-                </div>
+            <div class="filter-date">
+                <input type="date" id="start-date" name="start-date">
+            </div>
             <div class="filter-dropdown">
                 <select name="player-filter" id="player-filter">
                     <option value="" disabled selected>Player</option>
@@ -40,6 +37,9 @@
             <div class="filter-dropdown">
                 <select name="payment-filter" id="payment-filter">
                     <option value="" disabled selected>Payment Status</option>
+                    <option value="" disabled selected>Paid</option>
+                    <option value="" disabled selected>Unpaid</option>
+                    <option value="" disabled selected>Partially Paid</option>
                     <!-- Add type options here -->
                 </select>
             </div>
@@ -207,6 +207,95 @@
             fetchBookingData();
         });
     </script>
+
+    <!-- Popup message -->
+    <div id="popup" class="popup-overlay">
+        <div class="popup-message">
+            <div class="container">
+                <div class="request-sent">
+                    <div class="success-message">
+                        <span class="icon">&#10004;</span>
+                        <span class="text">Request Sent!</span>
+                    </div>
+                    <p class="info-text">Your request for Event has been sent successfully. <br>We will notify you once the manager confirms availability.</p>
+                </div>
+        
+                <div class="event-details">
+                    <div class="detail-item">
+                        <span class="day"></span>
+                        <span class="month-year"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="icon"><img src="../../../../public/images/location.png"></span>
+                        <span class="location"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="price"></span>
+                    </div>
+                </div>
+        
+                <div class="button-container">
+                    <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
+                    <button class="paying " >payment process</button>
+                    <button class="close-btn" onclick="closePopup(event)">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--second popup message-->
+
+    <div class="popup-overlay" id="popupOverlay">
+  <div class="popup-container">
+    <div class="event-details">
+      <div class="event-row">
+        <span class="label">Event Name</span>
+        <span class="typing"></span>
+      </div>
+      <br><br><br>
+      <div class="event-row">
+        <span class="label">Booking Date</span>
+        <span class="dating"></span>
+      </div>
+      <br>
+      <div class="event-row">
+        <span class="label">Event Date</span>
+        <span class="price"></span>
+      </div>
+    </div>
+
+    <div class="booking-details">
+      <h3>BOOKING DETAILS</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking Venue</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="location"></td>
+            <td class="timing"></td>
+            <td class="staying"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="button-container" id="clicking">
+                <div class="button-data" data-text="Cancel Request" data-variant="alt"> </div>
+            </div>
+   <!-- 
+
+    <button class="close-btn1" id="closePopup">Close</button>
+  </div>-->
+  <div class="button-container" id="closePopup">
+                <div class="button-data" data-text="Cancel" data-variant="secondary"> </div>
+            </div>   
+</div>
     <script src="../../../../public/js/components/buttons.js"></script>
 </body>
 
