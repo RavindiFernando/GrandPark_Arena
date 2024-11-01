@@ -7,6 +7,103 @@
         /* public function register() {
         } */
 
+        /*kavindu's part*/
+        public function register() {
+            if($_SERVER['REQUEST_METHOD']=='POST'){
+                // form is submitting
+                //validate the data
+                $_POST = filter_input_array(INPUT_POST,FILTER_SANITIZE_STRING);
+                //input data
+
+                $data = [
+                    'name' => trim($_POST['name']),
+                    'email' => trim($_POST['email']),
+                    'password' => trim($_POST['password']),
+                    'confirm_pasword' => trim($_POST['confirm_password']),
+
+                    'name_err' => '',
+                    'email_err' => '',
+                    'password_err' => '',
+                    'confirm_pasword_err' => ''
+                    
+                ];
+
+                //validata each input
+                //validata name
+                if(empty($data['name'])) {
+                    $data['name_err'] = 'Please enter the name';
+                }
+
+                if(empty($data['email'])) {
+                    $data['email_err'] = 'Please enter the email';
+                }
+                else{
+                    //check email is already register or not
+                    if($this->userModel->findUserByEmail($data['email'])) {
+                        // User is found
+                        $data['email_err'] = 'email is already register';
+                    }
+
+                }
+
+                //valiate password
+                if(empty($data['password'])) {
+                    $data['password_err'] = 'please enter a password';
+                }
+
+                elseif(empty($data['confirm_password'])){
+                    $data['confirm_password_err'] = 'please confirm the password';
+                }
+
+                else{
+                    if($data['password']  != $data['confirm_pasword'] ){
+                        
+                            $data['confirm_password_err'] = 'password  are not matching';
+                        
+                    }
+                }
+
+                //validation i completed and no error then register the user
+                if(empty($data['name_err']) && empty($data['email_err']) && empty($data['password_err']) && empty($data['confirm_password_err'])){
+                    //Hash the password
+                    $data['password'] = password_hash($data['password'],PASSWORD_DEFAULT);
+                    //Register user
+                    if($this->userModel->register($data)){
+                       die('User is registered'); 
+                    }
+                    else{
+                        die('Something went wrong');
+                    }
+                }
+                else{
+                                    //load view
+                $this->view('users/v_register', $data);
+
+                }
+            }
+            else{
+                //initial form
+                $data = [
+                    'name' => '',
+                    'email' => '',
+                    'password' => '',
+                    'confirm_pasword' => '',
+
+                    'name_err' => '',
+                    'email_err' => '',
+                    'password_err' => '',
+                    'confirm_pasword_err' => ''
+                    
+                ];
+                //load view
+                $this->view('users/v_register', $data);
+            }
+
+            
+
+        }
+
+
         public function login() {
             if($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
