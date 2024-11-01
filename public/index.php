@@ -1,5 +1,5 @@
 <?php
-echo 'GPA-GIT';
+//echo 'GPA-GIT';
     require_once '../app/bootloader.php';
     require_once '../app/config/config.php';
 
