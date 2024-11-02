@@ -35,12 +35,9 @@
             <h3>Booking Details</h3>
             <ul id="booking-details-list"></ul>
             <div class="total-price">
-                <span>Total Price:</span>
-                <span id="total-price-value">Rs. 0.00</span>
+ 
             </div>
-            <div class="button-container">
-                <div class="button-data" data-text="Continue" data-variant="primary"></div>
-            </div>
+
         </div>
     </div>
 

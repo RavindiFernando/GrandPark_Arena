@@ -59,7 +59,7 @@ function setNavbar(userRole) {
         // Hide secondary links for guest
         document.getElementById('secondary-navbar').style.display = 'none';
 
-    } else { // Registered users
+    } else { // Registered users+coach
         navbarLinks.innerHTML = `
             <li><a href="/"><i class="fas fa-home"></i> HOME</a></li>
             <li><a href="/about"><i class="fas fa-info-circle"></i> ABOUT US</a></li>

@@ -6,6 +6,8 @@
     <title>Bookings</title>
     <link rel="stylesheet" href="../../../../../public/css/manager/events/page1/page1.css">
     <link rel="stylesheet" href="../../../components/buttons/buttons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../../public/css/components/buttons.css">
 </head>
 <body>
     <div class="navbar">
@@ -17,15 +19,15 @@
     </div>
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
-            <!-- Request Booking content goes here -->
+            <!-- Request Booking content -->
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
-                        <span id="span01">Name</span>
-                        <span id="span02">Booking Event Type</span>
-                        <span id="span1">Date</span>
-                        <span id="span2">Time</span>
-                        <!--<span id="span3">Amount Paid</span>-->
+                        <span id="wspan01">Name</span>
+                        <span id="wspan02">Booking Event Type</span>
+                        <span id="wspan1">Date</span>
+                        <span id="wspan2">Time</span>
+                        <span id="wspan3">Action</span>
                     </div>
                     <div class="table-row">
                         <span>kavindu</span>
@@ -33,52 +35,27 @@
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
                         <div class="action-buttons">
-                            <button type="button" class="accept-button">Accept</button>
-                            <button type="button" class="decline-button">Decline</button>
+                            <div class="button-container accept-button">Accept</div>
+                            <br>
+                            <div class="button-container decline-button">Decline</div>
                         </div>
-                        <span>
-                            
-                        <div class="input-group">
-                            <!--<input type="number" class="amount-input" id="input1" required>-->
-                            <!--<button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>-->
-                        </div>
-                        <div class="output1"></div>
-                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
-                    
-                </span>
-
                     <div class="table-row">
                         <span>kavindu</span>
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
                         <div class="action-buttons">
-                            <button type="button" class="accept-button">Accept</button>
-                            <button type="button" class="decline-button">Decline</button>
+                            <div class="button-container accept-button">Accept</div>
+                            <br>
+                            <div class="button-container decline-button">Decline</div>
                         </div>
-                        
-                        <span>
-                        <div class="input-group">
-                            <!--<input type="number" class="amount-input" id="input2" required>-->
-                           <!-- <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>-->
-                        </div>
-                        <span>
-                        <div class="output1"></div>
-                        <div class="input-group">
-                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
-                </span>
-                    </div>
-                </span>
-                    
-                     Additional rows as needed 
-                
                 </div>
             </form>
         </div>
         <div id="previous-content" class="tab-content">
-            <!-- Previous Bookings content goes here -->
+            <!-- Previous Bookings content -->
             <div class="booking-table">
                 <div class="table-header">
                     <span id="span01">Name</span>
@@ -92,12 +69,30 @@
                     <span>Playing Games</span>
                     <span>26/14 (Mon)</span>
                     <span>3:00pm - 4:00pm</span>
-                    <div class="action-buttons">
-                        <button type="button" class="accept-button">Accept</button>
-                        <button type="button" class="decline-button">Decline</button>
-                    </div>
                     <span>25000</span>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="confirmationModal" class="modal">
+        <div id="modal-content">
+            <p>Are you sure you want to accept?</p>
+            <div class="modal-buttons">
+                <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+                <button id="confirmNo" class="confirm-button no-button">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal2 -->
+    <div id="confirmationModal2" class="modal2">
+        <div id="modal-content2">
+            <p>Are you sure you want to decline?</p>
+            <div class="modal-buttons2">
+                <button id="confirmYes2" class="confirm-button yes-button2">Yes</button>
+                <button id="confirmNo2" class="confirm-button no-button2">No</button>
             </div>
         </div>
     </div>

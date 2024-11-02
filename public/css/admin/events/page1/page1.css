@@ -211,3 +211,7 @@ body {
     text-align: center;
 }
 
+.action-buttons{
+    display: flex; 
+    gap:20px; 
+  }

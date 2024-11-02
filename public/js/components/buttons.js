@@ -1,8 +1,16 @@
 // Function to create a button element with the specified text and variant
-function createButton(text, variant) {
+function createButton(text, variant, link) {
     const button = document.createElement('button');
     button.textContent = text;
     button.classList.add('custom-button', `button-${variant}`);
+    
+     // Add click event listener to redirect to the specified link
+     button.addEventListener('click', () => {
+        if (link) {
+            window.location.href = link;  // Navigate to the link when clicked
+        }
+    });
+    
     return button;
 }
 

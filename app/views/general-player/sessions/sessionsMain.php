@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cricket Training Facilities at GPA</title>
+    <title>Sessions- Main</title>
     <link rel="stylesheet" href="../../../../public/css/general-player/sessions/sessionsMain.css">
     <link rel="stylesheet" href="../../../../public/css/components/banner.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />

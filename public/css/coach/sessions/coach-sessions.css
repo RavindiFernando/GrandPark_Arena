@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+
+
+}
+
+.booking-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    margin-top: 20px;
+    background-color: #dbdbdb;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tab-header {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab-button {
+    flex: 1;
+    max-width: 200px;
+    padding: 8px;
+    border: none;
+    background-color: #565656;
+    border-radius: 10px 10px 0 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.tab-button.active {
+    background-color: rgb(9, 9, 9);
+    outline: 2px solid rgb(206, 2, 2);
+}
+
+.filter-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.filter-dropdown {
+    display: flex;
+    align-items: center;
+}
+
+.filter-date {
+    display: flex;
+    align-items: center;
+}
+
+#date-filter,
+#player-filter,
+#payment-filter {
+    padding: 7px;
+    font-size: 12px;
+    border-radius: 5px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    width: 130px;
+}
+
+.clear-all {
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 13px;
+    padding: 0;
+}
+
+.booking-table {
+    width: 100%;
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    background-color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+}
+
+.table-cell {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    color: #333;
+    padding: 5px 0;
+}
+
+.table-cell.head {
+    font-weight: bold;
+    color: #333;
+}
+
+.table-cell {
+    flex: 1;
+}
+
+.table-cell.actions {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.name {
+    flex: 2;
+}
+
+.button-container {
+    padding: 0px 0px 0px 0px;
+    margin-top: -25px;
+    margin-left: 40px;
+    font-size: 12px;
+    font-weight: 300;
+    display: flex; /* Use flexbox to arrange buttons side by side */
+    justify-content: space-between; /* Optional: space between buttons */
+    align-items: center;
+    
+}
+
+.custom-button {
+    margin: 0px 0px; /* Adjust margin as needed */
+    outline: 2px solid rgb(123, 123, 123);
+    padding: 0px;
+}
+
+/* Popup styling */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-message {
+    
+    padding: 50px;
+    border-radius: 10px;
+    text-align: center;
+    width: 400px;
+
+    
+   
+}
+
+.close-btn {
+    margin-top: 20px;
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+
+.button-primary:active {
+    background-color: #000000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+.close-btn:hover {
+    background-color: red;
+}
+
+
+
+.button-primary1 {
+background-color: #000000;
+color: #ffffff;
+padding: 8px 10px;
+margin-top: 20px;
+border: 1px solid transparent;
+border-radius: 10px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+box-shadow: 1px 1px 1px #000000;
+transition: background-color 0.3s, box-shadow 0.3s;
+margin-left: 0;
+}
+
+.button-container {
+    display: flex; /* Use flexbox for horizontal layout */
+    align-items: center; /* Vertically align the items */
+     /* Set the gap between the buttons */
+}
+
+
+
+#button-container1 {
+    padding-right: 30%;
+    gap: 50px;
+    /* Remove margin-left to prevent extra spacing */
+}
+
+
+
+@media (max-width: 768px) {
+    .tab-header {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    #date-filter,
+    #type-filter {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

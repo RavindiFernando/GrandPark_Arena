@@ -21,6 +21,7 @@ function showContent(tabId) {
 }
 
 //only for testing purpose
+/*
 document.addEventListener("DOMContentLoaded", function() {
     const cancelButton = document.querySelector(".button-data[data-text='Cancel']");
     cancelButton.addEventListener("click", function(event) {
@@ -28,8 +29,9 @@ document.addEventListener("DOMContentLoaded", function() {
       window.location.href = "../../../../../app/views/general-player/events/page2.php";
     });
   });
+*/
 
-
+  
 
 
 
@@ -46,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
         // Function to show or hide the popup for payment
         function showPopup(event) {
-            currentSelectedRow = event.target.closest('.table-row');
+            currentSelectedRow = event.target.closest('.table-row2');
     
             if (currentSelectedRow) {
                 const date = currentSelectedRow.querySelector('.head1.date').textContent.trim();
@@ -97,6 +99,9 @@ document.addEventListener("DOMContentLoaded", function() {
     
                 // Redirect to page4.html
                 window.location.href = './page4.php';
+
+
+
             } else {
                 console.log('No selected row');
             }
@@ -109,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
         // Function to update the visibility of payment buttons based on session status and payment status
         function updatePaymentButtons() {
-            const rows = document.querySelectorAll('.table-row');
+            const rows = document.querySelectorAll('.table-row2');
             rows.forEach(row => {
                 const statusCell = row.querySelector('.status'); // Select the status cell
                 const paymentButton = row.querySelector('.button-primary1'); // Ensure this is the correct selector
@@ -172,3 +177,163 @@ document.addEventListener("DOMContentLoaded", function() {
             updatePaymentButtons();
         });
     
+
+        function showPopup1(event) {
+            // Display the popup
+            const popup = document.getElementById("popupOverlay");
+            popup.style.display = "flex"; 
+        
+            const row = event.target.closest('.table-row2'); 
+        
+            if (row) {
+                const date = row.querySelector('.head1.date').textContent;
+                const venue = row.querySelector('.venue').textContent;
+                const price = row.querySelector('.pay').textContent;
+                const type1 = row.querySelector('.type').textContent;
+                const time1 = row.querySelector('.time').textContent;
+                const status1 = row.querySelector('.status').textContent;
+                const paymentStatus = row.querySelector('.payment').textContent.trim();
+                 
+               
+                console.log(`${date}`);
+                console.log(`${venue}`);
+                console.log(`${price}`);
+                console.log(`${type1}`);
+                
+                
+                // Use more specific query selectors to avoid conflicts
+                const popupContainer = popup.querySelector('.popup-container');
+                //const dayElement = popupContainer.querySelector('.day');
+                const locationElement = popupContainer.querySelector('.location');
+                const priceElement = popupContainer.querySelector('.price');
+                const typeElement = popupContainer.querySelector('.typing');
+                const dateElement = popupContainer.querySelector('.dating');
+                const timeElement = popupContainer.querySelector('.timing');
+                const statusElement = popupContainer.querySelector('.staying');
+
+               
+
+                //console.log(`${dayElement}`);
+                console.log(`${locationElement}`);
+                console.log(`${priceElement }`);
+                console.log(`${typeElement}`);
+                // Ensure the elements are found before updating
+                if (locationElement && priceElement && typeElement && dateElement && timeElement && statusElement) {
+                    //dayElement.textContent = date;
+                    locationElement.textContent = venue;
+                    priceElement.textContent = price;
+                    typeElement.textContent=type1;
+                    dateElement.textContent=date;
+                    timeElement.textContent=time1;
+                    statusElement.textContent=status1;
+
+
+
+                    
+                   
+                        const sessionDetails = {
+                            date: date,
+                            time: time1,
+                            type: type1,
+                            venue: venue,
+                            status: status1,
+                            paymentStatus: paymentStatus, 
+                            
+                        };
+                        console.log("Session Details being sent:", sessionDetails);
+    
+                        /*
+                        fetch('../../../../../app/views/general-player/events/page5.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(sessionDetails)
+                        })
+                        const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
+                        window.location.href = `page5.php?data=${sessionData}`; 
+                    */
+
+                        const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
+
+// You can use local storage or session storage instead
+localStorage.setItem('sessionData', sessionData);
+
+// Optionally, you can notify that the data is ready for use
+console.log("Session data stored in local storage.",sessionData);
+
+
+
+
+                } else {
+                    console.error("Popup elements not found.");
+                }
+            } else {
+                console.error("Row not found.");
+            }
+        }
+        
+        
+        // Event listener to open popup
+        document.getElementById('openPopup').addEventListener('click', function () {
+            document.getElementById('popupOverlay').style.display = 'flex';
+        });
+        
+        // Event listener to close popup
+        document.getElementById('closePopup').addEventListener('click', function () {
+            document.getElementById('popupOverlay').style.display = 'none';
+        });
+        // cncel request of second popup
+        document.addEventListener("DOMContentLoaded", function() {
+            const request = document.getElementById("clicking");
+            
+            request.addEventListener("click", function(event) {
+                
+                event.preventDefault();
+                window.location.href = "../../../../../app/views/general-player/events/page5.php"; // Use the relative path to the home.html page
+                
+            });
+        });
+        
+        function filterByDate() {
+            // Get the selected date from the date input (in YYYY-MM-DD format)
+            const selectedDate = document.getElementById('category').value;
+        
+            // Get all rows in the table (excluding the header row)
+            const rows = document.querySelectorAll('.table-row2');
+        
+            rows.forEach(row => {
+                // Extract the date from the table row (format like "26 Jul 2024")
+                const rowDateText = row.querySelector('.date').textContent.trim();
+                
+                // Manually parse the row date (e.g., "26 Jul 2024")
+                const [day, month, year] = rowDateText.split(' ');
+                
+                // Convert month abbreviation to a numerical month (e.g., "Jul" to "07")
+                const months = {
+                    'Jan': '01', 'Feb': '02', 'Mar': '03', 'Apr': '04',
+                    'May': '05', 'Jun': '06', 'Jul': '07', 'Aug': '08',
+                    'Sep': '09', 'Oct': '10', 'Nov': '11', 'Dec': '12'
+                };
+                const monthNumber = months[month];
+        
+                // Format the row date as YYYY-MM-DD
+                const formattedRowDate = `${year}-${monthNumber}-${day.padStart(2, '0')}`;
+                
+                // Compare the selected date with the row date
+                if (selectedDate === formattedRowDate) {
+                    // If the dates match, show the row
+                    row.style.display = 'flex'; // or 'table-row' if using a table element
+                } else {
+                    // If the dates do not match, hide the row
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        
+
+
+    // You can add an event listener to close the modal when clicking outside the container
+ 
+
