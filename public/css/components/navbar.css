@@ -12,7 +12,13 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Slight shadow for depth */
   border-bottom: 3px solid #d32f2f;
   font-family: 'Poppins', sans-serif; /* Set font family to Poppins */
+ /*  position: fixed; 
+  top: 0; 
+  left: 0;
+  right: 0;
+  z-index: 1000;  */
 }
+
 
 /* Logo */
 .navbar__logo img {

@@ -43,4 +43,4 @@ $controller = new ScheduleController($conn);
 $controller->updateSchedule();
 
 $conn->close();
-?>
+

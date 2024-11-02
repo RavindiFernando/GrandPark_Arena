@@ -6,8 +6,11 @@
     <title>Pay Your Monthly Fee</title>
     <link rel="stylesheet" href="../../../../public/css/academy-player/academy/payfee.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../../public/css/components/footer.css"> 
+    <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
 </head>
 <body>
+<?php include '../../components/navbar.php' ?>
     <div class="payment-container">
         <form class="payment-form">
             <h2>Pay Your Monthly Fee</h2>
@@ -36,7 +39,7 @@
                 <input type="text" id="amount-to-pay" value="Rs.2400.00" readonly>
             </div>
             <div class="payment-options">
-                <label><input type="radio" name="payment-method" value="payhere" required> Pay here <img src="payhere-logo.png" alt="PayHere"></label>
+                <label><input type="radio" name="payment-method" value="payhere" required> Pay here <img src="../../../../public/images/academy/payhere.png" alt="PayHere"></label>
                 <label><input type="radio" name="payment-method" value="credit-card" required> Credit Card</label>
             </div>
             <div class="terms">
@@ -45,8 +48,9 @@
             <button type="submit" class="pay-btn">Pay Now</button>
         </form>
         <div class="payment-image">
-            <img src="../../../../public/images/academy/image.png" alt="Payment Image">
+            <img src="../../../../public/images/academy/payment.png" alt="Payment Image">
         </div>
     </div>
+    <?php include '../../components/footer.php' ?>
 </body>
 </html>
