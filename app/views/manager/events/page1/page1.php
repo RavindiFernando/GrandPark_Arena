@@ -24,32 +24,62 @@
                 <div class="booking-table">
                     <div class="table-header">
                         <span id="wspan01">Name</span>
-                        <span id="wspan02">Booking Event Type</span>
+                        <span id="wspan01">Contact no</span>
+                        <span id="wspan01">Email</span>
+                        <span id="wspan01">Event Type</span>
                         <span id="wspan1">Date</span>
                         <span id="wspan2">Time</span>
-                        <span id="wspan3">Action</span>
+                        <span id="span3">Action</span>
+                        <span id="wspan3">Amount</span>
                     </div>
+                    
                     <div class="table-row">
-                        <span>kavindu</span>
-                        <span>Playing Games</span>
-                        <span>26/07 (Mon)</span>
-                        <span>3:00pm - 4:00pm</span>
+                        <span id='k1'>kavindu</span>
+                        
+                        <span id='k2'>0772972731</span>
+                        <span id='k3'>knavod898@gmail.com</span>
+                        <span id='k4'>Playing Games</span>
+                        <span id='k5'>26/07 (Mon)</span>
+                        <span id='k6'>3:00pm - 4:00pm</span>
+
                         <div class="action-buttons">
                             <div class="button-container accept-button">Accept</div>
                             <br>
                             <div class="button-container decline-button">Decline</div>
                         </div>
+
+                        <div class="input-group">
+                            <input type="number" class="amount-input" id="input1" required>
+                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
+                        </div>
+                        <div class="output1"></div>
+                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
+
                     <div class="table-row">
-                        <span>kavindu</span>
-                        <span>Playing Games</span>
-                        <span>26/07 (Mon)</span>
-                        <span>3:00pm - 4:00pm</span>
+                        <span id='k1'>kavindu</span>
+                        
+                        <span id='k2'>0772972731</span>
+                        <span id='k3'>knavod898@gmail.com</span>
+                        <span id='k4'>Playing Games</span>
+                        <span id='k5'>26/07 (Mon)</span>
+                        <span id='k6'>3:00pm - 4:00pm</span>
+
                         <div class="action-buttons">
                             <div class="button-container accept-button">Accept</div>
                             <br>
                             <div class="button-container decline-button">Decline</div>
                         </div>
+
+                        <div class="input-group">
+                            <input type="number" class="amount-input" id="input1" required>
+                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
+                        </div>
+                        <div class="output1"></div>
+                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+                    </div>
+
+                </span>
                     </div>
                 </div>
             </form>
@@ -59,17 +89,21 @@
             <div class="booking-table">
                 <div class="table-header">
                     <span id="span01">Name</span>
-                    <span id="span02">Booking Event Type</span>
+                    <span id="span01">Contact No</span>
+                    <span id="span01">Email</span>
+                    <span id="span02">Event Type</span>
                     <span id="span1">Date</span>
                     <span id="span2">Time</span>
                     <span id="span3">Amount Paid</span>
                 </div>
                 <div class="table-row">
-                    <span>kavindu</span>
-                    <span>Playing Games</span>
-                    <span>26/14 (Mon)</span>
-                    <span>3:00pm - 4:00pm</span>
-                    <span>25000</span>
+                    <span id='k11'>kavindu</span>
+                    <span id='k22'>0772972731</span>
+                    <span id='k33'>knavod898@gmail.com</span>
+                    <span id='k44'>Playing Games</span>
+                    <span id='k55'>26/14 (Mon)</span>
+                    <span id='k66'>3:00pm - 4:00pm</span>
+                    <span id='k77'>25000</span>
                 </div>
             </div>
         </div>
