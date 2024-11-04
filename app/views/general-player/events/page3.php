@@ -38,21 +38,28 @@
         
         <div class="tournament-table" id="upcoming-section">
             <div class="table-row1">
-                <div class="table-cell head">Date</div>
-                <div class="table-cell head">Time</div>
-                <div class="table-cell head">Type</div>
-                <div class="table-cell head">Venue</div>
-                <div class="table-cell head">Status</div>
-                <div class="table-cell head">Pay Status</div>
+<!--new one -->
+                <div class="table-cell head3">Name</div>
+                <div class="table-cell head4">Date</div>
+                <div class="table-cell head5">Time</div>
+                <div class="table-cell head">Email</div>
+                
+                <div class="table-cell head7">Type</div>
+                <div class="table-cell head8">Contact no</div>
+                <div class="table-cell head9">Status</div>
+                <div class="table-cell head10">Pay Status</div>
                 <div class="table-cell head">Payment</div>
                 <div class="table-cell head">Action</div>
             </div>
             
             <div class="table-row2">
+                <div class="table-cell head1 name">Nimal </div>
                 <div class="table-cell head1 date">26 Jul 2024 </div>
                 <div class="table-cell head1 time"> 15:00-16:00</div>
+                <div class="table-cell head1 email">Nimal898@gmail.com</div>
+                
                 <div class="table-cell head1 type">Singing Event</div>
-                <div class="table-cell head2 venue">Indoor Ground</div>
+                <div class="table-cell head2 venue">0772972731</div>
                 <div class="table-cell head2 status" >pending</div>
                 <div class="table-cell head2 payment">Pending</div>
                 <div class="table-cell head2 pay">Rs. 15000</div>
@@ -67,10 +74,13 @@
 
             <!-- Additional rows from your previous table -->
             <div class="table-row2">
+                <div class="table-cell head1 name">Nimal </div>
                 <div class="table-cell head1 date">29 Jul 2024  </div>
                 <div class="table-cell head1 time">10:00-11:00</div>
+                <div class="table-cell head1 email">Nimal@gmail.com</div>
+                
                 <div class="table-cell head1 type">Dancing Event</div>
-                <div class="table-cell head2 venue">Main Hall</div>
+                <div class="table-cell head2 venue">0716721718</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment ">Paid</div>
                 <div class="table-cell head2 pay">Rs. 20000</div>
@@ -84,10 +94,13 @@
             </div>
 
             <div class="table-row2">
+                <div class="table-cell head1 name">Nimal </div>
                 <div class="table-cell head1 date">30 Jul 2024 </div> 
                 <div class="table-cell head1 time"> 12:00-13:00</div>
+                <div class="table-cell head1 email">Nimal@gmail.com</div>
+    
                 <div class="table-cell head1 type">Cooking Class</div>
-                <div class="table-cell head2 venue">Outdoor Kitchen</div>
+                <div class="table-cell head2 venue">0703254035</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>
                 <div class="table-cell head2 pay">Rs. 25000</div>
@@ -110,10 +123,12 @@
             <!-- Completed section content -->
              
             <div class="table-row3">
+                <div class="table-cell head01">Name</div>
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
+                <div class="table-cell head">Email</div>
                 <div class="table-cell head">Type</div>
-                <div class="table-cell head">Venue</div>
+                <div class="table-cell head">contact no</div>
                 <div class="table-cell head">Status</div>
                 <div class="table-cell head">Pay status</div>
                 <div class="table-cell head">Payment</div>
@@ -121,10 +136,12 @@
             </div>
             
             <div class="table-row4">
+                <div class="table-cell head1 name">Nimal</div>
                 <div class="table-cell head1 date">26 Jul 2024</div>
                 <div class="table-cell head1 time">15:00-16:00</div>
+                <div class="table-cell head1 email">Nimal@gmail.com</div>
                 <div class="table-cell head1 type">Singing Event</div>
-                <div class="table-cell head2 venue">Indoor Ground</div>
+                <div class="table-cell head2 venue">0772972731</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>
                 <div class="table-cell head2 pay">Rs. 12500</div>
@@ -142,10 +159,12 @@
         
             <!-- Additional rows from your previous table -->
             <div class="table-row4">
+                <div class="table-cell head1 name">Nimal</div>
                 <div class="table-cell head1 date">29 Jul 2024 </div>
                 <div class="table-cell head1 time"> 10:00-11:00</div>
+                <div class="table-cell head1 email">Nimal@gmail.com</div>
                 <div class="table-cell head1 type">Dancing Event</div>
-                <div class="table-cell head2 venue">Main Hall</div>
+                <div class="table-cell head2 venue">0772972731</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Paid</div>
                 <div class="table-cell head2 pay">Rs. 15000</div>
@@ -225,7 +244,7 @@
       </div>
       <br>
       <div class="event-row">
-        <span class="label">Event Date</span>
+        <span class="label">Event Price</span>
         <span class="price"></span>
       </div>
     </div>
