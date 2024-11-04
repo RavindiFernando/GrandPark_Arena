@@ -247,6 +247,7 @@ padding: 10px;
 .head {
     font-weight: bold;
     
+    
 }
 
 .head1 {
@@ -260,6 +261,55 @@ text-align: center;
 
 }
 
+.head3 {
+    font-weight: bold;
+    padding-right: 5px;
+    text-align: left;
+    
+}
+.head4 {
+    font-weight: bold;
+    padding-right: 10px;
+    text-align: left;
+    
+}
+.head5 {
+    font-weight: bold;
+    gap: 5px;
+    text-align: left;
+    
+}
+.head7 {
+    font-weight: bold;
+    gap: 5px;
+    text-align: right;
+    
+}
+.head8 {
+    font-weight: bold;
+    gap: 6px;
+    text-align: right;
+    
+}
+
+.head9 {
+    font-weight: bold;
+    gap: 5px;
+    text-align: right;
+    
+}
+.head10 {
+    font-weight: bold;
+    gap: 5px;
+    text-align: right;
+    
+}
+.head01 {
+    font-weight: bold;
+    gap: 5px;
+    text-align: left;
+    
+}
 /* Popup styling */
 .popup-overlay {
     position: fixed;
@@ -473,6 +523,11 @@ margin-bottom: 10px;
         .cancel-button:active {
             background-color: #707070;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .table-cell.name{
+            text-align: center;
+            padding-right: 22px;
         }
         .table-cell.date {
             text-align: center;
