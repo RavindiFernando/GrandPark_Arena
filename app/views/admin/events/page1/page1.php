@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!--<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -19,7 +19,7 @@
     </div>
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
-            <!-- Request Booking content goes here -->
+           
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
@@ -70,12 +70,12 @@
                     </div>
                 </span>
                     
-                    <!-- Additional rows as needed -->
+                    
                 </div>
             </form>
         </div>
         <div id="previous-content" class="tab-content">
-            <!-- Previous Bookings content goes here -->
+           
             <div class="booking-table">
                 <span class="table-header">
                     <span id="span01">Name</span>
@@ -99,3 +99,4 @@
     <script src="../../../../../public/js/admin/events/page1/page1.js"></script>
 </body>
 </html>
+-->
