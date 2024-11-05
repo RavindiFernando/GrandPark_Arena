@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../../public/css/common/manager_post_create.css">
+  <link rel="stylesheet" href="../../../public/css/manager/manager_post_create.css">
   <title>Upload Form</title>
 </head>
 <body>
