@@ -70,7 +70,7 @@ function setNavbar(userRole) {
 
         navbarActions.innerHTML = `
             <a href="/profile"><i class="fas fa-user"></i></a>
-            <a href="/notifications"><i class="fa-solid fa-bell"></i></a>
+            <a href="#" id="notification-icon"><i class="fa-solid fa-bell"></i></a>
             <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
         `;
 
@@ -83,6 +83,36 @@ function setNavbar(userRole) {
 
         // Show secondary links for registered users
         document.getElementById('secondary-navbar').style.display = 'block';
+    }
+    //i add this(kavindu)
+    document.getElementById('notification-icon').addEventListener('click', toggleNotificationDropdown);
+}
+
+//i add this(kavindu)
+function toggleNotificationDropdown(event) {
+    event.preventDefault();
+    const dropdown = document.getElementById('notification-dropdown');
+    
+    if (!dropdown) {
+        const newDropdown = document.createElement('div');
+        newDropdown.id = 'notification-dropdown';
+        newDropdown.innerHTML = `
+            <ul>
+                <li>No new notifications</li>
+                <li><a href="/notifications">View all notifications</a></li>
+            </ul>
+        `;
+        newDropdown.style.position = 'absolute';
+        newDropdown.style.top = '50px';
+        newDropdown.style.right = '10px';
+        newDropdown.style.backgroundColor = '#fff';
+        newDropdown.style.border = '1px solid #ddd';
+        newDropdown.style.padding = '10px';
+        newDropdown.style.boxShadow = '0px 4px 8px rgba(0, 0, 0, 0.1)';
+        
+        document.body.appendChild(newDropdown);
+    } else {
+        dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
     }
 }
 
