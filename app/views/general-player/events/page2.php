@@ -11,14 +11,33 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../../../public/css/components/calendar.css">
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page2/booking.css">
+    <link rel="stylesheet" href="../../../../public/css/components/banner.css">
     <title>Booking Event Form</title>
 </head>
 <body>
+
 
     <script>
         localStorage.setItem('userRole', 'player'); // Set the user role as GuestUser
     </script>
     <div id="navbar-container"></div>
+    
+
+    <div id="banner-section"></div>
+
+<script src="../../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
+<script>
+    // Example usage
+    const homeBannerItems = [
+        { text: "Welcome to Our Platform", src: "../../../../../public/images/image3.jpg", type: "image" },
+        { text: "Discover Our Services", src: "../../../../../public/images/image2.jpg", type: "image" },
+        { text: "Experience the Best", src: "../../../../../public/videos/video1.mp4", type: "video" }
+    ];
+
+    const bannerElement = createBanner(homeBannerItems, false);
+    document.getElementById('banner-section').appendChild(bannerElement);
+</script>
+    
     <div class="venue-select-container">
         <div id="venue-select">
         Indoor Ground
