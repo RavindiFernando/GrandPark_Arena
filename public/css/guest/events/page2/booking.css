@@ -1,0 +1,97 @@
+/* netBooking.css */
+/* Container for calendar and booking details */
+@media screen  {
+    .booking-container {
+        display: flex;
+        justify-content: space-between;
+        margin-left: 200px;
+        margin-right: 200px;  /* Adjust this value if necessary */
+        margin-top: 10px;  /* Optional: Add top margin if needed */
+    }
+    /* Assuming the calendar is inside a container with a specific class or ID */
+    .calendar-container {
+        flex: 0.8; /* Allows the calendar to take up available space */
+    }
+    
+    .venue-select-container {
+        margin-left: 200px;
+        margin-top: 50px;
+    }
+    
+    .venue-select-container {
+        padding-bottom: 30px;
+        width: 420px;
+    }
+    
+    #venue-select {
+        width: 100%;
+        padding: 8px;
+        border: 2px solid #bb1010;
+        border-radius: 4px;
+        font-size: 14px;
+        color: #333;
+        background-color: white;
+    }
+    
+    /* Booking Details */
+    .booking-details-section {
+        margin-left: 20px; /* Space between calendar and booking details */
+        border: 1px solid #ccc;
+        padding: 20px;
+        border-radius: 4px;
+        width: 500px;
+        background-color: rgb(219, 217, 217);
+    }
+    
+    /* Booking item styling */
+    .booking-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+    }
+    
+    .booking-detail {
+        display: flex;
+        gap: 10px;
+        color: #333;
+        font-size: 16px;
+    }
+    
+    .booking-item span {
+        font-weight: 600;
+    }
+    
+    .remove-booking {
+        color: #bb1010;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .remove-booking:hover {
+        text-decoration: underline;
+    }
+    
+    /* Total Price Section */
+    .total-price {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 16px;
+        font-weight: bold;
+    }
+    
+    /* Continue Button */
+    #button-container {
+        margin-top: 20px;
+        align-items: left;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    #button-container:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+    }
