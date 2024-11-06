@@ -8,8 +8,14 @@
     <link rel="stylesheet" href="../../../components/buttons/buttons.css">
     <link rel="stylesheet" href="../../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../../public/css/styles.css">
+    <link rel="stylesheet" href="../../../../../public/css/components/navbar.css"/>
 </head>
 <body>
+<script>
+        localStorage.setItem('userRole', 'manager'); 
+    </script> 
+    <div id="navbar-container"></div>
     <div class="navbar">
         <h1 class="text1">CANCEL BOOKINGS</h1>
     </div>
@@ -85,6 +91,7 @@
         </div>
         
     </div>
+    <script src="../../../../../public/js/components/navbar.js"></script>
     <script type="module" src="../../../../../public/js/components/buttons.js"></script>
     <script src="../../../../../public/js/manager/events/page2/ page2.js"></script>
 </body>
