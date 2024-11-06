@@ -1,0 +1,75 @@
+/* Overall page styling */
+body {
+    background-color: #1a1a1a; /* Dark background */
+    color: #f0f0f0; /* Light text for readability */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Notification container */
+.notification-container {
+    width: 600px;
+    padding: 20px;
+    background-color: #2e2e2e; /* Dark ash background */
+    color: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    font-family: Arial, sans-serif;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Container heading */
+.notification-container h2 {
+    text-align: center;
+    color: #cccccc; /* Light ash color */
+    margin-bottom: 20px;
+    font-size: 1.6em;
+}
+
+/* Notification card */
+.notification {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #3b3b3b; /* Medium ash background */
+    color: #dcdcdc;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s;
+}
+
+.notification:hover {
+    background-color: #4a4a4a; /* Slightly lighter for hover */
+    transform: translateY(-2px); /* Lift effect on hover */
+}
+
+/* Notification text */
+.notification-text {
+    font-size: 1em;
+}
+
+/* Close button */
+.close-btn {
+    background: transparent;
+    border: none;
+    color: #a9a9a9; /* Light ash for close button */
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #ffffff; /* Brightens on hover */
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

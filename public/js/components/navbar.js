@@ -98,8 +98,8 @@ function toggleNotificationDropdown(event) {
         newDropdown.id = 'notification-dropdown';
         newDropdown.innerHTML = `
             <ul>
-                <li>No new notifications</li>
-                <li><a href="/notifications">View all notifications</a></li>
+                
+                <li><a href="../../../views/common/notify.php" style="text-decoration: none;">View all notifications</a></li>
             </ul>
         `;
         newDropdown.style.position = 'absolute';
@@ -109,6 +109,8 @@ function toggleNotificationDropdown(event) {
         newDropdown.style.border = '1px solid #ddd';
         newDropdown.style.padding = '10px';
         newDropdown.style.boxShadow = '0px 4px 8px rgba(0, 0, 0, 0.1)';
+        newDropdown.style.borderRadius='10px';
+        newDropdown.style.backgroundColor='#e0f7fa';
         
         document.body.appendChild(newDropdown);
     } else {
