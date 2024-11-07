@@ -11,6 +11,7 @@
 <body>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/components/navbar.php'; ?>
 
+<!-- academyinventory.php (view file) -->
 <header>
     <div class="logo">
         <h1>GPA Academy Inventory !!</h1>
@@ -20,6 +21,7 @@
         <button id="search-item"><i class="fa fa-filter"></i> Search item</button>
     </div>
 </header>
+
 
 <main>
     <div class="product-grid">
@@ -41,6 +43,9 @@
         <?php endif; ?>
     </div>
 </main>
+
+<!-- Add Item Form (Initially hidden, will be shown dynamically by JS) -->
+<div id="add-item-form-container"></div>
 
 <script src="/GPA-FrontEnd/public/js/manager/academy/academystore.js"></script>
 </body>

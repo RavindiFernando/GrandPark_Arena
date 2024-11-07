@@ -6,7 +6,7 @@
     } 
 
     public function findUserByEmail($email) {
-        $this->db->query('SELECT * FROM Users WHERE email = :email');
+        $this->db->query('SELECT * FROM User WHERE email = :email');
         $this->db->bind(':email', $email);
 
         $row = $this->db->single();
@@ -22,7 +22,7 @@
     // Login the user
     public function login($email, $password) {
         // Query the user by email
-        $this->db->query('SELECT * FROM Users WHERE email = :email');
+        $this->db->query('SELECT * FROM User WHERE email = :email');
         $this->db->bind(':email', $email);
     
         // Fetch the single row for the user
@@ -39,4 +39,3 @@
     }
     
 }
-?>

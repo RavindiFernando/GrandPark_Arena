@@ -1,0 +1,127 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e6deeca8;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+   /*  background-image: url('../../images/academy/cricket3.avif'); */
+}
+
+.lg-container {
+    background: linear-gradient(135deg, #000, #333); /* Gradient for a modern look */
+    padding: 40px 30px;
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2); /* Deeper shadow for elegance */
+    color: white;
+    text-align: center;
+}
+
+.lg-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.lg-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-icon {
+    background-color: #f6f5f7;
+    color: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.input-icon:hover {
+    background-color: #ddd;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-icon input {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    padding-left: 10px;
+}
+
+button {
+    padding: 12px;
+    background-color: #9B0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #8b0000; /* Slight darkening on hover */
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(1);
+}
+
+.error {
+    color: #ff4040;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+span {
+    font-size: 14px;
+    color: #ddd;
+}
+
+span a {
+    color: #9B0000;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+span a:hover {
+    text-decoration: underline;
+}
+
+.lg-container {
+    background-image: url('../../images/academy/cricket2.avif');
+    background-size: cover;
+    background-position: center;
+    animation: moveBackground 10s linear infinite;
+}
+
+@keyframes moveBackground {
+    0% { background-position: 0 0; }
+    100% { background-position: 100% 100%; }
+}
+
+.input-icon:hover {
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+}
+
+.lg-container {
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Thin border for contrast */
+}
