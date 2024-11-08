@@ -1,83 +1,109 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Bind the 'add-item' button to show the form
-    document.getElementById('add-item').addEventListener('click', addItem);
-});
+    // Show the form when "Add Item" button is clicked
+    document.getElementById('add-item').addEventListener('click', showAddItemForm);
 
-// Function to show the Add Item form
-function addItem() {
-    console.log("Add item button clicked!");
+    // Handle form submission for adding an item
+    document.getElementById('add-item-form').addEventListener('submit', function (e) {
+        e.preventDefault(); // Prevent default form submission
 
-    const formHTML = `
-        <div id="add-item-form-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
-            <div id="add-item-form" style="background: white; padding: 20px; border-radius: 8px; width: 300px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
-                <h2>Add New Item</h2>
-                <form id="add-item-form-element">
-                    <label for="name">Item Name:</label>
-                    <input type="text" id="name" name="name" required>
-                    <label for="price">Price:</label>
-                    <input type="number" id="price" name="price" required>
-                    <label for="quantity">Quantity:</label>
-                    <input type="number" id="quantity" name="quantity" required>
-                    <label for="image">Image URL:</label>
-                    <input type="text" id="image" name="image" required>
-                    <button type="submit">Add Item</button>
-                    <button type="button" id="cancel-button">Cancel</button>
-                </form>
-            </div>
-        </div>
-    `;
-    
-    // Insert the form HTML into the page
-    document.body.insertAdjacentHTML('beforeend', formHTML);
+        // Collect form data
+        const name = document.getElementById('item-name').value;
+        const price = document.getElementById('item-price').value;
+        const quantity = document.getElementById('item-quantity').value;
+        const image = document.getElementById('item-image').value;
 
-    // Bind the cancel button to close the form
-    document.getElementById('cancel-button').addEventListener('click', () => {
-        document.getElementById('add-item-form-overlay').remove();
-    });
-
-    // Bind form submission to handle adding the item
-    document.getElementById('add-item-form-element').addEventListener('submit', submitAddItemForm);
-}
-
-// Handle form submission
-async function submitAddItemForm(event) {
-    event.preventDefault(); // Prevent the default form submission
-
-    const name = document.getElementById('name').value;
-    const price = document.getElementById('price').value;
-    const quantity = document.getElementById('quantity').value;
-    const image = document.getElementById('image').value;
-
-    const itemData = {
-        name: name,
-        price: price,
-        quantity: quantity,
-        image: image
-    };
-
-    try {
-        const response = await fetch('/GPA-FrontEnd/app/controllers/Inventory/addItem', {
+        // Send AJAX request to add item
+        fetch('/GPA-FrontEnd/inventory/addItem', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(itemData)
+            body: JSON.stringify({ name, price, quantity, image })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Response data:', data); // Log the response to debug
+            if (data.success) {
+                alert('Item added successfully');
+                location.reload(); // Reload the page to show the new item
+            } else {
+                alert(data.message || 'Error adding item');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error adding item');
         });
+    });
+});
 
-        const result = await response.json();
+function showAddItemForm() {
+    document.getElementById('add-item-form-container').style.display = 'block';
+}
 
-        if (result.success) {
-            alert('Item added successfully');
-            // Optionally refresh the product list after adding the item
-            fetchProducts(); // Ensure this function exists to refresh the product display
+function hideAddItemForm() {
+    document.getElementById('add-item-form-container').style.display = 'none';
+}
+
+function transformToSearchBox() {
+    const searchButton = document.getElementById('search-item');
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.placeholder = 'Search by item name...';
+    searchInput.id = 'search-input';
+    searchButton.parentNode.replaceChild(searchInput, searchButton); // Replace button with input
+
+    // Add event listener to filter items as user types
+    searchInput.addEventListener('input', filterItems);
+
+    // Change the button text to 'Search'
+    searchInput.focus();
+
+    // Add a close button (X) to reset the search and revert to the original button
+    const closeButton = document.createElement('button');
+    closeButton.textContent = 'X';
+    closeButton.id = 'close-search';
+    closeButton.onclick = resetSearch;
+
+    // Insert the close button next to the search input
+    searchInput.parentNode.appendChild(closeButton);
+}
+
+function filterItems() {
+    const searchQuery = document.getElementById('search-input').value.toLowerCase();
+    const items = document.querySelectorAll('.product-item');
+
+    items.forEach(item => {
+        const itemName = item.getAttribute('data-name').toLowerCase();
+        if (itemName.includes(searchQuery)) {
+            item.style.display = 'block'; // Show item
         } else {
-            alert('Failed to add item: ' + result.message);
+            item.style.display = 'none'; // Hide item
         }
+    });
+}
 
-        // Close the form
-        document.getElementById('add-item-form-overlay').remove();
-    } catch (error) {
-        console.error('Error adding item:', error);
-        alert('Error adding item');
+function resetSearch() {
+    const searchInput = document.getElementById('search-input');
+    searchInput.value = ''; // Clear search input
+    filterItems(); // Reapply filter to reset the items
+
+    // Replace the search input with the original button
+    const searchButton = document.createElement('button');
+    searchButton.id = 'search-item';
+    searchButton.innerHTML = '<i class="fa fa-filter"></i> Search item';
+    searchButton.onclick = transformToSearchBox;
+
+    searchInput.parentNode.replaceChild(searchButton, searchInput); // Replace input with button
+
+    // Remove the close button
+    const closeButton = document.getElementById('close-search');
+    if (closeButton) {
+        closeButton.remove();
     }
 }

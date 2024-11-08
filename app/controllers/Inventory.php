@@ -1,10 +1,13 @@
-<?php 
-class Inventory extends Controller {
-    public function __construct() {
+<?php
+class Inventory extends Controller
+{
+    public function __construct()
+    {
         $this->inventoryModel = $this->model('M_Inventory');
     }
 
-    public function index() {
+    public function index()
+    {
         // Fetch all inventory items
         $items = $this->inventoryModel->getAllItems();
 
@@ -15,29 +18,40 @@ class Inventory extends Controller {
         $this->view('manager/academy/academyinventory', $data);
     }
 
-    // Function to handle adding an item to the inventory
-    public function addItem() {
+    public function addItem()
+    {
+        // Clear any previous output
+        ob_clean();
+
+        // Check if the request is a POST request
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            // Decode the JSON request body
             $data = json_decode(file_get_contents("php://input"));
 
-            $name = $data->name;
-            $price = $data->price;
-            $quantity = $data->quantity;
-            $image = $data->image;
+            // Validate input
+            if (!empty($data->name) && !empty($data->price) && !empty($data->quantity) && !empty($data->image)) {
+                // Prepare item data for insertion
+                $itemData = [
+                    'name' => $data->name,
+                    'price' => $data->price,
+                    'quantity' => $data->quantity,
+                    'image' => $data->image
+                ];
 
-            // Validation (simple checks)
-            if (empty($name) || empty($price) || empty($quantity) || empty($image)) {
-                echo json_encode(['success' => false, 'message' => 'All fields are required']);
-                return;
-            }
-
-            // Call the model method to insert the item into the database
-            $result = $this->inventoryModel->addItem($name, $price, $quantity, $image);
-
-            if ($result) {
-                echo json_encode(['success' => true]);
+                // Add item to the database
+                if ($this->inventoryModel->addItem($itemData)) {
+                    header('Content-Type: application/json');
+                    echo json_encode(['success' => true]);
+                    exit;
+                } else {
+                    header('Content-Type: application/json');
+                    echo json_encode(['success' => false, 'message' => 'Database insertion failed']);
+                    exit;
+                }
             } else {
-                echo json_encode(['success' => false, 'message' => 'Failed to add item']);
+                header('Content-Type: application/json');
+                echo json_encode(['success' => false, 'message' => 'Invalid input data']);
+                exit;
             }
         }
     }
