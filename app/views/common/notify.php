@@ -1,10 +1,18 @@
 <?php
-// Sample notifications array
+// Sample notifications array with images and long content
 $notifications = [
-    "New message from Admin",
-    "Your profile was updated successfully",
-    "Reminder: Your subscription expires soon",
-    "New comment on your post"
+    [
+        "description" => str_repeat("Profile update details. ", 15),
+        "image" => "../../../public/images/grand-park-arena.png"
+    ],
+    [
+        "description" => str_repeat("Please renew your subscription to avoid interruption. ", 20),
+        "image" => "" // No image for this notification
+    ],
+    [
+        "description" => str_repeat("Please renew your subscription to avoid interruption. ", 20),
+        "image" => "../../../public/images/arena.jpg"
+    ]
 ];
 ?>
 
@@ -21,7 +29,12 @@ $notifications = [
         <h2>Notifications</h2>
         <?php foreach ($notifications as $notification): ?>
             <div class="notification">
-                <span class="notification-text"><?php echo htmlspecialchars($notification); ?></span>
+                <?php if (!empty($notification['image'])): ?>
+                    <img src="<?php echo htmlspecialchars($notification['image']); ?>" alt="Notification Image" class="notification-image">
+                <?php endif; ?>
+                <div class="notification-content">
+                    <p class="notification-text"><?php echo htmlspecialchars($notification['description']); ?></p>
+                </div>
                 <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
             </div>
         <?php endforeach; ?>
