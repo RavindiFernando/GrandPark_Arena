@@ -18,7 +18,7 @@
 
 
     <script>
-        localStorage.setItem('userRole', 'player'); // Set the user role as GuestUser
+        localStorage.setItem('userRole', 'general-player'); // Set the user role as GuestUser
     </script>
     <div id="navbar-container"></div>
     

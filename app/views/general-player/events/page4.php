@@ -11,7 +11,7 @@
 <body>
 
     <script>
-        localStorage.setItem('userRole', 'Manager'); // Set the user role as Manager
+        localStorage.setItem('userRole', 'general-player'); // Set the user role as Manager
     </script>
 
     <script>

@@ -25,7 +25,27 @@ function setNavbar(userRole) {
     navbarActions.innerHTML = '';
     navbarSecondaryLinks.innerHTML = '';
 
-    if (userRole === 'manager' || userRole === 'admin') {
+    /*i add this (kavindu) */
+    if (userRole === 'manager'){
+        navbarLinks.innerHTML = `
+        <li><a href="/sessions">SESSIONS</a></li>
+        <li><a href="/tournaments">TOURNAMENTS</a></li>
+        <li><a href="/academy">ACADEMY</a></li>
+        <li><a href="/events">EVENTS</a></li>
+    `;
+
+    navbarActions.innerHTML = `
+        <a href="/"><i class="fas fa-home"></i></a>
+        <a href="../../../manager/manager_post_create.php"><i class="fas fa-bell"></i></a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
+    `;
+
+    // Hide secondary links for manager or admin
+    document.getElementById('secondary-navbar').style.display = 'none';
+
+    }
+
+    else if ( userRole === 'admin') {
         navbarLinks.innerHTML = `
             <li><a href="/sessions">SESSIONS</a></li>
             <li><a href="/tournaments">TOURNAMENTS</a></li>
