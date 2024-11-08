@@ -1,0 +1,550 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f8fa;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 24px;
+    height: 15vh;
+    /*margin-top: 3%;   get the previous layout*/
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    padding: 1px;  /* Remove padding to bring the buttons closer */
+    margin-top: 8px; /* Set margin-top to 0 to bring the buttons closer to the table */
+    margin-bottom: 10px; /* Optional: Add a small margin below the buttons for spacing from the table */
+    margin-left: -43%;
+}
+
+.tab {
+    background-color: #837D7C;
+    border: none;
+    padding: 20px 20px;
+    margin: 0 1px;
+    cursor: pointer;
+    color: white;
+    border-radius: 7px;
+    width: 15%;
+}
+
+.tab.active {
+    background-color: red; /* Change active tab button color to red */
+}
+
+.booking-table {
+    max-width: 1600px;
+    margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
+    background-color: #f0fff0;
+    padding: 20px;
+    border-radius: 10px;
+    color: black;
+    height: 70vh;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 2px solid #555;
+    background-color: black;
+    color: white;
+    height: 8vh;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.table-header {
+    font-weight: bold;
+}
+
+.table-row {
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #555;
+    padding-left: 0%;
+    border-radius: 5px;
+    color: black;
+    height: 7vh;
+    border-radius: 20px;
+    margin-left: 0%;
+    padding: 10px;
+    
+    
+}
+
+.table-row span {
+    flex: 1;
+    text-align: center;
+    padding-right: 10%;
+}
+
+.action-buttons {
+    
+    text-align: center;
+    display: flex; 
+    gap:10px; 
+}
+
+.accept-button, .decline-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    margin: 0 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.accept-button {
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    margin-left: -20%;
+}
+
+.accept-button:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.accept-button:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.decline-button {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.decline-button:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.decline-button:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.text1 {
+    margin-top: 0.5%;
+}
+
+.tab {
+    background-color: #837D7C;
+    border: none;
+    padding: 20px 20px;
+    margin: 0 1px;
+    cursor: pointer;
+    color: white;
+    border-radius: 7px;
+    width: 15%;
+}
+
+.tab.active {
+    background-color: red; /* Change active tab button color to red */
+}
+
+.tab-content {
+    display: none; /* Hide all tab contents by default */
+}
+
+.tab-content.active-content {
+    display: block; /* Show active tab content */
+}
+
+#set-button {
+    background-color: rgb(215, 215, 213);
+    height: 3vh;
+    width: 75px;
+    border-radius: 20px;
+    margin-right: -60%;
+}
+
+#type1 input {
+    height: 5vh;
+    width: 100%; /* Adjust the width as needed */
+    font-size: 16px; /* Adjust the font size if needed */
+    padding: 3px; /* Add some padding for a better look */
+    border-radius: 5px; /* Optional: Add border radius to match your design */
+    border: 1px solid #ccc; /* Optional: Define the border for the input */
+    margin-left: -30px;
+}
+
+.action-buttons1 {
+    flex: 2;
+    text-align: center;
+}
+
+.accept-button1 {
+    background-color: rgb(133, 136, 133);
+    height: 3vh;
+    width: 100px;
+    border-radius: 20px;
+    color: white;
+}
+
+.edit-button {
+    background-color: rgb(133, 136, 133);
+    height: 3vh;
+    width: 100px;
+    border-radius: 20px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px; /* Optional: match font size */
+    margin-left: 10px; /* Add space between amount and button */
+}
+
+/* Optional: Add hover effect for better user experience */
+.edit-button:hover {
+    background-color: rgb(120, 123, 120); /* Slightly darker shade for hover effect */
+}
+
+/* New styles for aligning the Amount Paid and Edit button */
+.amount-container {
+    display: flex;
+    align-items: center; /* Align items vertically in the center */
+    gap: 10px; /* Add space between the amount value and the button */
+    flex: 2; /* Adjust flex-grow to fit your layout */
+    justify-content: center; /* Center the content horizontally if needed */
+}
+
+.amount-value {
+    font-size: 16px; /* Adjust font size as needed */
+    color: black; /* Match with  design */
+}
+
+.output1 {
+    margin-top: 10% 9px;
+}
+
+#span01{
+    margin-left:1%;
+}
+
+#span02{
+    margin-left: 2%;
+}
+
+
+#span1{
+    margin-left: 1%;
+    
+}
+
+#span2{
+    margin-right: 6%;
+    
+}
+
+#span3{
+    margin-right: 6.5%;
+    
+}
+
+#k1{
+    margin-left:0%; 
+}
+
+#k2{
+    margin-left:-5%; 
+}
+
+#k3{
+    margin-left:-5%; 
+}
+
+#k4{
+    margin-left:-5%; 
+}
+#k5{
+    margin-left:-5%; 
+}
+#k6{
+    margin-left:-5%; 
+    
+}
+ .amount-input {
+    height: 3vh;
+    width: 110px; /* Adjust the width as needed */
+    font-size: 16px; /* Adjust the font size if needed */
+    padding: 3px; /* Add some padding for a better look */
+    border-radius: 5px; /* Optional: Add border radius to match your design */
+    border: 1px solid #ccc; /* Optional: Define the border for the input */
+}
+#k11{
+    margin-left: 1%; 
+}
+#k22{
+    margin-left: -1%; 
+}
+#k33{
+    margin-left: -1%; 
+}
+#k44{
+    margin-left: -5%; 
+}
+#k55{
+    margin-left: -2%; 
+}
+#k66{
+    margin-left: -3%; 
+}
+#k77{
+    margin-left: 3%; 
+}
+
+#wspan01{
+    margin-left: 1%;
+}
+
+#wspan02{
+    margin-left: 5%;
+}
+
+#wspan03{
+    margin-left: 5%;
+}
+
+#wspan04{
+    margin-left: 8%;
+}
+
+#wspan1{
+    margin-left: 5%;
+    
+}
+
+#wspan2{
+    margin-left:5%
+    
+}
+
+#wspan3{
+    margin-left: 5%;
+    
+}
+#wspan4{
+    margin-left: 5%;
+    
+}
+#wspan5{
+    margin-left: 11%;
+    margin-right: 60px;
+    
+}
+
+
+/* Modal (popup) container */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 100; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Modal content box */
+#modal-content {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Adjust size to fit the page width */
+    max-width: 500px; /* Optional: set a maximum width */
+    text-align: center;
+    border-radius: 10px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px; /* Add some space above buttons */
+}
+
+.confirm-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    flex: 1; /* Make buttons flexible to take up equal space */
+    margin: 0 5px; /* Space between buttons */
+}
+
+.yes-button {
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.yes-button:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.yes-button:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.no-button {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.no-button:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.no-button:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+
+
+
+
+/* Modal (popup) container */
+.modal2 {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 100; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Modal content box */
+#modal-content2 {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Adjust size to fit the page width */
+    max-width: 500px; /* Optional: set a maximum width */
+    text-align: center;
+    border-radius: 10px;
+}
+
+.modal-buttons2 {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px; /* Add some space above buttons */
+}
+
+.confirm-button2 {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    flex: 1; /* Make buttons flexible to take up equal space */
+    margin: 0 5px; /* Space between buttons */
+}
+
+.yes-button2 {
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.yes-button2:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.yes-button2:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.no-button2 {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.no-button2:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.no-button2:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.input-group1{
+    margin-left: 10%;
+}
