@@ -114,6 +114,7 @@ body {
             </div>
         </div>
     </div>
+    
     <script src="../../../../public/js/components/homecard.js"></script>
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
 </body>
