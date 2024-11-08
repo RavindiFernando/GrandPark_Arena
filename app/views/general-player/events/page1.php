@@ -106,6 +106,6 @@
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/components/navbar.js"></script>
     <script src="../../../../public/js/general-player/events/page1/page1.js"></script>
-    
+    <!--general player -->
 </body>
 </html>
