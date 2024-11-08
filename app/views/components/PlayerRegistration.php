@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
     <title>GrandParkArena</title>
-    <link href="../../../public/css/components/login.css" rel="stylesheet">
+    <link href="/GPA-FrontEnd/public/css/components/playerregistration.css" rel="stylesheet">
 </head>
 
 <body>
@@ -39,8 +39,8 @@
         <div class="left-c">
             <div class="header">GrandParkArena</div>
             <div class="lg-link">
-                <span class="lg-i active" id="sgi">Sign up</span>
-                <span class="lg-i" id="lgi">Login</span>
+                <span class="lg-i active" id="sgi">Academy Player</span>
+                <span class="lg-i" id="lgi">General Player</span>
             </div>
             <div class="content">
                 <form class="signup-container" id="sign_up" method="POST" action="">
@@ -56,8 +56,8 @@
                         <input class="input-i" type="password" name="confirm_password" required placeholder="Confirm password">
                         <i class="fas fa-lock"></i>
                     </div>
-                    <button type="submit" name="signup" style="color: white;">Sign up</button>
-                    <span class="sg-b" style="color: white;">Already have an account ? <a href="" id="lga">Login</a></span>
+                    <button type="submit" name="signup" style="color: white;">Register</button>
+                    <span class="sg-b" style="color: white;">Already have an account ? <a href="" id="lga">LogIn</a></span>
                 </form>
 
                 <form class="login-container" id="login" method="POST" action="">
@@ -69,22 +69,24 @@
                         <input class="input-i" type="password" name="password" required placeholder="Enter password">
                         <i class="fas fa-lock"></i>
                     </div>
-                    <span style="color: white;">Forgot your password?</span>
-                    <button type="submit" name="login" style="color: white;">Login</button>
-                    <span style="color: white;">Don't have an account? <a href="" id="sga">Sign up</a></span>
+                    <button type="submit" name="login" style="color: white;">Register</button>
+                    <span style="color: white;">Already have an account? <a href="" id="sga">LogIn</a></span>
                 </form>
             </div>
         </div>
         <div class="right-c">
            <div class="content active" id="sign-up">
-             <h1>Already have an account ?</h1>
-             <button class="right-btn" id="sgbt1">Login your account</button>
+             <h1>Want to book your own nets and play sessions with your mates?</h1>
+             <button class="right-btn" id="sgbt1">Click Here</button>
            </div>
            <div class="content" id="sign-in">
-            <h1>Don't you have an account</h1>
-            <button class="right-btn" id="lgbt1">Create account</button>
+            <h1>Want to be a part of our academy and learn something new?</h1>
+            <button class="right-btn" id="lgbt1">Click Here</button>
           </div>
         </div>
     </div>
 
-    <script src="../../../public/js/components/login.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/playerregistration.js"></script>
+ 
+
+ 
