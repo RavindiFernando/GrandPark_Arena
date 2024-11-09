@@ -86,6 +86,6 @@
         // Call the function on page load to populate the table
         window.onload = fetchTournamentData;
     </script>
-<script src="../../../../public/js/components/navbar.js"></script>
+
 </body>
 </html>
