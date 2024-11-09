@@ -1,0 +1,155 @@
+/* Overall page styling */
+body {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Notification container */
+.notification-container {
+    width: 800px;
+    max-height: 90vh;
+    padding: 20px;
+    background-color: #2e2e2e;
+    color: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.5s ease-in-out;
+    overflow-y: scroll; /* Enable scrolling */
+    scrollbar-width: none; /* Firefox hides scrollbar */
+}
+
+/* Hide scrollbar for Webkit browsers (Chrome, Safari) */
+.notification-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Container heading */
+.notification-container h2 {
+    text-align: center;
+    color: #cccccc;
+    margin-bottom: 20px;
+    font-size: 1.6em;
+}
+
+/* Notification card */
+.notification {
+    background-color: #3b3b3b;
+    color: #dcdcdc;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.notification:hover {
+    background-color: #4a4a4a;
+    transform: translateY(-2px);
+}
+
+/* Notification image at the top */
+.notification-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    object-fit: cover; /* Ensures image fits within boundaries without distortion */
+}
+
+/* Notification content */
+.notification-content {
+    max-height: 120px;
+    overflow-y: scroll; /* Enable scrolling for overflow content */
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+    scrollbar-width: none; /* Firefox hides scrollbar */
+}
+
+/* Hide scrollbar for Webkit browsers (Chrome, Safari) */
+.notification-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Notification text */
+.notification-text {
+    font-size: 1em;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Close button */
+.close-btn {
+    background: transparent;
+    border: none;
+    color: #a9a9a9;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: color 0.3s;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.close-btn:hover {
+    color: #ffffff;
+}
+
+/* Style for the edit button */
+.edit {
+    background-color: #4CAF50; /* Green color */
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.edit:hover {
+    background-color: #45a049; /* Slightly darker green */
+    transform: scale(1.05); /* Slight grow effect */
+}
+
+/* Style for the delete button */
+.delete {
+    background-color: #f44336; /* Red color */
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.delete:hover {
+    background-color: #e53935; /* Slightly darker red */
+    transform: scale(1.05); /* Slight grow effect */
+}
+
+.button-container {
+    display: flex;
+    gap: 10px; /* Adds space between buttons */
+    margin-top: 10px;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

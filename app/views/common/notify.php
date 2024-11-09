@@ -35,7 +35,7 @@ $notifications = [
                 <div class="notification-content">
                     <p class="notification-text"><?php echo htmlspecialchars($notification['description']); ?></p>
                 </div>
-                <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
+                <!--<button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>-->
             </div>
         <?php endforeach; ?>
     </div>
