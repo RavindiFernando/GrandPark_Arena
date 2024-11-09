@@ -18,9 +18,9 @@
     <label for="image">Attach Image:</label>
     <input type="file" id="image" name="image" accept="image/*" >
     
-    <button type="submit">Submit</button>
+    <button type="submit" id="button1">Submit</button>
   </form>
 </div>
-
+<script src="../../../public/js/manager/manager_post_create.js"></script>
 </body>
 </html>
