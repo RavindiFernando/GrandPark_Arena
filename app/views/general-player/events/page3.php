@@ -71,7 +71,7 @@
                     
                 </div>
             </div>
-
+    
             <!-- Additional rows from your previous table -->
             <div class="table-row2">
                 <div class="table-cell head1 name">Nimal </div>
