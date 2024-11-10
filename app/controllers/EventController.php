@@ -56,8 +56,10 @@ class EventController extends Controller
     
             // Check if all required data is present
             if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
+                $this->view('general-player/events/page3',$data);
                 // Attempt to insert booking
                 if ($this->eventModel->addBooking($data)) {
+                    
                     header('Location: ' . URLROOT . '/general-player/events/page3.php');
                     exit;
                 } else {
@@ -81,7 +83,7 @@ class EventController extends Controller
 
         // Pass the data to the view
         $data = ['event' => $eventData];
-        $this->view('general-player/events/page3');
+        $this->view('general-player/events/page3',$data);
     }
 
 }
