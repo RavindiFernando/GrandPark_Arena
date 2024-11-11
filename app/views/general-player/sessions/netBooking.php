@@ -57,28 +57,28 @@
                 <span id="total-price-value">Rs. 0.00</span>
             </div>
             <div class="button-container">
-                <div class="button-data" data-text="Continue" data-variant="primary"></div>
+                <button id="continue-button" class="button-data" data-text="Continue" data-variant="primary">Continue</button>
             </div>
             <!-- Payment Section (Initially Hidden) -->
             <div id="payment-section" class="payment-section" style="display: none;">
                 <div class="payment-details">
                     <div class="total">
                         <span>Total:</span>
-                        <span id="total-amount">Rs. 6000.00</span>
+                        <span id="total-amount">Rs. 0.00</span>
                     </div>
                     <div class="amount-due-now">
                         <span>Amount Due Now (40%):</span>
-                        <span id="due-now-amount">Rs. 2400.00</span>
+                        <span id="due-now-amount">Rs. 0.00</span>
                     </div>
                     <div class="amount-pay">
                         <label for="amount-pay-input">Amount You Wish to Pay:</label>
-                        <input type="number" id="amount-pay-input" class="amount-input" value="2400.00" disabled>
+                        <input type="number" id="amount-pay-input" class="amount-input" value="0.00" disabled>
                     </div>
                     <div class="note">
                         <span class="note-text">A minimum payment of 40% is required to confirm your booking*</span>
                     </div>
                     <div class="button-container">
-                        <div class="button-data" data-text="Continue" data-variant="primary"></div>
+                        <div id="continue-button" class="button-data" data-text="Continue" data-variant="primary"></div>
                     </div>
                 </div>
             </div>
