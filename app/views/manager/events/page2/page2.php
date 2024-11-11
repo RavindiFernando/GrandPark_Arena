@@ -30,18 +30,22 @@
             <!-- Request Booking content goes here -->
             <form id="booking-form">
                 <div class="booking-table">
+                    
                     <div class="table-header">
                         <span id="span01">Name</span>
-                        <span id="span02">Booking Event Type</span>
+                        <span id="span02">Type</span>
                         <span id="span1">Date</span>
                         <span id="span2">Time</span>
-                        <span id="span3"></span>
+                        <span id="span3">Amount</span>
                     </div>
+
+
                     <div class="table-row">
                         <span>kavindu</span>
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
+                        <span>10000</span>
                         <div class="action-buttons">
                         <div class="button-container" id="button-container2">
                 <div class="button-data" data-text="Refund" data-variant="alt"> </div>
@@ -64,6 +68,7 @@
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
+                        <span>12000</span>
                         <div class="action-buttons">
                         <div class="button-container" id="button-container2">
                 <div class="button-data" data-text="Refund" data-variant="alt"> </div>
