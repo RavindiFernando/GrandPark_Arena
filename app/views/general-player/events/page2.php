@@ -1,3 +1,10 @@
+
+<?php require_once '../../../../app/config/config.php'; ?>
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,24 +74,26 @@
     <div class="booking-form-container">
         <div class="booking-form">
             <h2>Booking Event</h2>
-            <form id="booking-form">
+            
+            <form id="booking-form" action="<?= URLROOT ?>/app/controllers/EventController/bookEvent" method="POST">
+           
                 <div class="form-group">
                     <label for="name">Name</label>
-                    <input type="text" id="name" placeholder="Name">
+                    <input type="text" id="name" placeholder="Name" name="name">
                 </div>
                 <div class="form-group">
                     <label for="event-type">Type of event</label>
-                    <input type="text" id="event-type" placeholder="Type of event">
+                    <input type="text" id="event-type" placeholder="Type of event" name="event_type">
                 </div>
                 <div class="form-group">
                     <label for="date">Date</label>
-                    <input type="date" id="date">
+                    <input type="date" id="date"  name="date">
                 </div>
                 <br>
                 <div class="form-group time-group">
                     <label for="time-from">Time *</label>
                     <div class="time-selects">
-                        <select id="time-from">
+                        <select id="time-from"  name="time_from" required>
                             <option value="" disabled selected>From</option> 
                             <option value="08:00">8 a.m.</option>
                             <option value="09:00">9 a.m.</option>
@@ -100,7 +109,7 @@
                             <option value="07:00">7 p.m.</option>
                             <option value="08:00">8 p.m.</option>
                         </select>
-                        <select id="time-to">
+                        <select id="time-to" name="time_to" required>
                             <option value="" disabled selected>To</option> 
                             <option value="08:00">8 a.m.</option>
                             <option value="09:00">9 a.m.</option>
@@ -120,11 +129,11 @@
                 </div>
                 <div class="form-group">
                     <label for="contact">Contact no</label>
-                    <input type="tel" id="contact" placeholder="Contact No">
+                    <input type="tel" id="contact" placeholder="Contact No" name="contact">
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Email">
+                    <input type="email" id="email" placeholder="Email"  name="email">
                 </div>
                 <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
                 <div class="button-container">
