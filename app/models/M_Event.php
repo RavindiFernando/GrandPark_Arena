@@ -13,6 +13,7 @@ class M_Event
     // Constructor to initialize Database
     public function __construct()
     {
+        
         echo "Initializing M_Event..."; // Debug message
         $this->db = new Database(); // Initialize Database connection
         echo "Database instance created."; // Debug message
@@ -66,3 +67,5 @@ class M_Event
         return $this->db->single();
     }
 }
+
+$event = new M_Event();
