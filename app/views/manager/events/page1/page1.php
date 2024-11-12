@@ -23,7 +23,8 @@
     </div>
     <div class="tabs">
         <button class="tab active" id="request-tab" onclick="showContent('request')">Request Booking</button>
-        <button class="tab" id="previous-tab" onclick="showContent('previous')">Previous Bookings</button>
+        <button class="tab" id="previous-tab" onclick="showContent('previous')">Accept Bookings</button>
+        <button class="tab" id="decline-tab" onclick="showContent('decline')">Decline Booking</button>
     </div>
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
@@ -31,24 +32,24 @@
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
-                        <span id="wspan01">Name</span>
-                        <span id="wspan01">Contact no</span>
-                        <span id="wspan01">Email</span>
-                        <span id="wspan01">Event Type</span>
-                        <span id="wspan1">Date</span>
-                        <span id="wspan2">Time</span>
-                        <span id="span3">Action</span>
-                        <span id="wspan3">Amount</span>
+                        <span class="wspan01">Name</span>
+                        <span class="wspan01">Contact no</span>
+                        <span class="wspan01">Email</span>
+                        <span class="wspan01">Event Type</span>
+                        <span class="wspan1">Date</span>
+                        <span class="wspan2">Time</span>
+                        <span class="span3">Action</span>
+                        <span class="wspan3">Amount</span>
                     </div>
                     
                     <div class="table-row">
-                        <span id='k1'>kavindu</span>
+                        <span class='k1'>kavindu</span>
                         
-                        <span id='k2'>0772972731</span>
-                        <span id='k3'>knavod898@gmail.com</span>
-                        <span id='k4'>Playing Games</span>
-                        <span id='k5'>26/07 (Mon)</span>
-                        <span id='k6'>3:00pm - 4:00pm</span>
+                        <span class='k2'>0772972731</span>
+                        <span class='k3'>knavod898@gmail.com</span>
+                        <span class='k4'>Playing Games</span>
+                        <span class='k5'>26/07 (Mon)</span>
+                        <span class='k6'>3:00pm - 4:00pm</span>
 
                         <div class="action-buttons">
                             <div class="button-container accept-button">Accept</div>
@@ -65,13 +66,13 @@
                     </div>
 
                     <div class="table-row">
-                        <span id='k1'>kavindu</span>
+                        <span class='k1'>kavindu</span>
                         
-                        <span id='k2'>0772972731</span>
-                        <span id='k3'>knavod898@gmail.com</span>
-                        <span id='k4'>Playing Games</span>
-                        <span id='k5'>26/07 (Mon)</span>
-                        <span id='k6'>3:00pm - 4:00pm</span>
+                        <span class='k2'>0772972731</span>
+                        <span class='k3'>knavod898@gmail.com</span>
+                        <span class='k4'>Playing Games</span>
+                        <span class='k5'>26/07 (Mon)</span>
+                        <span class='k6'>3:00pm - 4:00pm</span>
 
                         <div class="action-buttons">
                             <div class="button-container accept-button">Accept</div>
@@ -96,23 +97,45 @@
             <!-- Previous Bookings content -->
             <div class="booking-table">
                 <div class="table-header">
-                    <span id="span01">Name</span>
-                    <span id="span01">Contact No</span>
-                    <span id="span01">Email</span>
-                    <span id="span02">Event Type</span>
-                    <span id="span1">Date</span>
-                    <span id="span2">Time</span>
-                    <span id="span3">Amount Paid</span>
+                    <span class="span01">Name</span>
+                    <span class="span01">Contact No</span>
+                    <span class="span01">Email</span>
+                    <span class="span02">Event Type</span>
+                    <span class="span1">Date</span>
+                    <span class="span2">Time</span>
+                    <span class="span3">Amount Paid</span>
                 </div>
                 <div class="table-row">
-                    <span id='k11'>kavindu</span>
-                    <span id='k22'>0772972731</span>
-                    <span id='k33'>knavod898@gmail.com</span>
-                    <span id='k44'>Playing Games</span>
-                    <span id='k55'>26/14 (Mon)</span>
-                    <span id='k66'>3:00pm - 4:00pm</span>
-                    <span id='k77'>25000</span>
+                    <span class='k11'>kavindu</span>
+                    <span class='k22'>0772972731</span>
+                    <span class='k33'>knavod898@gmail.com</span>
+                    <span class='k44'>Playing Games</span>
+                    <span class='k55'>26/14 (Mon)</span>
+                    <span class='k66'>3:00pm - 4:00pm</span>
+                    <span class='k77'>25000</span>
                 </div>
+            </div>
+        </div>
+
+        <!-- Decline Booking Tab Content -->
+    <div id="decline-content" class="tab-content">
+        <div class="booking-table">
+            <div class="table-header">
+                <span class="vspan1">Name</span>
+                <span class="vspan2">Contact No</span>
+                <span class="vspan3">Email</span>
+                <span class="vspan4">Event Type</span>
+                <span class="vspan5">Date</span>
+                <span class="vspan6">Time</span>
+            </div>
+
+            <div class="table-row">
+                <span>James Brown</span>
+                <span>0779876543</span>
+                <span>jamesbrown@example.com</span>
+                <span>Meeting</span>
+                <span>28/07 (Wed)</span>
+                <span>10:00am - 11:00am</span>
             </div>
         </div>
     </div>

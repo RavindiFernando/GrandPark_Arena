@@ -246,49 +246,49 @@ body {
     margin-top: 10% 9px;
 }
 
-#span01{
+.span01{
     margin-left:1%;
 }
 
-#span02{
+.span02{
     margin-left: 2%;
 }
 
 
-#span1{
+.span1{
     margin-left: 1%;
     
 }
 
-#span2{
+.span2{
     margin-right: 6%;
     
 }
 
-#span3{
+.span3{
     margin-right: 6.5%;
     
 }
 
-#k1{
+.k1{
     margin-left:0%; 
 }
 
-#k2{
+.k2{
     margin-left:-5%; 
 }
 
-#k3{
+.k3{
     margin-left:-5%; 
 }
 
-#k4{
+.k4{
     margin-left:-5%; 
 }
-#k5{
+.k5{
     margin-left:-5%; 
 }
-#k6{
+.k6{
     margin-left:-5%; 
     
 }
@@ -300,52 +300,79 @@ body {
     border-radius: 5px; /* Optional: Add border radius to match your design */
     border: 1px solid #ccc; /* Optional: Define the border for the input */
 }
-#k11{
+.k11{
     margin-left: 1%; 
 }
-#k22{
+.k22{
     margin-left: -1%; 
 }
-#k33{
+.k33{
     margin-left: -1%; 
 }
-#k44{
+.k44{
     margin-left: -5%; 
 }
-#k55{
+.k55{
     margin-left: -2%; 
 }
-#k66{
+.k66{
     margin-left: -3%; 
 }
-#k77{
+.k77{
     margin-left: 3%; 
 }
 
-#wspan01{
+.wspan01{
     margin-left: 1%;
 }
 
-#wspan02{
+.wspan02{
     margin-left: 7%;
 }
 
 
-#wspan1{
+.wspan1{
     margin-left: -1%;
     
 }
 
-#wspan2{
+.wspan2{
     margin-left: 1%;
     
 }
 
-#wspan3{
+.wspan3{
     margin-right: 6.5%;
     
 }
 
+.vspan1{
+    margin-left: 1.5%;
+    
+}
+
+.vspan2{
+    margin-left: 2%;
+    
+}
+.vspan3{
+    margin-right: 1%;
+    
+}
+
+.vspan4{
+    margin-left: 9%;
+    
+}
+.vspan5{
+    margin-right: 3%;
+    
+}
+
+.vspan6{
+    margin-right: 12%;
+    
+}
 
 /* Modal (popup) container */
 .modal {
