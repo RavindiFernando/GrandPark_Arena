@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../../public/css/common/manager_post_create.css">
+  <link rel="stylesheet" href="../../../public/css/manager/manager_post_create.css">
   <title>Upload Form</title>
 </head>
 <body>
@@ -18,9 +18,9 @@
     <label for="image">Attach Image:</label>
     <input type="file" id="image" name="image" accept="image/*" >
     
-    <button type="submit">Submit</button>
+    <button type="submit" id="button1">Submit</button>
   </form>
 </div>
-
+<script src="../../../public/js/manager/manager_post_create.js"></script>
 </body>
 </html>

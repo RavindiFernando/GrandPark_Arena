@@ -1,131 +1,109 @@
-// Function to render products (now also includes data-id)
-function renderProducts(products) {
-    const productGrid = document.querySelector('.product-grid');
-    productGrid.innerHTML = ''; // Clear current products
-    products.forEach(product => {
-        productGrid.innerHTML += `
-            <div class='product-item' data-id='${product.id}'>
-                <img src='${product.image}' alt='${product.name}'>
-                <h2>${product.name}</h2>
-                <p>Rs. ${product.price}</p>
-                <p>Quantity: ${product.quantity}</p>
-                <div class='product-actions'>
-                    <i class='fa fa-pencil-square-o update-icon' aria-hidden='true'></i>
-                    <i class='fa fa-trash-o delete-icon' aria-hidden='true'></i>
-                </div>
-            </div>
-        `;
-    });
-}
-
-// Fetch products from the server
-async function fetchProducts() {
-    try {
-        const response = await fetch('/GPA-FrontEnd/app/controllers/Inventory/getItems'); // Adjust to your actual endpoint
-        const products = await response.json();
-        renderProducts(products);
-    } catch (error) {
-        console.error('Error fetching products:', error);
-    }
-}
-
-// Function to add a new item
-async function addItem() {
-    const name = prompt('Enter product name:');
-    const price = prompt('Enter product price:');
-    const quantity = prompt('Enter product quantity:');
-    const image = prompt('Enter image URL:'); 
-
-    if (name && price && quantity) {
-        const newItem = { name, price, quantity, image };
-        try {
-            const response = await fetch('/GPA-FrontEnd/app/controllers/Inventory/addItem', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(newItem),
-            });
-            if (response.ok) {
-                fetchProducts(); // Re-fetch products after adding
-            } else {
-                alert('Failed to add item: ' + response.statusText); // Log response status
-            }
-        } catch (error) {
-            console.error('Error adding item:', error);
-        }
-    }
-}
-
-
-// Function to update an item
-async function updateItem(productId) {
-    const productElement = document.querySelector(`.product-item[data-id='${productId}']`);
-    const productName = productElement.querySelector('h2').innerText;
-    const productPrice = productElement.querySelector('p:nth-of-type(1)').innerText.replace('Rs. ', '');
-    const productQuantity = productElement.querySelector('p:nth-of-type(2)').innerText.replace('Quantity: ', '');
-
-    const newName = prompt('Enter new product name:', productName);
-    const newPrice = prompt('Enter new product price:', productPrice);
-    const newQuantity = prompt('Enter new product quantity:', productQuantity);
-    const newImage = prompt('Enter new image URL:', productElement.querySelector('img').src);
-
-    const updatedItem = { name: newName, price: newPrice, quantity: newQuantity, image: newImage };
-
-    try {
-        const response = await fetch(`/GPA-FrontEnd/app/controllers/Inventory/updateItem/${productId}`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(updatedItem),
-        });
-        if (response.ok) {
-            fetchProducts(); // Re-fetch products after updating
-        } else {
-            alert('Failed to update item.');
-        }
-    } catch (error) {
-        console.error('Error updating item:', error);
-    }
-}
-
-// Function to delete an item
-async function deleteItem(productId) {
-    try {
-        const response = await fetch(`/GPA-FrontEnd/app/controllers/Inventory/deleteItem/${productId}`, {
-            method: 'DELETE',
-        });
-        if (response.ok) {
-            fetchProducts(); // Re-fetch products after deleting
-        } else {
-            alert('Failed to delete item.');
-        }
-    } catch (error) {
-        console.error('Error deleting item:', error);
-    }
-}
-
-// Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
-    fetchProducts(); // Initial fetch of products
+    // Show the form when "Add Item" button is clicked
+    document.getElementById('add-item').addEventListener('click', showAddItemForm);
 
-    // Add item event
-    document.getElementById('add-item').addEventListener('click', addItem);
+    // Handle form submission for adding an item
+    document.getElementById('add-item-form').addEventListener('submit', function (e) {
+        e.preventDefault(); // Prevent default form submission
 
-    // Search item event
-    document.getElementById('search-item').addEventListener('click', searchItems);
+        // Collect form data
+        const name = document.getElementById('item-name').value;
+        const price = document.getElementById('item-price').value;
+        const quantity = document.getElementById('item-quantity').value;
+        const image = document.getElementById('item-image').value;
 
-    // Update and Delete events using event delegation
-    document.querySelector('.product-grid').addEventListener('click', (e) => {
-        const productId = parseInt(e.target.closest('.product-item').getAttribute('data-id'));
-        if (e.target.classList.contains('update-icon')) {
-            updateItem(productId);
-        }
-        if (e.target.classList.contains('delete-icon')) {
-            if (confirm('Are you sure you want to delete this item?')) {
-                deleteItem(productId);
+        // Send AJAX request to add item
+        fetch('/GPA-FrontEnd/inventory/addItem', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, price, quantity, image })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Response data:', data); // Log the response to debug
+            if (data.success) {
+                alert('Item added successfully');
+                location.reload(); // Reload the page to show the new item
+            } else {
+                alert(data.message || 'Error adding item');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error adding item');
+        });
     });
 });
+
+function showAddItemForm() {
+    document.getElementById('add-item-form-container').style.display = 'block';
+}
+
+function hideAddItemForm() {
+    document.getElementById('add-item-form-container').style.display = 'none';
+}
+
+function transformToSearchBox() {
+    const searchButton = document.getElementById('search-item');
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.placeholder = 'Search by item name...';
+    searchInput.id = 'search-input';
+    searchButton.parentNode.replaceChild(searchInput, searchButton); // Replace button with input
+
+    // Add event listener to filter items as user types
+    searchInput.addEventListener('input', filterItems);
+
+    // Change the button text to 'Search'
+    searchInput.focus();
+
+    // Add a close button (X) to reset the search and revert to the original button
+    const closeButton = document.createElement('button');
+    closeButton.textContent = 'X';
+    closeButton.id = 'close-search';
+    closeButton.onclick = resetSearch;
+
+    // Insert the close button next to the search input
+    searchInput.parentNode.appendChild(closeButton);
+}
+
+function filterItems() {
+    const searchQuery = document.getElementById('search-input').value.toLowerCase();
+    const items = document.querySelectorAll('.product-item');
+
+    items.forEach(item => {
+        const itemName = item.getAttribute('data-name').toLowerCase();
+        if (itemName.includes(searchQuery)) {
+            item.style.display = 'block'; // Show item
+        } else {
+            item.style.display = 'none'; // Hide item
+        }
+    });
+}
+
+function resetSearch() {
+    const searchInput = document.getElementById('search-input');
+    searchInput.value = ''; // Clear search input
+    filterItems(); // Reapply filter to reset the items
+
+    // Replace the search input with the original button
+    const searchButton = document.createElement('button');
+    searchButton.id = 'search-item';
+    searchButton.innerHTML = '<i class="fa fa-filter"></i> Search item';
+    searchButton.onclick = transformToSearchBox;
+
+    searchInput.parentNode.replaceChild(searchButton, searchInput); // Replace input with button
+
+    // Remove the close button
+    const closeButton = document.getElementById('close-search');
+    if (closeButton) {
+        closeButton.remove();
+    }
+}

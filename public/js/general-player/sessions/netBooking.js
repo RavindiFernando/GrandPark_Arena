@@ -1,6 +1,4 @@
-// NetBooking-Specific Logic
-
-// Define the available time slots for each day (customize as needed)
+// Define available time slots
 const allTimeSlots = [
     "08:00 - 09:00",
     "09:00 - 10:00",
@@ -15,14 +13,12 @@ const allTimeSlots = [
     "19:00 - 20:00"
 ];
 
-// Fetching net booking data
+// Fetch net booking data
 async function fetchNetBookingData() {
     try {
-        const response = await fetch('../../../../app/views/general-player/sessions/schedule.json'); // Update with your actual endpoint
+        const response = await fetch('../../../../app/views/general-player/sessions/schedule.json');
         if (!response.ok) throw new Error('Failed to fetch data');
-        const data = await response.json();
-        // Return data directly, we will filter in the update functions
-        return data;
+        return await response.json();
     } catch (error) {
         console.error('Error fetching data:', error);
         return [];
@@ -31,18 +27,20 @@ async function fetchNetBookingData() {
 
 let bookingData = [];
 
-// Initialize the booking system
+// Initialize booking system
 async function initializeNetBooking() {
     bookingData = await fetchNetBookingData();
-    renderCalendar(); // Render the calendar after data is loaded
+    renderCalendar();
+    // Initially hide the payment section
+    document.getElementById('payment-section').style.display = 'none';
 }
 
-// Update the state of the calendar based on selected venue and date
+// Update calendar state based on venue and date selection
 function updateCalendarState() {
     const venue = venueSelect.value;
     const filteredData = bookingData.filter(session => session.venue === venue);
-
     const dayElements = calendarGrid.querySelectorAll('.calendar-day');
+
     dayElements.forEach(dayElement => {
         const day = parseInt(dayElement.textContent);
         if (day) {
@@ -50,25 +48,13 @@ function updateCalendarState() {
             const dateString = formatDate(date);
             const dateSessions = filteredData.filter(session => session.date === dateString);
 
-            // Initialize available slots for the current date
             let availableSlots = [...allTimeSlots];
             dateSessions.forEach(session => {
                 availableSlots = availableSlots.filter(slot => slot !== session.timeSlots);
             });
 
-            // Disable the day if all time slots are booked
-            if (availableSlots.length === 0) {
-                dayElement.classList.add('disabled');
-            } else {
-                dayElement.classList.remove('disabled');
-            }
-
-            // Highlight the selected date if it's currently selected
-            if (selectedDate && date.toDateString() === selectedDate.toDateString()) {
-                dayElement.classList.add('selected');
-            } else {
-                dayElement.classList.remove('selected');
-            }
+            dayElement.classList.toggle('disabled', availableSlots.length === 0);
+            dayElement.classList.toggle('selected', selectedDate && date.toDateString() === selectedDate.toDateString());
         }
     });
 
@@ -76,7 +62,6 @@ function updateCalendarState() {
 }
 
 function renderTimeSlots() {
-    // Clear previous slots
     timeSlots.innerHTML = '';
 
     if (selectedDate) {
@@ -85,23 +70,16 @@ function renderTimeSlots() {
         const venueData = bookingData.filter(session => session.venue === venue && session.date === dateString);
 
         let availableSlots = [...allTimeSlots];
-
-        // Filter out booked slots
         venueData.forEach(session => {
             availableSlots = availableSlots.filter(slot => slot !== session.timeSlots);
         });
 
-        // Check if any slots are available
         if (availableSlots.length > 0) {
             availableSlots.forEach(slot => {
                 const slotButton = document.createElement('button');
                 slotButton.classList.add('time-slot');
                 slotButton.textContent = slot;
-
-                // Attach event listener
                 slotButton.addEventListener('click', () => handleSlotSelection(slot));
-
-                // Append the button to the timeSlots container
                 timeSlots.appendChild(slotButton);
             });
         } else {
@@ -112,31 +90,18 @@ function renderTimeSlots() {
     }
 }
 
-
-// Initialize selected bookings array
 let selectedBookings = [];
 
-// Handle slot selection, update the booking details box
 function handleSlotSelection(slot) {
     const selectedDateFormatted = formatDate(selectedDate);
-
-    // Log the selected slot for debugging
-    console.log(`Slot selected: ${slot} on ${selectedDateFormatted}`);
-
     const selectedBooking = {
         date: selectedDateFormatted,
         timeSlot: slot,
         venue: venueSelect.value,
-        price: 3000 // Example price
+        price: 3000
     };
 
-    const existingBooking = selectedBookings.find(booking =>
-        booking.date === selectedBooking.date && 
-        booking.timeSlot === selectedBooking.timeSlot && 
-        booking.venue === selectedBooking.venue
-    );
-
-    if (!existingBooking) {
+    if (!selectedBookings.find(booking => booking.date === selectedBooking.date && booking.timeSlot === selectedBooking.timeSlot && booking.venue === selectedBooking.venue)) {
         selectedBookings.push(selectedBooking);
         updateBookingDetails();
     } else {
@@ -144,11 +109,9 @@ function handleSlotSelection(slot) {
     }
 }
 
-
-// Update the booking details in the UI
 function updateBookingDetails() {
     const bookingDetailsList = document.getElementById('booking-details-list');
-    bookingDetailsList.innerHTML = ''; // Clear previous details
+    bookingDetailsList.innerHTML = '';
 
     if (selectedBookings.length === 0) {
         bookingDetailsList.innerHTML = '<li>No sessions booked</li>';
@@ -164,15 +127,12 @@ function updateBookingDetails() {
                     <span> Rs. ${booking.price}</span>
                     <a href="#" class="remove-booking" data-index="${index}">Remove</a>
                 </div>
-
             `;
             bookingDetailsList.appendChild(bookingItem);
         });
 
-        // Add event listeners to remove buttons
-        const removeButtons = document.querySelectorAll('.remove-booking');
-        removeButtons.forEach(button => {
-            button.addEventListener('click', (event) => {
+        document.querySelectorAll('.remove-booking').forEach(button => {
+            button.addEventListener('click', event => {
                 event.preventDefault();
                 const index = button.getAttribute('data-index');
                 removeBooking(index);
@@ -180,32 +140,39 @@ function updateBookingDetails() {
         });
     }
 
-    // Update total price
     updateTotalPrice();
 }
 
-// Function to remove a booking from the list
 function removeBooking(index) {
     selectedBookings.splice(index, 1);
     updateBookingDetails();
 }
 
-// Update total price based on selected bookings
 function updateTotalPrice() {
     const totalPriceElement = document.getElementById('total-price-value');
     const totalPrice = selectedBookings.reduce((total, booking) => total + booking.price, 0);
     totalPriceElement.textContent = `Rs. ${totalPrice.toFixed(2)}`;
 
-    // Enable or disable the continue button based on bookings
-    const continueButton = document.getElementById('button-container');
+    const continueButton = document.getElementById('continue-button');
     continueButton.disabled = selectedBookings.length === 0;
 }
 
-// Button event for showing payment section
-document.querySelector('.button-data').addEventListener('click', function() {
-    // Display the payment section when the Continue button is clicked
-    document.getElementById('payment-section').style.display = 'block';
+// Handle Continue button click
+document.getElementById('continue-button').addEventListener('click', function() {
+    console.log("Continue button clicked");
 
-    // Optionally, scroll to the payment section
-    document.getElementById('payment-section').scrollIntoView({ behavior: 'smooth' });
+    // Calculate total amount and due amount
+    const totalAmountValue = selectedBookings.reduce((total, booking) => total + booking.price, 0);
+    const amountDueNow = totalAmountValue * 0.4;
+
+    // Update the display fields for total amount and due amount
+    document.getElementById('total-amount').textContent = `Rs. ${totalAmountValue.toFixed(2)}`;
+    document.getElementById('due-now-amount').textContent = `Rs. ${amountDueNow.toFixed(2)}`;
+    document.getElementById('amount-pay-input').value = amountDueNow.toFixed(2);
+
+    // Display the payment section and scroll into view
+    const paymentSection = document.getElementById('payment-section');
+    paymentSection.style.display = 'block';
+    paymentSection.scrollIntoView({ behavior: 'smooth' });
 });
+

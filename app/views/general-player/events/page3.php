@@ -16,7 +16,7 @@
 
 
 <script>
-    localStorage.setItem('userRole', 'Manager'); // Set the user role as GuestUser
+    localStorage.setItem('userRole', 'general-player'); // Set the user role as GuestUser
 </script>
 
     <div id="navbar-container"></div>
@@ -56,9 +56,9 @@
                 <div class="table-cell head1 name">Nimal </div>
                 <div class="table-cell head1 date">26 Jul 2024 </div>
                 <div class="table-cell head1 time"> 15:00-16:00</div>
-                <div class="table-cell head1 email">Nimal898@gmail.com</div>
+                <div class="table-cell head1 email">Nimal8@gmail.com</div>
                 
-                <div class="table-cell head1 type">Singing Event</div>
+                <div class="table-cell head1 type">sport meet</div>
                 <div class="table-cell head2 venue">0772972731</div>
                 <div class="table-cell head2 status" >pending</div>
                 <div class="table-cell head2 payment">Pending</div>
@@ -71,7 +71,7 @@
                     
                 </div>
             </div>
-
+    
             <!-- Additional rows from your previous table -->
             <div class="table-row2">
                 <div class="table-cell head1 name">Nimal </div>
@@ -79,7 +79,7 @@
                 <div class="table-cell head1 time">10:00-11:00</div>
                 <div class="table-cell head1 email">Nimal@gmail.com</div>
                 
-                <div class="table-cell head1 type">Dancing Event</div>
+                <div class="table-cell head1 type">sportmeet</div>
                 <div class="table-cell head2 venue">0716721718</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment ">Paid</div>
@@ -99,7 +99,7 @@
                 <div class="table-cell head1 time"> 12:00-13:00</div>
                 <div class="table-cell head1 email">Nimal@gmail.com</div>
     
-                <div class="table-cell head1 type">Cooking Class</div>
+                <div class="table-cell head1 type">sportmeet</div>
                 <div class="table-cell head2 venue">0703254035</div>
                 <div class="table-cell head2 status">Confirmed</div>
                 <div class="table-cell head2 payment">Pending</div>

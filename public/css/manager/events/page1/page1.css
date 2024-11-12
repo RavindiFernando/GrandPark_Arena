@@ -1,18 +1,18 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    background-color: #f7f8fa;
     margin: 0;
     padding: 0;
 }
 
 .navbar {
-    background-color: black;
+    background-color: #2c3e50;
     color: white;
     text-align: center;
     padding: 10px;
     font-size: 24px;
-    height: 8vh;
-    margin-top: 3%;
+    height: 15vh;
+    /*margin-top: 3%;   get the previous layout*/
 }
 
 .tabs {
@@ -42,7 +42,7 @@ body {
 .booking-table {
     max-width: 1600px;
     margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
-    background-color: black;
+    background-color: #f0fff0;
     padding: 20px;
     border-radius: 10px;
     color: black;
@@ -56,6 +56,9 @@ body {
     border-bottom: 2px solid #555;
     background-color: black;
     color: white;
+    height: 8vh;
+    border-radius: 10px;
+    align-items: center;
 }
 
 .table-header {
@@ -76,6 +79,7 @@ body {
     border-radius: 20px;
     margin-left: 0%;
     padding: 10px;
+    
     
 }
 
@@ -242,49 +246,49 @@ body {
     margin-top: 10% 9px;
 }
 
-#span01{
+.span01{
     margin-left:1%;
 }
 
-#span02{
+.span02{
     margin-left: 2%;
 }
 
 
-#span1{
+.span1{
     margin-left: 1%;
     
 }
 
-#span2{
+.span2{
     margin-right: 6%;
     
 }
 
-#span3{
+.span3{
     margin-right: 6.5%;
     
 }
 
-#k1{
+.k1{
     margin-left:0%; 
 }
 
-#k2{
+.k2{
     margin-left:-5%; 
 }
 
-#k3{
+.k3{
     margin-left:-5%; 
 }
 
-#k4{
+.k4{
     margin-left:-5%; 
 }
-#k5{
+.k5{
     margin-left:-5%; 
 }
-#k6{
+.k6{
     margin-left:-5%; 
     
 }
@@ -296,52 +300,79 @@ body {
     border-radius: 5px; /* Optional: Add border radius to match your design */
     border: 1px solid #ccc; /* Optional: Define the border for the input */
 }
-#k11{
+.k11{
     margin-left: 1%; 
 }
-#k22{
+.k22{
     margin-left: -1%; 
 }
-#k33{
+.k33{
     margin-left: -1%; 
 }
-#k44{
+.k44{
     margin-left: -5%; 
 }
-#k55{
+.k55{
     margin-left: -2%; 
 }
-#k66{
+.k66{
     margin-left: -3%; 
 }
-#k77{
+.k77{
     margin-left: 3%; 
 }
 
-#wspan01{
+.wspan01{
     margin-left: 1%;
 }
 
-#wspan02{
+.wspan02{
     margin-left: 7%;
 }
 
 
-#wspan1{
+.wspan1{
     margin-left: -1%;
     
 }
 
-#wspan2{
+.wspan2{
     margin-left: 1%;
     
 }
 
-#wspan3{
+.wspan3{
     margin-right: 6.5%;
     
 }
 
+.vspan1{
+    margin-left: 1.5%;
+    
+}
+
+.vspan2{
+    margin-left: 2%;
+    
+}
+.vspan3{
+    margin-right: 1%;
+    
+}
+
+.vspan4{
+    margin-left: 9%;
+    
+}
+.vspan5{
+    margin-right: 3%;
+    
+}
+
+.vspan6{
+    margin-right: 12%;
+    
+}
 
 /* Modal (popup) container */
 .modal {

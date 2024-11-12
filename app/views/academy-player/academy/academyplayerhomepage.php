@@ -72,7 +72,7 @@ body {
     <div class="academy-section">
         <div class="text-box">
             <p>
-                "welcome Grand Park Arena operates its own cricket academy, offering structured programs for young players. With a team of experienced and certified coaches, our academy is dedicated to providing top-notch training."
+                "Grand Park Arena operates its own cricket academy, offering structured programs for young players. With a team of experienced and certified coaches, our academy is dedicated to providing top-notch training."
             </p>
         </div>
         <div class="image-box">
@@ -114,6 +114,7 @@ body {
             </div>
         </div>
     </div>
+    
     <script src="../../../../public/js/components/homecard.js"></script>
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
 </body>

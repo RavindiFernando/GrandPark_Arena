@@ -1,0 +1,126 @@
+/* Body reset */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e6e6e6; /* Light background to match outer container color */
+}
+
+
+/* Main confirmation container */
+.confirmation-container {
+    font-family: Arial, sans-serif;
+    background-color: #cecece;
+    width: 600px; /* Adjusted width to fit more content */
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 50px auto; /* Center and space from top */
+    text-align: center;
+}
+
+/* Header for confirmation */
+.confirmation-header {
+    padding: 15px;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Booking date and ID */
+.date-booked, .booking-id {
+    font-size: 16px;
+    color: #666;
+    position: absolute;
+}
+
+.date-booked {
+    top: 10px;
+    left: 10px;
+}
+
+.booking-id {
+    top: 10px;
+    right: 10px;
+}
+
+/* Confirmation message styling */
+.confirmation-message {
+    font-size: 23px;
+    color: green;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 18px;
+}
+
+.confirmation-text {
+    font-size: 16px;
+    color: #343333;
+    margin-bottom: 10px;
+}
+
+/* Booking details styling */
+.booking-details {
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.session-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #333;
+    margin: 10px 0;
+}
+
+/* Payment summary section */
+.payment-summary {
+    font-size: 16px;
+    font-weight: 545;
+    color: #333;
+    margin-bottom: 20px;
+    margin-right: 130px;
+    margin-left: 130px;
+    text-align: left; /* Align text to left for payment details */
+}
+
+.amount-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+/* Policies section styling */
+.policies {
+    font-size: 13px;
+    color: #504f4f;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.policies ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+.policies ul ul {
+    list-style-type: circle;
+    margin-left: 20px;
+}
+
+/* View sessions button styling */
+.view-sessions-button {
+    background-color: black;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.view-sessions-button:hover {
+    background-color: #333;
+}
