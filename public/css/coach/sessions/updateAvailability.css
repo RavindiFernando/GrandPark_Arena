@@ -1,33 +1,48 @@
 body {
     background-color: #f4f4f4;
     margin: 0;
-    padding: 20px;
+    padding: 50px;
+    font-family: Arial, sans-serif;
 }
 
-.availability-container {
+.main-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 50px;
+}
+
+.availability-container{
     background-color: white;
     border-radius: 8px;
-    padding: 20px;
+    padding: 40px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
 }
 
 h2 {
     margin-top: 0;
 }
 
-.date-selection, .days-selection, .time-selection {
+.date-selection,
+.days-selection,
+.time-selection {
     margin-bottom: 20px;
 }
 
-.date-selection label, 
-.days-selection p, 
+.date-selection label,
+.days-selection p,
 .time-selection p {
     display: block;
     margin-bottom: 5px;
 }
 
-.date-selection input, 
-.days-selection input, 
+.date-selection input,
+.days-selection input,
 .time-selection input {
     margin-bottom: 10px;
 }
@@ -51,9 +66,11 @@ h2 {
 .button-container {
     display: flex;
     justify-content: space-between;
+    margin-top: 20px;
 }
 
-.clear-all, .save-availability {
+.clear-all,
+.save-availability {
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
@@ -61,11 +78,11 @@ h2 {
 }
 
 .clear-all {
-    background-color: #f44336; /* Red */
+    background-color: #f44336;
     color: white;
 }
 
 .save-availability {
-    background-color: #4CAF50; /* Green */
+    background-color: #4CAF50;
     color: white;
 }
