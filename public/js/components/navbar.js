@@ -36,7 +36,7 @@ function setNavbar(userRole) {
 
     navbarActions.innerHTML = `
         <a href="/"><i class="fas fa-home"></i></a>
-        <a href="../../../views/manager/manager_post_create.php"><i class="fas fa-bell"></i></a>
+        <a href="../../../manager/manager_post_create.php"><i class="fas fa-bell"></i></a>
         <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
     `;
 
