@@ -87,6 +87,7 @@
             const searchInput = document.getElementById("search");
         });
     </script>
+    <script src="../../../../public/js/components/navbar.js"></script>
     <?php include '../../components/footer.php'; ?>
 </body>
 </html>

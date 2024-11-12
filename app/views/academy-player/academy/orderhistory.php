@@ -88,6 +88,7 @@
     </div>
 
     <script src="../../../../public/js/academyplayer/academy/orderhistory.js"></script>
+    <script src="../../../../public/js/components/navbar.js"></script>
     <?php include '../../components/footer.php' ?>
 </body>
 

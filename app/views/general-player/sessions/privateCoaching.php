@@ -105,6 +105,7 @@
     <script src="../../../../public/js/components/calendar.js"></script>
     <script src="../../../../public/js/components/homecard.js"></script>
     <script src="../../../../public/js/general-player/sessions/privateCoaching.js"></script>
+    <script src="../../../../public/js/components/navbar.js"></script>
 </body>
 
 </html>
