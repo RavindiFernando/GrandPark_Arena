@@ -17,17 +17,6 @@
         localStorage.setItem('userRole', 'guest'); 
     </script>
 
-    <div id="banner-section"></div>
-    <script src="../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
-    <script>
-        const homeBannerItems = [
-            { text: "Contact Us", src: "../../../../public/images/tournament/MSC_Cricket_003.jpg", type: "image" },
-            { text: "Contact Us", src: "../../../../public/images/tournament/poonaclubltd-slider-img-3.jpg", type: "image" }
-        ];
-        const bannerElement = createBanner(homeBannerItems, false);
-        document.getElementById('banner-section').appendChild(bannerElement);
-    </script>
-
     <!-- Directions Box (Google Map) -->
     <div style="width: 100%; height: 400px; padding: 10px;">
         <iframe src="https://maps.google.com/maps?q=Grand%20Park%20arena&t=&z=13&ie=UTF8&iwloc=&output=embed" 
