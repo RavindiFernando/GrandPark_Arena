@@ -15,8 +15,12 @@ class EventController extends Controller
 
     public function __construct()
     {
+        
         // Initialize the event model
         $this->eventModel = new M_Event();
+        
+
+        
     }
 
      // Display the booking form
@@ -28,8 +32,11 @@ class EventController extends Controller
             $_SESSION['session_id'] = session_id();
         }
 
-        $this->view('general-player/events/page3');
+        $this->view('../views/general-player/events/page3');
     }
+
+   
+
 
     // Handle form submission and store booking
 
@@ -56,11 +63,11 @@ class EventController extends Controller
     
             // Check if all required data is present
             if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
-                $this->view('general-player/events/page3',$data);
+                $this->view('../../app/views/general-player/events/page3.php',$data);
                 // Attempt to insert booking
                 if ($this->eventModel->addBooking($data)) {
                     
-                    header('Location: ' . URLROOT . '/general-player/events/page3.php');
+                    header('Location: ' . '../../app/views/general-player/events/page3.php');
                     exit;
                 } else {
                     echo 'Error: Booking could not be added.';

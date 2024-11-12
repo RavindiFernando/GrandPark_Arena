@@ -75,7 +75,7 @@
         <div class="booking-form">
             <h2>Booking Event</h2>
             
-            <form id="booking-form" action="<?= URLROOT ?>/app/controllers/EventController/bookEvent" method="POST">
+            <form id="booking-form" action="../../../controllers/EventController/bookEvent" method="POST">
            
                 <div class="form-group">
                     <label for="name">Name</label>
