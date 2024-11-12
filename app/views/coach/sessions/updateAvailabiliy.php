@@ -68,7 +68,6 @@
             </div>
         </div>
 
-        <!-- Calendar Component -->
         <div class="calendar-container">
             <?php include '../../components/calendar.php'; ?>
         </div>
