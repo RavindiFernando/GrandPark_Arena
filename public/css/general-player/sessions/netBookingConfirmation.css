@@ -8,7 +8,7 @@ body {
 /* Main confirmation container */
 .confirmation-container {
     font-family: Arial, sans-serif;
-    background-color: #acacac;
+    background-color: #cecece;
     width: 600px; /* Adjusted width to fit more content */
     border-radius: 8px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
@@ -26,7 +26,7 @@ body {
 
 /* Booking date and ID */
 .date-booked, .booking-id {
-    font-size: 14px;
+    font-size: 16px;
     color: #666;
     position: absolute;
 }
@@ -43,15 +43,15 @@ body {
 
 /* Confirmation message styling */
 .confirmation-message {
-    font-size: 20px;
+    font-size: 23px;
     color: green;
     font-weight: bold;
-    margin-top: 10px;
+    margin-top: 30px;
     margin-bottom: 18px;
 }
 
 .confirmation-text {
-    font-size: 14px;
+    font-size: 16px;
     color: #343333;
     margin-bottom: 10px;
 }
@@ -76,8 +76,11 @@ body {
 /* Payment summary section */
 .payment-summary {
     font-size: 16px;
+    font-weight: 545;
     color: #333;
     margin-bottom: 20px;
+    margin-right: 130px;
+    margin-left: 130px;
     text-align: left; /* Align text to left for payment details */
 }
 

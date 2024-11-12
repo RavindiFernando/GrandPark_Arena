@@ -25,9 +25,9 @@
         <div class="confirmation-header">
             <div class="date-booked">Date Booked: 24 Jun 2024</div>
             <div class="confirmation-message">
-                <span class="status-icon">✔️</span> Booking Confirmed!
+            <i class="fas fa-check-circle" style="color: green;"></i> Booking Confirmed!
             </div>
-            <div class="confirmation-text">Thank you for your booking! Your session(s) have been successfully reserved.</div>
+            <div class="confirmation-text">Thank you for your booking!<br>Your session(s) have been successfully reserved.</div>
             <div class="booking-id">PC000033</div>
         </div>
 
@@ -44,7 +44,7 @@
                 <div class="session-info">
                     <span class="session-date">Sunday, 06 Jul 24</span>
                     <span class="session-time">10:00 - 11:00</span>
-                    <span class="session-location">Net A (includes bowling machine)</span>
+                    <span class="session-location">Net A </span>
                     <span class="session-coach">Vajira Sampath</span>
                     <span class="session-price">Rs. 1500.00</span>
                 </div>
