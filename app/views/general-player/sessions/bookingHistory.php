@@ -158,6 +158,7 @@
             fetchBookingData();
         });
     </script>
+    <script src="../../../../public/js/components/navbar.js"></script>
 
 </body>
 

@@ -88,5 +88,6 @@
         });
     </script>
     <?php include '../../components/footer.php' ?>
+    <script src="../../../../public/js/components/navbar.js"></script>
 </body>
 </html>

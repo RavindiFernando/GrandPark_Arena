@@ -36,6 +36,7 @@
     <!-- Add this script to handle fetching the data -->
     <script src="../../../../public/js/general-player/sessions/coachesList.js"></script>
     <script src="../../../../public/js/components/buttons.js"></script>
+    <script src="../../../../public/js/components/navbar.js"></script>
 
 </body>
 

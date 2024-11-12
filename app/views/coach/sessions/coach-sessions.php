@@ -297,6 +297,7 @@
             </div>   
 </div>
     <script src="../../../../public/js/components/buttons.js"></script>
+    
 </body>
 
 </html>

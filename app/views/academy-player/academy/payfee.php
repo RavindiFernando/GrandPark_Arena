@@ -11,6 +11,8 @@
 </head>
 <body>
 <?php include '../../components/navbar.php' ?>
+
+    
     <div class="payment-container">
         <form class="payment-form">
             <h2>Pay Your Monthly Fee</h2>
@@ -51,6 +53,7 @@
             <img src="../../../../public/images/academy/payment.png" alt="Payment Image">
         </div>
     </div>
+    <script src="../../../../public/js/components/navbar.js"></script>
     <?php include '../../components/footer.php' ?>
 </body>
 </html>
