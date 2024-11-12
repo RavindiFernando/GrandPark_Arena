@@ -29,10 +29,10 @@
     </script>
     <div id="navbar-container"></div>
     
-
+<!--
     <div id="banner-section"></div>
 
-<script src="../../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
+<script src="../../../../../public/js/components/banner.js"></script>
 <script>
     // Example usage
     const homeBannerItems = [
@@ -44,6 +44,7 @@
     const bannerElement = createBanner(homeBannerItems, false);
     document.getElementById('banner-section').appendChild(bannerElement);
 </script>
+-->
     
     <div class="venue-select-container">
         <div id="venue-select">
