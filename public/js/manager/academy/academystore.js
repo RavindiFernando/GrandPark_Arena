@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Show the form when "Add Item" button is clicked
+    // Show the modal form when the "Add Item" button is clicked
     document.getElementById('add-item').addEventListener('click', showAddItemForm);
 
     // Handle form submission for adding an item
@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('Response data:', data); // Log the response to debug
             if (data.success) {
                 alert('Item added successfully');
+                hideAddItemForm(); // Hide the form on successful submission
                 location.reload(); // Reload the page to show the new item
             } else {
                 alert(data.message || 'Error adding item');
@@ -42,12 +43,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+// Function to show the Add Item form as a popup modal
 function showAddItemForm() {
-    document.getElementById('add-item-form-container').style.display = 'block';
+    const formContainer = document.getElementById('add-item-form-container');
+    formContainer.style.display = 'block'; // Display the modal
 }
 
+// Function to hide the Add Item form
 function hideAddItemForm() {
-    document.getElementById('add-item-form-container').style.display = 'none';
+    const formContainer = document.getElementById('add-item-form-container');
+    formContainer.style.display = 'none'; // Hide the modal
 }
 
 function transformToSearchBox() {

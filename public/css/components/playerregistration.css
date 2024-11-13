@@ -217,3 +217,52 @@ body {
     transition: all 0.6s ease;
 }
 
+/* Add space around the overall container */
+.lg-container {
+    background-color: black;
+    width: 800px;
+    height: fit-content;
+    border-radius: 8px;
+    display: flex;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    margin: 20px; /* Adds space around the container */
+    padding: 20px; /* Adds padding inside the container for additional spacing */
+}
+
+/* Reduce height and padding of each input field */
+.lg-container .input-icon {
+    border-radius: 5px;
+    padding: 8px 10px; /* Reduced padding */
+    background-color: #F6F5F7;
+    font-size: medium;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(0, 0, 0, 0.532);
+    height: 35px; /* Reduced height */
+}
+
+/* Adjust input field height */
+.lg-container form input {
+    border: none;
+    outline: none;
+    font-size: medium;
+    background-color: #F6F5F7;
+    font-family: 'Inter';
+    height: 30px; /* Adjusted height for input fields */
+}
+
+/* Button styling remains the same */
+.lg-container form button {
+    padding: 5px;
+    border: none;
+    outline: none;
+    background-color: #9B0000;
+    color: white;
+    border-radius: 5px;
+    font-size: medium;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.6s ease;
+}

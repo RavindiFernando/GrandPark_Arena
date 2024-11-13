@@ -6,7 +6,7 @@
     } 
 
     public function getUsers() {
-        $this->db->query('SELECT * FROM Users');
+        $this->db->query('SELECT * FROM User');
         return $this->db->resultSet();
     }
   }
