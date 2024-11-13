@@ -30,11 +30,38 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 
-
+/*
 document.addEventListener("DOMContentLoaded", function() {
     const request = document.getElementById("button-container3");
     request.addEventListener("click", function(event) {
         event.preventDefault();
+
+         
+    
+   
         window.location.href = "../../../../../app/views/general-player/events/page3.php"; 
     });
 });
+*/
+/*
+document.addEventListener('DOMContentLoaded', () => {
+    // Function to get the query parameter from the URL
+    function getQueryParameter(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+    // Get the 'eventId' from the URL
+    const eventId = getQueryParameter('eventId');
+
+    if (eventId) {
+        // Set the 'eventId' to the hidden input field
+        const hiddenInput = document.querySelector('input[name="eventId"]');
+        if (hiddenInput) {
+            hiddenInput.value = eventId;  // Set the value of the hidden input
+        }
+    } else {
+        console.error('eventId not found in the URL.');
+    }
+});
+*/

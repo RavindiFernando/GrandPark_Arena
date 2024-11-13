@@ -87,37 +87,37 @@
                         <div class="output1"></div>
                         <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
-                    <?php if (!empty($bookings)): ?>    
-                <?php foreach($bookings as $booking): ?>
-                    <?php if($booking->status==='pending'): ?>
-                        <div class="table-row">
-                        <span class='k1'><?= ($booking->name); ?></span>
-                        
-                        <span class='k2'><?= ($booking->contact); ?></span>
-                        <span class='k3'><?= ($booking->email); ?></span>
-                        <span class='k4'><?= ($booking->event_type); ?></span>
-                        <span class='k5'><?= ($booking->date); ?></span>
-                        <span class='k6'><?= ($booking->time_from); ?></span>
+                    <?php if (!empty($data['event'])): ?>    
+    <?php foreach ($data['event'] as $booking): ?>
+        <?php if ($booking->status === 'pending'): ?>
+            <div class="table-row">
+                <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k2"><?php echo htmlspecialchars($booking->contact); ?></span>
+                <span class="k3"><?php echo htmlspecialchars($booking->email); ?></span>
+                <span class="k4"><?php echo htmlspecialchars($booking->event_type); ?></span>
+                <span class="k5"><?php echo htmlspecialchars($booking->date); ?></span>
+                <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
 
-                        <div class="action-buttons">
-                            <div class="button-container accept-button">Accept</div>
-                            <br>
-                            <div class="button-container decline-button">Decline</div>
-                        </div>
+                <div class="action-buttons">
+                    <div class="button-container accept-button">Accept</div>
+                    <br>
+                    <div class="button-container decline-button">Decline</div>
+                </div>
 
-                        <div class="input-group">
-                            <input type="number" class="amount-input" id="input1" required>
-                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
-                        </div>
-                        <div class="output1"></div>
-                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
-                     
-                        <?php endif; ?>
-                        <?php endforeach; ?>
+                <div class="input-group">
+                    <input type="number" class="amount-input" id="input1" required>
+                    <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
+                </div>
+                <div class="output1"></div>
+                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+            </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
 
-                        <?php else: ?>
+<?php else: ?>
     <p>No pending bookings found.</p>
 <?php endif; ?>
+
                 
                     </div>
                 </div>
@@ -175,8 +175,11 @@
         <div id="modal-content">
             <p>Are you sure you want to accept?</p>
             <div class="modal-buttons">
+                
                 <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+
                 <button id="confirmNo" class="confirm-button no-button">No</button>
+                
             </div>
         </div>
     </div>

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="../../../../public/css/style.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/page3.css">
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/popup2.css">
@@ -15,11 +16,11 @@
 <body>
 
 
-<<?php include '../../components/navbar.php' ?>
+<?php include '../../components/navbar.php' ?>
 <script>
         localStorage.setItem('userRole', 'genaral-player'); 
     </script>
-    <h2>Scheduled Sessions</h2>
+    
 
     <div class="tournament-container">
         <div class="tab-header">
@@ -91,7 +92,6 @@
                     
                 </div>
             </div>
-
             <div class="table-row2">
                 <div class="table-cell head1 name">Nimal </div>
                 <div class="table-cell head1 date">30 Jul 2024 </div> 
@@ -111,10 +111,31 @@
                     
                    <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
                     
-                </div> 
-                
-                
+                </div>
+
+            <?php if (!empty($data['bookings'])): ?>    
+    <?php foreach ($data['bookings'] as $booking): ?>
+        <div class="table-row2">
+            <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+            <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+            <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+            <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
+            <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+            <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
+            <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
+            <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->payment); ?></div>
+            <div class="table-cell head2 pay"><?php echo "Rs. " . htmlspecialchars($booking->amount); ?></div>
+
+            <div class="button-container">
+                <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                <button class="cancel-button" id="openPopup" onclick="showPopup1(event,<?php echo $booking->eventId; ?>)">Cancel</button>
             </div>
+        </div>
+    <?php endforeach; ?>
+<?php else: ?>
+    <p>No bookings found.</p>
+<?php endif; ?>
+
         </div>
         
 
