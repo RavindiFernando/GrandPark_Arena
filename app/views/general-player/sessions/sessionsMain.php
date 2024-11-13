@@ -16,16 +16,10 @@
 </head>
 
 <body>
-    <?php
-    // Assuming you'd like to set user role dynamically
-    echo "<script>
-        localStorage.setItem('userRole', 'player');
-    </script>";
-    ?>
-    
-    <div id="navbar-container"></div>
-    <script src="../../../../public/js/components/navbar.js"></script>
-
+    <?php include '../../components/navbar.php'; ?>     
+    <script>
+        localStorage.setItem('userRole', 'general-player'); 
+    </script>
     <div id="banner-section"></div>
     <script src="../../../../public/js/components/banner.js"></script>
     <script>

@@ -11,15 +11,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-<?php
-    // Assuming you'd like to set user role dynamically
-    echo "<script>
-        localStorage.setItem('userRole', 'player');
-    </script>";
-    ?>
-    
-    <div id="navbar-container"></div>
-    <script src="../../../../public/js/components/navbar.js"></script>
+    <?php include '../../components/navbar.php'; ?>  
+    <script>
+        localStorage.setItem('userRole', 'general-player'); 
+    </script>
     
     <div class="confirmation-container">
         <div class="confirmation-header">

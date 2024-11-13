@@ -5,25 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grand Park Arena</title>
-    <link rel="stylesheet" href="../../../../public/css/guest/home/home.css">
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css"> <!-- Link to external CSS -->
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
+    <link rel="stylesheet" href="../../../../public/css/common/home/home.css">
+    <link rel="stylesheet" href="../../../../public/css/components/banner.css"> 
+    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" >
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/components/homecard.css">
-    <link rel="stylesheet" href="../../../../public/css/components//banner.css">
 </head>
 
 <body>
+    <?php include '../../components/navbar.php'; ?>     
     <script>
-        localStorage.setItem('userRole', 'guest'); 
+        localStorage.setItem('userRole', 'general-player'); 
     </script>
-    
-    <!-- Navbar container where the navbar.html content will be injected -->
-    <div id="navbar-container"></div>
-
-    <script src="../../../../public/js/components/navbar.js"></script>
 
     <div id="banner-section"></div>
         <script src="../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
