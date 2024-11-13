@@ -3,7 +3,7 @@
 // Function to fetch coach data (from JSON for now)
 async function fetchCoaches() {
     try {
-        const response = await fetch('../../../../public/js/general-player/sessions/coachData.json');
+        const response = await fetch('/GPA-FrontEnd/coaches/index');
         const coaches = await response.json();
         return coaches;
     } catch (error) {
@@ -13,6 +13,11 @@ async function fetchCoaches() {
 
 // Function to render the coaches
 function renderCoaches(coaches) {
+    if (!coaches) {
+        console.error("No coaches data received");
+        return;
+    }
+    
     const container = document.getElementById('coaches-container');
     container.innerHTML = ''; // Clear the container before adding new data
 

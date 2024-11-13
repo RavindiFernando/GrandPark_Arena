@@ -1,6 +1,6 @@
 <?php
 // Start the session at the very beginning
-
+//session_start();
 // Assuming you want to handle user roles dynamically
 $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'registered-user'; 
 ?>
@@ -120,7 +120,7 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'registered-u
 <!-- Navbar HTML -->
 <nav id="navbar">
     <div class="navbar__logo">
-        <img src="../../../../public/images/logo.png" alt="GPA Cricket Logo">
+        <img src="/GPA-FrontEnd/public/images/logo.png" alt="GPA Cricket Logo">
     </div>
     <ul id="navbar-links" class="navbar__links">
         <!-- Links will be inserted here based on the user role -->
