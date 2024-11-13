@@ -1,10 +1,11 @@
 <?php
 class Inventory extends Controller
 {
-    public function __construct()
+     public function __construct()
     {
         $this->inventoryModel = $this->model('M_Inventory');
-    }
+        
+    } 
 
     public function index()
     {

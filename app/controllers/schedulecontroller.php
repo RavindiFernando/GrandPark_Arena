@@ -1,46 +1,55 @@
+
 <?php
-require_once '../models/schedulemodel.php';
+class ScheduleController extends Controller
+{
 
-class ScheduleController {
-    private $model;
 
-    public function __construct($dbConnection) {
-        $this->model = new ScheduleModel($dbConnection);
+    // Constructor initializes the model
+    public function __construct()
+    {
+        $this->scheduleModel = $this->model('schedulemodel');
     }
 
-    // Handle the schedule update
-    public function updateSchedule() {
+    public function index() {
+        $this->view('manager/academy/academyschedule');
+    }
+
+    // Handle schedule update
+    public function updateSchedule()
+    {
+        // Fetch input data as JSON
         $data = json_decode(file_get_contents("php://input"), true);
 
-        // Clear the current schedule
-        $this->model->clearSchedule();
+        // Validate input data
+        if (!empty($data)) {
+            // Clear the current schedule
+            $this->scheduleModel->clearSchedule();
 
-        // Insert the new schedule
-        foreach ($data as $row) {
-            $this->model->insertSchedule($row['day'], $row['time'], $row['age_category']);
+            // Insert the new schedule
+            foreach ($data as $row) {
+                $this->scheduleModel->insertSchedule($row['day'], $row['time'], $row['age_category']);
+            }
+
+            // Return success response in JSON format
+            header('Content-Type: application/json');
+            echo json_encode(["success" => true]);
+        } else {
+            // Return error response for invalid data
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Invalid or empty data']);
         }
+    }
 
-        // Send success response
-        echo json_encode(["success" => true]);
+    // Optional: You can add a method to fetch and display the schedule if needed
+    public function viewSchedule()
+    {
+        // Fetch the schedule data from the model
+        $scheduleData = $this->scheduleModel->getSchedule();
+
+        // Pass data to the view (optional, depending on whether you want to display it on the frontend)
+        $data = ['schedule' => $scheduleData];
+
+        // Load the view (create a corresponding view file if necessary)
+        $this->view('schedule/view', $data);
     }
 }
-
-// Initialize the controller and update the schedule
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "gpa_db";
-
-// Create connection
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-// Create and use controller
-$controller = new ScheduleController($conn);
-$controller->updateSchedule();
-
-$conn->close();
-

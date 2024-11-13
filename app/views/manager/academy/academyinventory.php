@@ -11,10 +11,11 @@
 <body>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/components/navbar.php'; ?>
 
+
 <!-- academyinventory.php (view file) -->
 <header>
     <div class="logo">
-        <h1>GPA Academy Inventory !!</h1>
+        <h1>GPA Academy Inventory</h1>
     </div>
     <div class="header-buttons">
         <button id="add-item"><i class="fa fa-cart-plus"></i> Add item</button>
@@ -27,10 +28,10 @@
         <?php if (!empty($data['items'])): ?>
             <?php foreach ($data['items'] as $item): ?>
                 <div class="product-item" data-id="<?php echo $item->id; ?>" data-name="<?php echo $item->name; ?>">
-                    <img src="<?php echo $item->image; ?>" alt="<?php echo $item->name; ?>">
-                    <h2><?php echo $item->name; ?></h2>
-                    <p>Rs. <?php echo $item->price; ?></p>
-                    <p>Quantity: <?php echo $item->quantity; ?></p>
+                    <img src="<?php echo htmlspecialchars($item->image); ?>" alt="<?php echo htmlspecialchars($item->name); ?>" class="product-image">
+                    <h2><?php echo htmlspecialchars($item->name); ?></h2>
+                    <p>Rs. <?php echo htmlspecialchars($item->price); ?></p>
+                    <p>Quantity: <?php echo htmlspecialchars($item->quantity); ?></p>
                     <div class="product-actions">
                         <i class="fa fa-pencil-square-o update-icon" aria-hidden="true"></i>
                         <i class="fa fa-trash-o delete-icon" aria-hidden="true"></i>
@@ -43,29 +44,26 @@
     </div>
 </main>
 
-<!-- Add Item Form (Initially hidden, will be shown dynamically by JS) -->
-<div id="add-item-form-container" style="display: none;">
-    <form id="add-item-form">
-        <h3>Add New Item</h3>
-        <label for="item-name">Name:</label>
-        <input type="text" id="item-name" name="name" required>
-
-        <label for="item-price">Price (Rs.):</label>
-        <input type="number" id="item-price" name="price" required>
-
-        <label for="item-quantity">Quantity:</label>
-        <input type="number" id="item-quantity" name="quantity" required>
-
-        <label for="item-image">Image URL:</label>
-        <input type="text" id="item-image" name="image" required>
-
-        <button type="submit">Add Item</button>
-        <button type="button" onclick="hideAddItemForm()">Cancel</button>
-    </form>
+<!-- Add Item Form (Popup Modal) -->
+<div id="add-item-form-container" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-button" onclick="hideAddItemForm()">×</span>
+        <form id="add-item-form">
+            <h3>Add New Item</h3>
+            <label for="item-name">Name:</label>
+            <input type="text" id="item-name" name="name" required>
+            <label for="item-price">Price (Rs.):</label>
+            <input type="number" id="item-price" name="price" required>
+            <label for="item-quantity">Quantity:</label>
+            <input type="number" id="item-quantity" name="quantity" required>
+            <label for="item-image">Image URL:</label>
+            <input type="text" id="item-image" name="image" required>
+            <button type="submit">Add Item</button>
+        </form>
+    </div>
 </div>
 
 <script src="/GPA-FrontEnd/public/js/manager/academy/academystore.js"></script>
-
 
 </body>
 </html>

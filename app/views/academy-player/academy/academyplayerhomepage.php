@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tournamentMainPage page</title>
-    <link rel="stylesheet" href="../../../../public/css/guest/tournaments/tournamentMainPage.css">
+<!--     <link rel="stylesheet" href="../../../../public/css/guest/tournaments/tournamentMainPage.css"> -->
     <link rel="stylesheet" href="../../../../public/css/components/banner.css"> <!-- Link to external CSS -->
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
     <link rel="stylesheet" href="../../../../public/css/styles.css">
@@ -20,8 +20,10 @@
 }
 
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
+    padding: 20px;
 }
 
 .academy-section {

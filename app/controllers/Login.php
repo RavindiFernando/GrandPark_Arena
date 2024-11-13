@@ -31,7 +31,7 @@ class Login extends Controller {
                 if ($user) {
                     // Set session for the logged-in user
                     session_start();
-                    $_SESSION['user_id'] = $user->UserID;
+                    $_SESSION['user_id'] = $user->userId;
                     $_SESSION['email'] = $user->email;
                     $_SESSION['userType'] = $user->userType; // Optional: depending on your user type needs
                     

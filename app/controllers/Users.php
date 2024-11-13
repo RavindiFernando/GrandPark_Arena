@@ -69,7 +69,7 @@
                     $data['password'] = password_hash($data['password'],PASSWORD_DEFAULT);
                     //Register user
                     if($this->userModel->register($data)){
-                       die('User is registered'); 
+                       redirect('Users/login'); 
                     }
                     else{
                         die('Something went wrong');
