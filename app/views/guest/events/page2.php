@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!--<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -25,7 +25,7 @@
 
     <div id="banner-section"></div>
 
-<script src="../../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
+<script src="../../../../../public/js/components/banner.js"></script>
 <script>
     // Example usage
     const homeBannerItems = [
@@ -45,11 +45,11 @@
     </div>
 
     <div class="booking-container">
-        <!-- Include the calendar component -->
+        
 
             <?php include '../../components/calendar.php'; ?>
 
-        <!-- Booking Details -->
+       
         <div class="booking-details-section">
             <h3>Booking Details</h3>
             <ul id="booking-details-list"></ul>
@@ -126,12 +126,12 @@
                     <label for="email">Email</label>
                     <input type="email" id="email" placeholder="Email">
                 </div>
-                <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
+               <button type="submit" id="submit-button" class="submit-button">Request booking</button>
                 <div class="button-container">
                     
                     <div class="button-data" data-text="Send Request" data-variant="secondary"></div>
                     <script  src="../../../../public/js/components/buttons.js"></script>
-                    <!-- Add more buttons as needed -->
+                    
                 </div>
             </form>
         </div>
@@ -144,3 +144,4 @@
 
 </body>
 </html>
+-->

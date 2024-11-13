@@ -134,9 +134,9 @@ document.addEventListener("DOMContentLoaded", function() {
                     if (status === 'Confirmed') {
                         button.style.display = 'inline-block'; // Show payment button
                     } else {
-                        button.style.cursor = 'not-allowed'; // Change cursor to "not allowed"
-                        button.style.pointerEvents = 'none'; // Disable pointer events (clicks)
-                        button.style.opacity = '0.5'; // Make the button look disabled
+                        //button.style.cursor = 'not-allowed'; // Change cursor to "not allowed"
+                        //button.style.pointerEvents = 'none'; // Disable pointer events (clicks)
+                        //button.style.opacity = '0.5'; // Make the button look disabled
                     }
                 }
             });

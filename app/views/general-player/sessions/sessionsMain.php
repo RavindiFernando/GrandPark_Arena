@@ -82,6 +82,7 @@
 
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
     <script src="../../../../public/js/components/homecard.js"></script>
+    <script src="../../../../public/js/components/navbar.js"></script>
 </body>
 
 </html>

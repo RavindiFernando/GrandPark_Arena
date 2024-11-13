@@ -9,16 +9,16 @@
     
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page1/style2.css" >
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+   
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../../../public/css/components/banner.css">
 </head>
 <body>
     
-    <script>
-        localStorage.setItem('userRole', 'general-player'); // Set the user role as GuestUser
+<?php include '../../components/navbar.php' ?>
+<script>
+        localStorage.setItem('userRole', 'general-player'); 
     </script>
-    <div id="navbar-container"></div>
 
     <div id="banner-section"></div>
     <script src="../../../../../public/js/components/banner.js"></script>
@@ -104,7 +104,7 @@
     </section>
 -->
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
-    <script src="../../../../public/js/components/navbar.js"></script>
+    
     <script src="../../../../public/js/general-player/events/page1/page1.js"></script>
     <!--general player -->
 </body>

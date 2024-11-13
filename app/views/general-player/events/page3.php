@@ -15,11 +15,10 @@
 <body>
 
 
+<<?php include '../../components/navbar.php' ?>
 <script>
-    localStorage.setItem('userRole', 'general-player'); // Set the user role as GuestUser
-</script>
-
-    <div id="navbar-container"></div>
+        localStorage.setItem('userRole', 'genaral-player'); 
+    </script>
     <h2>Scheduled Sessions</h2>
 
     <div class="tournament-container">
@@ -235,16 +234,18 @@
     <div class="event-details">
       <div class="event-row">
         <span class="label">Event Name</span>
+        
         <span class="typing"></span>
-      </div>
-      <br><br><br>
+
+      </div><p></p>
+      <br><br><br><br>
       <div class="event-row">
         <span class="label">Booking Date</span>
         <span class="dating"></span>
       </div>
-      <br>
+      <br><br><br><br>
       <div class="event-row">
-        <span class="label">Event Price</span>
+        <span class="label">Price</span>
         <span class="price"></span>
       </div>
     </div>
@@ -255,6 +256,7 @@
         <thead>
           <tr>
             <th>Booking Venue</th>
+            
             <th>Time</th>
             <th>Status</th>
           </tr>

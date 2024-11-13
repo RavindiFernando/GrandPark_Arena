@@ -36,14 +36,17 @@ function setNavbar(userRole) {
 
     navbarActions.innerHTML = `
         <a href="/"><i class="fas fa-home"></i></a>
-        <a href="../../../manager/manager_post_create.php"><i class="fas fa-bell"></i></a>
+        <a href="#" id="notification-icon2"><i class="fas fa-bell"></i></a>
         <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
     `;
 
     // Hide secondary links for manager or admin
     document.getElementById('secondary-navbar').style.display = 'none';
+    document.getElementById('notification-icon2').addEventListener('click', DropDown1);
+    
 
     }
+    
 
     else if ( userRole === 'admin') {
         navbarLinks.innerHTML = `
@@ -106,6 +109,7 @@ function setNavbar(userRole) {
     }
     //i add this(kavindu)
     document.getElementById('notification-icon').addEventListener('click', toggleNotificationDropdown);
+    
 }
 
 //i add this(kavindu)
@@ -113,6 +117,8 @@ function toggleNotificationDropdown(event) {
     event.preventDefault();
     const dropdown = document.getElementById('notification-dropdown');
     
+   
+        
     if (!dropdown) {
         const newDropdown = document.createElement('div');
         newDropdown.id = 'notification-dropdown';
@@ -137,6 +143,39 @@ function toggleNotificationDropdown(event) {
         dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
     }
 }
+
+function DropDown1(event) {
+    event.preventDefault();
+    const dropdown = document.getElementById('notification-dropdown');
+    
+   
+        
+    if (!dropdown) {
+        const newDropdown = document.createElement('div');
+        newDropdown.id = 'notification-dropdown';
+        newDropdown.innerHTML = `
+            <ul>
+                
+                <li><a href="../../../views/manager/manager_post_create.php" style="text-decoration: none;">View all notifications</a></li>
+            </ul>
+        `;
+        newDropdown.style.position = 'absolute';
+        newDropdown.style.top = '50px';
+        newDropdown.style.right = '10px';
+        newDropdown.style.backgroundColor = '#fff';
+        newDropdown.style.border = '1px solid #ddd';
+        newDropdown.style.padding = '10px';
+        newDropdown.style.boxShadow = '0px 4px 8px rgba(0, 0, 0, 0.1)';
+        newDropdown.style.borderRadius='10px';
+        newDropdown.style.backgroundColor='#e0f7fa';
+        
+        document.body.appendChild(newDropdown);
+    } else {
+        dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+    }
+}
+
+
 
 // Call the function to load the navbar when the document is ready
 document.addEventListener('DOMContentLoaded', loadNavbar);

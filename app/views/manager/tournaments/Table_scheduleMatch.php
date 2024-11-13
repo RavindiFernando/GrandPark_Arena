@@ -63,11 +63,11 @@
                 console.error('Error fetching the tournaments data:', error);
             }
         }
-
+        
         // Call the function to fetch and display tournaments when the page loads
         window.onload = fetchTournaments;
     </script>
-
+    <script src="../../../../../public/js/components/navbar.js"></script>
 </body>
 
 </html>

@@ -23,16 +23,15 @@
 </head>
 <body>
 
-
-    <script>
-        localStorage.setItem('userRole', 'general-player'); // Set the user role as GuestUser
+<?php include '../../components/navbar.php' ?>
+<script>
+        localStorage.setItem('userRole', 'general-player'); 
     </script>
-    <div id="navbar-container"></div>
     
-
+<!--
     <div id="banner-section"></div>
 
-<script src="../../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->
+<script src="../../../../../public/js/components/banner.js"></script>
 <script>
     // Example usage
     const homeBannerItems = [
@@ -44,6 +43,7 @@
     const bannerElement = createBanner(homeBannerItems, false);
     document.getElementById('banner-section').appendChild(bannerElement);
 </script>
+-->
     
     <div class="venue-select-container">
         <div id="venue-select">
@@ -95,35 +95,35 @@
                     <div class="time-selects">
                         <select id="time-from"  name="time_from" required>
                             <option value="" disabled selected>From</option> 
-                            <option value="08:00">8 a.m.</option>
-                            <option value="09:00">9 a.m.</option>
-                            <option value="10:00">10 a.m.</option>
-                            <option value="11:00">11 a.m.</option>
-                            <option value="12:00">12 a.m.</option>
-                            <option value="01:00">1 p.m.</option>
-                            <option value="02:00">2 p.m.</option>
-                            <option value="03:00">3 p.m.</option>
-                            <option value="04:00">4 p.m.</option>
-                            <option value="05:00">5 p.m.</option>
-                            <option value="06:00">6 a.m.</option>
-                            <option value="07:00">7 p.m.</option>
-                            <option value="08:00">8 p.m.</option>
+                            <option value="08:00">8.00 </option>
+                            
+                            <option value="10:00">10.00</option>
+                            
+                            <option value="12:00">12.00</option>
+                            
+                            <option value="02:00">14.00</option>
+                            
+                            <option value="04:00">16.00</option>
+                           
+                            <option value="06:00">18.00</option>
+                            
+                            <option value="08:00">20.00</option>
                         </select>
                         <select id="time-to" name="time_to" required>
                             <option value="" disabled selected>To</option> 
-                            <option value="08:00">8 a.m.</option>
-                            <option value="09:00">9 a.m.</option>
-                            <option value="10:00">10 a.m.</option>
-                            <option value="11:00">11 a.m.</option>
-                            <option value="12:00">12 a.m.</option>
-                            <option value="01:00">1 p.m.</option>
-                            <option value="02:00">2 p.m.</option>
-                            <option value="03:00">3 p.m.</option>
-                            <option value="04:00">4 p.m.</option>
-                            <option value="05:00">5 p.m.</option>
-                            <option value="06:00">6 a.m.</option>
-                            <option value="07:00">7 p.m.</option>
-                            <option value="08:00">8 p.m.</option>
+                            <option value="08:00">8.00 </option>
+                            
+                            <option value="10:00">10.00</option>
+                            
+                            <option value="12:00">12.00</option>
+                            
+                            <option value="02:00">14.00</option>
+                            
+                            <option value="04:00">16.00</option>
+                           
+                            <option value="06:00">18.00</option>
+                            
+                            <option value="08:00">20.00</option>
                         </select>
                     </div>
                 </div>

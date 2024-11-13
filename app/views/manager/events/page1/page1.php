@@ -13,11 +13,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-
+<?php include '../../../components/navbar.php' ?>
 <script>
         localStorage.setItem('userRole', 'manager'); 
-    </script> 
-    <div id="navbar-container"></div>
+    </script>
+
     <div class="navbar">
         <h1 class="text1">BOOKINGS</h1>
     </div>
@@ -87,8 +87,38 @@
                         <div class="output1"></div>
                         <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
+                    <?php if (!empty($bookings)): ?>    
+                <?php foreach($bookings as $booking): ?>
+                    <?php if($booking->status==='pending'): ?>
+                        <div class="table-row">
+                        <span class='k1'><?= ($booking->name); ?></span>
+                        
+                        <span class='k2'><?= ($booking->contact); ?></span>
+                        <span class='k3'><?= ($booking->email); ?></span>
+                        <span class='k4'><?= ($booking->event_type); ?></span>
+                        <span class='k5'><?= ($booking->date); ?></span>
+                        <span class='k6'><?= ($booking->time_from); ?></span>
 
-                </span>
+                        <div class="action-buttons">
+                            <div class="button-container accept-button">Accept</div>
+                            <br>
+                            <div class="button-container decline-button">Decline</div>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="number" class="amount-input" id="input1" required>
+                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
+                        </div>
+                        <div class="output1"></div>
+                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+                     
+                        <?php endif; ?>
+                        <?php endforeach; ?>
+
+                        <?php else: ?>
+    <p>No pending bookings found.</p>
+<?php endif; ?>
+                
                     </div>
                 </div>
             </form>
@@ -163,6 +193,6 @@
     </div>
 
     <script src="../../../../../public/js/manager/events/page1/page1.js"></script>
-    <script src="../../../../../public/js/components/navbar.js"></script>
+   
 </body>
 </html>
