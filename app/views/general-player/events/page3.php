@@ -15,11 +15,10 @@
 <body>
 
 
+<<?php include '../../components/navbar.php' ?>
 <script>
-    localStorage.setItem('userRole', 'general-player'); // Set the user role as GuestUser
-</script>
-
-    <div id="navbar-container"></div>
+        localStorage.setItem('userRole', 'genaral-player'); 
+    </script>
     <h2>Scheduled Sessions</h2>
 
     <div class="tournament-container">

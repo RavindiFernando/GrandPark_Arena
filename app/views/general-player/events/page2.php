@@ -23,11 +23,10 @@
 </head>
 <body>
 
-
-    <script>
-        localStorage.setItem('userRole', 'general-player'); // Set the user role as GuestUser
+<?php include '../../components/navbar.php' ?>
+<script>
+        localStorage.setItem('userRole', 'general-player'); 
     </script>
-    <div id="navbar-container"></div>
     
 <!--
     <div id="banner-section"></div>

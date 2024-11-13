@@ -4,7 +4,7 @@
 require_once '../libraries/Database.php';
 require_once '../libraries/Controller.php';
 require_once '../config/config.php';
-
+require_once '../models/M_Event.php';
 
 class M_Event
 {
@@ -17,12 +17,15 @@ class M_Event
         echo "Initializing M_Event..."; // Debug message
         $this->db = new Database(); // Initialize Database connection
         echo "Database instance created."; // Debug message
+        $result =$this->db->query('SELECT * FROM events_form ORDER BY date DESC');
+        echo $result;
     
         if ($this->db) {
             die("Database connection success.");
         } else {
             die("Database connection fail.");
         }
+        
     }
 
     
@@ -66,6 +69,14 @@ class M_Event
         $this->db->bind(':session_id', $sessionId);
         return $this->db->single();
     }
+
+    public function getAllBookings()
+    {
+        $this->db->query('SELECT * FROM events_form ORDER BY date DESC');
+        return $this->db->resultSet();
+    }
+
 }
+
 
 $event = new M_Event();

@@ -19,6 +19,7 @@ class EventController extends Controller
         // Initialize the event model
         $this->eventModel = new M_Event();
         
+        
 
         
     }
@@ -91,6 +92,16 @@ class EventController extends Controller
         // Pass the data to the view
         $data = ['event' => $eventData];
         $this->view('general-player/events/page3',$data);
+    }
+
+    public function showAllBookings()
+    {
+        $allBookings = $this->eventModel->getAllBookings();
+
+        //pass data to view
+        $data=['bookings'=> $allBookings];
+        $this->view('manager/events/page1/page1');
+
     }
 
 }
