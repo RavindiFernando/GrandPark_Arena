@@ -15,16 +15,10 @@
 </head>
 <body>
     
-    <script>
-        localStorage.setItem('userRole', 'guest'); // Set the user role as GuestUser
+<?php include '../../components/navbar.php' ?>
+<script>
+        localStorage.setItem('userRole', 'guest'); 
     </script>
-
-    <style>
-        
-        
-
-    </style>
-    <div id="navbar-container"></div>
 
     <div id="banner-section"></div>
     <script src="../../../../../public/js/components/banner.js"></script>
@@ -110,7 +104,7 @@
     </section>
 -->
     <script type="module" src="../../../../public/js/components/buttons.js"></script>
-    <script src="../../../../public/js/components/navbar.js"></script>
+    
     <script src="../../../../public/js/guest/events/page1/page1.js"></script>
     
     

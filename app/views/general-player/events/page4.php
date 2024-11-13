@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page4/style.css">
 </head>
 <body>
-
-    <script>
-        localStorage.setItem('userRole', 'general-player'); // Set the user role as Manager
+<?php include '../../components/navbar.php' ?>
+<script>
+        localStorage.setItem('userRole', 'general-player'); 
     </script>
 
     <script>
@@ -33,7 +33,7 @@
         });
     </script>
 
-    <div id="navbar-container"></div>
+    
 
     <header class="hero-section">
         <img src="../../../../../public/images/netBooking.jpg" alt="Grand Park Arena Event">
@@ -80,7 +80,7 @@
         </div>
     </div>
 
-    <script src="../../../../public/js/components/navbar.js"></script>
+    
     <script src="../../../../public/js/general-player/events/page4/page4.js"></script>
 
 </body>
