@@ -77,7 +77,7 @@
             
             <form id="booking-form" action="../../../controllers/EventController/bookEvent" method="POST">
 
-            <input type="hidden" name="userId" value="1234">
+            
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" placeholder="Name" name="name">

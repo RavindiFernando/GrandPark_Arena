@@ -50,8 +50,11 @@ class EventController extends Controller
                 
                 // Attempt to insert booking into the database
                 if ($this->eventModel->addBooking($data)) {
+                     // Store data in the session
+                        $_SESSION['bookingData'] = $data;
                     // Redirect to the booking confirmation page after successful booking
-                    header('Location: /events/bookingConfirmation'); 
+                    $this->view('../views/general-player/events/page3.php',$data);
+                    //echo '<script>setTimeout(function(){ window.location.href = "/events/bookingConfirmation"; }, 3000);</script>'; 
                     exit;
                 } else {
                     // Display an error if the booking failed
@@ -98,7 +101,7 @@ class EventController extends Controller
             $this->eventModel->deleteEventById($eventId);
 
             // Redirect or return a success response
-            header("Location: ../../../views/successPage.php"); // or to your desired page
+            header("Location: ../../../views/general-player/events/page3.php"); // or to your desired page
             exit();
         } else {
             // Handle the error if eventId is not set
