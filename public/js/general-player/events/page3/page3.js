@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     
 
-        function showPopup1(event) {
+        function showPopup1(event,eventId) {
             // Display the popup
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex"; 
@@ -256,6 +256,16 @@ document.addEventListener("DOMContentLoaded", function() {
 
                         const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
 
+                        const request = document.getElementById("clicking");
+            
+                        request.addEventListener("click", function(event) {
+                            
+                            event.preventDefault();
+                            window.location.href = `../../../../../app/views/general-player/events/page5.php?eventId=${eventId}`;
+                            // Use the relative path to the home.html page
+                            
+                        });
+
 // You can use local storage or session storage instead
 localStorage.setItem('sessionData', sessionData);
 
@@ -284,6 +294,7 @@ console.log("Session data stored in local storage.",sessionData);
             document.getElementById('popupOverlay').style.display = 'none';
         });
         // cncel request of second popup
+        /*
         document.addEventListener("DOMContentLoaded", function() {
             const request = document.getElementById("clicking");
             
@@ -293,7 +304,7 @@ console.log("Session data stored in local storage.",sessionData);
                 window.location.href = "../../../../../app/views/general-player/events/page5.php"; // Use the relative path to the home.html page
                 
             });
-        });
+        });*/
         
         function filterByDate() {
             // Get the selected date from the date input (in YYYY-MM-DD format)
