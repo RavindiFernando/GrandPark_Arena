@@ -1,8 +1,8 @@
 <?php
 // Assuming that you have a Database class included here or defined somewhere in the project.
-require_once '../libraries/Database.php';
-require_once '../libraries/Controller.php';
-require_once '../config/config.php';
+//require_once '../libraries/Database.php';
+//require_once '../libraries/Controller.php';
+//require_once '../config/config.php';
 
 class M_Event
 {
@@ -11,30 +11,16 @@ class M_Event
     // Constructor to initialize Database
     public function __construct()
     {
-        echo "Initializing M_Event..."; // Debug message
+        //echo "Initializing M_Event..."; // Debug message
         $this->db = new Database(); // Initialize Database connection
-        echo "Database instance created."; // Debug message
-        if(empty($this->db->query('SELECT * FROM event')))
-        {
-            echo 'yes';
-        }
-        else{
-            echo 'no';
-            
-        }
         
-        if ($this->db) {
-            die("Database connection success.");
-        } else {
-            die("Database connection fail.");
-        }
     }
 
     // Add a new event booking to the database
     public function addBooking($data)
     {
         // Prepare the SQL query
-        $this->db->query('INSERT INTO event ( name, event_type, date, time_from, time_to, contact, email, payment, pay_status, status)
+        $this->db->query('INSERT INTO `event` ( name, event_type, date, time_from, time_to, contact, email, payment, pay_status, status)
                           VALUES (:eventId, :name, :event_type, :date, :time_from, :time_to, :contact, :email, :payment, :pay_status, :status)');
     
         // Bind the data
@@ -64,14 +50,24 @@ class M_Event
     {
         // SQL query to fetch the event associated with the session ID
         $this->db->query('SELECT * FROM event ORDER BY date DESC');
-        return $this->db->resultSet(); // Assuming resultSet() fetches multiple rows
+        if($this->db->execute()){
+            return $this->db->resultSet();
+        }
+        else{
+            die('cannot find a user that id');
+        } 
     }
 
     // Get all bookings
     public function getAllBookings()
     {
-        $this->db->query('SELECT * FROM event ORDER BY date DESC');
-        return $this->db->resultSet(); // Assuming resultSet() fetches multiple rows
+        $this->db->query('SELECT * FROM `event`');
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: " . $this->db->error());
+        }
+    
     }
 
     public function deleteEventById($eventId) {
@@ -80,8 +76,30 @@ class M_Event
         $this->db->bind(':eventId', $eventId);
         $this->db->execute();
     }
+   
+
+    public function checkAvailableSlot($date, $time_from, $time_to) {
+        // Construct the SQL query directly
+        $sql = "SELECT * FROM bookings 
+                WHERE date = '$date' 
+                AND (time_from < '$time_to' AND time_to > '$time_from')
+                AND (status = 'confirm' OR pay_status = 'confirm')";
+        
+        // Execute the query directly
+        $this->db->query($sql);
+        
+        // Execute and check if there are any results
+        if ($this->db->execute()) {
+            // Return true if no overlapping bookings are found (meaning the slot is available)
+            return $this->db->rowCount() === 0;
+        } 
+        
+    }
+    
+    
+    
 
 
     }
 
-$event = new M_Event();
+

@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
-    <link rel="stylesheet" href="../../../../public/css/style.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/page3.css">
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/popup2.css">
@@ -64,55 +63,16 @@
                 <div class="table-cell head2 payment">Pending</div>
                 <div class="table-cell head2 pay">Rs. 15000</div>
                 <div class="button-container">
-                    <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
+                  
                     <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                    <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div>-->
+                   
                     <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
                     
                 </div>
             </div>
-    
-            <!-- Additional rows from your previous table -->
-            <div class="table-row2">
-                <div class="table-cell head1 name">Nimal </div>
-                <div class="table-cell head1 date">29 Jul 2024  </div>
-                <div class="table-cell head1 time">10:00-11:00</div>
-                <div class="table-cell head1 email">Nimal@gmail.com</div>
-                
-                <div class="table-cell head1 type">sportmeet</div>
-                <div class="table-cell head2 venue">0716721718</div>
-                <div class="table-cell head2 status">Confirmed</div>
-                <div class="table-cell head2 payment ">Paid</div>
-                <div class="table-cell head2 pay">Rs. 20000</div>
-                <div class="button-container">
-                    <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
-                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                     <!--<div class="button-data" data-text="Cancel" data-variant="secondary"></div> -->
-                     <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
-                    
-                </div>
-            </div>
-            <div class="table-row2">
-                <div class="table-cell head1 name">Nimal </div>
-                <div class="table-cell head1 date">30 Jul 2024 </div> 
-                <div class="table-cell head1 time"> 12:00-13:00</div>
-                <div class="table-cell head1 email">Nimal@gmail.com</div>
-    
-                <div class="table-cell head1 type">sportmeet</div>
-                <div class="table-cell head2 venue">0703254035</div>
-                <div class="table-cell head2 status">Confirmed</div>
-                <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2 pay">Rs. 25000</div>
-               
-                <div class="button-container" >
-                    <!--<div class="button-data payment-btn" data-text="Payment" data-variant="primary" id="one"></div>-->
-                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                   <!-- <div class="button-data" id="cancel1" data-text="Cancel" data-variant="secondary"></div>-->
-                    
-                   <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
-                    
-                </div>
 
+<!-- if i delete this php lines then filter out thing work perfectly-->
+            <div class="table-row2">
             <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
         <div class="table-row2">
@@ -135,7 +95,54 @@
 <?php else: ?>
     <p>No bookings found.</p>
 <?php endif; ?>
+            </div>
+    
+          
+            <div class="table-row2">
+                <div class="table-cell head1 name">Nimal </div>
+                <div class="table-cell head1 date">29 Jul 2024  </div>
+                <div class="table-cell head1 time">10:00-11:00</div>
+                <div class="table-cell head1 email">Nimal@gmail.com</div>
+                
+                <div class="table-cell head1 type">sportmeet</div>
+                <div class="table-cell head2 venue">0716721718</div>
+                <div class="table-cell head2 status">Confirmed</div>
+                <div class="table-cell head2 payment ">Paid</div>
+                <div class="table-cell head2 pay">Rs. 20000</div>
+                <div class="button-container">
+                    
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                   
+                     <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
+                    
+                </div>
+            </div>
 
+            <div class="table-row2">
+                <div class="table-cell head1 name">Nimal </div>
+                <div class="table-cell head1 date">30 Jul 2024 </div> 
+                <div class="table-cell head1 time"> 12:00-13:00</div>
+                <div class="table-cell head1 email">Nimal@gmail.com</div>
+    
+                <div class="table-cell head1 type">sportmeet</div>
+                <div class="table-cell head2 venue">0703254035</div>
+                <div class="table-cell head2 status">Confirmed</div>
+                <div class="table-cell head2 payment">Pending</div>
+                <div class="table-cell head2 pay">Rs. 25000</div>
+               
+                <div class="button-container" >
+                   
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                  
+                    
+                   <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
+                    
+                </div> 
+
+                
+               
+                
+            </div>
         </div>
         
 
@@ -355,4 +362,3 @@
     <script src="../../../../public/js/components/navbar.js"></script>
 </body>
 </html>
-
