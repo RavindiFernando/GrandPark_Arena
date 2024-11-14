@@ -1,4 +1,4 @@
-<!-- PDO -PHP Data Object  -->
+
 <?php
      class Database {
         private $host = DB_HOST;
@@ -70,4 +70,3 @@
          }
     }
  ?>
-<!--  binding value, parameters search and study -->
