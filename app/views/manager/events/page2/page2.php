@@ -41,7 +41,7 @@
 
 
                     <div class="table-row">
-                        <span>kavindu</span>
+                        <span>kavindu navod</span>
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>
@@ -64,7 +64,7 @@
                 </span>
 
                     <div class="table-row">
-                        <span>kavindu</span>
+                        <span>kavindu samarasinghe</span>
                         <span>Playing Games</span>
                         <span>26/07 (Mon)</span>
                         <span>3:00pm - 4:00pm</span>

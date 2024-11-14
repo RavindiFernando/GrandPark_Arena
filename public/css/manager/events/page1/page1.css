@@ -61,6 +61,7 @@ body {
     height: 8vh;
     border-radius: 10px;
     align-items: center;
+    margin-bottom: 10px;
 }
 
 .table-header {
@@ -68,22 +69,42 @@ body {
 }
 
 .table-row {
-    justify-content: space-between;
     display: flex;
+    justify-content: space-between;
     align-items: center;
     background-color: white;
     margin-bottom: 10px;
     border-bottom: 2px solid #555;
-    padding-left: 0%;
+    padding: 15px;
     border-radius: 5px;
-    color: black;
-    height: 7vh;
-    border-radius: 20px;
-    margin-left: 0%;
-    padding: 10px;
-    
-    
 }
+
+
+.table-header1 {
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 2px solid #555;
+    background-color: black;
+    color: white;
+    height: 8vh;
+    border-radius: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.table-row1{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #555;
+    padding: 15px;
+    border-radius: 5px;
+}
+
 
 .table-row span {
     flex: 1;
@@ -250,52 +271,8 @@ body {
     
 }
 
-.span01{
-    margin-left:1%;
-}
+ 
 
-.span02{
-    margin-left: 2%;
-}
-
-
-.span1{
-    margin-left: 1%;
-    
-}
-
-.span2{
-    margin-right: 6%;
-    
-}
-
-.span3{
-    margin-right: 6.5%;
-    
-}
-
-.k1{
-    margin-left:0%; 
-}
-
-.k2{
-    margin-left:-5%; 
-}
-
-.k3{
-    margin-left:-5%; 
-}
-
-.k4{
-    margin-left:-5%; 
-}
-.k5{
-    margin-left:-5%; 
-}
-.k6{
-    margin-left:-5%; 
-    
-}
  .amount-input {
     height: 3vh;
     width: 110px; /* Adjust the width as needed */
@@ -304,79 +281,7 @@ body {
     border-radius: 5px; /* Optional: Add border radius to match your design */
     border: 1px solid #ccc; /* Optional: Define the border for the input */
 }
-.k11{
-    margin-left: 1%; 
-}
-.k22{
-    margin-left: -1%; 
-}
-.k33{
-    margin-left: -1%; 
-}
-.k44{
-    margin-left: -5%; 
-}
-.k55{
-    margin-left: -2%; 
-}
-.k66{
-    margin-left: -3%; 
-}
-.k77{
-    margin-left: 3%; 
-}
 
-.wspan01{
-    margin-left: 1%;
-}
-
-.wspan02{
-    margin-left: 7%;
-}
-
-
-.wspan1{
-    margin-left: -1%;
-    
-}
-
-.wspan2{
-    margin-left: 1%;
-    
-}
-
-.wspan3{
-    margin-right: 6.5%;
-    
-}
-
-.vspan1{
-    margin-left: 1.5%;
-    
-}
-
-.vspan2{
-    margin-left: 2%;
-    
-}
-.vspan3{
-    margin-right: 1%;
-    
-}
-
-.vspan4{
-    margin-left: 9%;
-    
-}
-.vspan5{
-    margin-right: 3%;
-    
-}
-
-.vspan6{
-    margin-right: 12%;
-    
-}
 
 /* Modal (popup) container */
 .modal {
