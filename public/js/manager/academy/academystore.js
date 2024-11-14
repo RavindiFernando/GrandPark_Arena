@@ -20,26 +20,26 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             body: JSON.stringify({ name, price, quantity, image })
         })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log('Response data:', data); // Log the response to debug
-            if (data.success) {
-                alert('Item added successfully');
-                hideAddItemForm(); // Hide the form on successful submission
-                location.reload(); // Reload the page to show the new item
-            } else {
-                alert(data.message || 'Error adding item');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error adding item');
-        });
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data); // Log the response to debug
+                if (data.success) {
+                    alert('Item added successfully');
+                    hideAddItemForm(); // Hide the form on successful submission
+                    location.reload(); // Reload the page to show the new item
+                } else {
+                    alert(data.message || 'Error adding item');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error adding item');
+            });
     });
 });
 
@@ -111,4 +111,104 @@ function resetSearch() {
     if (closeButton) {
         closeButton.remove();
     }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Handle item update
+    document.querySelectorAll('.update-icon').forEach((icon) => {
+        icon.addEventListener('click', function () {
+            const productId = this.closest('.product-item').dataset.id;
+            const productName = this.closest('.product-item').dataset.name;
+            const productPrice = this.closest('.product-item').querySelector('p').textContent.replace('Rs. ', '');
+            const productQuantity = this.closest('.product-item').querySelectorAll('p')[1].textContent.replace('Quantity: ', '');
+            const productImage = this.closest('.product-item').querySelector('img').src;
+
+            // Pre-fill the form with current product details
+            document.getElementById('update-item-id').value = productId;
+            document.getElementById('update-item-name').value = productName;
+            document.getElementById('update-item-price').value = productPrice;
+            document.getElementById('update-item-quantity').value = productQuantity;
+            document.getElementById('update-item-image').value = productImage;
+
+            showUpdateItemForm();
+        });
+    });
+
+    // Handle form submission for updating item
+    document.getElementById('update-item-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const id = document.getElementById('update-item-id').value;
+        const name = document.getElementById('update-item-name').value;
+        const price = document.getElementById('update-item-price').value;
+        const quantity = document.getElementById('update-item-quantity').value;
+        const image = document.getElementById('update-item-image').value;
+
+        // Send AJAX request to update item
+        fetch('/GPA-FrontEnd/inventory/updateItem', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ id, name, price, quantity, image })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Item updated successfully');
+                    hideUpdateItemForm();
+                    location.reload();
+                } else {
+                    alert(data.message || 'Error updating item');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error updating item');
+            });
+    });
+
+    // Handle delete item
+    // In JavaScript
+
+    document.querySelectorAll('.delete-icon').forEach((icon) => {
+        icon.addEventListener('click', function () {
+            const productId = this.closest('.product-item').dataset.id;
+            if (confirm('Are you sure you want to delete this item?')) {
+                // Send DELETE request to delete item
+                fetch(`/GPA-FrontEnd/inventory/deleteItem/${productId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Item deleted successfully');
+                            location.reload();  // Reload page to reflect changes
+                        } else {
+                            alert(data.message || 'Error deleting item');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error deleting item');
+                    });
+            }
+        });
+    });
+
+});
+
+// Function to show the Update Item form
+function showUpdateItemForm() {
+    const formContainer = document.getElementById('update-item-form-container');
+    formContainer.style.display = 'block';
+}
+
+// Function to hide the Update Item form
+function hideUpdateItemForm() {
+    const formContainer = document.getElementById('update-item-form-container');
+    formContainer.style.display = 'none';
 }
