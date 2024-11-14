@@ -20,6 +20,8 @@
 
     <div class="navbar">
         <h1 class="text1">BOOKINGS</h1>
+        
+
     </div>
     <div class="tabs">
         <button class="tab active" id="request-tab" onclick="showContent('request')">Request Booking</button>
@@ -87,6 +89,38 @@
                         <div class="output1"></div>
                         <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
                     </div>
+
+                    <?php if (!empty($data['bookings'])): ?>    
+    <?php foreach ($data['bookings'] as $booking): ?>
+        <?php if ($booking->status === 'pending'): ?>
+            <div class="table-row">
+                <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k2"><?php echo htmlspecialchars($booking->contact); ?></span>
+                <span class="k3"><?php echo htmlspecialchars($booking->email); ?></span>
+                <span class="k4"><?php echo htmlspecialchars($booking->event_type); ?></span>
+                <span class="k5"><?php echo htmlspecialchars($booking->date); ?></span>
+                <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+
+                <div class="action-buttons">
+                    <div class="button-container accept-button">Accept</div>
+                    <br>
+                    <div class="button-container decline-button">Decline</div>
+                </div>
+
+                <div class="input-group">
+                    <input type="number" class="amount-input" id="input1" required>
+                    <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
+                </div>
+                <div class="output1"></div>
+                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+            </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
+
+<?php else: ?>
+    <p>No pending bookings found.</p>
+<?php endif; ?>
+<pre><?php print_r($data['bookings']); ?></pre>
 
                 
                     </div>

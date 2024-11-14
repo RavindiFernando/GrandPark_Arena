@@ -1,71 +1,78 @@
 <?php
 // Include the M_Event model file
-require_once '../libraries/Controller.php';
-require_once '../config/config.php';
-require_once '../models/M_Event.php';
+//require_once '../libraries/Controller.php';
+//require_once '../config/config.php';
+//require_once '../models/M_Event.php';
 
 class EventController extends Controller
 {
-    private $eventModel;
+    
 
     public function __construct()
     {
-        // Initialize the event model
-        $this->eventModel = new M_Event();
+        $this->eventModel = $this->model('M_Event');
     }
 
     // Display the booking form
     public function index()
     {
-        
-        
-       
+                // Fetch all bookings from the model
+                $Bookings = $this->eventModel->getAllBookings();
 
-        // Render the view with the form (you can add any data if needed)
-        $this->view('../views/general-player/events/page3');
+                // Pass data to view for displaying
+                $data = ['bookings' => $Bookings];
+                $this->view('manager/events/page1', $data);
+        
+     
     }
+ 
+// Handle form submission and store booking
+public function bookEvent()
+{
+    // Clear any previous output
+    //ob_clean();
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        // Sanitize and fetch input data
+        $data = [
+            'name' => htmlspecialchars($_POST['name']),
+            'event_type' => htmlspecialchars($_POST['event_type']),
+            'date' => $_POST['date'],
+            'time_from' => $_POST['time_from'],
+            'time_to' => $_POST['time_to'],
+            'contact' => htmlspecialchars($_POST['contact']),
+            'email' => htmlspecialchars($_POST['email']),
+            'payment' => $_POST['payment'] ?? 'pending',
+            'pay_status' => $_POST['pay_status'] ?? 'pending',
+            'status' => $_POST['status'] ?? 'pending'
+        ];
 
-    // Handle form submission and store booking
-    public function bookEvent()
-    {
-        
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Sanitize and fetch input data
-            $data = [
-                 
-                'name' => htmlspecialchars($_POST['name']),
-                'event_type' => htmlspecialchars($_POST['event_type']),
-                'date' => $_POST['date'],
-                'time_from' => $_POST['time_from'],
-                'time_to' => $_POST['time_to'],
-                'contact' => htmlspecialchars($_POST['contact']),
-                'email' => htmlspecialchars($_POST['email']),
-                'payment' => $_POST['payment'] ?? 'pending',
-                'pay_status' => $_POST['pay_status'] ?? 'pending',
-                'status' => $_POST['status'] ?? 'pending'
-            ];
-
-            // Check if all required fields are filled
-            if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
-                
+        // Check if all required fields are filled
+        if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
+                    // Directly check if the time slot is available
+            if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
                 // Attempt to insert booking into the database
                 if ($this->eventModel->addBooking($data)) {
-                     // Store data in the session
-                        $_SESSION['bookingData'] = $data;
+                    // Store data in the session
+                    $_SESSION['bookingData'] = $data;
                     // Redirect to the booking confirmation page after successful booking
-                    $this->view('../views/general-player/events/page3.php',$data);
-                    //echo '<script>setTimeout(function(){ window.location.href = "/events/bookingConfirmation"; }, 3000);</script>'; 
+                    $this->view('general-player/events/page3.php', $data);
                     exit;
                 } else {
                     // Display an error if the booking failed
-                    $this->view('../views/general-player/events/page2', ['error' => 'Booking could not be added.']);
+                    $this->view('general-player/events/page2', ['error' => 'Booking could not be added.']);
                 }
-            } else {
-                // If fields are missing, prompt the user
-                $this->view('../views/general-player/events/page2', ['error' => 'Please fill all required fields.']);
             }
+            else{
+                $this->view('general-player/events/page2', ['error' => 'select time alrady booked chose another time']);
+
+            }
+        } else {
+            // If fields are missing, prompt the user
+            $this->view('general-player/events/page2', ['error' => 'Please fill all required fields.']);
         }
     }
+}
+
 
     // Display the booking confirmation for the current session
     public function bookingConfirmation()
@@ -88,7 +95,7 @@ class EventController extends Controller
 
         // Pass data to view for displaying
         $data = ['bookings' => $allBookings];
-        $this->view('../views/manager/events/page1/page1.php', $data);
+        $this->view('manager/events/page1', $data);
     }
 
     public function deleteEvent($eventId) {
