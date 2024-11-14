@@ -13,7 +13,7 @@
 </head>
 
 <body>
-    <?php include '/GPA-FrontEnd/app/views/components/navbar.php'; ?>     
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
         localStorage.setItem('userRole', 'general-player');
     </script>
@@ -27,11 +27,60 @@
         </div>
     </header>
 
-    <div id="coaches-container" class="coaches-container"></div>
+    <div id="coaches-container" class="coaches-container">
+        <?php if(!empty($data['coaches'])): ?>
+            <?php foreach($data['coaches'] as $coach): ?>
+                <div class="card">
+                    <div class="card-header">
+                        <h2><?php echo htmlspecialchars($coach->name); ?></h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="image-section">
+                            <img src="GPA-FrontEnd/public/images/coaches/<?php echo htmlspecialchars($coach->image); ?>" alt="Coach Image">
+                            <p class="section"><?php echo htmlspecialchars($coach->description); ?></p>
+                        </div>
+                        <div class="details-section">
+                            <h3>Coaching Specialities:</h3>
+                            <p><?php echo htmlspecialchars($coach->specialties); ?></p>
+                            <h3>Coaching Credentials:</h3>
+                            <ul>
+                                <?php foreach(explode(',', $coach->credentials) as $credential): ?>
+                                    <li><?php echo htmlspecialchars(trim($credential)); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <div class="charges">
+                                <p>Charges per hour:</p>
+                                <p class="charging">Rs. <?php echo number_format($coach->chargePerHour, 2); ?></p>
+                            </div>
+                            <div class="button-container">
+                                <div class="button-data" data-text="Book Now" data-variant="secondary" data-link="privateCoaching.php"></div>
+                                <div class="button-data" data-text="Enquire Now" data-variant="secondary"></div>
+                            </div>
+                        </div>
+                    </div>
+<!--                     <div class="card-footer">
+                        <a href="#">View Reviews</a>
+                    </div> -->
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No coaches available.</p>
+        <?php endif; ?>
+    </div>
 
+    <script>
+    alert('Checking script execution!');
+    console.log('Script is running');
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Document loaded');
+        setTimeout(initializeButtons, 100);
+    });
+</script>
+
+            
     <!-- Add this script to handle fetching the data -->
-    <script src="/GPA-FrontEnd/public/js/general-player/sessions/coachesList.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+    <!-- <script src="../../../../public/js/general-player/sessions/coachesList.js"></script> -->
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js" defer></script>
 
 </body>
 
