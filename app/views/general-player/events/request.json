@@ -1,0 +1,60 @@
+{
+    "upcoming": [
+        {   "name":"kavindu",
+            "date": "2024 Jul 20",
+            "time": "15.00-16.00",
+            "Email": "knacod898@gmail.com",
+            "Type": "sportmeet",
+            "contact": "0772972731",
+            "status": "pending",
+            "pay_status": "pending",
+            "payment": "pending"
+        },
+        {   "name":"kavindu",
+            "date": "2024 Jul 21",
+            "time": "15.00-16.00",
+            "Email": "knacod8980999@gmail.com",
+            "Type": "sportmeet",
+            "contact": "0772972731",
+            "status": "pending",
+            "pay_status": "pending",
+            "payment": "pending"
+        },
+        {   "name":"kavindu",
+            "date": "2024 Jul 22",
+            "time": "15.00-16.00",
+            "Email": "knacod898@gmail.com",
+            "Type": "sportmeet",
+            "contact": "0772972731",
+            "status": "pending",
+            "pay_status": "pending",
+            "payment": "pending"
+        }
+    ],
+    "completed": [
+        {
+            "date": "2024-08-15",
+            "type": "Friendly Match",
+            "venue": "Grand Park Arena",
+            "coach": "Michael Brown",
+            "status": "Completed",
+            "payment": "$300"
+        },
+        {
+            "date": "2024-07-30",
+            "type": "Training",
+            "venue": "Neighborhood Gym",
+            "coach": "Lisa White",
+            "status": "Completed",
+            "payment": "$100"
+        },
+        {
+            "date": "2024-07-10",
+            "type": "Tournament",
+            "venue": "Central Park",
+            "coach": "Tom Clark",
+            "status": "Completed",
+            "payment": "$400"
+        }
+    ]
+}

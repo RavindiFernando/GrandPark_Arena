@@ -179,7 +179,7 @@ body {
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
-    gap:120px;
+    
    
     
 
@@ -194,6 +194,7 @@ body {
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
+    font-weight: bold;
    
     
 }
@@ -208,7 +209,7 @@ border-radius: 5px;
 margin-bottom: 5px;
 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 align-items: center;
-gap: 50px;
+
 }
 
 .table-row3 {
@@ -220,7 +221,8 @@ border-radius: 5px;
 margin-bottom: 5px;
 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 align-items: center;
-gap: -4%;
+font-weight: bold;
+
 }
 .table-row4 {
     display: flex;
@@ -233,7 +235,7 @@ border-radius: 5px;
 margin-bottom: 5px;
 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 align-items: center;
-gap: 4.2%
+
 }
 
 .table-cell {
@@ -244,72 +246,7 @@ color: #333;
 padding: 10px;
 }
 
-.head {
-    font-weight: bold;
-    
-    
-}
 
-.head1 {
-    flex: 2;
-    
-}
-
-.head2 {
-    flex: 1.5;
-text-align: center;
-
-}
-
-.head3 {
-    font-weight: bold;
-    padding-right: 5px;
-    text-align: left;
-    
-}
-.head4 {
-    font-weight: bold;
-    padding-right: 10px;
-    text-align: left;
-    
-}
-.head5 {
-    font-weight: bold;
-    gap: 5px;
-    text-align: left;
-    
-}
-.head7 {
-    font-weight: bold;
-    gap: 5px;
-    text-align: right;
-    
-}
-.head8 {
-    font-weight: bold;
-    gap: 6px;
-    text-align: right;
-    
-}
-
-.head9 {
-    font-weight: bold;
-    gap: 5px;
-    text-align: right;
-    
-}
-.head10 {
-    font-weight: bold;
-    gap: 5px;
-    text-align: right;
-    
-}
-.head01 {
-    font-weight: bold;
-    gap: 5px;
-    text-align: left;
-    
-}
 /* Popup styling */
 .popup-overlay {
     position: fixed;

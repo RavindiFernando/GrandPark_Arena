@@ -33,7 +33,7 @@
                 <div class="booking-table">
                     <div class="table-header">
                         <span class="wspan01">Name</span>
-                        <span class="wspan01">Contact no</span>
+                        
                         <span class="wspan01">Email</span>
                         <span class="wspan01">Event Type</span>
                         <span class="wspan1">Date</span>
@@ -45,7 +45,7 @@
                     <div class="table-row">
                         <span class='k1'>kavindu</span>
                         
-                        <span class='k2'>0772972731</span>
+                        
                         <span class='k3'>knavod898@gmail.com</span>
                         <span class='k4'>Playing Games</span>
                         <span class='k5'>26/07 (Mon)</span>
@@ -68,7 +68,7 @@
                     <div class="table-row">
                         <span class='k1'>kavindu</span>
                         
-                        <span class='k2'>0772972731</span>
+                        
                         <span class='k3'>knavod898@gmail.com</span>
                         <span class='k4'>Playing Games</span>
                         <span class='k5'>26/07 (Mon)</span>
@@ -92,7 +92,7 @@
         <?php if ($booking->status === 'pending'): ?>
             <div class="table-row">
                 <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
-                <span class="k2"><?php echo htmlspecialchars($booking->contact); ?></span>
+               
                 <span class="k3"><?php echo htmlspecialchars($booking->email); ?></span>
                 <span class="k4"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k5"><?php echo htmlspecialchars($booking->date); ?></span>
@@ -150,16 +150,16 @@
         <!-- Decline Booking Tab Content -->
     <div id="decline-content" class="tab-content">
         <div class="booking-table">
-            <div class="table-header">
+            <div class="table-header1">
                 <span class="vspan1">Name</span>
                 <span class="vspan2">Contact No</span>
                 <span class="vspan3">Email</span>
-                <span class="vspan4">Event Type</span>
+                <span class="vspan4">Type</span>
                 <span class="vspan5">Date</span>
                 <span class="vspan6">Time</span>
             </div>
 
-            <div class="table-row">
+            <div class="table-row1">
                 <span>James Brown</span>
                 <span>0779876543</span>
                 <span>jamesbrown@example.com</span>
