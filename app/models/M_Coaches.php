@@ -11,6 +11,10 @@ class M_Coaches
     public function getCoaches()
     {
         $this->db->query('SELECT * FROM coach');
-        return $this->db->resultSet();
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: " . $this->db->error());
+        }
     }
 }

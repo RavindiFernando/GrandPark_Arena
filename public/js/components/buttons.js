@@ -6,6 +6,7 @@ function createButton(text, variant, link) {
     
      // Add click event listener to redirect to the specified link
      button.addEventListener('click', () => {
+        console.log('Button clicked, navigating to:', link);
         if (link) {
             window.location.href = link;  // Navigate to the link when clicked
         }
@@ -16,6 +17,7 @@ function createButton(text, variant, link) {
 
 // Function to initialize the buttons
 function initializeButtons() {
+    console.log('initializeButtons function is running');
     // Select all containers with the class 'button-container'
     const containers = document.querySelectorAll('.button-container');
 
@@ -27,8 +29,10 @@ function initializeButtons() {
         // Iterate over each element with the class "button-data"
         buttonDataElements.forEach(buttonData => {
             const text = buttonData.getAttribute('data-text');
-            const variant = buttonData.getAttribute('data-variant');
-            const button = createButton(text, variant);
+            const variant = buttonData.getAttribute('data-variant');  // Get the variant
+            const link = buttonData.getAttribute('data-link') || '';  // Get the link from the data-link attribute, if available
+            console.log(`Creating button with text: ${text}, variant: ${variant}, link: ${link}`);
+            const button = createButton(text, variant, link);
             
             // Append the created button to the container
             container.appendChild(button);
@@ -39,5 +43,11 @@ function initializeButtons() {
     });
 }
 
+initializeButtons();
+
 // Initialize buttons when the document is fully loaded
-document.addEventListener('DOMContentLoaded', initializeButtons);
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Document loaded');
+    
+});
+
