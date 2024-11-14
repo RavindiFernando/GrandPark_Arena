@@ -7,7 +7,6 @@
         public function index(){
             // Fetch all inventory items
             $coaches = $this->coachesModel->getCoaches();
-
             // Pass data to the view
             $data = ['coaches' => $coaches];
 

@@ -17,7 +17,7 @@
 <body>
     <?php include '../../components/navbar.php'; ?>     
     <script>
-        localStorage.setItem('userRole', 'general-player'); 
+        localStorage.setItem('userRole', 'player'); 
     </script>
 
     <div id="banner-section"></div>

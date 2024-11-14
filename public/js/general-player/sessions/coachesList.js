@@ -1,9 +1,9 @@
-// File: coachesList.js
+/* // File: coachesList.js
 
 // Function to fetch coach data (from JSON for now)
 async function fetchCoaches() {
     try {
-        const response = await fetch('/GPA-FrontEnd/coaches/index');
+        const response = await fetch('coachData.json');
         const coaches = await response.json();
         return coaches;
     } catch (error) {
@@ -64,4 +64,4 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchCoaches().then(coaches => {
         renderCoaches(coaches);
     });
-});
+}); */
