@@ -4,4 +4,4 @@
     require_once '../app/config/config.php';
 
     $init = new Core; //instantiate core class
-?>
+    /* require_once '../app/views/academy-player/academy/academystore.php'; */
