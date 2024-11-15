@@ -18,6 +18,7 @@
         <table>
             <thead>
                 <tr>
+                    
                     <th>Name</th>
                     <th>Email</th>
                     <th>Event Type</th>

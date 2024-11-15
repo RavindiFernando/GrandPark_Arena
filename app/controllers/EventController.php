@@ -49,6 +49,21 @@ public function bookEvent()
         // Check if all required fields are filled
         if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
                     // Directly check if the time slot is available
+                    if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                        $this->view('general-player/events/page2', ['error' => 'Invalid email format.']);
+                        return;
+                    }
+            
+                    if (!preg_match("/^\d{10}$/", $data['contact'])) {
+                        $this->view('general-player/events/page2', ['error' => 'Contact number must be 10 digits.']);
+                        return;
+                    } 
+
+                    if (strtotime($data['date']) < strtotime('today')) {
+                        $this->view('general-player/events/page2', ['error' => 'The date cannot be in the past.']);
+                        return;
+                    }
+                    
             if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
                 // Attempt to insert booking into the database
                 if ($this->eventModel->addBooking($data)) {
