@@ -59,9 +59,9 @@
                 
                 <div class="table-cell head1 type">sport meet</div>
                 <div class="table-cell head2 venue">0772972731</div>
-                <div class="table-cell head2 status" >pending</div>
+                <div class="table-cell head2 status" >Pending</div>
                 <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2 pay">Rs. 15000</div>
+                <div class="table-cell head2 pay">Pending</div>
                 <div class="button-container">
                   
                     <button class="button-primary1" onclick="showPopup(event)">Payment</button>
@@ -267,6 +267,7 @@
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
                     <button class="paying " >payment process</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
+                    
 
                    
 

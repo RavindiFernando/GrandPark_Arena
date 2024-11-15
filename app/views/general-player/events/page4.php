@@ -72,7 +72,7 @@
                     <span id="event-payment"></span>
                 </div>
                 <div class="remove">
-                    <a href="#">Remove</a>
+                    <a href="#">payment</a>
                 </div>
             </div>
 
