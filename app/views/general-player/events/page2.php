@@ -57,9 +57,9 @@
             <?php include '../../components/calendar.php'; ?>
 
         <!-- Booking Details -->
-        <div class="booking-details-section">
-            <h3>Booking Details</h3>
-            <ul id="booking-details-list"></ul>
+        <div class="booking-details-section" style="visibility: hidden;">
+            
+        <ul id="booking-details-list" style="display: none;"></ul>
             <div class="total-price">
  
             </div>
@@ -148,7 +148,7 @@
     </div>
     <script src="../../../../public/js/general-player/events/page2/page2.js"></script>
     <script src="../../../../public/js/components/navbar.js"></script>
-    <script src="../../../../public/js/components/calendar.js"></script>
+   
     <script src="../../../../public/js/general-player/events/page2/booking.js"></script>
     <script src="../../../../public/js/components/homecard.js"></script>
 

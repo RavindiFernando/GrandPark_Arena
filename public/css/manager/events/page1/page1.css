@@ -1,4 +1,3 @@
-
 body {
     font-family: Arial, sans-serif;
     background-color: #f7f8fa;
@@ -268,6 +267,8 @@ body {
 
 .output1 {
     margin-top: 10% 9px;
+    min-height: 20px; /* Set the height to match the input field */
+    
     
 }
 
@@ -465,3 +466,8 @@ body {
     box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
 
+.input-group {
+    display: flex;
+    flex-direction: column; /* Stack the input and button vertically */
+
+}

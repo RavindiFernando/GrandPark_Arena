@@ -23,8 +23,9 @@
     </div>
     <div class="tabs">
         <button class="tab active" id="request-tab" onclick="showContent('request')">Request Booking</button>
-        <button class="tab" id="previous-tab" onclick="showContent('previous')">Accept Bookings</button>
-        <button class="tab" id="decline-tab" onclick="showContent('decline')">Decline Booking</button>
+        <button class="tab" id="previous-tab" onclick="showContent('previous')">Accept Request Bookings</button>
+        <button class="tab" id="decline-tab" onclick="showContent('decline')">Confirm Booking</button>
+        
     </div>
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
@@ -32,9 +33,10 @@
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
-                        <span class="wspan01">Name</span>
+                    
+                        <span class="wspan01">event ID</span>
                         
-                        <span class="wspan01">Email</span>
+                        <span class="wspan01">name</span>
                         <span class="wspan01">Event Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
@@ -43,10 +45,11 @@
                     </div>
                     
                     <div class="table-row">
-                        <span class='k1'>kavindu</span>
+                    
+                        <span class='k1'>1</span>
                         
                         
-                        <span class='k3'>knavod898@gmail.com</span>
+                        <span class='k3'>kavindu</span>
                         <span class='k4'>Playing Games</span>
                         <span class='k5'>26/07 (Mon)</span>
                         <span class='k6'>3:00pm - 4:00pm</span>
@@ -61,15 +64,17 @@
                             <input type="number" class="amount-input" id="input1" required>
                             <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
                         </div>
+                        
                         <div class="output1"></div>
-                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+                        <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
                     </div>
 
                     <div class="table-row">
-                        <span class='k1'>kavindu</span>
+                    
+                        <span class='k1'>2</span>
                         
                         
-                        <span class='k3'>knavod898@gmail.com</span>
+                        <span class='k3'>kavindu navod</span>
                         <span class='k4'>Playing Games</span>
                         <span class='k5'>26/07 (Mon)</span>
                         <span class='k6'>3:00pm - 4:00pm</span>
@@ -85,15 +90,15 @@
                             <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
                         </div>
                         <div class="output1"></div>
-                        <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+                       <!-- <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
                     </div>
                     <?php if (!empty($data['event'])): ?>    
     <?php foreach ($data['event'] as $booking): ?>
-        <?php if ($booking->status === 'pending'): ?>
+        <?php if ($booking->status === 'Pending'): ?>
             <div class="table-row">
-                <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
                
-                <span class="k3"><?php echo htmlspecialchars($booking->email); ?></span>
+                <span class="k3"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k4"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k5"><?php echo htmlspecialchars($booking->date); ?></span>
                 <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
@@ -109,7 +114,7 @@
                     <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
                 </div>
                 <div class="output1"></div>
-                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+                <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
             </div>
         <?php endif; ?>
     <?php endforeach; ?>
@@ -126,7 +131,8 @@
         <div id="previous-content" class="tab-content">
             <!-- Previous Bookings content -->
             <div class="booking-table">
-                <div class="table-header">
+                <div class="table-header1">
+                    <span class="span01">EventId</span>
                     <span class="span01">Name</span>
                     <span class="span01">Contact No</span>
                     <span class="span01">Email</span>
@@ -135,8 +141,9 @@
                     <span class="span2">Time</span>
                     <span class="span3">Amount Paid</span>
                 </div>
-                <div class="table-row">
-                    <span class='k11'>kavindu</span>
+                <div class="table-row1">
+                    <span class='k11'>1</span>
+                    <span class='k11'>kavindu navod samarasinghe</span>
                     <span class='k22'>0772972731</span>
                     <span class='k33'>knavod898@gmail.com</span>
                     <span class='k44'>Playing Games</span>
@@ -144,6 +151,26 @@
                     <span class='k66'>3:00pm - 4:00pm</span>
                     <span class='k77'>25000</span>
                 </div>
+
+                <?php if (!empty($data['event'])): ?>    
+    <?php foreach ($data['event'] as $booking): ?>
+        <?php if ($booking->status === 'Confirmed'): ?>
+                <div class="table-row1">
+                    <span class='k11'><?php echo htmlspecialchars($booking->eventId); ?></span>
+                    <span class='k11'><?php echo htmlspecialchars($booking->name); ?></span>
+                    <span class='k22'><?php echo htmlspecialchars($booking->contact); ?></span>
+                    <span class='k33'><?php echo htmlspecialchars($booking->email); ?></span>
+                    <span class='k44'><?php echo htmlspecialchars($booking->event_type); ?></span>
+                    <span class='k55'><?php echo htmlspecialchars($booking->date); ?></span>
+                    <span class='k66'><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+                    <span class='k77'><?php echo htmlspecialchars($booking->payment); ?></</span>
+                </div>
+                <?php endif; ?>
+    <?php endforeach; ?>
+
+<?php else: ?>
+    <p>No Confirmed bookings found.</p>
+<?php endif; ?>
             </div>
         </div>
 
@@ -151,24 +178,65 @@
     <div id="decline-content" class="tab-content">
         <div class="booking-table">
             <div class="table-header1">
+            <span class="vspan1">Event ID</span>
                 <span class="vspan1">Name</span>
                 <span class="vspan2">Contact No</span>
                 <span class="vspan3">Email</span>
-                <span class="vspan4">Type</span>
+                <span class="vspan4">Event Type</span>
                 <span class="vspan5">Date</span>
                 <span class="vspan6">Time</span>
+                <span class="span3">Amount Paid</span>
             </div>
 
             <div class="table-row1">
+            <span>1</span>
                 <span>James Brown</span>
                 <span>0779876543</span>
                 <span>jamesbrown@example.com</span>
                 <span>Meeting</span>
                 <span>28/07 (Wed)</span>
                 <span>10:00am - 11:00am</span>
+                <span class='k77'>25000</span>
             </div>
+
+            
+
+            <div class="table-row1">
+            <span>1</span>
+                <span>James Brown</span>
+                <span>0779876543</span>
+                <span>jamesbrown@example.com</span>
+                <span>Meeting</span>
+                <span>28/07 (Wed)</span>
+                <span>10:00am - 11:00am</span>
+                <span class='k77'>25000</span>
+            </div>
+
+            
+            <?php if (!empty($data['event'])): ?>    
+    <?php foreach ($data['event'] as $booking): ?>
+        <?php if ($booking->payment !== 'Pending'): ?>
+            <div class="table-row1">
+                <span><?php echo htmlspecialchars($booking->eventId); ?></span>
+                <span><?php echo htmlspecialchars($booking->name); ?></span>
+                <span><?php echo htmlspecialchars($booking->contact); ?></span>
+                <span><?php echo htmlspecialchars($booking->email); ?></span>
+                <span><?php echo htmlspecialchars($booking->event_type); ?></span>
+                <span><?php echo htmlspecialchars($booking->date); ?></span>
+                <span><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+                <span class='k77'><?php echo htmlspecialchars($booking->Payment); ?></span>
+            </div>
+            <?php endif; ?>
+    <?php endforeach; ?>
+
+<?php else: ?>
+    <p>No Confimed bookings found.</p>
+<?php endif; ?>
+
+
         </div>
     </div>
+
 
     <!-- Popup Modal -->
     <div id="confirmationModal" class="modal">
