@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookings</title>
-    <link rel="stylesheet" href="../../../../../public/css/manager/events/page1/page1.css">
-    <link rel="stylesheet" href="../../../components/buttons/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page1/page1.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css">
 
-    <link rel="stylesheet" href="../../../../../public/css/components/buttons.css">
-    <link rel="stylesheet" href="../../../../../public/css/components/navbar.css"/>
-    <link rel="stylesheet" href="../../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"/>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-<?php include '../../../components/navbar.php' ?>
+<?php include APPROOT. '/views/components/navbar.php'; ?>
 <script>
         localStorage.setItem('userRole', 'manager'); 
     </script>
@@ -154,9 +154,9 @@
                     <span class='k77'>25000</span>
                 </div>
 
-                <?php if (!empty($data['event'])): ?>    
-    <?php foreach ($data['event'] as $booking): ?>
-        <?php if ($booking->status === 'Confirmed'): ?>
+                <?php if (!empty($data['bookings'])): ?>    
+    <?php foreach ($data['bookings'] as $booking): ?>
+        <?php if ($booking->status === 'pending'): ?>
                 <div class="table-row1">
                     <span class='k11'><?php echo htmlspecialchars($booking->eventId); ?></span>
                     <span class='k11'><?php echo htmlspecialchars($booking->name); ?></span>
@@ -265,7 +265,7 @@
         </div>
     </div>
 
-    <script src="../../../../../public/js/manager/events/page1/page1.js"></script>
+    <script src="/GPA-FrontEnd/public/js/manager/events/page1/page1.js"></script>
    
 </body>
 </html>
