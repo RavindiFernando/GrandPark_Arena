@@ -9,7 +9,10 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/academy/academyinventory.css">
 </head>
 <body>
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/components/navbar.php'; ?>
+<?php include APPROOT. '/views/components/navbar.php'; ?>
+<script>
+        localStorage.setItem('userRole', 'manager');
+</script>
 
 
 <!-- academyinventory.php (view file) -->
@@ -62,6 +65,27 @@
         </form>
     </div>
 </div>
+
+<!-- Add Update Item Form (Popup Modal) -->
+<div id="update-item-form-container" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-button" onclick="hideUpdateItemForm()">×</span>
+        <form id="update-item-form">
+            <h3>Update Item</h3>
+            <input type="hidden" id="update-item-id" name="id">
+            <label for="update-item-name">Name:</label>
+            <input type="text" id="update-item-name" name="name" required>
+            <label for="update-item-price">Price (Rs.):</label>
+            <input type="number" id="update-item-price" name="price" required>
+            <label for="update-item-quantity">Quantity:</label>
+            <input type="number" id="update-item-quantity" name="quantity" required>
+            <label for="update-item-image">Image URL:</label>
+            <input type="text" id="update-item-image" name="image" required>
+            <button type="submit">Update Item</button>
+        </form>
+    </div>
+</div>
+
 
 <script src="/GPA-FrontEnd/public/js/manager/academy/academystore.js"></script>
 

@@ -49,6 +49,21 @@ public function bookEvent()
         // Check if all required fields are filled
         if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
                     // Directly check if the time slot is available
+                    if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                        $this->view('general-player/events/page2', ['error' => 'Invalid email format.']);
+                        return;
+                    }
+            
+                    if (!preg_match("/^\d{10}$/", $data['contact'])) {
+                        $this->view('general-player/events/page2', ['error' => 'Contact number must be 10 digits.']);
+                        return;
+                    } 
+
+                    if (strtotime($data['date']) < strtotime('today')) {
+                        $this->view('general-player/events/page2', ['error' => 'The date cannot be in the past.']);
+                        return;
+                    }
+                    
             if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
                 // Attempt to insert booking into the database
                 if ($this->eventModel->addBooking($data)) {
@@ -115,6 +130,34 @@ public function bookEvent()
             echo "Error: eventId is missing cannot delete.";
         }
     }
+
+    //if manager declene the event in the manager page1.php then declene thing handly by this also handle the cancel butoon the popup message      
+    public function handleEventAction() {
+        // Check if it's an AJAX request and action is specified
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+            $action = $_POST['action'];  // "decline" action
+            $eventId = $_POST['eventId'] ?? null;
+
+            if ($action === 'decline' && $eventId) {
+                // Initialize the EventModel
+                
+                $result = $eventModel->deleteEventById($eventId);
+
+                if ($result) {
+                    // Respond with success
+                    echo json_encode(['success' => true]);
+                } else {
+                    // Respond with failure
+                    echo json_encode(['success' => false, 'message' => 'Event not found or could not be deleted']);
+                }
+                return;
+            }
+        }
+
+    }
+
+    
+
 
     
 }

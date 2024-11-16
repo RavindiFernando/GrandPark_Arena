@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
-    <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/page3.css">
+    <link rel="stylesheet" href="../../../../public/css/general-player/events/page3-copy/page3-copy.css">
     <link rel="stylesheet" href="../../../../public/css/general-player/events/page3/popup2.css">
 </head>
 <body>
@@ -59,9 +59,9 @@
                 
                 <div class="table-cell head1 type">sport meet</div>
                 <div class="table-cell head2 venue">0772972731</div>
-                <div class="table-cell head2 status" >pending</div>
+                <div class="table-cell head2 status" >Pending</div>
                 <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2 pay">Rs. 15000</div>
+                <div class="table-cell head2 pay">Pending</div>
                 <div class="button-container">
                   
                     <button class="button-primary1" onclick="showPopup(event)">Payment</button>
@@ -137,11 +137,29 @@
                     
                    <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
                     
-                </div> 
+                </div>   
+            </div>
 
-                
+            <div class="table-row2">
+                <div class="table-cell head1 name">Nimal </div>
+                <div class="table-cell head1 date">30 Jul 2024 </div> 
+                <div class="table-cell head1 time"> 12:00-13:00</div>
+                <div class="table-cell head1 email">knavod8984@gmail.com</div>
+    
+                <div class="table-cell head1 type">sportmeet</div>
+                <div class="table-cell head2 venue">0703254035</div>
+                <div class="table-cell head2 status">Confirmed</div>
+                <div class="table-cell head2 payment">Pending</div>
+                <div class="table-cell head2 pay">Rs. 25000</div>
                
-                
+                <div class="button-container" >
+                   
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                  
+                    
+                   <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
+                    
+                </div>   
             </div>
         </div>
         
@@ -220,21 +238,24 @@
                 <div class="request-sent">
                     <div class="success-message">
                         <span class="icon">&#10004;</span>
-                        <span class="text">Request Sent!</span>
+                        <span class="text">Request Confirm!</span>
                     </div>
-                    <p class="info-text">Your request for Event has been sent successfully. <br>We will notify you once the manager confirms availability.</p>
+                    <p class="info-text">You can pay and booked your event </p>
                 </div>
         
                 <div class="event-details">
+                   
                     <div class="detail-item">
+                        
                         <span class="day"></span>
                         <span class="month-year"></span>
                     </div>
-
+                    
                     <div class="detail-item">
                         <span class="icon"><img src="../../../../public/images/location.png"></span>
                         <span class="location"></span>
                     </div>
+                    
                     <div class="detail-item">
                         <span class="price"></span>
                     </div>
@@ -246,6 +267,7 @@
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
                     <button class="paying " >payment process</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
+                    
 
                    
 

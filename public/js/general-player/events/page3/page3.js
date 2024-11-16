@@ -347,4 +347,3 @@ console.log("Session data stored in local storage.",sessionData);
 
     // You can add an event listener to close the modal when clicking outside the container
  
-

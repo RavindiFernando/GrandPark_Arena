@@ -62,9 +62,9 @@ body {
 }
 
 .remove a {
-    color: red;
+    color: rgb(88, 29, 144);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 17px;
 }
 
 .remove a:hover {
