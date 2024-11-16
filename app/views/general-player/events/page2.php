@@ -1,29 +1,34 @@
 
-<?php require_once '../../../../app/config/config.php'; ?>
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../../../public/css/general-player/events/page2/style.css">
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page2/style.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/calendar.css">
-    <link rel="stylesheet" href="../../../../public/css/general-player/events/page2/booking.css">
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/calendar.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page2/booking.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css">
     <title>Booking Event Form</title>
 </head>
 <body>
+<style>
+.error-message {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #ffe6e6;
+    border: 1px solid red;
+    border-radius: 5px;
+}
+</style>
 
-<?php include '../../components/navbar.php' ?>
+<?php include APPROOT. '/views/components/navbar.php'; ?>
 <script>
         localStorage.setItem('userRole', 'general-player'); 
     </script>
@@ -54,7 +59,7 @@
     <div class="booking-container">
         <!-- Include the calendar component -->
 
-            <?php include '../../components/calendar.php'; ?>
+            <?php include APPROOT.'/views/components/calendar.php'; ?>
 
         <!-- Booking Details -->
         <div class="booking-details-section" style="visibility: hidden;">
@@ -74,8 +79,15 @@
     <div class="booking-form-container">
         <div class="booking-form">
             <h2>Booking Event</h2>
+
+                    <!-- Display error message -->
+        <?php if (!empty($error)) : ?>
+            <div class="error-message">
+                <p><?php echo $error; ?></p>
+            </div>
+        <?php endif; ?>
             
-            <form id="booking-form" action="../../../controllers/EventController/bookEvent" method="POST">
+            <form id="booking-form" action="<?php echo URLROOT;?>/EventController/bookEvent" method="POST">
 
             
                 <div class="form-group">
@@ -128,6 +140,7 @@
                         </select>
                     </div>
                 </div>
+                
                 <div class="form-group">
                     <label for="contact">Contact no</label>
                     <input type="tel" id="contact" placeholder="Contact No" name="contact" required>
@@ -140,17 +153,20 @@
                 <div class="button-container">
                     
                     <div class="button-data" data-text="Send Request" data-variant="secondary"></div>
-                    <script  src="../../../../public/js/components/buttons.js"></script>
+                    <script  src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
                     <!-- Add more buttons as needed -->
                 </div>
             </form>
         </div>
     </div>
-    <script src="../../../../public/js/general-player/events/page2/page2.js"></script>
-    <script src="../../../../public/js/components/navbar.js"></script>
+
+    
+
+    <script src="/GPA-FrontEnd/public/js/general-player/events/page2/page2.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
    
-    <script src="../../../../public/js/general-player/events/page2/booking.js"></script>
-    <script src="../../../../public/js/components/homecard.js"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/events/page2/booking.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
 
 </body>
 </html>
