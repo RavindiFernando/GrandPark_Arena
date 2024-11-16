@@ -32,17 +32,6 @@ document.addEventListener("DOMContentLoaded", function() {
 */
 
   
-
-
-
-
-
-
-
-
-
-
-
         // Global variable to store the selected row
         let currentSelectedRow = null;
     
