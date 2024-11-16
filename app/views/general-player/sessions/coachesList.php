@@ -53,8 +53,8 @@
                                 <p class="charging">Rs. <?php echo number_format($coach->chargePerHour, 2); ?></p>
                             </div>
                             <div class="button-container">
-                                <div class="button-data" data-text="Book Now" data-variant="secondary" data-link="privateCoaching.php"></div>
-                                <div class="button-data" data-text="Enquire Now" data-variant="secondary"></div>
+                                <div class="button-data" data-text="Book Now" data-variant="secondary" data-link="/GPA-FrontEnd/app/views/general-player/sessions/privateCoaching.php"></div>
+                                <div class="button-data" data-text="Enquire Now" data-variant="secondary" ></div>
                             </div>
                         </div>
                     </div>
@@ -68,20 +68,17 @@
         <?php endif; ?>
     </div>
 
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js" defer></script>
     <script>
-    alert('Checking script execution!');
-    console.log('Script is running');
-    document.addEventListener('DOMContentLoaded', function() {
-        console.log('Document loaded');
-        setTimeout(initializeButtons, 100);
-    });
-</script>
-
-            
+        console.log('Script is running');
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Document loaded');
+            initializeButtons();
+        });
+    </script>        
     <!-- Add this script to handle fetching the data -->
     <!-- <script src="../../../../public/js/general-player/sessions/coachesList.js"></script> -->
-    <script src="/GPA-FrontEnd/public/js/components/buttons.js" defer></script>
-
+    
 </body>
 
 </html>
