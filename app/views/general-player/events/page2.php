@@ -80,15 +80,15 @@
             
                 <div class="form-group">
                     <label for="name">Name</label>
-                    <input type="text" id="name" placeholder="Name" name="name">
+                    <input type="text" id="name" placeholder="Name" name="name" required>
                 </div>
                 <div class="form-group">
                     <label for="event-type">Type of event</label>
-                    <input type="text" id="event-type" placeholder="Type of event" name="event_type">
+                    <input type="text" id="event-type" placeholder="Type of event" name="event_type" required>
                 </div>
                 <div class="form-group">
                     <label for="date">Date</label>
-                    <input type="date" id="date"  name="date">
+                    <input type="date" id="date"  name="date" required>
                 </div>
                 <br>
                 <div class="form-group time-group">
@@ -130,11 +130,11 @@
                 </div>
                 <div class="form-group">
                     <label for="contact">Contact no</label>
-                    <input type="tel" id="contact" placeholder="Contact No" name="contact">
+                    <input type="tel" id="contact" placeholder="Contact No" name="contact" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Email"  name="email">
+                    <input type="email" id="email" placeholder="Email"  name="email" required>
                 </div>
                 <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
                 <div class="button-container">
