@@ -1,14 +1,22 @@
 // Function to create a button element with the specified text and variant
-function createButton(text, variant, link) {
+function createButton(text, variant, link, type = 'button') {
     const button = document.createElement('button');
     button.textContent = text;
     button.classList.add('custom-button', `button-${variant}`);
+    button.type = type;
     
      // Add click event listener to redirect to the specified link
      button.addEventListener('click', () => {
-        console.log('Button clicked, navigating to:', link);
+        console.log('Button clicked with link:', link);  // Log the link directly
+
+        // Check if the link is defined
         if (link) {
-            window.location.href = link;  // Navigate to the link when clicked
+            setTimeout(() => {
+                console.log('Navigating to:', link);  // Additional log for confirmation
+                window.location.href = link;  // Navigate to the link after a short delay
+            }, 100);  // Delay navigation slightly to allow logs to appear
+        } else {
+            console.log('No link provided for this button.');
         }
     });
     
@@ -31,8 +39,9 @@ function initializeButtons() {
             const text = buttonData.getAttribute('data-text');
             const variant = buttonData.getAttribute('data-variant');  // Get the variant
             const link = buttonData.getAttribute('data-link') || '';  // Get the link from the data-link attribute, if available
+            const type = buttonData.getAttribute('data-type') || 'button';
             console.log(`Creating button with text: ${text}, variant: ${variant}, link: ${link}`);
-            const button = createButton(text, variant, link);
+            const button = createButton(text, variant, link,type);
             
             // Append the created button to the container
             container.appendChild(button);
