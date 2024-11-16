@@ -22,29 +22,73 @@
         }
         
         public function accept($sessionId) {
-            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                // Get the data from the request
+            header('Content-Type: application/json');
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $data = json_decode(file_get_contents("php://input"));
-        
-                // Ensure the correct status is provided
-                if ($data->status == 'Unpaid') {
+                error_log('Received POST data: ' . print_r($data, true));
+                
+                // Check if status is valid
+                if ($data && isset($data->status) && $data->status === 'Unpaid') {
                     // Update the session status in the database
                     if ($this->coachSessionsModel->updateSessionStatus($sessionId, 'Unpaid')) {
+                        // Respond with success message
                         header('Content-Type: application/json');
-                        echo json_encode(['success' => true]);
+                        echo json_encode([
+                            'success' => true,
+                            'message' => 'Session status updated to Unpaid.',
+                            'sessionId' => $sessionId
+                        ]);
+                        exit();
                     } else {
-                        header('Content-Type: application/json');
-                        echo json_encode(['success' => false, 'message' => 'Error updating session']);
+                        // Handle failure in updating session
+                        header('Content-Type: application/json', true, 500);
+                        echo json_encode([
+                            'success' => false,
+                            'message' => 'Failed to update session status.'
+                        ]);
+                        exit();
                     }
+                } else {
+                    // Invalid status or missing data
+                    header('Content-Type: application/json', true, 400);
+                    echo json_encode([
+                        'success' => false,
+                        'message' => 'Invalid status or missing data.'
+                    ]);
+                    exit();
+                }
+            } else {
+                // Method not allowed for non-POST requests
+                header('Content-Type: application/json', true, 405);
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'Method Not Allowed. Only POST requests are accepted.'
+                ]);
+                exit();
+            }
+        }
+        
+        public function decline($sessionId) {
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                // Ensure the request contains valid data
+                $data = json_decode(file_get_contents("php://input"));
+                if ($data && isset($data->status) && $data->status === 'Declined') {
+                    // Update the session status to Declined
+                    if ($this->coachSessionsModel->updateSessionStatus($sessionId, 'Declined')) {
+                        header('Content-Type: application/json');
+                        echo json_encode(['success' => true, 'message' => 'Session status updated to Declined.']);
+                    } else {
+                        header('Content-Type: application/json', true, 500);
+                        echo json_encode(['success' => false, 'message' => 'Failed to update session status.']);
+                    }
+                } else {
+                    header('Content-Type: application/json', true, 400);
+                    echo json_encode(['success' => false, 'message' => 'Invalid request data.']);
                 }
             } else {
                 // Redirect if the request method is not POST
                 redirect('coachSessions');
             }
         }
-        
-
-        public function show() {
-            
-        }
+    
     }

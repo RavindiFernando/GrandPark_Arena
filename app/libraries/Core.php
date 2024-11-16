@@ -8,7 +8,7 @@ class Core {
         $url = $this->getUrl();
 
         // Look for controller
-        if (file_exists('../app/controllers/' . ucwords($url[0]) . '.php')) {
+        if ($url && file_exists('../app/controllers/' . ucwords($url[0]) . '.php')) {
             $this->currentController = ucwords($url[0]);
             unset($url[0]);
         }
