@@ -17,6 +17,8 @@
 <script>
         localStorage.setItem('userRole', 'manager'); 
     </script>
+    
+
 
     <div class="navbar">
         <h1 class="text1">BOOKINGS</h1>
@@ -49,15 +51,15 @@
                         <span class='k1'>1</span>
                         
                         
-                        <span class='k3'>kavindu</span>
+                        <span class='k3'>kavindu samarasinghe</span>
                         <span class='k4'>Playing Games</span>
                         <span class='k5'>26/07 (Mon)</span>
                         <span class='k6'>3:00pm - 4:00pm</span>
 
                         <div class="action-buttons">
                             <div class="button-container accept-button">Accept</div>
-                            <br>
-                            <div class="button-container decline-button">Decline</div>
+                            
+                            <div class="button-container decline-button" data-eventId="<?php echo htmlspecialchars($booking->eventId); ?>">Decline</div>
                         </div>
 
                         <div class="input-group">
@@ -81,8 +83,8 @@
 
                         <div class="action-buttons">
                             <div class="button-container accept-button">Accept</div>
-                            <br>
-                            <div class="button-container decline-button">Decline</div>
+                            
+                            <div class="button-container decline-button" data-eventId="<?php echo htmlspecialchars($booking->eventId); ?>">Decline</div>
                         </div>
 
                         <div class="input-group">
@@ -105,8 +107,8 @@
 
                 <div class="action-buttons">
                     <div class="button-container accept-button">Accept</div>
-                    <br>
-                    <div class="button-container decline-button">Decline</div>
+                    
+                    <div class="button-container decline-button" data-eventId="<?php echo htmlspecialchars($booking->eventId); ?>">Decline</div>
                 </div>
 
                 <div class="input-group">
