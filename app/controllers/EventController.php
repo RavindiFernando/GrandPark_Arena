@@ -21,7 +21,7 @@ class EventController extends Controller
 
                 // Pass data to view for displaying
                 $data = ['bookings' => $Bookings];
-                $this->view('manager/events/page1', $data);
+                $this->view('general-player/events/page3', $data);
         
      
     }
@@ -29,10 +29,9 @@ class EventController extends Controller
 // Handle form submission and store booking
 public function bookEvent()
 {
-    // Clear any previous output
-    //ob_clean();
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Sanitize and fetch input data
+        
         $data = [
             'name' => htmlspecialchars($_POST['name']),
             'event_type' => htmlspecialchars($_POST['event_type']),
@@ -44,49 +43,56 @@ public function bookEvent()
             'payment' => $_POST['payment'] ?? 'pending',
             'pay_status' => $_POST['pay_status'] ?? 'pending',
             'status' => $_POST['status'] ?? 'pending'
+            
         ];
 
-        // Check if all required fields are filled
+        // Validate input
         if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
-                    // Directly check if the time slot is available
-                    if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                        $this->view('general-player/events/page2', ['error' => 'Invalid email format.']);
-                        return;
-                    }
             
-                    if (!preg_match("/^\d{10}$/", $data['contact'])) {
-                        $this->view('general-player/events/page2', ['error' => 'Contact number must be 10 digits.']);
-                        return;
-                    } 
-
-                    if (strtotime($data['date']) < strtotime('today')) {
-                        $this->view('general-player/events/page2', ['error' => 'The date cannot be in the past.']);
-                        return;
-                    }
-                    
-            if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
-                // Attempt to insert booking into the database
-                if ($this->eventModel->addBooking($data)) {
-                    // Store data in the session
-                    $_SESSION['bookingData'] = $data;
-                    // Redirect to the booking confirmation page after successful booking
-                    $this->view('general-player/events/page3.php', $data);
-                    exit;
-                } else {
-                    // Display an error if the booking failed
-                    $this->view('general-player/events/page2', ['error' => 'Booking could not be added.']);
-                }
+            // Validate email format
+            if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                $this->view('general-player/events/page2', ['error' => 'Invalid email format.']);
+                return;
             }
-            else{
-                $this->view('general-player/events/page2', ['error' => 'select time alrady booked chose another time']);
 
+            // Validate contact number format
+            if (!preg_match("/^\d{10}$/", $data['contact'])) {
+                $this->view('general-player/events/page2', ['error' => 'Contact number must be 10 digits.']);
+                return;
+            }
+
+            // Validate date (cannot be in the past)
+            if (strtotime($data['date']) < strtotime('today')) {
+                $this->view('general-player/events/page2', ['error' => 'The date cannot be in the past.']);
+                return;
+            }
+            if($data['time_from']>$data['time_to']){
+                $this->view('general-player/events/page2', ['error' => 'The (time from) cannot be greater than (time_to).']);
+                return;
+            }
+
+            // Check if time slot is available
+            if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
+                // Insert booking into the database
+                if ($this->eventModel->addBooking($data)) {
+                    $_SESSION['bookingData'] = $data; // Store data in the session
+                    $this->view('general-player/events/page3', $data); // Redirect to confirmation
+                    return;
+                } else {
+                    $this->view('general-player/events/page2', ['error' => 'Booking could not be added.']);
+                    return;
+                }
+            } else {
+                $this->view('general-player/events/page2', ['error' => 'Time slot already booked. Please choose another time.']);
+                return;
             }
         } else {
-            // If fields are missing, prompt the user
             $this->view('general-player/events/page2', ['error' => 'Please fill all required fields.']);
         }
     }
 }
+
+
 
 
     // Display the booking confirmation for the current session

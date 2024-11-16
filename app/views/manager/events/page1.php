@@ -120,7 +120,7 @@
 <?php else: ?>
     <p>No pending bookings found.</p>
 <?php endif; ?>
-<pre><?php print_r($data['bookings']); ?></pre>
+
 
                 
                     </div>
