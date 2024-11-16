@@ -181,51 +181,6 @@
             const completedButton = document.getElementById('completed-button');
             const pendingButton = document.getElementById('pending-button');
 
-
-            /* const acceptButtons = document.querySelectorAll('.accept-btn');
-                const declineButtons = document.querySelectorAll('.decline-btn');
-                const confirmationModal = document.getElementById('confirmationModal');
-                const confirmationModal2 = document.getElementById('confirmationModal2');
-                const confirmYes = document.getElementById('confirmYes');
-                const confirmNo = document.getElementById('confirmNo');
-                const confirmYes2 = document.getElementById('confirmYes2');
-                const confirmNo2 = document.getElementById('confirmNo2');
- */
-                /* // Show the "Accept" popup
-                acceptButtons.forEach(button => {
-                    button.addEventListener('click', () => {
-                        console.log('Accept button clicked');
-                        confirmationModal.style.display = 'block';
-                    });
-                });
-
-                // Show the "Decline" popup
-                declineButtons.forEach(button => {
-                    button.addEventListener('click', () => {
-                        confirmationModal2.style.display = 'block';
-                    });
-                });
-
-                // Close the "Accept" popup
-                confirmYes.addEventListener('click', () => {
-                    confirmationModal.style.display = 'none';
-                    // Additional logic for confirming acceptance can be added here
-                });
-
-                confirmNo.addEventListener('click', () => {
-                    confirmationModal.style.display = 'none';
-                });
-
-                // Close the "Decline" popup
-                confirmYes2.addEventListener('click', () => {
-                    confirmationModal2.style.display = 'none';
-                    // Additional logic for confirming decline can be added here
-                });
-
-                confirmNo2.addEventListener('click', () => {
-                    confirmationModal2.style.display = 'none';
-                }); */
-
             // Event listeners for the tabs
             pendingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'none';
