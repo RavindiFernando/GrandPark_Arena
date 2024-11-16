@@ -131,5 +131,33 @@ public function bookEvent()
         }
     }
 
+    //if manager declene the event in the manager page1.php then declene thing handly by this also handle the cancel butoon the popup message      
+    public function handleEventAction() {
+        // Check if it's an AJAX request and action is specified
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+            $action = $_POST['action'];  // "decline" action
+            $eventId = $_POST['eventId'] ?? null;
+
+            if ($action === 'decline' && $eventId) {
+                // Initialize the EventModel
+                
+                $result = $eventModel->deleteEventById($eventId);
+
+                if ($result) {
+                    // Respond with success
+                    echo json_encode(['success' => true]);
+                } else {
+                    // Respond with failure
+                    echo json_encode(['success' => false, 'message' => 'Event not found or could not be deleted']);
+                }
+                return;
+            }
+        }
+
+    }
+
+    
+
+
     
 }
