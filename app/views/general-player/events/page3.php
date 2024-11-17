@@ -87,7 +87,7 @@
             <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
             <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
             <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
-            <div class="table-cell head2 pay"><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></div>
+            <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
 
             <div class="button-container">
                 <button class="button-primary1" onclick="showPopup(event)">Payment</button>
@@ -139,7 +139,7 @@
                     <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
                     <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
                     <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->payment); ?></div>
-                    <div class="table-cell head2 pay"><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></div>
+                    <div class="table-cell head2 pay"><?php echo  htmlspecialchars($booking->payment); ?></div>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>

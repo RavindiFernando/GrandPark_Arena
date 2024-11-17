@@ -29,8 +29,11 @@ class EventController extends Controller
     }
 
     public function v1_index(){
-        $data=[];
-        $this->view('general-player/events/page3',$data);
+        $Bookings = $this->eventModel->getAllBookings();
+
+        // Pass data to view for displaying
+        $data = ['bookings' => $Bookings];
+        $this->view('general-player/events/page3', $data);
 
     }
  
