@@ -110,4 +110,4 @@ class Inventory extends Controller
         }
     }
 
-}
+    }
