@@ -136,7 +136,7 @@ function handleSlotSelection(slot) {
         selectedBookings.push(selectedBooking);
         updateBookingDetails();
     } else {
-        alert('This time slot is already selected.');
+       // alert('This time slot is already selected.');
     }
 }
 

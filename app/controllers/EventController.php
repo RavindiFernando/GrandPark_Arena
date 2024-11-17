@@ -21,11 +21,15 @@ class EventController extends Controller
 
                 // Pass data to view for displaying
                 $data = ['bookings' => $Bookings];
-                $this->view('general-player/events/page2', $data);
+                $this->view('general-player/events/page1', $data);
 
                
         
      
+    }
+    //when clicked the request button then handle this function
+    public function gonext1(){
+        $this->view('general-player/events/page2');
     }
 
     public function v1_index(){
