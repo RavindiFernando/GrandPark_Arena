@@ -114,13 +114,13 @@ document.addEventListener("DOMContentLoaded", function() {
                     const status = statusCell.textContent.trim(); // Get the status text
                     const payment = paymentCell.textContent.trim();
     
-                    if (status === 'Confirmed' && payment === 'Pending') {
+                    if (status === 'confirmed' && payment === 'pending') {
                         paymentButton.style.display = 'inline-block'; // Show payment button
                     } else {
                         paymentButton.style.visibility = 'hidden';// Hide payment button
                     }
 
-                    if (status === 'Confirmed') {
+                    if (status === 'confirmed') {
                         button.style.display = 'inline-block'; // Show payment button
                     } else {
                         //button.style.cursor = 'not-allowed'; // Change cursor to "not allowed"

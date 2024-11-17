@@ -52,7 +52,7 @@
                 <div class="table-cell head">Action</div>
             </div>
 
-
+<!--
 <div class="table-row2">
                 <div class="table-cell head1 name">Nimal </div>
                 <div class="table-cell head1 date">30 Jul 2024 </div> 
@@ -74,7 +74,7 @@
                     
                 </div>   
             </div>
-
+-->
             
             <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>

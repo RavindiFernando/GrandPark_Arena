@@ -21,53 +21,79 @@ class EventController extends Controller
 
                 // Pass data to view for displaying
                 $data = ['bookings' => $Bookings];
-                $this->view('general-player/events/page3', $data);
+                $this->view('general-player/events/page2', $data);
+
+               
         
      
+    }
+
+    public function v1_index(){
+        $data=[];
+        $this->view('general-player/events/page3',$data);
+
     }
  
 // Handle form submission and store booking
 public function bookEvent()
 {
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
         // Sanitize and fetch input data
+  
         
-        $data = [
-            'name' => htmlspecialchars($_POST['name']),
-            'event_type' => htmlspecialchars($_POST['event_type']),
-            'date' => $_POST['date'],
-            'time_from' => $_POST['time_from'],
-            'time_to' => $_POST['time_to'],
-            'contact' => htmlspecialchars($_POST['contact']),
-            'email' => htmlspecialchars($_POST['email']),
-            'payment' => $_POST['payment'] ?? 'pending',
-            'pay_status' => $_POST['pay_status'] ?? 'pending',
-            'status' => $_POST['status'] ?? 'pending'
-            
-        ];
+$data = [
+    'name' => htmlspecialchars($_POST['name']),
+    'event_type' => htmlspecialchars($_POST['event_type']),
+    'date' => $_POST['date'],
+    'time_from' => $_POST['time_from'],
+    'time_to' => $_POST['time_to'],
+    'contact' => htmlspecialchars($_POST['contact']),
+    'email' => htmlspecialchars($_POST['email']),
+    'payment' => $_POST['payment'] ?? 'pending',
+    'pay_status' => $_POST['pay_status'] ?? 'pending',
+    'status' => $_POST['status'] ?? 'pending',
+    'contact_err' => '',
+    'date_err' => '',
+    'time_err' => '',
+    'book_err' => '',
+    'timeslot_err' => '',
+    'all_err' => ''
+    
+];
+
 
         // Validate input
         if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
             
+            
             // Validate email format
             if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                $this->view('general-player/events/page2', ['error' => 'Invalid email format.']);
+                $this->view('general-player/events/page2');
                 return;
             }
-
+            
             // Validate contact number format
             if (!preg_match("/^\d{10}$/", $data['contact'])) {
-                $this->view('general-player/events/page2', ['error' => 'Contact number must be 10 digits.']);
+                $data['contact_err'] = 'invalid contact Number'; 
+                $this->view('general-player/events/page2',$data);
+                
                 return;
             }
-
+            
             // Validate date (cannot be in the past)
             if (strtotime($data['date']) < strtotime('today')) {
-                $this->view('general-player/events/page2', ['error' => 'The date cannot be in the past.']);
+                $data['date_err'] = 'The date cannot be in the past.'; 
+                $this->view('general-player/events/page2', $data);
+                
                 return;
             }
-            if($data['time_from']>$data['time_to']){
-                $this->view('general-player/events/page2', ['error' => 'The (time from) cannot be greater than (time_to).']);
+           
+            if($data['time_from']>=$data['time_to']){
+                $data['time_err'] = 'The (time from) cannot be greater than (time_to).'; 
+                $this->view('general-player/events/page2', $data);
+               
+                
                 return;
             }
 
@@ -76,21 +102,29 @@ public function bookEvent()
                 // Insert booking into the database
                 if ($this->eventModel->addBooking($data)) {
                     $_SESSION['bookingData'] = $data; // Store data in the session
-                    $this->view('general-player/events/page3', $data); // Redirect to confirmation
+                    //$this->view('general-player/events/page3', $data); // Redirect to confirmation
+                    redirect('EventController/v1_index',$data);
                     return;
                 } else {
-                    $this->view('general-player/events/page2', ['error' => 'Booking could not be added.']);
+                    $data['date_err'] = 'Booking could not be added'; 
+                    $this->view('general-player/events/page2', $data);
+                   
                     return;
                 }
             } else {
-                $this->view('general-player/events/page2', ['error' => 'Time slot already booked. Please choose another time.']);
+                $data['timeslot_err'] = 'Time slot already booked. Please choose another time.';
+                $this->view('general-player/events/page2', $data);
+                
                 return;
             }
         } else {
-            $this->view('general-player/events/page2', ['error' => 'Please fill all required fields.']);
+            $data['all_err'] = 'Please fill all required fields.'; 
+            $this->view('general-player/events/page2', $data);
+            
         }
     }
 }
+
 
 
 
