@@ -5,28 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Private Coacing</title>
-    <link rel="stylesheet" href="../../../../public/css/general-player/sessions/privateCoaching.css">
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css">
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
-    <link rel="stylesheet" href="../../../../public/css/components/calendar.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/privateCoaching.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/calendar.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 
 <body>
-    <?php include '../../components/navbar.php'; ?>     
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'player'); 
+        localStorage.setItem('userRole', 'general-player');
     </script>
 
     <div id="banner-section"></div>
-    <script src="../../../../public/js/components/banner.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
         const sessionBannerItems = [
-            { text: "Private Coaching", src: "../../../../public/images/privateCoaching.jpg", type: "image" },
-            { text: "Private Coaching", src: "../../../../public/images/privateCoaching1.jpg", type: "image" },
-            { text: "Private Coaching", src: "../../../../public/images/privateCoaching2.jpg", type: "image" }
+            { text: "Private Coaching", src: "/GPA-FrontEnd/public/images/privateCoaching.jpg", type: "image" },
+            { text: "Private Coaching", src: "/GPA-FrontEnd/public/images/privateCoaching1.jpg", type: "image" },
+            { text: "Private Coaching", src: "/GPA-FrontEnd/public/images/privateCoaching2.jpg", type: "image" }
         ];
 
         const bannerElement = createBanner(sessionBannerItems, false);
@@ -56,7 +56,7 @@
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->
-            <?php include '../../components/calendar.php'; ?>
+            <?php include APPROOT . '/views/components/calendar.php'; ?>
 
         <!-- Booking Details -->
         <div class="booking-details-section">
@@ -96,11 +96,11 @@
         </div>
     </div>
     
-    <script type="module" src="../../../../public/js/components/buttons.js"></script>
-    <script src="../../../../public/js/components/calendar.js"></script>
-    <script src="../../../../public/js/components/homecard.js"></script>
-    <script src="../../../../public/js/general-player/sessions/privateCoaching.js"></script>
-    <script src="../../../../public/js/components/navbar.js"></script>
+    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/calendar.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/sessions/privateCoaching.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
 </body>
 
 </html>

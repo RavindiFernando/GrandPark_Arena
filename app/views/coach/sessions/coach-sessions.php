@@ -172,6 +172,14 @@
             </div>
         </div>
 
+        <!-- General Popup Modal -->
+        <div id="messageModal" class="popup">
+            <div id="content">
+                <p id="modalMessage">This is a placeholder message.</p>
+                <button id="modalOkButton" class="confirm-button">OK</button>
+            </div>
+        </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const upcomingSection = document.getElementById('upcoming-section');

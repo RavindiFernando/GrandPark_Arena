@@ -1,4 +1,3 @@
-// Define available time slots
 const allTimeSlots = [
     "08:00 - 09:00",
     "09:00 - 10:00",
@@ -13,10 +12,9 @@ const allTimeSlots = [
     "19:00 - 20:00"
 ];
 
-// Fetch net booking data
 async function fetchNetBookingData() {
     try {
-        const response = await fetch('../../../../app/views/general-player/sessions/schedule.json');
+        const response = await fetch('/GPA-FrontEnd/app/views/general-player/sessions/schedule.json');
         if (!response.ok) throw new Error('Failed to fetch data');
         return await response.json();
     } catch (error) {
@@ -158,8 +156,8 @@ function updateTotalPrice() {
 }
 
 // Handle Continue button click
-document.getElementById('continue-button').addEventListener('click', function() {
-    console.log("Continue button clicked");
+function handleContinueClick() {
+    console.log('Continue button clicked');
 
     // Calculate total amount and due amount
     const totalAmountValue = selectedBookings.reduce((total, booking) => total + booking.price, 0);
@@ -174,5 +172,6 @@ document.getElementById('continue-button').addEventListener('click', function() 
     const paymentSection = document.getElementById('payment-section');
     paymentSection.style.display = 'block';
     paymentSection.scrollIntoView({ behavior: 'smooth' });
-});
+}
+
 

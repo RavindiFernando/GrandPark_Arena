@@ -4,12 +4,12 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: #f4f4f4;
-    margin-bottom: 50px;
+    background-color: #000000;
+    margin-bottom: 615px;
 }
 
 .calendar-container {
-    background-color: white;
+    background-color: rgb(235, 235, 235);
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     width: 420px;
     border: 2px solid #bb1010;
@@ -21,17 +21,19 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: black;
-    color: white;
+    background-color: rgb(160, 160, 160);
+    color: rgb(0, 0, 0);
     padding: 10px;
+    font-weight: bolder;
 }
 
 .calendar-header button {
     background: none;
     border: none;
-    color: white;
+    color: rgb(0, 0, 0);
     font-size: 17px;
     cursor: pointer;
+    font-weight: bold;
 }
 
 #current-month {
@@ -76,7 +78,7 @@ body {
 }
 
 .calendar-day:hover {
-    background-color: #f0f0f0;
+    background-color: #d6d4d4;
 }
 
 .calendar-day.disabled {

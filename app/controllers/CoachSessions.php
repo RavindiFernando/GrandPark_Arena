@@ -68,27 +68,50 @@
             }
         }
         
+
         public function decline($sessionId) {
-            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                // Ensure the request contains valid data
+            header('Content-Type: application/json');
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $data = json_decode(file_get_contents("php://input"));
+                
+                // Check if status is valid
                 if ($data && isset($data->status) && $data->status === 'Declined') {
-                    // Update the session status to Declined
+                    // Update the session status in the database
                     if ($this->coachSessionsModel->updateSessionStatus($sessionId, 'Declined')) {
+                        // Respond with success message
                         header('Content-Type: application/json');
-                        echo json_encode(['success' => true, 'message' => 'Session status updated to Declined.']);
+                        echo json_encode([
+                            'success' => true,
+                            'message' => 'Session status updated to Declined.',
+                            'sessionId' => $sessionId
+                        ]);
+                        exit();
                     } else {
+                        // Handle failure in updating session
                         header('Content-Type: application/json', true, 500);
-                        echo json_encode(['success' => false, 'message' => 'Failed to update session status.']);
+                        echo json_encode([
+                            'success' => false,
+                            'message' => 'Failed to update session status.'
+                        ]);
+                        exit();
                     }
                 } else {
+                    // Invalid status or missing data
                     header('Content-Type: application/json', true, 400);
-                    echo json_encode(['success' => false, 'message' => 'Invalid request data.']);
+                    echo json_encode([
+                        'success' => false,
+                        'message' => 'Invalid status or missing data.'
+                    ]);
+                    exit();
                 }
             } else {
-                // Redirect if the request method is not POST
-                redirect('coachSessions');
+                // Method not allowed for non-POST requests
+                header('Content-Type: application/json', true, 405);
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'Method Not Allowed. Only POST requests are Declined.'
+                ]);
+                exit();
             }
         }
-    
     }
