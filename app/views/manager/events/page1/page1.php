@@ -134,7 +134,7 @@
                 </div>-->
                 <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'pending'): ?>
+        <?php if ($booking->status === 'confirmed'): ?>
             <div class="table-row1">
                 <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>
@@ -202,7 +202,7 @@
         $hasPaidBooking = false; // Flag to track if any 'paid' booking exists
         ?>
         <?php foreach ($data['bookings'] as $booking): ?>
-            <?php if ($booking->pay_status === 'pending'): ?>
+            <?php if ($booking->pay_status === 'confirmed'): ?>
                 <?php $hasPaidBooking = true; // Set the flag when a 'paid' booking is found ?>
                 <div class="table-row1">
                     <span><?php echo htmlspecialchars($booking->eventId); ?></span>

@@ -21,9 +21,9 @@
     color: red;
     font-weight: bold;
     margin-bottom: 10px;
-    padding: 10px;
-    background-color: #ffe6e6;
-    border: 1px solid red;
+    padding: 1px;
+    background-color: #646262;
+    
     border-radius: 5px;
 }
 </style>
@@ -80,12 +80,8 @@
         <div class="booking-form">
             <h2>Booking Event</h2>
 
-                    <!-- Display error message -->
-        <?php if (!empty($error)) : ?>
-            <div class="error-message">
-                <p><?php echo $error; ?></p>
-            </div>
-        <?php endif; ?>
+                   
+
             
             <form id="booking-form" action="<?php echo URLROOT;?>/EventController/bookEvent" method="POST">
 
@@ -101,6 +97,9 @@
                 <div class="form-group">
                     <label for="date">Date</label>
                     <input type="date" id="date"  name="date" required>
+                    <div class="error-message">
+    <p><?php echo isset($data['date_err']) ? $data['date_err'] : ''; ?></p>
+</div>
                 </div>
                 <br>
                 <div class="form-group time-group">
@@ -114,13 +113,13 @@
                             
                             <option value="12:00">12.00</option>
                             
-                            <option value="02:00">14.00</option>
+                            <option value="14:00">14.00</option>
                             
-                            <option value="04:00">16.00</option>
+                            <option value="16:00">16.00</option>
                            
-                            <option value="06:00">18.00</option>
+                            <option value="18:00">18.00</option>
                             
-                            <option value="08:00">20.00</option>
+                            <option value="20:00">20.00</option>
                         </select>
                         <select id="time-to" name="time_to" required>
                             <option value="" disabled selected>To</option> 
@@ -130,20 +129,28 @@
                             
                             <option value="12:00">12.00</option>
                             
-                            <option value="02:00">14.00</option>
+                            <option value="14:00">14.00</option>
                             
-                            <option value="04:00">16.00</option>
+                            <option value="16:00">16.00</option>
                            
-                            <option value="06:00">18.00</option>
+                            <option value="18:00">18.00</option>
                             
-                            <option value="08:00">20.00</option>
+                            <option value="20:00">20.00</option>
                         </select>
                     </div>
+                    <div class="error-message">
+    <p><?php echo isset($data['time_err']) ? $data['time_err'] : ''; ?></p>
+    <p><?php echo isset($data['timeslot_err']) ? $data['timeslot_err'] : ''; ?></p>
+</div>
+
                 </div>
                 
                 <div class="form-group">
                     <label for="contact">Contact no</label>
                     <input type="tel" id="contact" placeholder="Contact No" name="contact" required>
+                    <div class="error-message">
+    <p><?php echo isset($data['contact_err']) ? $data['contact_err'] : ''; ?></p>
+</div>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
