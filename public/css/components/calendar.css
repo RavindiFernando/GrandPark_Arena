@@ -9,9 +9,9 @@ body {
 }
 
 .calendar-container {
-    background-color: rgb(235, 235, 235);
+    background-color: rgb(251, 251, 251);
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    width: 420px;
+    width: 400px;
     border: 2px solid #bb1010;
     overflow: hidden;
     
@@ -56,7 +56,7 @@ body {
 }
 
 .calendar-weekdays div {
-    font-size: 18px;
+    font-size: 16px;
     color: #666;
 }
 
@@ -71,7 +71,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
     border-radius: 50%;
     transition: background-color 0.3s;

@@ -31,6 +31,8 @@ async function initializeNetBooking() {
     renderCalendar();
     // Initially hide the payment section
     document.getElementById('payment-section').style.display = 'none';
+    const continueButton = document.getElementById('continue-button');
+    continueButton.disabled = true;
 }
 
 // Update calendar state based on venue and date selection
@@ -110,9 +112,11 @@ function handleSlotSelection(slot) {
 function updateBookingDetails() {
     const bookingDetailsList = document.getElementById('booking-details-list');
     bookingDetailsList.innerHTML = '';
+    const continueButton = document.getElementById('continue-button');
 
     if (selectedBookings.length === 0) {
         bookingDetailsList.innerHTML = '<li>No sessions booked</li>';
+        continueButton.disabled = true;
     } else {
         selectedBookings.forEach((booking, index) => {
             const bookingItem = document.createElement('li');
@@ -136,6 +140,7 @@ function updateBookingDetails() {
                 removeBooking(index);
             });
         });
+        continueButton.disabled = false;
     }
 
     updateTotalPrice();
@@ -155,9 +160,44 @@ function updateTotalPrice() {
     continueButton.disabled = selectedBookings.length === 0;
 }
 
+function validatePaymentAmount() {
+    const amountInput = document.getElementById('amount-pay-input');
+    const totalAmount = parseFloat(document.getElementById('total-amount').textContent.replace('Rs. ', ''));
+    const dueAmount = totalAmount * 0.4; // 40% minimum payment requirement
+    const enteredAmount = parseFloat(amountInput.value);
+    const errorMessage = document.getElementById('amount-error');
+    const payButton = document.getElementById('pay-now-button');
+
+    // Validate the entered amount
+    const isValid = !isNaN(enteredAmount) && 
+                   enteredAmount >= dueAmount && 
+                   enteredAmount <= totalAmount;
+
+    // Update UI elements
+    errorMessage.style.visibility = isValid ? 'hidden' : 'visible';
+    payButton.disabled = !isValid;
+
+    // Optionally add visual feedback on the input
+    amountInput.classList.toggle('invalid-amount', !isValid);
+    
+    return isValid;
+}
+
+// Add event listeners
+document.getElementById('amount-pay-input').addEventListener('input', validatePaymentAmount);
+document.getElementById('amount-pay-input').addEventListener('blur', validatePaymentAmount);
 // Handle Continue button click
+document.getElementById('continue-button').addEventListener('click', () => {
+    handleContinueClick();
+});
+
+document.getElementById('amount-pay-input').addEventListener('input', validatePaymentAmount);
+
 function handleContinueClick() {
-    console.log('Continue button clicked');
+    if (selectedBookings.length === 0) {
+        alert('Please select at least one booking to continue.');
+        return;
+    }
 
     // Calculate total amount and due amount
     const totalAmountValue = selectedBookings.reduce((total, booking) => total + booking.price, 0);
@@ -169,9 +209,34 @@ function handleContinueClick() {
     document.getElementById('amount-pay-input').value = amountDueNow.toFixed(2);
 
     // Display the payment section and scroll into view
-    const paymentSection = document.getElementById('payment-section');
-    paymentSection.style.display = 'block';
-    paymentSection.scrollIntoView({ behavior: 'smooth' });
+    const paymentModal = document.getElementById('payment-modal');
+    paymentModal.style.display = 'flex';  // Show the payment modal
+
+    validatePaymentAmount();
+    // Optional: Scroll to the payment modal for better UX
+    paymentModal.scrollIntoView({ behavior: 'smooth' });
+
 }
 
+document.getElementById('continue-button').addEventListener('click', handleContinueClick);
 
+// Handle Pay Now button click
+document.getElementById('pay-now-button').addEventListener('click', () => {
+    handlePayNow();
+});
+
+function handlePayNow() {
+    const isValid = validatePaymentAmount(); // Call the validation function
+    if (!isValid) {
+        alert("Please enter a valid amount to proceed."); // Optional user feedback
+        return; // Stop execution if validation fails
+    }
+    
+    const amountToPay = parseFloat(document.getElementById('amount-pay-input').value);
+    console.log(`Processing payment of Rs. ${amountToPay.toFixed(2)}`);
+    
+    // Redirect to payment page or send payment request
+    window.location.href = `/GPA-FrontEnd/payment?amount=${amountToPay.toFixed(2)}`;
+}
+
+document.getElementById('pay-now-button').addEventListener('click', handlePayNow);

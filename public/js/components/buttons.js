@@ -9,7 +9,7 @@ function createButton(text, variant, link, type = 'button',onClickHandler = null
      button.addEventListener('click', (event) => {
         if (onClickHandler) {
             event.preventDefault(); // Prevent default behavior if a custom handler is provided
-            onClickHandler(event);
+            onClickHandler(event, button);
         } else if (link) {
             console.log('Navigating to:', link); // Log the link
             setTimeout(() => {
