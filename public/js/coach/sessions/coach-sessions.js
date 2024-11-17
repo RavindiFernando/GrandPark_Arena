@@ -16,10 +16,10 @@ document.addEventListener("DOMContentLoaded", function() {
     // Handle Yes and No buttons in the accept confirmation modal
     document.getElementById('confirmYes').addEventListener('click', function() {
         const sessionId = this.getAttribute("data-id");
-        console.log("Confirm Yes Button Clicked. Session ID:", sessionId);  // Debugging        // AJAX request to update session status in the backend
-        console.log("Sending fetch request to update session status...");
+/*         console.log("Confirm Yes Button Clicked. Session ID:", sessionId);  // Debugging        // AJAX request to update session status in the backend
+        console.log("Sending fetch request to update session status..."); */
         
-        fetch(`/GPA-FrontEnd/coachSession/accept/${sessionId}`, {
+        fetch(`/GPA-FrontEnd/coachSessions/accept/${sessionId}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function() {
         })
 
         .then(response => {
-            console.log("Request URL:", `/GPA-FrontEnd/coachSession/accept/${sessionId}`);
+            console.log("Request URL:", `/GPA-FrontEnd/coachSessions/accept/${sessionId}`);
             console.log("Response status:", response.status);
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
@@ -43,9 +43,9 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (sessionRow) {
                     sessionRow.remove();
                 }                
-                alert("Session accepted successfully!");
+                showModal("Session accepted successfully!");
             } else {
-                alert("Failed to accept session. Please try again.");
+                showModal("Failed to accept session. Please try again.");
             }
             // Close the modal
             document.getElementById('confirmation').style.display = 'none';
@@ -78,26 +78,33 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // Handle Yes and No buttons in the decline confirmation modal
+
     document.getElementById('confirmYes2').addEventListener('click', function() {
         const sessionId = this.getAttribute("data-id");
-        console.log("Confirm Yes Button for Decline Clicked. Received Session ID:", sessionId);
 
-        fetch('/GPA-FrontEnd/coachSession/decline/'  + sessionId, {
+        fetch(`/GPA-FrontEnd/coachSessions/decline/${sessionId}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ privateSessionId: sessionId, status: 'declined' })
+            body: JSON.stringify({ status: 'Declined' })
         })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.json(); // Directly parse as JSON
+        })
         .then(data => {
             console.log("Decline Response Data:", data);
             if (data.success) {
-                document.querySelector(`.session-row[data-id="${sessionId}"]`).classList.add("declined");
-                alert("Session declined successfully!");
+                const sessionRow = document.querySelector(`[data-session-id="${sessionId}"]`).closest('.table-row');
+                if (sessionRow) {
+                    sessionRow.remove();
+                }                 
+                showModal("Session declined successfully!");
             } else {
-                alert("Failed to decline session. Please try again.");
+                showModal("Failed to decline session. Please try again.");
             }
             document.getElementById('confirmation2').style.display = 'none';
         })
@@ -109,8 +116,19 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     document.getElementById('confirmNo2').addEventListener('click', function() {
-        // Close the modal without any action
-        console.log("Confirm No Button for Decline Clicked.");
         document.getElementById('confirmation2').style.display = 'none';
     });
 });
+
+// Function to show the modal with a custom message
+function showModal(message) {
+    const modal = document.getElementById('messageModal');
+    const modalMessage = document.getElementById('modalMessage');
+    modalMessage.textContent = message;
+    modal.style.display = 'flex';
+
+    // Close the modal when OK is clicked
+    document.getElementById('modalOkButton').addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+}

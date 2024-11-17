@@ -1,12 +1,13 @@
-/* netBooking.css */
-/* Container for calendar and booking details */
+.body{
+    background-color: black;
+}
 .booking-container {
     display: flex;
     justify-content: space-between;
     margin-left: 200px;
     margin-right: 200px;  /* Adjust this value if necessary */
     margin-top: 10px; 
-    margin-bottom: 50px; /* Optional: Add top margin if needed */
+    margin-bottom: 50px; 
 }
 /* Assuming the calendar is inside a container with a specific class or ID */
 .calendar-container {
@@ -26,7 +27,7 @@
 #venue-select {
     width: 100%;
     padding: 8px;
-    border: 2px solid #bb1010;
+    border: 2px solid #c20202;
     border-radius: 4px;
     font-size: 14px;
     color: #333;
@@ -36,13 +37,11 @@
 /* Booking Details */
 .booking-details-section {
     margin-left: 20px;
-     /* Space between calendar and booking details */
     border: 10px solid #ccc;
     padding: 20px;
     border-radius: 4px;
     width: 500px;
-    background-color: rgb(219, 217, 217);
-    min-height: 10px; /* Set an initial shorter height */
+    background-color: rgb(219, 217, 217); /* Set an initial shorter height */
     max-height: 500px; /* Optional: Add max-height to limit growth if needed */
     overflow-y: auto; /* Add scrolling if content exceeds height */
     transition: height 0.3s ease-in-out; /* Smooth height transition */

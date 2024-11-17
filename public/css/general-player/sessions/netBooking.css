@@ -1,5 +1,4 @@
-/* netBooking.css */
-/* Container for calendar and booking details */
+
 .booking-container {
     display: flex;
     justify-content: space-between;
@@ -36,7 +35,6 @@
 /* Booking Details */
 .booking-details-section {
     margin-left: 20px;
-     /* Space between calendar and booking details */
     border: 10px solid #ccc;
     padding: 20px;
     border-radius: 4px;

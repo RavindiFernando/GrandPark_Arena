@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coaches</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/coachesList.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/coachesList.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 
@@ -53,7 +53,7 @@
                                 <p class="charging">Rs. <?php echo number_format($coach->chargePerHour, 2); ?></p>
                             </div>
                             <div class="button-container">
-                                <div class="button-data" data-text="Book Now" data-variant="secondary" data-link="/GPA-FrontEnd/app/views/general-player/sessions/privateCoaching.php"></div>
+                                <div class="button-data" data-text="Book Now" data-variant="secondary" data-link="/GPA-FrontEnd/privateCoaching"></div>
                                 <div class="button-data" data-text="Enquire Now" data-variant="secondary" ></div>
                             </div>
                         </div>

@@ -18,5 +18,10 @@
             // Load the view with data
             $this->view('v_about', $data);
         }
+
+        public function netBooking() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/sessions/netBooking.php';
+        }
     }
 
