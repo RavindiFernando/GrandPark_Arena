@@ -64,7 +64,8 @@
             <!--<button id="booking1" class="btn-booking">Request Booking</button>-->
             <div class="button-container" id="button-container1">
                 <div class="button-data" data-text="Request booking" data-variant="secondary"> </div>
-            </div>    
+            </div>  
+            <!--<button id="booking1" class="btn-booking" onclick="window.location.href='<?php echo URLROOT; ?>/EventController/gonext1'">Request Booking</button>-->  
         </div>
         <div class="image">
             <img src="../../../../../public/images/grand-park-arena.png" alt="Booking Arena">
