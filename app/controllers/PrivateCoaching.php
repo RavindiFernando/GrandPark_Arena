@@ -14,9 +14,17 @@
             $this->view('general-player/sessions/privateCoaching', $data);
         }
         public function create(){
-            $data = [];
-            $this->view('general-player/sessions/coachesList', $data);
+            $data = json_decode(file_get_contents('php://input'), true);
+            if (isset($data['bookings']) && is_array($data['bookings'])) {
+                foreach ($data['bookings'] as $booking) {
+                    $this->privateCoachingModel->addPrivateSession($booking);
+                }
+                echo json_encode(['success' => true]);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Invalid data']);
+            }
         }
+        
 
         public function show() {
             

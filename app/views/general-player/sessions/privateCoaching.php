@@ -45,11 +45,11 @@
    
     <div class="coach-select-container">
         <select id="coach-select">
-            <option value="Net A - Machine">Net A (With Bowling Machine)</option>
-            <option value="Net A">Net A</option>
-            <option value="Net B">Net B</option>
-            <option value="Net C">Net C</option>
-            <option value="Net D">Net D</option>
+            <option value="Coach1">Vajira Sampath</option>
+            <option value="Coach2">Coach2</option>
+            <option value="Coach3">Coach3</option>
+            <option value="Coach4">Coach4</option>
+            <option value="Coach5">Coach5</option>
         </select>
     </div>
     
@@ -66,36 +66,29 @@
                 <span>Total Price:</span>
                 <span id="total-price-value">Rs. 0.00</span>
             </div>
-            <div class="button-container">
-                <div class="button-data" data-text="Continue" data-variant="primary"></div>
-            </div>
-            <!-- Payment Section (Initially Hidden) -->
-            <div id="payment-section" class="payment-section" style="display: none;">
-                <div class="payment-details">
-                    <div class="total">
-                        <span>Total:</span>
-                        <span id="total-amount">Rs. 6000.00</span>
-                    </div>
-                    <div class="amount-due-now">
-                        <span>Amount Due Now (40%):</span>
-                        <span id="due-now-amount">Rs. 2400.00</span>
-                    </div>
-                    <div class="amount-pay">
-                        <label for="amount-pay-input">Amount You Wish to Pay:</label>
-                        <input type="number" id="amount-pay-input" class="amount-input" value="2400.00" disabled>
-                    </div>
-                    <div class="note">
-                        <span class="note-text">A minimum payment of 40% is required to confirm your booking*</span>
-                    </div>
-                    <div class="button-container">
-                        <div class="button-data" data-text="Continue" data-variant="primary"></div>
-                    </div>
-                </div>
-            </div>
-
+            <button id="request-button">Send Request</>
         </div>
     </div>
-    
+    <div id="requestModal" style="display: none;" >
+        <div id="request-content">
+            <p>Are you sure you want to send request(s)?</p>
+            <div id="request-booking-details" class="booking-details"></div> <!-- Add this container -->
+                <div class="buttons">
+                    <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+                    <button id="confirmNo" class="confirm-button no-button">No</button>
+                </div>
+        </div>
+    </div>        
+        <!-- General Popup Modal -->
+        <div id="messageModal" class="popup" style="display: none;">
+            <div id="content">
+                <p>Request sent!</p>
+                <p>Your request for private coaching session(s) has been sent successfully. 
+                    We will notify you once the coach confirms availability.</p>
+                    <button class="modalOkButton">OK</button>
+            </div>
+        </div>
+
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
     <script src="/GPA-FrontEnd/public/js/components/calendar.js"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
