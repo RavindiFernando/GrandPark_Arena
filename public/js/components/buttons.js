@@ -55,6 +55,6 @@ function initializeButtons() {
 // Initialize buttons when the document is fully loaded
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Document loaded');
-    
+    initializeButtons();
 });
 

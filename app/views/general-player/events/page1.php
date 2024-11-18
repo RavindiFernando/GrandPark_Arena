@@ -65,8 +65,8 @@
                If you are registered to our Web Site you can participate in our organizing events.</p>
                
 
-            <div class="button-container" id="button-container1"><!--  id="button-container1" -->
-                <div class="button-data" data-text="Request booking" data-variant="secondary" data-link="<?php echo URLROOT;?>/EventController/gonext1"> </div>
+            <div class="button-container"><!--  id="button-container1" -->
+                <div class="button-data" data-text="Request booking" data-variant="secondary" data-link="/GPA-FrontEnd/EventController/gonext1"> </div>
                
             </div>    
         </div>
@@ -108,7 +108,7 @@
         </div>
     </section>
 -->
-<script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+<script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>" defer></script>
     
     <script src="/GPA-FrontEnd/public/js/general-player/events/page1/page1.js"></script>
     <!--general player -->
