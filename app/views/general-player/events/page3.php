@@ -180,7 +180,7 @@
                     </div>
                     
                     <div class="detail-item">
-                        <span class="icon"><img src="../../../../public/images/location.png"></span>
+                        <span class="icon"><img src="/GPA-FrontEnd/public/images/location.png"></span>
                         <span class="location"></span>
                     </div>
                     
