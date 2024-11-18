@@ -4,11 +4,7 @@
 require_once $_SERVER['DOCUMENT_ROOT'].'/GPA-FrontEnd/app/models/M_Users.php';
 
 
-
-
-
 class Login extends Controller {
-    
     // Login method
     public function index() {
         // Initialize data array to store error messages

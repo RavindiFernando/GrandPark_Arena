@@ -1,5 +1,6 @@
 <?php
     class Users extends Controller {
+        /* private $userModel; */
         public function __construct() {
             $this->userModel = $this->model('M_Users');
         }
@@ -142,18 +143,19 @@
                     if($loggedUser) {
                         // User the authenticated
                         // Create user sessions
+                        $this->createUserSession($loggedUser);
                         die('Access granted');
                     }
                     else {
                         $data['password_err'] = 'Password incorrect';
                         
                         // Load view with errors
-                        $this->view('users/v_login', $data);
+                        $this->view('components/userlogin', $data);
                     }
                 }
                 else {
                     // Load view with errors
-                    $this->view('users/v_login', $data);
+                    $this->view('components/userlogin', $data);
                 }
 
             }
@@ -169,7 +171,33 @@
                 ];
             
                 // Load view
-                $this->view('users/v_login', $data);
+                $this->view('components/userlogin', $data);
+            }
+        }
+
+        public function createUserSession($user){
+            $_SESSION['user_id'] = $user->id;
+            $_SESSION['user_email'] = $user->email;
+            $_SESSION['user_name'] = $user->name;
+
+            redirect('pages/home');
+        }     
+        
+        public function logout() {
+            unset($_SESSION['user_id']);
+            unset($_SESSION['user_email']);
+            unset($_SESSION['user_name']);
+            session_destroy();
+
+            redirect('components/userlogin');
+        }
+
+        public function isLoggedIn() {
+            if(isset($_SESSION['user_id'])) {
+                return true;
+            }
+            else {
+                return false;
             }
         }
     }
