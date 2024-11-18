@@ -113,11 +113,11 @@
             <!-- Previous Bookings content -->
             <div class="booking-table">
                 <div class="table-header1">
-                    <span class="span01">EventId</span>
+                    <span class="span01">Id</span>
                     <span class="span01">Name</span>
-                    <span class="span01">Contact No</span>
+                    <span class="span01">Contact</span>
                     <span class="span01">Email</span>
-                    <span class="span02">Event Type</span>
+                    <span class="span02">Type</span>
                     <span class="span1">Date</span>
                     <span class="span2">Time</span>
                     <span class="span3">Amount Paid</span>

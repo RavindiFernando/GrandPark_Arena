@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" >
     
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page1/style2.css" >
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time(); ?>">
    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css">
@@ -65,6 +65,7 @@
 
             <div class="button-container" id="button-container1"><!--  id="button-container1" -->
                 <div class="button-data" data-text="Request booking" data-variant="secondary" data-link="<?php echo URLROOT;?>/EventController/gonext1"> </div>
+               
             </div>    
         </div>
         

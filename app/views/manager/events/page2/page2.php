@@ -14,7 +14,7 @@
 <body>
 <?php include '../../../components/navbar.php' ?>
 <script>
-        localStorage.setItem('userRole', 'guest'); 
+        localStorage.setItem('userRole', 'manager'); 
     </script>
     <div class="navbar">
         <h1 class="text1">CANCEL BOOKINGS</h1>
