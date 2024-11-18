@@ -62,7 +62,7 @@
                Explore our options and book the perfect event type to meet your goals!
                If you are registered to our Web Site you can participate in our organizing events.</p>
             <!--<button id="booking1" class="btn-booking">Request Booking</button>-->
-            <div class="button-container" id="button-container"><!--  id="button-container1" -->
+            <div class="button-container" id="button-container1"><!--  id="button-container1" -->
                 <div class="button-data" data-text="Request booking" data-variant="secondary" data-link="<?php echo URLROOT;?>/EventController/gonext1"> </div>
             </div>    
         </div>
