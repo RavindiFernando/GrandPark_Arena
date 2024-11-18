@@ -84,9 +84,9 @@
                 <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
 
                 <div class="action-buttons">
-                    <div class="button-container accept-button">Accept</div>
+                    <div class="button-container accept-button" >Accept</div>
                     <br>
-                    <div class="button-container decline-button" >Decline</div> <!--  -->
+                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> <!--  -->
                 </div>
 
                 <div class="input-group">
@@ -248,7 +248,7 @@
     <!-- Popup Modal2 -->
     <div id="confirmationModal2" class="modal2">
         <div id="modal-content2">
-            <p>Are you sure you want to decline?</p>
+            <p>Are you sure you want to decline<span id="event-id"></span>?</p>
             <div class="modal-buttons2">
                 <button id="confirmYes2" class="confirm-button yes-button2">Yes</button>
                 <button id="confirmNo2" class="confirm-button no-button2">No</button>

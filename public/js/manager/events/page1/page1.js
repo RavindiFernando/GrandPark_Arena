@@ -8,7 +8,7 @@ function showContent(tabId) {
     document.getElementById(`${tabId}-tab`).classList.add('active');
     document.getElementById(`${tabId}-content`).classList.add('active-content');
 }
-/*  previous method
+/*  old method1
 document.addEventListener("DOMContentLoaded", function() {
     // Get all accept buttons and attach event listeners
     const acceptButtons = document.querySelectorAll(".accept-button");
@@ -49,8 +49,8 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 */
-//new method
-document.addEventListener("DOMContentLoaded", function() {
+//old method2 
+/*document.addEventListener("DOMContentLoaded", function() {
     // Get all decline buttons and attach event listeners
     const declineButtons = document.querySelectorAll(".decline-button");
     declineButtons.forEach(button => {
@@ -112,6 +112,60 @@ document.addEventListener("DOMContentLoaded", function() {
     });
     document.getElementById('confirmNo').addEventListener('click', function() {
         document.getElementById('confirmationModal').style.display = 'none';
+    });
+});
+*/
+//new
+document.addEventListener("DOMContentLoaded", function () {
+    // Handle Decline Buttons
+    const declineButtons = document.querySelectorAll(".decline-button");
+    declineButtons.forEach(button => {
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            // Get eventId from the decline button's data attribute
+            const eventId = this.getAttribute('data-id');
+            console.log( eventId );
+            // Show the confirmation modal
+            const modal = document.getElementById('confirmationModal2');
+            modal.style.display = 'flex';
+
+            // Pass the eventId to the modal's display span
+            document.getElementById('event-id').textContent = eventId;
+
+            // Handle Yes button click
+            document.getElementById('confirmYes2').addEventListener('click', function () {
+                // Construct the absolute URL
+               // const url = `${window.location.origin}/GPA-FrontEnd/ManagerEvent/deleteEvent`;
+
+                // Send an AJAX request to the server
+                fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent',  {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `eventId=${eventId}`
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Remove the booking row
+                            const row = button.closest('.table-row');
+                            if (row) row.remove();
+                            alert("Booking declined successfully.");
+                        } else {
+                            //alert("Failed to decline booking: " + data.message);
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+
+                // Hide the modal
+                modal.style.display = 'none';
+            });
+
+            // Handle No button click
+            document.getElementById('confirmNo2').addEventListener('click', function () {
+                modal.style.display = 'none';
+            });
+        });
     });
 });
 
