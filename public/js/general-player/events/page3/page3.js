@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (statusCell && paymentButton && paymentCell) {
                     const status = statusCell.textContent.trim(); // Get the status text
                     const payment = paymentCell.textContent.trim();
-    
+    /*
                     if (status === 'confirmed' && payment === 'pending') {
                         paymentButton.style.display = 'inline-block'; // Show payment button
                     } else {
@@ -126,7 +126,19 @@ document.addEventListener("DOMContentLoaded", function() {
                         //button.style.cursor = 'not-allowed'; // Change cursor to "not allowed"
                         //button.style.pointerEvents = 'none'; // Disable pointer events (clicks)
                         //button.style.opacity = '0.5'; // Make the button look disabled
-                    }
+                    }*/
+
+                        //newly added
+                        if (status === 'confirmed' && payment === 'pending') {
+                            paymentButton.style.display = 'inline-block'; // Show payment button
+                        }
+                        else if(status=== 'declined') {
+                            paymentButton.style.visibility = 'hidden';// Hide payment button
+                            button.style.visibility = 'hidden';// Hide cancel button
+                        }
+                        else{
+                            paymentButton.style.visibility = 'hidden';
+                        }
                 }
             });
         }

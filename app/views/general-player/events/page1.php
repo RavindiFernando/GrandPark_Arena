@@ -50,7 +50,9 @@
                at the Grand Park Arena Super 8's 2024 tournament in Pilliyandala!</p>
         </div>
     </header>
+
 -->
+
     <section class="booking-arena">
         <div class="content">
             <h2>Booking Arena</h2>
@@ -106,7 +108,7 @@
         </div>
     </section>
 -->
-    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+<script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
     
     <script src="/GPA-FrontEnd/public/js/general-player/events/page1/page1.js"></script>
     <!--general player -->

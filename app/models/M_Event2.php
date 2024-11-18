@@ -33,9 +33,20 @@ class M_Event2
     }
 
 
+    public function deleteEventBy($eventId) {
+        $query = "DELETE FROM `event` WHERE eventId = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+    }
 
  
-    
+    public function deleteEventById($eventId) {
+        $query = "UPDATE `event` SET `status` = 'declined' WHERE `eventId` = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+    }
     
     
     

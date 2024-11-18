@@ -17,7 +17,12 @@ class ManagerEvent extends Controller
     public function index()
     {
                 
-                $this->view('manager/events/homepage');
+                                // Fetch all bookings from the model
+                                $Bookings = $this->eventModel->getAllBookings();
+
+                                // Pass data to view for displaying
+                                $data = ['bookings' => $Bookings];
+                                $this->view('manager/events/homepage', $data);
 
                
         
@@ -51,7 +56,30 @@ class ManagerEvent extends Controller
 
     }
  
-
+    public function declineEvent()
+    {
+        header('Content-Type: application/json'); // Ensure JSON response
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $eventId = $_POST['eventId'] ?? null;
+    
+            if ($eventId) {
+               
+                $isDeclined = $this->eventModel->deleteEventById($eventId);
+    
+                if ($isDeclined) {
+                    echo json_encode(['success' => true]);
+                } else {
+                    echo json_encode(['success' => false, 'message' => 'Failed to decline the event.']);
+                }
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Event ID is required.']);
+            }
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
+        }
+        exit(); // Ensure no extra output
+    }
+    
 
 
 
@@ -69,23 +97,6 @@ class ManagerEvent extends Controller
         $this->view('manager/events/page1', $data);
     }
 
-    public function deleteEvent($eventId) {
-        // Check if eventId is set in the POST request
-        if ($eventId) {
-            
-
-            // Instantiate Event model and call delete function
-            
-            $this->eventModel->deleteEventById($eventId);
-
-            // Redirect or return a success response
-            header("Location: ../../../views/general-player/events/page3.php"); // or to your desired page
-            exit();
-        } else {
-            // Handle the error if eventId is not set
-            echo "Error: eventId is missing cannot delete.";
-        }
-    }
 
 
 
