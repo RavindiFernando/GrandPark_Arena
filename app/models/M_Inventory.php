@@ -1,5 +1,4 @@
-<?php
-class M_Inventory
+<?php class M_Inventory
 {
     private $db;
 
@@ -14,43 +13,82 @@ class M_Inventory
         $this->db->query('SELECT * FROM inventory');
         return $this->db->resultSet();
     }
-    // M_Inventory.php (Model)
 
-    // Add new inventory item
-    public function addItem($data)
+    // Add new item to the inventory
+    public function addItem($name, $price, $quantity, $image)
     {
-        $this->db->query('INSERT INTO inventory (name, price, quantity, image) VALUES (:name, :price, :quantity, :image)');
-        $this->db->bind(':name', $data['name']);
-        $this->db->bind(':price', $data['price']);
-        $this->db->bind(':quantity', $data['quantity']);
-        $this->db->bind(':image', $data['image']);
+        if ($price < 0) {
+            throw new Exception("Price cannot be negative!");
+        }
 
-        // Execute and return result
+        if ($quantity < 0) {
+            throw new Exception("Quantity cannot be negative!");
+        }
+
+        // Ensure $price is a decimal, $quantity is an integer, and $name is a string
+        $query = "INSERT INTO inventory (name, price, quantity, image) VALUES (:name, :price, :quantity, :image)";
+        $this->db->query($query);
+
+        // Bind the parameters to the query
+        $this->db->bind(':name', $name);
+        $this->db->bind(':price', $price);
+        $this->db->bind(':quantity', $quantity);
+        $this->db->bind(':image', $image);
+
+        // Execute the query
         return $this->db->execute();
     }
 
-    // In M_Inventory.php (Model)
-
+    // Update an existing inventory item
     public function updateItem($data)
     {
+        // Fetch the existing item details before updating
+        $this->db->query("SELECT * FROM inventory WHERE id = :id");
+        $this->db->bind(':id', $data['id']);
+        $existingItem = $this->db->single();
+
+        // If no new image is uploaded, retain the existing image
+        $image = !empty($data['image']) ? $data['image'] : $existingItem->image;
+
+        // Update the item in the database
         $this->db->query('UPDATE inventory SET name = :name, price = :price, quantity = :quantity, image = :image WHERE id = :id');
         $this->db->bind(':id', $data['id']);
         $this->db->bind(':name', $data['name']);
         $this->db->bind(':price', $data['price']);
         $this->db->bind(':quantity', $data['quantity']);
-        $this->db->bind(':image', $data['image']);
+        $this->db->bind(':image', $image);
 
         return $this->db->execute();
     }
 
-    // In M_Inventory.php (Model)
+    // Delete an inventory item
+    public function deleteItem($id)
+    {
+        $this->db->query('DELETE FROM inventory WHERE id = :id');
+        $this->db->bind(':id', $id);
 
-public function deleteItem($id)
-{
-    $this->db->query('DELETE FROM inventory WHERE id = :id');
-    $this->db->bind(':id', $id);
+        return $this->db->execute();
+    }
 
-    return $this->db->execute();
-}
+    // Check if a product with the same name already exists
+    public function isDuplicateProduct($name)
+    {
+        // Use query() instead of prepare() as you did in your Database class
+        $this->db->query("SELECT COUNT(*) AS count FROM inventory WHERE name = :name");
+        $this->db->bind(':name', $name);
 
+        // Execute and fetch the result
+        $result = $this->db->single();
+
+        // Now access the count properly
+        return $result->count > 0;  // Access the 'count' property instead of 'COUNT'
+    }
+
+    // Get an item by ID
+    public function getItemById($id)
+    {
+        $this->db->query("SELECT * FROM inventory WHERE id = :id");
+        $this->db->bind(':id', $id);
+        return $this->db->single();
+    }
 }

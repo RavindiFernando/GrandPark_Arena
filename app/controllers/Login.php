@@ -35,7 +35,7 @@ class Login extends Controller {
                     echo "Access Granted"; // Display the success message
                     
                     // Redirect to the dashboard or homepage after a short delay
-                    header('refresh:2; url=/GPA-FrontEnd/dashboard'); // Redirect after 2 seconds
+                    header('refresh:2; url=/GPA-FrontEnd/inventory'); // Redirect after 2 seconds
                     exit();
                 } else {
                     // Password is incorrect, show an error

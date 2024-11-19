@@ -1,4 +1,5 @@
 <?php
+
     class Pages extends Controller{
         public function __construct() {
             $this->pagesModel = $this->model('M_Pages');
@@ -23,5 +24,33 @@
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/netBooking.php';
         }
+
+    // In PagesController.php or a relevant controller
+    public function academystore()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academystore.php';
+
     }
 
+    public function orderhistory()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/orderhistory.php';
+
+    }
+    public function viewcart()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/cart.php';
+
+    }
+    public function academyplayerhome()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyplayerhomepage.php';
+
+    }
+
+    
+}

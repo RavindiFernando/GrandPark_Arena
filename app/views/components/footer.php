@@ -2,7 +2,8 @@
 <html>
 <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../public/css/components/footer.css" />
+    <link rel="stylesheet" href="<?php echo $_SERVER['DOCUMENT_ROOT']; ?>/public/css/components/footer.css?v=<?php echo time(); ?>" />
+
 </head>
 <body>
     <div class="box">
@@ -14,7 +15,7 @@
                         <div class="overlap-group-wrapper">
                             <div class="overlap-group">
                                 <div class="text-wrapper">Follow us on</div>
-                                <img class="img" src="social_media_logos-removebg-preview.png" alt="Social Media Logos" />
+                                <img class="output" src="/GPA-FrontEnd/public/images/Logo.png" alt="Social Media Logos" />
                             </div>
                         </div>
                     </div>
@@ -42,7 +43,7 @@
                     <div class="text-wrapper-14">Hotline 2 - 011825565775</div>
                     <div class="text-wrapper-15">Email - gpaacademy14@gmail.com</div>
                 </div>
-                <img class="output" src="output-onlinepngtools.png" alt="Grand Park Arena Logo" />
+                <img class="output" src="/GPA-FrontEnd/public/images/Logo.png" alt="Grand Park Arena Logo" />
             </div>
         </div>
     </div>

@@ -6,39 +6,45 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('add-item-form').addEventListener('submit', function (e) {
         e.preventDefault(); // Prevent default form submission
 
-        // Collect form data and validate
+        const formData = new FormData(this);  // Collect the form data including file
         const name = document.getElementById('item-name').value.trim();
-        const price = document.getElementById('item-price').value.trim();
-        const quantity = document.getElementById('item-quantity').value.trim();
-        const image = document.getElementById('item-image').value.trim();
+        const price = parseFloat(document.getElementById('item-price').value.trim());
+        const quantity = parseInt(document.getElementById('item-quantity').value.trim());
+        const image = document.getElementById('item-image').files[0]; // Get the selected file
 
-        if (!name || !price || !quantity || !image) {
-            alert('Please fill out all fields.');
+        // Validation checks
+        if (!name || isNaN(price) || isNaN(quantity) || !image) {
+            alert('Please fill out all fields correctly.');
+            return;
+        }
+
+        if (price < 0) {
+            alert('Price cannot be negative.');
+            return;
+        }
+
+        if (quantity < 0) {
+            alert('Quantity cannot be negative.');
             return;
         }
 
         // Send AJAX request to add item
         fetch('/GPA-FrontEnd/inventory/addItem', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ name, price, quantity, image })
+            body: formData, // Send formData with file included
         })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
+            .then(response => response.json())
             .then(data => {
-                console.log('Response data:', data); // Log the response to debug
                 if (data.success) {
                     alert('Item added successfully');
                     hideAddItemForm(); // Hide the form on successful submission
                     location.reload(); // Reload the page to show the new item
                 } else {
-                    alert(data.message || 'Error adding item');
+                    if (data.error === 'Duplicate') {
+                        alert('Error: The product name already exists. Please choose a different name.');
+                    } else {
+                        alert(data.message || 'Error adding item');
+                    }
                 }
             })
             .catch(error => {
@@ -47,12 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     });
 
-    // Handle search box transformation
-    const searchButton = document.getElementById('search-item');
-    if (searchButton) {
-        searchButton.addEventListener('click', transformToSearchBox);
-    }
-
     // Handle item update
     document.querySelectorAll('.update-icon').forEach((icon) => {
         icon.addEventListener('click', function () {
@@ -60,15 +60,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const productName = this.closest('.product-item').dataset.name;
             const productPrice = this.closest('.product-item').querySelector('p').textContent.replace('Rs. ', '');
             const productQuantity = this.closest('.product-item').querySelectorAll('p')[1].textContent.replace('Quantity: ', '');
-            const productImage = this.closest('.product-item').querySelector('img').src;
-
+            
             // Pre-fill the form with current product details
             document.getElementById('update-item-id').value = productId;
             document.getElementById('update-item-name').value = productName;
             document.getElementById('update-item-price').value = productPrice;
             document.getElementById('update-item-quantity').value = productQuantity;
-            document.getElementById('update-item-image').value = productImage;
 
+            // Clear the file input to allow re-selection of the same image
+            const fileInput = document.getElementById('update-item-image');
+            fileInput.value = ''; // Reset file input on click
+            fileInput.addEventListener('click', () => {
+                fileInput.value = ''; // Ensure clearing every time it's clicked
+            });
+
+            // Show the update item form in the modal
             showUpdateItemForm();
         });
     });
@@ -76,41 +82,56 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle form submission for updating item
     document.getElementById('update-item-form').addEventListener('submit', function (e) {
         e.preventDefault();
-
-        const id = document.getElementById('update-item-id').value;
+    
+        const formData = new FormData(this);  // Collect form data
+        const id = document.getElementById('update-item-id').value.trim();
         const name = document.getElementById('update-item-name').value.trim();
-        const price = document.getElementById('update-item-price').value.trim();
-        const quantity = document.getElementById('update-item-quantity').value.trim();
-        const image = document.getElementById('update-item-image').value.trim();
-
-        if (!name || !price || !quantity || !image) {
-            alert('Please fill out all fields.');
+        const price = parseFloat(document.getElementById('update-item-price').value.trim());
+        const quantity = parseInt(document.getElementById('update-item-quantity').value.trim());
+    
+        // Validation checks
+        if (!name || isNaN(price) || isNaN(quantity)) {
+            alert('Please fill out all fields correctly.');
             return;
         }
-
+    
+        if (price < 0) {
+            alert('Price cannot be negative.');
+            return;
+        }
+    
+        if (quantity < 0) {
+            alert('Quantity cannot be negative.');
+            return;
+        }
+    
+        // Check if a new image was selected
+        const image = document.getElementById('update-item-image').files[0];
+        if (image) {
+            formData.append('image', image);  // Add the new image to the formData
+        }
+    
         // Send AJAX request to update item
         fetch('/GPA-FrontEnd/inventory/updateItem', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ id, name, price, quantity, image })
+            body: formData, // Send formData to handle file and text inputs
         })
-            .then(response => response.json())  // Try to parse the response as JSON
-            .then(data => {
-                if (data.success) {
-                    alert('Item updated successfully');
-                    hideUpdateItemForm();
-                    location.reload();
-                } else {
-                    alert(data.message || 'Error updating item');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Error updating item');
-            });
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Item updated successfully');
+                hideUpdateItemForm(); // Hide the form on successful update
+                location.reload();  // Reload page to reflect changes
+            } else {
+                alert(data.message || 'Error updating item');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error updating item');
+        });
     });
+    
 
     // Handle delete item
     document.querySelectorAll('.delete-icon').forEach((icon) => {
@@ -142,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+
 // Function to show the Add Item form as a popup modal
 function showAddItemForm() {
     const formContainer = document.getElementById('add-item-form-container');
@@ -152,67 +174,6 @@ function showAddItemForm() {
 function hideAddItemForm() {
     const formContainer = document.getElementById('add-item-form-container');
     formContainer.style.display = 'none'; // Hide the modal
-}
-
-// Function to transform the search button into a search box
-function transformToSearchBox() {
-    const searchButton = document.getElementById('search-item');
-    const searchInput = document.createElement('input');
-    searchInput.type = 'text';
-    searchInput.placeholder = 'Search by item name...';
-    searchInput.id = 'search-input';
-    searchButton.parentNode.replaceChild(searchInput, searchButton); // Replace button with input
-
-    // Add event listener to filter items as user types
-    searchInput.addEventListener('input', filterItems);
-
-    // Change the button text to 'Search'
-    searchInput.focus();
-
-    // Add a close button (X) to reset the search and revert to the original button
-    const closeButton = document.createElement('button');
-    closeButton.textContent = 'X';
-    closeButton.id = 'close-search';
-    closeButton.onclick = resetSearch;
-
-    // Insert the close button next to the search input
-    searchInput.parentNode.appendChild(closeButton);
-}
-
-// Function to filter the items based on the search input
-function filterItems() {
-    const searchQuery = document.getElementById('search-input').value.toLowerCase();
-    const items = document.querySelectorAll('.product-item');
-
-    items.forEach(item => {
-        const itemName = item.getAttribute('data-name').toLowerCase();
-        if (itemName.includes(searchQuery)) {
-            item.style.display = 'block'; // Show item
-        } else {
-            item.style.display = 'none'; // Hide item
-        }
-    });
-}
-
-// Function to reset the search and revert the input back to a button
-function resetSearch() {
-    const searchInput = document.getElementById('search-input');
-    searchInput.value = ''; // Clear search input
-    filterItems(); // Reapply filter to reset the items
-
-    // Replace the search input with the original button
-    const searchButton = document.createElement('button');
-    searchButton.id = 'search-item';
-    searchButton.innerHTML = '<i class="fa fa-filter"></i> Search item';
-    searchButton.onclick = transformToSearchBox;
-
-    searchInput.parentNode.replaceChild(searchButton, searchInput); // Replace input with button
-
-    // Remove the close button
-    const closeButton = document.getElementById('close-search');
-    if (closeButton) {
-        closeButton.remove();
-    }
 }
 
 // Function to show the Update Item form as a popup modal
