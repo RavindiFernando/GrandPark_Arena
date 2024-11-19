@@ -27,4 +27,25 @@ class Pages extends Controller
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academystore.php';
 
     }
+
+    public function orderhistory()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/orderhistory.php';
+
+    }
+    public function viewcart()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/cart.php';
+
+    }
+    public function academyplayerhome()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyplayerhomepage.php';
+
+    }
+
+    
 }

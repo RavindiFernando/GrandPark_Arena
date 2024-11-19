@@ -7,7 +7,7 @@ class Core {
     public function __construct() {
         $url = $this->getUrl();
 
-        // Check if $url[0] exists before accessing it
+        // Look for controller
         if ($url && file_exists('../app/controllers/' . ucwords($url[0]) . '.php')) {
             $this->currentController = ucwords($url[0]);
             unset($url[0]);
@@ -34,7 +34,5 @@ class Core {
         if (isset($_GET['url'])) {
             return explode('/', rtrim($_GET['url'], '/'));
         }
-        // Return an empty array if 'url' is not set
-        return [];
     }
 }

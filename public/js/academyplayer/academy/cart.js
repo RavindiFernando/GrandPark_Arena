@@ -62,3 +62,25 @@ document.querySelector('.checkout-btn').addEventListener('click', () => {
     alert('Proceeding to checkout...');
     // Redirect to the checkout page or send the form data to the server
 });
+
+document.getElementById('view-orders-btn').addEventListener('click', () => {
+    window.location.href = '/GPA-FrontEnd/AllControllers/orderhistory'; // Update the URL to your orders page
+});
+
+const searchBar = document.getElementById('search-bar');
+
+searchBar.addEventListener('input', () => {
+    const searchValue = searchBar.value.toLowerCase(); // Convert input to lowercase
+    cartItems.forEach(item => {
+        const itemName = item.querySelector('td:nth-child(2)').innerText.toLowerCase(); // Get item name
+        if (itemName.includes(searchValue)) {
+            item.style.display = ''; // Show matching item
+        } else {
+            item.style.display = 'none'; // Hide non-matching item
+        }
+    });
+});
+
+document.querySelector('.checkout-btn').addEventListener('click', () => {
+    window.location.href = "<?php echo APPROOT . '/views/academy-player/academy/academystore.php;' ?>"; // Update the URL to your checkout page
+});

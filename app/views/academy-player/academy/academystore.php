@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/academy-player/academy/academystore.css"> 
     
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css"> 
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css"> 
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"> 
 </head>
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>

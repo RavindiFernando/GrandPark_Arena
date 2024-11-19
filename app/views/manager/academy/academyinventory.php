@@ -20,13 +20,14 @@
         <h1>GPA Academy Inventory</h1>
     </div>
     <div class="header-buttons">
-        <button id="add-item"><i class="fa fa-cart-plus"></i> Add item</button>
+        <button id="add-item"><i class="fa fa-cart-plus"></i> Add item </button>
         <input type="text"  id="search-item" placeholder="Search your item">
     </div>
 </header>
 
 <main>
-    <div class="product-grid" id="product-grid">
+<div class="product-grid" id="product-grid">
+<div class="product-grid" id="product-grid">
         <?php if (!empty($data['items'])): ?>
             <?php foreach ($data['items'] as $item): ?>
                 <div class="product-item" data-id="<?php echo $item->id; ?>" data-name="<?php echo $item->name; ?>">
@@ -44,6 +45,8 @@
             <p>No items found in the inventory.</p>
         <?php endif; ?>
     </div>
+</div>
+
 </main>
 
 <!-- Add Item Form (Popup Modal) -->
