@@ -181,6 +181,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         function showPopup1(event,eventId) {
             // Display the popup
+            hideModal();
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex"; 
         
@@ -257,13 +258,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
                         const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
 
-                        const request = document.getElementById("clicking");
+                        const request = document.getElementById("clicking2");
             
                         request.addEventListener("click", function(event) {
                             
                             event.preventDefault();
-                            window.location.href = `../../../../../app/views/general-player/events/page5.php?eventId=${eventId}`;
+                            //window.location.href = `../../../../../app/views/general-player/events/page5.php?eventId=${eventId}`;
                             // Use the relative path to the home.html page
+                            showModal();
                             
                         });
 
@@ -343,7 +345,16 @@ console.log("Session data stored in local storage.",sessionData);
             });
         }
         
+        function hideModal() {
+            const modal = document.querySelector('.cancelationModal');
+            modal.style.display = 'none';
+        }
         
+        // To show the modal
+        function showModal() {
+            const modal = document.querySelector('.cancelationModal');
+            modal.style.display = 'flex'; // or 'block' depending on your layout
+        }
 
 
     // You can add an event listener to close the modal when clicking outside the container

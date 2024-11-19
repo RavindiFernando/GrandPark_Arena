@@ -31,6 +31,38 @@ class EventController extends Controller
     public function gonext1(){
         $this->view('general-player/events/page2');
     }
+    public function gopopup1($eventID){
+        $this->view('general-player/events/page5',);
+    }
+
+  
+    public function handleCancel() {
+        header('Content-Type: application/json'); // Ensure JSON response
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $eventId = $_POST['eventId'] ?? null;
+            error_log(print_r($eventId, true));
+    
+            if ($eventId) {
+               
+                $isDeclined = $this->eventModel->deleteEventById($eventId);
+    
+                if ($isDeclined) {
+                    echo json_encode(['success' => true]);
+                } else {
+                    echo json_encode(['success' => false, 'message' => 'Failed to decline the event.']);
+                }
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Event ID is required.']);
+            }
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
+        }
+        exit(); // Ensure no extra output
+    }
+
+    
+    
+
 
     public function v1_index(){
         $Bookings = $this->eventModel->getAllBookings();
