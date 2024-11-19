@@ -32,17 +32,6 @@ document.addEventListener("DOMContentLoaded", function() {
 */
 
   
-
-
-
-
-
-
-
-
-
-
-
         // Global variable to store the selected row
         let currentSelectedRow = null;
     
@@ -124,20 +113,32 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (statusCell && paymentButton && paymentCell) {
                     const status = statusCell.textContent.trim(); // Get the status text
                     const payment = paymentCell.textContent.trim();
-    
-                    if (status === 'Confirmed' && payment === 'Pending') {
+    /*
+                    if (status === 'confirmed' && payment === 'pending') {
                         paymentButton.style.display = 'inline-block'; // Show payment button
                     } else {
                         paymentButton.style.visibility = 'hidden';// Hide payment button
                     }
 
-                    if (status === 'Confirmed') {
+                    if (status === 'confirmed') {
                         button.style.display = 'inline-block'; // Show payment button
                     } else {
                         //button.style.cursor = 'not-allowed'; // Change cursor to "not allowed"
                         //button.style.pointerEvents = 'none'; // Disable pointer events (clicks)
                         //button.style.opacity = '0.5'; // Make the button look disabled
-                    }
+                    }*/
+
+                        //newly added
+                        if (status === 'confirmed' && payment === 'pending') {
+                            paymentButton.style.display = 'inline-block'; // Show payment button
+                        }
+                        else if(status=== 'declined') {
+                            paymentButton.style.visibility = 'hidden';// Hide payment button
+                            button.style.visibility = 'hidden';// Hide cancel button
+                        }
+                        else{
+                            paymentButton.style.visibility = 'hidden';
+                        }
                 }
             });
         }
@@ -347,4 +348,3 @@ console.log("Session data stored in local storage.",sessionData);
 
     // You can add an event listener to close the modal when clicking outside the container
  
-

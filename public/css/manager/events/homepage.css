@@ -1,0 +1,101 @@
+/* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #686a6a;
+    color: #f1f1f1;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-container {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    width: 90%; /* Increase width */
+    max-width: 1200px; /* Allow the box to grow larger */
+    background-color: #121212;
+    color: #f1f1f1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 100px auto; /* Centered and closer to the top */
+    padding: 50px 30px; /* Increase padding for a more spacious feel */
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Add a larger shadow */
+}
+
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+    font-size: 3em; /* Increase font size */
+    color: #e3e3e3;
+    margin: 0;
+}
+
+.dashboard-header p {
+    color: #a3a3a3;
+    font-size: 1.2em; /* Slightly increase font size */
+    margin-top: 10px;
+}
+
+/* Cards Container */
+.dashboard-content {
+    display: flex;
+    gap: 30px; /* Increase gap between cards */
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Card Styling */
+.card {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    padding: 30px; /* Increase padding inside cards */
+    width: 300px; /* Increase card width */
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Make shadow slightly larger */
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card i {
+    font-size: 3.5em; /* Increase icon size */
+    color: #00adb5;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 1.7em; /* Increase card title size */
+    color: #ffffff;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #b3b3b3;
+    font-size: 1.1em; /* Increase font size of description text */
+    margin-bottom: 25px;
+}
+
+/* Button Styling */
+.btn {
+    display: inline-block;
+    padding: 12px 25px; /* Increase button padding */
+    color: #ffffff;
+    background-color: #00adb5;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.1em; /* Slightly increase font size */
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn:hover {
+    background-color: #007d8b;
+    color: #e3e3e3;
+}

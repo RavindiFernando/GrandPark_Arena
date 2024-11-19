@@ -124,11 +124,7 @@ public function updateItem()
             echo json_encode(['success' => true]);
         } else {
             echo json_encode(['success' => false, 'message' => 'Failed to update item.']);
-        }
-    }
-}
-
-
+     
     public function deleteItem($id)
     {
         $id = intval($id);
@@ -141,3 +137,4 @@ public function updateItem()
     }
 }
 ?>
+

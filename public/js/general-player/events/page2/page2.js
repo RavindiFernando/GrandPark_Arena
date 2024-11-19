@@ -1,5 +1,5 @@
 // Wait for the DOM to fully load before attaching event listeners
-document.addEventListener("DOMContentLoaded", function() {
+/*document.addEventListener("DOMContentLoaded", function() {
     // Get the button element by its ID
     const requestButton = document.getElementById("button-container");
   
@@ -11,4 +11,33 @@ document.addEventListener("DOMContentLoaded", function() {
         // Navigate to home.html
         window.location.href = "../../../../components/navbar/home.php";
     });
+});
+*/
+
+document.addEventListener("DOMContentLoaded", function() {
+    const bookingForm = document.getElementById("booking-form");
+    const timeFromSelect = document.getElementById("time-from");
+    const timeToSelect = document.getElementById("time-to");
+
+    bookingForm.addEventListener("submit", function(event) {
+        const timeFrom = timeFromSelect.value;
+        const timeTo = timeToSelect.value;
+
+        // Validate if 'time-from' is later than 'time-to'
+        if (timeFrom && timeTo) {
+            const fromTime = convertToMinutes(timeFrom);
+            const toTime = convertToMinutes(timeTo);
+
+            if (fromTime > toTime) {
+                event.preventDefault(); // Prevent form submission
+                alert("The 'From' time cannot be later than the 'To' time.");
+            }
+        }
+    });
+
+    // Convert time (HH:MM) to minutes
+    function convertToMinutes(time) {
+        const [hours, minutes] = time.split(":");
+        return parseInt(hours) * 60 + parseInt(minutes);
+    }
 });

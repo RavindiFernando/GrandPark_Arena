@@ -1,24 +1,29 @@
 <?php
-class Pages extends Controller
-{
-    public function __construct()
-    {
-        $this->pagesModel = $this->model('M_Pages');
-    }
 
-    public function index() {}
+    class Pages extends Controller{
+        public function __construct() {
+            $this->pagesModel = $this->model('M_Pages');
+        }
 
-    public function about()
-    {
-        // Fetch users from the model
-        $users = $this->pagesModel->getUsers();
-        // Prepare data for the view
-        $data = [
-            'users' => $users
-        ];
-        // Load the view with data
-        $this->view('v_about', $data);
-    }
+        public function index() {
+            
+        } 
+
+        public function about() {
+            // Fetch users from the model
+            $users = $this->pagesModel->getUsers();
+            // Prepare data for the view
+            $data = [
+                'users' => $users
+            ];
+            // Load the view with data
+            $this->view('v_about', $data);
+        }
+
+        public function netBooking() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/sessions/netBooking.php';
+        }
 
     // In PagesController.php or a relevant controller
     public function academystore()

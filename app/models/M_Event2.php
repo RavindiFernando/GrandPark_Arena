@@ -1,0 +1,57 @@
+<?php
+// Assuming that you have a Database class included here or defined somewhere in the project.
+//require_once '../libraries/Database.php';
+//require_once '../libraries/Controller.php';
+//require_once '../config/config.php';
+
+class M_Event2
+{
+    private $db;
+
+    // Constructor to initialize Database
+    public function __construct()
+    {
+        //echo "Initializing M_Event..."; // Debug message
+        $this->db = new Database(); // Initialize Database connection
+        
+    }
+
+
+    
+
+
+    // Get all bookings
+    public function getAllBookings()
+    {
+        $this->db->query('SELECT * FROM `event`');
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: " . $this->db->error());
+        }
+    
+    }
+
+
+    public function deleteEventBy($eventId) {
+        $query = "DELETE FROM `event` WHERE eventId = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+    }
+
+ 
+    public function deleteEventById($eventId) {
+        $query = "UPDATE `event` SET `status` = 'declined' WHERE `eventId` = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+    }
+    
+    
+    
+
+
+    }
+
+

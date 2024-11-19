@@ -1,0 +1,117 @@
+<?php
+    class CoachSessions extends Controller{
+        public function __construct(){
+            $this->coachSessionsModel = $this->model('M_CoachSessions');
+        }
+
+        public function index(){
+            $coachId = "C1";
+            // Fetch all inventory items
+            $pendingSessions = $this->coachSessionsModel->getPendingCoachSessions($coachId);
+            $upcomingSessions = $this->coachSessionsModel->getUpcomingCoachSessions($coachId);
+            $completedSessions = $this->coachSessionsModel->getCompletedCoachSessions($coachId);
+
+            $data = [
+                'pendingSessions' => $pendingSessions,
+                'upcomingSessions' => $upcomingSessions,
+                'completedSessions' => $completedSessions
+            ];
+
+            // Load the view
+            $this->view('coach/sessions/coach-sessions', $data);
+        }
+        
+        public function accept($sessionId) {
+            header('Content-Type: application/json');
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $data = json_decode(file_get_contents("php://input"));
+                error_log('Received POST data: ' . print_r($data, true));
+                
+                // Check if status is valid
+                if ($data && isset($data->status) && $data->status === 'Unpaid') {
+                    // Update the session status in the database
+                    if ($this->coachSessionsModel->updateSessionStatus($sessionId, 'Unpaid')) {
+                        // Respond with success message
+                        header('Content-Type: application/json');
+                        echo json_encode([
+                            'success' => true,
+                            'message' => 'Session status updated to Unpaid.',
+                            'sessionId' => $sessionId
+                        ]);
+                        exit();
+                    } else {
+                        // Handle failure in updating session
+                        header('Content-Type: application/json', true, 500);
+                        echo json_encode([
+                            'success' => false,
+                            'message' => 'Failed to update session status.'
+                        ]);
+                        exit();
+                    }
+                } else {
+                    // Invalid status or missing data
+                    header('Content-Type: application/json', true, 400);
+                    echo json_encode([
+                        'success' => false,
+                        'message' => 'Invalid status or missing data.'
+                    ]);
+                    exit();
+                }
+            } else {
+                // Method not allowed for non-POST requests
+                header('Content-Type: application/json', true, 405);
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'Method Not Allowed. Only POST requests are accepted.'
+                ]);
+                exit();
+            }
+        }
+        
+
+        public function decline($sessionId) {
+            header('Content-Type: application/json');
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $data = json_decode(file_get_contents("php://input"));
+                
+                // Check if status is valid
+                if ($data && isset($data->status) && $data->status === 'Declined') {
+                    // Update the session status in the database
+                    if ($this->coachSessionsModel->updateSessionStatus($sessionId, 'Declined')) {
+                        // Respond with success message
+                        header('Content-Type: application/json');
+                        echo json_encode([
+                            'success' => true,
+                            'message' => 'Session status updated to Declined.',
+                            'sessionId' => $sessionId
+                        ]);
+                        exit();
+                    } else {
+                        // Handle failure in updating session
+                        header('Content-Type: application/json', true, 500);
+                        echo json_encode([
+                            'success' => false,
+                            'message' => 'Failed to update session status.'
+                        ]);
+                        exit();
+                    }
+                } else {
+                    // Invalid status or missing data
+                    header('Content-Type: application/json', true, 400);
+                    echo json_encode([
+                        'success' => false,
+                        'message' => 'Invalid status or missing data.'
+                    ]);
+                    exit();
+                }
+            } else {
+                // Method not allowed for non-POST requests
+                header('Content-Type: application/json', true, 405);
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'Method Not Allowed. Only POST requests are Declined.'
+                ]);
+                exit();
+            }
+        }
+    }

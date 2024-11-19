@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking Calendar</title>
-    <link rel="stylesheet" href="../../../public/css/components/calendar.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/calendar.css">
 </head>
 <body>
     <div class="calendar-container">
@@ -23,7 +23,7 @@
         <div class="time-slots" id="time-slots"></div>
     </div>
 
-    <script src="../../../../public/js/components/calendar.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/calendar.js"></script>
 
     <script>
         // Ensure the JavaScript is executed after the DOM is fully loaded

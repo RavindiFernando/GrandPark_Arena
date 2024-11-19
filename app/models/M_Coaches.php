@@ -14,7 +14,7 @@ class M_Coaches
         if ($this->db->execute()) {
             return $this->db->resultSet();
         } else {
-            die("Database query failed: " . $this->db->error());
+            die("Database query failed: " );
         }
     }
 }

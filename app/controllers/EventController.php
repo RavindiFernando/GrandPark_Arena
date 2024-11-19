@@ -21,57 +21,119 @@ class EventController extends Controller
 
                 // Pass data to view for displaying
                 $data = ['bookings' => $Bookings];
-                $this->view('manager/events/page1', $data);
+                $this->view('general-player/events/page1', $data);
+
+               
         
      
+    }
+    //when clicked the request button then handle this function
+    public function gonext1(){
+        $this->view('general-player/events/page2');
+    }
+
+    public function v1_index(){
+        $Bookings = $this->eventModel->getAllBookings();
+
+        // Pass data to view for displaying
+        $data = ['bookings' => $Bookings];
+        $this->view('general-player/events/page3', $data);
+
     }
  
 // Handle form submission and store booking
 public function bookEvent()
 {
-    // Clear any previous output
-    //ob_clean();
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
         // Sanitize and fetch input data
-        $data = [
-            'name' => htmlspecialchars($_POST['name']),
-            'event_type' => htmlspecialchars($_POST['event_type']),
-            'date' => $_POST['date'],
-            'time_from' => $_POST['time_from'],
-            'time_to' => $_POST['time_to'],
-            'contact' => htmlspecialchars($_POST['contact']),
-            'email' => htmlspecialchars($_POST['email']),
-            'payment' => $_POST['payment'] ?? 'pending',
-            'pay_status' => $_POST['pay_status'] ?? 'pending',
-            'status' => $_POST['status'] ?? 'pending'
-        ];
+  
+        
+$data = [
+    'name' => htmlspecialchars($_POST['name']),
+    'event_type' => htmlspecialchars($_POST['event_type']),
+    'date' => $_POST['date'],
+    'time_from' => $_POST['time_from'],
+    'time_to' => $_POST['time_to'],
+    'contact' => htmlspecialchars($_POST['contact']),
+    'email' => htmlspecialchars($_POST['email']),
+    'payment' => $_POST['payment'] ?? 'pending',
+    'pay_status' => $_POST['pay_status'] ?? 'pending',
+    'status' => $_POST['status'] ?? 'pending',
+    'contact_err' => '',
+    'date_err' => '',
+    'time_err' => '',
+    'book_err' => '',
+    'timeslot_err' => '',
+    'all_err' => ''
+    
+];
 
-        // Check if all required fields are filled
+
+        // Validate input
         if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
-                    // Directly check if the time slot is available
-            if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
-                // Attempt to insert booking into the database
-                if ($this->eventModel->addBooking($data)) {
-                    // Store data in the session
-                    $_SESSION['bookingData'] = $data;
-                    // Redirect to the booking confirmation page after successful booking
-                    $this->view('general-player/events/page3.php', $data);
-                    exit;
-                } else {
-                    // Display an error if the booking failed
-                    $this->view('general-player/events/page2', ['error' => 'Booking could not be added.']);
-                }
+            
+            
+            // Validate email format
+            if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                $this->view('general-player/events/page2');
+                return;
             }
-            else{
-                $this->view('general-player/events/page2', ['error' => 'select time alrady booked chose another time']);
+            
+            // Validate contact number format
+            if (!preg_match("/^\d{10}$/", $data['contact'])) {
+                $data['contact_err'] = 'invalid contact Number'; 
+                $this->view('general-player/events/page2',$data);
+                
+                return;
+            }
+            
+            // Validate date (cannot be in the past)
+            if (strtotime($data['date']) < strtotime('today')) {
+                $data['date_err'] = 'The date cannot be in the past.'; 
+                $this->view('general-player/events/page2', $data);
+                
+                return;
+            }
+           
+            if($data['time_from']>=$data['time_to']){
+                $data['time_err'] = 'The (time from) cannot be greater than (time_to).'; 
+                $this->view('general-player/events/page2', $data);
+               
+                
+                return;
+            }
 
+            // Check if time slot is available
+            if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
+                // Insert booking into the database
+                if ($this->eventModel->addBooking($data)) {
+                    $_SESSION['bookingData'] = $data; // Store data in the session
+                    //$this->view('general-player/events/page3', $data); // Redirect to confirmation
+                    redirect('EventController/v1_index',$data);
+                    return;
+                } else {
+                    $data['date_err'] = 'Booking could not be added'; 
+                    $this->view('general-player/events/page2', $data);
+                   
+                    return;
+                }
+            } else {
+                $data['timeslot_err'] = 'Time slot already booked. Please choose another time.';
+                $this->view('general-player/events/page2', $data);
+                
+                return;
             }
         } else {
-            // If fields are missing, prompt the user
-            $this->view('general-player/events/page2', ['error' => 'Please fill all required fields.']);
+            $data['all_err'] = 'Please fill all required fields.'; 
+            $this->view('general-player/events/page2', $data);
+            
         }
     }
 }
+
+
+
 
 
     // Display the booking confirmation for the current session
@@ -115,6 +177,34 @@ public function bookEvent()
             echo "Error: eventId is missing cannot delete.";
         }
     }
+
+    //if manager declene the event in the manager page1.php then declene thing handly by this also handle the cancel butoon the popup message      
+    public function handleEventAction() {
+        // Check if it's an AJAX request and action is specified
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+            $action = $_POST['action'];  // "decline" action
+            $eventId = $_POST['eventId'] ?? null;
+
+            if ($action === 'decline' && $eventId) {
+                // Initialize the EventModel
+                
+                $result = $eventModel->deleteEventById($eventId);
+
+                if ($result) {
+                    // Respond with success
+                    echo json_encode(['success' => true]);
+                } else {
+                    // Respond with failure
+                    echo json_encode(['success' => false, 'message' => 'Event not found or could not be deleted']);
+                }
+                return;
+            }
+        }
+
+    }
+
+    
+
 
     
 }

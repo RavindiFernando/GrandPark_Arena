@@ -1,10 +1,8 @@
-/* netBooking.css */
-/* Container for calendar and booking details */
 .booking-container {
     display: flex;
     justify-content: space-between;
-    margin-left: 200px;
-    margin-right: 200px;  /* Adjust this value if necessary */
+    margin-left: 170px;
+    margin-right: 170px;  /* Adjust this value if necessary */
     margin-top: 10px; 
     margin-bottom: 50px; /* Optional: Add top margin if needed */
 }
@@ -16,12 +14,10 @@
 .venue-select-container {
     margin-left: 200px;
     margin-top: 50px;
+    padding-bottom: 30px;
+    width: 300px;
 }
 
-.venue-select-container {
-    padding-bottom: 30px;
-    width: 420px;
-}
 
 #venue-select {
     width: 100%;
@@ -35,12 +31,11 @@
 
 /* Booking Details */
 .booking-details-section {
-    margin-left: 20px;
-     /* Space between calendar and booking details */
+    margin-left: 0px;
     border: 10px solid #ccc;
     padding: 20px;
     border-radius: 4px;
-    width: 500px;
+    width: 550px;
     background-color: rgb(219, 217, 217);
     min-height: 10px; /* Set an initial shorter height */
     max-height: 500px; /* Optional: Add max-height to limit growth if needed */
@@ -58,13 +53,14 @@
 
 .booking-detail {
     display: flex;
-    gap: 10px;
+    gap: 20px;
     color: #333;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .booking-item span {
     font-weight: 600;
+    gap: 20px;
 }
 
 .remove-booking {
@@ -72,6 +68,7 @@
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
+    margin-left: 5px;
 }
 
 .remove-booking:hover {
@@ -88,42 +85,113 @@
 }
 
 /* Continue Button */
-#button-container {
+/* Adjust button styles for better UX */
+#continue-button {
     margin-top: 20px;
-    align-items: left;
+    padding: 10px 20px;
+    font-size: 16px;
     cursor: pointer;
+    background-color: #2c2c2c;
+    color: white;
+    padding: 8px;
     font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
 }
 
-#button-container:disabled {
+#continue-button:disabled {
     background-color: #ccc;
     cursor: not-allowed;
 }
 
-.payment-section {
-    margin-top: 20px;
-    border-top: 1px solid #ddd;
-    padding-top: 20px;
-    font-size: 16px;
-    color: #333;
+/* Style for the payment modal */
+#payment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
 }
 
-.payment-details {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+#payment-content {
+    background-color: #d6d6d6;
+    padding: 30px;
+    border-radius: 4px;
+    width: 500px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
-.total, .amount-due-now, .amount-pay {
+/* Style for payment rows */
+.payment-row {
     display: flex;
     justify-content: space-between;
-    font-size: 18px;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #bbb;
 }
 
-.amount-input {
+.payment-label {
+    font-weight: bold;
+    text-align: left;
+    flex: 1;
+}
+
+.payment-value {
+    text-align: right;
+    min-width: 100px;
+}
+
+
+#amount-pay-input {
     padding: 8px;
     width: 100px;
-    font-size: 16px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    text-align: right;
+    font-size: 16px; /* Increased text size */
+}
+
+/* Error message styling */
+.error-message {
+    color: red;
+    font-size: 14px;
+    text-align: right;
+    margin-top: 5px;
+    visibility: hidden;
+}
+
+.error-message.show {
+    visibility: visible;
+}
+
+/* Center the pay now button */
+.button-container {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#pay-now-button {
+    padding: 10px;
+    background-color: #212121;
+    color: rgb(227, 227, 227);
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+#pay-now-button:hover {
+    background-color: #696a69;
+    color: white;
 }
 
 .note-text {
