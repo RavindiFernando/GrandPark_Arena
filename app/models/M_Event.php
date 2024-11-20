@@ -77,7 +77,7 @@ class M_Event
     
     }
 
-    public function deleteEventById($eventId) {
+    public function deleteEventById2($eventId) {
         $query = "DELETE FROM `event` WHERE eventId = :eventId";
         $this->db->query($query);
         $this->db->bind(':eventId', $eventId);

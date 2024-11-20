@@ -2,9 +2,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../../../public/css/general-player/events/page5/page5.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page5/page5.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <title>Document</title>
 </head>
 <body>
@@ -54,8 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 </div>
 
-<script src="../../../../public/js/general-player/events/page5/page5.js"></script>
-<script type="module" src="../../../../public/js/components/buttons.js"></script>
+<script src="/GPA-FrontEnd/public/js/general-player/events/page5/page5.js"></script>
+<script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
 
 </body>
 </html>
