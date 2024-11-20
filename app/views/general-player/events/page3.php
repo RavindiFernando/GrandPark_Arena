@@ -248,7 +248,7 @@
         </tbody>
       </table>
     </div>
-    <p>Are you sure you want to decline<span id="event-id"></span>?</p>
+    <p>Are you sure you want to decline <span id="event-id"></span>?</p>
     
     <div class="button-container" id="clicking2">
                 <div class="button-data" data-text="Cancel Request" data-variant="alt"  > </div>
@@ -289,7 +289,9 @@
 
         <div class="cancelButtons">
             <button class="backButton" onclick="hideModal()">Back</button>
-            <button class="confirmCancelButton">Cancel</button>
+            
+            <button class="confirmCancelButton" id="12345">Cancel</button>
+        
         </div>
     </div>
 </div>

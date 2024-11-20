@@ -191,7 +191,7 @@ $data = [
         $data = ['bookings' => $allBookings];
         $this->view('manager/events/page1', $data);
     }
-
+/*
     public function deleteEvent($eventId) {
         // Check if eventId is set in the POST request
         if ($eventId) {
@@ -208,7 +208,7 @@ $data = [
             // Handle the error if eventId is not set
             echo "Error: eventId is missing cannot delete.";
         }
-    }
+    }*/
 
     //if manager declene the event in the manager page1.php then declene thing handly by this also handle the cancel butoon the popup message      
     public function handleEventAction() {
@@ -234,7 +234,36 @@ $data = [
         }
 
     }
-
+    public function deleteEvent2() {
+        // Check if the request method is POST
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Parse the JSON body
+            $data = json_decode(file_get_contents("php://input"));
+    
+            // Validate eventId
+            if (isset($data->eventId) && is_numeric($data->eventId)) {
+                $eventId = $data->eventId;
+    
+                // Call the model to delete the event
+                $result = $this->model('EventModel')->deleteEventById2($eventId);
+    
+                if ($result) {
+                    echo json_encode(['success' => true]);
+                    return;
+                } else {
+                    echo json_encode(['success' => false, 'message' => 'Failed to delete the event from the database.']);
+                    return;
+                }
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Invalid event ID.']);
+                return;
+            }
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
+            return;
+        }
+    }
+    
     
 
 
