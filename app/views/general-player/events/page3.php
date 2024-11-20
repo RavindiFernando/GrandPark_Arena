@@ -268,7 +268,7 @@
 
 
 <!--3rd popup message-->
-
+<!--
 <div class="cancelationModal"  >
     <div class="cancelationContainer">
         <h2 class="cancelTitle">Confirm Cancellation!</h2>
@@ -296,7 +296,7 @@
     </div>
 </div>
 
-   
+    --> 
 
 
 

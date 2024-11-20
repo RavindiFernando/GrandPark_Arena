@@ -178,15 +178,13 @@ document.addEventListener("DOMContentLoaded", function() {
             updatePaymentButtons();
         });
     
-
         function showPopup1(event, eventId) {
-            // Display the popup
             console.log("eventId is:", eventId);
-            hideModal();
-            const popup = document.getElementById("popupOverlay");
-            popup.style.display = "flex"; 
         
-            const row = event.target.closest('.table-row2'); 
+            const popup = document.getElementById("popupOverlay");
+            popup.style.display = "flex";
+        
+            const row = event.target.closest('.table-row2');
         
             if (row) {
                 const date = row.querySelector('.head1.date').textContent;
@@ -198,51 +196,51 @@ document.addEventListener("DOMContentLoaded", function() {
                 const paymentStatus = row.querySelector('.payment').textContent.trim();
         
                 const popupContainer = popup.querySelector('.popup-container');
-                const locationElement = popupContainer.querySelector('.location');
-                const priceElement = popupContainer.querySelector('.price');
-                const typeElement = popupContainer.querySelector('.typing');
-                const dateElement = popupContainer.querySelector('.dating');
-                const timeElement = popupContainer.querySelector('.timing');
-                const statusElement = popupContainer.querySelector('.staying');
+                popupContainer.querySelector('.location').textContent = venue;
+                popupContainer.querySelector('.price').textContent = price;
+                popupContainer.querySelector('.typing').textContent = type1;
+                popupContainer.querySelector('.dating').textContent = date;
+                popupContainer.querySelector('.timing').textContent = time1;
+                popupContainer.querySelector('.staying').textContent = status1;
         
-                if (locationElement && priceElement && typeElement && dateElement && timeElement && statusElement) {
-                    locationElement.textContent = venue;
-                    priceElement.textContent = price;
-                    typeElement.textContent = type1;
-                    dateElement.textContent = date;
-                    timeElement.textContent = time1;
-                    statusElement.textContent = status1;
+                const cancelButton = document.getElementById("clicking2");
+                cancelButton.replaceWith(cancelButton.cloneNode(true)); // Clear existing event listeners
+                const newCancelButton = document.getElementById("clicking2");
         
-                    const sessionDetails = {
-                        date: date,
-                        time: time1,
-                        type: type1,
-                        venue: venue,
-                        status: status1,
-                        paymentStatus: paymentStatus, 
-                    };
+                // Add a click event listener to delete the row
+                newCancelButton.addEventListener("click", function () {
+                    // Remove the row from the DOM
+                    row.remove();
         
-                    console.log("eventId is2:", eventId);
+                    // Hide the popup
+                    popup.style.display = "none";
         
-                    const request = document.getElementById("clicking2");
-                    // Remove any existing event listeners to prevent duplicate handlers
-                    request.replaceWith(request.cloneNode(true));
-                    const newRequest = document.getElementById("clicking2");
-        
-                    newRequest.addEventListener("click", function(event) {
-                        console.log("eventId is3:", eventId);
-                        event.preventDefault();
-                        showModal(eventId); // Pass the eventId to the showModal function
-                    });
-        
-                    localStorage.setItem('sessionData', encodeURIComponent(JSON.stringify(sessionDetails)));
-                } else {
-                    console.error("Popup elements not found.");
-                }
+                    // Optional: Make an AJAX call to delete the event from the database
+                    deleteBookingFromDatabase(eventId);
+                });
             } else {
                 console.error("Row not found.");
             }
         }
+        
+        // Function to send AJAX request to the server to delete booking
+        function deleteBookingFromDatabase(eventId) {
+            fetch('http://localhost/GPA-FrontEnd/EventController/deleteEvent2', {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ eventId: eventId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log("Booking deleted successfully.");
+                } else {
+                    console.error("Failed to delete booking.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+        
         
         
         // Event listener to open popup
@@ -313,7 +311,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
         
         // To show the modal
-        function showModal(eventId) {
+        /*function showModal(eventId) {
             const modal = document.querySelector('.cancelationModal');
             modal.style.display = 'flex'; // Show the modal
         
@@ -336,9 +334,9 @@ document.addEventListener("DOMContentLoaded", function() {
             } else {
                 console.error("Cancel button not found in the modal.");
             }
-        }
+        }*/
         
-
+/*
         function deleteEvent(eventId) {
             console.log("Deleting event with ID:", eventId);
         
@@ -364,7 +362,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 });
         }
         
-        
+   */     
         
 
 

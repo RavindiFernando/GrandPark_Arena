@@ -234,6 +234,7 @@ $data = [
         }
 
     }
+    
     public function deleteEvent2() {
         // Check if the request method is POST
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -245,7 +246,7 @@ $data = [
                 $eventId = $data->eventId;
     
                 // Call the model to delete the event
-                $result = $this->model('EventModel')->deleteEventById2($eventId);
+                $result = $this->eventModel->deleteEventById2($eventId);
     
                 if ($result) {
                     echo json_encode(['success' => true]);
