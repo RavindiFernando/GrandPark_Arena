@@ -5,21 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking History</title>
-    <link rel="stylesheet" href="../../../../public/css/general-player/sessions/bookingHistory.css">
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/bookingHistory.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 
 <body>
-    <?php include '../../components/navbar.php'; ?>     
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player'); 
+        localStorage.setItem('userRole', 'player');
     </script>
 
     <div class="booking-container">
         <div class="tab-header">
+            <button class="tab-button" id="pending-button">Requests</button>
             <button class="tab-button active" id="upcoming-button">Upcoming</button>
             <button class="tab-button" id="completed-button">Completed</button>
         </div>
@@ -38,20 +39,95 @@
                 </select>
             </div>
             <button class="clear-all">Clear All</button>
-            </div>
+        </div>
         
-        <div class="booking-table" id="upcoming-section">
+        <div class="booking-table" id="pending-section">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Coach</div>
-                <div class="table-cell head">Status</div>
                 <div class="table-cell head">Payment</div>
                 <div class="table-cell head"></div>
             </div>
+            <?php if (!empty($data['pendingSessions'])): ?>
+                <?php foreach ($data['pendingSessions'] as $session): ?>
+                    <div class="table-row">
+                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
+                        <div class="table-cell time">
+                            <?php
+                                $startTime = new DateTime($session->startTime);
+                                $endTime = clone $startTime;
+                                $endTime->modify('+1 hour');
+                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                            ?>
+                        </div> 
+                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>                       
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
+                        <div class="table-cell">
+                            <button id="cancel-pending-button" data-id="<?= $session->privateSessionId ?>">Cancel</button>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="table-row">
+                    <div class="table-cell" colspan="5">No pending sessions found</div>
+                </div>
+            <?php endif; ?>
         </div>
+
+        <div class="booking-table" id="upcoming-section" style="display:none">
+            <div class="table-row">
+                <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
+                <div class="table-cell head">Type</div>
+                <div class="table-cell head">Venue</div>
+                <div class="table-cell head">Coach</div>
+                <div class="table-cell head">Payment</div>
+                <div class="table-cell head"></div>
+            </div>
+            <?php if (!empty($data['upcomingSessions'])): ?>
+                <?php foreach ($data['upcomingSessions'] as $session): ?>
+                    <div class="table-row">
+                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
+                        <div class="table-cell time">
+                            <?php
+                                $startTime = new DateTime($session->startTime);
+                                $endTime = clone $startTime;
+                                $endTime->modify('+1 hour');
+                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                            ?>
+                        </div>               
+                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>                       
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
+
+                        <div class="table-cell payment">
+                            <?php
+                                if ($session->amountPaid == 0) {
+                                    echo 'To be paid';
+                                } elseif ($session->amountPaid < $session->totalAmount) {
+                                    echo 'Partially paid';
+                                } else {
+                                    echo 'Paid';
+                                }
+                            ?>
+                        </div>
+                        <div class="table-cell">
+                            <button id="cancel-upcoming-button">cancel</>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="table-row">
+                    <div class="table-cell" colspan="5">No upcoming sessions found</div>
+                </div>
+            <?php endif; ?>
+        </div>
+
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
@@ -59,107 +135,155 @@
                 <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Coach</div>
-                <div class="table-cell head">Status</div>
                 <div class="table-cell head">Payment</div>
             </div>
+        <?php if (!empty($data['completedSessions'])): ?>
+                <?php foreach ($data['completedSessions'] as $session): ?>
+                    <div class="table-row">
+                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
+                        <div class="table-cell time">
+                            <?php
+                                $startTime = new DateTime($session->startTime);
+                                $endTime = clone $startTime;
+                                $endTime->modify('+1 hour');
+                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                            ?>
+                        </div>
+                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>                       
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="table-row">
+                    <div class="table-cell" colspan="5">No completed sessions found</div>
+                </div>
+            <?php endif; ?>
         </div>
-    </div>
-    <script type="module" src="../../../../public/js/components/buttons.js"></script>
+
+        <div id="cancelModal" style="display: none;" >
+            <div id="cancel-content">
+                <p>Are you sure you want to cancel the following session request?</p>
+                <div id="cancel-booking-details" class="booking-details"></div> <!-- Add this container -->
+                    <div class="buttons">
+                        <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+                        <button id="confirmNo" class="confirm-button no-button">No</button>
+                    </div>
+            </div>
+        </div>        
+        <!-- General Popup Modal -->
+        <div id="messageModal" class="popup" style="display: none;">
+            <div id="content">
+                <p>Request cancelled!</p>
+                <p>Your request for private coaching session has been cancelled successfully.</p>
+                    <button class="cancelOkButton">OK</button>
+            </div>
+        </div>
+
+    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const upcomingSection = document.getElementById('upcoming-section');
-            const completedSection = document.getElementById('completed-section');
-            const upcomingButton = document.getElementById('upcoming-button');
-            const completedButton = document.getElementById('completed-button');
+        const pendingSection = document.getElementById('pending-section');
+        const upcomingSection = document.getElementById('upcoming-section');
+        const completedSection = document.getElementById('completed-section');
+        const pendingButton = document.getElementById('pending-button');
+        const upcomingButton = document.getElementById('upcoming-button');
+        const completedButton = document.getElementById('completed-button');
 
-            // Function to fetch data from the JSON file
-            function fetchBookingData() {
-                fetch('bookingHistory.json') // Adjust this path if needed
-                    .then(response => response.json())
-                    .then(data => {
-                        updateTable('upcoming', data.upcoming, upcomingSection);
-                        updateTable('completed', data.completed, completedSection);
-                    })
-                    .catch(error => console.error('Error fetching data:', error));
+        
+
+        // Function to update the table
+        function updateTable(type, bookings, section) {
+            section.innerHTML = ''; 
+            let actions = '';
+            if (type === 'pending') {
+                actions = `
+                    <div class="table-cell">
+                        <button class="cancel-button">Cancel</button>
+                    </div>`;
+            } else if (type === 'upcoming') {
+                actions = `
+                    <div class="table-cell">
+                        <button class="pay-button">Pay</button>
+                        <button class="cancel-button">Cancel</button>
+                    </div>`;
             }
 
-            // Function to update the table
-            function updateTable(type, bookings, section) {
-                // Clear existing rows (but keep the header)
-                if (type === 'upcoming') {
-                    section.innerHTML = `
-                        <div class="table-row">
-                            <div class="table-cell head">Date</div>
-                            <div class="table-cell head">Time</div>
-                            <div class="table-cell head">Type</div>
-                            <div class="table-cell head">Venue</div>
-                            <div class="table-cell head">Coach</div>
-                            <div class="table-cell head">Status</div>
-                            <div class="table-cell head">Payment</div>
-                            <div class="table-cell head"></div>
-                        </div>
-                    `;
-                } else {
-                    section.innerHTML = `
-                        <div class="table-row">
-                            <div class="table-cell head">Date</div>
-                            <div class="table-cell head">Time</div>
-                            <div class="table-cell head">Type</div>
-                            <div class="table-cell head">Venue</div>
-                            <div class="table-cell head">Coach</div>
-                            <div class="table-cell head">Status</div>
-                            <div class="table-cell head">Payment</div>
-                        </div>
-                    `;
-                }
+            section.innerHTML = `
+                <div class="table-row">
+                    <div class="table-cell head">Date</div>
+                    <div class="table-cell head">Time</div>
+                    <div class="table-cell head">Type</div>
+                    <div class="table-cell head">Venue</div>
+                    <div class="table-cell head">Coach</div>
+                    <div class="table-cell head">Status</div>
+                    <div class="table-cell head">Payment</div>
+                    ${type === 'completed' ? '' : '<div class="table-cell head"></div>'}
+                </div>
+            `;
 
-                // Add rows dynamically from the data
-                bookings.forEach(booking => {
-                    const actions = type === 'upcoming' ? `
-                        <div class="table-cell">
-                            <button class="pay-button">Pay</button>
-                            <button class="cancel-button">Cancel</button>
-                        </div>
-                    ` : '';
-
-                    const row = `
-                        <div class="table-row">
-                            <div class="table-cell date">${booking.date}</div>
-                            <div class="table-cell head">${booking.time}</div>
-                            <div class="table-cell type">${booking.type}</div>
-                            <div class="table-cell venue">${booking.venue}</div>
-                            <div class="table-cell coach">${booking.coach}</div>
-                            <div class="table-cell status">${booking.status || ''}</div>
-                            <div class="table-cell payment">${booking.payment}</div>
-                            ${actions}
-                        </div>
-                    `;
-                    section.innerHTML += row;
-                });
-            }
-
-            // Event listeners for the tabs
-            upcomingButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'block';
-                completedSection.style.display = 'none';
-                upcomingButton.classList.add('active');
-                completedButton.classList.remove('active');
+            bookings.forEach(booking => {
+                const row = `
+                    <div class="table-row">
+                        <div class="table-cell date">${booking.date}</div>
+                        <div class="table-cell head">${booking.time}</div>
+                        <div class="table-cell type">${booking.type}</div>
+                        <div class="table-cell venue">${booking.venue}</div>
+                        <div class="table-cell coach">${booking.coach}</div>
+                        <div class="table-cell status">${booking.status || ''}</div>
+                        <div class="table-cell payment">${booking.payment || ''}</div>
+                        ${type === 'completed' ? '' : actions}
+                    </div>`;
+                section.innerHTML += row;
             });
+        }
 
-            completedButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'none';
-                completedSection.style.display = 'block';
-                completedButton.classList.add('active');
-                upcomingButton.classList.remove('active');
-            });
+        // Show the Pending section by default
+        pendingSection.style.display = 'block';
+        upcomingSection.style.display = 'none';
+        completedSection.style.display = 'none';
 
-            // Fetch data on load
-            fetchBookingData();
+        // Set the Pending button as active by default
+        pendingButton.classList.add('active');
+        upcomingButton.classList.remove('active');
+        completedButton.classList.remove('active');
+
+        // Event listeners for the tabs
+        pendingButton.addEventListener('click', () => {
+            pendingSection.style.display = 'block';
+            upcomingSection.style.display = 'none';
+            completedSection.style.display = 'none';
+            pendingButton.classList.add('active');
+            upcomingButton.classList.remove('active');
+            completedButton.classList.remove('active');
         });
-    </script>
-    <script src="../../../../public/js/components/navbar.js"></script>
 
+        upcomingButton.addEventListener('click', () => {
+            pendingSection.style.display = 'none';
+            upcomingSection.style.display = 'block';
+            completedSection.style.display = 'none';
+            pendingButton.classList.remove('active');
+            upcomingButton.classList.add('active');
+            completedButton.classList.remove('active');
+        });
+
+        completedButton.addEventListener('click', () => {
+            pendingSection.style.display = 'none';
+            upcomingSection.style.display = 'none';
+            completedSection.style.display = 'block';
+            pendingButton.classList.remove('active');
+            completedButton.classList.add('active');
+            upcomingButton.classList.remove('active');
+        });
+
+
+    });
+
+    </script>
+    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/sessions/bookingHistory.js"></script>
 </body>
 
 </html>

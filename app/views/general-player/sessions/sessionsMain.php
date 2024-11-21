@@ -5,28 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sessions- Main</title>
-    <link rel="stylesheet" href="../../../../public/css/general-player/sessions/sessionsMain.css">
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css">
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/sessionsMain.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
-    <link rel="stylesheet" href="../../../../public/css/components/homecard.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/homecard.css">
 
 </head>
 
 <body>
-    <?php include '../../components/navbar.php'; ?>     
+<?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player'); 
+        localStorage.setItem('userRole', 'player');
     </script>
     <div id="banner-section"></div>
-    <script src="../../../../public/js/components/banner.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
         const sessionBannerItems = [
-            { text: "Discover the finest cricket training facilities at GPA!", src: "../../../../public/images/sessions1.jpeg", type: "image" },
-            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "../../../../public/images/sessions1.jpeg", type: "image" },
-            { text: "Experience world-class training", src: "../../../../public/images/sessions1.jpeg", type: "image" }
+            { text: "Discover the finest cricket training facilities at GPA!", src: "/GPA-FrontEnd/public/images/sessions1.jpeg", type: "image" },
+            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "/GPA-FrontEnd/public/images/sessions1.jpeg", type: "image" },
+            { text: "Experience world-class training", src: "/GPA-FrontEnd/public/images/sessions1.jpeg", type: "image" }
         ];
 
         const bannerElement = createBanner(sessionBannerItems, false);
@@ -35,7 +35,7 @@
     
     <section class="quote">
         <div class="quote-image-wrapper">
-            <img src="../../../../public/images/quote.webp" alt="Cricketer">
+            <img src="/GPA-FrontEnd/public/images/quote.webp" alt="Cricketer">
         </div>
         <div class="quote-text">
             <p>"PRACTICE DOESN'T MAKE PERFECT</p>
@@ -46,7 +46,7 @@
 
     <div class="promo-container promo-container-grey">
         <div class="image-container">
-            <img id="promo-image-black" src="../../../../public/images/privateCoaching.jpg" alt="Private Coaching">
+            <img id="promo-image-black" src="/GPA-FrontEnd/public/images/privateCoaching.jpg" alt="Private Coaching">
         </div>
         <div class="text-container">
             <h2>Private Coaching</h2>
@@ -60,7 +60,7 @@
 
     <div class="promo-container promo-container-black">
         <div class="image-container">
-            <img id="promo-image-grey" src="../../../../public/images/netBooking.jpg" alt="Net Booking">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/netBooking.jpg" alt="Net Booking">
         </div>
         <div class="text-container">
             <h2>Net Booking</h2>
@@ -80,9 +80,9 @@
         </div>
     </section>
 
-    <script type="module" src="../../../../public/js/components/buttons.js"></script>
-    <script src="../../../../public/js/components/homecard.js"></script>
-    <script src="../../../../public/js/components/navbar.js"></script>
+    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
 </body>
 
 </html>

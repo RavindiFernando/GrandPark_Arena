@@ -120,3 +120,14 @@
 
     
 }
+        public function netBookingConfirmation() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/sessions/netBookingConfirmation.php';
+        }
+
+        public function sessionsMain() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/sessions/sessionsMain.php';
+        }
+    }
+
