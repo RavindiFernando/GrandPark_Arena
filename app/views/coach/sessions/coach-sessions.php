@@ -44,7 +44,7 @@
         </div>
             <button class="clear-all">Clear All</button>
         </div>
-        <!-- Pending Tab -->
+
         <div class="booking-table" id="pending-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
@@ -64,7 +64,8 @@
                                 $endTime->modify('+1 hour');
                                 echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
                             ?>
-                        </div>                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        </div>                        
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
                         <div class="table-cell">
                             <div class="button-container">

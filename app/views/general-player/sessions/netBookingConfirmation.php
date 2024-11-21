@@ -4,17 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Net Booking Confirmation</title>
-    <link rel="stylesheet" href="../../../../public/css/general-player/sessions/netBookingConfirmation.css">
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css">
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/netBookingConfirmation.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-    <?php include '../../components/navbar.php'; ?>  
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
         localStorage.setItem('userRole', 'general-player'); 
     </script>
+
     
     <div class="confirmation-container">
         <div class="confirmation-header">
