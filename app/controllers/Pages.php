@@ -25,6 +25,8 @@
             require_once APPROOT . '/views/general-player/sessions/netBooking.php';
         }
 
+        
+
     // In PagesController.php or a relevant controller
     public function academystore()
     {

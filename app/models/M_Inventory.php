@@ -1,4 +1,5 @@
-<?php class M_Inventory
+<?php
+class M_Inventory
 {
     private $db;
 
@@ -15,7 +16,7 @@
     }
 
     // Add new item to the inventory
-    public function addItem($name, $price, $quantity, $image)
+    public function addItem($name, $price, $quantity, $category, $image)
     {
         if ($price < 0) {
             throw new Exception("Price cannot be negative!");
@@ -26,13 +27,15 @@
         }
 
         // Ensure $price is a decimal, $quantity is an integer, and $name is a string
-        $query = "INSERT INTO inventory (name, price, quantity, image) VALUES (:name, :price, :quantity, :image)";
+        $query = "INSERT INTO inventory (name, price, quantity,  category,image) VALUES (:name, :price, :quantity,  :category,:image)";
         $this->db->query($query);
 
         // Bind the parameters to the query
         $this->db->bind(':name', $name);
         $this->db->bind(':price', $price);
         $this->db->bind(':quantity', $quantity);
+        
+        $this->db->bind(':category', $category);  // Bind category to the query
         $this->db->bind(':image', $image);
 
         // Execute the query
@@ -51,12 +54,13 @@
         $image = !empty($data['image']) ? $data['image'] : $existingItem->image;
 
         // Update the item in the database
-        $this->db->query('UPDATE inventory SET name = :name, price = :price, quantity = :quantity, image = :image WHERE id = :id');
+        $this->db->query('UPDATE inventory SET name = :name, price = :price, quantity = :quantity, image = :image, category = :category WHERE id = :id');
         $this->db->bind(':id', $data['id']);
         $this->db->bind(':name', $data['name']);
         $this->db->bind(':price', $data['price']);
         $this->db->bind(':quantity', $data['quantity']);
         $this->db->bind(':image', $image);
+        $this->db->bind(':category', $data['category']);  // Bind category to the update query
 
         return $this->db->execute();
     }
@@ -91,4 +95,6 @@
         $this->db->bind(':id', $id);
         return $this->db->single();
     }
+
+    
 }

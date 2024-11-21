@@ -178,3 +178,84 @@ main {
     color: #000;
     margin-top: 0;
 }
+
+
+
+/* Flexbox for Horizontal Item Display */
+
+
+/* Product Grid */
+.product-grid {
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-item {
+    background: #fff;
+    color: #000;
+    border-radius: 8px;
+    padding: 10px;
+    width: 180px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+
+/* Category Group */
+.category-group {
+    width: 100%;
+}
+
+.category-name {
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 5px;
+    color: #fff;
+    display: flex;
+    flex-direction: row;
+}
+
+.category-items {
+    display: flex;
+    flex-direction: row;
+    gap: 20px; /* Space between items */
+    flex-wrap: wrap; /* Wrap items to next line if they exceed container width */
+    
+   
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

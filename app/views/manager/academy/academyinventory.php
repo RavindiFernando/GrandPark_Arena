@@ -24,29 +24,39 @@
 </header>
 
 <main>
-<div class="product-grid" id="product-grid">
-<div class="product-grid" id="product-grid">
-        <?php if (!empty($data['items'])): ?>
-            <?php foreach ($data['items'] as $item): ?>
-                <div class="product-item" data-id="<?php echo $item->id; ?>" data-name="<?php echo $item->name; ?>">
-                    <img src="<?php echo htmlspecialchars($item->image); ?>" alt="<?php echo htmlspecialchars($item->name); ?>" class="product-image">
-                    <h2><?php echo htmlspecialchars($item->name); ?></h2>
-                    <p>Rs. <?php echo htmlspecialchars($item->price); ?></p>
-                    <p>Quantity: <?php echo htmlspecialchars($item->quantity); ?></p>
-                    <div class="product-actions">
-                        <i class="fa fa-pencil-square-o update-icon" aria-hidden="true"></i>
-                        <i class="fa fa-trash-o delete-icon" aria-hidden="true"></i>
+        <div class="product-grid" id="product-grid">
+            <?php 
+            if (!empty($data['items'])): 
+                $categories = [];
+                foreach ($data['items'] as $item) {
+                    $categories[$item->category][] = $item;
+                }
+                foreach ($categories as $categoryName => $items): ?>
+                    <div class="category-group">
+                        <h2 class="category-name"><?php echo htmlspecialchars(ucfirst($categoryName)); ?></h2>
+                        <div class="category-items">
+                            <?php foreach ($items as $item): ?>
+                                <div class="product-item" data-id="<?php echo $item->id; ?>" data-name="<?php echo $item->name; ?>">
+                                    <img src="<?php echo htmlspecialchars($item->image); ?>" alt="<?php echo htmlspecialchars($item->name); ?>" class="product-image">
+                                    <h2><?php echo htmlspecialchars($item->name); ?></h2>
+                                    <p>Rs. <?php echo htmlspecialchars($item->price); ?></p>
+                                    <p>Quantity: <?php echo htmlspecialchars($item->quantity); ?></p>
+                                    <div class="product-actions">
+                                        <i class="fa fa-pencil-square-o update-icon" aria-hidden="true"></i>
+                                        <i class="fa fa-trash-o delete-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
-                </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No items found in the inventory.</p>
-        <?php endif; ?>
-    </div>
-</div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>No items found in the inventory.</p>
+            <?php endif; ?>
+        </div>
+    </main>
 
-</main>
-
+<!-- Add Item Form (Popup Modal) -->
 <!-- Add Item Form (Popup Modal) -->
 <div id="add-item-form-container" class="modal" style="display: none;">
     <div class="modal-content">
@@ -55,16 +65,31 @@
             <h3>Add New Item</h3>
             <label for="item-name">Name:</label>
             <input type="text" id="item-name" name="name" required>
+
             <label for="item-price">Price (Rs.):</label>
             <input type="number" id="item-price" name="price" required>
+
             <label for="item-quantity">Quantity:</label>
             <input type="number" id="item-quantity" name="quantity" required>
+
+            <!-- Category Input -->
+            <label for="item-category">Category:</label>
+            <select id="item-category" name="category" required>
+                <option value="shoes">Shoes</option>
+                <option value="suit">Suit</option>
+                <option value="equipment">Equipment</option>
+                <option value="other">Other</option> <!-- Option to add custom category -->
+            </select>
+            <input type="text" id="custom-category" name="custom-category" placeholder="Enter custom category" style="display: none;"> <!-- For custom category -->
+<br>
             <label for="item-image">Image:</label>
             <input type="file" id="item-image" name="image" required>
             <button type="submit">Add Item</button>
         </form>
     </div>
 </div>
+
+
 
 <!-- Update Item Form (Popup Modal) -->
 <div id="update-item-form-container" class="modal" style="display: none;">
@@ -73,12 +98,26 @@
         <form id="update-item-form" enctype="multipart/form-data">
             <h3>Update Item</h3>
             <input type="hidden" id="update-item-id" name="id">
+
             <label for="update-item-name">Name:</label>
             <input type="text" id="update-item-name" name="name" required>
+
             <label for="update-item-price">Price (Rs.):</label>
             <input type="number" id="update-item-price" name="price" required>
+
             <label for="update-item-quantity">Quantity:</label>
             <input type="number" id="update-item-quantity" name="quantity" required>
+
+            <!-- Category Input -->
+            <label for="update-item-category">Category:</label>
+            <select id="update-item-category" name="category" required>
+                <option value="shoes">Shoes</option>
+                <option value="suit">Suit</option>
+                <option value="equipment">Equipment</option>
+                <option value="other">Other</option> <!-- Option to add custom category -->
+            </select>
+            <input type="text" id="update-custom-category" name="custom-category" placeholder="Enter custom category" style="display: none;"> <!-- For custom category -->
+
             <label for="update-item-image">Image:</label>
             <input type="file" id="update-item-image" name="image">
             <img id="update-item-existing-image" src="" alt="Current Image" style="display: none;">
@@ -87,7 +126,8 @@
     </div>
 </div>
 
-<script src="/GPA-FrontEnd/public/js/manager/academy/academystore.js"></script>
+
+<script src="/GPA-FrontEnd/public/js/manager/academy/academyinventory.js"></script>
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -109,32 +149,7 @@
         });
     });
 
-    // Function to show the Add Item form as a popup modal
-    function showAddItemForm() {
-        const formContainer = document.getElementById('add-item-form-container');
-        formContainer.style.display = 'block'; // Display the modal
-    }
-
-    // Function to hide the Add Item form
-    function hideAddItemForm() {
-        const formContainer = document.getElementById('add-item-form-container');
-        formContainer.style.display = 'none'; // Hide the modal
-        document.getElementById('add-item-form').reset(); // Reset the form
-    }
-
-    // Function to show the Update Item form as a popup modal
-    function showUpdateItemForm() {
-        const formContainer = document.getElementById('update-item-form-container');
-        formContainer.style.display = 'block'; // Display the modal
-    }
-
-    // Function to hide the Update Item form
-    function hideUpdateItemForm() {
-        const formContainer = document.getElementById('update-item-form-container');
-        formContainer.style.display = 'none'; // Hide the modal
-        document.getElementById('update-item-form').reset(); // Reset the form
-        document.getElementById('update-item-existing-image').style.display = 'none'; // Hide image preview
-    }
+    
 </script>
 
 </body>
