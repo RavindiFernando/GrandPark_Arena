@@ -17,7 +17,45 @@
 <script>
         localStorage.setItem('userRole', 'manager'); 
     </script>
-    
+   <style>
+        .table-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 2px solid #555;
+    background-color: black;
+    color: white;
+    height: 8vh;
+    border-radius: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+    .wspan1{
+        padding-right: 0%;
+    }
+    .wspan2{
+        padding-right: 0%;
+    }
+    .span3{
+        padding-right: 6%;
+    }
+    .span02{
+        padding-left: 10px;
+    }
+
+    .span03{
+        padding-left: 1px;
+    }
+    .span04{
+        padding-left: -10%;
+    }
+    .span06{
+        padding-left: 1%;
+    }
+
+
+   </style> 
 
 
     <div class="navbar">
@@ -36,14 +74,16 @@
                 <div class="booking-table">
                     <div class="table-header">
                     
-                        <span class="wspan01">Event ID</span>
+                        <span class="wspan01">ID</span>
                         
-                        <span class="wspan01">Name</span>
-                        <span class="wspan01">Event Type</span>
+                        <span class="wspan02">Name</span>
+                        <span class="span01">Email</span>
+                        
+                        <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
                         <span class="span3">Action</span>
-                        <span class="wspan3">Amount</span>
+                        <!--<span class="wspan3">Amount</span>-->
                     </div>
                     <!--
                     <div class="table-row">
@@ -78,6 +118,7 @@
             <div class="table-row">
                 <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k4"><?php echo htmlspecialchars($booking->email); ?></span>
                 
                 <span class="k4"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k5"><?php echo htmlspecialchars($booking->date); ?></span>
@@ -89,13 +130,13 @@
                     <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> <!--  -->
                 </div>
 
-                <div class="input-group">
+                <!--<div class="input-group">
                     <input type="number" class="amount-input" id="input1" required>
                     <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
-                </div>
+                </div>-->
                 <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
-                <div class="output1"></div>
-                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>
+               <!-- <div class="output1"></div>
+                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
             </div>
         <?php endif; ?>
     <?php endforeach; ?>
@@ -113,14 +154,15 @@
             <!-- Previous Bookings content -->
             <div class="booking-table">
                 <div class="table-header1">
-                    <span class="span01">Id</span>
-                    <span class="span01">Name</span>
-                    <span class="span01">Contact</span>
-                    <span class="span01">Email</span>
-                    <span class="span02">Type</span>
-                    <span class="span1">Date</span>
-                    <span class="span2">Time</span>
-                    <span class="span3">Amount Paid</span>
+                    <span class="span001">Id</span>
+                    <span class="span02">Name</span>
+                    <span class="span03">Contact</span>
+                    <span class="span04">Email</span>
+                    <span class="span05">Type</span>
+                    <span class="span06">Date</span>
+                    <span class="span07">Time</span>
+                    <span class="span07">Amount Paid</span>
+                    
                 </div>
                <!-- <div class="table-row1">
                     <span class='k11'>1</span>
