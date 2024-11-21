@@ -89,6 +89,7 @@
             <?php include APPROOT.'/views/components/calendar.php'; ?>
 
         <!-- Booking Details -->
+         
         <div class="booking-details-section" style="visibility: hidden;">
             
         <ul id="booking-details-list" style="display: none;"></ul>
