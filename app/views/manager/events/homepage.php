@@ -16,7 +16,7 @@
     </script>
     <div class="dashboard-container">
         <header class="dashboard-header">
-            <h1>Manager Dashboard</h1>
+            <h1>Events Management</h1>
             <p>Welcome, manage your requests and refunds efficiently.</p>
         </header>
 
