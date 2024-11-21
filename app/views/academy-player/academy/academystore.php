@@ -10,6 +10,7 @@
     
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css"> 
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>
