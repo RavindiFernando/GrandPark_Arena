@@ -115,11 +115,6 @@
 
     }
    
-
-
-
-    
-}
         public function netBookingConfirmation() {
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/netBookingConfirmation.php';
