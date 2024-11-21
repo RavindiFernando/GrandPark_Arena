@@ -21,8 +21,8 @@ body {
     align-items: flex-start;
     min-height: 100vh;
     padding-top: 100px;
-    padding-left: 800px;
-    background-color: #f9f7f7;
+    padding-left: 300px;
+    background-color: #2e2929;
    
 }
 
@@ -30,7 +30,7 @@ body {
     background-color: #646262;
     padding: 30px;
     border-radius: 10px;
-    width: 600px;
+    width: 700px;
     color: #fff;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
     align-items: center;
@@ -107,3 +107,4 @@ body {
     background-color: #e0e0e0;
 }
 }
+

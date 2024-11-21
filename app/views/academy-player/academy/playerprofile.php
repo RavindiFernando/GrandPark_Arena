@@ -5,23 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Player Profile</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/footer.css"> 
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css"> 
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css"> 
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* Styling for the player profile */
-        
-    body {
-    background-image: url(../../../../public/images/academy/image1.png);
-    background-size: cover;
-    background-position: center;
-    font-family: Arial, sans-serif;
+    * {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    
+}
+
+    body {  
+    font-family: 'Poppins', sans-serif;
     background-color: #f5f5f5;
     margin: 0;
     padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+    
 }
 
 .profile-container {
@@ -32,6 +33,8 @@
     display: flex;
     overflow: hidden;
     font-size: 20px;
+    margin-left: 390px;
+    margin-top: 40px;
 }
 
 .profile-left {
@@ -119,11 +122,16 @@
 </head>
  
 <body>
- 
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+    <script>
+        localStorage.setItem('userRole', 'academy-player');
+    </script>
+</div> 
 <div class="profile-container">
     <!-- Left section with player info -->
     <div class="profile-left">
-        <img src="../../../../public/images/academy/pathirana.png" alt="Player Image">
+        <img src="/GPA-FrontEnd/public/images/academy/pathirana.png" alt="Player Image">
         <h2>Matheesha Pathirana</h2>
         <p>22000941 <br> 22 yrs</p>
       

@@ -26,6 +26,33 @@
     
     border-radius: 5px;
 }
+
+.request1{
+
+    background-color: #606060;
+    color: whitesmoke;
+    padding: 8px 5px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    align-items: center;
+
+
+}
+.request1:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.request1:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
 </style>
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -62,6 +89,7 @@
             <?php include APPROOT.'/views/components/calendar.php'; ?>
 
         <!-- Booking Details -->
+         
         <div class="booking-details-section" style="visibility: hidden;">
             
         <ul id="booking-details-list" style="display: none;"></ul>
@@ -157,12 +185,14 @@
                     <input type="email" id="email" placeholder="Email"  name="email" required>
                 </div>
                 <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
-                <div class="button-container">
+                <!--<div class="button-container">
                     
-                    <div class="button-data" data-text="Send Request" data-variant="secondary"></div>
-                    <script  src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-                    <!-- Add more buttons as needed -->
-                </div>
+                    <div class="button-data" data-text="Send Request" data-variant="secondary" type='submit'></div>
+                    
+                   
+                </div>-->
+                <script  src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+                <button type="submit" class="request1">Send Request</button>
             </form>
         </div>
     </div>

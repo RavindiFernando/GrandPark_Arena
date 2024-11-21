@@ -1,4 +1,4 @@
-<?php
+<?php 
 class Inventory extends Controller
 {
     public function __construct()
@@ -8,106 +8,134 @@ class Inventory extends Controller
 
     public function index()
     {
-        // Fetch all inventory items
         $items = $this->inventoryModel->getAllItems();
-
-        // Pass data to the view
         $data = ['items' => $items];
-
-        // Load the view
         $this->view('manager/academy/academyinventory', $data);
     }
 
     public function addItem()
     {
-        // Clear any previous output
-        ob_clean();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Check if all fields are set
+            $name = trim($_POST['name'] ?? '');
+            $price = trim($_POST['price'] ?? '');
+            $quantity = trim($_POST['quantity'] ?? '');
 
-        // Check if the request is a POST request
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Decode the JSON request body
-            $data = json_decode(file_get_contents("php://input"));
+            if (!$name || !$price || !$quantity || !isset($_FILES['image'])) {
+                echo json_encode(['success' => false, 'message' => 'All fields are required.']);
+                exit;
+            }
 
-            // Validate input
-            if (!empty($data->name) && !empty($data->price) && !empty($data->quantity) && !empty($data->image)) {
-                // Prepare item data for insertion
-                $itemData = [
-                    'name' => $data->name,
-                    'price' => $data->price,
-                    'quantity' => $data->quantity,
-                    'image' => $data->image
-                ];
+            // Validate and upload image
+            $image = $_FILES['image'];
+            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/public/uploads/';
+            $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+            $maxFileSize = 5 * 1024 * 1024; // 5MB
 
-                // Add item to the database
-                if ($this->inventoryModel->addItem($itemData)) {
-                    header('Content-Type: application/json');
-                    echo json_encode(['success' => true]);
-                    exit;
+            if (in_array($image['type'], $allowedTypes) && $image['size'] <= $maxFileSize) {
+                $fileExtension = pathinfo($image['name'], PATHINFO_EXTENSION);
+                $newFileName = uniqid('item_', true) . '.' . $fileExtension;
+                $uploadPath = $uploadDir . $newFileName;
+
+                if (move_uploaded_file($image['tmp_name'], $uploadPath)) {
+                    $imageURL = 'uploads/' . $newFileName;
+
+                    // Check for duplicate product name in the database
+                    if ($this->inventoryModel->isDuplicateProduct($name)) {
+                        echo json_encode(['success' => false, 'error' => 'duplicate', 'message' => 'The product name already exists.']);
+                        exit;
+                    }
+
+                    if ($this->inventoryModel->addItem($name, $price, $quantity, $imageURL)) {
+                        echo json_encode(['success' => true]);
+                    } else {
+                        echo json_encode(['success' => false, 'message' => 'Failed to add item to database.']);
+                    }
                 } else {
-                    header('Content-Type: application/json');
-                    echo json_encode(['success' => false, 'message' => 'Database insertion failed']);
-                    exit;
+                    echo json_encode(['success' => false, 'message' => 'Failed to upload image.']);
                 }
             } else {
-                header('Content-Type: application/json');
-                echo json_encode(['success' => false, 'message' => 'Invalid input data']);
-                exit;
+                echo json_encode(['success' => false, 'message' => 'Invalid image file or size exceeds 5MB.']);
             }
         }
     }
-
-    // In Inventory.php (Controller)
 
     public function updateItem()
     {
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Decode the JSON request body
-            $data = json_decode(file_get_contents("php://input"));
-            
-            // Validate input
-            if (!empty($data->id) && !empty($data->name) && !empty($data->price) && !empty($data->quantity) && !empty($data->image)) {
-                // Prepare item data for updating
-                $itemData = [
-                    'id' => $data->id,
-                    'name' => $data->name,
-                    'price' => $data->price,
-                    'quantity' => $data->quantity,
-                    'image' => $data->image
-                ];
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Check if all necessary fields are set
+            if (!isset($_POST['id'], $_POST['name'], $_POST['price'], $_POST['quantity'])) {
+                echo json_encode(['success' => false, 'message' => 'All fields are required.']);
+                exit;
+            }
 
-                // Update the item in the database
-                if ($this->inventoryModel->updateItem($itemData)) {
-                    header('Content-Type: application/json');
-                    echo json_encode(['success' => true]);
-                    exit;  // Make sure to exit after sending response
+            // Get existing item data
+            $itemId = $_POST['id'];
+            $existingItem = $this->inventoryModel->getItemById($itemId);
+
+            if (!$existingItem) {
+                echo json_encode(['success' => false, 'message' => 'Item not found.']);
+                exit;
+            }
+
+            // Prepare update data
+            $itemData = [
+                'id' => $itemId,
+                'name' => trim($_POST['name']),
+                'price' => trim($_POST['price']),
+                'quantity' => trim($_POST['quantity']),
+                'image' => $existingItem->image // Default to the existing image
+            ];
+
+            // Check if a new image is uploaded
+            if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
+                // Validate and upload new image
+                $image = $_FILES['image'];
+                $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/public/uploads/';
+                $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                $maxFileSize = 5 * 1024 * 1024; // 5MB
+
+                if (in_array($image['type'], $allowedTypes) && $image['size'] <= $maxFileSize) {
+                    $fileExtension = pathinfo($image['name'], PATHINFO_EXTENSION);
+                    $newFileName = uniqid('item_', true) . '.' . $fileExtension;
+                    $uploadPath = $uploadDir . $newFileName;
+
+                    if (move_uploaded_file($image['tmp_name'], $uploadPath)) {
+                        // Update image URL in item data
+                        $itemData['image'] = 'uploads/' . $newFileName;
+
+                        // Optionally delete the old image from the server if it's not the default image
+                        if ($existingItem->image && file_exists($_SERVER['DOCUMENT_ROOT'] . '/' . $existingItem->image)) {
+                            unlink($_SERVER['DOCUMENT_ROOT'] . '/' . $existingItem->image);
+                        }
+                    } else {
+                        echo json_encode(['success' => false, 'message' => 'Failed to upload new image.']);
+                        exit;
+                    }
                 } else {
-                    header('Content-Type: application/json');
-                    echo json_encode(['success' => false, 'message' => 'Error updating item']);
+                    echo json_encode(['success' => false, 'message' => 'Invalid image file or size exceeds 5MB.']);
                     exit;
                 }
+            }
+
+            // Update item in the database
+            if ($this->inventoryModel->updateItem($itemData)) {
+                echo json_encode(['success' => true]);
             } else {
-                header('Content-Type: application/json');
-                echo json_encode(['success' => false, 'message' => 'Invalid input data']);
-                exit;
+                echo json_encode(['success' => false, 'message' => 'Failed to update item.']);
             }
         }
     }
 
-
-        // In Inventory.php (Controller)
-
     public function deleteItem($id)
     {
-        // Call the model function to delete the item
+        $id = intval($id);
+
         if ($this->inventoryModel->deleteItem($id)) {
-            header('Content-Type: application/json');
             echo json_encode(['success' => true]);
-            exit;
         } else {
-            header('Content-Type: application/json');
-            echo json_encode(['success' => false, 'message' => 'Database deletion failed']);
-            exit;
+            echo json_encode(['success' => false, 'message' => 'Failed to delete item.']);
         }
     }
-
-    }
+}
+?>

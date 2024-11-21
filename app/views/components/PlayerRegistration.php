@@ -12,29 +12,6 @@
 </head>
 
 <body>
-    <?php
-    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        if (isset($_POST['signup']))
-            $email = htmlspecialchars($_POST['email']);
-        $password = htmlspecialchars($_POST['password']);
-        $confirm_password = htmlspecialchars($_POST['confirm_password']);
-
-        if ($password === $confirm_password) {
-            // Code to handle successful signup (store user in DB)
-            echo "<script>alert('Sign-up successful!');</script>";
-        } else {
-            echo "<script>alert('Passwords do not match!');</script>";
-        }
-    } elseif (isset($_POST['login'])) {
-        $email = htmlspecialchars($_POST['email']);
-        $password = htmlspecialchars($_POST['password']);
-
-        // Code to handle login (validate user)
-        echo "<script>alert('Login attempt!');</script>";
-    }
-
-    ?>
-
     <div class="lg-container">
         <div class="left-c">
             <div class="header">GrandParkArena</div>
@@ -44,7 +21,7 @@
             </div>
             <div class="content">
                 <!-- Academy Player Form -->
-                <form class="signup-container" id="sign_up" method="POST" action="">
+                <form class="signup-container" id="sign_up" method="POST" action="/PlayerController/registerAcademyPlayer">
                     <div class="input-icon">
                         <input class="input-i" type="text" name="first_name" required placeholder="First Name">
                         <i class="fas fa-user"></i>
@@ -86,7 +63,7 @@
                 </form>
 
                 <!-- General Player Form -->
-                <form class="login-container" id="login" method="POST" action="">
+                <form class="login-container" id="login" method="POST" action="/PlayerController/registerGeneralPlayer">
                     <div class="input-icon">
                         <input class="input-i" type="text" name="first_name" required placeholder="First Name">
                         <i class="fas fa-user"></i>
@@ -137,3 +114,6 @@
     </div>
 
     <script src="/GPA-FrontEnd/public/js/components/playerregistration.js"></script>
+</body>
+
+</html>

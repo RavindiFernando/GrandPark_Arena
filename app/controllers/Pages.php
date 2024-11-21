@@ -1,11 +1,12 @@
 <?php
+
     class Pages extends Controller{
         public function __construct() {
             $this->pagesModel = $this->model('M_Pages');
         }
 
         public function index() {
-            
+            $this->view('common/home/home');
         } 
 
         public function about() {
@@ -23,6 +24,102 @@
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/netBooking.php';
         }
+
+    // In PagesController.php or a relevant controller
+    public function academystore()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academystore.php';
+
+    }
+
+    public function orderhistory()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/orderhistory.php';
+
+    }
+    public function viewcart()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/cart.php';
+
+    }
+    public function academyplayerhome()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyplayerhomepage.php';
+
+    }
+
+    public function paybill()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/paybill.php';
+
+    }
+
+    public function payfee()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/payfee.php';
+
+    }
+
+    public function playerprofile()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/playerprofile.php';
+
+    }
+
+    public function managerhome()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/managerhomepage.php';
+
+    }
+
+    public function academyschedule()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyschedule.php';
+
+    }
+
+    public function paymenthistory()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/payment.php';
+
+    }
+
+    public function managerorderhistory()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/orderhistory.php';
+
+    }
+
+    public function managerdashboard()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
+
+    }
+
+    public function manageracschedule()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/academyschedule.php';
+
+    }
+   
+
+
+
+    
+}
         public function netBookingConfirmation() {
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/netBookingConfirmation.php';

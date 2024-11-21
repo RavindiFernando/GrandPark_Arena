@@ -42,7 +42,7 @@ receivedBtn.addEventListener('click', () => {
 
 // Event listener for 'View Cart' button (redirect to cart page)
 viewCartBtn.addEventListener('click', () => {
-    window.location.href = '/cart'; // Update with your cart page URL
+    window.location.href = '/GPA-FrontEnd/pages/viewcart'; // Update with your cart page URL
 });
 
 // Event listener for search bar

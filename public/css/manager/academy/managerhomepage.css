@@ -1,10 +1,11 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: 'Arial', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
-
+.navbar {
+    border-bottom: 3px solid #fff;
+}
 body {
     background-color: #f5f5f5;
     overflow-x: hidden; /* Prevent horizontal scrolling */
@@ -52,8 +53,7 @@ body {
 .menu-container {
     display: flex;
     justify-content: center;
-    gap: 30px;
-    margin: 10px 0; /* Reduce the top and bottom margin */
+    gap: 80px;
     flex-wrap: wrap;
     background-color: rgba(248, 244, 244, 0.8); /* Add transparency */
     width: 100%;

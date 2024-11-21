@@ -91,7 +91,7 @@
 
             <div class="button-container">
                 <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                <button class="cancel-button" id="openPopup" onclick="showPopup1(event,<?php echo $booking->eventId; ?>)">Cancel</button>
+                <button class="cancel-button" id="openPopup" onclick="showPopup1(event,<?php echo htmlspecialchars($booking->eventId); ?>)" data-id="<?php echo htmlspecialchars($booking->eventId) ?> ">Cancel</button>
             </div>
             
         </div>
@@ -248,16 +248,18 @@
         </tbody>
       </table>
     </div>
-
-    <div class="button-container" id="clicking">
-                <div class="button-data" data-text="Cancel Request" data-variant="alt"> </div>
+    <p>Are you sure you want to decline <span id="event-id"></span>?</p>
+    
+    <div class="button-container" id="clicking2">
+                <div class="button-data" data-text="Cancel Request" data-variant="alt"  > </div>
             </div>
+           <!-- <button id="clicking2" type="submit"> </button>-->
    <!-- 
 
     <button class="close-btn1" id="closePopup">Close</button>
   </div>-->
   <div class="button-container" id="closePopup">
-                <div class="button-data" data-text="Cancel" data-variant="secondary"> </div>
+                <div class="button-data" data-text="Cancel" data-variant="secondary" > </div>
             </div>   
 </div>
 
@@ -272,21 +274,11 @@
         <h2 class="cancelTitle">Confirm Cancellation!</h2>
         <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
 
-        <div class="sessionDetails">
-            <div class="sessionDate">Sunday <br> 11 Aug 24</div>
-            <div class="sessionTime">10:00 - 11:00</div>
-            <div class="sessionVenue">Net A</div>
-            <div class="sessionInstructor">Vajira Sampath</div>
-        </div>
 
-        <p class="cancelPolicy">
-            Once cancelled, this time slot will be made available to others. Depending on our cancellation policy, charges may apply.
-        </p>
 
-        <div class="paymentInfo">
-            <div class="amountPaid">Amount Paid: <span class="amountValue">Rs. 3000.00</span></div>
-            <div class="refundableAmount">Refundable Amount: <span class="amountValue">Rs. 3000.00</span></div>
-        </div>
+   
+
+
 
         <label for="cancelReason" class="reasonLabel">Please let us know why you're cancelling?</label>
         <textarea id="cancelReason" class="cancelReasonInput" rows="2"></textarea>
@@ -296,12 +288,15 @@
         </p>
 
         <div class="cancelButtons">
-            <button class="backButton" onclick="closeModal()">Back</button>
-            <button class="confirmCancelButton">Cancel</button>
+            <button class="backButton" onclick="hideModal()">Back</button>
+            
+            <button class="confirmCancelButton" id="12345">Cancel</button>
+        
         </div>
     </div>
 </div>
--->
+
+    --> 
 
 
 

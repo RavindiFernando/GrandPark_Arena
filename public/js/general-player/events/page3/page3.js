@@ -178,13 +178,13 @@ document.addEventListener("DOMContentLoaded", function() {
             updatePaymentButtons();
         });
     
-
-        function showPopup1(event,eventId) {
-            // Display the popup
-            const popup = document.getElementById("popupOverlay");
-            popup.style.display = "flex"; 
+        function showPopup1(event, eventId) {
+            console.log("eventId is:", eventId);
         
-            const row = event.target.closest('.table-row2'); 
+            const popup = document.getElementById("popupOverlay");
+            popup.style.display = "flex";
+        
+            const row = event.target.closest('.table-row2');
         
             if (row) {
                 const date = row.querySelector('.head1.date').textContent;
@@ -194,95 +194,53 @@ document.addEventListener("DOMContentLoaded", function() {
                 const time1 = row.querySelector('.time').textContent;
                 const status1 = row.querySelector('.status').textContent;
                 const paymentStatus = row.querySelector('.payment').textContent.trim();
-                 
-               
-                console.log(`${date}`);
-                console.log(`${venue}`);
-                console.log(`${price}`);
-                console.log(`${type1}`);
-                
-                
-                // Use more specific query selectors to avoid conflicts
+        
                 const popupContainer = popup.querySelector('.popup-container');
-                //const dayElement = popupContainer.querySelector('.day');
-                const locationElement = popupContainer.querySelector('.location');
-                const priceElement = popupContainer.querySelector('.price');
-                const typeElement = popupContainer.querySelector('.typing');
-                const dateElement = popupContainer.querySelector('.dating');
-                const timeElement = popupContainer.querySelector('.timing');
-                const statusElement = popupContainer.querySelector('.staying');
-
-               
-
-                //console.log(`${dayElement}`);
-                console.log(`${locationElement}`);
-                console.log(`${priceElement }`);
-                console.log(`${typeElement}`);
-                // Ensure the elements are found before updating
-                if (locationElement && priceElement && typeElement && dateElement && timeElement && statusElement) {
-                    //dayElement.textContent = date;
-                    locationElement.textContent = venue;
-                    priceElement.textContent = price;
-                    typeElement.textContent=type1;
-                    dateElement.textContent=date;
-                    timeElement.textContent=time1;
-                    statusElement.textContent=status1;
-
-
-
-                    
-                   
-                        const sessionDetails = {
-                            date: date,
-                            time: time1,
-                            type: type1,
-                            venue: venue,
-                            status: status1,
-                            paymentStatus: paymentStatus, 
-                            
-                        };
-                        console.log("Session Details being sent:", sessionDetails);
-    
-                        /*
-                        fetch('../../../../../app/views/general-player/events/page5.php', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify(sessionDetails)
-                        })
-                        const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
-                        window.location.href = `page5.php?data=${sessionData}`; 
-                    */
-
-                        const sessionData = encodeURIComponent(JSON.stringify(sessionDetails));
-
-                        const request = document.getElementById("clicking");
-            
-                        request.addEventListener("click", function(event) {
-                            
-                            event.preventDefault();
-                            window.location.href = `../../../../../app/views/general-player/events/page5.php?eventId=${eventId}`;
-                            // Use the relative path to the home.html page
-                            
-                        });
-
-// You can use local storage or session storage instead
-localStorage.setItem('sessionData', sessionData);
-
-// Optionally, you can notify that the data is ready for use
-console.log("Session data stored in local storage.",sessionData);
-
-
-
-
-                } else {
-                    console.error("Popup elements not found.");
-                }
+                popupContainer.querySelector('.location').textContent = venue;
+                popupContainer.querySelector('.price').textContent = price;
+                popupContainer.querySelector('.typing').textContent = type1;
+                popupContainer.querySelector('.dating').textContent = date;
+                popupContainer.querySelector('.timing').textContent = time1;
+                popupContainer.querySelector('.staying').textContent = status1;
+        
+                const cancelButton = document.getElementById("clicking2");
+                cancelButton.replaceWith(cancelButton.cloneNode(true)); // Clear existing event listeners
+                const newCancelButton = document.getElementById("clicking2");
+        
+                // Add a click event listener to delete the row
+                newCancelButton.addEventListener("click", function () {
+                    // Remove the row from the DOM
+                    row.remove();
+        
+                    // Hide the popup
+                    popup.style.display = "none";
+        
+                    // Optional: Make an AJAX call to delete the event from the database
+                    deleteBookingFromDatabase(eventId);
+                });
             } else {
                 console.error("Row not found.");
             }
         }
+        
+        // Function to send AJAX request to the server to delete booking
+        function deleteBookingFromDatabase(eventId) {
+            fetch('http://localhost/GPA-FrontEnd/EventController/deleteEvent2', {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ eventId: eventId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log("Booking deleted successfully.");
+                } else {
+                    console.error("Failed to delete booking.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+        
         
         
         // Event listener to open popup
@@ -291,6 +249,10 @@ console.log("Session data stored in local storage.",sessionData);
         });
         
         // Event listener to close popup
+        document.getElementById('closePopup').addEventListener('click', function () {
+            document.getElementById('popupOverlay').style.display = 'none';
+        });
+
         document.getElementById('closePopup').addEventListener('click', function () {
             document.getElementById('popupOverlay').style.display = 'none';
         });
@@ -343,6 +305,64 @@ console.log("Session data stored in local storage.",sessionData);
             });
         }
         
+        function hideModal() {
+            const modal = document.querySelector('.cancelationModal');
+            modal.style.display = 'none';
+        }
+        
+        // To show the modal
+        /*function showModal(eventId) {
+            const modal = document.querySelector('.cancelationModal');
+            modal.style.display = 'flex'; // Show the modal
+        
+            console.log("Event ID passed to showModal:", eventId);
+        
+            const cancelButton = modal.querySelector('.confirmCancelButton');
+            if (cancelButton) {
+                cancelButton.id = eventId; // Set the button's id to the eventId
+        
+                // Remove any existing event listeners to prevent duplication
+                const newCancelButton = cancelButton.cloneNode(true);
+                cancelButton.replaceWith(newCancelButton);
+        
+                newCancelButton.addEventListener('click', function () {
+                    // Send request to delete the event
+                    deleteEvent(eventId);
+                });
+        
+                console.log("Cancel button ID set to:", cancelButton.id);
+            } else {
+                console.error("Cancel button not found in the modal.");
+            }
+        }*/
+        
+/*
+        function deleteEvent(eventId) {
+            console.log("Deleting event with ID:", eventId);
+        
+            fetch('http://localhost/GPA-FrontEnd/EventController/deleteEvent2', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ eventId: eventId }),
+            })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.success) {
+                        alert("Event deleted successfully.");
+                        location.reload(); // Refresh the page or update the UI dynamically
+                    } else {
+                        alert("Failed to delete event: " + data.message);
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error deleting event:", error);
+                    alert("An error occurred. Please try again.");
+                });
+        }
+        
+   */     
         
 
 

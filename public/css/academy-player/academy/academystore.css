@@ -1,16 +1,22 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    background-color: black;
 }
 
 header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #000;
-    padding: 0px 20px;
-    color: white;
-    margin-top: 10px;
+    background-color: #fff;
+    padding: 15px 20px;
+    color: black;
+    height: 30px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
 }
 
 header .logo img {
@@ -38,23 +44,31 @@ header .logo img {
     padding: 8px 12px;
     border: none;
     border-radius: 5px;
-    background-color: #333;
+    background-color: #000;
     color: white;
     font-size: 14px;
     cursor: pointer;
 }
 
-#view-cart:hover , #view-orders:hover {
-    background-color: #fff;
-    color: #000;
+#view-cart:hover, #view-orders:hover ,#search:hover {
+    background-color: #000;
+    color: #fff;
+    transform: scale(1.1); /* Slightly scale the element */
+    transition: transform 0.3s ease; /* Smooth transition */
 }
 
 #search {
     padding: 8px 12px;
-    border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 14px;
     width: 200px;
+    background-color: black;
+    color: #fff;
+}
+
+#search::placeholder {
+    color: #fff; /* Change this to your desired color */
+    opacity: 1;  /* Ensure the color is applied fully */
 }
 
 main h1 {
@@ -63,64 +77,74 @@ main h1 {
     font-size: 24px;
 }
 
+/* Adjusted product grid size */
 .product-grid {
-    padding: 20px;
+    padding: 10px;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 20px;
-  
+    gap: 15px; /* Reduced gap between items */
+    justify-content: flex-start; /* Align items to the left */
 }
 
-
+/* Further reduced size for product items */
 .product-item {
     border: 1px solid #ccc;
     border-radius: 5px;
-    padding: 10px;
-    width: 160px;
+    padding: 8px; /* Reduced padding */
+    width: 150px; /* Further reduced width */
+    height: 195px; /* Further reduced height */
     background-color: white;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Space between content */
 }
 
 .product-item img {
     width: 100%;
-    height: auto;
+    height: 100px; /* Further reduced height for images */
     object-fit: contain;
     border-bottom: 1px solid #ccc;
     padding-bottom: 10px;
 }
+
 .product-item h2 {
-    font-size: 16px;
+    font-size: 14px; /* Reduced font size */
     margin: 10px 0;
     text-align: center;
+    margin-bottom: 5px; 
 }
 
 .product-item p {
-    font-size: 16px;
-    margin: 10px 0;
+    font-size: 14px; /* Reduced font size */
+    margin: 5px 0;
     text-align: center;
-}
-
-.product-item p {
-    font-size: 14px;
     color: #000;
+    margin-top: 0;
 }
-
 
 .add-to-cart, .buy-now {
     background-color: rgb(0, 0, 0);
     color: white;
     border: none;
-    padding: 10px 10px;
+    padding: 8px 8px; /* Reduced padding */
     border-radius: 5px;
     cursor: pointer;
-    font-size: 14px;
-    margin-left: 20px;
-    margin-right: 20px;
-   
+    font-size: 12px; /* Reduced font size */
+    margin: 5px; /* Reduced margin between buttons */
+    flex-grow: 1; /* Make the buttons expand to fill the space */
 }
 
 .add-to-cart:hover, .buy-now:hover {
     background-color: rgb(31, 187, 25);
+}
+
+/* Container for buttons to keep them side by side */
+.product-item .buttons-container {
+    display: flex;
+    justify-content: space-between; /* Spread buttons apart */
+    width: 100%; /* Make the container take up the full width */
 }
 
