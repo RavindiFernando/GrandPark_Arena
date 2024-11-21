@@ -73,6 +73,7 @@
                 // Clear existing rows (but keep the header)
                 section.innerHTML = `
                     <div class="table-row">
+                        <div class="table-cell head">Team Id</div>
                         <div class="table-cell head">Period</div>
                         <div class="table-cell head">Tournament name</div>
                         <div class="table-cell head">Category</div>
@@ -85,6 +86,7 @@
                 tournaments.forEach(tournament => {
                     const row = `
                         <div class="table-row">
+                         <div class="table-cell period">${tournament.id}</div>
                             <div class="table-cell period">${tournament.period}</div>
                             <div class="table-cell name">${tournament.name}</div>
                             <div class="table-cell category">${tournament.category}</div>

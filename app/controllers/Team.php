@@ -1,0 +1,75 @@
+<?php
+
+class Team extends Controller {
+    private $teamModel;
+
+    public function __construct() {
+        // Load the M_Team model
+        $this->teamModel = $this->model('M_Team');
+    }
+
+    // Show the team registration form
+    public function index() {
+        $this->view('guest/Tournaments/teamRegistration');
+    }
+
+    // Register a new team
+    public function register() {
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            // Sanitize and process the input data
+            $data = [
+                'userId' => null, // Set to null unless linked to a user
+                'tournamentId' => trim($_POST['Tournament']),
+                'captainName' => trim($_POST['Captain_Name']),
+                'managerName' => trim($_POST['Manager_Name']),
+                'category' => trim($_POST['Category']),
+                'teamName' => trim($_POST['Team_name']),
+                'contactNo' => trim($_POST['Manager_Contact_No']),
+                'noOfPlayers' => trim($_POST['No_of_Players']),
+                'status' => 'Pending' // Default status
+            ];
+
+            // Attempt to add the team
+            if ($this->teamModel->addTeam($data)) {
+                flash('team_message', 'Team registered successfully!');
+                redirect('teams/index'); // Redirect to a success page
+            } else {
+                flash('team_message', 'Failed to register the team.', 'alert alert-danger');
+                redirect('teams/index');
+            }
+        } else {
+            // Load the form if not a POST request
+            $this->view('guest/Tournaments/teamRegistration');
+        }
+    }
+
+    // Show all pending teams
+    public function pendingTeams() {
+        $teams = $this->teamModel->getPendingTeams();
+        $data = [
+            'pendingTeams' => $teams
+        ];
+        $this->view('manager/teams/pending', $data);
+    }
+
+    // Approve a team
+    public function approve($teamId) {
+        if ($this->teamModel->approveTeam($teamId)) {
+            flash('team_message', 'Team approved successfully!');
+        } else {
+            flash('team_message', 'Failed to approve the team.', 'alert alert-danger');
+        }
+        redirect('teams/pendingTeams');
+    }
+
+    // Decline a team
+    public function decline($teamId) {
+        if ($this->teamModel->declineTeam($teamId)) {
+            flash('team_message', 'Team declined successfully!');
+        } else {
+            flash('team_message', 'Failed to decline the team.', 'alert alert-danger');
+        }
+        redirect('teams/pendingTeams');
+    }
+}
+
