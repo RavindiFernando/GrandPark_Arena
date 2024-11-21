@@ -6,6 +6,7 @@
 body {
     font-family: 'Arial', sans-serif;
     background-color: #f4f4f9;
+    overflow-x: hidden;
 }
 
 
@@ -30,11 +31,12 @@ h2::after {
 }
 
 .schedule-table {
-    width: 100%;
+    width: 90%;
     margin: 20px 20px 20px 20px;
     font-size: 1rem;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
     border: 1px solid #ddd;
+    margin-left: 100px;
 }
 
 .schedule-table thead th {

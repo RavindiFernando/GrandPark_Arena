@@ -13,8 +13,6 @@
 <script>
         localStorage.setItem('userRole', 'manager');
 </script>
-
-<!-- academyinventory.php (view file) -->
 <header>
     <div class="logo">
         <h1>GPA Academy Inventory</h1>

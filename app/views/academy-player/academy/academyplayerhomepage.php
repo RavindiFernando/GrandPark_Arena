@@ -64,9 +64,11 @@ body {
         <div class="text-container">
             <h1>"Keep your plans on track and never miss an important moment."</h1>
             <h3>Check your session schedule now to stay ahead and organized!</h3>
+            <a href="<?php echo URLROOT; ?>/pages/academyschedule">   
             <div class="button-container">
                 <div class="button-data" data-text="View Schedule" data-variant="secondary"></div>
             </div>
+            </a>
         </div>
     </div>
     <div class="promo-container promo-container-black">
@@ -76,9 +78,11 @@ body {
         <div class="text-container">
             <h1>"Got that shopping mood kicking in? <br>Explore our store now and uncover a world of exciting products waiting just for you."</h1>
             <h3>Your next favorite find is just a click away!!!</h3>
+            <a href="<?php echo URLROOT; ?>/pages/academystore">   
             <div class="button-container">
                 <div class="button-data" data-text="View Store" data-variant="secondary"></div>
             </div>
+            </a>
         </div>
     </div>
     <div class="promo-container promo-container-grey">
@@ -88,9 +92,11 @@ body {
         <div class="text-container">
             <h1>"Ready to settle your monthly fees?Make it quick, easy, and hassle-free. "</h1>
             <h3>Pay now and stay worry-free!</h3>
+            <a href="<?php echo URLROOT; ?>/pages/payfee"> 
             <div class="button-container">
                 <div class="button-data" data-text="Pay Here" data-variant="secondary"></div>
             </div>
+            </a>
         </div>
     </div>
     
