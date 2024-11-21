@@ -17,7 +17,7 @@
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>
 <script>
-        localStorage.setItem('userRole', 'guest-user');
+        localStorage.setItem('userRole', 'guest');
 </script>     
     <script>
         localStorage.setItem('userRole', 'general-player'); 

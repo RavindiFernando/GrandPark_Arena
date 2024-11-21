@@ -13,7 +13,7 @@
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player'); 
+        localStorage.setItem('userRole', 'coach'); 
     </script>
 
     
