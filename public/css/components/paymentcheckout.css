@@ -1,0 +1,79 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  .payment-form {
+    background: #fff;
+    padding: 30px 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 400px; /* Increased width */
+  }
+  
+  .payment-form .form-group {
+    margin-bottom: 20px; /* Added more spacing */
+  }
+  
+  .payment-form label {
+    display: block;
+    margin-bottom: 8px; /* Increased spacing for readability */
+    font-weight: bold;
+    font-size: 16px; /* Larger font size */
+    color: #333;
+  }
+  
+  .payment-form input[type="text"] {
+    width: 100%;
+    padding: 12px; /* Larger padding */
+    font-size: 16px; /* Larger font size */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    box-sizing: border-box;
+  }
+  
+  .payment-form input[type="text"]:focus {
+    border-color: #007bff;
+  }
+  
+  .payment-form .form-row {
+    display: flex;
+    gap: 15px; /* Increased gap between CVC and expiration */
+  }
+  
+  .payment-form .form-group.small {
+    flex: 1;
+  }
+  
+  .payment-form .expiration input[type="text"] {
+    width: calc(50% - 7.5px); /* Adjusted width for better spacing */
+  }
+  
+  .payment-form .total {
+    font-size: 18px; /* Larger font size for emphasis */
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  .payment-form .btn-pay {
+    background-color: #00bcd4;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 15px; /* Larger button size */
+    font-size: 18px; /* Larger font size */
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .payment-form .btn-pay:hover {
+    background-color: #008c9e;
+  }
+  

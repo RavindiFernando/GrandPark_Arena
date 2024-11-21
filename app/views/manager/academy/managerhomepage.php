@@ -26,12 +26,15 @@
 
         <div class="menu-container">
             <div class="menu-item">
+                
                 <img src="/GPA-FrontEnd/public/images/academy/admin1.png" alt="Schedule">
+                <a href="<?php echo URLROOT; ?>/pages/manageracschedule">
                 <button class="btn">Update Schedule</button>
+                </a>
             </div>
             <div class="menu-item">
                 <img src="/GPA-FrontEnd/public/images/academy/managerhomepageicon2.png" alt="Payments">
-                <a href="<?php echo URLROOT; ?>/pages/payment">
+                <a href="<?php echo URLROOT; ?>/pages/paymenthistory">
                 <button class="btn">View Payments</button>
                 </a>
             </div>
@@ -50,9 +53,9 @@
             </div>
         </div>
         
-        <!-- Include the calendar component here -->
+       
         <div class="calendar-container">
-        <?php include APPROOT . '/views/components/navbar.php'; ?>
+        <?php include APPROOT . '/views/components/calendar.php'; ?>
         </div>
     </div>
 

@@ -23,8 +23,12 @@
     </div>
 
     <div class="header-buttons">
+    <a href="<?php echo URLROOT; ?>/pages/orderhistory">
         <button id="view-orders">View Orders</button>
+        </a>
+        <a href="<?php echo URLROOT; ?>/pages/viewcart">
         <button id="view-cart">View Cart</button>
+        </a>
         <input type="text" id="search" placeholder="Search your item">
     </div>
 </header>
