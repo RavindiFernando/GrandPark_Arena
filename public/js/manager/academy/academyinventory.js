@@ -10,10 +10,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = document.getElementById('item-name').value.trim();
         const price = parseFloat(document.getElementById('item-price').value.trim());
         const quantity = parseInt(document.getElementById('item-quantity').value.trim());
+        
+        const category = document.getElementById('item-category').value; // Get the selected category
+        const customCategory = document.getElementById('custom-category').value.trim(); // Get the custom category if selected
         const image = document.getElementById('item-image').files[0]; // Get the selected file
+        
+        // If the "other" option is selected for category, use the custom category
+        if (category === 'other' && customCategory) {
+            formData.append('category', customCategory);
+        } else {
+            formData.append('category', category);
+        }
 
         // Validation checks
-        if (!name || isNaN(price) || isNaN(quantity) || !image) {
+        if (!name || isNaN(price) || isNaN(quantity) || !image || !category) {
             alert('Please fill out all fields correctly.');
             return;
         }
@@ -187,3 +197,29 @@ function hideUpdateItemForm() {
     const formContainer = document.getElementById('update-item-form-container');
     formContainer.style.display = 'none'; // Hide the modal
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    // Add Item Form
+    const addCategorySelect = document.getElementById('item-category');
+    const customCategoryInput = document.getElementById('custom-category');
+    
+    addCategorySelect.addEventListener('change', function () {
+        if (this.value === 'other') {
+            customCategoryInput.style.display = 'block'; // Show custom category input
+        } else {
+            customCategoryInput.style.display = 'none'; // Hide custom category input
+        }
+    });
+
+    // Update Item Form
+    const updateCategorySelect = document.getElementById('update-item-category');
+    const updateCustomCategoryInput = document.getElementById('update-custom-category');
+
+    updateCategorySelect.addEventListener('change', function () {
+        if (this.value === 'other') {
+            updateCustomCategoryInput.style.display = 'block'; // Show custom category input
+        } else {
+            updateCustomCategoryInput.style.display = 'none'; // Hide custom category input
+        }
+    });
+});

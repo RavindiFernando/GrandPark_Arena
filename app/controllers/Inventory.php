@@ -20,8 +20,19 @@ class Inventory extends Controller
             $name = trim($_POST['name'] ?? '');
             $price = trim($_POST['price'] ?? '');
             $quantity = trim($_POST['quantity'] ?? '');
+            $category = $_POST['category'] ?? '';  // New category field
 
-            if (!$name || !$price || !$quantity || !isset($_FILES['image'])) {
+            // Check for 'other' category
+            if ($category === 'other') {
+                $newCategory = trim($_POST['new-category'] ?? ''); // Get new category if 'other'
+                if ($newCategory) {
+                    $category = $newCategory;
+                } else {
+                    $category = 'Uncategorized';  // Default category if nothing is entered
+                }
+            }
+
+            if (!$name || !$price || !$quantity || !$category || !isset($_FILES['image'])) {
                 echo json_encode(['success' => false, 'message' => 'All fields are required.']);
                 exit;
             }
@@ -46,7 +57,8 @@ class Inventory extends Controller
                         exit;
                     }
 
-                    if ($this->inventoryModel->addItem($name, $price, $quantity, $imageURL)) {
+                    // Add item to the database with correct category and image
+                    if ($this->inventoryModel->addItem($name, $price, $quantity, $category, $imageURL)) {
                         echo json_encode(['success' => true]);
                     } else {
                         echo json_encode(['success' => false, 'message' => 'Failed to add item to database.']);
@@ -59,6 +71,9 @@ class Inventory extends Controller
             }
         }
     }
+
+
+    
 
     public function updateItem()
     {
@@ -84,7 +99,7 @@ class Inventory extends Controller
                 'name' => trim($_POST['name']),
                 'price' => trim($_POST['price']),
                 'quantity' => trim($_POST['quantity']),
-                'image' => $existingItem->image // Default to the existing image
+                'category' => trim($_POST['category']) // Ensure category is correctly populated
             ];
 
             // Check if a new image is uploaded
