@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/academyplayercard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style> * {
     margin: 0;
     padding: 0;
@@ -41,7 +42,7 @@ body {
 <body>  
 <?php include APPROOT. '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'registered'); 
+        localStorage.setItem('userRole', 'academy-player'); 
     </script>
     
     <div id="banner-section"></div>

@@ -6,7 +6,7 @@
         }
 
         public function index() {
-            
+            $this->view('common/home/home');
         } 
 
         public function about() {
@@ -51,6 +51,65 @@
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyplayerhomepage.php';
 
     }
+
+    public function paybill()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/paybill.php';
+
+    }
+
+    public function payfee()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/payfee.php';
+
+    }
+
+    public function playerprofile()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/playerprofile.php';
+
+    }
+
+    public function managerhome()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/managerhomepage.php';
+
+    }
+
+    public function academyschedule()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyschedule.php';
+
+    }
+
+    public function paymenthistory()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/payment.php';
+
+    }
+
+    public function managerorderhistory()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/orderhistory.php';
+
+    }
+
+    public function managerdashboard()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
+
+    }
+   
+
+
 
     
 }

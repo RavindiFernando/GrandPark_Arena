@@ -17,6 +17,9 @@
             else {
                 die('Corresponding view does not exists!');
             }
-        }      
+        } 
+        
+        
     }
+    
 ?>

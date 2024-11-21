@@ -1,0 +1,107 @@
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #dbdbdb;
+    color: #333;
+}
+
+header {
+    text-align: center;
+    background-color: #9B0000;
+    color: white;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-areas:
+        "dashboard dashboard last-month last-month"
+        "coaches players players events"
+        "stats stats tournaments reports";
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Individual Box Styles */
+.box {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #9B0000;
+    min-height: 90px; /* Reduced height for better layout */
+}
+
+.box h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+canvas {
+    max-width: 100%;
+    height: 150px; /* Reduced height for graphs */
+}
+
+/* Assign grid areas */
+.box-dashboard {
+    grid-area: dashboard;
+    margin-top: 20px;
+}
+
+.box-last-month {
+    grid-area: last-month;
+    margin-top: 20px;
+}
+
+.box-coaches {
+    grid-area: coaches;
+}
+
+.box-players {
+    grid-area: players;
+}
+
+.box-events {
+    grid-area: events;
+}
+
+.box-tournaments {
+    grid-area: tournaments;
+}
+
+.box-stats {
+    grid-area: stats;
+}
+
+.box-reports {
+    grid-area: reports;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-areas:
+            "dashboard"
+            "last-month"
+            "coaches"
+            "players"
+            "events"
+            "stats"
+            "tournaments"
+            "reports";
+        grid-template-columns: 1fr;
+    }
+}

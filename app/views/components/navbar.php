@@ -183,7 +183,7 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'registered-u
                 navbarLinks.innerHTML = `
                 <li><a href="/sessions">SESSIONS</a></li>
                 <li><a href="/tournaments">TOURNAMENTS</a></li>
-                <li><a href="/academy">ACADEMY</a></li>
+                <li><a href="<?php echo URLROOT; ?>/pages/managerhome">ACADEMY</a></li>
                 <li><a href="/events">EVENTS</a></li>
             `;
 
