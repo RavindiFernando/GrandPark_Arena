@@ -5,17 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>teamRegistration page</title>
-    <link rel="stylesheet" href="../../../../public/css/guest/tournaments/teamRegistration.css">
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css"> <!-- Link to external CSS -->
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/guest/tournaments/teamRegistration.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css"> <!-- Link to external CSS -->
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
-    <link rel="stylesheet" href="../../../../public/css/components/homecard.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/homecard.css">
 </head>
 
 <body>
-<?php include '../../components/navbar.php'; ?>     
+<?php include APPROOT. '/views/components/navbar.php'; ?>   
     <script>
         localStorage.setItem('userRole', 'guest'); 
     </script>
@@ -23,10 +23,10 @@
     <div class="booking-form-container">
         <div class="box">
             <div class="rectangle">
-                <form class="team-registration-form">
+                <form class="team-registration-form" action="<?php echo URLROOT;?>/Team/register" method="POST">
                     <div class="form-group">
                         <label for="Tournament">Tournament</label>
-                        <input type="text" id="Tournament" name="Tournament" placeholder="Tournament" value="GPA Super 8's">
+                        <input type="text" id="Tournament" name="Tournament" placeholder="Tournament" >
                     </div>
 
                     <div class="form-group">
@@ -70,13 +70,13 @@
             <div class="slider">
                 <div class="slides">
                     <div class="slide">
-                        <img src="../../../../public/images/tournament/WhatsApp Image 2024-08-05 at 00.32.16_95d64f5d.jpg" alt="Slide 1">
+                        <img src="/GPA-FrontEnd/public/images/tournament/WhatsApp Image 2024-08-05 at 00.32.16_95d64f5d.jpg" alt="Slide 1">
                     </div>
                     <div class="slide">
-                        <img src="../../../../public/images/tournament/WhatsApp Image 2024-08-05 at 00.32.16_bb5262f0.jpg" alt="Slide 2">
+                        <img src="/GPA-FrontEnd/public/images/tournament/WhatsApp Image 2024-08-05 at 00.32.16_bb5262f0.jpg" alt="Slide 2">
                     </div>
                     <div class="slide">
-                        <img src="../../../../public/images/tournament/WhatsApp Image 2024-08-05 at 00.32.16_eb301f2b.jpg" alt="Slide 3">
+                        <img src="/GPA-FrontEnd/public/images/tournament/WhatsApp Image 2024-08-05 at 00.32.16_eb301f2b.jpg" alt="Slide 3">
                     </div>
                 </div>
                 <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
@@ -85,7 +85,7 @@
         </div>
     </div>
 
-    <script src="../../../../public/js/guest/tournaments/teamRegistration.js"></script>
+    <script src="/GPA-FrontEnd/public/js/guest/tournaments/teamRegistration.js"></script>
 </body>
 
 </html>
