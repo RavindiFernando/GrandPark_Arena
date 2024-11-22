@@ -5,18 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>updateMatchSchedule page</title>
-    <link rel="stylesheet" href="../../../../public/css/admin/tournaments/updateMatchSchedule.css">
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css"> 
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/admin/tournaments/updateMatchSchedule.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css"> 
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 
 <body>
-<?php include '../../components/navbar.php'; ?> 
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'admin'); 
+        localStorage.setItem('userRole', 'academy-player');
     </script>
+</div> 
 
 
     <div class="booking-form-container">
