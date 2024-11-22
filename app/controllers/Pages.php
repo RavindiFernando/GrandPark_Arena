@@ -154,5 +154,20 @@
             require_once APPROOT . '/views/guest/tournaments/upcomingTournament.php';
         }
 
+        public function generalpastTouranamentsAndMatches() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/tournaments/pastTouranamentsAndMatches.php';
+        }
+
+        public function generalteamRegistration() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/tournaments/teamRegistration.php';
+        }
+
+        public function generalupcomingTournament() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/tournaments/upcomingTournament.php';
+        }
+
     }
 
