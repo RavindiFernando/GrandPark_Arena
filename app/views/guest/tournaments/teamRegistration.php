@@ -15,10 +15,12 @@
 </head>
 
 <body>
-<?php include APPROOT. '/views/components/navbar.php'; ?>   
-    <script>
-        localStorage.setItem('userRole', 'guest'); 
-    </script>
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<script>
+        localStorage.setItem('userRole', 'guest');
+ </script>
+</div>
     
     <div class="booking-form-container">
         <div class="box">

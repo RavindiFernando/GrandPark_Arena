@@ -138,9 +138,21 @@
             require_once APPROOT . '/views/general-player/sessions/sessionsMain.php';
         }
 
-        public function matchscheduleup() {
+
+        public function pastTouranamentsAndMatches() {
             // Load the view
-            require_once APPROOT . '/views/admin/tournaments/updateMatchSchedule.php';
+            require_once APPROOT . '/views/guest/tournaments/pastTouranamentsAndMatches.php';
         }
+
+        public function teamRegistration() {
+            // Load the view
+            require_once APPROOT . '/views/guest/tournaments/teamRegistration.php';
+        }
+
+        public function upcomingTournament() {
+            // Load the view
+            require_once APPROOT . '/views/guest/tournaments/upcomingTournament.php';
+        }
+
     }
 
