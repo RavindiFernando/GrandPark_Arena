@@ -66,13 +66,6 @@
 
     }
 
-    public function playerprofile()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/playerprofile.php';
-
-    }
-
     public function academyprofile()
     {
         // Load the academystore.php file as a view
