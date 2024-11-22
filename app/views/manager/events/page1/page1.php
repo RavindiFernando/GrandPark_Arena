@@ -55,7 +55,117 @@
     }
 
 
+    /* Modal (popup) container */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 100; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Modal content box */
+#modal-content {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Adjust size to fit the page width */
+    max-width: 500px; /* Optional: set a maximum width */
+    text-align: center;
+    border-radius: 10px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px; /* Add some space above buttons */
+}
+
+.confirm-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    flex: 1; /* Make buttons flexible to take up equal space */
+    margin: 0 5px; /* Space between buttons */
+}
+
+.yes-button {
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.yes-button:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.yes-button:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.no-button {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.no-button:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.no-button:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
    </style> 
+
+<script>
+        //for accept button
+        const acceptButtons = document.querySelectorAll(".accept-button");
+    acceptButtons.forEach(button => {
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+            // Show the confirmation modal for accepting
+            document.getElementById('confirmationModal').style.display = 'flex';
+        });
+    });
+
+    // Handle Yes and No buttons in the accept confirmation modal
+    document.getElementById('confirmYes').addEventListener('click', function() {
+        window.location.href = "../../../../../app/views/manager/events/page3/page3.php";
+        document.getElementById('confirmationModal').style.display = 'none';
+    });
+    document.getElementById('confirmNo').addEventListener('click', function() {
+        document.getElementById('confirmationModal').style.display = 'none';
+    });
+    </script>
 
 
     <div class="navbar">
@@ -125,7 +235,7 @@
                 <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
 
                 <div class="action-buttons">
-                    <div class="button-container accept-button" >Accept</div>
+                    <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
                     <br>
                     <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> <!--  -->
                 </div>
@@ -276,7 +386,7 @@
     <!-- Popup Modal -->
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
-            <p>Are you sure you want to accept?</p>
+            <p>Are you sure you want to accept <span id="event-id2"></span>?</p>
             <div class="modal-buttons">
                 
                 <button id="confirmYes" class="confirm-button yes-button">Yes</button>
@@ -290,7 +400,7 @@
     <!-- Popup Modal2 -->
     <div id="confirmationModal2" class="modal2">
         <div id="modal-content2">
-            <p>Are you sure you want to decline<span id="event-id"></span>?</p>
+            <p>Are you sure you want to decline <span id="event-id"></span>?</p>
             <div class="modal-buttons2">
                 <button id="confirmYes2" class="confirm-button yes-button2">Yes</button>
                 <button id="confirmNo2" class="confirm-button no-button2">No</button>
