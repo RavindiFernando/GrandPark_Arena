@@ -148,23 +148,80 @@
 
 <script>
         //for accept button
-        const acceptButtons = document.querySelectorAll(".accept-button");
-    acceptButtons.forEach(button => {
-        button.addEventListener("click", function(event) {
-            event.preventDefault();
-            // Show the confirmation modal for accepting
-            document.getElementById('confirmationModal').style.display = 'flex';
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+//for accept button
+const acceptButtons = document.querySelectorAll(".accept-button");
+acceptButtons.forEach(button => {
+    button.addEventListener("click", function(event) {
+        event.preventDefault();
+        // Show the confirmation modal for accepting
+        document.getElementById('confirmationModal').style.display = 'flex';
+    });
+});
+
+// Handle Yes and No buttons in the accept confirmation modal
+document.getElementById('confirmYes').addEventListener('click', function() {
+   // window.location.href = "../../../../../app/views/manager/events/page3/page3.php";
+    document.getElementById('confirmationModal').style.display = 'none';
+});
+document.getElementById('confirmNo').addEventListener('click', function() {
+    document.getElementById('confirmationModal').style.display = 'none';
+});
+
+// Handle Decline Buttons
+const declineButtons = document.querySelectorAll(".decline-button");
+declineButtons.forEach(button => {
+    button.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        // Get eventId from the decline button's data attribute
+        const eventId = this.getAttribute('data-id');
+        console.log( eventId );
+        // Show the confirmation modal
+        const modal = document.getElementById('confirmationModal2');
+        modal.style.display = 'flex';
+
+        // Pass the eventId to the modal's display span
+        document.getElementById('event-id').textContent = eventId;
+
+        // Handle Yes button click
+        document.getElementById('confirmYes2').addEventListener('click', function () {
+            // Construct the absolute URL
+           // const url = `${window.location.origin}/GPA-FrontEnd/ManagerEvent/deleteEvent`;
+
+            // Send an AJAX request to the server
+            fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent',  {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `eventId=${eventId}`
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Remove the booking row
+                        const row = button.closest('.table-row');
+                        if (row) row.remove();
+                        alert("Booking declined successfully.");
+                    } else {
+                        //alert("Failed to decline booking: " + data.message);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+
+            // Hide the modal
+            modal.style.display = 'none';
+        });
+
+        // Handle No button click
+        document.getElementById('confirmNo2').addEventListener('click', function () {
+            modal.style.display = 'none';
         });
     });
+});
+});
 
-    // Handle Yes and No buttons in the accept confirmation modal
-    document.getElementById('confirmYes').addEventListener('click', function() {
-        window.location.href = "../../../../../app/views/manager/events/page3/page3.php";
-        document.getElementById('confirmationModal').style.display = 'none';
-    });
-    document.getElementById('confirmNo').addEventListener('click', function() {
-        document.getElementById('confirmationModal').style.display = 'none';
-    });
     </script>
 
 

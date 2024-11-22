@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 */
 //new
-
+/*
 document.addEventListener("DOMContentLoaded", function () {
 
     //for accept button
@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
-
+*/
 
 
 // Close the modal when clicking outside of it
