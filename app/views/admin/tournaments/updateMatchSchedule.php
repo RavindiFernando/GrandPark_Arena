@@ -16,7 +16,7 @@
 <div class="navbar">
 <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'academy-player');
+        localStorage.setItem('userRole', 'admin');
     </script>
 </div> 
 
