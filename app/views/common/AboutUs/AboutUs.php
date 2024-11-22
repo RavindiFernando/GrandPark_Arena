@@ -83,12 +83,11 @@
 
     <!-- Header Section -->
     <div class="header-section">
-        <h1>Welcome to Grand Park Arena</h1>
+        <h1>About Grand Park Arena</h1>
     </div>
 
     <!-- Content Section -->
     <div class="content-section">
-        <h2>About Grand Park Arena</h2>
         <p>
             At Grand Park Arena, we celebrate the spirit of cricket and camaraderie. Nestled in the heart of Piliyandala, 
             our world-class cricket stadium is the ultimate destination for players and fans alike. Whether you're here 
