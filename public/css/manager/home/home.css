@@ -1,10 +1,9 @@
-/* General Styles */
 body {
     font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #dbdbdb;
-    color: #333;
+    background-color: #000;
+    color: #fff;
 }
 
 header {
@@ -43,6 +42,7 @@ header {
     font-weight: bold;
     color: #9B0000;
     min-height: 90px; /* Reduced height for better layout */
+    max-height: 390px;
 }
 
 .box h4 {
@@ -72,11 +72,14 @@ canvas {
 
 .box-players {
     grid-area: players;
+    
 }
 
 .box-events {
     grid-area: events;
+    
 }
+
 
 .box-tournaments {
     grid-area: tournaments;
@@ -89,6 +92,110 @@ canvas {
 .box-reports {
     grid-area: reports;
 }
+
+
+/* Box for Coaches */
+.box-coaches {
+    padding: 10px;
+}
+
+.coach-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    margin-left: 5px;
+}
+
+.coach-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.coach-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.coach-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.sessions-booked {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Hide bullets in the list */
+.box-coaches ul {
+    list-style-type: none; /* Removes the bullets */
+    padding-left: 0; /* Optional: removes the default left padding */
+    margin: 0; /* Optional: removes any default margin */
+}
+/* Tournaments Box Styles */
+.box-tournaments {
+    grid-area: tournaments;
+    padding: 20px;
+}
+
+.tournament-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tournament p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #666;
+}
+
+.tournament strong {
+    font-size: 18px;
+    color: #9B0000;
+}
+
+.days-left {
+    font-weight: bold;
+    color: #000;
+}
+
+/* Events Box Styles */
+.box-events {
+    grid-area: events;
+    padding: 20px;
+}
+
+.event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.event p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #666;
+}
+
+.event strong {
+    font-size: 18px;
+    color: #9B0000;
+}
+
+.days-left {
+    font-weight: bold;
+    color: #000;
+}
+/* Additional styling for the Pie chart */
+
+
+
 
 /* Responsive Design */
 @media (max-width: 768px) {

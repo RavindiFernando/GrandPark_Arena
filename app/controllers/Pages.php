@@ -35,6 +35,19 @@
 
     }
 
+    public function academyschedule()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyschedule.php';
+
+    }
+    public function payfee()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/payfee.php';
+
+    }
+
     public function orderhistory()
     {
         // Load the academystore.php file as a view
@@ -61,12 +74,7 @@
 
     }
 
-    public function payfee()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/payfee.php';
-
-    }
+    
 
     public function playerprofile()
     {
@@ -82,12 +90,7 @@
 
     }
 
-    public function academyschedule()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyschedule.php';
-
-    }
+    
 
     public function paymenthistory()
     {

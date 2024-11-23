@@ -48,7 +48,7 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest';
 
             if (userRole === 'manager') {
                 navbarActions.innerHTML = `
-                    <a href="/"><i class="fas fa-th-large"></i></a>
+                    <a href="<?php echo URLROOT; ?>/pages/managerdashboard"><i class="fas fa-th-large"></i></a>
                     <a href="/notices"><i class="fas fa-flag"></i></a>
                     <a href="/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
@@ -60,9 +60,9 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest';
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="/academyStore"><i class="fas fa-store"></i> <span class="navbar-text">Academy Store</span></a></li>
-                            <li><a href="/academySchedule"><i class="fas fa-calendar-alt"></i> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="/sessions"><i class="fas fa-money-bill-wave"></i> <span class="navbar-text">Payments</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/inventory"><i class="fas fa-store"></i> <span class="navbar-text">Academy Store</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/manageracschedule"><i class="fas fa-calendar-alt"></i> <span class="navbar-text">Academy Schedule</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/paymenthistory"><i class="fas fa-money-bill-wave"></i> <span class="navbar-text">Payments</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -149,9 +149,9 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest';
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="/academyStore"><i class="fas fa-store"></i> <span class="navbar-text">Academy Store</span></a></li>
-                            <li><a href="/academySchedule"><i class="fas fa-calendar-alt"></i> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="/sessions"><i class="fas fa-money-bill-wave"></i> <span class="navbar-text">Pay Fees</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/academystore"><i class="fas fa-store"></i> <span class="navbar-text">Academy Store</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/academyschedule"><i class="fas fa-calendar-alt"></i> <span class="navbar-text">Academy Schedule</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/payfee"><i class="fas fa-money-bill-wave"></i> <span class="navbar-text">Pay Fees</span></a></li>
                         </ul>
                     </li>
                     <li>

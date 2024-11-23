@@ -40,6 +40,7 @@
                                     <img src="<?php echo htmlspecialchars($item->image); ?>" alt="<?php echo htmlspecialchars($item->name); ?>" class="product-image">
                                     <h2><?php echo htmlspecialchars($item->name); ?></h2>
                                     <p>Rs. <?php echo htmlspecialchars($item->price); ?></p>
+                                    
                                     <p>Quantity: <?php echo htmlspecialchars($item->quantity); ?></p>
                                     <div class="product-actions">
                                         <i class="fa fa-pencil-square-o update-icon" aria-hidden="true"></i>
