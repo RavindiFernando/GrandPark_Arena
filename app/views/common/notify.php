@@ -1,5 +1,4 @@
 <?php
-// Sample notifications array with images and long content
 $notifications = [
     [
         "description" => str_repeat("Profile update details. ", 15),
@@ -7,15 +6,14 @@ $notifications = [
     ],
     [
         "description" => str_repeat("Please renew your subscription to avoid interruption. ", 20),
-        "image" => "" // No image for this notification
+        "image" => "../../../public/images/netBooking.jpg"
     ],
     [
-        "description" => str_repeat("Please renew your subscription to avoid interruption. ", 20),
+        "description" => str_repeat("Your arena booking has been confirmed! ", 20),
         "image" => "../../../public/images/arena.jpg"
     ]
 ];
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,11 +31,31 @@ $notifications = [
                     <img src="<?php echo htmlspecialchars($notification['image']); ?>" alt="Notification Image" class="notification-image">
                 <?php endif; ?>
                 <div class="notification-content">
-                    <p class="notification-text"><?php echo htmlspecialchars($notification['description']); ?></p>
+                    <p class="notification-text">
+                        <?php 
+                        $short_text = substr($notification['description'], 0, 100); 
+                        echo htmlspecialchars($short_text); 
+                        if (strlen($notification['description']) > 100) {
+                            echo '<span class="ellipsis">...</span> <a href="#" class="read-more">Read More</a>';
+                        }
+                        ?>
+                        <span class="full-text" style="display: none;"><?php echo htmlspecialchars($notification['description']); ?></span>
+                    </p>
                 </div>
-                <!--<button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>-->
+                <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
             </div>
         <?php endforeach; ?>
     </div>
+    <script>
+        document.querySelectorAll('.read-more').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const parent = link.closest('.notification-text');
+                parent.querySelector('.ellipsis').style.display = 'none';
+                parent.querySelector('.full-text').style.display = 'inline';
+                link.style.display = 'none';
+            });
+        });
+    </script>
 </body>
 </html>
