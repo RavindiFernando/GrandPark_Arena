@@ -2,6 +2,7 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: black;
+    overflow-x: hidden;
 }
 
 header {
@@ -12,6 +13,7 @@ header {
     padding: 15px 20px;
     color: black;
     height: 30px;
+    margin-left: 60px;
 }
 
 header h1 {
@@ -71,6 +73,10 @@ header .logo img {
     opacity: 1;  /* Ensure the color is applied fully */
 }
 
+main {
+    margin-left: 70px;
+}
+
 main h1 {
     margin-top: 20px;
     text-align: center;
@@ -93,7 +99,7 @@ main h1 {
     border-radius: 5px;
     padding: 8px; /* Reduced padding */
     width: 150px; /* Further reduced width */
-    height: 195px; /* Further reduced height */
+    height: 205px; /* Further reduced height */
     background-color: white;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
     display: flex;
@@ -148,3 +154,39 @@ main h1 {
     width: 100%; /* Make the container take up the full width */
 }
 
+#category-filter {
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: black;
+    color: white;
+    border: none;
+    margin-right: 10px;
+}
+
+#category-filter:hover {
+    background-color: #000;
+    color: #fff;
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+.category-section {
+    margin-bottom: 30px;
+}
+
+.category-heading {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 20px 0;
+    text-transform: capitalize;
+    color: #fff;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 10px;
+}
+
+.product-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}

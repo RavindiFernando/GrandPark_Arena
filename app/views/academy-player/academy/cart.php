@@ -6,18 +6,19 @@
     <title>GPA Academy Store - Cart</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/academy-player/academy/cart.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css"> 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
 <body>
-<div class="navbar">
+
 <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player');
+        localStorage.setItem('userRole', 'academy-player');
     </script>
-</div>
+
     <div class="container">
         <!-- Header Section -->
         <header>
@@ -88,14 +89,7 @@
             <button class="cart-btn checkout-btn">Check Out</button>
         </div>
     </div>
-    <script src="/GPA-FrontEnd/public/js/academyplayer/academy/cart.js"></script>
-    <script>
-        localStorage.setItem('userRole', 'registered');
-        document.addEventListener("DOMContentLoaded", function () {
-            const searchInput = document.getElementById("search");
-        });
-    </script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
+    <script src="/GPA-FrontEnd/public/js/academyplayer/academy/cart.js"></script>    
     <?php include APPROOT . '/views/components/footer.php'; ?>
 </body>
 </html>

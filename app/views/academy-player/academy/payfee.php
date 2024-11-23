@@ -11,12 +11,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="navbar">
 <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
         localStorage.setItem('userRole', 'academy-player');
     </script>
-</div>
+
     
     <div class="payment-container">
         <form class="payment-form">
@@ -58,7 +57,7 @@
             <img src="/GPA-FrontEnd/public/images/academy/virat.jpg" alt="Payment Image">
         </div>
     </div>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
+    
     <?php include APPROOT . '/views/components/footer.php'; ?>
 </body>
 </html>
