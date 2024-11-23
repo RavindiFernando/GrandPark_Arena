@@ -187,5 +187,20 @@
             require_once APPROOT . '/views/admin/tournaments/updateTournamentSchedule.php';
         }
 
+        public function scheduleMatch() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/scheduleMatch.php';
+        }
+
+        public function Table_scheduleMatch() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/Table_scheduleMatch.php';
+        }
+
+        public function teamApproval() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/teamApproval.php';
+        }        
+
     }
 
