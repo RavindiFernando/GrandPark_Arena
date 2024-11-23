@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manager Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/admin/home/home.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Add Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -15,288 +15,133 @@
     <script>
         localStorage.setItem('userRole', 'admin');
     </script>
-    <div class="dashboard">
-        <header>
-            <h3>Welcome to the Grand Park Arena Admin's Portal!</h3>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Grand Park Arena Admin Dashboard</h1>
+            <p>Welcome back! Here's an overview of the latest stats and activities.</p>
         </header>
+
         <div class="dashboard-grid">
-            <div class="box box-coaches">
-                <h4>Top Coaches</h4>
+            <!-- Overview Cards -->
+            <div class="box overview-box">
+                <h3>Total Players</h3>
+                <p class="count">150</p>
+                <p>Academy Players: <span>100</span></p>
+                <p>General Players: <span>50</span></p>
+            </div>
+            <div class="box overview-box">
+                <h3>Active Coaches</h3>
+                <p class="count">15</p>
+                <p>Sessions this month: <span>180</span></p>
+            </div>
+            <div class="box overview-box">
+                <h3>Upcoming Events</h3>
+                <p class="count">2</p>
+                <p>Next: <span>Winter Splash (10 Dec 2024)</span></p>
+            </div>
+            <div class="box overview-box">
+                <h3>New Registrations</h3>
+                <p class="count">25</p>
+                <p>Last Month: <span>20</span></p>
+            </div>
+
+            <!-- Detailed Sections -->
+            <div class="box detailed-box">
+                <h3>Top Coaches</h3>
+                <div class="list coaches-list">
+                    <div class="coach-item">
+                        <img src="/GPA-FrontEnd/public/images/coaches/coach1.jpg" alt="Coach 1">
+                        <div>
+                            <p class="coach-name">Vajira Sampath</p>
+                            <p>Sessions: <span>80</span></p>
+                        </div>
+                    </div>
+                    <div class="coach-item">
+                        <img src="/GPA-FrontEnd/public/images/coaches/coach2.jpg" alt="Coach 2">
+                        <div>
+                            <p class="coach-name">John Doe</p>
+                            <p>Sessions: <span>75</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box chart-box">
+                <h3>Player Distribution</h3>
+                <canvas id="playerChart"></canvas>
+            </div>
+
+            <div class="box chart-box">
+                <h3>Monthly Player Growth</h3>
+                <canvas id="growthChart"></canvas>
+            </div>
+
+            <div class="box events-box">
+                <h3>Upcoming Tournaments</h3>
                 <ul>
                     <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach1.jpg" alt="Coach 1" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">Vajira Sampath</p>
-                                <p class="sessions-booked">Sessions Booked: 80</p>
-                            </div>
-                        </div>
+                        <strong>Winter Splash</strong>
+                        <p>Date: 10 December 2024</p>
+                        <p>Days Left: <span class="days-left" data-date="2024-12-10"></span></p>
                     </li>
                     <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach2.jpg" alt="Coach 2" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">John Doe</p>
-                                <p class="sessions-booked">Sessions Booked: 75</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach3.jpeg" alt="Coach 3" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">Alice Johnson</p>
-                                <p class="sessions-booked">Sessions Booked: 70</p>
-                            </div>
-                        </div>
+                        <strong>King of Thrones</strong>
+                        <p>Date: 15 January 2025</p>
+                        <p>Days Left: <span class="days-left" data-date="2025-01-15"></span></p>
                     </li>
                 </ul>
             </div>
 
-            <!-- Players Box -->
-            <!-- Players Box -->
-            <div class="box box-players">
-                <h4>Players</h4>
-                <p>Total Players: 150</p>
-                <p>Academy Players: 100</p>
-                <p>General Players: 50</p>
-            </div>
-
-
-            <!-- Upcoming Events Box -->
-            <!-- Upcoming Events Box -->
-            <div class="box box-events">
-                <h4>Upcoming Events</h4>
-                <div class="event-list">
-                    <div class="event">
-                        <p><strong>Event 1</strong></p>
-                        <p>Date: December 2024</p>
-                        <p>Days Left: <span class="days-left" data-date="2024-12-15"></span></p>
-                    </div>
-                    <div class="event">
-                        <p><strong>Event 2</strong></p>
-                        <p>Date: January 2025</p>
-                        <p>Days Left: <span class="days-left" data-date="2025-01-20"></span></p>
-                    </div>
-                </div>
-            </div>
-            <script>
-                // Function to calculate days left
-                function calculateDaysLeft(dateString) {
-                    const eventDate = new Date(dateString);
-                    const today = new Date();
-                    const timeDifference = eventDate - today;
-                    const daysLeft = Math.ceil(timeDifference / (1000 * 3600 * 24)); // Convert milliseconds to days
-                    return daysLeft;
-                }
-
-                // Update the days left for each event
-                document.querySelectorAll('.days-left').forEach(element => {
-                    const eventDate = element.getAttribute('data-date');
-                    const daysLeft = calculateDaysLeft(eventDate);
-                    element.textContent = daysLeft > 0 ? daysLeft : 'Event Started';
-                });
-            </script>
-
-
-            <!-- Tournaments Box -->
-            <!-- Tournaments Box -->
-            <div class="box box-tournaments">
-                <h4>Upcoming Tournaments</h4>
-                <div class="tournament-list">
-                    <div class="tournament">
-                        <p><strong>Winter Splash</strong></p>
-                        <p>Date:10 December 2024</p>
-                        <p>Days Left: <span class="days-left" data-date="2024-12-10"></span></p>
-                    </div>
-                    <div class="tournament">
-                        <p><strong>King of Thrones</strong></p>
-                        <p>Date: 15 January 2025</p>
-                        <p>Days Left: <span class="days-left" data-date="2025-01-15"></span></p>
-                    </div>
-                </div>
-            </div>
-            <script>
-                // Function to calculate days left
-                function calculateDaysLeft(dateString) {
-                    const tournamentDate = new Date(dateString);
-                    const today = new Date();
-                    const timeDifference = tournamentDate - today;
-                    const daysLeft = Math.ceil(timeDifference / (1000 * 3600 * 24)); // Convert milliseconds to days
-                    return daysLeft;
-                }
-
-                // Update the days left for each tournament
-                document.querySelectorAll('.days-left').forEach(element => {
-                    const tournamentDate = element.getAttribute('data-date');
-                    const daysLeft = calculateDaysLeft(tournamentDate);
-                    element.textContent = daysLeft > 0 ? daysLeft : 'Event Started';
-                });
-            </script>
-
-
-            <!-- Stats Box -->
-            <div class="box box-stats">
-                <h4>Stats</h4>
-                <canvas id="statsChart"></canvas>
-            </div>
-
-            <!-- Reports Box -->
-            <div class="box box-reports">
-                <h4>Reports</h4>
-                <p>Monthly Reports</p>
+            <div class="box reports-box">
+                <h3>Generate Reports</h3>
+                <p>Monthly or Yearly Summary</p>
                 <button class="btn">Generate Report</button>
-            </div>
-
-            <!-- Dashboard Overview Box -->
-            <div class="box box-dashboard">
-
-                <h4>No.of.players in each category</h4>
-                <!-- Example chart -->
-                <canvas id="overviewChart"></canvas>
-            </div>
-
-            <!-- Last Month Box -->
-            <div class="box box-last-month">
-                <h4>Summary of newly joined players in past months</h4>
-                <canvas id="lastMonthChart"></canvas>
             </div>
         </div>
     </div>
 
     <script>
-        // Example for chart data initialization using Chart.js
-        var ctx = document.getElementById('overviewChart').getContext('2d');
-        var overviewChart = new Chart(ctx, {
-            type: 'bar', // Change to bar chart
+        // Example charts using Chart.js
+        const playerCtx = document.getElementById('playerChart').getContext('2d');
+        const playerChart = new Chart(playerCtx, {
+            type: 'pie',
             data: {
-                labels: ['Under 10', 'Under 13', 'Under 15', 'Under18'], // Categories of players
+                labels: ['Academy Players', 'General Players'],
                 datasets: [{
-                    label: 'Number of Players',
-                    data: [50, 40, 35, 75], // Example data: replace with actual numbers
-                    backgroundColor: [
-                        'rgba(255, 99, 132, 0.7)', // Junior - soft red
-                        'rgba(75, 192, 192, 0.7)', // Senior - mint green
-                        'rgba(255, 159, 64, 0.7)', // General - orange
-                        'rgba(153, 102, 255, 0.7)' // Academy - lavender
-                    ],
-                    borderColor: [
-                        'rgba(255, 99, 132, 1)', // Junior - red border
-                        'rgba(75, 192, 192, 1)', // Senior - green border
-                        'rgba(255, 159, 64, 1)', // General - orange border
-                        'rgba(153, 102, 255, 1)' // Academy - purple border
-                    ],
-
-                    borderWidth: 1,
-                    barThickness: 50, // Specify the bar thickness (in pixels)
-                    maxBarThickness: 50 // Ensure bars don’t exceed this width
+                    label: 'Player Distribution',
+                    data: [100, 50],
+                    backgroundColor: ['#3498db', '#e74c3c']
                 }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top'
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${context.raw} players`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Age Category'
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Number of Players'
-                        }
-                    }
-                }
             }
         });
 
-
-        var ctx2 = document.getElementById('lastMonthChart').getContext('2d');
-        var lastMonthChart = new Chart(ctx2, {
-            type: 'bar',
-            data: {
-                labels: ['July', 'August', 'September', 'October', 'November'], // Past months
-                datasets: [{
-                        label: 'Academy Players',
-                        data: [15, 20, 12, 18, 25], // Example data for Academy Players
-                        backgroundColor: 'rgba(54, 162, 235, 0.7)', // Blue color for Academy Players
-                        borderColor: 'rgba(54, 162, 235, 1)',
-                        borderWidth: 1
-                    },
-                    {
-                        label: 'General Players',
-                        data: [10, 15, 8, 12, 20], // Example data for General Players
-                        backgroundColor: 'rgba(255, 99, 132, 0.7)', // Red color for General Players
-                        borderColor: 'rgba(255, 99, 132, 1)',
-                        borderWidth: 1
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top' // Position of the legend
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${context.raw} players`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Months'
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Number of Players'
-                        }
-                    }
-                }
-            }
-        });
-
-
-        var ctx3 = document.getElementById('statsChart').getContext('2d');
-        var statsChart = new Chart(ctx3, {
+        const growthCtx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(growthCtx, {
             type: 'line',
             data: {
-                labels: ['2020', '2021', '2022', '2023'],
+                labels: ['July', 'August', 'September', 'October', 'November'],
                 datasets: [{
-                    label: 'No.of.players each year',
-                    data: [25, 45, 35, 60],
+                    label: 'New Players',
+                    data: [15, 20, 12, 18, 25],
                     borderColor: '#9B0000',
                     fill: false
                 }]
             }
         });
 
-        // Pie chart for total players distribution
-        
+        // Calculate days left for events
+        function calculateDaysLeft(dateString) {
+            const eventDate = new Date(dateString);
+            const today = new Date();
+            const timeDiff = eventDate - today;
+            return Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        }
+
+        document.querySelectorAll('.days-left').forEach(el => {
+            const daysLeft = calculateDaysLeft(el.dataset.date);
+            el.textContent = daysLeft > 0 ? `${daysLeft} days` : 'Event Started';
+        });
     </script>
 </body>
 
