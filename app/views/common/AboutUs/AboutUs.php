@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us</title>
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css"> 
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css"> 
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -17,7 +17,7 @@
             background-color: #f4f4f4;
         }
         .header-section {
-            background: url('../../../../public/images/aboutus.jpg') no-repeat center center/cover;
+            background: url('/GPA-FrontEnd/public/images/aboutus.jpg') no-repeat center center/cover;
             height: 400px;
             display: flex;
             align-items: center;
@@ -79,8 +79,12 @@
     </style>
 </head>
 <body>
-    <?php include '../../components/navbar.php'; ?> 
-
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<script>
+        localStorage.setItem('userRole', 'guest');
+ </script>
+</div>
     <!-- Header Section -->
     <div class="header-section">
         <h1>About Grand Park Arena</h1>

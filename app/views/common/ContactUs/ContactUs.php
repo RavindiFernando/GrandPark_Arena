@@ -4,18 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us</title>
-    <link rel="stylesheet" href="../../../../public/css/components/banner.css"> 
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css"> 
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <link rel="stylesheet" href="./public/css/components/buttons.css">
 </head>
 <body style="font-family: Arial, sans-serif; margin: 0; padding: 0;">
-    <?php include '../../components/navbar.php'; ?> 
-    <script>
-        localStorage.setItem('userRole', 'guest'); 
-    </script>
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<script>
+        localStorage.setItem('userRole', 'guest');
+ </script>
+</div>
 
     <!-- Directions Box (Google Map) -->
     <div style="width: 100%; height: 400px; padding: 10px;">
