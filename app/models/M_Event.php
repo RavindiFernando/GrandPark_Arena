@@ -15,15 +15,11 @@ class M_Event
         $this->db = new Database(); // Initialize Database connection
         
     }
-
-    // Add a new event booking to the database
     public function addBooking($data)
     {
-        // Prepare the SQL query
-        $this->db->query('INSERT INTO `event` (name, event_type, date, time_from, time_to, contact, email, payment, pay_status, status)
-                          VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :payment, :pay_status, :status)');
-    
-        // Bind the data
+        $this->db->query('INSERT INTO `event` (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment)
+                          VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price)');
+        
         $this->db->bind(':name', $data['name']);
         $this->db->bind(':event_type', $data['event_type']);
         $this->db->bind(':date', $data['date']);
@@ -31,25 +27,19 @@ class M_Event
         $this->db->bind(':time_to', $data['time_to']);
         $this->db->bind(':contact', $data['contact']);
         $this->db->bind(':email', $data['email']);
-        $this->db->bind(':payment', $data['payment'] ?? 'pending'); // Use null coalescing for defaults
-        $this->db->bind(':pay_status', $data['pay_status'] ?? 'pending');
-        $this->db->bind(':status', $data['status'] ?? 'pending');
+
+        $this->db->bind(':pay_status', $data['pay_status']);
+        $this->db->bind(':status', $data['status']);
+        $this->db->bind(':price', $data['price']);
     
-        // Execute the query and check for errors
         try {
-            if ($this->db->execute()) {
-                return true;
-            } else {
-                // Optionally log the error for debugging
-                error_log('Error adding booking: ' . $this->db->errorInfo());
-                return false;
-            }
+            return $this->db->execute();
         } catch (Exception $e) {
-            // Catch and log any exceptions
             error_log('Database error: ' . $e->getMessage());
             return false;
         }
     }
+    
     
 
     // Get the event associated with the session ID (eventId in session)
@@ -68,7 +58,7 @@ class M_Event
     // Get all bookings
     public function getAllBookings()
     {
-        $this->db->query('SELECT * FROM `event`');
+        $this->db->query('SELECT * FROM `event` ORDER BY date DESC');
         if ($this->db->execute()) {
             return $this->db->resultSet();
         } else {
@@ -83,33 +73,42 @@ class M_Event
         $this->db->bind(':eventId', $eventId);
         $this->db->execute();
     }
-   
-
     public function checkAvailableSlot($date, $time_from, $time_to) {
-        // Prepare the SQL query with placeholders
-        $sql = "SELECT * FROM `event` 
-                WHERE date = :date 
-                AND (time_from < :time_to AND time_to > :time_from)
-                OR (status = 'confirm' OR pay_status = 'confirm')";
+        // First, check if there are any confirmed bookings for the entire day
+        $sqlCheckConfirmed = "SELECT * FROM `event` WHERE date = :date AND (status = 'confirmed' OR pay_status = 'confirmed')";
     
         // Bind parameters to prevent SQL injection
-        $this->db->query($sql);
+        $this->db->query($sqlCheckConfirmed);
+        $this->db->bind(':date', $date);
+        $this->db->execute();
+    
+        // If there is any confirmed booking for the entire day, deny new booking
+        if ($this->db->rowCount() > 0) {
+            return false; // Entire day is booked because there is a confirmed booking
+        }
+    
+        // Check for overlapping time slots
+        $sqlCheckOverlap = "SELECT * FROM `event` 
+                            WHERE date = :date 
+                            AND (time_from < :time_to AND time_to > :time_from) 
+                            AND (status != 'declined')"; // Exclude declined status
+    
+        $this->db->query($sqlCheckOverlap);
         $this->db->bind(':date', $date);
         $this->db->bind(':time_from', $time_from);
         $this->db->bind(':time_to', $time_to);
-    
-        // Execute the query
         $this->db->execute();
     
-        // Check for overlapping bookings
-        return $this->db->rowCount() === 0;
+        // If there are overlapping bookings, deny the new booking
+        if ($this->db->rowCount() > 0) {
+            return true; // Slot is already booked for this time period
+        }
+    
+        // If no confirmed bookings for the entire day, and no overlap in the requested time slot, allow booking
+        return true;
     }
     
     
-    
-    
-
-
     }
 
 

@@ -143,6 +143,13 @@
     background-color: #e9ecef;
     box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
+.input-group1 {
+    display: flex;
+    
+    height: 8vh;
+
+}
+
 
    </style> 
 
@@ -283,27 +290,29 @@ declineButtons.forEach(button => {
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'pending'): ?>
             <div class="table-row">
-                <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
-                <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>
-                <span class="k4"><?php echo htmlspecialchars($booking->email); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 
-                <span class="k4"><?php echo htmlspecialchars($booking->event_type); ?></span>
-                <span class="k5"><?php echo htmlspecialchars($booking->date); ?></span>
-                <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
+               <span class="k"><?php echo htmlspecialchars($booking->date); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
 
-                <div class="action-buttons">
+                <!--<div class="action-buttons">
                     <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
                     <br>
-                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> <!--  -->
-                </div>
-
-                <!--<div class="input-group">
-                    <input type="number" class="amount-input" id="input1" required>
-                    <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
+                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> 
                 </div>-->
+
+                <div class="input-group1"><!--in the previous time ,div class="input-group" -->
+              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
+                    <br>
+                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> 
+                </div>
                 <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
                <!-- <div class="output1"></div>
                 <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
+               
             </div>
         <?php endif; ?>
     <?php endforeach; ?>

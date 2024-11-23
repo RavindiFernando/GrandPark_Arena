@@ -13,6 +13,40 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/popup2.css">
 </head>
 <body>
+<script>
+function filterByDate() {
+   
+    
+    // Get the selected date from the date input (in YYYY-MM-DD format)
+    const selectedDate = document.getElementById('category').value;
+    console.log("Selected Date:", selectedDate);
+
+    // Get all rows in the table (excluding the header row)
+    const rows = document.querySelectorAll('.table-row2');
+
+    rows.forEach(row => {
+        // Extract the date from the table row (e.g., "2025-4-23")
+        const rowDateText = row.querySelector('.date').textContent.trim();
+        
+        // Convert the row date into YYYY-MM-DD format
+        const [year, month, day] = rowDateText.split('-');
+        const formattedRowDate = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+        console.log("Row Date:", formattedRowDate);
+
+        // Compare the selected date with the row date
+        if (selectedDate === formattedRowDate) {
+            // If the dates match, show the row
+            row.style.display = 'flex'; // Use 'flex' if you're using flexbox for layout
+        } else {
+            // If the dates do not match, hide the row
+            row.style.display = 'none';
+        }
+    });
+}
+
+
+
+</script>
 
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>

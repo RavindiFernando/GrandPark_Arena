@@ -132,10 +132,11 @@ document.addEventListener("DOMContentLoaded", function() {
                         if (status === 'confirmed' && payment === 'pending') {
                             paymentButton.style.display = 'inline-block'; // Show payment button
                         }
-                        else if(status=== 'declined') {
+                        //comment this line of the latest update
+                        /*else if(status=== 'declined') {
                             paymentButton.style.visibility = 'hidden';// Hide payment button
-                            button.style.visibility = 'hidden';// Hide cancel button
-                        }
+                            button.style.display='inline-block';
+                        }*/
                         else{
                             paymentButton.style.visibility = 'hidden';
                         }
@@ -268,7 +269,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 
             });
         });*/
-        
+        /*
         function filterByDate() {
             // Get the selected date from the date input (in YYYY-MM-DD format)
             const selectedDate = document.getElementById('category').value;
@@ -303,7 +304,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     row.style.display = 'none';
                 }
             });
-        }
+        }*/
         
         function hideModal() {
             const modal = document.querySelector('.cancelationModal');
