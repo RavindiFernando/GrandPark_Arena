@@ -7,10 +7,11 @@
 
    //Register the user
     public function register($data) {
-        $this->db->query('INSERT INTO Users(name,email,password) VALUES(:name, :email, :password)') ;
-        $this->db->bind(':name', $data['name']);
+        $this->db->query('INSERT INTO Users ( userId,email,password,userType) VALUES(:userId, :email, :password, :userType)') ;
+        $this->db->bind(':userId', $data['userId']);
         $this->db->bind(':email', $data['email']);
         $this->db->bind(':password', $data['password']);
+        $this->db->bind(':userType', $data['userType']);
 
         if($this->db->execute()) {
             return true;

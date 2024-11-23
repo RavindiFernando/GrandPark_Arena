@@ -82,7 +82,6 @@
 
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
 </body>
 
 </html>

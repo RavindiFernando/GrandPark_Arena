@@ -21,17 +21,17 @@
             </div>
             <div class="content">
                 <!-- Academy Player Form -->
-                <form class="signup-container" id="sign_up" method="POST" action="/PlayerController/registerAcademyPlayer">
+                <form class="signup-container" id="sign_up" method="POST" action=''>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="first_name" required placeholder="First Name">
+                        <input class="input-i" type="text" name="firstName" required placeholder="First Name">
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="last_name" required placeholder="Last Name">
+                        <input class="input-i" type="text" name="lastName" required placeholder="Last Name">
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="date" name="date_of_birth" required placeholder="Date of Birth">
+                        <input class="input-i" type="date" name="dateOfBirth" required placeholder="Date of Birth">
                         <i class="fas fa-calendar"></i>
                     </div>
                     <div class="input-icon">
@@ -39,7 +39,7 @@
                         <i class="fas fa-venus-mars"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="tel" name="contact_number" required placeholder="Contact Number">
+                        <input class="input-i" type="tel" name="contactNumber" required placeholder="Contact Number">
                         <i class="fas fa-phone"></i>
                     </div>
                     <div class="input-icon">
@@ -47,15 +47,15 @@
                         <i class="fas fa-envelope"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="parent_name" required placeholder="Parent Name">
+                        <input class="input-i" type="text" name="parentName" required placeholder="Parent Name">
                         <i class="fas fa-user-friends"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="medical_issue" placeholder="Medical Issue (if any)">
+                        <input class="input-i" type="text" name="medicalIssue" placeholder="Medical Issue (if any)">
                         <i class="fas fa-notes-medical"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="age_category" required placeholder="Age Category">
+                        <input class="input-i" type="text" name="ageCategory" required placeholder="Age Category">
                         <i class="fas fa-child"></i>
                     </div>
                     <button type="submit" name="signup" style="color: white;">Register</button>
@@ -63,17 +63,17 @@
                 </form>
 
                 <!-- General Player Form -->
-                <form class="login-container" id="login" method="POST" action="/PlayerController/registerGeneralPlayer">
+                <form class="login-container" id="login" method="POST" action="/GPA-FrontEnd/users/registerGeneralPlayer">
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="first_name" required placeholder="First Name">
+                        <input class="input-i" type="text" name="firstName" required placeholder="First Name">
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="last_name" required placeholder="Last Name">
+                        <input class="input-i" type="text" name="lastName" required placeholder="Last Name">
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="date" name="date_of_birth" required placeholder="Date of Birth">
+                        <input class="input-i" type="date" name="dateOfBirth" required placeholder="Date of Birth">
                         <i class="fas fa-calendar"></i>
                     </div>
                     <div class="input-icon">
@@ -81,7 +81,7 @@
                         <i class="fas fa-venus-mars"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="tel" name="contact_number" required placeholder="Contact Number">
+                        <input class="input-i" type="tel" name="contactNumber" required placeholder="Contact Number">
                         <i class="fas fa-phone"></i>
                     </div>
                     <div class="input-icon">
@@ -93,7 +93,7 @@
                         <i class="fas fa-lock"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="password" name="confirm_password" required placeholder="Confirm password">
+                        <input class="input-i" type="password" name="confirmPassword" required placeholder="Confirm password">
                         <i class="fas fa-lock"></i>
                     </div>
                     <button type="submit" name="login" style="color: white;">Register</button>
@@ -113,7 +113,7 @@
         </div>
     </div>
 
-    <script src="/GPA-FrontEnd/public/js/components/playerregistration.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/playerRegistration.js"></script>
 </body>
 
 </html>

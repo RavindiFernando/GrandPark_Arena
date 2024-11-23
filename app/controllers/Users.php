@@ -1,108 +1,166 @@
 <?php
     class Users extends Controller {
-        /* private $userModel; */
+        private $userModel;
+        private $playerModel;
         public function __construct() {
             $this->userModel = $this->model('M_Users');
+            $this->playerModel = $this->model('M_Player');
         }
 
-        /* public function register() {
-        } */
+        public function index() {
+            
+        }
 
-        /*kavindu's part*/
-        public function register() {
-            if($_SERVER['REQUEST_METHOD']=='POST'){
-                // form is submitting
-                //validate the data
-                $_POST = filter_input_array(INPUT_POST,FILTER_SANITIZE_STRING);
-                //input data
-
+        public function registerGeneralPlayer() {
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                // Sanitize input
+                $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+        
+                // Input data
                 $data = [
-                    'name' => trim($_POST['name']),
+                    'firstName' => trim($_POST['firstName']),
+                    'lastName' => trim($_POST['lastName']),
+                    'dateOfBirth' => trim($_POST['dateOfBirth']),
+                    'gender' => trim($_POST['gender']),
+                    'contactNumber' => trim($_POST['contactNumber']),
                     'email' => trim($_POST['email']),
                     'password' => trim($_POST['password']),
-                    'confirm_pasword' => trim($_POST['confirm_password']),
-
-                    'name_err' => '',
+                    'confirmPassword' => trim($_POST['confirmPassword']),
+                    'playerType' => 'General', // Set type as 'general' for general players
+        
+                    'firstName_err' => '',
+                    'lastName_err' => '',
+                    'dateOfBirth_err' => '',
+                    'gender_err' => '',
+                    'contactNumber_err' => '',
                     'email_err' => '',
                     'password_err' => '',
-                    'confirm_pasword_err' => ''
-                    
+                    'confirmPassword_err' => ''
                 ];
 
-                //validata each input
-                //validata name
-                if(empty($data['name'])) {
-                    $data['name_err'] = 'Please enter the name';
+                // Validate First Name
+                if (empty($data['firstName'])) {
+                    $data['firstName_err'] = 'Please enter first name';
                 }
 
-                if(empty($data['email'])) {
-                    $data['email_err'] = 'Please enter the email';
+                // Validate Last Name
+                if (empty($data['lastName'])) {
+                    $data['lastName_err'] = 'Please enter last name';
                 }
-                else{
-                    //check email is already register or not
-                    if($this->userModel->findUserByEmail($data['email'])) {
-                        // User is found
-                        $data['email_err'] = 'email is already register';
+
+                // Validate Date of Birth
+                if (empty($data['dateOfBirth'])) {
+                    $data['dateOfBirth_err'] = 'Please enter date of birth';
+                }
+
+                // Validate Gender
+                if (empty($data['gender'])) {
+                    $data['gender_err'] = 'Please enter gender';
+                }
+
+                // Validate Contact Number
+                if (empty($data['contactNumber'])) {
+                    $data['contactNumber_err'] = 'Please enter contact number';
+                }
+
+                // Validate Email
+                if (empty($data['email'])) {
+                    $data['email_err'] = 'Please enter email';
+                } elseif ($this->userModel->findUserByEmail($data['email'])) {
+                    $data['email_err'] = 'Email is already registered';
+                }
+
+                // Validate Password
+                if (empty($data['password'])) {
+                    $data['password_err'] = 'Please enter password';
+                } elseif (strlen($data['password']) < 6) {
+                    $data['password_err'] = 'Password must be at least 6 characters';
+                }
+
+                // Validate Confirm Password
+                if (empty($data['confirmPassword'])) {
+                    $data['confirmPassword_err'] = 'Please confirm password';
+                } elseif ($data['password'] != $data['confirmPassword']) {
+                    $data['confirmPassword_err'] = 'Passwords do not match';
+                }
+
+                // Make sure errors are empty
+                if (empty($data['firstName_err']) && empty($data['lastName_err']) && 
+                    empty($data['dateOfBirth_err']) && empty($data['gender_err']) && 
+                    empty($data['contactNumber_err']) && empty($data['email_err']) && 
+                    empty($data['password_err']) && empty($data['confirmPassword_err'])) {
+                    
+                    // Hash Password
+                    $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+
+                    // Begin transaction
+                    $this->db->beginTransaction();
+
+                    try {
+                        // Register Player
+                        $playerId = $this->userModel->registerPlayer([
+                            'firstName' => $data['firstName'],
+                            'lastName' => $data['lastName'],
+                            'dateOfBirth' => $data['dateOfBirth'],
+                            'gender' => $data['gender'],
+                            'contactNumber' => $data['contactNumber'],
+                            'playerType' => $data['playerType']
+                        ]);
+
+                        if ($playerId) {
+                            // Register User
+                            $userRegistered = $this->userModel->register([
+                                'userId' => $playerId,
+                                'email' => $data['email'],
+                                'password' => $data['password'],
+                                'type' => 'player'
+                            ]);
+
+                            if ($userRegistered) {
+                                $this->db->commit();
+                                flash('register_success', 'You are registered and can log in');
+                                redirect('users/login');
+                            } else {
+                                throw new Exception('User registration failed');
+                            }
+                        } else {
+                            throw new Exception('Player registration failed');
+                        }
+                    } catch (Exception $e) {
+                        $this->db->rollBack();
+                        flash('register_error', 'Something went wrong during registration: ' . $e->getMessage());
+                        $this->view('components/playerRegistration', $data);
                     }
-
+                } else {
+                    // Load view with errors
+                    $this->view('components/playerRegistration', $data);
                 }
-
-                //valiate password
-                if(empty($data['password'])) {
-                    $data['password_err'] = 'please enter a password';
-                }
-
-                elseif(empty($data['confirm_password'])){
-                    $data['confirm_password_err'] = 'please confirm the password';
-                }
-
-                else{
-                    if($data['password']  != $data['confirm_pasword'] ){
-                        
-                            $data['confirm_password_err'] = 'password  are not matching';
-                        
-                    }
-                }
-
-                //validation i completed and no error then register the user
-                if(empty($data['name_err']) && empty($data['email_err']) && empty($data['password_err']) && empty($data['confirm_password_err'])){
-                    //Hash the password
-                    $data['password'] = password_hash($data['password'],PASSWORD_DEFAULT);
-                    //Register user
-                    if($this->userModel->register($data)){
-                       redirect('Users/login'); 
-                    }
-                    else{
-                        die('Something went wrong');
-                    }
-                }
-                else{
-                                    //load view
-                $this->view('users/v_register', $data);
-
-                }
-            }
-            else{
-                //initial form
+            } else {
+                // Init data
                 $data = [
-                    'name' => '',
+                    'firstName' => '',
+                    'lastName' => '',
+                    'dateOfBirth' => '',
+                    'gender' => '',
+                    'contactNumber' => '',
                     'email' => '',
                     'password' => '',
-                    'confirm_pasword' => '',
-
-                    'name_err' => '',
+                    'confirmPassword' => '',
+                    'firstName_err' => '',
+                    'lastName_err' => '',
+                    'dateOfBirth_err' => '',
+                    'gender_err' => '',
+                    'contactNumber_err' => '',
                     'email_err' => '',
                     'password_err' => '',
-                    'confirm_pasword_err' => ''
-                    
+                    'confirmPassword_err' => ''
                 ];
-                //load view
-                $this->view('users/v_register', $data);
+
+                // Load view
+                $this->view('components/playerRegistration', $data);
             }
-
-            
-
         }
+            
 
 
         public function login() {

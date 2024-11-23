@@ -20,7 +20,7 @@
         localStorage.setItem('userRole', 'general-player');
     </script>
 
-    <div id="banner-section"></div>
+    <!-- <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
         const sessionBannerItems = [
@@ -31,27 +31,34 @@
 
         const bannerElement = createBanner(sessionBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
-    </script>
+    </script> -->
     
-    <div class="venue-select-container">
-        <select id="venue-select">
-            <option value="Net A - Machine">Net A (With Bowling Machine)</option>
-            <option value="Net A">Net A</option>
-            <option value="Net B">Net B</option>
-            <option value="Net C">Net C</option>
-            <option value="Net D">Net D</option>
-        </select>
+    <div class="sub-navbar">
+        <h1>Private Coaching</h1>
+        <div class="selects-container">
+            <div class="select-group">
+                <label for="venue-select">Select Net</label>
+                <select id="venue-select">
+                    <option value="Net A - Machine">Net A (With Bowling Machine)</option>
+                    <option value="Net A">Net A</option>
+                    <option value="Net B">Net B</option>
+                    <option value="Net C">Net C</option>
+                    <option value="Net D">Net D</option>
+                </select>
+            </div>
+            <div class="select-group">
+                <label for="coach-select">Select Coach</label>
+                <select id="coach-select">
+                    <option value="Coach1">Vajira Sampath</option>
+                    <option value="Coach2">Coach2</option>
+                    <option value="Coach3">Coach3</option>
+                    <option value="Coach4">Coach4</option>
+                    <option value="Coach5">Coach5</option>
+                </select>
+            </div>
+        </div>
     </div>
-   
-    <div class="coach-select-container">
-        <select id="coach-select">
-            <option value="Coach1">Vajira Sampath</option>
-            <option value="Coach2">Coach2</option>
-            <option value="Coach3">Coach3</option>
-            <option value="Coach4">Coach4</option>
-            <option value="Coach5">Coach5</option>
-        </select>
-    </div>
+
     
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
@@ -85,15 +92,14 @@
                 <p>Request sent!</p>
                 <p>Your request for private coaching session(s) has been sent successfully. 
                     We will notify you once the coach confirms availability.</p>
-                    <button class="modalOkButton">OK</button>
+                    <button id="modalOkButton" class="modalOkButton">OK</button>
             </div>
         </div>
 
-    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/calendar.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
-    <script src="/GPA-FrontEnd/public/js/general-player/sessions/privateCoaching.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
+    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/sessions/privateCoaching.js?v=<?php echo time(); ?>"></script>
 </body>
 
 </html>

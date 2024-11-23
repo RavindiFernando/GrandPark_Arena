@@ -6,16 +6,16 @@
         private $password = DB_PASSWORD;
         private $dbname = DB_NAME;
         private $dbh;
-        private $statement; //statements like insert, update
+        private $statement; 
         private $error;
         public function __construct() {
            $dsn = 'mysql:host='.$this->host.';dbname='.$this->dbname;
-           $options = array (        //INSTANtiate php data object
+           $options = array (        
             PDO::ATTR_PERSISTENT => true,  
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
            );
 
-           //Instantiate PDO
+
            try {
                $this->dbh = new PDO($dsn,$this->user,$this->password,$options);
            }
@@ -24,11 +24,10 @@
             echo $this->error;
            }
         }
-        //prepared statement
+
         public function query($sql) {
             $this->statement = $this->dbh->prepare($sql);  
         }
-         //universal statement for binding parameters
          public function bind($param, $value, $type = NULL) {
             if(is_null($type))
             {
@@ -48,23 +47,19 @@
             }
             $this->statement->bindValue($param,$value,$type);
          }
-         //execute the prepared statement. result can be single record or multiple record
          public function execute() {
             return $this->statement->execute();
          }
 
-         //get multiple record as the result
          public function resultSet() {
             $this->execute();
             return $this->statement->fetchAll(PDO::FETCH_OBJ);
          }
-         //get single record as single result 
          public function single() {
             $this->execute();
             return $this->statement->fetch(PDO::FETCH_OBJ);
          }
 
-         //checking record count
          public function rowCount() {
             return $this->statement->rowCount();
          }

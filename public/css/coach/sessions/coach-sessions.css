@@ -48,27 +48,18 @@ body {
     margin-bottom: 20px;
 }
 
-.filter-dropdown,
-.filter-date {
-    display: flex;
-    align-items: center;
-}
-
-#date-filter,
-#player-filter,
-#payment-filter {
-    width: 130px;
-    padding: 7px;
-    font-size: 12px;
-    border-radius: 5px;
-    background-color: #fff;
+.filter-date input,
+.filter-player input {
+    padding: 6px;
     border: 1px solid #ccc;
+    border-radius: 4px;
 }
 
-.clear-all {
+
+button.clear-all {
     background: none;
     border: none;
-    color: #333;
+    color: #282828;
     font-size: 13px;
     text-decoration: underline;
     cursor: pointer;
@@ -180,7 +171,7 @@ body {
 }
 
 /* Yes Button */
-.yes-button, .no-button, .ok-button {
+.yes-button, .no-button, .modalOkButton {
     background-color: #d5d5d5;
     color: #03862f; /* Default text color for Yes */
     max-width: 60px;
@@ -199,18 +190,18 @@ body {
     color: #ce0505; /* Default text color for No */
 }
 
-.ok-button {
+.modalOkButton {
     color: #505050; /* Dark gray text color for Ok */
 }
 
 /* Hover State (Consistent for Yes, No, Ok) */
-.yes-button:hover, .no-button:hover, .ok-button:hover {
+.yes-button:hover, .no-button:hover, .modalOkButton:hover {
     background-color: #bdbdbd;
     box-shadow: 0 4px 6px rgb(134, 134, 134);
 }
 
 /* Active State (Consistent for Yes, No, Ok) */
-.yes-button:active, .no-button:active, .ok-button:active {
+.yes-button:active, .no-button:active, .modalOkButton:active {
     background-color: #707070;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }

@@ -179,11 +179,9 @@
                 secondaryNavbar.style.display = 'block';
             }
         
-        
-
         // Call the function to set the navbar when the document is ready
         document.addEventListener('DOMContentLoaded', function() {
-            setNavbar(userRole); // Set navbar based on the role
+            setNavbar(userRole); 
         });
     </script>
 

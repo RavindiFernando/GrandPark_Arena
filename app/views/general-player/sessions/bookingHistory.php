@@ -24,23 +24,33 @@
             <button class="tab-button active" id="upcoming-button">Upcoming</button>
             <button class="tab-button" id="completed-button">Completed</button>
         </div>
+        
         <div class="filter-section">
-            <div class="filter-dropdown">
-                <select name="date-filter" id="date-filter">
-                    <option value="" disabled selected>Date</option>
-        
-                    <!-- Add more options as needed -->
-                </select>
-                </div>
-            <div class="filter-dropdown">
-                <select name="type-filter" id="type-filter">
-                    <option value="" disabled selected>Type</option>
-                    <!-- Add type options here -->
-                </select>
-            </div>
-            <button class="clear-all">Clear All</button>
+        <div class="filter-date">
+            <input type="date" id="start-date" name="start-date" placeholder="Select Date">
         </div>
-        
+        <div class="filter-coach">
+            <input type="text" id="coach-search" name="coach-search" placeholder="Search by Coach Name">
+        </div>
+        <div class="filter-type">
+            <select name="type-filter" id="type-filter">
+                <option value="" disabled selected>Select Type</option>
+                <option value="Net Booking">Net Booking</option>
+                <option value="Private Coaching">Private Coaching</option>
+            </select>
+        </div>
+            
+            <!-- <div class="filter-dropdown">
+                <select name="payment-filter" id="payment-filter">
+                    <label for="payment-filter">Payment Status</label>
+                    <option value="" disabled selected>Payment Status</option>
+                    <option value="" disabled selected>Paid</option>
+                    <option value="" disabled selected>Unpaid</option>
+                    <option value="" disabled selected>Partially Paid</option>
+                </select>
+            </div> -->
+            <button class="clear-all" id="clear-filters">Clear All</button>
+        </div>
         <div class="booking-table" id="pending-section">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
@@ -117,7 +127,7 @@
                             ?>
                         </div>
                         <div class="table-cell">
-                            <button id="cancel-upcoming-button">cancel</>
+                            <button id="cancel-upcoming-button" class="cancel-upcoming-button">cancel</>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -177,7 +187,7 @@
             <div id="content">
                 <p>Request cancelled!</p>
                 <p>Your request for private coaching session has been cancelled successfully.</p>
-                    <button class="cancelOkButton">OK</button>
+                    <button id="cancelOkButton" class="cancelOkButton">OK</button>
             </div>
         </div>
 
@@ -282,8 +292,7 @@
     });
 
     </script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
-    <script src="/GPA-FrontEnd/public/js/general-player/sessions/bookingHistory.js"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/sessions/bookingHistory.js?v=<?php echo time(); ?>"></script>
 </body>
 
 </html>

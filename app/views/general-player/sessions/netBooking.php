@@ -88,7 +88,6 @@
     <script src="/GPA-FrontEnd/public/js/components/calendar.js"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js"></script> <!-- Net Booking specific logic -->
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
 </body>
 
 </html>

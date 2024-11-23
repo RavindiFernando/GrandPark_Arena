@@ -6,21 +6,54 @@
     margin-top: 10px; 
     margin-bottom: 50px; /* Optional: Add top margin if needed */
 }
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #9b9b9b;
+    font-size: 15px;
+}
+
 /* Assuming the calendar is inside a container with a specific class or ID */
 .calendar-container {
     flex: 0.8; /* Allows the calendar to take up available space */
 }
 
-.venue-select-container {
-    margin-left: 100px;
-    margin-top: 50px;
-    padding-bottom: 15px;
-    width: 300px;
+.sub-navbar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-.coach-select-container {
+.selects-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 500px;
+    margin-top: -50px;
     margin-left: 100px;
-    padding-bottom: 30px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+}
+
+.select-group {
+    flex: 1;
+}
+
+.select-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.select-group select {
+    width: 100%;
+    padding: 5px;
+}
+
+
+.selects-group {
+    margin-bottom: 2000px;
     width: 300px;
 }
 
