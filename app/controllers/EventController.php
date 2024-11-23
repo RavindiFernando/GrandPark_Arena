@@ -77,92 +77,100 @@ class EventController extends Controller
 public function bookEvent()
 {
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-
         // Sanitize and fetch input data
-  
-        
-$data = [
-    'name' => htmlspecialchars($_POST['name']),
-    'event_type' => htmlspecialchars($_POST['event_type']),
-    'date' => $_POST['date'],
-    'time_from' => $_POST['time_from'],
-    'time_to' => $_POST['time_to'],
-    'contact' => htmlspecialchars($_POST['contact']),
-    'email' => htmlspecialchars($_POST['email']),
-    'payment' => $_POST['payment'] ?? 'pending',
-    'pay_status' => $_POST['pay_status'] ?? 'pending',
-    'status' => $_POST['status'] ?? 'pending',
-    'contact_err' => '',
-    'date_err' => '',
-    'time_err' => '',
-    'book_err' => '',
-    'timeslot_err' => '',
-    'all_err' => ''
-    
-];
+        $data = [
+            'name' => htmlspecialchars($_POST['name']),
+            'event_type' => htmlspecialchars($_POST['event_type']),
+            'date' => $_POST['date'],
+            'time_from' => $_POST['time_from'],
+            'time_to' => $_POST['time_to'],
+            'contact' => htmlspecialchars($_POST['contact']),
+            'email' => htmlspecialchars($_POST['email']),
+            'payment' => $_POST['payment'] ?? 'pending',
+            'pay_status' => $_POST['pay_status'] ?? 'pending',
+            'status' => $_POST['status'] ?? 'pending',
+            'price' => 0, // Initialize price
+            'contact_err' => '',
+            'date_err' => '',
+            'time_err' => '',
+            'book_err' => '',
+            'timeslot_err' => '',
+            'all_err' => ''
+        ];
 
-
-        // Validate input
+        // Validate inputs
         if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
             
-            
-            // Validate email format
             if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                $this->view('general-player/events/page2');
-                return;
-            }
-            
-            // Validate contact number format
-            if (!preg_match("/^\d{10}$/", $data['contact'])) {
-                $data['contact_err'] = 'invalid contact Number'; 
-                $this->view('general-player/events/page2',$data);
-                
-                return;
-            }
-            
-            // Validate date (cannot be in the past)
-            if (strtotime($data['date']) < strtotime('today')) {
-                $data['date_err'] = 'The date cannot be in the past.'; 
                 $this->view('general-player/events/page2', $data);
-                
-                return;
-            }
-           
-            if($data['time_from']>=$data['time_to']){
-                $data['time_err'] = 'The (time from) cannot be greater than (time_to).'; 
-                $this->view('general-player/events/page2', $data);
-               
-                
                 return;
             }
 
-            // Check if time slot is available
+            if (!preg_match("/^\d{10}$/", $data['contact'])) {
+                $data['contact_err'] = 'Invalid contact number.';
+                $this->view('general-player/events/page2', $data);
+                return;
+            }
+
+            if (strtotime($data['date']) < strtotime('today')) {
+                $data['date_err'] = 'The date cannot be in the past.';
+                $this->view('general-player/events/page2', $data);
+                return;
+            }
+
+            if ($data['time_from'] >= $data['time_to']) {
+                $data['time_err'] = 'The (time from) cannot be greater than (time to).';
+                $this->view('general-player/events/page2', $data);
+                return;
+            }
+
             if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
+                // Calculate price based on hourly rate
+                $startTime = strtotime($data['time_from']);
+                $endTime = strtotime($data['time_to']);
+                $duration = ($endTime - $startTime) / 3600; // Duration in hours
+                
+                $hourlyRateBefore18 = 2000;
+                $hourlyRateAfter18 = 3000;
+
+                $cutoffTime = strtotime('18:00');
+                $price = 0;
+
+                // Calculate cost for hours before and after 18:00
+                while ($startTime < $endTime) {
+                    if ($startTime < $cutoffTime) {
+                        $price += $hourlyRateBefore18;
+                    } else {
+                        $price += $hourlyRateAfter18;
+                    }
+                    $startTime = strtotime('+1 hour', $startTime);
+                }
+
+                $data['price'] = $price;
+
                 // Insert booking into the database
                 if ($this->eventModel->addBooking($data)) {
-                    $_SESSION['bookingData'] = $data; // Store data in the session
-                    //$this->view('general-player/events/page3', $data); // Redirect to confirmation
-                    redirect('EventController/v1_index',$data);
+                    $_SESSION['bookingData'] = $data;
+                    redirect('EventController/v1_index', $data);
                     return;
                 } else {
-                    $data['date_err'] = 'Booking could not be added'; 
+                    $data['book_err'] = 'Booking could not be added.';
                     $this->view('general-player/events/page2', $data);
-                   
                     return;
                 }
             } else {
-                $data['timeslot_err'] = 'Time slot already booked. Please choose another time.';
+                $data['timeslot_err'] = 'selected date is already booked. Please choose another date.';
                 $this->view('general-player/events/page2', $data);
-                
                 return;
             }
         } else {
-            $data['all_err'] = 'Please fill all required fields.'; 
+            $data['all_err'] = 'Please fill all required fields.';
             $this->view('general-player/events/page2', $data);
-            
         }
     }
 }
+
+
 
 
 

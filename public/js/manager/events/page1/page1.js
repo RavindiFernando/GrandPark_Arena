@@ -116,7 +116,28 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 */
 //new
+/*
 document.addEventListener("DOMContentLoaded", function () {
+
+    //for accept button
+    const acceptButtons = document.querySelectorAll(".accept-button");
+    acceptButtons.forEach(button => {
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+            // Show the confirmation modal for accepting
+            document.getElementById('confirmationModal').style.display = 'flex';
+        });
+    });
+
+    // Handle Yes and No buttons in the accept confirmation modal
+    document.getElementById('confirmYes').addEventListener('click', function() {
+       // window.location.href = "../../../../../app/views/manager/events/page3/page3.php";
+        document.getElementById('confirmationModal').style.display = 'none';
+    });
+    document.getElementById('confirmNo').addEventListener('click', function() {
+        document.getElementById('confirmationModal').style.display = 'none';
+    });
+
     // Handle Decline Buttons
     const declineButtons = document.querySelectorAll(".decline-button");
     declineButtons.forEach(button => {
@@ -168,8 +189,18 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+*/
 
 
+// Close the modal when clicking outside of it
+window.addEventListener("click", function (event) {
+    if (event.target === confirmationModal) {
+        confirmationModal.style.display = "none";
+    }
+});
+
+
+/*
 function validateRow(button) {
     // Find the closest row
     var row = button.closest('.table-row');
@@ -184,8 +215,8 @@ function validateRow(button) {
         // If validation passes, call the print function
         print(button);
     }
-}
-
+}*/
+/*
 function editRow(button) {
     // Find the closest row to the clicked "Edit" button
     const row = button.closest('.table-row');
@@ -206,8 +237,8 @@ function editRow(button) {
 
     // Hide the "Edit" button
     button.style.display = 'none';
-}
-
+}*/
+/*
 function print(button) {
     // Find the closest row to the clicked button
     const row = button.closest('.table-row');
@@ -229,9 +260,10 @@ function print(button) {
     // Show the "Edit" button
     const editButton = row.querySelector('.edit-button');
     editButton.style.display = 'inline-block';
-}
+}*/
 
 //for cannot clickable Accept button  if user didnt set the amount
+/*
 document.addEventListener('DOMContentLoaded', () => {
     // Get all input groups with accept buttons
     const inputGroups = document.querySelectorAll('.input-group');
@@ -257,4 +289,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-});
+});*/
