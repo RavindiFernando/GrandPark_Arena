@@ -25,24 +25,23 @@
             <button class="tab-button" id="pending-button">Pending</button>
         </div>
         <div class="filter-section">
-            <div class="filter-date">
-                <input type="date" id="start-date" name="start-date">
-            </div>
-            <div class="filter-dropdown">
-                <select name="player-filter" id="player-filter">
-                    <option value="" disabled selected>Player</option>
-                    <!-- Add type options here -->
-                </select>
-            </div>
-            <div class="filter-dropdown">
+        <div class="filter-date">
+            <input type="date" id="start-date" name="start-date" placeholder="Select Date">
+        </div>
+        <div class="filter-player">
+            <input type="text" id="player-search" name="player-search" placeholder="Search by Player Name">
+        </div>
+            
+            <!-- <div class="filter-dropdown">
                 <select name="payment-filter" id="payment-filter">
+                    <label for="payment-filter">Payment Status</label>
                     <option value="" disabled selected>Payment Status</option>
                     <option value="" disabled selected>Paid</option>
                     <option value="" disabled selected>Unpaid</option>
                     <option value="" disabled selected>Partially Paid</option>
                 </select>
-        </div>
-            <button class="clear-all">Clear All</button>
+            </div> -->
+            <button class="clear-all" id="clear-filters">Clear All</button>
         </div>
 
         <div class="booking-table" id="pending-section" style="display:none;">
@@ -221,8 +220,8 @@
     </script>
 
     
-    <script src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-    <script src="/GPA-FrontEnd/public/js/coach/sessions/coach-sessions.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/coach/sessions/coach-sessions.js?v=<?php echo time(); ?>"></script>
     
 </body>
 

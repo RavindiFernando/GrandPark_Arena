@@ -160,9 +160,9 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest';
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/bookNet"><i class="fas fa-futbol"></i> <span class="navbar-text">Book a Net</span></a></li>
-                            <li><a href="/bookCoach"><i class="fas fa-chalkboard-teacher"></i> <span class="navbar-text">Book a Coach</span></a></li>
-                            <li><a href="/viewSessions"><i class="fas fa-eye"></i> <span class="navbar-text">View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/netBooking"><i class="fas fa-futbol"></i> <span class="navbar-text">Book a Net</span></a></li>
+                            <li><a href="/Gpa-frontend/coaches"><i class="fas fa-chalkboard-teacher"></i> <span class="navbar-text">Book a Coach</span></a></li>
+                            <li><a href="/Gpa-frontend/playerSessions"><i class="fas fa-eye"></i> <span class="navbar-text">View Sessions</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -199,9 +199,9 @@ $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest';
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/bookNet"><i class="fas fa-futbol"></i> <span class="navbar-text">Book a Net</span></a></li>
-                            <li><a href="/bookCoach"><i class="fas fa-chalkboard-teacher"></i> <span class="navbar-text">Book a Coach</span></a></li>
-                            <li><a href="/viewSessions"><i class="fas fa-eye"></i> <span class="navbar-text">View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/netBooking"><i class="fas fa-futbol"></i> <span class="navbar-text">Book a Net</span></a></li>
+                            <li><a href="/Gpa-frontend/coaches"><i class="fas fa-chalkboard-teacher"></i> <span class="navbar-text">Book a Coach</span></a></li>
+                            <li><a href="/Gpa-frontend/playerSessions"><i class="fas fa-eye"></i> <span class="navbar-text">View Sessions</span></a></li>
                         </ul>
                     </li>
                     <li>

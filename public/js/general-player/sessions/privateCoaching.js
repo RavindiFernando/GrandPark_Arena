@@ -246,5 +246,5 @@ document.getElementById('modalOkButton').addEventListener('click', () => {
     messageModal.style.display = 'none'; // Hide the message modal
 
     // Redirect to the player sessions page
-    window.location.href = '/GPA-FrontEnd/playerSessions'; // Adjust the URL as needed
+    location.reload();
 });

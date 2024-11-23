@@ -4,50 +4,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Park Arena</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/common/home/home.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css"> 
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" >
+    <title>Sessions- Main</title>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/sessionsMain.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/homecard.css">
+
 </head>
 
 <body>
-<?php include APPROOT. '/views/components/navbar.php'; ?>
-<script>
-        localStorage.setItem('userRole', 'guest');
-</script>     
+<?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player'); 
+        localStorage.setItem('userRole', 'general-player');
     </script>
-
     <div id="banner-section"></div>
-        <script src="/GPA-FrontEnd/public/js/components/banner.js"></script><!-- Link to external JavaScript -->
+    <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
-        // Example usage
-        const homeBannerItems = [
-            { text: "Welcome to Our Platform", src: "/GPA-FrontEnd/public/images/image3.jpg", type: "image" },
-            { text: "Discover Our Services", src: "./GPA-FrontEnd/public/images/image2.jpg", type: "image" },
-            { text: "Experience the Best", src: "/GPA-FrontEnd/public/videos/video1.mp4", type: "video" }
+        const sessionBannerItems = [
+            { text: "Discover the finest cricket training facilities at GPA!", src: "/GPA-FrontEnd/public/images/sessions1.jpeg", type: "image" },
+            { text: "Whether you're looking for personalized coaching or top-notch practice nets, we've got you covered.", src: "/GPA-FrontEnd/public/images/sessions1.jpeg", type: "image" },
+            { text: "Experience world-class training", src: "/GPA-FrontEnd/public/images/sessions1.jpeg", type: "image" }
         ];
 
-        const bannerElement = createBanner(homeBannerItems, false);
+        const bannerElement = createBanner(sessionBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
     </script>
     
-    <div class="promo-container promo-container-black">
+    <section class="quote">
+        <div class="quote-image-wrapper">
+            <img src="/GPA-FrontEnd/public/images/quote.webp" alt="Cricketer">
+        </div>
+        <div class="quote-text">
+            <p>"PRACTICE DOESN'T MAKE PERFECT</p>
+            <p>PERFECT PRACTICE MAKES PERFECT"</p>
+            <span>- Vince Lombardi</span>
+        </div>
+    </section>
+
+    <div class="promo-container promo-container-grey">
         <div class="image-container">
-            <img id="promo-image-black" src="your_image_path_here.jpg" alt="Promo Image">
+            <img id="promo-image-black" src="/GPA-FrontEnd/public/images/privateCoaching.jpg" alt="Private Coaching">
         </div>
         <div class="text-container">
-            <p>Get private coaching with our experts or book your own session at</p>
-            <h2>Our Premier Cricket Nets at GPA</h2>
-            <p>Elevate your skills today!</p>
+            <h2>Private Coaching</h2>
+            <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
+            <p>Hire our top professional coaches for private coaching sessions.</p>
             <div class="button-container">
-                <div class="button-data" data-text="Book Now" data-variant="alt"></div>
+                <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
             </div>
+        </div>
+    </div>
+
+    <div class="promo-container promo-container-black">
+        <div class="image-container">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/netBooking.jpg" alt="Net Booking">
+        </div>
+        <div class="text-container">
+            <h2>Net Booking</h2>
+            <p>Need a place to practice? Our full-length cricket lanes provide everything you need to sharpen your game.</p>
+            <p>Book an hour today and you'll be on your way to improve!</p>
+            <div class="button-container">
+                <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="promo-container promo-container-grey">
+        <div class="image-container">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/sema.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <h2>GPA Academy</h2>
+            <p>"Keep your plans on track and never miss an important moment."</p>
+            <p>Check your session schedule now to stay ahead and organized!</p>
+            <a href="<?php echo URLROOT; ?>/pages/academyschedule">   
+            <div class="button-container">
+                <div class="button-data" data-text="View Schedule" data-variant="secondary"></div>
+            </div>
+            </a>
         </div>
     </div>
     <div class="promo-container promo-container-grey">
@@ -65,32 +102,59 @@
     </div>
     <div class="promo-container promo-container-black">
         <div class="image-container">
-            <img id="promo-image-black" src="your_image_path_here.jpg" alt="Promo Image">
+            <img id="promo-image-black" src="/GPA-FrontEnd/public/images/academy/batball.jpg" alt="Promo Image">
         </div>
         <div class="text-container">
-            <p>Unleash your Team! Make your mark on the game in our</p>
-            <h2>Upcoming Tournaments</h2>
-            <p>Register your team now!</p>
+            <h1>"Got that shopping mood kicking in? <br>Explore our store now and uncover a world of exciting products waiting just for you."</h1>
+            <h3>Your next favorite find is just a click away!!!</h3>
+            <a href="<?php echo URLROOT; ?>/pages/academystore">   
             <div class="button-container">
-                <div class="button-data" data-text="Register Now" data-variant="alt"></div>
+                <div class="button-data" data-text="View Store" data-variant="secondary"></div>
+            </div>
+            </a>
+        </div>
+    </div>
+    <div class="promo-container promo-container-grey">
+        <div class="image-container">
+            <img id="promo-image-black" src="/GPA-FrontEnd/public/images/tournament/usa.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <h2>Register Teams for upcoming tournaments</h2>
+            <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
+            <div class="button-container">
+                <div class="button-data" data-text="Register as a team" data-variant="secondary"></div>
+            </div>
+        </div>
+    </div>
+    <div class="promo-container promo-container-black">
+        <div class="image-container">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/tournament/banuka.jpg" alt="Promo Image">
+        </div>
+        <div class="text-container">
+            <h2>Past tournaments & Matches</h2>
+            <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
+            <div class="button-container">
+                <div class="button-data" data-text="View More" data-variant="secondary"></div>
             </div>
         </div>
     </div>
     <div class="promo-container promo-container-grey">
         <div class="image-container">
-            <img id="promo-image-grey" src="your_image_path_here.jpg" alt="Promo Image">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/grand-park-arena.png" alt="Promo Image">
         </div>
         <div class="text-container">
             <p>Create Unforgettable Moments! </p>
             <h2>Book our spacious outdoor venue </h2>
             <p>for thrilling softball matches, vibrant parties, or special celebrations.</p>
             <div class="button-container">
-                <div class="button-data" data-text="Book Now" data-variant="alt"></div>
+                <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
             </div>
         </div>
     </div>
-    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
+    
+
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
 </body>
 
 </html>

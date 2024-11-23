@@ -1,11 +1,10 @@
 <?php
-// Include the M_Users model
 
 require_once $_SERVER['DOCUMENT_ROOT'].'/GPA-FrontEnd/app/models/M_Users.php';
 
 
 class Login extends Controller {
-    // Login method
+    /* // Login method
     public function index() {
         // Initialize data array to store error messages
         $data = [];
@@ -46,8 +45,8 @@ class Login extends Controller {
                 $data['error'] = "No user found with this email.";
             }
         }
-        
+         */
         // Load the view with potential error message
-        $this->view('components/userlogin', $data);
+        /* $this->view('components/userlogin', $data); */
     }
 }

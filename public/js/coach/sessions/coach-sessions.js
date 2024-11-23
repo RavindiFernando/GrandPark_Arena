@@ -1,4 +1,73 @@
 document.addEventListener("DOMContentLoaded", function() { 
+    const startDateInput = document.getElementById('start-date');
+    const playerSearchInput = document.getElementById('player-search');
+    const clearFiltersButton = document.getElementById('clear-filters');
+
+    // Filtering Function
+    function filterData() {
+        const startDate = startDateInput.value;
+        const playerSearch = playerSearchInput.value.toLowerCase().trim();
+
+        const tableSections = [
+            document.getElementById('upcoming-section'),
+            document.getElementById('completed-section'),
+            document.getElementById('pending-section')
+        ];
+
+        tableSections.forEach(section => {
+            if (!section) return;
+
+            const tableRows = section.querySelectorAll('.table-row:not(.table-row .table-cell.head)');
+
+            tableRows.forEach(row => {
+                const dateCell = row.querySelector('.table-cell.date');
+                const playerCell = row.querySelector('.table-cell.player');
+                
+                if (!dateCell || !playerCell) return;
+
+                const rowDate = dateCell.textContent.trim();
+                const rowPlayer = playerCell.textContent.trim().toLowerCase();
+
+                const dateMatch = startDate ? rowDate === startDate : true;
+                const playerMatch = playerSearch ? rowPlayer.includes(playerSearch) : true;
+
+                row.style.display = (dateMatch && playerMatch) ? '' : 'none';
+            });
+        });
+    }
+
+    // Attach filter event listeners
+    if (startDateInput) {
+        startDateInput.addEventListener('change', filterData);
+    }
+
+    if (playerSearchInput) {
+        playerSearchInput.addEventListener('input', filterData);
+    }
+
+    // Clear filters
+    if (clearFiltersButton) {
+        clearFiltersButton.addEventListener('click', () => {
+            if (startDateInput) startDateInput.value = '';
+            if (playerSearchInput) playerSearchInput.value = '';
+            
+            const tableSections = [
+                document.getElementById('upcoming-section'),
+                document.getElementById('completed-section'),
+                document.getElementById('pending-section')
+            ];
+
+            tableSections.forEach(section => {
+                if (!section) return;
+                const tableRows = section.querySelectorAll('.table-row:not(.table-row .table-cell.head)');
+                tableRows.forEach(row => {
+                    row.style.display = '';
+                });
+            });
+        });
+    }
+
+    
     // Handle accept button click
     const acceptButtons = document.querySelectorAll(".accept-button");
     acceptButtons.forEach(button => {
@@ -131,4 +200,7 @@ function showModal(message) {
     document.getElementById('modalOkButton').addEventListener('click', () => {
         modal.style.display = 'none';
     });
+
+    
+
 }
