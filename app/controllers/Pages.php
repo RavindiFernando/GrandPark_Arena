@@ -226,5 +226,16 @@
         require_once APPROOT . '/views/common/gallery/gallery_admin.php';
     } 
 
+    public function aboutus() {
+        // Load the view
+        require_once APPROOT . '/views/common/AboutUs/AboutUs.php';
+    } 
+
+    public function contactus() {
+        // Load the view
+        require_once APPROOT . '/views/common/ContactUs/ContactUs.php';
+    } 
+
+
     }
 
