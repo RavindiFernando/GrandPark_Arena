@@ -34,7 +34,7 @@
         <div class="stages">
             <!-- League Stage -->
             <div class="stage league-stage">
-                <h3>League Stage</h3>
+                <h3>Match Schedule</h3>
                 <div class="match">
                     <label>Match 1</label>
                     <select class="team-select"></select> vs
@@ -62,7 +62,7 @@
                 </div>
             </div>
 
-            <!-- Semi Finals -->
+            <!-- Semi Finals 
             <div class="stage semi-finals">
                 <h3>Semi Finals</h3>
                 <div class="match">
@@ -77,7 +77,7 @@
                 </div>
             </div>
 
-            <!-- Final -->
+            
             <div class="stage final">
                 <h3>Final</h3>
                 <div class="match">
@@ -85,7 +85,7 @@
                     <select class="team-select"></select> vs
                     <select class="team-select"></select>
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <button class="update-btn">Update</button>
