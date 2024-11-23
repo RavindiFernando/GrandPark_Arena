@@ -61,7 +61,7 @@
                 </div>
             </div>
 
-            <!-- Semi Finals -->
+            <!-- Semi Finals 
             <div class="stage semi-finals">
                 <h3>Semi Finals</h3>
                 <div class="match">
@@ -76,7 +76,7 @@
                 </div>
             </div>
 
-            <!-- Final -->
+             
             <div class="stage final">
                 <h3>Final</h3>
                 <div class="match">
@@ -84,7 +84,7 @@
                     <select class="team-select"></select> vs
                     <select class="team-select"></select>
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <button class="update-btn">Submit</button>
