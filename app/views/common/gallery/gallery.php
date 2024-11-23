@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery</title>
-    <link rel="stylesheet" href="../../../../public/css/components/navbar.css" />
-    <link rel="stylesheet" href="../../../../public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -74,10 +74,12 @@
     </style>
 </head>
 <body>
-
-    <!-- Navbar -->
-    <?php include '../../components/navbar.php'; ?>
-
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<script>
+        localStorage.setItem('userRole', 'guest');
+ </script>
+</div>
     <!-- Gallery Section -->
     <div class="gallery-container">
         <h2 class="gallery-title">Our Venue Gallery</h2>
@@ -85,10 +87,10 @@
             <?php
                 // Array of image paths and captions
                 $images = [
-                    ["src" => "../../../../public/images/gallery/photo1.jpg", "caption" => "usa team"],
-                    ["src" => "../../../../public/images/gallery/photo2.jpg", "caption" => "two batsman"],
-                    ["src" => "../../../../public/images/gallery/photo3.jpg", "caption" => "bhanuka"],
-                    ["src" => "../../../../public/images/gallery/photo4.jpg", "caption" => "team"],
+                    ["src" => "/GPA-FrontEnd/public/images/gallery/photo1.jpg", "caption" => "usa team"],
+                    ["src" => "/GPA-FrontEnd/public/images/gallery/photo2.jpg", "caption" => "two batsman"],
+                    ["src" => "/GPA-FrontEnd/public/images/gallery/photo3.jpg", "caption" => "bhanuka"],
+                    ["src" => "/GPA-FrontEnd/public/images/gallery/photo4.jpg", "caption" => "team"],
                     // Add more images as needed
                 ];
 
