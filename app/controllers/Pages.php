@@ -202,5 +202,12 @@
             require_once APPROOT . '/views/manager/tournaments/teamApproval.php';
         }        
 
+    public function admindashboard()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/admin/home/home.php';
+
+    }
+
     }
 
