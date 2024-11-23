@@ -172,5 +172,20 @@
             require_once APPROOT . '/views/general-player/tournaments/upcomingTournament.php';
         }
 
+        public function updateMatchSchedule() {
+            // Load the view
+            require_once APPROOT . '/views/admin/tournaments/updateMatchSchedule.php';
+        }
+
+        public function updateTournamentAndMatchInfo() {
+            // Load the view
+            require_once APPROOT . '/views/admin/tournaments/updateTournamentAndMatchInfo.php';
+        }
+
+        public function updateTournamentSchedule() {
+            // Load the view
+            require_once APPROOT . '/views/admin/tournaments/updateTournamentSchedule.php';
+        }
+
     }
 
