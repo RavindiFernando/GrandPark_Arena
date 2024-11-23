@@ -2,15 +2,15 @@
 $notifications = [
     [
         "description" => str_repeat("Profile update details. ", 15),
-        "image" => "../../../public/images/grand-park-arena.png"
+        "image" => "/GPA-FrontEnd/public/images/grand-park-arena.png"
     ],
     [
         "description" => str_repeat("Please renew your subscription to avoid interruption. ", 20),
-        "image" => "../../../public/images/netBooking.jpg"
+        "image" => "/GPA-FrontEnd/public/images/netBooking.jpg"
     ],
     [
         "description" => str_repeat("Your arena booking has been confirmed! ", 20),
-        "image" => "../../../public/images/arena.jpg"
+        "image" => "/GPA-FrontEnd/public/images/arena.jpg"
     ]
 ];
 ?>
@@ -20,7 +20,7 @@ $notifications = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notifications</title>
-    <link rel="stylesheet" href="../../../public/css/common/notify/notify.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/common/notify/notify.css">
 </head>
 <body>
     <div class="notification-container">
