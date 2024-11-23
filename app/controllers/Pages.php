@@ -221,5 +221,10 @@
         require_once APPROOT . '/views/common/gallery/gallery.php';
     } 
 
+    public function galleryAdmin() {
+        // Load the view
+        require_once APPROOT . '/views/common/gallery/gallery_admin.php';
+    } 
+
     }
 
