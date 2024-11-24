@@ -49,4 +49,4 @@ class Login extends Controller {
         // Load the view with potential error message
         /* $this->view('components/userlogin', $data); */
     }
-}
+

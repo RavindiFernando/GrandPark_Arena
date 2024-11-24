@@ -1,5 +1,6 @@
 <?php
     class Coaches extends Controller{
+        private $coachesModel;
         public function __construct(){
             $this->coachesModel = $this->model('M_Coaches');
         }

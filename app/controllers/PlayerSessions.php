@@ -1,5 +1,6 @@
 <?php
     class PlayerSessions extends Controller{
+        private $playerSessionsModel;
         public function __construct(){
             $this->playerSessionsModel = $this->model('M_PlayerSessions');
         }
