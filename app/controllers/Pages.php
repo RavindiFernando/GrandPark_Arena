@@ -248,6 +248,11 @@
         require_once APPROOT . '/views/manager/sessions/addCoaches.php';
     } 
 
+    public function managerCreation() {
+        // Load the view
+        require_once APPROOT . '/views/admin/addManagers.php';
+    } 
+
 
     }
 
