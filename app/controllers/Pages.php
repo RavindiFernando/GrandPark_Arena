@@ -243,6 +243,11 @@
         require_once APPROOT . '/views/common/ContactUs/ContactUs.php';
     } 
 
+    public function coachCreation() {
+        // Load the view
+        require_once APPROOT . '/views/manager/sessions/addCoaches.php';
+    } 
+
 
     }
 
