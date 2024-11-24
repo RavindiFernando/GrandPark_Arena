@@ -114,7 +114,7 @@
 
                     if ($this->playerModel->registerPlayer($data)) {
                         // Redirect to login page
-                        header('Location: ' . URLROOT . '');
+                        header('Location: ' . URLROOT . '/users/login');
                         /* redirect('users/login'); */
                         exit();
                     } else {
@@ -261,12 +261,11 @@
         }
 
         public function createUserSession($loggedUser){
-            $_SESSION['userId'] = $loggedUser['userId'];
-            $_SESSION['email'] = $loggedUser['email'];
-            /* $_SESSION['user_name'] = $user->name; */
-
+            $_SESSION['userId'] = $loggedUser->userId;  // Change from $loggedUser['userId'] to $loggedUser->userId
+            $_SESSION['email'] = $loggedUser->email;    // Change from $loggedUser['email'] to $loggedUser->email
+        
             redirect('pages/home');
-        }     
+        }    
         
         public function logout() {
             unset($_SESSION['user_id']);
