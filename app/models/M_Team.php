@@ -9,8 +9,8 @@ class M_Team {
 
     // Add a new team to the database
     public function addTeam($data) {
-        $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status) 
-                          VALUES (:userId, :tournamentId, :captainName, :managerName, :category, :teamName, :contactNo, :noOfPlayers, :status)');
+        $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status,ManagerEmail) 
+                          VALUES (:userId, :tournamentId, :captainName, :managerName, :category, :teamName, :contactNo, :noOfPlayers, :status, :Manager_Email)');
         $this->db->bind(':userId', $data['userId']); // Nullable
         $this->db->bind(':tournamentId', $data['tournamentId']);
         $this->db->bind(':captainName', $data['captainName']);
@@ -20,6 +20,7 @@ class M_Team {
         $this->db->bind(':contactNo', $data['contactNo']);
         $this->db->bind(':noOfPlayers', $data['noOfPlayers']);
         $this->db->bind(':status', $data['status']); // Default 'Pending'
+        $this->db->bind(':Manager_Email', $data['Manager_Email']);
 
         return $this->db->execute(); // Execute and return success or failure
     }
@@ -49,5 +50,12 @@ class M_Team {
         $this->db->query('SELECT * FROM teams');
         return $this->db->resultSet(); // Return all teams
     }
+
+    //for retrieve the tournament details
+    public function getTournaments() {
+        $this->db->query("SELECT TournamentId, TournamentName FROM tournament");
+        return $this->db->resultSet();
+    }
+    
 }
 

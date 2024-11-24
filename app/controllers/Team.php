@@ -10,38 +10,56 @@ class Team extends Controller {
 
     // Show the team registration form
     public function index() {
-        $this->view('guest/Tournaments/teamRegistration');
+        $tournaments = $this->teamModel->getTournaments(); // Fetch tournaments from the database
+        $data = [
+            'tournaments' => $tournaments
+        ];
+        $this->view('guest/Tournaments/teamRegistration', $data);
     }
-
+    
     // Register a new team
     public function register() {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Sanitize and process the input data
+            // Get tournament ID and name from the POST data
+            $tournamentId = trim($_POST['Tournament']);  // Tournament ID
+            $tournamentName = trim($_POST['TournamentName']);  // Tournament Name
+    
+            // Fetch tournament details from the database
+            //$tournament = $this->teamModel->getTournamentById($tournamentId);  // You may still want to fetch the tournament from DB
+    
             $data = [
-                'userId' => null, // Set to null unless linked to a user
-                'tournamentId' => trim($_POST['Tournament']),
+                'userId' => null,
+                'tournamentId' => $tournamentId,
+                'tournamentName' => $tournamentName,  // Use the passed tournament name
                 'captainName' => trim($_POST['Captain_Name']),
                 'managerName' => trim($_POST['Manager_Name']),
                 'category' => trim($_POST['Category']),
                 'teamName' => trim($_POST['Team_name']),
                 'contactNo' => trim($_POST['Manager_Contact_No']),
                 'noOfPlayers' => trim($_POST['No_of_Players']),
-                'status' => 'Pending' // Default status
+                'status' => 'Pending',
+                'Manager_Email'=>trim($_POST['Manager_Email']),
+                'contact_err' => ''
             ];
-
-            // Attempt to add the team
+            if (!preg_match("/^\d{10}$/", $data['contactNo'])) {
+                $data['contact_err'] = 'Invalid contact number.';
+                $this->view('guest/Tournaments/teamRegistration',$data);
+                return;
+            }
+    
             if ($this->teamModel->addTeam($data)) {
-                flash('team_message', 'Team registered successfully!');
-                redirect('teams/index'); // Redirect to a success page
+                //flash('team_message', 'Team registered successfully!');
+                redirect('teams/index');
             } else {
-                flash('team_message', 'Failed to register the team.', 'alert alert-danger');
+                //flash('team_message', 'Failed to register the team.', 'alert alert-danger');
                 redirect('teams/index');
             }
         } else {
-            // Load the form if not a POST request
             $this->view('guest/Tournaments/teamRegistration');
         }
     }
+    
+    
 
     // Show all pending teams
     public function pendingTeams() {

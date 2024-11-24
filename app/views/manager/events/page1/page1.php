@@ -149,7 +149,45 @@
     height: 8vh;
 
 }
+.booking-table {
+    max-width: 1350px;
+    margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
+    background-color: #f0fff0;
+    padding: 20px;
+    border-radius: 10px;
+    color: black;
+    height: 70vh;
+}
 
+.table-row2 {
+    display: flex;
+    flex: 1; 
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #555;
+    
+    border-radius: 5px;
+    padding: 5px 10px;
+
+    
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding-right: 5%;
+}
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #555;
+    padding: 15px;
+    border-radius: 5px;
+}
 
    </style> 
 
@@ -289,7 +327,7 @@ declineButtons.forEach(button => {
                     <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'pending'): ?>
-            <div class="table-row">
+            <div class="table-row2">
                 <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
