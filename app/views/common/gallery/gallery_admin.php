@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,50 +9,55 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f5f5f5;
+            background-color: #000;
+            color: white;
         }
 
-        /* Gallery Styles */
         .gallery-container {
-            padding: 20px;
+            padding: 40px 20px;
             max-width: 1200px;
             margin: auto;
         }
 
         .gallery-title {
             text-align: center;
-            font-size: 2em;
-            color: #333;
-            margin-bottom: 20px;
+            font-size: 2.5em;
+            color: #fff;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
         .gallery-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 20px;
             justify-content: center;
         }
 
         .gallery-item {
             position: relative;
+            width: 300px;
+            height: 200px;
             overflow: hidden;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-item:hover {
-            transform: scale(1.05);
+            border-radius: 12px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: #222;
         }
 
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 8px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.7); /* Stronger red glow */
         }
 
         .gallery-caption {
@@ -59,51 +65,58 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(0, 0, 0, 0.6);
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
             color: #fff;
-            padding: 10px;
+            padding: 12px;
             text-align: center;
-            font-size: 1em;
+            font-size: 1.1em;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transform: translateY(100%);
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
         .gallery-item:hover .gallery-caption {
             opacity: 1;
+            transform: translateY(0);
         }
 
-        /* Admin Interface Styles */
+        /* Admin Form Styles */
         .admin-form {
             margin: 20px auto;
-            max-width: 600px;
+            max-width: 400px;
             padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #1c1c1c;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.3);
+            color: white;
         }
 
         .admin-form h3 {
             margin-bottom: 15px;
             text-align: center;
+            text-transform: uppercase;
         }
 
         .admin-form input,
         .admin-form button {
-            width: 100%;
+            width: 95%;
             margin: 10px 0;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #333;
+            color: #fff;
         }
 
         .admin-form button {
-            background-color: #333;
+            background-color: #9B0000;
             color: #fff;
             cursor: pointer;
+            transition: background-color 0.3s ease;
         }
 
         .admin-form button:hover {
-            background-color: #555;
+            background-color: #ff0000;
         }
 
         .delete-btn {
@@ -113,9 +126,10 @@
             background-color: #ff4c4c;
             color: #fff;
             border: none;
-            padding: 5px 10px;
-            border-radius: 4px;
+            padding: 8px 12px;
+            border-radius: 8px;
             cursor: pointer;
+            transition: background-color 0.3s ease;
         }
 
         .delete-btn:hover {
@@ -123,42 +137,43 @@
         }
     </style>
 </head>
-<body>
-<div class="navbar">
-<?php include APPROOT . '/views/components/navbar.php'; ?>
-<script>
-    localStorage.setItem('userRole', 'admin'); // Set role for admin
-</script>
-</div>
 
-<div class="gallery-container">
-    <h2 class="gallery-title">Manage Gallery</h2>
-    
-    <!-- Admin Form for Adding Images -->
-    <div class="admin-form">
-        <h3>Add New Image</h3>
-        <form action="/add_image.php" method="POST" enctype="multipart/form-data">
-            <input type="text" name="caption" placeholder="Image Caption" required>
-            <input type="file" name="image" accept="image/*" required>
-            <button type="submit">Add Image</button>
-        </form>
+<body>
+    <div class="navbar">
+        <?php include APPROOT . '/views/components/navbar.php'; ?>
+        <script>
+            localStorage.setItem('userRole', 'admin'); // Set role for admin
+        </script>
     </div>
 
-    <!-- Gallery Section -->
-    <div class="gallery-grid">
-        <?php
+    <div class="gallery-container">
+        <h2 class="gallery-title">Manage Gallery</h2>
+
+        <!-- Admin Form for Adding Images -->
+        <div class="admin-form">
+            <h3>Add New Image</h3>
+            <form action="/add_image.php" method="POST" enctype="multipart/form-data">
+                <input type="text" name="caption" placeholder="Image Caption" required>
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit">Add Image</button>
+            </form>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-grid">
+            <?php
             // Array of image paths and captions
             $images = [
-                ["src" => "/GPA-FrontEnd/public/images/gallery/photo1.jpg", "caption" => "usa team"],
-                ["src" => "/GPA-FrontEnd/public/images/gallery/photo2.jpg", "caption" => "two batsman"],
-                ["src" => "/GPA-FrontEnd/public/images/gallery/photo3.jpg", "caption" => "bhanuka"],
-                ["src" => "/GPA-FrontEnd/public/images/gallery/photo4.jpg", "caption" => "team"],
+                ["src" => "/GPA-FrontEnd/public/images/gallery/photo1.jpg", "caption" => "USA Team"],
+                ["src" => "/GPA-FrontEnd/public/images/gallery/photo2.jpg", "caption" => "Two Batsmen"],
+                ["src" => "/GPA-FrontEnd/public/images/gallery/photo3.jpg", "caption" => "Bhanuka"],
+                ["src" => "/GPA-FrontEnd/public/images/gallery/photo4.jpg", "caption" => "Team"],
                 // Add more images as needed
             ];
 
             // Loop through the images array and display each item
             foreach ($images as $index => $image) {
-                echo '<div class="gallery-item" style="width: 300px; height: 200px;">';
+                echo '<div class="gallery-item">';
                 echo '<img src="' . $image['src'] . '" alt="' . $image['caption'] . '">';
                 echo '<div class="gallery-caption">' . $image['caption'] . '</div>';
                 // Delete button
@@ -168,9 +183,9 @@
                 echo '</form>';
                 echo '</div>';
             }
-        ?>
+            ?>
+        </div>
     </div>
-</div>
-
 </body>
+
 </html>
