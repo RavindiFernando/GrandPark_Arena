@@ -202,11 +202,14 @@ document.getElementById('confirmYes').addEventListener('click', () => {
 
     // Hide the confirmation modal
     requestModal.style.display = 'none';
+    const userId = "<?php echo $_SESSION['user_id'] ?? ''; ?>";
+
+    console.log("User ID: ", userId); 
 
     // Send booking details to backend
     const bookingDetails = selectedBookings.map(booking => ({
         coachId: "C1", // Assuming you can get the coachId
-        playerId: "P1", // You need to get the playerId from somewhere
+        playerId: $userId, // You need to get the playerId from somewhere
         date: booking.date,
         startTime: booking.timeSlot,
         venue: booking.venue,

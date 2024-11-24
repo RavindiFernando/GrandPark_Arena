@@ -64,7 +64,7 @@
             return $this->statement->rowCount();
          }
 
-         public function lastInsertPlayerId() {
+         public function lastInsertId() {
             return $this->dbh->lastInsertId();
         }
 
@@ -72,11 +72,11 @@
             return $this->dbh->beginTransaction();
          }
 
-         public function endTransaction() {
+         public function commit() {
             return $this->dbh->commit();
          }
 
-         public function cancelTransaction() {
+         public function rollback() {
             return $this->dbh->rollBack();
          }
 
