@@ -1,7 +1,7 @@
 <?php
     class Users extends Controller {
         private $userModel;
-        private $db;
+
         private $playerModel;
         public function __construct() {
             $this->userModel = $this->model('M_Users');
@@ -15,7 +15,8 @@
             $this->view('components/playerRegistration');
         }
 
-        public function registerGeneralPlayer() {
+        public function registerGeneralPlayer() {/* 
+            echo '<pre>'; print_r($_POST); echo '</pre>'; */
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 var_dump($_POST);
                 // Or log the incoming data
@@ -44,7 +45,7 @@
                     'password_err' => '',
                     'confirmPassword_err' => ''
                 ];
-
+                /* echo '<pre>'; print_r($data); echo '</pre>'; */
                 // Validate First Name
                 if (empty($data['firstName'])) {
                     $data['firstName_err'] = 'Please enter first name';
@@ -78,7 +79,7 @@
                     $data['email_err'] = 'Please enter a valid email format (e.g., abc@gmail.com)';
                 } else {
                     // Check if email is already registered
-                    if ($this->GuestpagesModel->findUserByEmail($data['email'])) {
+                    if ($this->playerModel->findUserByEmail($data['email'])) {
                         $data['email_err'] = 'This email is already registered';
                     }
                 }
@@ -97,21 +98,29 @@
                 } elseif ($data['password'] != $data['confirmPassword']) {
                     $data['confirmPassword_err'] = 'Passwords do not match';
                 }
-
+                /* echo '<pre>'; print_r($data); echo '</pre>'; */
                 // Make sure errors are empty
                 if (empty($data['firstName_err']) && empty($data['lastName_err']) && 
                     empty($data['dateOfBirth_err']) && empty($data['gender_err']) && 
                     empty($data['contactNumber_err']) && empty($data['email_err']) && 
                     empty($data['password_err']) && empty($data['confirmPassword_err'])) {
-                    
+                   /*  echo '<pre>'; print_r($data); echo '</pre>'; */
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+                    echo '<pre>'; print_r($data); echo '</pre>';
 
                     // Debug output
                     var_dump($data['password']); // This should display a hashed string
 
-
-                    // Begin transaction
+                    if ($this->playerModel->registerPlayer($data)) {
+                        // Redirect to login page
+                        header('Location: ' . URLROOT . '');
+                        /* redirect('users/login'); */
+                        exit();
+                    } else {
+                        die('Something went wrong');
+                    }
+                    /* // Begin transaction
                     $this->db->beginTransaction();
 
                     try {
@@ -137,7 +146,7 @@
                             if ($userRegistered) {
                                 $this->db->endTransaction();
 /*                                 flash('register_success', 'You are registered and can log in');
- */                                redirect('users/login');
+ */                                /* redirect('users/login');
                             } else {
                                 throw new Exception('User registration failed');
                             }
@@ -147,8 +156,8 @@
                     } catch (Exception $e) {
                         $this->db->cancelTransaction();
 /*                         flash('register_error', 'Something went wrong during registration: ' . $e->getMessage());
- */                        $this->view('components/playerRegistration', $data);
-                    }
+ */                        /* $this->view('components/playerRegistration', $data);
+                    } */ 
                 } else {
                     // Load view with errors
                     $this->view('components/playerRegistration', $data);
@@ -251,10 +260,10 @@
             }
         }
 
-        public function createUserSession($user){
-            $_SESSION['user_id'] = $user->id;
-            $_SESSION['user_email'] = $user->email;
-            $_SESSION['user_name'] = $user->name;
+        public function createUserSession($loggedUser){
+            $_SESSION['userId'] = $loggedUser['userId'];
+            $_SESSION['email'] = $loggedUser['email'];
+            /* $_SESSION['user_name'] = $user->name; */
 
             redirect('pages/home');
         }     

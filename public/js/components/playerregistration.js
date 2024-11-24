@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // Form submission handlers
-    elements.loginForm.addEventListener("submit", async (event) => {
+/*     elements.loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         
         try {
@@ -79,8 +79,8 @@ document.addEventListener("DOMContentLoaded", () => {
             submitButton.disabled = false;
         }
     });
-
-    elements.signupForm.addEventListener("submit", async (event) => {
+ */
+    /* elements.signupForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         
         try {
@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
             submitButton.textContent = 'Register';
             submitButton.disabled = false;
         }
-    });
+    }); */
 
     // Event listeners
     elements.signupButton.addEventListener("click", () => toggleForm(true));
