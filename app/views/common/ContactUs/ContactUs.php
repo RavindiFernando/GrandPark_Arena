@@ -66,7 +66,7 @@
         }
 
         .contact-form input, .contact-form textarea {
-            width: 100%;
+            width: 95%;
             padding: 10px;
             margin-bottom: 15px;
             border: none;
