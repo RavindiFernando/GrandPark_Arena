@@ -40,22 +40,36 @@ class M_Team {
 
     // Decline a team
     public function declineTeam($teamId) {
-        $this->db->query('DELETE FROM teams WHERE teamId = :teamId');
+        $this->db->query('DELETE FROM team WHERE teamId = :teamId');
         $this->db->bind(':teamId', $teamId);
         return $this->db->execute(); // Execute the deletion
     }
 
     // Fetch all teams
     public function getAllTeams() {
-        $this->db->query('SELECT * FROM teams');
+        $this->db->query('SELECT * FROM team');
         return $this->db->resultSet(); // Return all teams
     }
 
     //for retrieve the tournament details
     public function getTournaments() {
-        $this->db->query("SELECT TournamentId, TournamentName FROM tournament");
+        $this->db->query("SELECT category,status, teamName FROM team");
         return $this->db->resultSet();
     }
     
+        //for retrieve the tournament details
+        public function getTournaments2() {
+            $this->db->query("
+            SELECT 
+                team.teamId,
+                team.category, 
+                team.teamName, 
+                tournament.tournamentName
+            FROM team
+            INNER JOIN tournament ON team.tournamentId = tournament.tournamentID
+        ");
+        return $this->db->resultSet();
+        }
+
 }
 

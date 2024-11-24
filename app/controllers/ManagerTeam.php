@@ -1,0 +1,43 @@
+<?php
+
+class ManagerTeam extends Controller {
+    private $teamModel;
+
+    public function __construct() {
+        // Load the M_Team model
+        $this->teamModel = $this->model('M_Team');
+    }
+
+    // Show the team registration form
+    public function index() {
+        $tournaments = $this->teamModel->getTournaments2(); // Fetch tournaments from the database
+        $data = [
+            'tournaments' => $tournaments
+        ];
+ 
+
+        $this->view('manager/Tournaments/teamApproval', $data);
+    }
+
+    public function deleteTeam($teamId) {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Sanitize and validate $teamId
+            $teamId = filter_var($teamId, FILTER_SANITIZE_NUMBER_INT);
+    
+            // Perform the delete query
+            if ($this->teamModel->declineTeam($teamId)) {
+                http_response_code(200); // Success
+                echo json_encode(["message" => "Team deleted successfully"]);
+            } else {
+                http_response_code(500); // Server error
+                echo json_encode(["message" => "Failed to delete team"]);
+            }
+        } else {
+            http_response_code(405); // Method not allowed
+        }
+    }
+    
+
+}
+
+?>
