@@ -244,6 +244,13 @@
 
     }
 
+    public function managenotifications()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/manageNotifications.php';
+
+    }
+
     public function gallery() {
         // Load the view
         require_once APPROOT . '/views/common/gallery/gallery.php';
