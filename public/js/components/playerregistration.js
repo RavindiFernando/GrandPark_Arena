@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // Helper function to toggle forms
-    const toggleForm = (isSignupActive) => {
-        if (isSignupActive) {
+    const toggleForm = (showAcademy) => {
+        if (showAcademy) {
             elements.signinSection.classList.remove("active");
             elements.signupSection.classList.add("active");
             elements.academyTab.classList.add("active");
@@ -36,8 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // Event listeners
-    elements.signupButton.addEventListener("click", () => toggleForm(false));
-    elements.loginButton.addEventListener("click", () => toggleForm(true));
+    elements.signupButton.addEventListener("click", () => toggleForm(true));
+    elements.loginButton.addEventListener("click", () => toggleForm(false));
     elements.loginLink.addEventListener("click", (event) => {
         event.preventDefault();
         toggleForm(false);

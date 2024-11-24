@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sessions- Main</title>
+    <title>Grand Park Arena</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/sessionsMain.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />

@@ -1,7 +1,7 @@
-<?php
+<!-- <?php
 // Assuming you want to handle user roles dynamically
-$userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest';
-?>
+/* $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest'; */
+?> -->
 
 <!DOCTYPE html>
 <html lang="en">
