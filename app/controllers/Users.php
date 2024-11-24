@@ -1,18 +1,25 @@
 <?php
     class Users extends Controller {
         private $userModel;
+        private $db;
         private $playerModel;
         public function __construct() {
             $this->userModel = $this->model('M_Users');
             $this->playerModel = $this->model('M_Player');
+            $this->db = new Database();
         }
 
         public function index() {
-            
+
+            // Load the view
+            $this->view('components/playerRegistration');
         }
 
         public function registerGeneralPlayer() {
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                var_dump($_POST);
+                // Or log the incoming data
+                error_log(print_r($_POST, true)); 
                 // Sanitize input
                 $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
         
@@ -64,16 +71,23 @@
                 }
 
                 // Validate Email
+                // Validate Email
                 if (empty($data['email'])) {
-                    $data['email_err'] = 'Please enter email';
-                } elseif ($this->userModel->findUserByEmail($data['email'])) {
-                    $data['email_err'] = 'Email is already registered';
+                    $data['email_err'] = 'Please enter an email';
+                } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                    $data['email_err'] = 'Please enter a valid email format (e.g., abc@gmail.com)';
+                } else {
+                    // Check if email is already registered
+                    if ($this->GuestpagesModel->findUserByEmail($data['email'])) {
+                        $data['email_err'] = 'This email is already registered';
+                    }
                 }
+
 
                 // Validate Password
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter password';
-                } elseif (strlen($data['password']) < 6) {
+                } elseif(strlen($data['password']) < 6) {
                     $data['password_err'] = 'Password must be at least 6 characters';
                 }
 
@@ -93,12 +107,16 @@
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
 
+                    // Debug output
+                    var_dump($data['password']); // This should display a hashed string
+
+
                     // Begin transaction
                     $this->db->beginTransaction();
 
                     try {
                         // Register Player
-                        $playerId = $this->userModel->registerPlayer([
+                        $playerId = $this->playerModel->registerPlayer([
                             'firstName' => $data['firstName'],
                             'lastName' => $data['lastName'],
                             'dateOfBirth' => $data['dateOfBirth'],
@@ -113,13 +131,13 @@
                                 'userId' => $playerId,
                                 'email' => $data['email'],
                                 'password' => $data['password'],
-                                'type' => 'player'
+                                'userType' => 'player'
                             ]);
 
                             if ($userRegistered) {
-                                $this->db->commit();
-                                flash('register_success', 'You are registered and can log in');
-                                redirect('users/login');
+                                $this->db->endTransaction();
+/*                                 flash('register_success', 'You are registered and can log in');
+ */                                redirect('users/login');
                             } else {
                                 throw new Exception('User registration failed');
                             }
@@ -127,9 +145,9 @@
                             throw new Exception('Player registration failed');
                         }
                     } catch (Exception $e) {
-                        $this->db->rollBack();
-                        flash('register_error', 'Something went wrong during registration: ' . $e->getMessage());
-                        $this->view('components/playerRegistration', $data);
+                        $this->db->cancelTransaction();
+/*                         flash('register_error', 'Something went wrong during registration: ' . $e->getMessage());
+ */                        $this->view('components/playerRegistration', $data);
                     }
                 } else {
                     // Load view with errors

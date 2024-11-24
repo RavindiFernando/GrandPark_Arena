@@ -3,10 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0?v=<?php echo time(); ?>">
     <script src="https://kit.fontawesome.com/1c1508aefb.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <title>GPA-Registation</title>
     <link href="/GPA-FrontEnd/public/css/components/playerregistration.css" rel="stylesheet">
 </head>
@@ -22,41 +22,54 @@
             <div class="content">
                 <!-- General Player Form (Now First) -->
                 <form class="login-container" id="login" method="POST" action="/GPA-FrontEnd/users/registerGeneralPlayer" style="opacity: 1; transform: translatex(0%);">
-                    <div class="input-icon">
-                        <input class="input-i" type="text" name="firstName" required placeholder="First Name">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <div class="input-icon">
-                        <input class="input-i" type="text" name="lastName" required placeholder="Last Name">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <div class="input-icon">
-                        <input class="input-i" type="date" name="dateOfBirth" required placeholder="Date of Birth">
-                        <i class="fas fa-calendar"></i>
-                    </div>
-                    <div class="input-icon">
-                        <input class="input-i" type="text" name="gender" required placeholder="Gender">
-                        <i class="fas fa-venus-mars"></i>
-                    </div>
-                    <div class="input-icon">
-                        <input class="input-i" type="tel" name="contactNumber" required placeholder="Contact Number">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <div class="input-icon">
-                        <input class="input-i" type="email" name="email" required placeholder="Enter email">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div class="input-icon">
-                        <input class="input-i" type="password" name="password" required placeholder="Enter password">
-                        <i class="fas fa-lock"></i>
-                    </div>
-                    <div class="input-icon">
-                        <input class="input-i" type="password" name="confirmPassword" required placeholder="Confirm password">
-                        <i class="fas fa-lock"></i>
-                    </div>
-                    <button type="submit" name="login" style="color: white;">Register</button>
-                    <span style="color: white;">Already have an account? <a href="" id="sga">LogIn</a></span>
-                </form>
+                <div class="input-icon">
+                    <input class="input-i" type="text" name="firstName" value="<?php echo isset($_POST['firstName']) ? htmlspecialchars($_POST['firstName']) : ''; ?>" required placeholder="First Name">
+                    <i class="fas fa-user"></i>
+                    <?php if (isset($firstName_err)) { echo "<span class='error'>$firstName_err</span>"; } ?>
+                </div>
+                <div class="input-icon">
+                    <input class="input-i" type="text" name="lastName" value="<?php echo isset($_POST['lastName']) ? htmlspecialchars($_POST['lastName']) : ''; ?>" required placeholder="Last Name">
+                    <i class="fas fa-user"></i>
+                    <?php if (isset($lastName_err)) { echo "<span class='error'>$lastName_err</span>"; } ?>
+                </div>
+                <div class="input-icon">
+                    <input class="input-i" type="date" name="dateOfBirth" value="<?php echo isset($_POST['dateOfBirth']) ? htmlspecialchars($_POST['dateOfBirth']) : ''; ?>" required placeholder="Date of Birth">
+                    <i class="fas fa-calendar"></i>
+                    <?php if (isset($dateOfBirth_err)) { echo "<span class='error'>$dateOfBirth_err</span>"; } ?>
+                </div>
+                <div class="input-icon">
+                    <select class="input-i" name="gender" required style="border: none">
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male" <?php echo isset($_POST['gender']) && $_POST['gender'] == 'Male' ? 'selected' : ''; ?>>Male</option>
+                        <option value="Female" <?php echo isset($_POST['gender']) && $_POST['gender'] == 'Female' ? 'selected' : ''; ?>>Female</option>
+                    </select>
+                    <i class="fas fa-venus-mars"></i>
+                    <?php if (isset($gender_err)) { echo "<span class='error'>$gender_err</span>"; } ?>
+                </div>
+                <div class="input-icon">
+                    <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($_POST['contactNumber']) ? htmlspecialchars($_POST['contactNumber']) : ''; ?>" required placeholder="Contact Number">
+                    <i class="fas fa-phone"></i>
+                    <?php if (isset($contactNumber_err)) { echo "<span class='error'>$contactNumber_err</span>"; } ?>
+                </div>
+                <div class="input-icon">
+                    <input class="input-i" type="email" name="email" value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>" required placeholder="Enter email">
+                    <i class="fas fa-envelope"></i>
+                    <?php if (isset($email_err)) { echo "<span class='error'>$email_err</span>"; } ?>
+                </div>
+                <div class="input-icon">
+                    <input class="input-i" type="password" name="password" value="" required placeholder="Enter password">
+                    <i class="fas fa-lock"></i>
+                    <?php if (isset($password_err)) { echo "<span class='error'>$password_err</span>"; } ?>
+                </div>
+                <div class="input-icon">
+                    <input class="input-i" type="password" name="confirmPassword" value="" required placeholder="Confirm password">
+                    <i class="fas fa-lock"></i>
+                    <?php if (isset($confirmPassword_err)) { echo "<span class='error'>$confirmPassword_err</span>"; } ?>
+                </div>
+                <button type="submit" name="login" style="color: white;">Register</button>
+                <span style="color: white;">Already have an account? <a href="" id="sga">LogIn</a></span>
+            </form>
+
 
                 <!-- Academy Player Form -->
                 <form class="signup-container" id="sign_up" method="POST" action='' style="opacity: 0; transform: translatex(-110%);">

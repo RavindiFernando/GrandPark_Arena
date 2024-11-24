@@ -63,5 +63,23 @@
          public function rowCount() {
             return $this->statement->rowCount();
          }
+
+         public function lastInsertPlayerId() {
+            return $this->dbh->lastInsertId();
+        }
+
+         public function beginTransaction() {
+            return $this->dbh->beginTransaction();
+         }
+
+         public function endTransaction() {
+            return $this->dbh->commit();
+         }
+
+         public function cancelTransaction() {
+            return $this->dbh->rollBack();
+         }
+
+         
     }
  ?>
