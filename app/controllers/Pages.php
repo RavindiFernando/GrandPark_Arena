@@ -90,6 +90,13 @@
 
     }
 
+    public function coachprofile()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/coach/coachProfile.php';
+
+    }
+
     public function managerhome()
     {
         // Load the academystore.php file as a view
