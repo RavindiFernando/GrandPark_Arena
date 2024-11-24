@@ -216,6 +216,13 @@
 
     }
 
+    public function generalplayerdashboard()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/general-player/home/home.php';
+
+    }
+
     public function notifications()
     {
         // Load the academystore.php file as a view
