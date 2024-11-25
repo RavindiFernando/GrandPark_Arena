@@ -281,6 +281,11 @@
         require_once APPROOT . '/views/admin/addManagers.php';
     } 
 
+    public function reportGeneration() {
+        // Load the view
+        require_once APPROOT . '/views/manager/reportGeneration.php';
+    } 
+
 
     }
 
