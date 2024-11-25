@@ -36,6 +36,29 @@ class ManagerTeam extends Controller {
             http_response_code(405); // Method not allowed
         }
     }
+
+    public function confirmTeam($teamId)
+    {
+        // Ensure the request is POST
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Sanitize the team ID
+            $teamId = filter_var($teamId, FILTER_SANITIZE_NUMBER_INT);
+
+            
+
+            // Update team status to 'confirmed'
+            if ($this->teamModel->updateTeamStatus($teamId, 'confirmed')) {
+                http_response_code(200);
+                echo json_encode(['message' => 'Team confirmed successfully']);
+            } else {
+                http_response_code(500);
+                echo json_encode(['message' => 'Failed to confirm the team']);
+            }
+        } else {
+            http_response_code(405); // Method not allowed
+            echo json_encode(['message' => 'Invalid request method']);
+        }
+    }
     
 
 }

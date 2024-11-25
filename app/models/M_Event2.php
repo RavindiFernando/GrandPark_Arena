@@ -48,7 +48,12 @@ class M_Event2
         $this->db->execute();
     }
     
-    
+    public function UpdateEventById($eventId){
+        $query = "UPDATE `event` SET `status` = 'confirmed' WHERE `eventId` = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+    }
     
 
 
