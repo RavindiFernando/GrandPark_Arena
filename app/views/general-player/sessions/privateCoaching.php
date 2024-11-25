@@ -18,8 +18,9 @@
     <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
         localStorage.setItem('userRole', 'general-player');
-    </script>
 
+        const userId = <?php echo isset($_SESSION['user_id']) ? json_encode($_SESSION['user_id']) : 'null'; ?>;
+    </script>
     <!-- <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
@@ -95,6 +96,11 @@
                     <button id="modalOkButton" class="modalOkButton">OK</button>
             </div>
         </div>
+<!-- In your .php file or within a <script> tag inside your HTML -->
+<script>
+    const userId = <?php echo json_encode($_SESSION['user_id'] ?? ''); ?>;
+    console.log(userId);  // Example use of the userId variable
+</script>
 
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
