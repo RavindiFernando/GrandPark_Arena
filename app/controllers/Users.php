@@ -1,11 +1,13 @@
 <?php
     class Users extends Controller {
         private $userModel;
+        private $managerModel;
 
         private $playerModel;
         public function __construct() {
             $this->userModel = $this->model('M_Users');
             $this->playerModel = $this->model('M_Player');
+            $this->managerModel = $this->model('M_Manager');
             $this->db = new Database();
         }
 
@@ -107,7 +109,7 @@
                    /*  echo '<pre>'; print_r($data); echo '</pre>'; */
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
-                    echo '<pre>'; print_r($data); echo '</pre>';
+                    /* echo '<pre>'; print_r($data); echo '</pre>'; */
 
                     // Debug output
                     var_dump($data['password']); // This should display a hashed string
@@ -188,7 +190,112 @@
             }
         }
             
+        public function addManager() {/* 
+            echo '<pre>'; print_r($_POST); echo '</pre>'; */
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                /* var_dump($_POST); */
+                // Or log the incoming data
+                error_log(print_r($_POST, true)); 
+                // Sanitize input
+                $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+        
+                // Input data
+                $data = [
+                    'name' => trim($_POST['name']),
+                    'contactNumber' => trim($_POST['contactNumber']),
+                    'email' => trim($_POST['email']),
+                    'password' => trim($_POST['password']),
+                    'confirmPassword' => trim($_POST['confirmPassword']),
+                    
+                    'name_err' => '',
+                    'contactNumber_err' => '',
+                    'email_err' => '',
+                    'password_err' => '',
+                    'confirmPassword_err' => ''
+                ];
+                
 
+                // Validate  Name
+                if (empty($data['name'])) {
+                    $data['name_err'] = 'Please enter name';
+                }
+
+                if (empty($data['contactNumber'])) {
+                    $data['contactNumber_err'] = 'Please enter contact number';
+                }
+                // Validate Email
+                if (empty($data['email'])) {
+                    $data['email_err'] = 'Please enter an email';
+                } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                    $data['email_err'] = 'Please enter a valid email format (e.g., abc@gmail.com)';
+                } else {
+                    // Check if email is already registered
+                    if ($this->managerModel->findUserByEmail($data['email'])) {
+                        $data['email_err'] = 'This email is already registered';
+                    }
+                }
+
+                // Validate Password
+                if (empty($data['password'])) {
+                    $data['password_err'] = 'Please enter password';
+                } elseif(strlen($data['password']) < 6) {
+                    $data['password_err'] = 'Password must be at least 6 characters';
+                }
+
+                // Validate Confirm Password
+                if (empty($data['confirmPassword'])) {
+                    $data['confirmPassword_err'] = 'Please confirm password';
+                } elseif ($data['password'] != $data['confirmPassword']) {
+                    $data['confirmPassword_err'] = 'Passwords do not match';
+                }
+                /* echo '<pre>'; print_r($data); echo '</pre>'; */
+                // Make sure errors are empty
+                if (empty($data['name_err']) && empty($data['contactNumber_err']) && empty($data['email_err']) && 
+                    empty($data['password_err']) && empty($data['confirmPassword_err'])) {
+                   /*  echo '<pre>'; print_r($data); echo '</pre>'; */
+                    // Hash Password
+                    $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+
+
+                    // Debug output
+/*                     var_dump($data['password']); // This should display a hashed string
+ */
+                if ($this->managerModel->addManager($data)) {
+                    $data['feedback'] = [
+                        'title' => 'Success',
+                        'message' => 'Manager added successfully.'
+                    ];
+                } else {
+                    $data['feedback'] = [
+                        'title' => 'Error',
+                        'message' => 'Something went wrong. Please try again.'
+                    ];
+                }
+                $this->view('admin/addManagers', $data);
+                    
+                } else {
+                    // Load view with errors
+                    $this->view('admin/addManagers', $data);
+                }
+            } else {
+                // Init data
+                $data = [
+                    'name' => '',
+                    'contactNumber' => '',
+                    'email' => '',
+                    'password' => '',
+                    'confirmPassword' => '',
+                    'name_err' => '',
+                    'contactNumber_err' => '',
+                    'email_err' => '',
+                    'password_err' => '',
+                    'confirmPassword_err' => ''
+                ];
+
+                // Load view
+                $this->view('admin/addManagers', $data);
+            }
+        }
 
         public function login() {
             if($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -261,9 +368,16 @@
         }
 
         public function createUserSession($loggedUser){
-            $_SESSION['userId'] = $loggedUser->userId;  // Change from $loggedUser['userId'] to $loggedUser->userId
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+
+            $_SESSION['user_id'] = $loggedUser->userId;  // Change from $loggedUser['userId'] to $loggedUser->userId
             $_SESSION['email'] = $loggedUser->email;    // Change from $loggedUser['email'] to $loggedUser->email
-        
+            $_SESSION['logged_in'] = true;
+
+            session_regenerate_id(true);
+
             redirect('pages/home');
         }    
         

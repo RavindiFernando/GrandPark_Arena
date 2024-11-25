@@ -18,8 +18,9 @@
     <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
         localStorage.setItem('userRole', 'general-player');
-    </script>
 
+        const userId = <?php echo isset($_SESSION['user_id']) ? json_encode($_SESSION['user_id']) : 'null'; ?>;
+    </script>
     <!-- <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
