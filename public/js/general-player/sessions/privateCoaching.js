@@ -198,23 +198,23 @@ document.getElementById('request-button').addEventListener('click', () => {
 document.getElementById('confirmYes').addEventListener('click', () => {
     const requestModal = document.getElementById('requestModal');
     const messageModal = document.getElementById('messageModal');
-    const modalMessage = document.getElementById('modalMessage');
 
     // Hide the confirmation modal
     requestModal.style.display = 'none';
-    const userId = "<?php echo $_SESSION['userId'] ?? ''; ?>";
-
-    console.log("User ID: ", userId);
 
     // Send booking details to backend
     const bookingDetails = selectedBookings.map(booking => ({
         // Assuming you can get the coachId
         playerId: userId, // Use the userId from the session
+        coachId: document.getElementById('coach-select').value,
         date: booking.date,
         startTime: booking.timeSlot,
         venue: booking.venue,
         status: "Pending", // Assuming new bookings are in 'Pending' status
-        type: "Private" // Assuming all are private coaching sessions
+        type: "Private Coaching", // Assuming all are private coaching sessions
+        totalAmount: booking.price,
+        amountPaid: 0
+
     }));
 
     // Send data to the server using Fetch API
