@@ -13,6 +13,29 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/popup2.css">
 </head>
 <body>
+    <style>
+            #upcoming-section{
+        
+        table-layout: fixed;
+        gap:5%;
+        width:100%;
+        padding-left: 1%;
+    }
+    .no-bookings-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20vh; /* Set to the height of the parent container */
+    text-align: center; /* Center text inside the element */
+    font-size: 1rem; /* Adjust font size for better visibility */
+    color:black;
+   
+}
+
+
+
+    </style>
+
 <script>
 function filterByDate() {
    
@@ -131,7 +154,7 @@ function filterByDate() {
         </div>
     <?php endforeach; ?>
 <?php else: ?>
-    <p>No bookings found.</p>
+    <p class="no-bookings-message">No bookings found.</p>
 <?php endif; ?>
             </div>
     
@@ -179,10 +202,10 @@ function filterByDate() {
         <?php endforeach; ?>
         
         <?php if (!$hasPaidBooking): ?>
-            <p style="color:black;">No paid bookings found.</p>
+            <p class="no-bookings-message" style="color:black;">No paid bookings found.</p>
         <?php endif; ?>
     <?php else: ?>
-        <p style="color:black;">No bookings available.</p>
+        <p class="no-bookings-message" style="color:black;">No bookings available.</p>
     <?php endif; ?>
 </div>
 

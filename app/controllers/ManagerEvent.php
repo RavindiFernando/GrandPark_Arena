@@ -6,7 +6,8 @@
 
 class ManagerEvent extends Controller
 {
-    
+    //add to this eventmodel error
+    private $eventModel;
 
     public function __construct()
     {
@@ -80,7 +81,29 @@ class ManagerEvent extends Controller
         exit(); // Ensure no extra output
     }
     
+    public function acceptEvent(){
 
+        header('Content-Type: application/json'); // Ensure JSON response
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $eventId = $_POST['eventId'] ?? null;
+    
+            if ($eventId) {
+               
+                $isDeclined = $this->eventModel->UpdateEventById($eventId);
+    
+                if ($isDeclined) {
+                    echo json_encode(['success' => true]);
+                } else {
+                    //echo json_encode(['success' => false, 'message' => 'Failed to update the event.']);
+                }
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Event ID is required.']);
+            }
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
+        }
+        exit(); // Ensure no extra output
+    }
 
 
 

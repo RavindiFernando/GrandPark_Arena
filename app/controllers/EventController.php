@@ -5,8 +5,9 @@
 //require_once '../models/M_Event.php';
 
 class EventController extends Controller
-{
-    
+{ 
+    // add to this line for eventmodel error
+    private $eventModel;
 
     public function __construct()
     {

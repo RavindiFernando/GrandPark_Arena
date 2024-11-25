@@ -132,57 +132,89 @@
 
     <!-- JavaScript -->
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const declineButtons = document.querySelectorAll(".decline-btn");
-            const modal = document.getElementById("confirmationModal");
-            const eventIdSpan = document.getElementById("event-id2");
-            const confirmBtn = document.getElementById("confirm-btn");
-            const cancelBtn = document.getElementById("cancel-btn");
-            let teamId = null;
+document.addEventListener("DOMContentLoaded", () => {
+    const declineButtons = document.querySelectorAll(".decline-btn");
+    const acceptButtons = document.querySelectorAll(".accept-btn");
+    const modal = document.getElementById("confirmationModal");
+    const eventIdSpan = document.getElementById("event-id2");
+    const confirmBtn = document.getElementById("confirm-btn");
+    const cancelBtn = document.getElementById("cancel-btn");
+    const modalMessage = document.getElementById("modal-message");
+    let teamId = null;
+    let action = null;
 
-            // Handle Decline Button Click
-            declineButtons.forEach((button) => {
-                button.addEventListener("click", function () {
-                    teamId = this.getAttribute("data-id");
-                    eventIdSpan.textContent = teamId;
-                    modal.style.display = "flex";
-                });
-            });
-
-            // Handle Confirm Button Click
-            confirmBtn.addEventListener("click", () => {
-                if (teamId) {
-                    fetch(`http://localhost/GPA-FrontEnd/ManagerTeam/deleteTeam/${teamId}`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ teamId }),
-                    })
-                        .then((response) => {
-                            if (response.ok) {
-                                alert(`Team ID ${teamId} has been declined and removed successfully.`);
-                                const teamEntry = document.querySelector(`button[data-id="${teamId}"]`).closest(".team-entry");
-                                if (teamEntry) teamEntry.remove();
-                            } else {
-                                alert("Failed to decline the team. Please try again.");
-                            }
-                        })
-                        .catch((error) => console.error("Error:", error));
-                }
-                modal.style.display = "none";
-            });
-
-            // Handle Cancel Button Click
-            cancelBtn.addEventListener("click", () => {
-                modal.style.display = "none";
-            });
-
-            // Close Modal on Outside Click
-            window.addEventListener("click", (e) => {
-                if (e.target === modal) {
-                    modal.style.display = "none";
-                }
-            });
+    // Handle Decline Button Click
+    declineButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+            teamId = this.getAttribute("data-id");
+            action = "decline";
+            modalMessage.textContent = `Are you sure you want to decline Team ID: ${teamId}?`;
+            eventIdSpan.textContent = teamId;
+            modal.style.display = "flex";
         });
+    });
+
+    // Handle Accept Button Click
+    acceptButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+            teamId = this.getAttribute("data-id");
+            action = "accept";
+            modalMessage.textContent = `Are you sure you want to confirm Team ID: ${teamId}?`;
+            eventIdSpan.textContent = teamId;
+            modal.style.display = "flex";
+        });
+    });
+
+    // Handle Confirm Button Click
+    confirmBtn.addEventListener("click", () => {
+        if (teamId) {
+            const endpoint =
+                action === "accept"
+                    ? `http://localhost/GPA-FrontEnd/ManagerTeam/confirmTeam/${teamId}`
+                    : `http://localhost/GPA-FrontEnd/ManagerTeam/deleteTeam/${teamId}`;
+
+            fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ teamId }),
+            })
+                .then((response) => {
+                    if (response.ok) {
+                        alert(
+                            action === "accept"
+                                ? `Team ID ${teamId} has been confirmed successfully.`
+                                : `Team ID ${teamId} has been declined and removed successfully.`
+                        );
+                        const teamEntry = document.querySelector(
+                            `button[data-id="${teamId}"]`
+                        ).closest(".team-entry");
+                        if (teamEntry && action === "decline") teamEntry.remove();
+                    } else {
+                        alert(
+                            `Failed to ${
+                                action === "accept" ? "confirm" : "decline"
+                            } the team. Please try again.`
+                        );
+                    }
+                })
+                .catch((error) => console.error("Error:", error));
+        }
+        modal.style.display = "none";
+    });
+
+    // Handle Cancel Button Click
+    cancelBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+    });
+
+    // Close Modal on Outside Click
+    window.addEventListener("click", (e) => {
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+});
+
     </script>
 </body>
 

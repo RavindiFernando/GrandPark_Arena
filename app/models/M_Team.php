@@ -67,9 +67,26 @@ class M_Team {
                 tournament.tournamentName
             FROM team
             INNER JOIN tournament ON team.tournamentId = tournament.tournamentID
+            WHERE team.status = 'Pending'
         ");
         return $this->db->resultSet();
+        }    
+        
+        
+        public function updateTeamStatus($teamId, $status)
+        {
+            // Prepare SQL query
+            $sql = "UPDATE team SET status = :status WHERE teamId = :teamId";
+    
+            // Bind parameters and execute
+            $this->db->query($sql);
+            $this->db->bind(':status', $status);
+            $this->db->bind(':teamId', $teamId);
+    
+            return $this->db->execute();
         }
+
+    
 
 }
 
