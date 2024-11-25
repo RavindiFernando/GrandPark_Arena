@@ -236,7 +236,7 @@ function handlePayNow() {
     console.log(`Processing payment of Rs. ${amountToPay.toFixed(2)}`);
     
     // Redirect to payment page or send payment request
-    window.location.href = `/GPA-FrontEnd/payment?amount=${amountToPay.toFixed(2)}`;
+    window.location.href = '/GPA-FrontEnd/pages/paymentChechout.php';
 }
 
 document.getElementById('pay-now-button').addEventListener('click', handlePayNow);

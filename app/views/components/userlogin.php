@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - GrandParkArena</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/userlogin.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/userlogin.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
 </head>
 <body>
@@ -28,13 +28,13 @@
                     <i class="fas fa-lock"></i>
                 </div>
                 
-                <button type="submit" name="login">Sign In</button>
+                <button type="submit" name="login">Log In</button>
                 
                 <?php if (isset($data['error'])): ?>
                     <p class="error"><?php echo $data['error']; ?></p>
                 <?php endif; ?>
                 
-                <p class="register">Don't have an account? <a href="signup.php">Sign up</a></p>
+                <p class="register">Don't have an account? <a href="playerRegistration.php">Register</a></p>
             </form>
         </div>
     </div>

@@ -6,7 +6,7 @@
         }
 
         public function index(){
-            $coachId = "C1";
+            $coachId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
             // Fetch all inventory items
             $pendingSessions = $this->coachSessionsModel->getPendingCoachSessions($coachId);
             $upcomingSessions = $this->coachSessionsModel->getUpcomingCoachSessions($coachId);

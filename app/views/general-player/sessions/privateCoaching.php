@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Private Coacing</title>
+    <title>Private Coaching</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/sessions/privateCoaching.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>">
@@ -50,11 +50,11 @@
             <div class="select-group">
                 <label for="coach-select">Select Coach</label>
                 <select id="coach-select">
-                    <option value="Coach1">Vajira Sampath</option>
-                    <option value="Coach2">Coach2</option>
-                    <option value="Coach3">Coach3</option>
-                    <option value="Coach4">Coach4</option>
-                    <option value="Coach5">Coach5</option>
+                    <option value="C001">Vajira Sampath</option>
+                    <option value="C002">Lasith Malinga</option>
+                    <option value="C002">Dimuth Perera</option>
+                    <option value="C004">Sampath Fernando</option>
+                    <option value="C005">Coach5</option>
                 </select>
             </div>
         </div>
@@ -97,10 +97,6 @@
             </div>
         </div>
 <!-- In your .php file or within a <script> tag inside your HTML -->
-<script>
-    const userId = <?php echo json_encode($_SESSION['user_id'] ?? ''); ?>;
-    console.log(userId);  // Example use of the userId variable
-</script>
 
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>

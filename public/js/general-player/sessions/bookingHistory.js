@@ -132,5 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('cancelOkButton').addEventListener('click', () => {
         const messageModal = document.getElementById('messageModal');
         messageModal.style.display = 'none'; // Close the message modal
+        // Reload the page
+        location.reload();
     });
 });
