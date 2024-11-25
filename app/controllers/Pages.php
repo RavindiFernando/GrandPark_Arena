@@ -284,7 +284,12 @@
     public function reportGeneration() {
         // Load the view
         require_once APPROOT . '/views/manager/reportGeneration.php';
-    } 
+    }
+    
+    public function managerSessions() {
+        // Load the view
+        require_once APPROOT . '/views/manager/sessions/manager-sessions.php';
+    }
 
 
     }
