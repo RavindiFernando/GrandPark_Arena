@@ -72,94 +72,149 @@
             background-color: #777;
         }
 
-        .error {
-            color: red;
-            text-align: center;
+        .coach-list {
+            max-width: 1000px;
+            margin: 30px auto;
         }
 
-        .success {
-            color: green;
+        .coach-list h3 {
             text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .coach-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .coach-card {
+            background-color: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .coach-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid #555;
+        }
+
+        .coach-card h4 {
+            margin: 10px 0 5px;
+        }
+
+        .coach-card p {
+            font-size: 0.9em;
+            color: #ccc;
         }
     </style>
 </head>
 
 <body>
 <div class="navbar">
-<?php include APPROOT . '/views/components/navbar.php'; ?>
-<script>
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
+    <script>
         localStorage.setItem('userRole', 'manager');
- </script>
-</div> 
+    </script>
+</div>
 
-    <br/>
-    <div class="form-container">
-        <h2>Add a New Coach</h2>
+<br/>
+<div class="form-container">
+    <h2>Add a New Coach</h2>
 
-        <?php if (!empty($error)): ?>
-            <p class="error"><?php echo $error; ?></p>
-        <?php endif; ?>
+    <form action="" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
 
-        <?php if (!empty($success)): ?>
-            <p class="success"><?php echo $success; ?></p>
-        <?php endif; ?>
+        <div class="form-group">
+            <label for="specialties">Specialties</label>
+            <textarea id="specialties" name="specialties" rows="2" required></textarea>
+        </div>
 
-        <form action="" method="POST" enctype="multipart/form-data">
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
-            </div>
+        <div class="form-group">
+            <label for="credentials">Credentials</label>
+            <textarea id="credentials" name="credentials" rows="3" required></textarea>
+        </div>
 
-            <div class="form-group">
-                <label for="specialties">Specialties</label>
-                <textarea id="specialties" name="specialties" rows="2" required></textarea>
-            </div>
+        <div class="form-group">
+            <label for="chargePerHour">Charge per Hour</label>
+            <input type="number" id="chargePerHour" name="chargePerHour" step="0.01" required>
+        </div>
 
-            <div class="form-group">
-                <label for="credentials">Credentials</label>
-                <textarea id="credentials" name="credentials" rows="3" required></textarea>
-            </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+        </div>
 
-            <div class="form-group">
-                <label for="chargePerHour">Charge per Hour</label>
-                <input type="number" id="chargePerHour" name="chargePerHour" step="0.01" required>
-            </div>
+        <div class="form-group">
+            <label for="contactNumber">Contact Number</label>
+            <input type="text" id="contactNumber" name="contactNumber" required>
+        </div>
 
-            <div class="form-group">
-                <label for="description">Description</label>
-                <textarea id="description" name="description" rows="4" required></textarea>
-            </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
 
-            <div class="form-group">
-                <label for="contactNumber">Contact Number</label>
-                <input type="text" id="contactNumber" name="contactNumber" required>
-            </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
+        <div class="form-group">
+            <label for="password_confirm">Confirm Password</label>
+            <input type="password" id="password_confirm" name="password_confirm" required>
+        </div>
 
-            <div class="form-group">
-                <label for="password">password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
+        <div class="form-group">
+            <label for="image">Profile Image</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+        </div>
 
-            <div class="form-group">
-                <label for="password">Confirm password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
+        <div class="form-buttons">
+            <button type="submit">Add Coach</button>
+        </div>
+    </form>
+</div>
 
-            <div class="form-group">
-                <label for="image">Profile Image</label>
-                <input type="file" id="image" name="image" accept="image/*" required>
-            </div>
+<div class="coach-list">
+    <h3>Current Coaches</h3>
+    <div class="coach-cards">
+        <!-- Coach 1 -->
+        <div class="coach-card">
+            <img src="/GPA-FrontEnd/public/images/coach1.jpeg" alt="Coach 1">
+            <h4>Vajira Sampath</h4>
+            <p>Specialty: Batting, Wicket Keeping, Fielding</p>
+            <p>Charge: 2000/hr</p>
+        </div>
 
-            <div class="form-buttons">
-                <button type="submit">Add Coach</button>
-            </div>
-        </form>
+        <!-- Coach 2 -->
+        <div class="coach-card">
+            <img src="/GPA-FrontEnd/public/images/coach2.webp" alt="Coach 2">
+            <h4>John Doe</h4>
+            <p>Specialty: Bowling, Batting</p>
+            <p>Charge: 2200/hr</p>
+        </div>
+
+        <!-- Coach 3 -->
+        <div class="coach-card">
+            <img src="/GPA-FrontEnd/public/images/coach3.webp" alt="Coach 3">
+            <h4>Alice Johnson</h4>
+            <p>Specialty: Fielding, Batting</p>
+            <p>Charge: 2700/hr</p>
+        </div>
+
     </div>
+</div>
 </body>
 
 </html>
