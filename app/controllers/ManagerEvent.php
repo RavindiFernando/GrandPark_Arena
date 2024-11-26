@@ -38,9 +38,19 @@ class ManagerEvent extends Controller
                 // Pass data to view for displaying
                 $data = ['bookings' => $Bookings];
                 $this->view('manager/events/page1/page1', $data);
+    
+     
+    }
 
-               
-        
+    public function ManageEvent()
+    {
+                // Fetch all bookings from the model
+                $Bookings = $this->eventModel->getAllBookings();
+
+                // Pass data to view for displaying
+                $data = ['bookings' => $Bookings];
+                $this->view('manager/events/page1/page1', $data);
+    
      
     }
     //when clicked the request button then handle this function
