@@ -50,17 +50,20 @@
             <div class="select-group">
                 <label for="coach-select">Select Coach</label>
                 <select id="coach-select">
-                    <option value="C001">Vajira Sampath</option>
-                    <option value="C002">Lasith Malinga</option>
-                    <option value="C002">Dimuth Perera</option>
-                    <option value="C004">Sampath Fernando</option>
-                    <option value="C005">Coach5</option>
+                    <?php foreach ($data['coaches'] as $coach): ?>
+                        <option value="<?php echo $coach->coachId; ?>" 
+                                data-rate="<?php echo $coach->chargePerHour; ?>">
+                            <?php echo $coach->name; ?>
+                        </option>
+                    <?php endforeach; ?>
                 </select>
             </div>
         </div>
     </div>
 
-    
+    <div id="coach-details-container" style="display: none;" class="coach-details-sidebar">
+        <!-- Coach details will be dynamically inserted here -->
+    </div>
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->

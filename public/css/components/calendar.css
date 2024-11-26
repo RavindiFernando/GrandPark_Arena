@@ -63,7 +63,7 @@ body {
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    gap: 10px;
 }
 
 .calendar-day {
@@ -71,6 +71,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 50px;
+    height: 50px;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
@@ -90,6 +92,13 @@ body {
 .calendar-day.selected {
     background-color: #bb1010;
     color: white;
+}
+
+.calendar-day.past-date {
+    color: #cccccc;
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+    pointer-events: none; /* Prevent clicks on past dates */
 }
 
 .time-slots {
