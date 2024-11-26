@@ -149,12 +149,44 @@
 
         <!-- Contact Information -->
         <div class="contact-info">
-            <h2>Get in Touch</h2>
-            <p><i class="fas fa-map-marker-alt"></i><strong>Address:</strong> Grand Park Arena, Devananda Rd, Piliyandala, RW29+FQ2.</p>
-            <p><i class="fas fa-phone-alt"></i><strong>Phone:</strong> 0777364194</p>
-            <p><i class="fas fa-envelope"></i><strong>Email:</strong> grandparkarena@gmail.com</p>
-            <p><i class="fas fa-clock"></i><strong>Opening Hours:</strong> 8:00 AM - 10:00 PM</p>
+            <h2 style="font-weight: 600; font-size: 22px; text-transform: uppercase; text-align: center; margin-bottom: 20px; color: white; letter-spacing: 1px;">Get in Touch</h2>
+            <br/>
+            <!-- Address -->
+            <p style="color: white; font-size: 16px; line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-map-marker-alt" style="color: white; font-size: 24px; margin-right: 15px; transition: transform 0.3s ease;"></i>
+                <span>
+                    Address: Grand Park Arena,<br>
+                    Devananda Rd,<br>
+                    Piliyandala,<br>
+                    RW29+FQ2.
+                </span>
+            </p>
+            <br/>
+            <!-- Phone -->
+            <p style="color: white; font-size: 16px; line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-phone-alt" style="color: white; font-size: 24px; margin-right: 15px; transition: transform 0.3s ease;"></i>
+                <span>
+                    Phone: 0777364194
+                </span>
+            </p>
+            <br/>
+            <!-- Email -->
+            <p style="color: white; font-size: 16px; line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-envelope" style="color: white; font-size: 24px; margin-right: 15px; transition: transform 0.3s ease;"></i>
+                <span>
+                    Email: grandparkarena@gmail.com
+                </span>
+            </p>
+            <br/>
+            <!-- Opening Hours -->
+            <p style="color: white; font-size: 16px; line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-clock" style="color: white; font-size: 24px; margin-right: 15px; transition: transform 0.3s ease;"></i>
+                <span>
+                    Hours: 8:00 AM - 10:00 PM
+                </span>
+            </p>
         </div>
+
     </div>
 </body>
 </html>
