@@ -13,7 +13,18 @@
     <style>
         
 
-       
+        body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.wrapper {
+    flex: 1;
+    padding: 20px;
+}
+
 
         .order-container {
             display: flex;
