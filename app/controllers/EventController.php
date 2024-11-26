@@ -66,7 +66,8 @@ class EventController extends Controller
 
 
     public function v1_index(){
-        $Bookings = $this->eventModel->getAllBookings();
+        $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
+        $Bookings = $this->eventModel->getAllBookings($playerId);
 
         // Pass data to view for displaying
         $data = ['bookings' => $Bookings];
@@ -77,6 +78,7 @@ class EventController extends Controller
 // Handle form submission and store booking
 public function bookEvent()
 {
+    $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Sanitize and fetch input data
         $data = [
@@ -150,7 +152,7 @@ public function bookEvent()
                 $data['price'] = $price;
 
                 // Insert booking into the database
-                if ($this->eventModel->addBooking($data)) {
+                if ($this->eventModel->addBooking($data, $playerId)) {
                     $_SESSION['bookingData'] = $data;
                     redirect('EventController/v1_index', $data);
                     return;
