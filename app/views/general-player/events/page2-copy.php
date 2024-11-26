@@ -15,8 +15,9 @@
     <link rel="stylesheet" href="../../../../public/css/components/buttons.css">
     <link rel="stylesheet" href="../../../../public/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+    
     <link rel="stylesheet" href="../../../../public/css/components/calendar.css">
-    <link rel="stylesheet" href="../../../../public/css/general-player/events/page2/booking.css">
     <link rel="stylesheet" href="../../../../public/css/components/banner.css">
     <title>Booking Event Form</title>
 </head>
@@ -148,7 +149,7 @@
     <script src="../../../../public/js/general-player/events/page2/page2.js"></script>
     <script src="../../../../public/js/components/navbar.js"></script>
    
-    <script src="../../../../public/js/general-player/events/page2/booking.js"></script>
+    <script src="../../../../public/js/components/calendar.js"></script>
     <script src="../../../../public/js/components/homecard.js"></script>
 
 </body>
