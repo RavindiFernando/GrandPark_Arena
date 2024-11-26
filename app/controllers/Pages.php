@@ -173,9 +173,9 @@
             require_once APPROOT . '/views/guest/tournaments/upcomingTournament.php';
         }
 
-        public function generalpastTouranamentsAndMatches() {
+        public function generalpastTournamentsAndMatches() {
             // Load the view
-            require_once APPROOT . '/views/general-player/tournaments/pastTouranamentsAndMatches.php';
+            require_once APPROOT . '/views/general-player/tournaments/pastTournamentsAndMatches.php';
         }
 
         public function generalteamRegistration() {
