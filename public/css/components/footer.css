@@ -1,313 +1,154 @@
+
+
 .box {
-  width: 1569px;
-  height: 145px;
-  margin-top: 20px; /* Adjust as needed for top margin */
-  border-top: 5px solid #fff; /* White border at the top */
+  width: 100%;
+  max-width: 1500px; /* Increased max-width for more space */
+  margin: 20px auto;
+  background-color: #000;
+  font-size: 12px;
+  color: #fff;
+  border-top: 2px solid #9B0000;
+  padding-top: 12px;
 }
 
 .box .group {
-  position: relative;
-  width: 1469px;
-  height: 145px;
-  bottom: 0;
-  left: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 30px; /* Increased padding */
+  flex-wrap: wrap;
+  gap: 50px; /* Added gap between flex items */
 }
 
-.box .overlap {
-  position: relative;
-  height: 145px;
+/* Venue Info Section */
+.venue-info {
+  flex: 1;
+  min-width: 300px;
+  margin-bottom: 20px;
+  margin-right: 30px;
 }
 
-.box .rectangle {
-  position: absolute;
-  width: 1569px;
-  height: 145px;
-  bottom: 0;
-  left: 0;
-  background-color: #000000;
+.venue-details .venue-header {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between logo and text */
 }
 
-.box .group-wrapper {
-  position: absolute;
-  width: 233px;
-  height: 90px;
-  top: 30px;
-  left: 1236px;
+.venue-details .logo-container {
+  flex-shrink: 0; /* Prevent logo from shrinking */
 }
 
-.box .div-wrapper {
-  height: 90px;
+.venue-details .logo-container .output {
+  max-width: 130px; /* Smaller logo size */
+  height: auto;
 }
 
-.box .overlap-group-wrapper {
-  width: 235px;
-  height: 81px;
+.venue-details .venue-text {
+  
+  text-align: left;
 }
 
-.box .overlap-group {
-  position: relative;
-  width: 233px;
-  height: 81px;
+.venue-details .text-wrapper-10 {
+  color: white;
+  font-size: 22px;
+  margin-bottom: 10px;
+  font-weight: 700;
 }
 
-.box .text-wrapper {
-  position: absolute;
-  width: 233px;
-  top: 0;
-  left: 0;
-  font-family: "Inter-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 28px;
-  letter-spacing: 0;
-  line-height: 39.2px;
+
+.venue-details .p {
+  color: white;
+  font-size: 12px;
+  margin-bottom: 8px;
 }
 
-.box .img {
-  position: absolute;
-  width: 145px;
-  height: 37px;
-  top: 44px;
-  left: 13px;
+.venue-details .text-wrapper-11 {
+  color: white;
+  font-size: 12px;
 }
 
-.box .div {
-  position: absolute;
-  width: 441px;
-  height: 115px;
-  top: 34px;
-  left: 483px;
+/* Site Navigation Section */
+.site-navigation {
+  display: flex;
+  gap:20px; /* Increased gap between services and quick links */
+  flex: 1;
+  min-width: 340px;
+  margin-bottom: 20px;
+  margin-left: 40px;
 }
 
-.box .text-wrapper-2 {
-  position: absolute;
-  width: 213px;
-  top: 0;
-  left: 213px;
-  font-family: "Inter-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 25px;
-  letter-spacing: 0;
-  line-height: normal;
-  white-space: nowrap;
+.services, .quick-links {
+  
+  margin-left: 55px;
 }
 
-.box .text-wrapper-3 {
-  position: absolute;
-  width: 213px;
-  top: 0;
-  left: 0;
-  font-family: "Inter-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 25px;
-  letter-spacing: 0;
-  line-height: normal;
-  white-space: nowrap;
+
+/* Other sections remain mostly the same */
+.contact-section {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 20px;
+  margin-left: 80px;
 }
 
-.box .text-wrapper-4 {
-  position: absolute;
-  width: 197px;
-  top: 37px;
-  left: 213px;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
+.contact-section .text-wrapper-12 , .quick-links .text-wrapper-3 , .services .text-wrapper-2 {
+  color: #dbdbdb89;
+  margin-bottom: 5px;
   font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
 }
-
-.box .text-wrapper-5 {
-  position: absolute;
-  width: 197px;
-  top: 64px;
-  left: 213px;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .text-wrapper-6 {
-  position: absolute;
-  width: 197px;
-  top: 90px;
-  left: 213px;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .text-wrapper-7 {
-  position: absolute;
-  width: 197px;
-  top: 37px;
-  left: 0;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .text-wrapper-8 {
-  position: absolute;
-  width: 197px;
-  top: 64px;
-  left: 0;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .text-wrapper-9 {
-  position: absolute;
-  width: 197px;
-  top: 90px;
-  left: 0;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .group-2 {
-  position: absolute;
-  width: 384px;
-  height: 111px;
-  top: 52px;
-  left: 52px;
-}
-
-.box .overlap-2 {
-  position: absolute;
-  width: 378px;
-  height: 53px;
-  top: 0;
-  left: 0;
-}
-
-.box .text-wrapper-10 {
-  position: absolute;
-  width: 378px;
-  top: 0;
-  left: 0;
-  font-family: "Inter-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 30px;
+.group-wrapper {
+  flex: 1;
+  min-width: 200px;
   text-align: center;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .p {
-  position: absolute;
-  width: 181px;
-  top: 38px;
-  left: 57px;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 11px;
-  text-align: center;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .text-wrapper-11 {
-  position: absolute;
-  width: 265px;
-  top: 60px;
-  left: 68px;
-  font-family: "Inter-Light", Helvetica;
-  font-weight: 300;
-  color: #ffffff;
-  font-size: 14px;
-  letter-spacing: 0;
-  line-height: normal;
-}
-
-.box .group-3 {
-  position: absolute;
-  width: 278px;
-  height: 116px;
-  top: 34px;
-  left: 949px;
-}
-
-.box .text-wrapper-12 {
-  position: absolute;
-  width: 173px;
-  top: 0;
-  left: 0;
-  font-family: "Inter-SemiBold", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 25px;
-  letter-spacing: 0;
-  line-height: normal;
-  white-space: nowrap;
-}
-
-.box .text-wrapper-13 {
-  position: absolute;
-  width: 197px;
-  top: 38px;
-  left: 0;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
+  margin-bottom: 20px;
   font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
 }
 
-.box .text-wrapper-14 {
-  position: absolute;
-  width: 197px;
-  top: 65px;
-  left: 0;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
+/* Responsive Design */
+@media (max-width: 768px) {
+  .box .group {
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+  }
+
+  .venue-details .venue-header {
+      flex-direction: column;
+      text-align: center;
+  }
+
+  .site-navigation {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 30px;
+  }
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.social-link {
   color: #ffffff;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
+  font-size: 24px;
+  transition: color 0.3s ease;
 }
 
-.box .text-wrapper-15 {
-  position: absolute;
-  width: 270px;
-  top: 92px;
-  left: 0;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: normal;
+.social-link:hover {
+  color: #000;
 }
 
-.box .output {
-  position: absolute;
-  width: 131px;
-  height: 79px;
-  top: 46px;
-  left: 8px;
-  object-fit: cover;
+.fa-facebook-f {
+  padding: 10px 10px;
+  border-radius: 50%;
+  background: #000;
+}
+
+.fa-instagram {
+  padding: 10px 12px;
+  border-radius: 50%;
+  background: #000;
 }
