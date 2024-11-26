@@ -131,13 +131,6 @@
 
     }
 
-    public function managerdashboard()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
-
-    }
-
     public function manageracschedule()
     {
         // Load the academystore.php file as a view
@@ -227,6 +220,13 @@
             require_once APPROOT . '/views/manager/tournaments/teamApproval.php';
         }   */     
 
+
+        public function managerdashboard()
+        {
+            // Load the academystore.php file as a view
+            require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
+    
+        }    
     public function admindashboard()
     {
         // Load the academystore.php file as a view

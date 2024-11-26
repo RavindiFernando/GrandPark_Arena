@@ -3,13 +3,13 @@ body {
     margin: 0;
     padding: 0;
     background-color: #000;
-    color: #fff;
+    color: #000;
 }
 
 header.dashboard-header {
     text-align: center;
     padding: 20px;
-    background: #9B0000;
+    background: #333;
     color: #fff;
     margin-bottom: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -29,7 +29,7 @@ header.dashboard-header {
 
 /* Box Styles */
 .box {
-    background: #fff;
+    background: #d3d3d3;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 20px;
@@ -39,7 +39,7 @@ header.dashboard-header {
 .box h3 {
     font-size: 20px;
     margin-bottom: 10px;
-    color: #9B0000;
+    color: #000;
 }
 
 .box p {
@@ -79,7 +79,7 @@ header.dashboard-header {
 
 .btn {
     background: #9B0000;
-    color: #fff;
+    color: #000;
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
