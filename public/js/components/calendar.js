@@ -12,7 +12,10 @@ let selectedDate = null;
 function renderCalendar() {
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
+    const today = new Date();
     
+    today.setHours(0, 0, 0, 0);
+
     currentMonthElement.textContent = new Date(year, month, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
     
     const firstDay = new Date(year, month, 1).getDay();
@@ -30,7 +33,16 @@ function renderCalendar() {
         const dayElement = document.createElement('div');
         dayElement.classList.add('calendar-day');
         dayElement.textContent = day;
-        dayElement.addEventListener('click', () => selectDate(new Date(year, month, day)));
+
+        const currentDay = new Date(year, month, day);
+        currentDay.setHours(0, 0, 0, 0);
+
+                // Check if the date is before today
+        if (currentDay < today) {
+            dayElement.classList.add('past-date');
+        } else {
+            dayElement.addEventListener('click', () => selectDate(currentDay));
+        }        
         calendarGrid.appendChild(dayElement);
     }
     

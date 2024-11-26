@@ -51,7 +51,7 @@
                     <a href="<?php echo URLROOT; ?>/pages/managerdashboard"><i class="fas fa-th-large"></i></a>
                     <a href="/notices"><i class="fas fa-flag"></i></a>
                     <a href="/notifications"><i class="fas fa-bell"></i></a>
-                    <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
@@ -114,7 +114,7 @@
                 navbarActions.innerHTML = `
                     <a href="/"><i class="fas fa-th-large"></i></a>
                     <a href="/notifications"><i class="fas fa-bell"></i></a>
-                    <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
@@ -140,7 +140,7 @@
                 navbarActions.innerHTML = `
                     <a href="/profile"><i class="fas fa-user"></i></a>
                     <a href="/notifications"><i class="fas fa-bell"></i></a>
-                    <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
@@ -190,7 +190,7 @@
                 navbarActions.innerHTML = `
                     <a href="/profile"><i class="fas fa-user"></i></a>
                     <a href="/notifications"><i class="fas fa-bell"></i></a>
-                    <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
@@ -228,7 +228,7 @@
             } else if (userRole === 'guest') {
                 navbarActions.innerHTML = `
                     <a href="/register"><i class="fas fa-user-plus"></i></a>
-                    <a href="/login"><i class="fas fa-sign-in-alt"></i></a>`;
+                    <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-in-alt"></i></a>`;
                 navbarLinks.innerHTML = `
                     <a href="/"><i class="fas fa-home"></i> Home</a>
                     <a href="/about"><i class="fas fa-info-circle"></i> About Us</a>
@@ -243,7 +243,34 @@
 
                     <a href="/profile"><i class="fas fa-user"></i></a>
                     <a href="/notifications"><i class="fas fa-bell"></i></a>
-                    <a href="/logout"><i class="fas fa-sign-out-alt"></i></a>`;
+                    <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>`;
+
+                    navbarSecondaryLinks.innerHTML = `
+                    <li>
+                        <a href="/dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span class="navbar-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/manage-users">
+                            <i class="fas fa-users-cog"></i>
+                            <span class="navbar-text">Session Requests</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/manage-users">
+                            <i class="fas fa-users-cog"></i>
+                            <span class="navbar-text">View Sessions</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/reports">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="navbar-text">Update Availability</span>
+                        </a>
+                    </li>
+                `;
                 
                 sideNavbar.style.display = 'none';
     }

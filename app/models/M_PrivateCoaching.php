@@ -18,6 +18,17 @@ class M_PrivateCoaching
         }
     }
 
+    public function getCoachDetails() {
+        $this->db->query('SELECT coachId, name, chargePerHour FROM coach');
+        return $this->db->resultSet();
+    }
+    
+    public function getCoachHourlyRate($coachId) {
+        $this->db->query('SELECT chargePerHour FROM coach WHERE coachId = :coachId');
+        $this->db->bind(':coachId', $coachId);
+        return $this->db->single();
+    }
+
     public function addPrivateSession($booking) {
         $this->db->query('INSERT INTO privateSession (coachId, playerId, date, startTime, venue, status, type, totalAmount) 
                           VALUES (:coachId, :playerId, :date, :startTime, :venue, :status, :type, :totalAmount)');

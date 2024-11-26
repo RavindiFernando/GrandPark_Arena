@@ -432,20 +432,43 @@
 
             $_SESSION['user_id'] = $loggedUser->userId;  // Change from $loggedUser['userId'] to $loggedUser->userId
             $_SESSION['email'] = $loggedUser->email;    // Change from $loggedUser['email'] to $loggedUser->email
+            $_SESSION['userType'] = $loggedUser->userType; // Optional: depending on your user type needs
             $_SESSION['logged_in'] = true;
 
             session_regenerate_id(true);
 
+            switch ($_SESSION['userType']) {
+                case 'Admin':
+                    $redirectPage = 'pages/admindashboard';
+                    break;
+                case 'Manager':
+                    $redirectPage = 'pages/managerdashboard';
+                    break;
+                case 'Coach':
+                    $redirectPage = 'pages/coachdashboard';
+                    break;
+                case 'General-Player':
+                    $redirectPage = 'player/dashboard';
+                    break;
+                    case 'Academy-Player':
+                        $redirectPage = 'player/dashboard';
+                        break;
+                default:
+                    $redirectPage = 'pages/home';
+                    break;
+            }
+
+            redirect($redirectPage);
             redirect('pages/home');
         }    
         
         public function logout() {
             unset($_SESSION['user_id']);
             unset($_SESSION['user_email']);
-            unset($_SESSION['user_name']);
+/*             unset($_SESSION['user_name']); */
             session_destroy();
 
-            redirect('components/userlogin');
+            redirect('Users/login');
         }
 
         public function isLoggedIn() {

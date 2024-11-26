@@ -35,6 +35,58 @@ async function initializePrivateCoaching() {
     requestButton.disabled = true;
 }
 
+async function displayCoachDetails(coachId) {
+    try {
+        console.log('Fetching coach details for ID:', coachId);
+        const response = await fetch(`/GPA-FrontEnd/privateCoaching/getCoachDetails/${coachId}`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const coachData = await response.json();
+        console.log('Received coach data:', coachData);
+
+        const coachDetailsContainer = document.getElementById('coach-details-container');
+        
+        if (!coachDetailsContainer) {
+            console.error('Coach details container not found');
+            return;
+        }
+
+        coachDetailsContainer.innerHTML = `
+            <div class="coach-details-card">
+                <div class="coach-header">
+                    <h3>${coachData.name || 'Coach Name'}</h3>
+                    <span class="coach-rate">Rs. ${coachData.chargePerHour || 'N/A'}/hour</span>
+                </div>
+                <div class="coach-body">
+                    <p><strong>Specialties:</strong> ${coachData.specialties || 'Not specified'}</p>
+                </div>
+            </div>
+        `;
+
+        coachDetailsContainer.style.display = 'block';
+    } catch (error) {
+        console.error('Error fetching/displaying coach details:', error);
+    }
+}
+
+function isDateTimePast(date, timeSlot) {
+    const now = new Date();
+    const selectedDateTime = new Date(date);
+    
+    // Parse time slot
+    const [startTime] = timeSlot.split(' - ');
+    const [hours, minutes] = startTime.split(':').map(Number);
+    
+    // Set time for the selected date
+    selectedDateTime.setHours(hours, minutes, 0, 0);
+    
+    // Compare with current time
+    return selectedDateTime < now;
+}
+
 // Update calendar state based on venue and date selection
 function updateCalendarState() {
     const venue = venueSelect.value;
@@ -53,7 +105,11 @@ function updateCalendarState() {
                 availableSlots = availableSlots.filter(slot => slot !== session.timeSlots);
             });
 
-            dayElement.classList.toggle('disabled', availableSlots.length === 0);
+            // Check if the entire date is in the past
+            const isPastDate = date < new Date(new Date().setHours(0, 0, 0, 0));
+            
+            dayElement.classList.toggle('disabled', isPastDate || availableSlots.length === 0);
+            dayElement.classList.toggle('past-date', isPastDate);
             dayElement.classList.toggle('selected', selectedDate && date.toDateString() === selectedDate.toDateString());
         }
     });
@@ -79,7 +135,15 @@ function renderTimeSlots() {
                 const slotButton = document.createElement('button');
                 slotButton.classList.add('time-slot');
                 slotButton.textContent = slot;
-                slotButton.addEventListener('click', () => handleSlotSelection(slot));
+
+                // Check if this specific time slot is in the past
+                if (isDateTimePast(selectedDate, slot)) {
+                    slotButton.classList.add('disabled', 'past-slot');
+                    slotButton.disabled = true;
+                } else {
+                    slotButton.addEventListener('click', () => handleSlotSelection(slot));
+                }
+
                 timeSlots.appendChild(slotButton);
             });
         } else {
@@ -92,16 +156,27 @@ function renderTimeSlots() {
 
 let selectedBookings = [];
 
+function updateBookingPrice() {
+    const coachSelect = document.getElementById('coach-select');
+    const selectedOption = coachSelect.options[coachSelect.selectedIndex];
+    const chargePerHour = parseFloat(selectedOption.getAttribute('data-rate'));
+    
+    return chargePerHour; // This will replace the hardcoded 3000
+}
+
 function handleSlotSelection(slot) {
     const selectedDateFormatted = formatDate(selectedDate);
     const selectedCoach = document.getElementById('coach-select').options[document.getElementById('coach-select').selectedIndex].text;
-    
+    const coachId = document.getElementById('coach-select').value;
+    const chargePerHour = updateBookingPrice();
+
     const selectedBooking = {
         date: selectedDateFormatted,
         timeSlot: slot,
         venue: venueSelect.value,
         coach: selectedCoach,
-        price: 3000
+        coachId: coachId,
+        price: chargePerHour
     };
 
     if (!selectedBookings.find(booking => booking.date === selectedBooking.date && booking.timeSlot === selectedBooking.timeSlot && booking.venue === selectedBooking.venue)) {
@@ -163,6 +238,12 @@ function updateTotalPrice() {
     requestButton.disabled = selectedBookings.length === 0;
 }
 
+document.getElementById('coach-select').addEventListener('change', (event) => {
+    const coachId = event.target.value;
+    displayCoachDetails(coachId);
+    updateBookingPrice(); // Existing function to update price
+});
+
 // Handle the 'Request Sent' button click
 document.getElementById('request-button').addEventListener('click', () => {
     if (selectedBookings.length === 0) {
@@ -206,7 +287,8 @@ document.getElementById('confirmYes').addEventListener('click', () => {
     const bookingDetails = selectedBookings.map(booking => ({
         // Assuming you can get the coachId
         playerId: userId, // Use the userId from the session
-        coachId: document.getElementById('coach-select').value,
+/*         coachId: document.getElementById('coach-select').value,
+ */     coachId: booking.coachId,
         date: booking.date,
         startTime: booking.timeSlot,
         venue: booking.venue,
