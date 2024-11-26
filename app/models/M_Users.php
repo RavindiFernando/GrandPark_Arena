@@ -45,7 +45,7 @@
         $row = $this->db->single();
     
         // Check if the plain text password matches the one in the database
-        if($row && $password === $row->password) {
+        if($row && password_verify($password, $row->password)) {
             // Password matches, return the user object
             return $row;
         } else {
