@@ -16,7 +16,7 @@
     </script>
     <div class="reports-page">
         <header>
-            <h3>Manager Reports Portal</h3>
+            <h3>Generate Reports</h3>
             <p>Select and generate reports to monitor and analyze operations effectively.</p>
         </header>
         <br/>

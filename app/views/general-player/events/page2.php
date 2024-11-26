@@ -53,12 +53,98 @@
     background-color: #707070;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
+
+
+/* calander css*/
+
 </style>
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>
 <script>
         localStorage.setItem('userRole', 'general-player'); 
     </script>
+<!--
+<script>
+    // Common Calendar Functions
+const venueSelect = document.getElementById('venue-select');
+const calendarGrid = document.getElementById('calendar-grid');
+const timeSlots = document.getElementById('time-slots');
+const currentMonthElement = document.getElementById('current-month');
+const prevMonthButton = document.getElementById('prev-month');
+const nextMonthButton = document.getElementById('next-month');
+
+let currentDate = new Date();
+let selectedDate = null;
+
+function renderCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    
+    currentMonthElement.textContent = new Date(year, month, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
+    
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    
+    calendarGrid.innerHTML = '';
+    
+    // Pad empty divs for days before the 1st of the month
+    for (let i = 0; i < firstDay; i++) {
+        calendarGrid.appendChild(document.createElement('div'));
+    }
+    
+    // Render days of the month
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.classList.add('calendar-day');
+        dayElement.textContent = day;
+        dayElement.addEventListener('click', () => selectDate(new Date(year, month, day)));
+        calendarGrid.appendChild(dayElement);
+    }
+    
+    updateCalendarState();
+}
+
+function selectDate(date) {
+    selectedDate = date;
+    updateCalendarState();
+}
+
+function updateCalendarState() {
+    renderTimeSlots(); // Render time slots based on the selected date and venue
+}
+
+function renderTimeSlots() {
+    timeSlots.innerHTML = '';
+    
+    if (selectedDate) {
+        const venue = venueSelect.value;
+        const formattedDate = formatDate(selectedDate);
+        
+        // Fetch and display available time slots for the selected venue and date
+        // You would typically make an AJAX call or fetch request to your backend here.
+        // Example: fetch(`/api/timeslots?date=${formattedDate}&venue=${venue}`).then(...)
+    }
+}
+
+function formatDate(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+// Navigate to the previous or next month
+prevMonthButton.addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+});
+nextMonthButton.addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+});
+
+// Initial calendar render
+renderCalendar();
+
+    </script>-->
+
     
 <!--
     <div id="banner-section"></div>
@@ -196,6 +282,7 @@
             </form>
         </div>
     </div>
+
 
     
 

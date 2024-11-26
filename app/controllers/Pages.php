@@ -53,6 +53,8 @@
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/orderhistory.php';
 
     }
+
+    
     public function viewcart()
     {
         // Load the academystore.php file as a view
@@ -73,6 +75,7 @@
 
     }
 
+    
     
 
     public function academyprofile()
@@ -162,15 +165,16 @@
             require_once APPROOT . '/views/coach/sessions/updateAvailability.php';
         }
 
-        public function pastTouranamentsAndMatches() {
+        public function pastTournamentsAndMatches() {
             // Load the view
-            require_once APPROOT . '/views/guest/tournaments/pastTouranamentsAndMatches.php';
+            require_once APPROOT . '/views/guest/tournaments/pastTournamentsAndMatches.php';
         }
 
+        /*
         public function teamRegistration() {
             // Load the view
             require_once APPROOT . '/views/guest/tournaments/teamRegistration.php';
-        }
+        } */
 
         public function upcomingTournament() {
             // Load the view
@@ -217,10 +221,11 @@
             require_once APPROOT . '/views/manager/tournaments/Table_scheduleMatch.php';
         }
 
+        /*
         public function teamApproval() {
             // Load the view
             require_once APPROOT . '/views/manager/tournaments/teamApproval.php';
-        }        
+        }   */     
 
     public function admindashboard()
     {
