@@ -88,8 +88,8 @@
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="/viewEvents"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
-                            <li><a href="/manageRequests"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
+                            <li><a href="/GPA-frontEnd/pages/viewEvents"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
+                            <li><a href="/GPA-frontEnd/pages/manageRequests"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -205,8 +205,8 @@
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
-                            <li><a href="/viewTournaments"><span class="navbar-text">→ Register a Team</span></a></li>
-                            <li><a href="/viewTournaments"><span class="navbar-text">→ View Past Tournaments</span></a></li>
+                            <li><a href="/Gpa-frontend/team"><span class="navbar-text">→ Register a Team</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/pastTournamentsAndMatches"><span class="navbar-text">→ View Past Tournaments</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -225,10 +225,10 @@
                     <a href="/Gpa-frontend/users"><i class="fas fa-user-plus"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-in-alt"></i></a>`;
                 navbarLinks.innerHTML = `
-                    <a href="/"><i class="fas fa-home"></i> Home</a>
-                    <a href="<?php echo URLROOT; ?>pages/aboutus"><i class="fas fa-info-circle"></i> About Us</a>
-                    <a href="<?php echo URLROOT; ?>pages/contactus"><i class="fas fa-phone"></i> Contact Us</a>
-                    <a href="<?php echo URLROOT; ?>pages/gallery"><i class="fas fa-images"></i> Gallery</a>`;
+                    <a href="/GPA-FrontEnd"><i class="fas fa-home"></i> Home</a>
+                    <a href="/GPA-FrontEnd/pages/aboutus"><i class="fas fa-info-circle"></i> About Us</a>
+                    <a href="/GPA-FrontEnd/pages/contactus"><i class="fas fa-phone"></i> Contact Us</a>
+                    <a href="/GPA-FrontEnd/pages/gallery"><i class="fas fa-images"></i> Gallery</a>`;
                 
                 sideNavbar.style.display = 'none';
 

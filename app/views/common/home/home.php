@@ -18,7 +18,7 @@
 <body>
 <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player');
+        localStorage.setItem('userRole', 'guest');
     </script>
     <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
