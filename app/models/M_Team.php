@@ -9,8 +9,8 @@ class M_Team {
 
     // Add a new team to the database
     public function addTeam($data) {
-        $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status) 
-                          VALUES (:userId, :tournamentId, :captainName, :managerName, :category, :teamName, :contactNo, :noOfPlayers, :status)');
+        $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status,ManagerEmail) 
+                          VALUES (:userId, :tournamentId, :captainName, :managerName, :category, :teamName, :contactNo, :noOfPlayers, :status, :Manager_Email)');
         $this->db->bind(':userId', $data['userId']); // Nullable
         $this->db->bind(':tournamentId', $data['tournamentId']);
         $this->db->bind(':captainName', $data['captainName']);
@@ -20,6 +20,7 @@ class M_Team {
         $this->db->bind(':contactNo', $data['contactNo']);
         $this->db->bind(':noOfPlayers', $data['noOfPlayers']);
         $this->db->bind(':status', $data['status']); // Default 'Pending'
+        $this->db->bind(':Manager_Email', $data['Manager_Email']);
 
         return $this->db->execute(); // Execute and return success or failure
     }
@@ -39,15 +40,53 @@ class M_Team {
 
     // Decline a team
     public function declineTeam($teamId) {
-        $this->db->query('DELETE FROM teams WHERE teamId = :teamId');
+        $this->db->query('DELETE FROM team WHERE teamId = :teamId');
         $this->db->bind(':teamId', $teamId);
         return $this->db->execute(); // Execute the deletion
     }
 
     // Fetch all teams
     public function getAllTeams() {
-        $this->db->query('SELECT * FROM teams');
+        $this->db->query('SELECT * FROM team');
         return $this->db->resultSet(); // Return all teams
     }
+
+    //for retrieve the tournament details
+    public function getTournaments() {
+        $this->db->query("SELECT category,status, teamName FROM team");
+        return $this->db->resultSet();
+    }
+    
+        //for retrieve the tournament details
+        public function getTournaments2() {
+            $this->db->query("
+            SELECT 
+                team.teamId,
+                team.category, 
+                team.teamName, 
+                tournament.tournamentName
+            FROM team
+            INNER JOIN tournament ON team.tournamentId = tournament.tournamentID
+            WHERE team.status = 'Pending'
+        ");
+        return $this->db->resultSet();
+        }    
+        
+        
+        public function updateTeamStatus($teamId, $status)
+        {
+            // Prepare SQL query
+            $sql = "UPDATE team SET status = :status WHERE teamId = :teamId";
+    
+            // Bind parameters and execute
+            $this->db->query($sql);
+            $this->db->bind(':status', $status);
+            $this->db->bind(':teamId', $teamId);
+    
+            return $this->db->execute();
+        }
+
+    
+
 }
 

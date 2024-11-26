@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', () => {
     // Show the modal form when the "Add Item" button is clicked
     document.getElementById('add-item').addEventListener('click', showAddItemForm);
@@ -10,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = document.getElementById('item-name').value.trim();
         const price = parseFloat(document.getElementById('item-price').value.trim());
         const quantity = parseInt(document.getElementById('item-quantity').value.trim());
-        
+
         const category = document.getElementById('item-category').value; // Get the selected category
         const customCategory = document.getElementById('custom-category').value.trim(); // Get the custom category if selected
         const image = document.getElementById('item-image').files[0]; // Get the selected file
-        
+
         // If the "other" option is selected for category, use the custom category
         if (category === 'other' && customCategory) {
             formData.append('category', customCategory);
@@ -70,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const productName = this.closest('.product-item').dataset.name;
             const productPrice = this.closest('.product-item').querySelector('p').textContent.replace('Rs. ', '');
             const productQuantity = this.closest('.product-item').querySelectorAll('p')[1].textContent.replace('Quantity: ', '');
-            
+
             // Pre-fill the form with current product details
             document.getElementById('update-item-id').value = productId;
             document.getElementById('update-item-name').value = productName;
@@ -92,35 +93,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle form submission for updating item
     document.getElementById('update-item-form').addEventListener('submit', function (e) {
         e.preventDefault();
-    
+
         const formData = new FormData(this);  // Collect form data
         const id = document.getElementById('update-item-id').value.trim();
         const name = document.getElementById('update-item-name').value.trim();
         const price = parseFloat(document.getElementById('update-item-price').value.trim());
         const quantity = parseInt(document.getElementById('update-item-quantity').value.trim());
-    
+
         // Validation checks
         if (!name || isNaN(price) || isNaN(quantity)) {
             alert('Please fill out all fields correctly.');
             return;
         }
-    
+
         if (price < 0) {
             alert('Price cannot be negative.');
             return;
         }
-    
+
         if (quantity < 0) {
             alert('Quantity cannot be negative.');
             return;
         }
-    
+
         // Check if a new image was selected
         const image = document.getElementById('update-item-image').files[0];
         if (image) {
             formData.append('image', image);  // Add the new image to the formData
         }
-    
+
         // Send AJAX request to update item
         fetch('/GPA-FrontEnd/inventory/updateItem', {
             method: 'POST',
@@ -141,7 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Error updating item');
         });
     });
-    
 
     // Handle delete item
     document.querySelectorAll('.delete-icon').forEach((icon) => {
@@ -173,7 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-
 // Function to show the Add Item form as a popup modal
 function showAddItemForm() {
     const formContainer = document.getElementById('add-item-form-container');
@@ -202,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Add Item Form
     const addCategorySelect = document.getElementById('item-category');
     const customCategoryInput = document.getElementById('custom-category');
-    
+
     addCategorySelect.addEventListener('change', function () {
         if (this.value === 'other') {
             customCategoryInput.style.display = 'block'; // Show custom category input
@@ -222,4 +221,33 @@ document.addEventListener("DOMContentLoaded", function () {
             updateCustomCategoryInput.style.display = 'none'; // Hide custom category input
         }
     });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetchCategories('item-category');
+});
+
+// Fetch dynamic categories from the database
+function fetchCategories(dropdownId) {
+    fetch('/GPA-FrontEnd/inventory/getCategories')
+        .then(response => response.json())
+        .then(categories => {
+            const dropdown = document.getElementById(dropdownId);
+            dropdown.innerHTML = `<option value="">Select Category</option>`;
+            categories.forEach(cat => {
+                dropdown.innerHTML += `<option value="${cat.category}">${cat.category}</option>`;
+            });
+            dropdown.innerHTML += `<option value="other">Other</option>`;
+        })
+        .catch(error => console.error('Error fetching categories:', error));
+}
+
+// Handle "Other" category selection
+document.getElementById('item-category').addEventListener('change', function () {
+    const customCategoryInput = document.getElementById('custom-category');
+    if (this.value === 'other') {
+        customCategoryInput.style.display = 'block'; // Show custom category input field
+    } else {
+        customCategoryInput.style.display = 'none'; // Hide custom category input field
+    }
 });

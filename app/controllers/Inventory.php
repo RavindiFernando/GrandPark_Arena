@@ -152,5 +152,11 @@ class Inventory extends Controller
             echo json_encode(['success' => false, 'message' => 'Failed to delete item.']);
         }
     }
+
+    public function getCategories() {
+        $categories = $this->inventoryModel->getDistinctCategories();
+        echo json_encode($categories);
+    }
+    
 }
 ?>

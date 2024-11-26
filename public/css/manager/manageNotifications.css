@@ -1,0 +1,91 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #000; /* Black background */
+    color: #f4f4f4; /* Light text for readability */
+}
+
+.notification-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background: #1a1a1a;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #f4f4f4;
+}
+
+.notification-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.notification-form textarea {
+    height: 80px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+.notification-form select,
+.notification-form button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+.notification {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #2c2c2c;
+    position: relative;
+}
+
+.notification-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.read-more {
+    color: #1e90ff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-btn,
+.delete-btn {
+    background-color: #444;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    margin: 5px 2px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.delete-btn:hover {
+    background-color: #ff6347;
+}
+
+.edit-btn:hover {
+    background-color: #1e90ff;
+}

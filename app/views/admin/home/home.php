@@ -46,7 +46,7 @@
                 <p>Last Month: <span>20</span></p>
             </div>
 
-            <!-- Detailed Sections -->
+            <!-- Detailed Sections 
             <div class="box detailed-box">
                 <h3>Top Coaches</h3>
                 <div class="list coaches-list">
@@ -65,7 +65,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <div class="box chart-box">
                 <h3>Player Distribution</h3>
@@ -93,11 +93,12 @@
                 </ul>
             </div>
 
+            <!--
             <div class="box reports-box">
                 <h3>Generate Reports</h3>
                 <p>Monthly or Yearly Summary</p>
                 <button class="btn">Generate Report</button>
-            </div>
+            </div> -->
         </div>
     </div>
 

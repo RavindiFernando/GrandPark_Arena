@@ -20,51 +20,84 @@
 <script>
         localStorage.setItem('userRole', 'guest');
  </script>
+
+<script>
+    document.getElementById('Tournament').addEventListener('change', function() {
+        var selectedOption = this.options[this.selectedIndex];
+        document.getElementById('TournamentName').value = selectedOption.text;
+    });
+</script>
+
+<style> 
+    .error-message {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 10px;
+    padding: 1px;
+    background-color: black;
+    height: 1vh;
+    
+    border-radius: 5px;
+}
+</style>
 </div>
     
     <div class="booking-form-container">
         <div class="box">
             <div class="rectangle">
                 <form class="team-registration-form" action="<?php echo URLROOT;?>/Team/register" method="POST">
+                <div class="form-group">
+    <label for="Tournament">Tournament</label>
+    <select id="Tournament" name="Tournament" required>
+        <option value="" disabled selected>Select Tournament</option>
+        <option value="102">Winter Tournament</option>
+        <option value="101">Summer Championship</option>
+        <option value="104">Summer Champ</option>
+        <option value="103">Winter Champ</option>
+    </select>
+    <!-- Hidden input to store the tournament name -->
+    <input type="hidden" id="TournamentName" name="TournamentName" />
+</div>
+
+
                     <div class="form-group">
-                        <label for="Tournament">Tournament</label>
-                        <input type="text" id="Tournament" name="Tournament" placeholder="Tournament" >
+                        <label for="Team_name" >Team name</label>
+                        <input type="text" id="Team_name" name="Team_name" placeholder="Team name" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="Team_name">Team name</label>
-                        <input type="text" id="Team_name" name="Team_name" placeholder="Team name">
+                        <label for="Category" >Category</label>
+                        <input type="text" id="Category" name="Category" placeholder="Category" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="Category">Category</label>
-                        <input type="text" id="Category" name="Category" placeholder="Category">
+                        <label for="No_of_Players" >No of Players</label>
+                        <input type="text" id="No_of_Players" name="No_of_Players" placeholder="No of Players" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="No_of_Players">No of Players</label>
-                        <input type="text" id="No_of_Players" name="No_of_Players" placeholder="No of Players">
+                        <label for="Captain_Name" >Captain Name</label>
+                        <input type="text" id="Captain_Name" name="Captain_Name" placeholder="Captain Name" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="Captain_Name">Captain Name</label>
-                        <input type="text" id="Captain_Name" name="Captain_Name" placeholder="Captain Name">
+                        <label for="Manager_Name" >Manager Name</label>
+                        <input type="text" id="Manager_Name" name="Manager_Name" placeholder="Manager Name" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="Manager_Name">Manager Name</label>
-                        <input type="text" id="Manager_Name" name="Manager_Name" placeholder="Manager Name">
+                        <label for="Manager_Contact_No" >Manager Contact No</label>
+                        <input type="text" id="Manager_Contact_No" name="Manager_Contact_No" placeholder="Manager Contact No" required>
+
                     </div>
+                    <div class="error-message">
+    <p><?php echo isset($data['contact_err']) ? $data['contact_err'] : ''; ?></p>
+</div>
 
                     <div class="form-group">
-                        <label for="Manager_Contact_No">Manager Contact No</label>
-                        <input type="text" id="Manager_Contact_No" name="Manager_Contact_No" placeholder="Manager Contact No">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="Manager_Email">Manager Email</label>
-                        <input type="text" id="Manager_Email" name="Manager_Email" placeholder="Manager Email">
-                    </div>
+                        <label for="Manager_Email" >Manager Email</label>
+                        <input type="email" id="Manager_Email" name="Manager_Email" placeholder="Manager Email" required>
+             </div>
 
                     <button type="submit" class="form-submitbutton">Submit</button>
                 </form>

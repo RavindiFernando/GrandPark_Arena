@@ -96,5 +96,11 @@ class M_Inventory
         return $this->db->single();
     }
 
+    public function getDistinctCategories() {
+        $this->db->query("SELECT DISTINCT category FROM inventory");
+        return $this->db->resultSet();
+    }
+    
+
     
 }

@@ -149,7 +149,45 @@
     height: 8vh;
 
 }
+.booking-table {
+    max-width: 1350px;
+    margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
+    background-color: #f0fff0;
+    padding: 20px;
+    border-radius: 10px;
+    color: black;
+    height: 70vh;
+}
 
+.table-row2 {
+    display: flex;
+    flex: 1; 
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #555;
+    
+    border-radius: 5px;
+    padding: 5px 10px;
+
+    
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding-right: 5%;
+}
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #555;
+    padding: 15px;
+    border-radius: 5px;
+}
 
    </style> 
 
@@ -159,23 +197,52 @@
         document.addEventListener("DOMContentLoaded", function () {
 
 //for accept button
+// For accept button
 const acceptButtons = document.querySelectorAll(".accept-button");
 acceptButtons.forEach(button => {
     button.addEventListener("click", function(event) {
         event.preventDefault();
+
+        // Get the eventId from the button's data attribute
+        const eventId = this.getAttribute('data-id');
+        
         // Show the confirmation modal for accepting
-        document.getElementById('confirmationModal').style.display = 'flex';
+        const modal = document.getElementById('confirmationModal');
+        modal.style.display = 'flex';
+
+        // Handle Yes button click
+        document.getElementById('confirmYes').addEventListener('click', function() {
+            // Send an AJAX request to update the status to 'confirmed'
+            fetch('http://localhost/GPA-FrontEnd/ManagerEvent/acceptEvent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `eventId=${eventId}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Booking accepted successfully.");
+                    
+                    // Optionally, remove the booking row or update its appearance
+                    const row = button.closest('.table-row2');
+                    if (row) row.remove();
+                } else {
+                    alert("Failed to accept booking: " + data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+
+            // Hide the modal
+            modal.style.display = 'none';
+        });
+
+        // Handle No button click
+        document.getElementById('confirmNo').addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
     });
 });
 
-// Handle Yes and No buttons in the accept confirmation modal
-document.getElementById('confirmYes').addEventListener('click', function() {
-   // window.location.href = "../../../../../app/views/manager/events/page3/page3.php";
-    document.getElementById('confirmationModal').style.display = 'none';
-});
-document.getElementById('confirmNo').addEventListener('click', function() {
-    document.getElementById('confirmationModal').style.display = 'none';
-});
 
 // Handle Decline Buttons
 const declineButtons = document.querySelectorAll(".decline-button");
@@ -289,7 +356,7 @@ declineButtons.forEach(button => {
                     <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'pending'): ?>
-            <div class="table-row">
+            <div class="table-row2">
                 <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>

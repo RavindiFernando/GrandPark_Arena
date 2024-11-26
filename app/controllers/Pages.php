@@ -221,10 +221,38 @@
 
     }
 
+    public function generalplayerdashboard()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/general-player/home/home.php';
+
+    }
+
+    public function academyplayerdashboard()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/home.php';
+
+    }
+
+    public function coachdashboard()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/coach/home/home.php';
+
+    }
+
     public function notifications()
     {
         // Load the academystore.php file as a view
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/common/notify.php';
+
+    }
+
+    public function managenotifications()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/manageNotifications.php';
 
     }
 
@@ -257,6 +285,16 @@
         // Load the view
         require_once APPROOT . '/views/admin/addManagers.php';
     } 
+
+    public function reportGeneration() {
+        // Load the view
+        require_once APPROOT . '/views/manager/reportGeneration.php';
+    }
+    
+    public function managerSessions() {
+        // Load the view
+        require_once APPROOT . '/views/manager/sessions/manager-sessions.php';
+    }
 
 
     }
