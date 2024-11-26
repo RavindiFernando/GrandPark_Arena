@@ -54,6 +54,8 @@
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/orderhistory.php';
 
     }
+
+    
     public function viewcart()
     {
         // Load the academystore.php file as a view
@@ -74,6 +76,7 @@
 
     }
 
+    
     
 
     public function academyprofile()
@@ -156,7 +159,7 @@
 
         public function pastTouranamentsAndMatches() {
             // Load the view
-            require_once APPROOT . '/views/guest/tournaments/pastTouranamentsAndMatches.php';
+            require_once APPROOT . '/views/guest/tournaments/pastTournamentsAndMatches.php';
         }
 
         /*
