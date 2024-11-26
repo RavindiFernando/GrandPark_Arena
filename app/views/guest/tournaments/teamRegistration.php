@@ -10,8 +10,8 @@
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
+            
         }
 
         body {
@@ -25,11 +25,15 @@
 
         .navbar {
             width: 100%;
-            border-bottom: 3px solid #fff;
             margin-bottom: 20px;
+            position: fixed;
+            top: 0;
+            background-color: #000; /* Ensure the navbar has a background color */
+            z-index: 1000; /* Ensure the navbar is above other content */
         }
 
         .team-registration-container {
+            margin-top: 100px;
             display: flex;
             background-color: white;
             border-radius: 10px;
@@ -142,7 +146,7 @@
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
         <script>
-            localStorage.setItem('userRole', 'guest'); 
+            localStorage.setItem('userRole', 'general-player'); 
         </script>
     </div>
 
