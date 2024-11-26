@@ -157,7 +157,7 @@
         }
 
 
-        public function pastTouranamentsAndMatches() {
+        public function pastTournamentsAndMatches() {
             // Load the view
             require_once APPROOT . '/views/guest/tournaments/pastTournamentsAndMatches.php';
         }
