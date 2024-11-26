@@ -12,7 +12,7 @@ const allTimeSlots = [
     "19:00 - 20:00"
 ];
 
-/* async function fetchNetBookingData() {
+async function fetchNetBookingData() {
     try {
         const response = await fetch('/GPA-FrontEnd/app/views/general-player/sessions/schedule.json');
         if (!response.ok) throw new Error('Failed to fetch data');
@@ -21,23 +21,7 @@ const allTimeSlots = [
         console.error('Error fetching data:', error);
         return [];
     }
-} */
-
-    const blockedDatesAndSlots = [
-        {
-            date: '2024-11-28',
-            timeSlots: ['08:00 - 09:00', '09:00 - 10:00', '10:00 - 11:00']
-        },
-        {
-            date: '2024-02-20',
-            timeSlots: ['14:00 - 15:00', '15:00 - 16:00']
-        },
-        {
-            date: '2024-12-01',
-            timeSlots: [] // Fully block this date
-        }
-    ];
-     
+}
 
 let bookingData = [];
 
@@ -49,10 +33,36 @@ async function initializeNetBooking() {
     document.getElementById('payment-section').style.display = 'none';
     const continueButton = document.getElementById('continue-button');
     continueButton.disabled = true;
+
+    addBookedSlotsIndicators();
+}
+
+function addBookedSlotsIndicators() {
+    // This function will add visual indicators for already booked slots
+    const dayElements = calendarGrid.querySelectorAll('.calendar-day');
+    const venue = venueSelect.value;
+
+    dayElements.forEach(dayElement => {
+        const day = parseInt(dayElement.textContent);
+        if (day) {
+            const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+            const dateString = formatDate(date);
+            
+            // Find all sessions for this date and venue
+            const dateSessions = bookingData.filter(session => 
+                session.venue === venue && session.date === dateString
+            );
+
+            // If all time slots are booked, add a 'fully-booked' class
+            if (dateSessions.length === allTimeSlots.length) {
+                dayElement.classList.add('fully-booked');
+            }
+        }
+    });
 }
 
 // Update calendar state based on venue and date selection
-/* function updateCalendarState() {
+function updateCalendarState() {
     const venue = venueSelect.value;
     const filteredData = bookingData.filter(session => session.venue === venue);
     const dayElements = calendarGrid.querySelectorAll('.calendar-day');
@@ -75,43 +85,9 @@ async function initializeNetBooking() {
     });
 
     renderTimeSlots();
-} */
+}
 
-    function updateCalendarState() {
-        const dayElements = calendarGrid.querySelectorAll('.calendar-day');
-    
-        dayElements.forEach(dayElement => {
-            const day = parseInt(dayElement.textContent);
-            if (day) {
-                const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
-                const dateString = formatDate(date);
-    
-                const isBlockedDate = blockedDatesAndSlots.some(entry => entry.date === dateString);
-    
-                // Clear previous unavailability classes
-                dayElement.classList.remove('unavailable', 'fully-booked', 'partially-booked');
-    
-                // Block the date if it's in the blocked list
-                if (isBlockedDate) {
-                    const blockedEntry = blockedDatesAndSlots.find(entry => entry.date === dateString);
-    
-                    if (blockedEntry.timeSlots.length === 0) {
-                        // Fully block the date
-                        dayElement.classList.add('unavailable', 'fully-booked');
-                        dayElement.classList.add('disabled');
-                    } else {
-                        // Partially block the date
-                        dayElement.classList.add('unavailable', 'partially-booked');
-                    }
-                }
-            }
-        });
-    
-        renderTimeSlots();
-    }
-    
-
-/* function renderTimeSlots() {
+function renderTimeSlots() {
     timeSlots.innerHTML = '';
 
     if (selectedDate) {
@@ -138,44 +114,7 @@ async function initializeNetBooking() {
             timeSlots.appendChild(noSlots);
         }
     }
-} */
-
-    function renderTimeSlots() {
-        timeSlots.innerHTML = '';
-    
-        if (selectedDate) {
-            const dateString = formatDate(selectedDate);
-            const blockedEntry = blockedDatesAndSlots.find(entry => entry.date === dateString);
-            const blockedSlots = blockedEntry ? blockedEntry.timeSlots : [];
-    
-            let availableSlots = [...allTimeSlots];
-    
-            // Remove blocked time slots
-            availableSlots = availableSlots.filter(slot => !blockedSlots.includes(slot));
-    
-            if (availableSlots.length > 0) {
-                availableSlots.forEach(slot => {
-                    const slotButton = document.createElement('button');
-                    slotButton.classList.add('time-slot');
-                    slotButton.textContent = slot;
-    
-                    // Disable the button if the slot is unavailable
-                    if (blockedSlots.includes(slot)) {
-                        slotButton.classList.add('unavailable');
-                        slotButton.disabled = true;
-                    }
-    
-                    slotButton.addEventListener('click', () => handleSlotSelection(slot));
-                    timeSlots.appendChild(slotButton);
-                });
-            } else {
-                const noSlots = document.createElement('p');
-                noSlots.textContent = 'No available time slots for this date.';
-                timeSlots.appendChild(noSlots);
-            }
-        }
-    }
-    
+}
 
 let selectedBookings = [];
 
