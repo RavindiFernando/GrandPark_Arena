@@ -91,32 +91,50 @@
             background-color: #333;
         }
 
-        .slider {
+        .payment-image {
+            position: relative;
             background-color: #000;
+            width: 450px;
+            height: 800px;
             border-radius: 10px;
-            width: 35%;
+            overflow: hidden;
+            box-shadow: 0px 10px 50px rgba(0, 0, 0, 0.3);
+            perspective: 1000px;
+            transition: transform 0.5s ease;
         }
 
-        .slider img {
+        .payment-image img {
+            height: 100%;
             width: 100%;
-            border-radius: 10px;
+            object-fit: cover;
+            transform-origin: center center;
+            transition: transform 0.5s ease, filter 0.3s ease;
+        }
+
+        /* 3D Hover Effect */
+        .payment-image:hover img {
+            transform: rotateY(10deg) scale(1.1); /* Rotate and scale the image */
+            filter: brightness(1.2);
+        }
+
+        /* Floating effect */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .payment-image img {
+            animation: float 4s ease-in-out infinite;
         }
 
         .error-message {
             color: red;
             font-weight: bold;
             margin-top: 10px;
-        }
-
-        .payment-image{
-            background-color: #000;
-            width: 450px;
-            height: 800px;
-        }
-
-        .payment-image img {
-            height: 800px;
-            width: 450px;
         }
     </style>
 </head>
@@ -177,7 +195,7 @@
         </form>
 
         <div class="payment-image">
-            <img src="/GPA-FrontEnd/public/images/academy/virat.jpg" alt="Payment Image">
+            <img src="/GPA-FrontEnd/public/images/teamregister1.jpg" alt="Payment Image">
         </div>
     </div>
 </body>
