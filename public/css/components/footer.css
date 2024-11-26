@@ -1,14 +1,14 @@
 
-
 .box {
   width: 100%;
-  max-width: 1500px; /* Increased max-width for more space */
+  max-width: 1700px; /* Increased max-width for more space */
   margin: 20px auto;
   background-color: #000;
   font-size: 12px;
   color: #fff;
   border-top: 2px solid #9B0000;
   padding-top: 12px;
+  position: relative; /* Ensure positioning context */
 }
 
 .box .group {
@@ -17,6 +17,7 @@
   padding: 0px 30px; /* Increased padding */
   flex-wrap: wrap;
   gap: 50px; /* Added gap between flex items */
+  
 }
 
 /* Venue Info Section */
@@ -151,4 +152,18 @@
   padding: 10px 12px;
   border-radius: 50%;
   background: #000;
+}
+
+
+
+body {
+  min-height: 100vh;
+  
+}
+
+.box {
+  width: 100%;
+  margin-top: 10px;
+  
+ 
 }
