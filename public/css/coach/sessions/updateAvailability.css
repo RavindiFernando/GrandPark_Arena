@@ -1,88 +1,107 @@
+/* General Styles */
 body {
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 50px;
     font-family: Arial, sans-serif;
-}
-
-.main-container {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .main-container {
     display: flex;
-    flex-direction: row;
-    gap: 20px;
     justify-content: space-between;
-    align-items: flex-start;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 50px;
-}
-
-.availability-container{
-    background-color: white;
-    border-radius: 8px;
     padding: 40px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-
-}
-
-h2 {
+  }
+  
+  /* Availability Container */
+  .availability-container {
+    margin-left: 80px;
+    background-color: #454545;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .availability-container h2 {
     margin-top: 0;
-}
-
-.date-selection,
-.days-selection,
-.time-selection {
-    margin-bottom: 20px;
-}
-
-.date-selection label,
-.days-selection p,
-.time-selection p {
-    display: block;
-    margin-bottom: 5px;
-}
-
-.date-selection input,
-.days-selection input,
-.time-selection input {
-    margin-bottom: 10px;
-}
-
-.days label {
-    display: inline-block;
-    margin-right: 10px;
-}
-
-.time-slots {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.time-slots label {
-    display: flex;
-    align-items: center;
-}
-
-.button-container {
-    display: flex;
+  }
+  
+  .date-selection,
+  .days-selection,
+  .time-selection {
+    margin-bottom: 30px;
     justify-content: space-between;
-    margin-top: 20px;
-}
-
-.clear-all,
-.save-availability {
+    display: flex;
+  }
+  
+  .date-selection label,
+  .days-selection label,
+  .time-selection label {
+    display: block;
+    margin-bottom: 0px;
+  }
+  
+  .days label,
+  .time-slots label {
+    display: inline-block;
+    margin-right: 20px;
+    margin-bottom: 10px;
+  }
+  
+  .days input[type="checkbox"],
+  .time-slots input[type="checkbox"] {
+    margin-right: 5px;
+  }
+  
+  /* Calendar Container */
+  
+  
+  /* Buttons */
+  .button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+  }
+  
+  .button-container button {
+    margin-left: 20px;
     padding: 10px 20px;
     border: none;
-    border-radius: 5px;
+    border-radius: 4px;
+    font-size: 16px;
     cursor: pointer;
-}
-
-.clear-all {
-    background-color: #f44336;
-    color: white;
-}
-
-.save-availability {
-    background-color: #4CAF50;
-    color: white;
-}
+  }
+  
+  .clear-all {
+    background-color: #3d3d3d;
+    color: #f0f0f0;
+    transition: background-color 0.3s ease;
+  }
+  
+  .clear-all:hover {
+    background-color: #4d4d4d;
+  }
+  
+  .save-availability {
+    background-color: #000000;
+    color: #f0f0f0;
+    transition: background-color 0.3s ease;
+  }
+  
+  .save-availability:hover {
+    background-color: #5b5b5c;
+  }
+  
+  /* Responsive Styles */
+  @media (max-width: 768px) {
+    .main-container {
+      flex-direction: column;
+      padding: 20px;
+    }
+  
+    .availability-container,
+    .calendar-container {
+      flex-basis: auto;
+      margin-bottom: 30px;
+    }
+  }

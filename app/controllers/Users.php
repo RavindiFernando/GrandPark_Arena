@@ -448,18 +448,17 @@
                     $redirectPage = 'pages/coachdashboard';
                     break;
                 case 'General-Player':
-                    $redirectPage = 'player/dashboard';
+                    $redirectPage = 'pages/generalplayerdashboard';
                     break;
                     case 'Academy-Player':
-                        $redirectPage = 'player/dashboard';
+                        $redirectPage = 'pages/academyplayerdashboard';
                         break;
                 default:
-                    $redirectPage = 'pages/home';
+                    $redirectPage = '';
                     break;
             }
 
             redirect($redirectPage);
-            redirect('pages/home');
         }    
         
         public function logout() {
