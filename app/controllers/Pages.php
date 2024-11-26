@@ -159,10 +159,11 @@
             require_once APPROOT . '/views/guest/tournaments/pastTouranamentsAndMatches.php';
         }
 
+        /*
         public function teamRegistration() {
             // Load the view
             require_once APPROOT . '/views/guest/tournaments/teamRegistration.php';
-        }
+        } */
 
         public function upcomingTournament() {
             // Load the view
@@ -209,10 +210,11 @@
             require_once APPROOT . '/views/manager/tournaments/Table_scheduleMatch.php';
         }
 
+        /*
         public function teamApproval() {
             // Load the view
             require_once APPROOT . '/views/manager/tournaments/teamApproval.php';
-        }        
+        }   */     
 
     public function admindashboard()
     {
