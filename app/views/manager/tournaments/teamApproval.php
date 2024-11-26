@@ -66,7 +66,7 @@
     <div class="team-approval-container">
         <div class="tabs">
             <button class="tab active" id="teams-tab">Teams</button>
-            <button class="tab" id="completed-tab">Completed</button>
+            <!--<button class="tab" id="completed-tab">Completed</button>-->
         </div>
 
         <!-- Pending Teams Section -->
@@ -98,26 +98,36 @@
             </div>
         </div>
 
-        <!-- Completed Tournaments Section -->
+        <!-- Completed Tournaments Section --><!--
         <div class="content" id="completed-content" style="display: none;">
-            <table class="completed-tournament-table">
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Tournament Name</th>
-                        <th>Winner</th>
-                    </tr>
-                </thead>
-                <tbody id="completed-tournament-list">
-                    <tr>
-                        <td>${tournament.date}</td>
-                        <td>${tournament.tournamentName}</td>
-                        <td>${tournament.winner}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+    <table class="completed-tournament-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Tournament Name</th>
+                <th>Winner</th>
+            </tr>
+        </thead>
+        <tbody id="completed-tournament-list">
+            <?php if (!empty($data['tournaments'])): ?>
+                <?php foreach ($data['tournaments'] as $team): ?>
+                    <?php if ($team->status === 'confirmed'): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($team->category) ?></td>
+                            <td><?= htmlspecialchars($team->tournamentName) ?></td>
+                            <td><?= htmlspecialchars($team->teamName) ?></td>
+                        </tr>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="3">No completed tournaments available.</td>
+                </tr>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+            -->
 
     <!-- Confirmation Modal -->
     <div id="confirmationModal" class="modal">
@@ -213,6 +223,23 @@ document.addEventListener("DOMContentLoaded", () => {
             modal.style.display = "none";
         }
     });
+
+
+    
+});
+
+document.getElementById('teams-tab').addEventListener('click', function() {
+    document.getElementById('teams-content').style.display = 'block';
+    document.getElementById('completed-content').style.display = 'none';
+    this.classList.add('active');
+    document.getElementById('completed-tab').classList.remove('active');
+});
+
+document.getElementById('completed-tab').addEventListener('click', function() {
+    document.getElementById('teams-content').style.display = 'none';
+    document.getElementById('completed-content').style.display = 'block';
+    this.classList.add('active');
+    document.getElementById('teams-tab').classList.remove('active');
 });
 
     </script>
