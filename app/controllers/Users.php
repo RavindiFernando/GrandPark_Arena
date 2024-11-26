@@ -2,7 +2,7 @@
     class Users extends Controller {
         private $userModel;
         private $managerModel;
-
+        private $coachesModel;
         private $playerModel;
         public function __construct() {
             $this->userModel = $this->model('M_Users');
@@ -122,44 +122,7 @@
                     } else {
                         die('Something went wrong');
                     }
-                    /* // Begin transaction
-                    $this->db->beginTransaction();
-
-                    try {
-                        // Register Player
-                        $playerId = $this->playerModel->registerPlayer([
-                            'firstName' => $data['firstName'],
-                            'lastName' => $data['lastName'],
-                            'dateOfBirth' => $data['dateOfBirth'],
-                            'gender' => $data['gender'],
-                            'contactNumber' => $data['contactNumber'],
-                            'playerType' => $data['playerType']
-                        ]);
-
-                        if ($playerId) {
-                            // Register User
-                            $userRegistered = $this->userModel->register([
-                                'userId' => $playerId,
-                                'email' => $data['email'],
-                                'password' => $data['password'],
-                                'userType' => 'player'
-                            ]);
-
-                            if ($userRegistered) {
-                                $this->db->endTransaction();
-/*                                 flash('register_success', 'You are registered and can log in');
- */                                /* redirect('users/login');
-                            } else {
-                                throw new Exception('User registration failed');
-                            }
-                        } else {
-                            throw new Exception('Player registration failed');
-                        }
-                    } catch (Exception $e) {
-                        $this->db->cancelTransaction();
-/*                         flash('register_error', 'Something went wrong during registration: ' . $e->getMessage());
- */                        /* $this->view('components/playerRegistration', $data);
-                    } */ 
+                    
                 } else {
                     // Load view with errors
                     $this->view('components/playerRegistration', $data);
@@ -294,6 +257,101 @@
 
                 // Load view
                 $this->view('admin/addManagers', $data);
+            }
+        }
+
+
+        public function addCoach() {
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                // Sanitize input
+                $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+        
+                // Input data
+                $data = [
+                    'name' => trim($_POST['name']),
+                    'specialties' => trim($_POST['specialties']),
+                    'credentials' => trim($_POST['credentials']),
+                    'chargePerHour' => trim($_POST['chargePerHour']),
+                    'description' => trim($_POST['description']),
+                    'contactNumber' => trim($_POST['contactNumber']),
+                    'email' => trim($_POST['email']),
+                    'password' => trim($_POST['password']),
+                    'confirmPassword' => trim($_POST['confirmPassword']),
+                    'profileImage' => '',
+                    'name_err' => '',
+                    'email_err' => '',
+                    'password_err' => '',
+                    'confirmPassword_err' => '',
+                    'contactNumber_err' => '',
+                ];
+        
+                // Validate Name
+                if (empty($data['name'])) $data['name_err'] = 'Please enter a name';
+        
+                // Validate Email
+                if (empty($data['email'])) {
+                    $data['email_err'] = 'Please enter an email';
+                } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                    $data['email_err'] = 'Invalid email format';
+                } elseif ($this->coachesModel->findUserByEmail($data['email'])) {
+                    $data['email_err'] = 'Email is already registered';
+                }
+        
+                // Validate Password
+                if (empty($data['password'])) {
+                    $data['password_err'] = 'Please enter a password';
+                } elseif (strlen($data['password']) < 6) {
+                    $data['password_err'] = 'Password must be at least 6 characters';
+                }
+        
+                // Confirm Password
+                if (empty($data['confirmPassword'])) {
+                    $data['confirmPassword_err'] = 'Please confirm the password';
+                } elseif ($data['password'] !== $data['confirmPassword']) {
+                    $data['confirmPassword_err'] = 'Passwords do not match';
+                }
+        
+                // File Upload Handling
+                if (!empty($_FILES['image']['name'])) {
+                    $targetDir = "uploads/";
+                    $fileName = basename($_FILES['image']['name']);
+                    $targetFilePath = $targetDir . $fileName;
+                    if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFilePath)) {
+                        $data['profileImage'] = $targetFilePath;
+                    } else {
+                        $data['image_err'] = 'Failed to upload the image';
+                    }
+                }
+        
+                // Ensure errors are empty
+                if (empty($data['name_err']) && empty($data['email_err']) && empty($data['password_err']) && empty($data['confirmPassword_err'])) {
+                    // Hash Password
+                    $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+        
+                    // Save coach
+                    if ($this->coachesModel->addCoach($data)) {
+                        header('Location: /success'); // Redirect to success page
+                    } else {
+                        die('Something went wrong');
+                    }
+                } else {
+                    // Load view with errors
+                    $this->view('coach/addCoach', $data);
+                }
+            } else {
+                $data = [
+                    'name' => '',
+                    'specialties' => '',
+                    'credentials' => '',
+                    'chargePerHour' => '',
+                    'description' => '',
+                    'contactNumber' => '',
+                    'email' => '',
+                    'password' => '',
+                    'confirmPassword' => '',
+                ];
+        
+                $this->view('coach/addCoach', $data);
             }
         }
 

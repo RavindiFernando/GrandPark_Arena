@@ -19,8 +19,8 @@ class M_PrivateCoaching
     }
 
     public function addPrivateSession($booking) {
-        $this->db->query('INSERT INTO privateSession (coachId, playerId, date, startTime, venue, status, type) 
-                          VALUES (:coachId, :playerId, :date, :startTime, :venue, :status, :type)');
+        $this->db->query('INSERT INTO privateSession (coachId, playerId, date, startTime, venue, status, type, totalAmount) 
+                          VALUES (:coachId, :playerId, :date, :startTime, :venue, :status, :type, :totalAmount)');
     
         // Bind the parameters
         $this->db->bind(':coachId', $booking['coachId']);
@@ -30,6 +30,7 @@ class M_PrivateCoaching
         $this->db->bind(':venue', $booking['venue']);
         $this->db->bind(':status', $booking['status']);
         $this->db->bind(':type', $booking['type']);
+        $this->db->bind(':totalAmount', $booking['totalAmount']);
     
         // Execute the query
         if ($this->db->execute()) {

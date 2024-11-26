@@ -1,0 +1,83 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #100f0f;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.booking-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #1c1c1c;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+.tab-header {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.tab-button {
+    flex: 1;
+    max-width: 200px;
+    padding: 8px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    background-color: #444;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.tab-button.active {
+    background-color: #dd1908;
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    background-color: #292929;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    flex-wrap: wrap;
+}
+
+.table-cell {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    color: #ddd;
+    padding: 5px 0;
+}
+
+.table-cell.head {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.accept-button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.decline-button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
