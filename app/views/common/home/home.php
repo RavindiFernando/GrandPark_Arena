@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grand Park Arena</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/common/home/home.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/homecard.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/common/home/home.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/homecard.css?v=<?php echo time(); ?>">
 
 </head>
 
@@ -96,7 +96,7 @@
             <h2>GPA Cricket Academy</h2>
             <p>Start your journey to excellence today!</p>
             <div class="button-container">
-                <div class="button-data" data-text="Join Now" data-variant="alt"></div>
+                <div class="button-data" data-text="Join Now" data-variant="secondary"></div>
             </div>
         </div>
     </div>
