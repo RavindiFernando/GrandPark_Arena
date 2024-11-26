@@ -25,8 +25,7 @@
             require_once APPROOT . '/views/general-player/sessions/netBooking.php';
         }
 
-        
-
+  
     // In PagesController.php or a relevant controller
     public function academystore()
     {
@@ -148,11 +147,20 @@
             require_once APPROOT . '/views/general-player/sessions/netBookingConfirmation.php';
         }
 
+        public function netpaymentcheckout() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/sessions/netpaymentcheckout.php';
+        }
+
         public function sessionsMain() {
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/sessionsMain.php';
         }
 
+        public function updateAvailability() {
+            // Load the view
+            require_once APPROOT . '/views/coach/sessions/updateAvailability.php';
+        }
 
         public function pastTouranamentsAndMatches() {
             // Load the view
