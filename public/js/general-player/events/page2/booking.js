@@ -50,3 +50,5 @@ function updateTimeSlots(bookedSlots) {
 }
 
 
+//new one
+// Common Calendar Functions
