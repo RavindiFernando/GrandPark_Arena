@@ -274,7 +274,22 @@ public function bookEvent()
         }
     }
     
-    
+    //for calander
+    public function getBookedSlots() {
+        if ( isset($_POST['date'])) {
+            
+            $date = $_POST['date'];
+            $this->view('general-player/events/bookingConfirmation');
+
+            $bookedSlots = $this->eventModel->getBookedSlots($date);
+            echo json_encode(['success' => true, 'message' => 'time slot not available.']);
+            if($bookedSlots){
+                ('not available');
+            }
+        } else {
+            echo json_encode(['error' => 'Invalid input']);
+        }
+    }
 
 
     
