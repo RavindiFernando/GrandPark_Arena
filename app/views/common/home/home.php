@@ -72,7 +72,7 @@
         </div>
     </div>
 
-    <div class="promo-container promo-container-grey">
+    <!-- <div class="promo-container promo-container-grey">
         <div class="image-container">
             <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/sema.jpg" alt="Promo Image">
         </div>
@@ -86,10 +86,10 @@
             </div>
             </a>
         </div>
-    </div>
+    </div> -->
     <div class="promo-container promo-container-grey">
         <div class="image-container">
-            <img id="promo-image-grey" src="your_image_path_here.jpg" alt="Promo Image">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/sema.jpg" alt="Promo Image">
         </div>
         <div class="text-container">
             <p>Unlock your potential with top-notch coaching and exceptional sessions at </p>
@@ -100,13 +100,15 @@
             </div>
         </div>
     </div>
+
     <div class="promo-container promo-container-black">
         <div class="image-container">
-            <img id="promo-image-black" src="/GPA-FrontEnd/public/images/academy/batball.jpg" alt="Promo Image">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/batball.jpg" alt="Net Booking">
         </div>
         <div class="text-container">
-            <h1>"Got that shopping mood kicking in? <br>Explore our store now and uncover a world of exciting products waiting just for you."</h1>
-            <h3>Your next favorite find is just a click away!!!</h3>
+            <h2>Got that shopping mood kicking in? </h2>
+            <p>Explore our store now and uncover a world of exciting products waiting just for you.</p>
+            <p>Be our academy member to access all our products</p>
             <a href="<?php echo URLROOT; ?>/pages/academystore">   
             <div class="button-container">
                 <div class="button-data" data-text="View Store" data-variant="secondary"></div>
@@ -114,6 +116,7 @@
             </a>
         </div>
     </div>
+    
     <div class="promo-container promo-container-grey">
         <div class="image-container">
             <img id="promo-image-black" src="/GPA-FrontEnd/public/images/tournament/usa.jpg" alt="Promo Image">

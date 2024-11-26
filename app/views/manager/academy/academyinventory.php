@@ -17,6 +17,8 @@
     <div class="logo">
         <h1>GPA Academy Inventory</h1>
     </div>
+
+    
     <div class="header-buttons">
         <button id="add-item"><i class="fa fa-cart-plus"></i> Add item </button>
         <input type="text"  id="search-item" placeholder="Search your item">
@@ -39,8 +41,8 @@
                                 <div class="product-item" data-id="<?php echo $item->id; ?>" data-name="<?php echo $item->name; ?>">
                                     <img src="<?php echo htmlspecialchars($item->image); ?>" alt="<?php echo htmlspecialchars($item->name); ?>" class="product-image">
                                     <h2><?php echo htmlspecialchars($item->name); ?></h2>
-                                    <p>Rs. <?php echo htmlspecialchars($item->price); ?></p>
-                                    
+                                    <p>Rs. <?php echo number_format((float)str_replace("Rs.", "", $item->price), 2, '.', ','); ?></p>
+
                                     <p>Quantity: <?php echo htmlspecialchars($item->quantity); ?></p>
                                     <div class="product-actions">
                                         <i class="fa fa-pencil-square-o update-icon" aria-hidden="true"></i>
@@ -58,37 +60,40 @@
     </main>
 
 <!-- Add Item Form (Popup Modal) -->
-<!-- Add Item Form (Popup Modal) -->
 <div id="add-item-form-container" class="modal" style="display: none;">
     <div class="modal-content">
         <span class="close-button" onclick="hideAddItemForm()">×</span>
         <form id="add-item-form" enctype="multipart/form-data">
             <h3>Add New Item</h3>
+
+            <!-- Name Input -->
             <label for="item-name">Name:</label>
             <input type="text" id="item-name" name="name" required>
 
+            <!-- Price Input -->
             <label for="item-price">Price (Rs.):</label>
             <input type="number" id="item-price" name="price" required>
 
+            <!-- Quantity Input -->
             <label for="item-quantity">Quantity:</label>
             <input type="number" id="item-quantity" name="quantity" required>
 
             <!-- Category Input -->
             <label for="item-category">Category:</label>
             <select id="item-category" name="category" required>
-                <option value="shoes">Shoes</option>
-                <option value="suit">Suit</option>
-                <option value="equipment">Equipment</option>
-                <option value="other">Other</option> <!-- Option to add custom category -->
+                <!-- Categories dynamically populated via JavaScript -->
             </select>
-            <input type="text" id="custom-category" name="custom-category" placeholder="Enter custom category" style="display: none;"> <!-- For custom category -->
-<br>
+            <input type="text" id="custom-category" name="customCategory" placeholder="Enter custom category" style="display: none;">
+            <br>
+            <!-- Image Input -->
             <label for="item-image">Image:</label>
             <input type="file" id="item-image" name="image" required>
+
             <button type="submit">Add Item</button>
         </form>
     </div>
 </div>
+
 
 
 
