@@ -4,13 +4,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // Parallax scrolling effect
     window.addEventListener('scroll', () => {
         promoContainers.forEach((container) => {
-            const speed = 0.3; // Parallax speed
+            const speed = 0.3; // Adjust parallax speed
             const offset = window.scrollY * speed;
             container.style.transform = `translateY(${offset}px)`;
         });
     });
 
-    // Reveal on scroll
+    // Reveal on scroll functionality
     const revealOnScroll = () => {
         const windowHeight = window.innerHeight;
 
@@ -28,8 +28,4 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Initial reveal check
     revealOnScroll();
-
-    // Set image sources dynamically
-    document.getElementById('promo-image-black').src = '../../../public/images/your_black_image.jpg';
-    document.getElementById('promo-image-grey').src = '../../../public/images/your_grey_image.jpg';
 });
