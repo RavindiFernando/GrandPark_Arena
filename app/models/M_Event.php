@@ -17,7 +17,7 @@ class M_Event
     }
     public function addBooking($data,$playerId)
     {
-        $this->db->query('INSERT INTO `event` (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment,userId)
+        $this->db->query('INSERT INTO event (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment,userId)
                           VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price, :playerId)');
         
         $this->db->bind(':name', $data['name']);
