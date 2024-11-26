@@ -44,9 +44,9 @@
     <?php
     $products = [
         ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "kits"],
-        ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "equipment"],
-        ["name" => "Cricket Shoes", "price" => "Rs.4000.00", "image" => "/GPA-FrontEnd/public/images/academy/shoes.jpg", "category" => "shoes"],
-        ["name" => "Batting Pads", "price" => "Rs.5000.00", "image" => "/GPA-FrontEnd/public/images/academy/pads.jpg", "category" => "equipment"],
+        ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "/GPA-FrontEnd/public/images/academy/kit2.webp", "category" => "equipment"],
+        ["name" => "Cricket Shoes", "price" => "Rs.4000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "shoes"],
+        ["name" => "Batting Pads", "price" => "Rs.5000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "equipment"],
         ["name" => "Helmet", "price" => "Rs.3500.00", "image" => "/GPA-FrontEnd/public/images/academy/helmet.jpg", "category" => "equipment"],
         ["name" => "Cricket Bag", "price" => "Rs.4500.00", "image" => "/GPA-FrontEnd/public/images/academy/bag.jpg", "category" => "kits"],
         ["name" => "Bowling Machine", "price" => "Rs.20000.00", "image" => "/GPA-FrontEnd/public/images/academy/machine.jpg", "category" => "equipment"],
