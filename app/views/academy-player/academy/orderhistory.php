@@ -11,98 +11,20 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        
 
         body {
-            background-color: #000;
-            font-family: 'Poppins', sans-serif;
-        }
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
 
-        .store-header {
-            background-color: #dbdbdb;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
+.wrapper {
+    flex: 1;
+    padding: 20px;
+}
 
-        .store-header h1 {
-            font-size: 24px;
-            color: #000;
-        }
-
-        .header-buttons {
-            display: flex;
-            align-items: center;
-        }
-
-        .header-buttons .white-btn:hover {
-            background-color: #000;
-            color: #fff;
-        }
-
-        .header-buttons .btn {
-            margin-left: 15px;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 14px;
-            cursor: pointer;
-            background-color: #000;
-            color: #fff;
-        }
-
-        .search-bar {
-            margin-left: 15px;
-            padding: 10px;
-            background-color: black;
-            border-radius: 5px;
-            width: 200px;
-            color: #fff;
-        }
-
-        .search-bar::placeholder {
-            color: #fff;
-        }
-
-        .order-status-tabs {
-            display: flex;
-            margin: 20px 50px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            max-width: 300px;
-            padding: 10px;
-            border: none;
-            background-color: #565656;
-            border-radius: 10px 10px 0 0;
-            font-size: 16px;
-            font-weight: bold;
-            color: white;
-            cursor: pointer;
-            margin-right: 10px;
-            transition: background-color 0.3s ease;
-        }
-
-        .active-tab {
-            background-color: rgb(9, 9, 9);
-            outline: 2px solid rgb(206, 2, 2);
-        }
-
-        .wrapper {
-            width: 100%;
-            max-width: 1200px;
-            margin: 20px auto;
-            background-color: #dbdbdb;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-        }
 
         .order-container {
             display: flex;
@@ -124,7 +46,9 @@
         }
 
         .order-card:hover {
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 3px 3px #900000;
+            transform: scale(1.02);
+        transition: transform 0.3s ease;
         }
 
         .order-summary {
@@ -184,6 +108,29 @@
             <button class="tab-btn active-tab" id="toBeReceivedBtn">To be received</button>
             <button class="tab-btn" id="receivedBtn">Received</button>
         </div>
+
+        <div id="orderContainer" class="order-container">
+            <div class="order-card" data-status="to-be-received">
+                <div class="order-summary">
+                    <p>Order <strong>#13234567</strong></p>
+                    <p>Total: Rs.1000.00</p>
+                    <p>Status: <span class="status-received">To be received</span></p>
+                    <p>Placed on: 03 February 2024 11:32:42</p>
+                </div>
+                <div class="order-details-hidden">
+                    <div class="order-image">
+                        <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Gloves">
+                    </div>
+                    <div class="order-details">
+                        <p>Item: Gloves</p>
+                        <p>Quantity: 2</p>
+                        <p>Category: Equipment</p>
+                        <p>Seller: GPA Academy Store</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         <div id="orderContainer" class="order-container">
             <div class="order-card" data-status="to-be-received">
