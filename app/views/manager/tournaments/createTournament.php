@@ -20,7 +20,7 @@
     </script>
 </div> 
 
-
+<br/><br/><br/>
     <div class="booking-form-container">
         <div class="box">
             <div class="rectangle">
@@ -60,6 +60,6 @@
         </div>
     </div>   
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>
 
