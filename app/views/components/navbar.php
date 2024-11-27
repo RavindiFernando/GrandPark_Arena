@@ -77,6 +77,7 @@
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
+                            <li><a href="/Gpa-frontend/pages/createTournament"><span class="navbar-text">→ Create Tournaments</span></a></li>
                             <li><a href="/Gpa-frontend/pages/scheduleMatch"><span class="navbar-text">→ Schedule Matches</span></a></li>
                             <li><a href="/Gpa-frontend/pages/Table_scheduleMatch"><span class="navbar-text">→ Manage Tournaments</span></a></li>
                             <li><a href="/Gpa-frontend/ManagerTeam"> <span class="navbar-text">→ Manage Team Requests</span></a></li>
