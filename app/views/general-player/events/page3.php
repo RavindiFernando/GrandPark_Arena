@@ -150,6 +150,7 @@ function filterByDate() {
                 <button class="button-primary1" onclick="showPopup(event)">Payment</button>
                 <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
 
+
             </div>
             
         </div>
@@ -360,8 +361,8 @@ function filterByDate() {
 
 
 
-    <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time();?>"></script>
-    <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js?v=<?php echo time();?>"></script>
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js"></script>
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
 </html>
