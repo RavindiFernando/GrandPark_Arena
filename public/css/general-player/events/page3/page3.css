@@ -2,6 +2,10 @@
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #D3D3D3; /* light grey */
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-color: whitesmoke;
 }
 
 .no-bookings-message {
@@ -99,12 +103,7 @@ body {
 }
 
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f8f8f8;
-}
+
 
 .tournament-container {
     width: 81%;
@@ -134,7 +133,19 @@ body {
     color: white;
     background-color: #766f6f;
 }
+.head3{
+    margin-left: -2%;
+}
+.head4{
+    margin-left: -0.5%;
+}
 
+.head5{
+    margin-left: -1.7%;
+}
+.head7{
+    margin-left: 2%;
+}
 .tab-button.active {
     border: 2px solid red;
     background-color: black;
@@ -267,6 +278,7 @@ padding: 10px;
     display: none;
     justify-content: center;
     align-items: center;
+    z-index: 2000;
 }
 
 .popup-message {
@@ -278,6 +290,13 @@ padding: 10px;
 
     
    
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 999; /* Below popup overlay */
 }
 
 .cancelationModal{

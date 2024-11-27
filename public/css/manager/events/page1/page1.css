@@ -1,3 +1,4 @@
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f7f8fa;
@@ -15,47 +16,11 @@ body {
     /*margin-top: 3%;   get the previous layout*/
 }
 
-.tabs {
-    display: flex;
-    justify-content: center;
-    padding: 1px;  /* Remove padding to bring the buttons closer */
-    margin-top: 8px; /* Set margin-top to 0 to bring the buttons closer to the table */
-    margin-bottom: 10px; /* Optional: Add a small margin below the buttons for spacing from the table */
-    margin-left: 0%;
-   
-    
-}
-
-.tab {
-    background-color: #837D7C;
-    border: none;
-    padding: 20px 20px;
-    margin: 0 1px;
-    cursor: pointer;
-    color: white;
-    border-radius: 7px;
-    width: 15%;
-}
-
-.tab.active {
-    background-color: red; /* Change active tab button color to red */
-}
 
 
 
 
-.table-header {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    border-bottom: 2px solid #555;
-    background-color: black;
-    color: white;
-    height: 8vh;
-    border-radius: 10px;
-    align-items: center;
-    margin-bottom: 10px;
-}
+
 
 .table-header {
     font-weight: bold;
@@ -78,14 +43,15 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 10px;
-    border-bottom: 2px solid #555;
-    background-color: black;
-    color: white;
+    
+    background-color: white;
+    color: black;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
     margin-bottom: 10px;
 }
+
 
 .table-row1{
     display: flex;
@@ -93,10 +59,23 @@ body {
     align-items: center;
     background-color: white;
     margin-bottom: 10px;
-    border-bottom: 2px solid #555;
+    
     padding: 15px;
     border-radius: 5px;
 }
+.table-row1 span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+}
+
+/* Consistent widths for specific columns */
+.span001, .span02, .span03, .span04, .span05, .span06, .span07 {
+    flex: 1;
+    text-align: center;
+}
+
+
 
 
 .table-row span {
