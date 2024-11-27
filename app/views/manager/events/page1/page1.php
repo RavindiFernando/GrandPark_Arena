@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookings</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page1/page1.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page1/page1.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css?v=<?php echo time();?>">
 
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"/>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time();?>"/>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time();?>">
 </head>
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -23,8 +23,8 @@
     justify-content: space-between;
     padding: 10px;
     border-bottom: 2px solid #555;
-    background-color: black;
-    color: white;
+    background-color: white;
+    color: black;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
@@ -150,13 +150,14 @@
 
 }
 .booking-table {
-    max-width: 1350px;
+    max-width: 1205px;
     margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
-    background-color: #f0fff0;
+    background-color: grey;
     padding: 20px;
     border-radius: 10px;
     color: black;
     height: 70vh;
+    margin-left: 17%;
 }
 
 .table-row2 {
