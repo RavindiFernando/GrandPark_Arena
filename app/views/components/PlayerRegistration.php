@@ -16,70 +16,75 @@
         <div class="left-c">
             <div class="header">GrandParkArena</div>
             <div class="lg-link">
-            <span class="lg-i active" id="lgi">General Player</span>
-            <span class="lg-i" id="sgi">Academy Player</span>
+                <span class="lg-i active" id="lgi">General Player</span>
+                <span class="lg-i" id="sgi">Academy Player</span>
             </div>
             <div class="content">
                 <!-- General Player Form (Now First) -->
                 <form class="login-container" id="login" method="POST" action="/GPA-FrontEnd/users/registerGeneralPlayer" style="opacity: 1; transform: translatex(0%);">
-                <div class="input-icon">
-                    <input class="input-i" type="text" name="firstName" value="<?php echo isset($data['firstName']) ? htmlspecialchars($data['firstName']) : ''; ?>" required placeholder="First Name">
-                    <i class="fas fa-user"></i>
-                    <span class = "form-invalid"><?php echo isset($data['firstName_err']) ?  $data ['firstName']: '';?> </span>
-                </div>
-                <div class="input-icon">
-                    <input class="input-i" type="text" name="lastName" value="<?php echo isset($data['lastName']) ? htmlspecialchars($data['lastName']) : ''; ?>" required placeholder="Last Name">
-                    <i class="fas fa-user"></i>
-                    <span class = "form-invalid"><?php echo isset($data['lastName_err']) ?  $data ['lastName']: '';?> </span>
+                    <div class="input-icon">
+                        <input class="input-i" type="text" name="firstName" value="<?php echo isset($data['firstName']) ? htmlspecialchars($data['firstName']) : ''; ?>" required placeholder="First Name">
+                        <i class="fas fa-user"></i>
+                        <span class="form-invalid"><?php echo isset($data['firstName_err']) ?  $data['firstName'] : ''; ?> </span>
+                    </div>
+                    <div class="input-icon">
+                        <input class="input-i" type="text" name="lastName" value="<?php echo isset($data['lastName']) ? htmlspecialchars($data['lastName']) : ''; ?>" required placeholder="Last Name">
+                        <i class="fas fa-user"></i>
+                        <span class="form-invalid"><?php echo isset($data['lastName_err']) ?  $data['lastName'] : ''; ?> </span>
 
-                </div>
-                <div class="input-icon">
-                    <input class="input-i" type="date" name="dateOfBirth" value="<?php echo isset($data['dateOfBirth']) ? htmlspecialchars($data['dateOfBirth']) : ''; ?>" required placeholder="Date of Birth">
-                    <i class="fas fa-calendar"></i>
-                    <span class = "form-invalid"><?php echo isset($data['dateOfBirth_err']) ?  $data ['dateOfBirth']: '';?> </span>
+                    </div>
+                    <div class="input-icon">
+                        <input class="input-i" type="date" name="dateOfBirth" value="<?php echo isset($data['dateOfBirth']) ? htmlspecialchars($data['dateOfBirth']) : ''; ?>" required placeholder="Date of Birth">
+                        <i class="fas fa-calendar"></i>
+                        <span class="form-invalid"><?php echo isset($data['dateOfBirth_err']) ?  $data['dateOfBirth'] : ''; ?> </span>
 
-                </div>
-                <div class="input-icon">
-                    <select class="input-i" name="gender" required style="border: none" >
-                        <option value="" disabled selected>Select Gender</option>
-                        <option value="Male" <?php echo isset($data['gender']) && $data['gender'] == 'Male' ? 'selected' : ''; ?>>Male</option>
-                        <option value="Female" <?php echo isset($data['gender']) && $data['gender'] == 'Female' ? 'selected' : ''; ?>>Female</option>
-                    </select>
-                    <i class="fas fa-venus-mars"></i>
-                    <span class = "form-invalid"><?php echo isset($data['gender_err']) ?  $data ['gender']: '';?> </span>
+                    </div>
+                    <div class="input-icon">
+                        <select class="input-i" name="gender" required style="border: none">
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="Male" <?php echo isset($data['gender']) && $data['gender'] == 'Male' ? 'selected' : ''; ?>>Male</option>
+                            <option value="Female" <?php echo isset($data['gender']) && $data['gender'] == 'Female' ? 'selected' : ''; ?>>Female</option>
+                        </select>
+                        <i class="fas fa-venus-mars"></i>
+                        <span class="form-invalid"><?php echo isset($data['gender_err']) ?  $data['gender'] : ''; ?> </span>
 
-                </div>
-                <div class="input-icon">
-                    <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required placeholder="Contact Number">
-                    <i class="fas fa-phone"></i>
-                    <span class = "form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data ['contactNumber']: '';?> </span>
+                    </div>
+                    <div class="input-icon">
+                        <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required placeholder="Contact Number">
+                        <i class="fas fa-phone"></i>
+                        <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data['contactNumber'] : ''; ?> </span>
 
-                </div>
-                <div class="input-icon">
-                    <input class="input-i" type="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" required placeholder="Enter email">
-                    <i class="fas fa-envelope"></i>
-                    <span class = "form-invalid"><?php echo isset($data['email_err']) ?  $data ['email']: '';?> </span>
-                </div>
-                <div class="input-icon">
-                    <input class="input-i" type="password" name="password" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
-                    <i class="fas fa-lock"></i>
-                    <span class = "form-invalid"><?php echo isset($data['password_err']) ?  $data ['password']: '';?> </span>
-                </div>
-                <div class="input-icon">
-                    <input class="input-i" type="password" name="confirmPassword" alue="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
-                    <i class="fas fa-lock"></i>
-                    <span class = "form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data ['confirmPassword']: '';?> </span>
-                </div>
-                <!-- <button type="submit" name="login" style="color: white;">Register</button> -->
-                <div class="form-register">
-                    <center><input class="button" type="submit" value="Register"></center>                 
-                </div>
-                <span style="color: white;">Already have an account? <a href="" id="sga">LogIn</a></span>
-            </form>
+                    </div>
+                    <div class="input-icon">
+                        <input class="input-i" type="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" required placeholder="Enter email">
+                        <i class="fas fa-envelope"></i>
+                        <span class="form-invalid"><?php echo isset($data['email_err']) ?  $data['email'] : ''; ?> </span>
+                    </div>
+                    <div class="input-icon">
+                        <input class="input-i" type="password" name="password" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
+                        <i class="fas fa-lock"></i>
+                        <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password'] : ''; ?> </span>
+                    </div>
+                    <div class="input-icon">
+                        <input class="input-i" type="password" name="confirmPassword" alue="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
+                        <i class="fas fa-lock"></i>
+                        <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword'] : ''; ?> </span>
+                    </div>
+                    <!-- <button type="submit" name="login" style="color: white;">Register</button> -->
+                    <div class="form-register">
+                        <center><input class="button" type="submit" value="Register"></center>
+                    </div>
+                    <span style="color: white;">Already have an account? <a href="" id="sga">LogIn</a></span>
+                </form>
 
 
                 <!-- Academy Player Form -->
-                <form class="signup-container" id="sign_up" method=data" action='' style="opacity: 0; transform: translatex(-110%);">
+                <!-- <form class="signup-container" id="sign_up" method=data" action='' style="opacity: 0; transform: translatex(-110%);"> -->
+                <form class="signup-container" id="sign_up" method="POST" action="/GPA-FrontEnd/users/registerAcademyPlayer" style="opacity: 0; transform: translatex(-110%);">
+    <!-- Add validation error messages for academy player form -->
+    <span class="form-invalid"><?php echo isset($data['firstName_err']) ? $data['firstName_err'] : ''; ?></span>
+    <!-- Add similar error spans for all fields -->
+
                     <div class="input-icon">
                         <input class="input-i" type="text" name="firstName" required placeholder="First Name">
                         <i class="fas fa-user"></i>
@@ -93,7 +98,12 @@
                         <i class="fas fa-calendar"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="gender" required placeholder="Gender">
+                    <select class="input-i" name="gender" required>
+    <option value="" disabled selected>Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+</select>
+
                         <i class="fas fa-venus-mars"></i>
                     </div>
                     <div class="input-icon">
@@ -109,14 +119,36 @@
                         <i class="fas fa-user-friends"></i>
                     </div>
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="medicalIssue" placeholder="Medical Issue (if any)">
-                        <i class="fas fa-notes-medical"></i>
-                    </div>
+    <input class="input-i" type="text" name="medicalIssues" placeholder="Medical Issue (if any)">
+    <i class="fas fa-notes-medical"></i>
+</div>
+
                     <div class="input-icon">
-                        <input class="input-i" type="text" name="ageCategory" required placeholder="Age Category">
+                    <select class="input-i" name="ageCategory" required>
+    <option value="" disabled selected>Select Age Category</option>
+    <option value="Under 10">Under 10</option>
+    <option value="Under 13">Under 13</option>
+    <option value="Under 15">Under 15</option>
+    <option value="Under 18">Under 18</option>
+</select>
+
                         <i class="fas fa-child"></i>
                     </div>
-                    <button type="submit" name="signup" style="color: white;">Register</button>
+
+                    <div class="input-icon">
+    <input class="input-i" type="password" name="password" required placeholder="Enter password">
+    <i class="fas fa-lock"></i>
+</div>
+<div class="input-icon">
+    <input class="input-i" type="password" name="confirmPassword" required placeholder="Confirm password">
+    <i class="fas fa-lock"></i>
+</div>
+
+<div class="form-register">
+    <center><input class="button" type="submit" value="Register"></center>
+</div>
+
+
                     <span class="sg-b" style="color: white;">Already have an account? <a href="" id="lga">LogIn</a></span>
                 </form>
             </div>
