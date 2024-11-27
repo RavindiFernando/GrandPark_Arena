@@ -30,7 +30,7 @@
                 <div class="table-cell head">Tournament Name</div>
                 <div class="table-cell head">Category</div>
                 <div class="table-cell head">Number of Teams</div>
-                <div class="table-cell head"> </div>
+                <div class="table-cell head">Schedule</div>
             </div>
         </div>
     </div>
@@ -85,7 +85,7 @@
                     <div class="table-cell">${tournament.category}</div>
                     <div class="table-cell">${tournament.teams}</div>
                     <div class="table-cell">
-                        <button class="update-button">Schedule Matches</button>
+                        <a href="/GPA-FrontEnd/pages/scheduleMatch" class="update-button">Schedule Matches</a>
                     </div>
                 `;
 
