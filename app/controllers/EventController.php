@@ -29,7 +29,7 @@ class EventController extends Controller
      
     }
     //when clicked the request button then handle this function
-    public function gonext1(){
+    public function bookingevent(){
         $this->view('general-player/events/page2');
     }
     public function gopopup1($eventID){
@@ -65,7 +65,7 @@ class EventController extends Controller
     
 
 
-    public function v1_index(){
+    public function Bookinghistory(){
         $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
         $Bookings = $this->eventModel->getAllBookings($playerId);
 
@@ -154,7 +154,7 @@ public function bookEvent()
                 // Insert booking into the database
                 if ($this->eventModel->addBooking($data, $playerId)) {
                     $_SESSION['bookingData'] = $data;
-                    redirect('EventController/v1_index', $data);
+                    redirect('EventController/Bookinghistory', $data);
                     return;
                 } else {
                     $data['book_err'] = 'Booking could not be added.';

@@ -97,6 +97,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     
         function closePopup(event) {
+           
             const popup = document.getElementById('popup');
             popup.style.display = 'none';
         }
@@ -181,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
         function showPopup1(event, eventId) {
             console.log("eventId is:", eventId);
-        
+           
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex";
         

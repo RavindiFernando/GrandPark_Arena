@@ -187,7 +187,7 @@ renderCalendar();
     </div>
 
 
-
+    
 
 
     <div class="booking-form-container">
@@ -284,13 +284,15 @@ renderCalendar();
     </div>
 
 
-    
+     
 
     <script src="/GPA-FrontEnd/public/js/general-player/events/page2/page2.js"></script>
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
    
     <script src="/GPA-FrontEnd/public/js/general-player/events/page2/booking.js"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
+    
 
 </body>
+
 </html>
