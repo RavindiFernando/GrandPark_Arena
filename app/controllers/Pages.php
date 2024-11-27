@@ -214,6 +214,11 @@
             require_once APPROOT . '/views/manager/tournaments/Table_scheduleMatch.php';
         }
 
+        public function createTournament() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/createTournament.php';
+        }
+
         /*
         public function teamApproval() {
             // Load the view
