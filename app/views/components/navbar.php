@@ -77,9 +77,9 @@
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/pages/scheduleMatch<span class="navbar-text">→ Schedule Matches</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/updateTournamentAndMatchInfo"><span class="navbar-text">→ Manage Tournaments</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/ManagerTeam"> <span class="navbar-text">→ Manage Team Requests</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/scheduleMatch"><span class="navbar-text">→ Schedule Matches</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/Table_scheduleMatch"><span class="navbar-text">→ Manage Tournaments</span></a></li>
+                            <li><a href="/Gpa-frontend/ManagerTeam"> <span class="navbar-text">→ Manage Team Requests</span></a></li>
                         </ul>
                     </li>
                     <li>
