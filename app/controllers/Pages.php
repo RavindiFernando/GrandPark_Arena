@@ -309,6 +309,11 @@
         require_once APPROOT . '/views/manager/sessions/manager-sessions.php';
     }
 
+    public function approveAcademyPlayers() {
+        // Load the view
+        require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
+    }
+
 
     }
 
