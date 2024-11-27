@@ -127,5 +127,5 @@
         </div>
     </div>
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

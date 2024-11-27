@@ -159,5 +159,5 @@
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>
