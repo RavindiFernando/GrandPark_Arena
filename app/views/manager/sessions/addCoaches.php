@@ -129,7 +129,8 @@
 <div class="form-container">
     <h2>Add a New Coach</h2>
 
-    <form action="" method="POST" enctype="multipart/form-data">
+    <form action="<?php echo URLROOT; ?>/users/addCoach" method="POST" enctype="multipart/form-data">
+
         <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required>

@@ -1,8 +1,3 @@
-<!-- <?php
-// Assuming you want to handle user roles dynamically
-/* $userRole = isset($_SESSION['userRole']) ? $_SESSION['userRole'] : 'guest'; */
-?> -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,46 +50,46 @@
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
-                        <a href="/academy">
+                        <a >
                             <i class="fas fa-graduation-cap"></i>
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/inventory"><i class="fas fa-store"></i> <span class="navbar-text">Academy Store</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/manageracschedule"><i class="fas fa-calendar-alt"></i> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/paymenthistory"><i class="fas fa-money-bill-wave"></i> <span class="navbar-text">Payments</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/inventory"> <span class="navbar-text">Academy Store</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/manageracschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/paymenthistory"> <span class="navbar-text">Payments</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/sessions">
+                        <a >
                             <i class="fas fa-cogs"></i>
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/viewSessions"><i class="fas fa-eye"></i> <span class="navbar-text">View Sessions</span></a></li>
-                            <li><a href="/payments"><i class="fas fa-credit-card"></i> <span class="navbar-text">Payments</span></a></li>
-                            <li><a href="/coaches"><i class="fas fa-chalkboard-teacher"></i> <span class="navbar-text">Coaches</span></a></li>
+                            <li><a href="/viewSessions"> <span class="navbar-text">→ View Sessions</span></a></li>
+                            <li><a href="/payments"> <span class="navbar-text">→ Payments</span></a></li>
+                            <li><a href="/coaches"> <span class="navbar-text">→ Coaches</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/tournaments">
+                        <a>
                             <i class="fas fa-trophy"></i>
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/pages/scheduleMatch"><i class="fas fa-calendar-check"></i> <span class="navbar-text">Schedule Matches</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/updateTournamentAndMatchInfo"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Tournaments</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/ManagerTeam"><i class="fas fa-users-cog"></i> <span class="navbar-text">Manage Team Requests</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/scheduleMatch"><span class="navbar-text">→ Schedule Matches</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/Table_scheduleMatch"><span class="navbar-text">→ Manage Tournaments</span></a></li>
+                            <li><a href="/Gpa-frontend/ManagerTeam"> <span class="navbar-text">→ Manage Team Requests</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/events">
+                        <a >
                             <i class="fas fa-calendar"></i>
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href=<?php echo URLROOT; ?>/ManagerEvent><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
-                            <li><a href=<?php echo URLROOT; ?>/ManagerEvent/ManageEvent><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
+                            <li><a href="/GPA-frontEnd/pages/viewEvents"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
+                            <li><a href="/GPA-frontEnd/pages/manageRequests"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -144,45 +139,45 @@
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
-                        <a href="/academy">
+                        <a>
                             <i class="fas fa-graduation-cap"></i>
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/pages/academystore"><i class="fas fa-store"></i> <span class="navbar-text">Academy Store</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/academyschedule"><i class="fas fa-calendar-alt"></i> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/payfee"><i class="fas fa-money-bill-wave"></i> <span class="navbar-text">Pay Fees</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/academystore"> <span class="navbar-text">Academy Store</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/academyschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/pages/payfee"> <span class="navbar-text">Pay Fees</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/sessions">
+                        <a>
                             <i class="fas fa-cogs"></i>
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/pages/netBooking"><i class="fas fa-futbol"></i> <span class="navbar-text">Book a Net</span></a></li>
-                            <li><a href="/Gpa-frontend/coaches"><i class="fas fa-chalkboard-teacher"></i> <span class="navbar-text">Book a Coach</span></a></li>
-                            <li><a href="/Gpa-frontend/playerSessions"><i class="fas fa-eye"></i> <span class="navbar-text">View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
+                            <li><a href="/Gpa-frontend/coaches"> <span class="navbar-text">→ Book a Coach</span></a></li>
+                            <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/tournaments">
+                        <a>
                             <i class="fas fa-trophy"></i>
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
-                            <li><a href="/registerTeam"><i class="fas fa-users"></i> <span class="navbar-text">Register a Team</span></a></li>
-                            <li><a href="/viewPastTournaments"><i class="fas fa-history"></i> <span class="navbar-text">View Past Tournaments</span></a></li>
+                            <li><a href="/registerTeam"><span class="navbar-text">→ Register a Team</span></a></li>
+                            <li><a href="/viewPastTournaments"><span class="navbar-text">→ View Past Tournaments</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/events">
+                        <a>
                             <i class="fas fa-calendar"></i>
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/gonext1"><i class="fas fa-calendar-check"></i> <span class="navbar-text">Make a Booking</span></a></li>
-                            <li><a href=<?php echo URLROOT; ?>/EventController/v1_index><i class="fas fa-history"></i> <span class="navbar-text">Booking History</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/EventController/gonext1"><span class="navbar-text">→ Make a Booking</span></a></li>
+                            <li><a href=<?php echo URLROOT; ?>/EventController/v1_index><span class="navbar-text">→ Booking History</span></a></li>
                         </ul>
                     </li>
                 `;
@@ -194,34 +189,34 @@
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
-                        <a href="/sessions">
+                        <a>
                             <i class="fas fa-cogs"></i>
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/pages/netBooking"><i class="fas fa-futbol"></i> <span class="navbar-text">Book a Net</span></a></li>
-                            <li><a href="/Gpa-frontend/coaches"><i class="fas fa-chalkboard-teacher"></i> <span class="navbar-text">Book a Coach</span></a></li>
-                            <li><a href="/Gpa-frontend/playerSessions"><i class="fas fa-eye"></i> <span class="navbar-text">View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
+                            <li><a href="/Gpa-frontend/coaches"><span class="navbar-text">→ Book a Coach</span></a></li>
+                            <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/tournaments">
+                        <a >
                             <i class="fas fa-trophy"></i>
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
-                            <li><a href="/viewTournaments"><i class="fas fa-users"></i> <span class="navbar-text">Register a Team</span></a></li>
-                            <li><a href="/viewTournaments"><i class="fas fa-history"></i> <span class="navbar-text">View Past Tournaments</span></a></li>
+                            <li><a href="/Gpa-frontend/team"><span class="navbar-text">→ Register a Team</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/pastTournamentsAndMatches"><span class="navbar-text">→ View Past Tournaments</span></a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="/events">
+                        <a>
                             <i class="fas fa-calendar"></i>
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/gonext1"><i class="fas fa-calendar-check"></i> <span class="navbar-text">Make a Booking</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/v1_index"><i class="fas fa-history"></i> <span class="navbar-text">Booking History</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/EventController/gonext1"><span class="navbar-text">→ Make a Booking</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/EventController/v1_index"><span class="navbar-text">→ Booking History</span></a></li>
                         </ul>
                     </li>
                 `;
@@ -230,38 +225,28 @@
                     <a href="/Gpa-frontend/users"><i class="fas fa-user-plus"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-in-alt"></i></a>`;
                 navbarLinks.innerHTML = `
-                    <a href="/"><i class="fas fa-home"></i> Home</a>
-                    <a href="<?php echo URLROOT; ?>pages/aboutus"><i class="fas fa-info-circle"></i> About Us</a>
-                    <a href="<?php echo URLROOT; ?>pages/contactus"><i class="fas fa-phone"></i> Contact Us</a>
-                    <a href="<?php echo URLROOT; ?>pages/gallery"><i class="fas fa-images"></i> Gallery</a>`;
+                    <a href="/GPA-FrontEnd"><i class="fas fa-home"></i> Home</a>
+                    <a href="/GPA-FrontEnd/pages/aboutus"><i class="fas fa-info-circle"></i> About Us</a>
+                    <a href="/GPA-FrontEnd/pages/contactus"><i class="fas fa-phone"></i> Contact Us</a>
+                    <a href="/GPA-FrontEnd/pages/gallery"><i class="fas fa-images"></i> Gallery</a>`;
                 
                 sideNavbar.style.display = 'none';
 
             } else if (userRole === 'coach') {
                 navbarActions.innerHTML = `
-                    <a href="/"><i class="fas fa-th-large"></i></a>
+                    <a href="/Gpa-frontend/pages/coachdashboard"><i class="fas fa-th-large"></i></a>
 
                     <a href="<?php echo URLROOT; ?>pages/coachprofile"><i class="fas fa-user"></i></a>
                     <a href="<?php echo URLROOT; ?>pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>`;
 
                     navbarSecondaryLinks.innerHTML = `
+                    
+                    
                     <li>
-                        <a href="/dashboard">
-                            <i class="fas fa-tachometer-alt"></i>
-                            <span class="navbar-text">Dashboard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/manage-users">
+                        <a href="/Gpa-frontend/coachSessions">
                             <i class="fas fa-users-cog"></i>
-                            <span class="navbar-text">Session Requests</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/manage-users">
-                            <i class="fas fa-users-cog"></i>
-                            <span class="navbar-text">View Sessions</span>
+                            <span class="navbar-text">Manage Sessions</span>
                         </a>
                     </li>
                     <li>
@@ -272,7 +257,7 @@
                     </li>
                 `;
                 
-                sideNavbar.style.display = 'none';
+                /* sideNavbar.style.display = 'none'; */
     }
         }
     //Call the function to set the navbar when the document is ready

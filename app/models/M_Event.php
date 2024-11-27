@@ -17,8 +17,10 @@ class M_Event
     }
     public function addBooking($data,$playerId)
     {
+
         $this->db->query('INSERT INTO event (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment,userId)
                           VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price, :playerId)');
+
         
         $this->db->bind(':name', $data['name']);
         $this->db->bind(':event_type', $data['event_type']);
@@ -46,7 +48,7 @@ class M_Event
     public function getSessionEvent()
     {
         // SQL query to fetch the event associated with the session ID
-        $this->db->query('SELECT * FROM `event` ORDER BY date DESC');
+        $this->db->query('SELECT * FROM event ORDER BY date DESC');
         if($this->db->execute()){
             return $this->db->resultSet();
         }
@@ -58,6 +60,7 @@ class M_Event
     // Get all bookings
     public function getAllBookings($playerId)
     {
+
         // Prepare the query with a WHERE clause to filter by playerId
         $this->db->query('SELECT * FROM event WHERE userId = :playerId ORDER BY date DESC');
         
@@ -65,6 +68,7 @@ class M_Event
         $this->db->bind(':playerId', $playerId);
         
         // Execute the query
+
         if ($this->db->execute()) {
             // Return the result set
             return $this->db->resultSet();
@@ -76,14 +80,14 @@ class M_Event
     
 
     public function deleteEventById2($eventId) {
-        $query = "DELETE FROM `event` WHERE eventId = :eventId";
+        $query = "DELETE FROM event WHERE eventId = :eventId";
         $this->db->query($query);
         $this->db->bind(':eventId', $eventId);
         $this->db->execute();
     }
     public function checkAvailableSlot($date, $time_from, $time_to) {
         // First, check if there are any confirmed bookings for the entire day
-        $sqlCheckConfirmed = "SELECT * FROM `event` WHERE date = :date AND (status = 'confirmed' OR pay_status = 'confirmed')";
+        $sqlCheckConfirmed = "SELECT * FROM event WHERE date = :date AND (status = 'confirmed' OR pay_status = 'confirmed')";
     
         // Bind parameters to prevent SQL injection
         $this->db->query($sqlCheckConfirmed);
@@ -96,7 +100,7 @@ class M_Event
         }
     
         // Check for overlapping time slots
-        $sqlCheckOverlap = "SELECT * FROM `event` 
+        $sqlCheckOverlap = "SELECT * FROM event 
                             WHERE date = :date 
                             AND (time_from < :time_to AND time_to > :time_from) 
                             AND (status != 'declined')"; // Exclude declined status
@@ -118,7 +122,7 @@ class M_Event
     
     //for the calander
     public function getConfirmedSlots($date) {
-        $query = "SELECT * FROM `event` WHERE  date = :date AND status = 'confirmed'";
+        $query = "SELECT * FROM event WHERE  date = :date AND status = 'confirmed'";
         $this->db->query($query);
         
         $this->db->bind(':date', $date);
@@ -134,5 +138,3 @@ class M_Event
     }
     
     }
-
-

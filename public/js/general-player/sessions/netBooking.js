@@ -33,6 +33,32 @@ async function initializeNetBooking() {
     document.getElementById('payment-section').style.display = 'none';
     const continueButton = document.getElementById('continue-button');
     continueButton.disabled = true;
+
+    addBookedSlotsIndicators();
+}
+
+function addBookedSlotsIndicators() {
+    // This function will add visual indicators for already booked slots
+    const dayElements = calendarGrid.querySelectorAll('.calendar-day');
+    const venue = venueSelect.value;
+
+    dayElements.forEach(dayElement => {
+        const day = parseInt(dayElement.textContent);
+        if (day) {
+            const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+            const dateString = formatDate(date);
+            
+            // Find all sessions for this date and venue
+            const dateSessions = bookingData.filter(session => 
+                session.venue === venue && session.date === dateString
+            );
+
+            // If all time slots are booked, add a 'fully-booked' class
+            if (dateSessions.length === allTimeSlots.length) {
+                dayElement.classList.add('fully-booked');
+            }
+        }
+    });
 }
 
 // Update calendar state based on venue and date selection

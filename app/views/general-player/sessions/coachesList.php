@@ -23,7 +23,7 @@
         <img src="/GPA-FrontEnd/public/images/coachPageImg.png" alt="Background Image">
         <div class="header-text">
             <h2>COACHES</h2>
-            <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p>
+            <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
 
@@ -36,7 +36,7 @@
                     </div>
                     <div class="card-body">
                         <div class="image-section">
-                            <img src="GPA-FrontEnd/public/images/coaches/<?php echo htmlspecialchars($coach->image); ?>" alt="Coach Image">
+                            <img src="<?php echo htmlspecialchars($coach->image); ?>" alt="Coach Image">
                             <p class="section"><?php echo htmlspecialchars($coach->description); ?></p>
                         </div>
                         <div class="details-section">
@@ -53,8 +53,8 @@
                                 <p class="charging">Rs. <?php echo number_format($coach->chargePerHour, 2); ?></p>
                             </div>
                             <div class="button-container">
-                                <div class="button-data" data-text="Book Now" data-variant="secondary" data-link="/GPA-FrontEnd/privateCoaching"></div>
-                                <div class="button-data" data-text="Enquire Now" data-variant="secondary" ></div>
+                                <div class="button-data" data-text="Book Now" data-variant="primary" data-link="/GPA-FrontEnd/privateCoaching"></div>
+                                <!-- <div class="button-data" data-text="Enquire Now" data-variant="primary" ></div> -->
                             </div>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
         <?php endif; ?>
     </div>
 
-    <script src="/GPA-FrontEnd/public/js/components/buttons.js" defer></script>
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>" defer></script>
     <script>
         console.log('Script is running');
         document.addEventListener('DOMContentLoaded', function() {

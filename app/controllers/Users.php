@@ -8,6 +8,7 @@
             $this->userModel = $this->model('M_Users');
             $this->playerModel = $this->model('M_Player');
             $this->managerModel = $this->model('M_Manager');
+            $this->coachesModel = $this->model('M_Coaches');
             $this->db = new Database();
         }
 
@@ -264,6 +265,8 @@
         public function addCoach() {
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 // Sanitize input
+                var_dump($_POST);  // Debug POST data
+                var_dump($_FILES); // Debug uploaded files
                 $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
         
                 // Input data
@@ -276,69 +279,91 @@
                     'contactNumber' => trim($_POST['contactNumber']),
                     'email' => trim($_POST['email']),
                     'password' => trim($_POST['password']),
-                    'confirmPassword' => trim($_POST['confirmPassword']),
+                    'confirmPassword' => trim($_POST['password_confirm']),
                     'profileImage' => '',
+                    
                     'name_err' => '',
+                    'contactNumber_err' => '',
                     'email_err' => '',
                     'password_err' => '',
-                    'confirmPassword_err' => '',
-                    'contactNumber_err' => '',
+                    'confirmPassword_err' => ''
                 ];
         
                 // Validate Name
-                if (empty($data['name'])) $data['name_err'] = 'Please enter a name';
+                if (empty($data['name'])) {
+                    $data['name_err'] = 'Please enter name';
+                }
+        
+                if (empty($data['contactNumber'])) {
+                    $data['contactNumber_err'] = 'Please enter contact number';
+                }
         
                 // Validate Email
                 if (empty($data['email'])) {
                     $data['email_err'] = 'Please enter an email';
                 } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                    $data['email_err'] = 'Invalid email format';
-                } elseif ($this->coachesModel->findUserByEmail($data['email'])) {
-                    $data['email_err'] = 'Email is already registered';
+                    $data['email_err'] = 'Please enter a valid email format';
+                } else {
+                    if ($this->coachesModel->findUserByEmail($data['email'])) {
+                        $data['email_err'] = 'This email is already registered';
+                    }
                 }
         
                 // Validate Password
                 if (empty($data['password'])) {
-                    $data['password_err'] = 'Please enter a password';
-                } elseif (strlen($data['password']) < 6) {
+                    $data['password_err'] = 'Please enter password';
+                } elseif(strlen($data['password']) < 6) {
                     $data['password_err'] = 'Password must be at least 6 characters';
                 }
         
-                // Confirm Password
+                // Validate Confirm Password
                 if (empty($data['confirmPassword'])) {
-                    $data['confirmPassword_err'] = 'Please confirm the password';
-                } elseif ($data['password'] !== $data['confirmPassword']) {
+                    $data['confirmPassword_err'] = 'Please confirm password';
+                } elseif ($data['password'] != $data['confirmPassword']) {
                     $data['confirmPassword_err'] = 'Passwords do not match';
                 }
         
-                // File Upload Handling
+                // Handle image upload
                 if (!empty($_FILES['image']['name'])) {
-                    $targetDir = "uploads/";
-                    $fileName = basename($_FILES['image']['name']);
-                    $targetFilePath = $targetDir . $fileName;
-                    if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFilePath)) {
-                        $data['profileImage'] = $targetFilePath;
-                    } else {
-                        $data['image_err'] = 'Failed to upload the image';
+                    $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/public/uploads/coaches/';
+                    if (!file_exists($uploadDir)) {
+                        mkdir($uploadDir, 0777, true);
+                    }
+                    
+                    $fileName = uniqid() . '_' . $_FILES['image']['name'];
+                    $uploadPath = $uploadDir . $fileName;
+                    
+                    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
+                        $data['profileImage'] = 'uploads/coaches/' . $fileName;
                     }
                 }
         
-                // Ensure errors are empty
-                if (empty($data['name_err']) && empty($data['email_err']) && empty($data['password_err']) && empty($data['confirmPassword_err'])) {
+                // Make sure errors are empty
+                if (empty($data['name_err']) && empty($data['contactNumber_err']) && 
+                    empty($data['email_err']) && empty($data['password_err']) && 
+                    empty($data['confirmPassword_err'])) {
+        
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
         
-                    // Save coach
                     if ($this->coachesModel->addCoach($data)) {
-                        header('Location: /success'); // Redirect to success page
+                        $data['feedback'] = [
+                            'title' => 'Success',
+                            'message' => 'Coach added successfully.'
+                        ];
                     } else {
-                        die('Something went wrong');
+                        $data['feedback'] = [
+                            'title' => 'Error',
+                            'message' => 'Something went wrong. Please try again.'
+                        ];
                     }
+                    $this->view('manager/sessions/addCoaches', $data);
                 } else {
                     // Load view with errors
-                    $this->view('coach/addCoach', $data);
+                    $this->view('manager/sessions/addCoaches', $data);
                 }
             } else {
+                // Init data
                 $data = [
                     'name' => '',
                     'specialties' => '',
@@ -349,11 +374,19 @@
                     'email' => '',
                     'password' => '',
                     'confirmPassword' => '',
+                    'name_err' => '',
+                    'contactNumber_err' => '',
+                    'email_err' => '',
+                    'password_err' => '',
+                    'confirmPassword_err' => ''
                 ];
         
-                $this->view('coach/addCoach', $data);
+                // Load view
+                $this->view('manager/sessions/addCoaches', $data);
             }
         }
+        
+        
 
         public function login() {
             if($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -448,18 +481,17 @@
                     $redirectPage = 'pages/coachdashboard';
                     break;
                 case 'General-Player':
-                    $redirectPage = 'player/dashboard';
+                    $redirectPage = 'pages/generalplayerdashboard';
                     break;
                     case 'Academy-Player':
-                        $redirectPage = 'player/dashboard';
+                        $redirectPage = 'pages/academyplayerdashboard';
                         break;
                 default:
-                    $redirectPage = 'pages/home';
+                    $redirectPage = '';
                     break;
             }
 
             redirect($redirectPage);
-            redirect('pages/home');
         }    
         
         public function logout() {
