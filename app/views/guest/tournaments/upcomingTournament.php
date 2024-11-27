@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Upcoming Tournament Page</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/guest/tournaments/upcomingTournament.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/guest/tournaments/upcomingTournament.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 
@@ -15,7 +15,7 @@
 <div class="navbar">
 <?php include APPROOT . '/views/components/navbar.php'; ?>
 <script>
-        localStorage.setItem('userRole', 'general-player');
+        localStorage.setItem('userRole', 'guest');
  </script>
 </div>
 
@@ -39,7 +39,35 @@
                 <div class="table-cell head">Tournament name</div>
                 <div class="table-cell head">Category</div>
                 <div class="table-cell head">No of Teams</div>
-                <div class="table-cell head"></div> <!-- Empty cell for the Register button -->
+            </div>
+            <!-- Hardcoded upcoming tournaments -->
+            <div class="table-row">
+                <div class="table-cell period">Jan 2024</div>
+                <div class="table-cell name">Winter Championship</div>
+                <div class="table-cell category">Open</div>
+                <div class="table-cell teams">12</div>
+                <!-- <div class="table-cell"><button class="register-button">Register a Team</button></div> -->
+            </div>
+            <div class="table-row">
+                <div class="table-cell period">Feb 2024</div>
+                <div class="table-cell name">Spring Smash</div>
+                <div class="table-cell category">Under-19</div>
+                <div class="table-cell teams">8</div>
+                <!-- <div class="table-cell"><button class="register-button">Register a Team</button></div> -->
+            </div>
+            <div class="table-row">
+                <div class="table-cell period">Mar 2024</div>
+                <div class="table-cell name">March Mayhem</div>
+                <div class="table-cell category">College</div>
+                <div class="table-cell teams">16</div>
+                <!-- <div class="table-cell"><button class="register-button">Register a Team</button></div> -->
+            </div>
+            <div class="table-row">
+                <div class="table-cell period">Apr 2024</div>
+                <div class="table-cell name">Summer Open</div>
+                <div class="table-cell category">Open</div>
+                <div class="table-cell teams">10</div>
+                <!-- <div class="table-cell"><button class="register-button">Register a Team</button></div> -->
             </div>
         </div>
         <div class="tournament-table" id="completed-section" style="display:none;">
@@ -48,6 +76,25 @@
                 <div class="table-cell head">Tournament name</div>
                 <div class="table-cell head">Category</div>
                 <div class="table-cell head">No of Teams</div>
+            </div>
+            <!-- Hardcoded completed tournaments -->
+            <div class="table-row">
+                <div class="table-cell period">Nov 2023</div>
+                <div class="table-cell name">Autumn League</div>
+                <div class="table-cell category">Under-19</div>
+                <div class="table-cell teams">8</div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell period">Oct 2023</div>
+                <div class="table-cell name">October Fest</div>
+                <div class="table-cell category">College</div>
+                <div class="table-cell teams">12</div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell period">Sep 2023</div>
+                <div class="table-cell name">Monsoon Cup</div>
+                <div class="table-cell category">Open</div>
+                <div class="table-cell teams">10</div>
             </div>
         </div>
     </div>
@@ -59,48 +106,17 @@
             const upcomingButton = document.getElementById('upcoming-button');
             const completedButton = document.getElementById('completed-button');
 
-            // Function to fetch data from the JSON file
-            function fetchTournamentData() {
-                fetch('upcominTournament.json') // Adjust this path if needed
-                    .then(response => response.json())
-                    .then(data => {
-                        updateTable('upcoming', data.upcoming, upcomingSection);
-                        updateTable('completed', data.completed, completedSection);
-                    })
-                    .catch(error => console.error('Error fetching data:', error));
-            }
+            // Commented out fetching part
+            // function fetchTournamentData() {
+            //     fetch('upcominTournament.json') 
+            //         .then(response => response.json())
+            //         .then(data => {
+            //             updateTable('upcoming', data.upcoming, upcomingSection);
+            //             updateTable('completed', data.completed, completedSection);
+            //         })
+            //         .catch(error => console.error('Error fetching data:', error));
+            // }
 
-            // Function to update the table
-            function updateTable(type, tournaments, section) {
-                // Clear existing rows (but keep the header)
-                section.innerHTML = `
-                    <div class="table-row">
-                        <div class="table-cell head">Team Id</div>
-                        <div class="table-cell head">Period</div>
-                        <div class="table-cell head">Tournament name</div>
-                        <div class="table-cell head">Category</div>
-                        <div class="table-cell head">No of Teams</div>
-                        ${type === 'upcoming' ? '<div class="table-cell head"></div>' : ''} <!-- Empty cell for the Register button only in upcoming -->
-                    </div>
-                `;
-
-                // Add rows dynamically from the data
-                tournaments.forEach(tournament => {
-                    const row = `
-                        <div class="table-row">
-                         <div class="table-cell period">${tournament.id}</div>
-                            <div class="table-cell period">${tournament.period}</div>
-                            <div class="table-cell name">${tournament.name}</div>
-                            <div class="table-cell category">${tournament.category}</div>
-                            <div class="table-cell teams">${tournament.teams}</div>
-                            ${type === 'upcoming' ? '<div class="table-cell"><button class="register-button">Register a Team</button></div>' : ''}
-                        </div>
-                    `;
-                    section.innerHTML += row;
-                });
-            }
-
-            // Event listeners for the tabs
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
@@ -114,9 +130,6 @@
                 completedButton.classList.add('active');
                 upcomingButton.classList.remove('active');
             });
-
-            // Fetch data on load
-            fetchTournamentData();
         });
     </script>
 
