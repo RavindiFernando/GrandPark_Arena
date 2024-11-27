@@ -133,27 +133,28 @@ function filterByDate() {
             </div>
 -->
             
-            <?php if (!empty($data['bookings'])): ?>    
+
+
+<?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
-        <div class="table-row2">
-            <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
-            <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-            <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
-            <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
-            <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
-            <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
-            <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-            <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
-            <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
+        <?php if ($booking->status !== 'paid'): // Filter rows where status is not 'paid' ?>
+            <div class="table-row2">
+                <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+                <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
+                <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+                <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
+                <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
+                <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
 
-            <div class="button-container">
-                <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
-
-
+                <div class="button-container">
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                    <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+                </div>
             </div>
-            
-        </div>
+        <?php endif; ?>
     <?php endforeach; ?>
 <?php else: ?>
     <p class="no-bookings-message">No bookings found.</p>
@@ -163,7 +164,7 @@ function filterByDate() {
  
 
    
-        </div>
+       <!--</div>-->
         
 
         <div class="tournament-table" id="completed-section" style="display:none;">

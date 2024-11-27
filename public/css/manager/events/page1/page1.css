@@ -21,7 +21,9 @@ body {
     padding: 1px;  /* Remove padding to bring the buttons closer */
     margin-top: 8px; /* Set margin-top to 0 to bring the buttons closer to the table */
     margin-bottom: 10px; /* Optional: Add a small margin below the buttons for spacing from the table */
-    margin-left: -43%;
+    margin-left: 0%;
+   
+    
 }
 
 .tab {
@@ -40,15 +42,7 @@ body {
 }
 
 
-.booking-table {
-    max-width: 1200px;
-    margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
-    background-color: #f0fff0;
-    padding: 20px;
-    border-radius: 10px;
-    color: black;
-    height: 70vh;
-}
+
 
 .table-header {
     display: flex;
