@@ -8,10 +8,10 @@ class M_Team {
     }
 
     // Add a new team to the database
-    public function addTeam($data) {
+    public function addTeam($data,$playerId) {
         $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status,ManagerEmail) 
                           VALUES (:userId, :tournamentId, :captainName, :managerName, :category, :teamName, :contactNo, :noOfPlayers, :status, :Manager_Email)');
-        $this->db->bind(':userId', $data['userId']); // Nullable
+        $this->db->bind(':userId', $playerId); // Nullable
         $this->db->bind(':tournamentId', $data['tournamentId']);
         $this->db->bind(':captainName', $data['captainName']);
         $this->db->bind(':managerName', $data['managerName']);

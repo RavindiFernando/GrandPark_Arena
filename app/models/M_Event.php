@@ -15,10 +15,12 @@ class M_Event
         $this->db = new Database(); // Initialize Database connection
         
     }
-    public function addBooking($data)
+    public function addBooking($data,$playerId)
     {
-        $this->db->query('INSERT INTO event (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment)
-                          VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price)');
+
+        $this->db->query('INSERT INTO event (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment,userId)
+                          VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price, :playerId)');
+
         
         $this->db->bind(':name', $data['name']);
         $this->db->bind(':event_type', $data['event_type']);
@@ -27,8 +29,8 @@ class M_Event
         $this->db->bind(':time_to', $data['time_to']);
         $this->db->bind(':contact', $data['contact']);
         $this->db->bind(':email', $data['email']);
-
         $this->db->bind(':pay_status', $data['pay_status']);
+        $this->db->bind(':playerId', $playerId);
         $this->db->bind(':status', $data['status']);
         $this->db->bind(':price', $data['price']);
     
@@ -56,16 +58,26 @@ class M_Event
     }
 
     // Get all bookings
-    public function getAllBookings()
+    public function getAllBookings($playerId)
     {
-        $this->db->query('SELECT * FROM event ORDER BY date DESC');
+
+        // Prepare the query with a WHERE clause to filter by playerId
+        $this->db->query('SELECT * FROM event WHERE userId = :playerId ORDER BY date DESC');
+        
+        // Bind the playerId to prevent SQL injection
+        $this->db->bind(':playerId', $playerId);
+        
+        // Execute the query
+
         if ($this->db->execute()) {
+            // Return the result set
             return $this->db->resultSet();
         } else {
+            // Handle errors gracefully
             die("Database query failed: " . $this->db->error());
         }
-    
     }
+    
 
     public function deleteEventById2($eventId) {
         $query = "DELETE FROM event WHERE eventId = :eventId";
