@@ -1,3 +1,12 @@
+.navbar {
+    width: 100%;
+    margin-bottom: 20px;
+    position: fixed;
+    top: 0;
+    background-color: #000; /* Ensure the navbar has a background color */
+    z-index: 1000; /* Ensure the navbar is above other content */
+}
+
 /* Booking Form Container */
 .booking-form-container {
     display: flex;
