@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page2/style.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page2/style.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time();?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/calendar.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page2/booking.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/calendar.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page2/booking.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css?v=<?php echo time();?>">
     <title>Booking Event Form</title>
 </head>
 <body>
@@ -287,7 +287,7 @@ renderCalendar();
     
 
     <script src="/GPA-FrontEnd/public/js/general-player/events/page2/page2.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
+    <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
    
     <script src="/GPA-FrontEnd/public/js/general-player/events/page2/booking.js"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>

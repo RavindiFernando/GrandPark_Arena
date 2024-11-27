@@ -180,61 +180,63 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     
         function showPopup1(event, eventId) {
-            console.log("eventId is:", eventId);
-        
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex";
-        
+            
             const row = event.target.closest('.table-row2');
-        
+            
             if (row) {
-                const date = row.querySelector('.head1.date').textContent;
-                const venue = row.querySelector('.venue').textContent;
-                const price = row.querySelector('.pay').textContent;
-                const type1 = row.querySelector('.type').textContent;
-                const time1 = row.querySelector('.time').textContent;
-                const status1 = row.querySelector('.status').textContent;
-                const paymentStatus = row.querySelector('.payment').textContent.trim();
-        
-                const popupContainer = popup.querySelector('.popup-container');
-                popupContainer.querySelector('.location').textContent = venue;
-                popupContainer.querySelector('.price').textContent = price;
-                popupContainer.querySelector('.typing').textContent = type1;
-                popupContainer.querySelector('.dating').textContent = date;
-                popupContainer.querySelector('.timing').textContent = time1;
-                popupContainer.querySelector('.staying').textContent = status1;
+                // ... existing popup content code ...
         
                 const cancelButton = document.getElementById("clicking2");
-                cancelButton.replaceWith(cancelButton.cloneNode(true)); // Clear existing event listeners
-                const newCancelButton = document.getElementById("clicking2");
-        
-                // Add a click event listener to delete the row
-                newCancelButton.addEventListener("click", function () {
-                    // Remove the row from the DOM
-                    row.remove();
-        
-                    // Hide the popup
-                    popup.style.display = "none";
-        
-                    // Optional: Make an AJAX call to delete the event from the database
+                cancelButton.onclick = function() {
                     deleteBookingFromDatabase(eventId);
-                });
-            } else {
-                console.error("Row not found.");
+                    popup.style.display = "none";
+                };
             }
         }
         
+        function deleteBookingFromDatabase(eventId) {
+            console.log("Deleting event:", eventId); // Debug log
+            
+            fetch('http://localhost/GPA-FrontEnd/EventController/deleteEvent2', {
+                method: "POST",
+                headers: { 
+                    "Content-Type": "application/json",
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                body: JSON.stringify({ eventId: eventId })
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    location.reload(); // Refresh page after successful deletion
+                } else {
+                    throw new Error(data.message || 'Delete failed');
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+        
+        
         // Function to send AJAX request to the server to delete booking
         function deleteBookingFromDatabase(eventId) {
+            // Convert eventId to string and remove any 'E' prefix if present
+            const cleanEventId = String(eventId).replace('E', '');
+            
             fetch('http://localhost/GPA-FrontEnd/EventController/deleteEvent2', {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ eventId: eventId })
+                body: JSON.stringify({ eventId: cleanEventId })
             })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
                     console.log("Booking deleted successfully.");
+                    window.location.reload(); // Refresh page after successful deletion
                 } else {
                     console.error("Failed to delete booking.");
                 }

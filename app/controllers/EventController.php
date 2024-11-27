@@ -247,34 +247,27 @@ public function bookEvent()
     }
     
     public function deleteEvent2() {
-        // Check if the request method is POST
+        header('Content-Type: application/json');
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Parse the JSON body
             $data = json_decode(file_get_contents("php://input"));
-    
-            // Validate eventId
-            if (isset($data->eventId) && is_numeric($data->eventId)) {
-                $eventId = $data->eventId;
-    
-                // Call the model to delete the event
-                $result = $this->eventModel->deleteEventById2($eventId);
-    
+            
+            if (isset($data->eventId)) {
+                $result = $this->eventModel->deleteEventById2($data->eventId);
+                
                 if ($result) {
                     echo json_encode(['success' => true]);
-                    return;
                 } else {
-                    echo json_encode(['success' => false, 'message' => 'Failed to delete the event from the database.']);
-                    return;
+                    echo json_encode(['success' => false, 'message' => 'Database delete failed']);
                 }
             } else {
-                echo json_encode(['success' => false, 'message' => 'Invalid event ID.']);
-                return;
+                echo json_encode(['success' => false, 'message' => 'Event ID missing']);
             }
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
-            return;
+            exit;
         }
     }
+    
+    
     
     //for calander
     public function getBookedSlots() {

@@ -80,11 +80,17 @@ class M_Event
     
 
     public function deleteEventById2($eventId) {
-        $query = "DELETE FROM event WHERE eventId = :eventId";
-        $this->db->query($query);
-        $this->db->bind(':eventId', $eventId);
-        $this->db->execute();
+        try {
+            $query = "DELETE FROM `event` WHERE eventId = :eventId";
+            $this->db->query($query);
+            $this->db->bind(':eventId', $eventId);
+            return $this->db->execute();
+        } catch (Exception $e) {
+            error_log("Delete error: " . $e->getMessage());
+            return false;
+        }
     }
+    
     public function checkAvailableSlot($date, $time_from, $time_to) {
         // First, check if there are any confirmed bookings for the entire day
         $sqlCheckConfirmed = "SELECT * FROM event WHERE date = :date AND (status = 'confirmed' OR pay_status = 'confirmed')";
