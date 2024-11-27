@@ -18,7 +18,7 @@
 <body>
 <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player');
+        localStorage.setItem('userRole', 'guest');
     </script>
     <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
@@ -125,7 +125,7 @@
             <h2>Register Teams for upcoming tournaments</h2>
             <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
             <div class="button-container">
-                <div class="button-data" data-text="Register as a team" data-variant="secondary"></div>
+                <div class="button-data" data-text="View More" data-variant="secondary"></div>
             </div>
         </div>
     </div>

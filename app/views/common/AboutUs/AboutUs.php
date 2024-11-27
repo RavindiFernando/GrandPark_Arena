@@ -166,9 +166,9 @@
     </div>
 
     <!-- Call to Action -->
-    <div class="call-to-action">
+    <!-- <div class="call-to-action">
         <a href="/GPA-FrontEnd/contact">Join the Action Now</a>
-    </div>
+    </div> -->
 </div>
 </body>
 </html>

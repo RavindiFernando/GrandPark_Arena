@@ -20,7 +20,7 @@
         localStorage.setItem('userRole', 'general-player'); 
     </script>
 
-    <div id="banner-section"></div>
+    <!-- <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
         const sessionBannerItems = [
@@ -31,7 +31,7 @@
 
         const bannerElement = createBanner(sessionBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
-    </script>
+    </script> -->
     
     <div class="venue-select-container">
         <select id="venue-select">
@@ -78,16 +78,19 @@
             <div class="error-message" id="amount-error">
                 A minimum payment of 40% is required to confirm your booking*
             </div>
-            <div class="button-container">
-                <button id="pay-now-button">Pay Now</button>
-            </div>
+            
+            <a href="/GPA-FrontEnd/pages/netBookingConfirmation">
+                <div class="button-container">
+                    <button id="pay-now-button">Pay Now</button>
+                </div>
+            </a>
         </div>
     </div>
 
-    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/calendar.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
-    <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js"></script> <!-- Net Booking specific logic -->
+    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> <!-- Net Booking specific logic -->
 </body>
 
 </html>

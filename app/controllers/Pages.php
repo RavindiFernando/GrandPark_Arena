@@ -25,8 +25,7 @@
             require_once APPROOT . '/views/general-player/sessions/netBooking.php';
         }
 
-        
-
+  
     // In PagesController.php or a relevant controller
     public function academystore()
     {
@@ -54,6 +53,8 @@
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/orderhistory.php';
 
     }
+
+    
     public function viewcart()
     {
         // Load the academystore.php file as a view
@@ -74,6 +75,7 @@
 
     }
 
+    
     
 
     public function academyprofile()
@@ -129,13 +131,6 @@
 
     }
 
-    public function managerdashboard()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
-
-    }
-
     public function manageracschedule()
     {
         // Load the academystore.php file as a view
@@ -148,15 +143,24 @@
             require_once APPROOT . '/views/general-player/sessions/netBookingConfirmation.php';
         }
 
+        public function netpaymentcheckout() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/sessions/netpaymentcheckout.php';
+        }
+
         public function sessionsMain() {
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/sessionsMain.php';
         }
 
-
-        public function pastTouranamentsAndMatches() {
+        public function updateAvailability() {
             // Load the view
-            require_once APPROOT . '/views/guest/tournaments/pastTouranamentsAndMatches.php';
+            require_once APPROOT . '/views/coach/sessions/updateAvailability.php';
+        }
+
+        public function pastTournamentsAndMatches() {
+            // Load the view
+            require_once APPROOT . '/views/guest/tournaments/pastTournamentsAndMatches.php';
         }
 
         /*
@@ -170,9 +174,9 @@
             require_once APPROOT . '/views/guest/tournaments/upcomingTournament.php';
         }
 
-        public function generalpastTouranamentsAndMatches() {
+        public function generalpastTournamentsAndMatches() {
             // Load the view
-            require_once APPROOT . '/views/general-player/tournaments/pastTouranamentsAndMatches.php';
+            require_once APPROOT . '/views/general-player/tournaments/pastTournamentsAndMatches.php';
         }
 
         public function generalteamRegistration() {
@@ -216,6 +220,13 @@
             require_once APPROOT . '/views/manager/tournaments/teamApproval.php';
         }   */     
 
+
+        public function managerdashboard()
+        {
+            // Load the academystore.php file as a view
+            require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
+    
+        }    
     public function admindashboard()
     {
         // Load the academystore.php file as a view
@@ -296,6 +307,11 @@
     public function managerSessions() {
         // Load the view
         require_once APPROOT . '/views/manager/sessions/manager-sessions.php';
+    }
+
+    public function approveAcademyPlayers() {
+        // Load the view
+        require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
     }
 
 

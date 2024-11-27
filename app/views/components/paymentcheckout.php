@@ -36,8 +36,9 @@
       <div class="total">
         <span>Total: $300</span>
       </div>
-
+      <a href="<?php echo URLROOT; ?>/pages/viewcart">
       <button type="submit" class="btn-pay">Pay »</button>
+      </a>
     </form>
   </div>
 </body>
