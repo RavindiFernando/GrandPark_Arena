@@ -77,6 +77,8 @@ class M_Event
             die("Database query failed: " . $this->db->error());
         }
     }
+
+    
     
 
     public function deleteEventById2($eventId) {
@@ -142,5 +144,10 @@ class M_Event
                 // If no confirmed bookings for the entire day, and no overlap in the requested time slot, allow booking
                 return true;
     }
+
+
+    
     
     }
+
+    
