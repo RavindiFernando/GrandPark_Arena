@@ -18,7 +18,7 @@
         localStorage.setItem('userRole', 'manager');
     </script>
 </div>
-
+<br/><br/><br/><br/>
     <div class="tournament-container">
         <div class="tab-header">
             <button class="tab-button active" id="upcoming-button">Upcoming Tournaments</button>
