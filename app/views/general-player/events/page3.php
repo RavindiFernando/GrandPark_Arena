@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scheduled Sessions</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3-copy/page3-copy.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/popup2.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/style.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/page3.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/popup2.css?v=<?php echo time();?>">
 </head>
 <body>
     <style>
@@ -148,7 +148,8 @@ function filterByDate() {
 
             <div class="button-container">
                 <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                <button class="cancel-button" id="openPopup" onclick="showPopup1(event,<?php echo htmlspecialchars($booking->eventId); ?>)" data-id="<?php echo htmlspecialchars($booking->eventId) ?> ">Cancel</button>
+                <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+
             </div>
             
         </div>
@@ -359,8 +360,8 @@ function filterByDate() {
 
 
 
-    <script src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-    <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time();?>"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js?v=<?php echo time();?>"></script>
+    <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
 </html>
