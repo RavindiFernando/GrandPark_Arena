@@ -99,6 +99,8 @@
     border-radius: 20px;
     cursor: pointer;
     font-size: 16px;
+    display: inline-block; /* Ensure it behaves like a button */
+    text-decoration: none;
 }
 
 .update-button:hover {
