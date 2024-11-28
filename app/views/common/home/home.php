@@ -53,7 +53,20 @@
             <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
             <p>Hire our top professional coaches for private coaching sessions.</p>
             <div class="button-container">
-                <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
+                <a href="/Gpa-frontend/users" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    background-color: #6c757d; /* Gray background */
+                    border-radius: 15px; /* Rounded corners */
+                    text-align: center;
+                    cursor: pointer;
+                    font-family: Arial, sans-serif; /* Matches the text style */
+                    transition: background-color 0.3s ease;">
+                    Book Now
+                </a>
             </div>
         </div>
     </div>
@@ -67,7 +80,20 @@
             <p>Need a place to practice? Our full-length cricket lanes provide everything you need to sharpen your game.</p>
             <p>Book an hour today and you'll be on your way to improve!</p>
             <div class="button-container">
-                <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
+                <a href="/Gpa-frontend/users" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    background-color: #6c757d; /* Gray background */
+                    border-radius: 15px; /* Rounded corners */
+                    text-align: center;
+                    cursor: pointer;
+                    font-family: Arial, sans-serif; /* Matches the text style */
+                    transition: background-color 0.3s ease;">
+                    Book Now
+                </a>
             </div>
         </div>
     </div>
@@ -96,7 +122,20 @@
             <h2>GPA Cricket Academy</h2>
             <p>Start your journey to excellence today!</p>
             <div class="button-container">
-                <div class="button-data" data-text="Join Now" data-variant="secondary"></div>
+                <a href="/Gpa-frontend/users" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    background-color: #6c757d; /* Gray background */
+                    border-radius: 15px; /* Rounded corners */
+                    text-align: center;
+                    cursor: pointer;
+                    font-family: Arial, sans-serif; /* Matches the text style */
+                    transition: background-color 0.3s ease;">
+                    Join Now
+                </a>
             </div>
         </div>
     </div>
@@ -111,7 +150,20 @@
             <p>Be our academy member to access all our products</p>
             <a href="<?php echo URLROOT; ?>/pages/academystore">   
             <div class="button-container">
-                <div class="button-data" data-text="View Store" data-variant="secondary"></div>
+                <a href="/Gpa-frontend/users" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    background-color: #6c757d; /* Gray background */
+                    border-radius: 15px; /* Rounded corners */
+                    text-align: center;
+                    cursor: pointer;
+                    font-family: Arial, sans-serif; /* Matches the text style */
+                    transition: background-color 0.3s ease;">
+                    View Store
+                </a>
             </div>
             </a>
         </div>
@@ -125,8 +177,22 @@
             <h2>Register Teams for upcoming tournaments</h2>
             <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
             <div class="button-container">
-                <div class="button-data" data-text="View More" data-variant="secondary"></div>
+                <a href="/GPA-FrontEnd/pages/upcomingTournament" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    background-color: #6c757d; /* Gray background */
+                    border-radius: 15px; /* Rounded corners */
+                    text-align: center;
+                    cursor: pointer;
+                    font-family: Arial, sans-serif; /* Matches the text style */
+                    transition: background-color 0.3s ease;">
+                    View More
+                </a>
             </div>
+
         </div>
     </div>
     <div class="promo-container promo-container-black">
@@ -137,7 +203,20 @@
             <h2>Past tournaments & Matches</h2>
             <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
             <div class="button-container">
-                <div class="button-data" data-text="View More" data-variant="secondary"></div>
+                <a href="/GPA-FrontEnd/pages/pastTournamentsAndMatchesGuest" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    background-color: #6c757d; /* Gray background */
+                    border-radius: 15px; /* Rounded corners */
+                    text-align: center;
+                    cursor: pointer;
+                    font-family: Arial, sans-serif; /* Matches the text style */
+                    transition: background-color 0.3s ease;">
+                    View More
+                </a>
             </div>
         </div>
     </div>
@@ -150,7 +229,20 @@
             <h2>Book our spacious outdoor venue </h2>
             <p>for thrilling softball matches, vibrant parties, or special celebrations.</p>
             <div class="button-container">
-                <div class="button-data" data-text="Book Now" data-variant="secondary"></div>
+                <a href="/Gpa-frontend/users" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    background-color: #6c757d; /* Gray background */
+                    border-radius: 15px; /* Rounded corners */
+                    text-align: center;
+                    cursor: pointer;
+                    font-family: Arial, sans-serif; /* Matches the text style */
+                    transition: background-color 0.3s ease;">
+                    Book Now
+                </a>
             </div>
         </div>
     </div>
