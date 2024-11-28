@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -128,12 +132,12 @@
 </head>
 
 <body>
-    <div class="navbar">
-        <?php include APPROOT . '/views/components/navbar.php'; ?>
-        <script>
-            localStorage.setItem('userRole', 'manager');
-        </script>
-    </div>
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<!--     <script>
+        localStorage.setItem('userRole', 'manager');
+    </script> -->
+</div>
 
     <br/><br/><br/>
     <div class="tournament-container">
