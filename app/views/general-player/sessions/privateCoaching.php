@@ -37,7 +37,13 @@
         const bannerElement = createBanner(sessionBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
     </script> -->
-    
+    <header class="header-background">
+        <img src="/GPA-FrontEnd/public/images/privateCoaching1.jpg" alt="Background Image">
+        <div class="header-text">
+            <h2>PRIVATE COACHING</h2>
+            <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
+        </div>
+    </header>
     <div class="sub-navbar">
         <h1>Private Coaching</h1>
         <div class="selects-container">
@@ -62,6 +68,12 @@
                     <?php endforeach; ?>
                 </select>
             </div>
+            <!-- <div class="coach-card">
+                <img src="/GPA-FrontEnd/public/images/coach3.webp" alt="Coach 3">
+                <h4>Alice Johnson</h4>
+                <p>Specialty: Fielding, Batting</p>
+                <p>Charge: 2700/hr</p>
+            </div> -->
         </div>
     </div>
 

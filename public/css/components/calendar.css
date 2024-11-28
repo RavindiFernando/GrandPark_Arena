@@ -9,7 +9,7 @@ body {
 }
 
 .calendar-container {
-    background-color: rgb(251, 251, 251);
+    background-color: #cac8c8;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     width: 400px;
     border: 2px solid #bb1010;
@@ -21,10 +21,10 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: rgb(160, 160, 160);
+    background-color: rgb(84, 83, 83);
     color: rgb(0, 0, 0);
     padding: 10px;
-    font-weight: bolder;
+    font-weight: 700px;
 }
 
 .calendar-header button {
@@ -81,11 +81,11 @@ body {
 }
 
 .calendar-day:hover {
-    background-color: #d6d4d4;
+    background-color: #d4d4d4;
 }
 
 .calendar-day.disabled {
-    color: #ccc;
+    color: rgb(161, 161, 161);;
     cursor: not-allowed;
 }
 
@@ -95,8 +95,8 @@ body {
 }
 
 .calendar-day.past-date {
-    color: #cccccc;
-    background-color: #f0f0f0;
+    color: #dadada;
+    background-color: #b7b7b7;
     cursor: not-allowed;
     pointer-events: none; /* Prevent clicks on past dates */
 }
