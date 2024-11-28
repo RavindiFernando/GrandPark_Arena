@@ -11,20 +11,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <title>GPA-Registation</title>
-
     <link href="/GPA-FrontEnd/public/css/components/playerregistration.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
-<div class="navbar">
-<?php include APPROOT . '/views/components/navbar.php'; ?>
-<!-- <script>
-        localStorage.setItem('userRole', 'coach');
- </script> -->
-</div> 
     <div class="lg-container">
         <div class="left-c">
             <div class="header">GrandParkArena</div>
@@ -135,35 +127,35 @@
                         <i class="fas fa-user-friends"></i>
                     </div>
                     <div class="input-icon">
-    <input class="input-i" type="text" name="medicalIssues" placeholder="Medical Issue (if any)">
-    <i class="fas fa-notes-medical"></i>
-</div>
+                    <input class="input-i" type="text" name="medicalIssues" placeholder="Medical Issue (if any)">
+                    <i class="fas fa-notes-medical"></i>
+                </div>
 
-                    <div class="input-icon">
-                    <select class="input-i" name="ageCategory" required>
-    <option value="" disabled selected>Select Age Category</option>
-    <option value="Under 10">Under 10</option>
-    <option value="Under 13">Under 13</option>
-    <option value="Under 15">Under 15</option>
-    <option value="Under 18">Under 18</option>
-</select>
+                                    <div class="input-icon">
+                                    <select class="input-i" name="ageCategory" required>
+                    <option value="" disabled selected>Select Age Category</option>
+                    <option value="Under 10">Under 10</option>
+                    <option value="Under 13">Under 13</option>
+                    <option value="Under 15">Under 15</option>
+                    <option value="Under 18">Under 18</option>
+                </select>
 
                         <i class="fas fa-child"></i>
                     </div>
 
                     <div class="input-icon">
-    <input class="input-i" type="password" name="password" required placeholder="Enter password">
-    <i class="fas fa-lock"></i>
-    <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password_err'] : ''; ?> </span>
-</div>
-<div class="input-icon">
-    <input class="input-i" type="password" name="confirmPassword" required placeholder="Confirm password">
-    <i class="fas fa-lock"></i>
-</div>
-<span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword_err'] : ''; ?> </span>
-<div class="form-register">
-    <center><input class="button" type="submit" value="Register"></center>
-</div>
+                    <input class="input-i" type="password" name="password" required placeholder="Enter password">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password_err'] : ''; ?> </span>
+                <div class="input-icon">
+                    <input class="input-i" type="password" name="confirmPassword" required placeholder="Confirm password">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword_err'] : ''; ?> </span>
+                <div class="form-register">
+                    <center><input class="button" type="submit" value="Register"></center>
+                </div>
 
 
                     <span class="sg-b" style="color: white;">Already have an account? <a href="" id="lga">LogIn</a></span>
