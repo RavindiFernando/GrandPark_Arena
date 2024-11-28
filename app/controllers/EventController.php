@@ -36,6 +36,8 @@ class EventController extends Controller
         $this->view('general-player/events/page5',);
     }
 
+
+
   
     public function handleCancel() {
         header('Content-Type: application/json'); // Ensure JSON response

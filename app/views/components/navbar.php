@@ -90,7 +90,7 @@
                         </a>
                         <ul>
                             <li><a href="/GPA-frontEnd/ManagerEvent"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
-                            <li><a href="/GPA-frontEnd/pages/manageRequests"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
                         </ul>
                     </li>
                     <li>

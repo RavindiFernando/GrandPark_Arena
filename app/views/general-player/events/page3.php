@@ -31,9 +31,30 @@
     color:black;
    
 }
+.head01{
+    margin-left: -4%;;
+}
+.head03{
+    margin-left: -4%;;
+}
 
+.head05{
+    margin-right: -3%;;
+}
+.head09{
+    margin-right: -5%;
+}
 
+.head10{
+    margin-right: -3%;
+}
 
+.head06{
+    margin-right: -6%;
+}
+.head08{
+    margin-right: -6%;
+}
 
     </style>
 
@@ -138,7 +159,7 @@ function filterByDate() {
 
 <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status !== 'paid'): // Filter rows where status is not 'paid' ?>
+        <?php if ($booking->pay_status !== 'paid'): // Filter rows where status is not 'paid' ?>
             <div class="table-row2">
                 <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
                 <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
@@ -171,17 +192,17 @@ function filterByDate() {
         <div class="tournament-table" id="completed-section" style="display:none;">
             <!-- Completed section content -->
              
-            <div class="table-row3">
+            <div class="table-row1">
                 <div class="table-cell head01">Name</div>
-                <div class="table-cell head">Date</div>
-                <div class="table-cell head">Time</div>
-                <div class="table-cell head">Email</div>
-                <div class="table-cell head">Type</div>
-                <div class="table-cell head">contact no</div>
-                <div class="table-cell head">Status</div>
-                <div class="table-cell head">Pay status</div>
-                <div class="table-cell head">Payment</div>
-                <!--<div class="table-cell head">Action</div>-->
+                <div class="table-cell head02">Date</div>
+                <div class="table-cell head03">Time</div>
+                <div class="table-cell head04">Email</div>
+                <div class="table-cell head05">Type</div>
+                <div class="table-cell head06">contact no</div>
+                <div class="table-cell head07">Status</div>
+                <div class="table-cell head08">Pay status</div>
+                <div class="table-cell head09">Payment</div>
+                <div class="table-cell head10">Action</div>
             </div>
            
             <?php if (!empty($data['bookings'])): ?>    
@@ -191,7 +212,7 @@ function filterByDate() {
         <?php foreach ($data['bookings'] as $booking): ?>
             <?php if ($booking->pay_status === 'paid'): ?>
                 <?php $hasPaidBooking = true; // Set the flag when a 'paid' booking is found ?>
-                <div class="table-row4">
+                <div class="table-row2">
                     <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                     <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
@@ -199,8 +220,12 @@ function filterByDate() {
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                     <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
                     <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-                    <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->payment); ?></div>
+                    <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
                     <div class="table-cell head2 pay"><?php echo  htmlspecialchars($booking->payment); ?></div>
+                    <div class="button-container">
+                    
+                    <button class="cancel-button" id="openPopup"  data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+                </div>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>
