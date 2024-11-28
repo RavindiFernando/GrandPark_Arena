@@ -41,6 +41,9 @@ class ManagerEvent extends Controller
     
      
     }
+    public function managingvent(){
+        $this->view('manager/events/page2/page2',);
+    }
 
     public function ManageEvent()
     {

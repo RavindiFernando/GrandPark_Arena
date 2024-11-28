@@ -293,10 +293,11 @@ padding: 10px;
 }
 
 footer {
-    position: fixed;
+    
     bottom: 0;
     width: 100%;
-    z-index: 999; /* Below popup overlay */
+    height: 3vh;
+   
 }
 
 .cancelationModal{
