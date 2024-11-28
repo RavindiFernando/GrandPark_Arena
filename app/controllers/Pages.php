@@ -299,10 +299,10 @@
         require_once APPROOT . '/views/common/ContactUs/ContactUs.php';
     } 
 
-    public function coachCreation() {
+    /* public function coachCreation() {
         // Load the view
         require_once APPROOT . '/views/manager/sessions/addCoaches.php';
-    } 
+    }  */
 
     public function managerCreation() {
         // Load the view
