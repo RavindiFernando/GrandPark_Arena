@@ -159,7 +159,7 @@
                     <option value="" disabled selected>Select Tournament</option>
                     <option value="102">Winter Tournament</option>
                     <option value="101">Summer Championship</option>
-                    <option value="104">Summer Champ</option>
+                    <!-- <option value="104">Summer Champ</option> -->
                     <option value="103">Winter Champ</option>
                 </select>
                 <input type="hidden" id="TournamentName" name="TournamentName">
