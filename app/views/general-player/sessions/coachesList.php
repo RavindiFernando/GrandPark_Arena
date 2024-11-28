@@ -25,7 +25,7 @@
     
 
     <header class="header-background">
-        <img src="/GPA-FrontEnd/public/images/coachPageImg.png" alt="Background Image">
+        <img src="/GPA-FrontEnd/public/images/privateCoachingg.jpg" alt="Background Image">
         <div class="header-text">
             <h2>COACHES</h2>
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->

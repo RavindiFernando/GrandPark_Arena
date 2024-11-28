@@ -37,7 +37,13 @@
         const bannerElement = createBanner(sessionBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
     </script> -->
-    
+    <header class="header-background">
+        <img src="/GPA-FrontEnd/public/images/netBooking.jpeg" alt="Background Image">
+        <div class="header-text">
+            <h2>NET BOOKING</h2>
+            <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
+        </div>
+    </header>
     <div class="venue-select-container">
         <select id="venue-select">
             <option value="Net A - Machine">Net A (With Bowling Machine)</option>
