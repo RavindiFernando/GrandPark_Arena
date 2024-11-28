@@ -17,10 +17,12 @@
             background-color: #000;
             color: white;
             padding: 20px;
+  
         }
 
         .form-container {
             max-width: 600px;
+            margin-top: 100px;
             margin: auto;
             padding: 30px;
             background-color: #1c1c1c;
@@ -42,6 +44,42 @@
             font-weight: bold;
         }
 
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: #757474;
+            margin: 15% auto;
+            padding: 20px;
+            justify-content: center;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            color: white;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .modal-close {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
         .form-group input,
         .form-group textarea {
             width: 95%;
@@ -148,11 +186,22 @@
 <body>
 <div class="navbar">
     <?php include APPROOT . '/views/components/navbar.php'; ?>
+    <style>
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+    </style>
 <!--     <script>
         localStorage.setItem('userRole', 'manager');
     </script> -->
 </div>
-
+<br/>
+<br/>
+<br/>
+<br/>
 <br/>
 <div class="form-container">
     <h2>Add a New Coach</h2>
@@ -251,8 +300,51 @@
             <p>Specialty: Fielding, Batting</p>
             <p>Charge: 2700/hr</p>
         </div>
-
+    <!-- Modal Structure -->
+    <div id="feedbackModal" class="modal">
+            <div class="modal-content">
+                <h4 id="modalTitle"></h4>
+                <p id="modalMessage"></p>
+                <div class="modal-footer">
+                    <button class="modal-close" onclick="closeModal()">OK</button>
+                </div>
+            </div>
+        </div>
     </div>
+    <script>
+        // Function to show modal
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('feedbackModal').style.display = 'block';
+        }
+
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('feedbackModal').style.display = 'none';
+            // Redirect if it was a success message
+            if (document.getElementById('modalTitle').textContent === 'Success') {
+                window.location.href = '<?php echo URLROOT; ?>/users/addCoach';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('feedbackModal')) {
+                closeModal();
+            }
+        }
+
+        // Show modal if feedback exists
+        <?php if (isset($data['feedback'])) : ?>
+            document.addEventListener('DOMContentLoaded', function() {
+                showModal(
+                    "<?php echo htmlspecialchars($data['feedback']['title']); ?>",
+                    "<?php echo htmlspecialchars($data['feedback']['message']); ?>"
+                );
+            });
+        <?php endif; ?>
+    </script>
 </div>
 </body>
 
