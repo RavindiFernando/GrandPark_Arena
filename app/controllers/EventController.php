@@ -273,22 +273,30 @@ public function bookEvent()
     
     //for calander
     public function getBookedSlots() {
-        if ( isset($_POST['date'])) {
-            
-            $date = $_POST['date'];
-            $this->view('general-player/events/bookingConfirmation');
-
-            $bookedSlots = $this->eventModel->getBookedSlots($date);
-            echo json_encode(['success' => true, 'message' => 'time slot not available.']);
-            if($bookedSlots){
-                ('not available');
-            }
+        header('Content-Type: application/json');
+        header('Access-Control-Allow-Origin: *'); // For CORS, if required
+        header('Access-Control-Allow-Methods: POST');
+    
+        $confirmedDates = $this->eventModel->getConfirmedSlots();
+    
+        if ($confirmedDates) {
+            echo json_encode([
+                'success' => true,
+                'confirmedDates' => $confirmedDates
+            ]);
         } else {
-            echo json_encode(['error' => 'Invalid input']);
+            echo json_encode([
+                'success' => false,
+                'message' => 'No confirmed slots found'
+            ]);
         }
+        exit;
     }
+    
+    
+    
 
-
+    
     
 
     

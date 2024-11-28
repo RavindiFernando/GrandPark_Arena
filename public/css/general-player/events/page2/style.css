@@ -6,6 +6,11 @@ body {
     padding: 0;
     overflow-x: hidden;
     flex-direction: column;
+    min-height: 100vh;
+    display: flex;
+    min-height: 100vh;
+    
+   
 }
 .content-wrapper {
     flex: 1;
@@ -39,7 +44,7 @@ body {
 }
 
 .booking-form {
-    background-color: #646262;
+    background-color: #a29f9f;
     padding: 30px;
     border-radius: 10px;
     width: 500px;
@@ -70,7 +75,7 @@ body {
 
 .form-group label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
     font-size: 14px;
 }
 
@@ -86,8 +91,9 @@ body {
 
 .time-group {
     display: flex;
-    flex-direction: column; /* Stack label and dropdowns vertically */
-    width: 100%; /* Ensure the time group container is as wide as other input fields */
+    flex-direction: column;
+    margin-bottom: 15px;
+    width: 100%;
 }
 
 .time-group label {
@@ -96,19 +102,18 @@ body {
 
 .time-selects {
     display: flex;
-    justify-content: space-between;
-    gap: 10px; /* Space between the two dropdowns */
+    gap: 10px;
+    width: 100%;
 }
 
 .time-selects select {
-    width: 100%; /* Ensure the dropdowns are wider */
+    flex: 1;
+    width: calc(50% - 5px);
     padding: 10px;
     font-size: 14px;
     border: none;
     border-radius: 5px;
-    box-sizing: border-box;
     background-color: #fff;
-    flex: 1; /* Make sure both dropdowns take equal space */
 }
 
 .submit-button {
@@ -127,5 +132,6 @@ body {
 .submit-button:hover {
     background-color: #e0e0e0;
 }
+
 }
 

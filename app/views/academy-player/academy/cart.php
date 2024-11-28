@@ -95,6 +95,6 @@
         </div>
     </div>
     <script src="/GPA-FrontEnd/public/js/academyplayer/academy/cart.js"></script>    
-    <?php include APPROOT . '/views/components/footer.php'; ?>
+    
 </body>
 </html>

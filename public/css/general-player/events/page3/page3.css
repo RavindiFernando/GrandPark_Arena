@@ -357,13 +357,14 @@ margin-left: 0;
     display: flex; /* Use flexbox for horizontal layout */
     align-items: center; /* Vertically align the items */
      /* Set the gap between the buttons */
+     gap: 5px; 
 }
 
 
 
 #button-container1 {
     padding-right: 30%;
-    gap: 50px;
+    gap: 30px;
     /* Remove margin-left to prevent extra spacing */
 }
 
