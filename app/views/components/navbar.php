@@ -66,9 +66,9 @@
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/viewSessions"> <span class="navbar-text">→ View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/managerSessions"> <span class="navbar-text">→ View Sessions</span></a></li>
                             <li><a href="/payments"> <span class="navbar-text">→ Payments</span></a></li>
-                            <li><a href="/coaches"> <span class="navbar-text">→ Coaches</span></a></li>
+                            <li><a href="/Gpa-frontend/users/addCoach"> <span class="navbar-text">→ Coaches</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -114,21 +114,27 @@
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
-                        <a href="/dashboard">
+                        <a href="/Gpa-frontend/Pages/admindashboard">
                             <i class="fas fa-tachometer-alt"></i>
                             <span class="navbar-text">Dashboard</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/manage-users">
+                        <a href="/Gpa-frontend/Pages/approveAcademyPlayers">
                             <i class="fas fa-users-cog"></i>
                             <span class="navbar-text">Player Requests</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/reports">
+                        <a href="/Gpa-frontend/Pages/galleryAdmin">
                             <i class="fas fa-chart-line"></i>
                             <span class="navbar-text">Manage Gallery</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gpa-frontend/Users/addManager">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="navbar-text">Manager Creation</span>
                         </a>
                     </li>
                 `;

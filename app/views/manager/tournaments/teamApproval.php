@@ -68,7 +68,7 @@
     <div class="team-approval-container">
         <div class="tabs">
             <button class="tab active" id="teams-tab">Teams</button>
-            <!--<button class="tab" id="completed-tab">Completed</button>-->
+            <button class="tab" id="completed-tab">Completed</button>
         </div>
 
         <!-- Pending Teams Section -->
@@ -100,14 +100,14 @@
             </div>
         </div>
 
-        <!-- Completed Tournaments Section --><!--
+         
         <div class="content" id="completed-content" style="display: none;">
     <table class="completed-tournament-table">
         <thead>
             <tr>
-                <th>Date</th>
+                <th>Team name</th>
                 <th>Tournament Name</th>
-                <th>Winner</th>
+                <th>Manager Name</th>
             </tr>
         </thead>
         <tbody id="completed-tournament-list">
@@ -129,7 +129,7 @@
         </tbody>
     </table>
 </div>
-            -->
+            
 
     <!-- Confirmation Modal -->
     <div id="confirmationModal" class="modal">
