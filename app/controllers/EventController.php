@@ -29,12 +29,14 @@ class EventController extends Controller
      
     }
     //when clicked the request button then handle this function
-    public function gonext1(){
+    public function bookingevent(){
         $this->view('general-player/events/page2');
     }
     public function gopopup1($eventID){
         $this->view('general-player/events/page5',);
     }
+
+
 
   
     public function handleCancel() {
@@ -65,8 +67,9 @@ class EventController extends Controller
     
 
 
-    public function v1_index(){
-        $Bookings = $this->eventModel->getAllBookings();
+    public function Bookinghistory(){
+        $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
+        $Bookings = $this->eventModel->getAllBookings($playerId);
 
         // Pass data to view for displaying
         $data = ['bookings' => $Bookings];
@@ -77,6 +80,7 @@ class EventController extends Controller
 // Handle form submission and store booking
 public function bookEvent()
 {
+    $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Sanitize and fetch input data
         $data = [
@@ -150,9 +154,9 @@ public function bookEvent()
                 $data['price'] = $price;
 
                 // Insert booking into the database
-                if ($this->eventModel->addBooking($data)) {
+                if ($this->eventModel->addBooking($data, $playerId)) {
                     $_SESSION['bookingData'] = $data;
-                    redirect('EventController/v1_index', $data);
+                    redirect('EventController/Bookinghistory', $data);
                     return;
                 } else {
                     $data['book_err'] = 'Booking could not be added.';
@@ -245,34 +249,27 @@ public function bookEvent()
     }
     
     public function deleteEvent2() {
-        // Check if the request method is POST
+        header('Content-Type: application/json');
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Parse the JSON body
             $data = json_decode(file_get_contents("php://input"));
-    
-            // Validate eventId
-            if (isset($data->eventId) && is_numeric($data->eventId)) {
-                $eventId = $data->eventId;
-    
-                // Call the model to delete the event
-                $result = $this->eventModel->deleteEventById2($eventId);
-    
+            
+            if (isset($data->eventId)) {
+                $result = $this->eventModel->deleteEventById2($data->eventId);
+                
                 if ($result) {
                     echo json_encode(['success' => true]);
-                    return;
                 } else {
-                    echo json_encode(['success' => false, 'message' => 'Failed to delete the event from the database.']);
-                    return;
+                    echo json_encode(['success' => false, 'message' => 'Database delete failed']);
                 }
             } else {
-                echo json_encode(['success' => false, 'message' => 'Invalid event ID.']);
-                return;
+                echo json_encode(['success' => false, 'message' => 'Event ID missing']);
             }
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
-            return;
+            exit;
         }
     }
+    
+    
     
     //for calander
     public function getBookedSlots() {
@@ -291,6 +288,8 @@ public function bookEvent()
         }
     }
 
+
+    
 
     
 }

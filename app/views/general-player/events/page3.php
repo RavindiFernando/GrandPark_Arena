@@ -8,13 +8,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scheduled Sessions</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3-copy/page3-copy.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/popup2.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/style.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/page3.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/general-player/events/page3/popup2.css?v=<?php echo time();?>">
 </head>
 <body>
     <style>
@@ -35,8 +35,30 @@
     color:black;
    
 }
+.head01{
+    margin-left: -4%;;
+}
+.head03{
+    margin-left: -4%;;
+}
 
+.head05{
+    margin-right: -3%;;
+}
+.head09{
+    margin-right: -5%;
+}
 
+.head10{
+    margin-right: -3%;
+}
+
+.head06{
+    margin-right: -6%;
+}
+.head08{
+    margin-right: -6%;
+}
 
     </style>
 
@@ -137,25 +159,28 @@ function filterByDate() {
             </div>
 -->
             
-            <?php if (!empty($data['bookings'])): ?>    
-    <?php foreach ($data['bookings'] as $booking): ?>
-        <div class="table-row2">
-            <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
-            <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-            <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
-            <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
-            <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
-            <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
-            <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-            <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
-            <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
 
-            <div class="button-container">
-                <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                <button class="cancel-button" id="openPopup" onclick="showPopup1(event,<?php echo htmlspecialchars($booking->eventId); ?>)" data-id="<?php echo htmlspecialchars($booking->eventId) ?> ">Cancel</button>
+
+<?php if (!empty($data['bookings'])): ?>    
+    <?php foreach ($data['bookings'] as $booking): ?>
+        <?php if ($booking->pay_status !== 'paid'): // Filter rows where status is not 'paid' ?>
+            <div class="table-row2">
+                <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+                <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
+                <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+                <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
+                <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
+                <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
+
+                <div class="button-container">
+                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                    <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+                </div>
             </div>
-            
-        </div>
+        <?php endif; ?>
     <?php endforeach; ?>
 <?php else: ?>
     <p class="no-bookings-message">No bookings found.</p>
@@ -165,23 +190,23 @@ function filterByDate() {
  
 
    
-        </div>
+       <!--</div>-->
         
 
         <div class="tournament-table" id="completed-section" style="display:none;">
             <!-- Completed section content -->
              
-            <div class="table-row3">
+            <div class="table-row1">
                 <div class="table-cell head01">Name</div>
-                <div class="table-cell head">Date</div>
-                <div class="table-cell head">Time</div>
-                <div class="table-cell head">Email</div>
-                <div class="table-cell head">Type</div>
-                <div class="table-cell head">contact no</div>
-                <div class="table-cell head">Status</div>
-                <div class="table-cell head">Pay status</div>
-                <div class="table-cell head">Payment</div>
-                <!--<div class="table-cell head">Action</div>-->
+                <div class="table-cell head02">Date</div>
+                <div class="table-cell head03">Time</div>
+                <div class="table-cell head04">Email</div>
+                <div class="table-cell head05">Type</div>
+                <div class="table-cell head06">contact no</div>
+                <div class="table-cell head07">Status</div>
+                <div class="table-cell head08">Pay status</div>
+                <div class="table-cell head09">Payment</div>
+                <div class="table-cell head10">Action</div>
             </div>
            
             <?php if (!empty($data['bookings'])): ?>    
@@ -191,7 +216,7 @@ function filterByDate() {
         <?php foreach ($data['bookings'] as $booking): ?>
             <?php if ($booking->pay_status === 'paid'): ?>
                 <?php $hasPaidBooking = true; // Set the flag when a 'paid' booking is found ?>
-                <div class="table-row4">
+                <div class="table-row2">
                     <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                     <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
@@ -199,8 +224,12 @@ function filterByDate() {
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                     <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
                     <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-                    <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->payment); ?></div>
+                    <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
                     <div class="table-cell head2 pay"><?php echo  htmlspecialchars($booking->payment); ?></div>
+                    <div class="button-container">
+                    
+                    <button class="cancel-button" id="openPopup"  data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+                </div>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>
@@ -359,12 +388,16 @@ function filterByDate() {
 
     --> 
 
-
+    </div>
 
 
 
     <script src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
+    <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
+
+<footer id="main-footer">
+<?php include APPROOT . '/views/components/footer.php';?>
+</footer>
 </html>

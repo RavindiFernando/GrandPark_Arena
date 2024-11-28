@@ -35,6 +35,7 @@
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
+                <div class="table-cell head">Payment</div>
                 <div class="table-cell head">Status</div>
             </div>
             <div class="table-row">
@@ -42,7 +43,10 @@
                 <div class="table-cell">10:00 - 11:00</div>
                 <div class="table-cell">Indoor Net 1</div>
                 <div class="table-cell">John Doe</div>
-                <div class="table-cell">Confirmed</div>
+                <div class="table-cell">
+                    <button class="accept-button">paid</button>&nbsp &nbsp 
+                    <button class="decline-button">Not paid</button>
+                </div>
                 <div class="table-cell">
                     <button class="accept-button">Complete</button>&nbsp &nbsp 
                     <button class="decline-button">Not Complete</button>
@@ -53,7 +57,11 @@
                 <div class="table-cell">14:00 - 15:00</div>
                 <div class="table-cell">Outdoor Area</div>
                 <div class="table-cell">Jane Smith</div>
-                <div class="table-cell">Confirmed</div><div class="table-cell">
+                <div class="table-cell">
+                    <button class="accept-button">paid</button>&nbsp &nbsp 
+                    <button class="decline-button">Not paid</button>
+                </div>
+                <div class="table-cell">
                     <button class="accept-button">Complete</button>&nbsp &nbsp 
                     <button class="decline-button">Not Complete</button>
                 </div>

@@ -2,6 +2,10 @@
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #D3D3D3; /* light grey */
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-color: whitesmoke;
 }
 
 .no-bookings-message {
@@ -99,19 +103,16 @@ body {
 }
 
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f8f8f8;
-}
+
 
 .tournament-container {
-    width: 95%;
+    width: 81%;
     margin: 40px auto;
     padding: 20px;
-    background-color: grey;
+    background-color: rgb(206, 206, 206);
     border-radius: 15px;
+    margin-left: 15%;
+    
 }
 
 .tab-header {
@@ -130,11 +131,26 @@ body {
     border-radius: 15px 15px 0 0;
     margin-right: 10px;
     color: white;
-    background-color: #333;
+    background-color: #766f6f;
+}
+.head3{
+    margin-left: -2%;
+}
+.head4{
+    margin-left: -0.5%;
 }
 
+.head5{
+    margin-left: -1.7%;
+}
+.head7{
+    margin-left: 2%;
+}
 .tab-button.active {
-    background-color: red;
+    border: 2px solid red;
+    background-color: black;
+
+    
 }
 
 .header {
@@ -262,6 +278,7 @@ padding: 10px;
     display: none;
     justify-content: center;
     align-items: center;
+    z-index: 2000;
 }
 
 .popup-message {
@@ -272,6 +289,14 @@ padding: 10px;
     width: 400px;
 
     
+   
+}
+
+footer {
+    
+    bottom: 0;
+    width: 100%;
+    height: 3vh;
    
 }
 

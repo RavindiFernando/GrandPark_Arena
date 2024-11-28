@@ -19,6 +19,7 @@ class Team extends Controller {
     
     // Register a new team
     public function register() {
+        $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             // Get tournament ID and name from the POST data
             $tournamentId = trim($_POST['Tournament']);  // Tournament ID
@@ -47,7 +48,7 @@ class Team extends Controller {
                 return;
             }
     
-            if ($this->teamModel->addTeam($data)) {
+            if ($this->teamModel->addTeam($data,$playerId)) {
                 //flash('team_message', 'Team registered successfully!');
                 redirect('teams/index');
             } else {

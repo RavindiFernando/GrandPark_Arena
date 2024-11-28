@@ -97,5 +97,5 @@
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> <!-- Net Booking specific logic -->
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

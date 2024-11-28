@@ -23,7 +23,7 @@ class ManagerEvent extends Controller
 
                                 // Pass data to view for displaying
                                 $data = ['bookings' => $Bookings];
-                                $this->view('manager/events/homepage', $data);
+                                $this->view('manager/events/page1/page1', $data);
 
                
         
@@ -40,6 +40,9 @@ class ManagerEvent extends Controller
                 $this->view('manager/events/page1/page1', $data);
     
      
+    }
+    public function managingvent(){
+        $this->view('manager/events/page2/page2',);
     }
 
     public function ManageEvent()

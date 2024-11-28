@@ -14,13 +14,15 @@
     align-items: center;
     width: 100%;
     max-width: 500px; /* Adjust width for a compact layout */
+    background-color: #333;
+    border-radius: 30px;
 }
 
 /* Rectangle styling */
 .rectangle {
-    background-color: #000; /* Black background for form box */
+    background-color: #333; /* Black background for form box */
     padding: 20px;
-    border-radius: 10px; /* Rounded corners */
+    border-radius: 30px; /* Rounded corners */
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow for depth */
     width: 100%; /* Full width of the box */
 }

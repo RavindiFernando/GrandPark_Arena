@@ -77,9 +77,10 @@
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/pages/scheduleMatch<span class="navbar-text">→ Schedule Matches</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/updateTournamentAndMatchInfo"><span class="navbar-text">→ Manage Tournaments</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/ManagerTeam"> <span class="navbar-text">→ Manage Team Requests</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/createTournament"><span class="navbar-text">→ Create Tournaments</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/scheduleMatch"><span class="navbar-text">→ Schedule Matches</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/Table_scheduleMatch"><span class="navbar-text">→ Manage Tournaments</span></a></li>
+                            <li><a href="/Gpa-frontend/ManagerTeam"> <span class="navbar-text">→ Manage Team Requests</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -88,8 +89,8 @@
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="/GPA-frontEnd/pages/viewEvents"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
-                            <li><a href="/GPA-frontEnd/pages/manageRequests"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -158,6 +159,7 @@
                             <li><a href="/Gpa-frontend/pages/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
                             <li><a href="/Gpa-frontend/coaches"> <span class="navbar-text">→ Book a Coach</span></a></li>
                             <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/chatSystem"><span class="navbar-text">→ Chat with Coach</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -197,6 +199,7 @@
                             <li><a href="/Gpa-frontend/pages/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
                             <li><a href="/Gpa-frontend/coaches"><span class="navbar-text">→ Book a Coach</span></a></li>
                             <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/chatSystem"><span class="navbar-text">→ Chat with Coach</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -215,8 +218,8 @@
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/gonext1"><span class="navbar-text">→ Make a Booking</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/v1_index"><span class="navbar-text">→ Booking History</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
+                            <li><a href="<?php echo URLROOT; ?>/EventController/Bookinghistory"><span class="navbar-text">→ Booking History</span></a></li>
                         </ul>
                     </li>
                 `;
@@ -255,6 +258,7 @@
                             <span class="navbar-text">Update Availability</span>
                         </a>
                     </li>
+                    <li><a href="/Gpa-frontend/pages/chatSystem"><span class="navbar-text">→ Chat with Player</span></a></li>
                 `;
                 
                 /* sideNavbar.style.display = 'none'; */

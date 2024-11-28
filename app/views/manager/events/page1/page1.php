@@ -8,13 +8,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookings</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page1/page1.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page1/page1.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css?v=<?php echo time();?>">
 
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"/>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time();?>"/>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time();?>">
 </head>
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -24,37 +24,32 @@
     display: flex;
     justify-content: space-between;
     padding: 10px;
-    border-bottom: 2px solid #555;
-    background-color: black;
-    color: white;
+   
+    background-color: white;
+    color: black;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
     margin-bottom: 10px;
+   
+}
+.table-header span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+    /* Remove the padding-right that was causing misalignment */
 }
 
-    .wspan1{
-        padding-right: 0%;
-    }
-    .wspan2{
-        padding-right: 0%;
-    }
-    .span3{
-        padding-right: 6%;
-    }
-    .span02{
-        padding-left: 10px;
-    }
-
-    .span03{
-        padding-left: 1px;
-    }
-    .span04{
-        padding-left: -10%;
-    }
-    .span06{
-        padding-left: 1%;
-    }
+/* Ensure consistent widths */
+.wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3 {
+    flex: 1;
+    text-align: center;
+}
 
 
     /* Modal (popup) container */
@@ -152,13 +147,14 @@
 
 }
 .booking-table {
-    max-width: 1350px;
+    max-width: 1205px;
     margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
-    background-color: #f0fff0;
+    background-color: rgb(206, 206, 206);
     padding: 20px;
     border-radius: 10px;
     color: black;
-    height: 70vh;
+    height: 50vh;
+    margin-left: 17%;
 }
 
 .table-row2 {
@@ -168,7 +164,7 @@
     align-items: center;
     background-color: white;
     margin-bottom: 10px;
-    border-bottom: 2px solid #555;
+    height:10vh;
     
     border-radius: 5px;
     padding: 5px 10px;
@@ -189,6 +185,40 @@
     border-bottom: 2px solid #555;
     padding: 15px;
     border-radius: 5px;
+}
+
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    padding: 1px;  /* Remove padding to bring the buttons closer */
+    margin-top: 8px; /* Set margin-top to 0 to bring the buttons closer to the table */
+    margin-bottom: 10px; /* Optional: Add a small margin below the buttons for spacing from the table */
+    margin-left: 0%;
+    
+   
+    
+}
+
+.tab {
+    flex: 0 1 auto; /* Prevents buttons from growing too wide */
+    padding: 10px;
+    background-color: #ccc;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 15px 15px 0 0;
+    margin-right: 10px;
+    color: white;
+    background-color: #766f6f;
+    margin-top: 5%;
+}
+
+
+.tab.active {
+    background-color: black; /* Change active tab button color to red */
+    border: 2px solid red;
+    
 }
 
    </style> 
@@ -300,10 +330,10 @@ declineButtons.forEach(button => {
 
     </script>
 
-
+<!--
     <div class="navbar">
         <h1 class="text1">BOOKINGS</h1>
-    </div>
+    </div>-->
     <div class="tabs">
         <button class="tab active" id="request-tab" onclick="showContent('request')">Request Booking</button>
         <button class="tab" id="previous-tab" onclick="showContent('previous')">Accept Request Bookings</button>
@@ -447,7 +477,7 @@ declineButtons.forEach(button => {
         <!-- Decline Booking Tab Content -->
     <div id="decline-content" class="tab-content">
         <div class="booking-table">
-            <div class="table-header1">
+            <div class="table-header">
             <span class="vspan1">Event ID</span>
                 <span class="vspan1">Name</span>
                 <span class="vspan2">Contact No</span>

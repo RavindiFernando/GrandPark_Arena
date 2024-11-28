@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>pastTournamentsAndMatches page</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/guest/tournaments/tournamentMainPage.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/guest/tournaments/pastTournamentsAndMatches.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css"> <!-- Link to external CSS -->
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
@@ -46,9 +46,9 @@
         </div>
         <div class="text-container">
             <p>Thrilled to have the Malaysian women’s national team at Grand Park Arena earlier this week for an inspiring practice session! </p>
-            <div class="button-container">
+            <!-- <div class="button-container">
                 <div class="button-data" data-text="View More" data-variant="secondary"></div>
-            </div>
+            </div> -->
         </div>
     </div>
     <div class="promo-container promo-container-grey">
@@ -57,9 +57,9 @@
         </div>
         <div class="text-container">
             <p>An exhilarating display of talent and sportsmanship unfolded yesterday at the Surrey Cricket Grounds, where the Grand Park Arena Cricket Academy, Piliyandala, took on Abingdon High School, UK. A match that was more than just a game; it was a testament to the endless opportunities Grand Park Arena provides to its players, nurturing their skills and aspirations on a global stage. Proud moments, remarkable performances, and unforgettable experiences – this is what cricket dreams are made of. 🏏 </p>
-            <div class="button-container">
+            <!-- <div class="button-container">
                 <div class="button-data" data-text="View More" data-variant="secondary"></div>
-            </div>
+            </div> -->
         </div>
     </div>
     <div class="promo-container promo-container-black">
@@ -68,14 +68,14 @@
         </div>
         <div class="text-container">
             <p>🏏Thrills, cheers, and sheer cricketing prowess at Grand Park Arena! Congratulations to KG-W Cricket Academy for clinching the champion’s trophy at the Grand Park Arena Super 8’s 2024 tournament in Piliyandala! 🏆 A special shout-out to Shehandu Dinhas for sweeping the awards as Best Fielder, All-rounder, Player of the Final, and Player of the Series. Cheers to all the young talents who showed their skills and brought the community together in this spectacular event. Here’s to the future of cricket! 🌟 </p>
-            <div class="button-container">
+            <!-- <div class="button-container">
                 <div class="button-data" data-text="View More" data-variant="secondary"></div>
-            </div>
+            </div> -->
         </div>
     </div>
     </div>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

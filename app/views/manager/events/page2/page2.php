@@ -8,12 +8,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookings</title>
-    <link rel="stylesheet" href="../../../../../public/css/manager/events/page2/page2.css">
-    <link rel="stylesheet" href="../../../components/buttons/buttons.css">
-    <link rel="stylesheet" href="../../../../../public/css/components/buttons.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page2/page2.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../../../../../public/css/styles.css">
-    <link rel="stylesheet" href="../../../../../public/css/components/navbar.css"/>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"/>
 </head>
 <body>
 <?php include '../../../components/navbar.php' ?>
@@ -101,7 +101,7 @@
         
     </div>
    
-    <script type="module" src="../../../../../public/js/components/buttons.js"></script>
-    <script src="../../../../../public/js/manager/events/page2/ page2.js"></script>
+    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+    <script src="./GPA-FrontEnd/public/js/manager/events/page2/ page2.js"></script>
 </body>
 </html>
