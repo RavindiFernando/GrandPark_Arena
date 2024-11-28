@@ -19,7 +19,7 @@ body {
     position: absolute;
     top: 0;
     left: 50%; /* Align the center of the image with the center of the container */
-    transform: translateX(-50%); /* Center the image horizontally */
+    transform: translateX(50%); /* Center the image horizontally */
     width: 50%; /* Adjust the width of the image as needed */
     height: auto;
     object-fit: cover;
@@ -213,7 +213,7 @@ body {
 
 @keyframes slideUpFadeIn {
     0% {
-        transform: translate(-50%, 20%); /* Starts below its position */
+        transform: translate(-50%, 50%); /* Starts below its position */
         opacity: 0; /* Fully transparent */
     }
     100% {

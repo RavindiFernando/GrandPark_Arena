@@ -21,6 +21,7 @@
         }
 
         .form-container {
+            width: 400px;
             max-width: 600px;
             margin-top: 100px;
             margin: auto;
@@ -119,7 +120,7 @@
             margin: 30px auto;
         }
 
-        .coach-list h3 {
+        .coach-list h2 {
             text-align: center;
             margin-bottom: 20px;
         }
@@ -203,6 +204,32 @@
 <br/>
 <br/>
 <br/>
+<div class="coach-list">
+    <h2>Current Coaches</h2>
+    <div class="coach-cards">
+        <!-- Coach 1 -->
+        <div class="coach-card">
+            <img src="/GPA-FrontEnd/public/images/coach1.jpeg" alt="Coach 1">
+            <h4>Vajira Sampath</h4>
+            <p>Specialty: Batting, Wicket Keeping, Fielding</p>
+            <p>Charge: 2000/hr</p>
+        </div>
+
+        <!-- Coach 2 -->
+        <div class="coach-card">
+            <img src="/GPA-FrontEnd/public/images/coach2.webp" alt="Coach 2">
+            <h4>John Doe</h4>
+            <p>Specialty: Bowling, Batting</p>
+            <p>Charge: 2200/hr</p>
+        </div>
+
+        <!-- Coach 3 -->
+        <div class="coach-card">
+            <img src="/GPA-FrontEnd/public/images/coach3.webp" alt="Coach 3">
+            <h4>Alice Johnson</h4>
+            <p>Specialty: Fielding, Batting</p>
+            <p>Charge: 2700/hr</p>
+        </div>
 <div class="form-container">
     <h2>Add a New Coach</h2>
 
@@ -225,13 +252,17 @@
 
         <div class="form-group">
             <label for="specialties">Specialties</label>
-            <textarea id="specialties" name="specialties" rows="2" value="<?php echo isset($data['specialties']) ? htmlspecialchars($data['specialties']) : ''; ?>" required></textarea>
+            <textarea id="specialties" name="specialties" rows="2" required><?php 
+        echo isset($data['specialties']) ? htmlspecialchars($data['specialties']) : ''; 
+    ?></textarea>
         </div>
-        <span class="form-invalid"><?php echo isset($data['specialties_err']) ?  $data['specialtiess_err'] : ''; ?> </span>
+        <span class="form-invalid"><?php echo isset($data['specialties_err']) ?  $data['specialties_err'] : ''; ?> </span>
         
         <div class="form-group">
             <label for="credentials">Credentials</label>
-            <textarea id="credentials" name="credentials" rows="3" value="<?php echo isset($data['credentials']) ? htmlspecialchars($data['credentials']) : ''; ?>" required></textarea>
+            <textarea id="credentials" name="credentials" rows="3"  required><?php 
+                echo isset($data['credentials']) ? htmlspecialchars($data['credentials']) : ''; 
+            ?></textarea>
         </div>
         <span class="form-invalid"><?php echo isset($data['credentials_err']) ?  $data['credentials_err'] : ''; ?> </span>
 
@@ -243,7 +274,9 @@
 
         <div class="form-group">
             <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4" value="<?php echo isset($data['description']) ? htmlspecialchars($data['description']) : ''; ?>" required></textarea>
+            <textarea id="description" name="description" rows="4"  required><?php 
+        echo isset($data['description']) ? htmlspecialchars($data['description']) : ''; 
+    ?></textarea>
         </div>
         <span class="form-invalid"><?php echo isset($data['description_err']) ?  $data['description_err'] : ''; ?> </span>
 
@@ -284,32 +317,7 @@
     </form>
 </div>
 
-<div class="coach-list">
-    <h3>Current Coaches</h3>
-    <div class="coach-cards">
-        <!-- Coach 1 -->
-        <div class="coach-card">
-            <img src="/GPA-FrontEnd/public/images/coach1.jpeg" alt="Coach 1">
-            <h4>Vajira Sampath</h4>
-            <p>Specialty: Batting, Wicket Keeping, Fielding</p>
-            <p>Charge: 2000/hr</p>
-        </div>
 
-        <!-- Coach 2 -->
-        <div class="coach-card">
-            <img src="/GPA-FrontEnd/public/images/coach2.webp" alt="Coach 2">
-            <h4>John Doe</h4>
-            <p>Specialty: Bowling, Batting</p>
-            <p>Charge: 2200/hr</p>
-        </div>
-
-        <!-- Coach 3 -->
-        <div class="coach-card">
-            <img src="/GPA-FrontEnd/public/images/coach3.webp" alt="Coach 3">
-            <h4>Alice Johnson</h4>
-            <p>Specialty: Fielding, Batting</p>
-            <p>Charge: 2700/hr</p>
-        </div>
     <!-- Modal Structure -->
     <div id="feedbackModal" class="modal">
             <div class="modal-content">
