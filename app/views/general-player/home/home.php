@@ -234,4 +234,5 @@
         });
     </script>
 </body>
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>
