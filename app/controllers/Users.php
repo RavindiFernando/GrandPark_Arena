@@ -24,9 +24,7 @@
         public function registerGeneralPlayer() {/* 
             echo '<pre>'; print_r($_POST); echo '</pre>'; */
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                var_dump($_POST);
-                // Or log the incoming data
-                error_log(print_r($_POST, true)); 
+                
                 // Sanitize input
                 $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
         
@@ -89,6 +87,46 @@
                         $data['email_err'] = 'This email is already registered';
                     }
                 }
+
+                if (empty($data['password'])) {
+                    $data['password_err'] = 'Please enter a password';
+                } elseif (strlen($data['password']) < 8) {
+                    // Check if the password is at least 8 characters long
+                    $data['password_err'] = 'Password must be at least 8 characters long';
+                } elseif (!preg_match('/[A-Z]/', $data['password'])) {
+                    // Check if the password contains at least one uppercase letter
+                    $data['password_err'] = 'Password must contain at least one uppercase letter';
+                } elseif (!preg_match('/[a-z]/', $data['password'])) {
+                    // Check if the password contains at least one lowercase letter
+                    $data['password_err'] = 'Password must contain at least one lowercase letter';
+                } elseif (!preg_match('/\d/', $data['password'])) {
+                    // Check if the password contains at least one number
+                    $data['password_err'] = 'Password must contain at least one number';
+                } elseif (!preg_match('/[\W_]/', $data['password'])) {
+                    // Check if the password contains at least one special character (symbol)
+                    $data['password_err'] = 'Password must contain at least one special character';
+                } elseif (empty($data['confirm'])) {
+                    // Check if confirm password is empty
+                    $data['confirm_err'] = 'Please confirm the password';
+                } elseif ($data['password'] != $data['confirm']) {
+                    // Check if the password and confirm password match
+                    $data['confirm_err'] = 'Passwords do not match';
+                }
+
+
+                if (empty($data['contactNumber'])) {
+                    $data['contactNumber_err'] = 'Please enter a contact number'; // Check if the field is empty
+                
+                } elseif (strlen($data['contactNumber']) !== 10) {
+                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long'; // Check if it is exactly 10 digits
+
+                }elseif (!ctype_digit($data['contactNumber']) || !is_numeric($data['contactNumber'])) {
+                        $data['contactNumber_err'] = 'The contact number must contain only numbers'; // Check if it contains only numeric characters
+    
+                } elseif ($data['contactNumber'][0] !== '0') {
+                    $data['contactNumber_err'] = 'The contact number must start with 0'; // Check if it starts with 0
+                }
+
 
 
                 // Validate Password
@@ -267,9 +305,7 @@
 
         public function addCoach() {
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                // Sanitize input
-                /* var_dump($_POST);  // Debug POST data
-                var_dump($_FILES); // Debug uploaded files */
+                
                 $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
         
                 // Input data
@@ -286,6 +322,8 @@
                     'profileImage' => '',
                     
                     'name_err' => '',
+                     'chargePerHour_err' => '',
+                     'credentials_err' => '',
                     'contactNumber_err' => '',
                     'email_err' => '',
                     'password_err' => '',
@@ -296,9 +334,25 @@
                 if (empty($data['name'])) {
                     $data['name_err'] = 'Please enter name';
                 }
+
+                if (empty($data['chargePerHour'])) {
+                    $data['chargePerHour_err'] = 'Please enter charge per hour';
+                }
+                if (empty($data['credentials'])) {
+                    $data['credentials_err'] = 'Please enter credentials';
+                }
+        
         
                 if (empty($data['contactNumber'])) {
                     $data['contactNumber_err'] = 'Please enter contact number';
+                }elseif (strlen($data['contactNumber']) !== 10) {
+                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long'; // Check if it is exactly 10 digits
+
+                }elseif (!ctype_digit($data['contactNumber']) || !is_numeric($data['contactNumber'])) {
+                        $data['contactNumber_err'] = 'The contact number must contain only numbers'; // Check if it contains only numeric characters
+    
+                } elseif ($data['contactNumber'][0] !== '0') {
+                    $data['contactNumber_err'] = 'The contact number must start with 0'; // Check if it starts with 0
                 }
         
                 // Validate Email
@@ -317,6 +371,31 @@
                     $data['password_err'] = 'Please enter password';
                 } elseif(strlen($data['password']) < 6) {
                     $data['password_err'] = 'Password must be at least 6 characters';
+                }
+
+                if (empty($data['password'])) {
+                    $data['password_err'] = 'Please enter a password';
+                } elseif (strlen($data['password']) < 8) {
+                    // Check if the password is at least 8 characters long
+                    $data['password_err'] = 'Password must be at least 8 characters long';
+                } elseif (!preg_match('/[A-Z]/', $data['password'])) {
+                    // Check if the password contains at least one uppercase letter
+                    $data['password_err'] = 'Password must contain at least one uppercase letter';
+                } elseif (!preg_match('/[a-z]/', $data['password'])) {
+                    // Check if the password contains at least one lowercase letter
+                    $data['password_err'] = 'Password must contain at least one lowercase letter';
+                } elseif (!preg_match('/\d/', $data['password'])) {
+                    // Check if the password contains at least one number
+                    $data['password_err'] = 'Password must contain at least one number';
+                } elseif (!preg_match('/[\W_]/', $data['password'])) {
+                    // Check if the password contains at least one special character (symbol)
+                    $data['password_err'] = 'Password must contain at least one special character';
+                } elseif (empty($data['confirm'])) {
+                    // Check if confirm password is empty
+                    $data['confirm_err'] = 'Please confirm the password';
+                } elseif ($data['password'] != $data['confirm']) {
+                    // Check if the password and confirm password match
+                    $data['confirm_err'] = 'Passwords do not match';
                 }
         
                 // Validate Confirm Password
@@ -439,12 +518,69 @@
                 } elseif ($this->userModel->findUserByEmail($data['email'])) {
                     $data['email_err'] = 'Email already exists';
                 }
+
+                // Validate Email
+                if (empty($data['email'])) {
+                    $data['email_err'] = 'Please enter an email';
+                } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                    $data['email_err'] = 'Please enter a valid email format (e.g., abc@gmail.com)';
+                } else {
+                    // Check if email is already registered
+                    if ($this->userModel->findUserByEmail($data['email'])) {
+                        $data['email_err'] = 'This email is already registered';
+                    }
+                }
+
+
+                if (empty($data['password'])) {
+                    $data['password_err'] = 'Please enter a password';
+                } elseif (strlen($data['password']) < 8) {
+                    // Check if the password is at least 8 characters long
+                    $data['password_err'] = 'Password must be at least 8 characters long';
+                } elseif (!preg_match('/[A-Z]/', $data['password'])) {
+                    // Check if the password contains at least one uppercase letter
+                    $data['password_err'] = 'Password must contain at least one uppercase letter';
+                } elseif (!preg_match('/[a-z]/', $data['password'])) {
+                    // Check if the password contains at least one lowercase letter
+                    $data['password_err'] = 'Password must contain at least one lowercase letter';
+                } elseif (!preg_match('/\d/', $data['password'])) {
+                    // Check if the password contains at least one number
+                    $data['password_err'] = 'Password must contain at least one number';
+                } elseif (!preg_match('/[\W_]/', $data['password'])) {
+                    // Check if the password contains at least one special character (symbol)
+                    $data['password_err'] = 'Password must contain at least one special character';
+                } elseif (empty($data['confirm'])) {
+                    // Check if confirm password is empty
+                    $data['confirm_err'] = 'Please confirm the password';
+                } elseif ($data['password'] != $data['confirm']) {
+                    // Check if the password and confirm password match
+                    $data['confirm_err'] = 'Passwords do not match';
+                }
+
+                if (empty($data['contactNumber'])) {
+                    $data['contactNumber_err'] = 'Please enter a contact number'; // Check if the field is empty
+                
+                } elseif (strlen($data['contactNumber']) !== 10) {
+                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long'; // Check if it is exactly 10 digits
+
+                }elseif (!ctype_digit($data['contactNumber']) || !is_numeric($data['contactNumber'])) {
+                        $data['contactNumber_err'] = 'The contact number must contain only numbers'; // Check if it contains only numeric characters
+    
+                } elseif ($data['contactNumber'][0] !== '0') {
+                    $data['contactNumber_err'] = 'The contact number must start with 0'; // Check if it starts with 0
+                }
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter password';
                 } elseif(strlen($data['password']) < 6) {
                     $data['password_err'] = 'Password must be at least 6 characters';
                 }
                 if ($data['password'] != $data['confirmPassword']) {
+                    $data['confirmPassword_err'] = 'Passwords do not match';
+                }
+
+                if (empty($data['confirmPassword'])) {
+                    $data['confirmPassword_err'] = 'Please confirm password';
+                } elseif ($data['password'] != $data['confirmPassword']) {
                     $data['confirmPassword_err'] = 'Passwords do not match';
                 }
         
@@ -500,72 +636,79 @@
         public function login() {
             if($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
-
+        
                 $data = [
                     'email' => trim($_POST['email']),
                     'password' => trim($_POST['password']),
-
                     'email_err' => '',
                     'password_err' => ''
-
                 ];
-                // validate the email
+        
+                // Email validation
                 if(empty($data['email'])) {
-                    $data['email_err'] = 'Please enter the email';
-                }
-                else {
-                    if($this->userModel->findUserByEmail($data['email'])) {
-                        // User is found
-                    }
-                    else {
-                        // User is not found
-                        $data['email_err'] = 'User not found';
+                    $data['email_err'] = 'Please enter your email';
+                } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                    $data['email_err'] = 'Please enter a valid email format';
+                } else {
+                    if(!$this->userModel->findUserByEmail($data['email'])) {
+                        $data['email_err'] = 'No account found with this email';
                     }
                 }
-                    // Validate the password
+        
+                // Password validation
                 if(empty($data['password'])) {
-                    $data['password_err'] = 'Please enter the password';
+                    $data['password_err'] = 'Please enter your password';
+                } elseif(strlen($data['password']) < 6) {
+                    $data['password_err'] = 'Password must be at least 6 characters';
                 }
-
-                // If no error found the login the user
+        
+                // Check for consecutive failed login attempts
+                if(isset($_SESSION['login_attempts']) && $_SESSION['login_attempts'] >= 3) {
+                    if(time() - $_SESSION['last_login_attempt'] < 300) { // 5 minutes cooldown
+                        $data['email_err'] = 'Too many failed attempts. Please try again in 5 minutes';
+                        $this->view('components/userlogin', $data);
+                        return;
+                    } else {
+                        // Reset attempts after cooldown period
+                        unset($_SESSION['login_attempts']);
+                        unset($_SESSION['last_login_attempt']);
+                    }
+                }
+        
+                // If no errors found, attempt login
                 if(empty($data['email_err']) && empty($data['password_err'])) {
-                // log the user
                     $loggedUser = $this->userModel->login($data['email'], $data['password']);
-                
+                    
                     if($loggedUser) {
-                        // User the authenticated
-                        // Create user sessions
+                        // Reset login attempts on successful login
+                        unset($_SESSION['login_attempts']);
+                        unset($_SESSION['last_login_attempt']);
+                        
                         $this->createUserSession($loggedUser);
                         die('Access granted');
-                    }
-                    else {
-                        $data['password_err'] = 'Password incorrect';
+                    } else {
+                        // Track failed login attempts
+                        $_SESSION['login_attempts'] = isset($_SESSION['login_attempts']) ? $_SESSION['login_attempts'] + 1 : 1;
+                        $_SESSION['last_login_attempt'] = time();
                         
-                        // Load view with errors
+                        $data['password_err'] = 'Invalid password';
                         $this->view('components/userlogin', $data);
                     }
-                }
-                else {
-                    // Load view with errors
+                } else {
                     $this->view('components/userlogin', $data);
                 }
-
-            }
-            else{
-                // Initial form
-
+            } else {
                 $data = [
                     'email' => '',
                     'password' => '',
-
                     'email_err' => '',
                     'password_err' => ''
                 ];
-            
-                // Load view
+                
                 $this->view('components/userlogin', $data);
             }
         }
+        
 
         public function createUserSession($loggedUser){
             if (session_status() === PHP_SESSION_NONE) {

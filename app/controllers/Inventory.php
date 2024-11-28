@@ -1,6 +1,8 @@
 <?php 
+
 class Inventory extends Controller
 {
+    private $inventoryModel;
     public function __construct()
     {
         $this->inventoryModel = $this->model('M_Inventory');
