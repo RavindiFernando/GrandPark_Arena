@@ -72,6 +72,7 @@
 
         <button class="view-sessions-button">View Your Sessions</button>
     </div>
-</body>
+    
 <?php include APPROOT . '/views/components/footer.php'; ?>
+</body>
 </html>

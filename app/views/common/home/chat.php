@@ -173,6 +173,12 @@
     </style>
 </head>
 <body>
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<!-- <script>
+        localStorage.setItem('userRole', 'coach');
+ </script> -->
+</div> 
     <div class="chat-container">
         <div class="sidebar">
             <div class="search-bar">

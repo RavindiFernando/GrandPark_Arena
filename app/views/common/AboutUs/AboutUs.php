@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,9 +118,9 @@
 <body>
 <div class="navbar">
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+<!--     <script>
         localStorage.setItem('userRole', 'guest');
-    </script>
+    </script> -->
 </div>
 
 <!-- Header Section -->
