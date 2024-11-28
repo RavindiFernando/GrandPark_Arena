@@ -149,9 +149,9 @@
 <body>
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-        <script>
+<!--         <script>
             localStorage.setItem('userRole', 'general-player'); 
-        </script>
+        </script> -->
     </div>
 
     <div class="team-registration-container">

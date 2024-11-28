@@ -79,7 +79,7 @@
 
 
                 <!-- Academy Player Form -->
-                <form class="signup-container" id="sign_up" method=data" action='' style="opacity: 0; transform: translatex(-110%);">
+                <form class="signup-container" id="sign_up" method="data" action='' style="opacity: 0; transform: translatex(-110%);">
                     <div class="input-icon">
                         <input class="input-i" type="text" name="firstName" required placeholder="First Name">
                         <i class="fas fa-user"></i>

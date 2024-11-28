@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,9 +13,9 @@
 </head>
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>
-<script>
+<!-- <script>
         localStorage.setItem('userRole', 'manager');
-</script>
+</script> -->
     <header class="header">
         <h1>Monthly Academy Membership Fee Payment History</h1>
     </header>

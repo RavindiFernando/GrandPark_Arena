@@ -1,6 +1,6 @@
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['RegisteredUser'])
+    authCheck(['Academy-Player'])
 ?>
 
 <!DOCTYPE html>
@@ -46,9 +46,9 @@ body {
 
 <body>  
 <?php include APPROOT. '/views/components/navbar.php'; ?>
-    <script>
+    <!-- <script>
         localStorage.setItem('userRole', 'academy-player'); 
-    </script>
+    </script> -->
     
     <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>

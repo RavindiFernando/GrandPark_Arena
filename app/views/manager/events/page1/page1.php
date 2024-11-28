@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,9 +18,7 @@
 </head>
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>
-<script>
-        localStorage.setItem('userRole', 'manager'); 
-    </script>
+
    <style>
         .table-header {
     display: flex;

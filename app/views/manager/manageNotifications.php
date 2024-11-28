@@ -1,4 +1,8 @@
 <?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
+<?php
 // Sample notifications array (in a real app, fetch this from the database)
 $notifications = [
     [
@@ -43,9 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
-        localStorage.setItem('userRole', 'manager');
-    </script>
+
     <br/>
     <br/>
     <div class="notification-container">

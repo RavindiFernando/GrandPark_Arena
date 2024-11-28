@@ -21,9 +21,9 @@
 
 <body>
 <?php include '../../components/navbar.php'; ?>     
-    <script>
+<!--     <script>
         localStorage.setItem('userRole', 'guest'); 
-    </script>
+    </script> -->
 
     <div id="banner-section"></div>
         <script src="../../../../public/js/components/banner.js"></script><!-- Link to external JavaScript -->

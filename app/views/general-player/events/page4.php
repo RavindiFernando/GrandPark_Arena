@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player','General-Player'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,9 +14,9 @@
 </head>
 <body>
 <?php include '../../components/navbar.php' ?>
-<script>
+<!-- <script>
         localStorage.setItem('userRole', 'general-player'); 
-    </script>
+    </script> -->
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {

@@ -16,7 +16,7 @@
 <body>
     
 <?php include '../../components/navbar.php' ?>
-<script>
+    <script>
         localStorage.setItem('userRole', 'guest'); 
     </script>
 

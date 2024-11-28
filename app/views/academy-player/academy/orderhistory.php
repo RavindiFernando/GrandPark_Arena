@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -89,9 +93,9 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+<!--     <script>
         localStorage.setItem('userRole', 'general-player');
-    </script>
+    </script> -->
 
     <div class="store-header">
         <h1>Welcome to GPA Academy Store !!</h1>

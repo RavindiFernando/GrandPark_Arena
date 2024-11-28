@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player','General-Player'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,10 +77,10 @@ function filterByDate() {
 
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>
-<script>
+<!-- <script>
         localStorage.setItem('userRole', 'genaral-player'); 
     </script>
-    
+     -->
 
     <div class="tournament-container">
         <div class="tab-header">
