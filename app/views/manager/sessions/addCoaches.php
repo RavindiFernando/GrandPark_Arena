@@ -114,6 +114,30 @@
             font-size: 0.9em;
             color: #ccc;
         }
+
+    
+    
+    .form-invalid {
+        color: #ff4040;
+        font-size: 14px;
+        display: block;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        padding-left: 5px;
+    }
+
+    
+
+    .form-group {
+        position: relative;
+    }
+
+    .form-group input.error,
+    .form-group textarea.error {
+        border: 1px solid #ff4040;
+    }
+
+
     </style>
 </head>
 
@@ -134,22 +158,26 @@
         <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required>
+            
         </div>
+        <span class="form-invalid"><?php echo isset($data['name_err']) ?  $data['name_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="specialties">Specialties</label>
             <textarea id="specialties" name="specialties" rows="2" required></textarea>
         </div>
-
+        
         <div class="form-group">
             <label for="credentials">Credentials</label>
             <textarea id="credentials" name="credentials" rows="3" required></textarea>
         </div>
+        <span class="form-invalid"><?php echo isset($data['credentials_err']) ?  $data['credentials_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="chargePerHour">Charge per Hour</label>
             <input type="number" id="chargePerHour" name="chargePerHour" step="0.01" required>
         </div>
+        <span class="form-invalid"><?php echo isset($data['chargePerHour_err']) ?  $data['chargePerHour_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="description">Description</label>
@@ -160,26 +188,32 @@
             <label for="contactNumber">Contact Number</label>
             <input type="text" id="contactNumber" name="contactNumber" required>
         </div>
+        <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data['contactNumber_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" required>
         </div>
+        <span class="form-invalid"><?php echo isset($data['email_err']) ?  $data['email_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="password">Password</label>
             <input type="password" id="password" name="password" required>
         </div>
+        <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="password_confirm">Confirm Password</label>
             <input type="password" id="password_confirm" name="password_confirm" required>
         </div>
+        <span class="form-invalid"><?php echo isset($data['password_confirm_err']) ?  $data['password_confirm_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="image">Profile Image</label>
             <input type="file" id="image" name="image" accept="image/*" required>
         </div>
+
+
 
         <div class="form-buttons">
             <button type="submit">Add Coach</button>

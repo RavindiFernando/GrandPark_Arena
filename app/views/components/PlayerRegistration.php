@@ -4,11 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0?v=<?php echo time(); ?>">
+    <meta name="theme-color" content="#9B0000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://kit.fontawesome.com/1c1508aefb.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <title>GPA-Registation</title>
     <link href="/GPA-FrontEnd/public/css/components/playerregistration.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -25,20 +30,18 @@
                     <div class="input-icon">
                         <input class="input-i" type="text" name="firstName" value="<?php echo isset($data['firstName']) ? htmlspecialchars($data['firstName']) : ''; ?>" required placeholder="First Name">
                         <i class="fas fa-user"></i>
-                        <span class="form-invalid"><?php echo isset($data['firstName_err']) ?  $data['firstName'] : ''; ?> </span>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['firstName_err']) ?  $data['firstName_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="text" name="lastName" value="<?php echo isset($data['lastName']) ? htmlspecialchars($data['lastName']) : ''; ?>" required placeholder="Last Name">
                         <i class="fas fa-user"></i>
-                        <span class="form-invalid"><?php echo isset($data['lastName_err']) ?  $data['lastName'] : ''; ?> </span>
-
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['lastName_err']) ?  $data['lastName_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="date" name="dateOfBirth" value="<?php echo isset($data['dateOfBirth']) ? htmlspecialchars($data['dateOfBirth']) : ''; ?>" required placeholder="Date of Birth">
                         <i class="fas fa-calendar"></i>
-                        <span class="form-invalid"><?php echo isset($data['dateOfBirth_err']) ?  $data['dateOfBirth'] : ''; ?> </span>
-
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['dateOfBirth_err']) ?  $data['dateOfBirth_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <select class="input-i" name="gender" required style="border: none">
                             <option value="" disabled selected>Select Gender</option>
@@ -46,30 +49,30 @@
                             <option value="Female" <?php echo isset($data['gender']) && $data['gender'] == 'Female' ? 'selected' : ''; ?>>Female</option>
                         </select>
                         <i class="fas fa-venus-mars"></i>
-                        <span class="form-invalid"><?php echo isset($data['gender_err']) ?  $data['gender'] : ''; ?> </span>
-
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['gender_err']) ?  $data['gender_err'] : ''; ?> </span>
+
                     <div class="input-icon">
                         <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required placeholder="Contact Number">
                         <i class="fas fa-phone"></i>
-                        <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data['contactNumber'] : ''; ?> </span>
-
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data['contactNumber_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" required placeholder="Enter email">
                         <i class="fas fa-envelope"></i>
-                        <span class="form-invalid"><?php echo isset($data['email_err']) ?  $data['email'] : ''; ?> </span>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['email_err']) ?  $data['email_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="password" name="password" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
                         <i class="fas fa-lock"></i>
-                        <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password'] : ''; ?> </span>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="password" name="confirmPassword" alue="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
                         <i class="fas fa-lock"></i>
-                        <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword'] : ''; ?> </span>
+                       
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword_err'] : ''; ?> </span>
                     <!-- <button type="submit" name="login" style="color: white;">Register</button> -->
                     <div class="form-register">
                         <center><input class="button" type="submit" value="Register"></center>
@@ -79,24 +82,27 @@
 
 
                 <!-- Academy Player Form -->
-                <!-- <form class="signup-container" id="sign_up" method=data" action='' style="opacity: 0; transform: translatex(-110%);"> -->
+               
                 <form class="signup-container" id="sign_up" method="POST" action="/GPA-FrontEnd/users/registerAcademyPlayer" style="opacity: 0; transform: translatex(-110%);">
     <!-- Add validation error messages for academy player form -->
-    <span class="form-invalid"><?php echo isset($data['firstName_err']) ? $data['firstName_err'] : ''; ?></span>
+  
     <!-- Add similar error spans for all fields -->
 
                     <div class="input-icon">
                         <input class="input-i" type="text" name="firstName" required placeholder="First Name">
                         <i class="fas fa-user"></i>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['firstName_err']) ?  $data['firstName_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="text" name="lastName" required placeholder="Last Name">
                         <i class="fas fa-user"></i>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['lastName_err']) ?  $data['lastName_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="date" name="dateOfBirth" required placeholder="Date of Birth">
                         <i class="fas fa-calendar"></i>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['dateOfBirth_err']) ?  $data['dateOfBirth_err'] : ''; ?> </span>
                     <div class="input-icon">
                     <select class="input-i" name="gender" required>
     <option value="" disabled selected>Select Gender</option>
@@ -110,10 +116,12 @@
                         <input class="input-i" type="tel" name="contactNumber" required placeholder="Contact Number">
                         <i class="fas fa-phone"></i>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data['contactNumber_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="email" name="email" required placeholder="Enter email">
                         <i class="fas fa-envelope"></i>
                     </div>
+                    <span class="form-invalid"><?php echo isset($data['email_err']) ?  $data['email_err'] : ''; ?> </span>
                     <div class="input-icon">
                         <input class="input-i" type="text" name="parentName" required placeholder="Parent Name">
                         <i class="fas fa-user-friends"></i>
@@ -138,12 +146,13 @@
                     <div class="input-icon">
     <input class="input-i" type="password" name="password" required placeholder="Enter password">
     <i class="fas fa-lock"></i>
+    <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password_err'] : ''; ?> </span>
 </div>
 <div class="input-icon">
     <input class="input-i" type="password" name="confirmPassword" required placeholder="Confirm password">
     <i class="fas fa-lock"></i>
 </div>
-
+<span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword_err'] : ''; ?> </span>
 <div class="form-register">
     <center><input class="button" type="submit" value="Register"></center>
 </div>
