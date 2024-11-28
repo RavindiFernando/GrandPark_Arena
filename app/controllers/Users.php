@@ -722,7 +722,7 @@
 
             session_regenerate_id(true);
 
-            switch ($_SESSION['userType']) {
+            switch ($_SESSION['user_role']) {
                 case 'Admin':
                     $redirectPage = 'pages/admindashboard';
                     break;
@@ -753,7 +753,7 @@
 /*             unset($_SESSION['user_name']); */
             session_destroy();
 
-            redirect('Users/login');
+            header('Location: ' . URLROOT . '/users/login');
         }
 
         public function isLoggedIn() {
