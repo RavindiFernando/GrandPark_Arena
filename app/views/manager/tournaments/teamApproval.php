@@ -68,7 +68,7 @@
     <div class="team-approval-container">
         <div class="tabs">
             <button class="tab active" id="teams-tab">Teams</button>
-            <button class="tab" id="completed-tab">Completed</button>
+            <button class="tab" id="completed-tab">Accepted Teams</button>
         </div>
 
         <!-- Pending Teams Section -->

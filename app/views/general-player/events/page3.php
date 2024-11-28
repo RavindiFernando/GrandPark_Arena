@@ -419,7 +419,5 @@ function filterByDate() {
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
 
-<footer id="main-footer">
-<?php include APPROOT . '/views/components/footer.php';?>
-</footer>
+
 </html>
