@@ -322,8 +322,10 @@
                     'profileImage' => '',
                     
                     'name_err' => '',
+                    'specialties_err' => '',
                      'chargePerHour_err' => '',
                      'credentials_err' => '',
+                     'description_err' => '',
                     'contactNumber_err' => '',
                     'email_err' => '',
                     'password_err' => '',
@@ -334,14 +336,19 @@
                 if (empty($data['name'])) {
                     $data['name_err'] = 'Please enter name';
                 }
-
+                if (empty($data['specialties'])) {
+                    $data['specialties_err'] = 'Please enter specialties';
+                }
                 if (empty($data['chargePerHour'])) {
                     $data['chargePerHour_err'] = 'Please enter charge per hour';
                 }
                 if (empty($data['credentials'])) {
                     $data['credentials_err'] = 'Please enter credentials';
                 }
-        
+                // Validate Description
+                if (empty($data['description'])) {
+                    $data['description_err'] = 'Please enter a description';
+                }
         
                 if (empty($data['contactNumber'])) {
                     $data['contactNumber_err'] = 'Please enter contact number';
@@ -423,7 +430,7 @@
                 // Make sure errors are empty
                 if (empty($data['name_err']) && empty($data['contactNumber_err']) && 
                     empty($data['email_err']) && empty($data['password_err']) && 
-                    empty($data['confirmPassword_err'])) {
+                    empty($data['confirmPassword_err']) && empty($data['description_err']) && empty($data['chargePerHour_err']) &&) {
         
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);

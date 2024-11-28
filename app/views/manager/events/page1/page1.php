@@ -155,7 +155,7 @@
     color: black;
     min-height: 50vh; /* Changed from fixed height to min-height */
     height: auto; /* Allow height to grow with content */
-    margin-left: 17%;
+    margin-left: 200px;
     overflow-y: auto; /* Add scrolling if content exceeds viewport */
     max-height: 80vh
 }
