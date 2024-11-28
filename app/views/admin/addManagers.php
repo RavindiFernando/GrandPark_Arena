@@ -176,7 +176,7 @@
 </head>
 
 <body>
-<div class="navbar">
+<div class="navbar" style="position: fixed; top: 0; width: 100%; z-index: 100;"></div>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
 <!--     <script>
         localStorage.setItem('userRole', 'admin');
@@ -239,22 +239,22 @@
         <!-- Manager 1 -->
         <div class="manager-card">
             <img src="/GPA-FrontEnd/public/images/manager1.png" alt="Manager 1 Photo">
-            <h4>John Doe</h4>
-            <p>john.doe@example.com</p>
+            <h4>John Fernando</h4>
+            <p>john@example.com</p>
         </div>
 
         <!-- Manager 2 -->
         <div class="manager-card">
             <img src="/GPA-FrontEnd/public/images/manager2.jpg" alt="Manager 2 Photo">
-            <h4>Jane Smith</h4>
-            <p>jane.smith@example.com</p>
+            <h4>Kavindu Perera</h4>
+            <p>kavindu@example.com</p>
         </div>
 
         <!-- Manager 3 -->
         <div class="manager-card">
             <img src="/GPA-FrontEnd/public/images/manager3.jpg" alt="Manager 3 Photo">
-            <h4>Michael Brown</h4>
-            <p>michael.brown@example.com</p>
+            <h4>Malin Ekanayake</h4>
+            <p>malin.brown@example.com</p>
         </div>
     </div>
 </div>

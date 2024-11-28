@@ -119,6 +119,7 @@
                             <span class="navbar-text">Dashboard</span>
                         </a>
                     </li>
+                    
                     <li>
                         <a href="/Gpa-frontend/Pages/approveAcademyPlayers">
                             <i class="fas fa-users-cog"></i>
