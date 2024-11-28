@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +11,10 @@
   <title>Upload Form</title>
 </head>
 <body>
+<div class="navbar">
+        <?php include APPROOT . '/views/components/navbar.php'; ?>
 
+    </div>
 <div class="form-container">
   <form action="/submit" method="POST" enctype="multipart/form-data">
     <h2>Post Details</h2>

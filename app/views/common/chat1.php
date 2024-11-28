@@ -191,6 +191,12 @@ if (isset($_POST['clear_chat'])) {
     </style>
 </head>
 <body>
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<!-- <script>
+        localStorage.setItem('userRole', 'coach');
+ </script> -->
+</div> 
     <div class="chat-container">
         <header class="chat-header">
             <h2>Player-Coach Chat</h2>

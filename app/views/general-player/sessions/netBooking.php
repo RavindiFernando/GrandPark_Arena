@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,9 +21,9 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+    <!-- <script>
         localStorage.setItem('userRole', 'general-player'); 
-    </script>
+    </script> -->
 
     <!-- <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
@@ -91,6 +96,7 @@
     <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> <!-- Net Booking specific logic -->
+    <?php include APPROOT . '/views/components/footer.php'; ?>
+
 </body>
-<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

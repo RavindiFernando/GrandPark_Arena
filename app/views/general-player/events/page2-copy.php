@@ -1,7 +1,9 @@
 <?php require_once '../../../../app/config/config.php'; ?>
 
-
-
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player','General-Player'])
+?>
 
 
 <!DOCTYPE html>
@@ -24,9 +26,7 @@
 <body>
 
 <?php include '../../components/navbar.php' ?>
-<script>
-        localStorage.setItem('userRole', 'general-player'); 
-    </script>
+
     
 <!--
     <div id="banner-section"></div>

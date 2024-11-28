@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,9 +15,9 @@
 </head>
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+<!--     <script>
         localStorage.setItem('userRole', 'academy-player');
-    </script>
+    </script> -->
 
     <div class="dashboard">
         <header>

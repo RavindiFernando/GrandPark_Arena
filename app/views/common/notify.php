@@ -26,9 +26,9 @@ $notifications = [
 <body>
 <div class="navbar">
 <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+<!--     <script>
         localStorage.setItem('userRole', 'admin');
-    </script>
+    </script> -->
 </div>
     <div class="notification-container">
         <h2>Notifications</h2>

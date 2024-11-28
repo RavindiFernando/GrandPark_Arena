@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +15,16 @@
 </style>
 </head>
 <body>
-    <div class="container">
+
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<!-- <script>
+        localStorage.setItem('userRole', 'coach');
+ </script> -->
+</div>     
+<div class="container">
+        <!-- Left Section with Image -->
+
         <div class="left-section">
             <img src="/GPA-FrontEnd/public/images/components/image.png" alt="Login Illustration">
         </div>

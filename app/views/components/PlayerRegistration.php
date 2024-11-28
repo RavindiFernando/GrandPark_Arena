@@ -11,12 +11,20 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <title>GPA-Registation</title>
+
     <link href="/GPA-FrontEnd/public/css/components/playerregistration.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<!-- <script>
+        localStorage.setItem('userRole', 'coach');
+ </script> -->
+</div> 
     <div class="lg-container">
         <div class="left-c">
             <div class="header">GrandParkArena</div>

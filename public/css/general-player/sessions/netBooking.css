@@ -148,6 +148,15 @@
     min-width: 100px;
 }
 
+.footer-container {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #676666;
+    text-align: center;
+    padding: 10px 0;
+  }
+  
 
 #amount-pay-input {
     padding: 8px;

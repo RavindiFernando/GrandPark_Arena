@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,9 +19,9 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+    <!-- <script>
         localStorage.setItem('userRole', 'general-player');
-    </script>
+    </script> -->
     
 
     <header class="header-background">
@@ -26,7 +31,6 @@
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
-
     <div id="coaches-container" class="coaches-container">
         <?php if(!empty($data['coaches'])): ?>
             <?php foreach($data['coaches'] as $coach): ?>
