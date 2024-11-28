@@ -82,7 +82,7 @@
 <!-- <script>
         localStorage.setItem('userRole', 'general-player'); 
     </script>
-
+-->
     
     <div class="venue-select-container">
         <div id="venue-select">
