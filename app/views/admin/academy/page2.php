@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Admin'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,9 +18,9 @@
 </head>
 <body>
 
-<script>
+<!-- <script>
         localStorage.setItem('userRole', 'admin'); 
-    </script> 
+    </script>  -->
     <div id="navbar-container"></div>
     <div class="navbar">
         <h1 class="text1">BOOKINGS</h1>

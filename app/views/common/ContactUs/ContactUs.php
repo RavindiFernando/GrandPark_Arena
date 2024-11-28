@@ -114,9 +114,9 @@
 <body>
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-        <script>
+<!--         <script>
             localStorage.setItem('userRole', 'guest');
-        </script>
+        </script> -->
     </div>
 
     <!-- Directions Box (Google Map) -->
