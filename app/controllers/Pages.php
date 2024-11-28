@@ -163,6 +163,11 @@
             require_once APPROOT . '/views/guest/tournaments/pastTournamentsAndMatches.php';
         }
 
+        public function pastTournamentsAndMatchesGuest() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/tournaments/pastTournamentsAndMatches.php';
+        }
+
         /*
         public function teamRegistration() {
             // Load the view
