@@ -259,8 +259,8 @@ acceptButtons.forEach(button => {
                     alert("Booking accepted successfully.");
                     
                     // Optionally, remove the booking row or update its appearance
-                    const row = button.closest('.table-row2');
-                    if (row) row.remove();
+                    //const row = button.closest('.table-row2');
+                    //if (row) row.remove();
                 } else {
                     alert("Failed to accept booking: " + data.message);
                 }
@@ -310,9 +310,9 @@ declineButtons.forEach(button => {
                 .then(data => {
                     if (data.success) {
                         // Remove the booking row
-                        const row = button.closest('.table-row');
-                        if (row) row.remove();
-                        alert("Booking declined successfully.");
+                        //const row = button.closest('.table-row');
+                        //if (row) row.remove();
+                        alert("Booking status set as declined successfully.");
                     } else {
                         //alert("Failed to decline booking: " + data.message);
                     }

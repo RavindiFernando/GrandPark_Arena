@@ -156,6 +156,7 @@ public function bookEvent()
                 // Insert booking into the database
                 if ($this->eventModel->addBooking($data, $playerId)) {
                     $_SESSION['bookingData'] = $data;
+                    $_SESSION['booking_success'] = true;
                     redirect('EventController/Bookinghistory', $data);
                     return;
                 } else {

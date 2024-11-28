@@ -414,8 +414,8 @@ function filterByDate() {
 
 
 
-    <script src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-    <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time();?>"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js?v=<?php echo time();?>"></script>
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
 
