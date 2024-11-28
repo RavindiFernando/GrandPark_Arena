@@ -145,7 +145,9 @@
             <div class="tournament-select">
                 <label for="tournament">Select Tournament:</label>
                 <select id="tournament">
-                    <option value="gpa-super-8s">GPA Super 8's</option>
+                    <option value="GPA sixers">GPA sixers</option>
+                    <option value="junior premire league">junior premire league</option>
+                    <option value="Dominators League">Dominators League</option>
                 </select>
             </div>
         </div>
