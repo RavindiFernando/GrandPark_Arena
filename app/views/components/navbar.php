@@ -107,17 +107,12 @@
                 `;
             } else if (userRole === 'Admin') {
                 navbarActions.innerHTML = `
-                    <a href="/"><i class="fas fa-th-large"></i></a>
+                    <a href="/Gpa-frontend/Pages/admindashboard"><i class="fas fa-th-large"></i></a>
                     <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
-                    <li>
-                        <a href="/Gpa-frontend/Pages/admindashboard">
-                            <i class="fas fa-tachometer-alt"></i>
-                            <span class="navbar-text">Dashboard</span>
-                        </a>
-                    </li>
+            
                     
                     <li>
                         <a href="/Gpa-frontend/Pages/approveAcademyPlayers">
@@ -127,13 +122,13 @@
                     </li>
                     <li>
                         <a href="/Gpa-frontend/Pages/galleryAdmin">
-                            <i class="fas fa-chart-line"></i>
+                            <i class="fas fa-camera"></i>
                             <span class="navbar-text">Manage Gallery</span>
                         </a>
                     </li>
                     <li>
                         <a href="/Gpa-frontend/Users/addManager">
-                            <i class="fas fa-chart-line"></i>
+                            <i class="fas fa-user-plus"></i>
                             <span class="navbar-text">Manager Creation</span>
                         </a>
                     </li>
@@ -245,7 +240,7 @@
                 navbarActions.innerHTML = `
                     <a href="/Gpa-frontend/pages/coachdashboard"><i class="fas fa-th-large"></i></a>
 
-                    <a href="<?php echo URLROOT; ?>pages/coachprofile"><i class="fas fa-user"></i></a>
+                    <a href="/GPA-FrontEnd/pages/coachprofile"><i class="fas fa-user"></i></a>
                     <a href="<?php echo URLROOT; ?>pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>`;
 
@@ -264,7 +259,7 @@
                             <span class="navbar-text">Update Availability</span>
                         </a>
                     </li>
-                    <li><a href="/Gpa-frontend/pages/chatSystem"><span class="navbar-text">→ Chat with Player</span></a></li>
+                    <li><a href="/Gpa-frontend/pages/chatSystem"><i class="fas fa-comments"></i><span class="navbar-text">Chat with Player</span></a></li>
                 `;
                 
                 /* sideNavbar.style.display = 'none'; */

@@ -26,6 +26,7 @@
             text-align: center;
             font-size: 2.5em;
             color: #fff;
+            margin-top: 50px;
             margin-bottom: 30px;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -138,16 +139,15 @@
     </style>
 </head>
 
-<body>
-    <div class="navbar">
+<br>
+    <div class="navbar"style="position: fixed; top: 0; width: 100%; z-index: 1000;">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
 <!--         <script>
             localStorage.setItem('userRole', 'admin'); // Set role for admin
         </script> -->
     </div>
-
     <div class="gallery-container">
-        <h2 class="gallery-title">Manage Gallery</h2>
+        <h3 class="gallery-title">Manage Gallery</h3>
 
         <!-- Admin Form for Adding Images -->
         <div class="admin-form">
