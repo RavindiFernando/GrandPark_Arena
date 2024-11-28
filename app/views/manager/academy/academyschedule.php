@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,8 +71,7 @@
 
     <script src="/GPA-FrontEnd/public/js/manager/academy/academyschedule.js"></script>
     <script >
-         localStorage.setItem('userRole', 'registered');
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function () ){
     const searchInput = document.getElementById("search");
     </script>
 

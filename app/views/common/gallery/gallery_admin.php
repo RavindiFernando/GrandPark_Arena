@@ -141,9 +141,9 @@
 <body>
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-        <script>
+<!--         <script>
             localStorage.setItem('userRole', 'admin'); // Set role for admin
-        </script>
+        </script> -->
     </div>
 
     <div class="gallery-container">

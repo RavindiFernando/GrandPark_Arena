@@ -21,8 +21,15 @@ $notifications = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notifications</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/common/notify/notify.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
 </head>
 <body>
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<!--     <script>
+        localStorage.setItem('userRole', 'admin');
+    </script> -->
+</div>
     <div class="notification-container">
         <h2>Notifications</h2>
         <?php foreach ($notifications as $notification): ?>

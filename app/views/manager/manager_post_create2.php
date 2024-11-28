@@ -1,4 +1,8 @@
 <?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
+<?php
 // Sample notifications array with images and long content
 $notifications = [
     [
@@ -25,6 +29,7 @@ $notifications = [
     <link rel="stylesheet" href="../../../public/css/manager/manager_post_create2.css">
 </head>
 <body>
+<?php include APPROOT . '/views/components/navbar.php'; ?>
     <div class="notification-container">
         <h2>Notifications</h2>
         <?php foreach ($notifications as $notification): ?>

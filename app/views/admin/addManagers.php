@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Admin'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -174,9 +178,9 @@
 <body>
 <div class="navbar">
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+<!--     <script>
         localStorage.setItem('userRole', 'admin');
-    </script>
+    </script> -->
 </div>
 
 <br/>

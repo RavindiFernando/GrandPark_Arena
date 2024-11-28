@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +19,7 @@
 <?php include APPROOT. '/views/components/navbar.php'; ?>
 <script>
         localStorage.setItem('userRole', 'manager'); 
-    </script>
+    </script> -->
     <div class="navbar">
         <h1 class="text1">CANCEL PAID BOOKINGS</h1>
     </div>

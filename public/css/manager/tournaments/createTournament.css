@@ -1,0 +1,105 @@
+.navbar {
+    width: 100%;
+    margin-bottom: 20px;
+    position: fixed;
+    top: 0;
+    background-color: #000; /* Ensure the navbar has a background color */
+    z-index: 1000; /* Ensure the navbar is above other content */
+}
+
+/* Booking Form Container */
+.booking-form-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+/* Box container */
+.box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 500px; /* Adjust width for a compact layout */
+    background-color: #333;
+    border-radius: 30px;
+}
+
+/* Rectangle styling */
+.rectangle {
+    background-color: #333; /* Black background for form box */
+    padding: 20px;
+    border-radius: 30px; /* Rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+    width: 100%; /* Full width of the box */
+}
+
+/* Form Styling */
+.team-registration-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Label Styling */
+.form-group label {
+    color: #fff; /* White text for labels */
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Input Field Styling */
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: none; /* Remove borders */
+    background-color: #fff; /* White background */
+    color: #000; /* Black text */
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Submit Button Styling */
+.form-submitbutton {
+    background-color: #4CAF50; /* Green background for submit button */
+    color: #fff; /* White text */
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.form-submitbutton:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+/* Edit Button */
+.edit-button {
+    background-color: #fff; /* White background for edit button */
+    color: #000; /* Black text */
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.edit-button:hover {
+    background-color: #ccc; /* Light gray background on hover */
+}

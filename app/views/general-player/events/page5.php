@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player','General-Player'])
+?>
+
 <html>
 <head>
     <meta charset="UTF-8">

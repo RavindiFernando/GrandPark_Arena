@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player','General-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,9 +19,9 @@
 
 <body>
     <?php include '../../components/navbar.php'; ?>     
-    <script>
+<!--     <script>
         localStorage.setItem('userRole', 'general-player'); 
-    </script>
+    </script> -->
 
     <div class="booking-container">
         <div class="tab-header">

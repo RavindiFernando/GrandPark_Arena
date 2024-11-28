@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Manager'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,15 +17,12 @@
 </head>
 
 <body>
-    <?php
-    // Assuming you'd like to set user role dynamically
-    echo "<script>
+<div class="navbar">
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
+<!--     <script>
         localStorage.setItem('userRole', 'manager');
-    </script>";
-    ?>
-    
-    <div id="navbar-container"></div>
-    <script src="../../../../public/js/components/navbar.js"></script>
+    </script> -->
+</div>
 
     <header class="header-background">
         <img src="../../../../public/images/coachPageImg.png" alt="Background Image">

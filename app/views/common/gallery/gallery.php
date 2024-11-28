@@ -94,9 +94,9 @@
 <body>
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-        <script>
+<!--         <script>
             localStorage.setItem('userRole', 'guest');
-        </script>
+        </script> -->
     </div>
 
     <br/>
@@ -127,5 +127,5 @@
         </div>
     </div>
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

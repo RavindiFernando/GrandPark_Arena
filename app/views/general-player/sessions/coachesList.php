@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,19 +19,18 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+    <!-- <script>
         localStorage.setItem('userRole', 'general-player');
-    </script>
+    </script> -->
     
 
     <header class="header-background">
-        <img src="/GPA-FrontEnd/public/images/coachPageImg.png" alt="Background Image">
+        <img src="/GPA-FrontEnd/public/images/privateCoachingg.jpg" alt="Background Image">
         <div class="header-text">
             <h2>COACHES</h2>
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
-
     <div id="coaches-container" class="coaches-container">
         <?php if(!empty($data['coaches'])): ?>
             <?php foreach($data['coaches'] as $coach): ?>
@@ -80,5 +84,5 @@
     <!-- <script src="../../../../public/js/general-player/sessions/coachesList.js"></script> -->
     
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

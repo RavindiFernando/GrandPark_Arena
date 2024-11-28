@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,9 +22,9 @@
 <body>
 <div class="navbar">
 <?php include APPROOT . '/views/components/navbar.php'; ?>
-<script>
-        localStorage.setItem('userRole', 'general-player');
- </script>
+<!-- <script>
+        localStorage.setItem('userRole', 'guest');
+ </script> -->
 </div>
 
     <div id="banner-section"></div>
@@ -72,5 +77,5 @@
     <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

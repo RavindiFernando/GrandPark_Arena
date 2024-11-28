@@ -7,7 +7,13 @@
   <title>Payment Form</title>
 </head>
 <body>
-  <div class="payment-form">
+<div class="navbar">
+<?php include APPROOT . '/views/components/navbar.php'; ?>
+<!-- <script>
+        localStorage.setItem('userRole', 'coach');
+ </script> -->
+</div>   
+<div class="payment-form">
     <form>
       <div class="form-group">
         <label for="card-name">Name on Card</label>

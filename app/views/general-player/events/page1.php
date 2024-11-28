@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player','General-Player'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,9 +20,9 @@
 <body>
     
 <?php include APPROOT. '/views/components/navbar.php'; ?>
-<script>
+    <!-- <script>
         localStorage.setItem('userRole', 'general-player'); 
-    </script>
+    </script> -->
 
     <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>

@@ -19,11 +19,52 @@ label {
 .calendar-container {
     flex: 0.8; /* Allows the calendar to take up available space */
 }
+.header-text {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: rgb(190, 187, 187);
+    z-index: 2;
+    
+    opacity: 0; /* Hidden initially */
+    animation: slideUpFadeIn 1.5s ease-out forwards; /* One-time animation */
+}
 
+.header-text h2 {
+    font-size: 2.5rem;
+    margin: 0;
+}
 .sub-navbar {
     display: flex;
     flex-direction: column;
     gap: 15px;
+}
+
+/* Header Background */
+.header-background {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    
+    overflow: hidden; /* Ensures only the header height is visible */
+}
+
+.header-background img {
+    position: absolute;
+    top: 0;
+    left: 50%; /* Align the center of the image with the center of the container */
+    transform: translateX(-50%); /* Center the image horizontally */
+    width: 100%; /* Adjust the width of the image as needed */
+    height: auto;
+    object-fit: cover;
+    opacity: 0.5;
+    z-index: 1;
+    /* Add a fading effect to blend edges */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    animation: moveDown 5s infinite alternate ease-in-out; /* Smooth vertical animation */
 }
 
 .selects-container {
@@ -69,6 +110,35 @@ label {
 #venue-select:focus, #coach-select:focus {
     border-color: #00a236;
     outline: none;
+}
+
+.coach-card {
+    background-color: #1c1c1c;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 10px;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.coach-card img {
+    width: 100px;
+    height: 100px;
+    align-items: center;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid #555;
+}
+
+.coach-card h4 {
+    margin: 10px 0 5px;
+}
+
+.coach-card p {
+    font-size: 0.9em;
+    color: #ccc;
 }
 
 /* Booking Details */
@@ -313,5 +383,25 @@ label {
 
     .booking-details-section {
         width: 100%;
+    }
+}
+
+@keyframes moveDown {
+    0% {
+        transform: translate(-50%, -500px); /* Move up while keeping it horizontally centered */
+    }
+    100% {
+        transform: translate(-50%, -100px); /* Move down while staying horizontally centered */
+    }
+}
+
+@keyframes slideUpFadeIn {
+    0% {
+        transform: translate(-50%, 20%); /* Starts below its position */
+        opacity: 0; /* Fully transparent */
+    }
+    100% {
+        transform: translate(-50%, -50%); /* Final position */
+        opacity: 1; /* Fully visible */
     }
 }

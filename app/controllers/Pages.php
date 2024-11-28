@@ -163,6 +163,11 @@
             require_once APPROOT . '/views/guest/tournaments/pastTournamentsAndMatches.php';
         }
 
+        public function pastTournamentsAndMatchesGuest() {
+            // Load the view
+            require_once APPROOT . '/views/general-player/tournaments/pastTournamentsAndMatches.php';
+        }
+
         /*
         public function teamRegistration() {
             // Load the view
@@ -212,6 +217,11 @@
         public function Table_scheduleMatch() {
             // Load the view
             require_once APPROOT . '/views/manager/tournaments/Table_scheduleMatch.php';
+        }
+
+        public function createTournament() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/createTournament.php';
         }
 
         /*
@@ -312,6 +322,11 @@
     public function approveAcademyPlayers() {
         // Load the view
         require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
+    }
+
+    public function chatSystem() {
+        // Load the view
+        require_once APPROOT . '/views/common/home/chat.php';
     }
 
 

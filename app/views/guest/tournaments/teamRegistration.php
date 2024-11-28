@@ -1,3 +1,7 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -145,9 +149,9 @@
 <body>
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-        <script>
+<!--         <script>
             localStorage.setItem('userRole', 'general-player'); 
-        </script>
+        </script> -->
     </div>
 
     <div class="team-registration-container">
@@ -157,10 +161,10 @@
                 <label for="Tournament">Tournament</label>
                 <select id="Tournament" name="Tournament" required>
                     <option value="" disabled selected>Select Tournament</option>
-                    <option value="102">Winter Tournament</option>
-                    <option value="101">Summer Championship</option>
-                    <option value="104">Summer Champ</option>
-                    <option value="103">Winter Champ</option>
+                    <option value="102">junior premire league</option>
+                    <option value="101">GPA sixers</option>
+                    <!-- <option value="104">Summer Champ</option> -->
+                    <option value="103">Dominators League</option>
                 </select>
                 <input type="hidden" id="TournamentName" name="TournamentName">
             </div>
@@ -203,4 +207,5 @@
         </div>
     </div>
 </body>
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

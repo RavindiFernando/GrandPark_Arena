@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Academy-Player','General-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,9 +21,9 @@
 
 
 <?php include '../../components/navbar.php' ?>
-<script>
+<!-- <script>
         localStorage.setItem('userRole', 'genaral-player'); 
-    </script>
+    </script> -->
     
 
     <div class="tournament-container">

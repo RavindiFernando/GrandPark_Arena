@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,9 +21,9 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+    <!-- <script>
         localStorage.setItem('userRole', 'general-player'); 
-    </script>
+    </script> -->
 
     <!-- <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
@@ -32,7 +37,13 @@
         const bannerElement = createBanner(sessionBannerItems, false);
         document.getElementById('banner-section').appendChild(bannerElement);
     </script> -->
-    
+    <header class="header-background">
+        <img src="/GPA-FrontEnd/public/images/netBooking.jpeg" alt="Background Image">
+        <div class="header-text">
+            <h2>NET BOOKING</h2>
+            <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
+        </div>
+    </header>
     <div class="venue-select-container">
         <select id="venue-select">
             <option value="Net A - Machine">Net A (With Bowling Machine)</option>
@@ -91,6 +102,7 @@
     <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> <!-- Net Booking specific logic -->
-</body>
+    <?php include APPROOT . '/views/components/footer.php'; ?>
 
+</body>
 </html>

@@ -1,11 +1,18 @@
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
+.navbar {
+    width: 100%;
+    position: fixed; /* Keeps it at the top */
+    top: 0;
+    left: 0;
+    background-color: #2b2b2b; /* Or your preferred color */
+    z-index: 10; /* Ensures it stays on top of other components */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
 body {
-    background-color: #e6deeca8;
+    background-color: #000;
     height: 100vh;
     display: grid;
     place-items: center;
@@ -13,7 +20,7 @@ body {
 }
 
 .lg-container {
-    background-color: black;
+    background-color: #dbdbdb;
     width: 800px;
     height: fit-content;
     border-radius: 8px;
@@ -219,7 +226,7 @@ body {
 
 /* Add space around the overall container */
 .lg-container {
-    background-color: black;
+    
     width: 800px;
     height: fit-content;
     border-radius: 8px;
@@ -273,4 +280,178 @@ body {
     cursor: pointer;
     width: 100%;
     transition: all 0.6s ease;
+}
+
+.content {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.signup-container, .login-container {
+    width: 100%;
+    transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.signup-container {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.login-container {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.content {
+    position: relative;
+    width: 100%;
+    min-height: 400px; /* Increased height to accommodate academy form */
+    overflow: visible;
+}
+
+.signup-container, .login-container {
+    width: 100%;
+    height: auto; /* Allow natural height */
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+    padding-bottom: 20px; /* Add some bottom spacing */
+}
+
+.lg-container .left-c {
+    padding: 25px 20px;
+    flex: 2.5;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto; /* Enable scrolling if content is too long */
+    max-height: 90vh; /* Limit maximum height to viewport height */
+}
+
+/* Enhanced container styling */
+.lg-container {
+    background-color: rgba(219, 219, 219, 0.566);
+    width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    margin: 30px;
+    padding: 25px;
+}
+
+/* Refined input fields */
+.lg-container .input-icon {
+    border-radius: 8px;
+    padding: 12px 15px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.lg-container .input-icon:hover {
+    border-color: #9B0000;
+    box-shadow: 0 0 0 2px rgba(155, 0, 0, 0.1);
+}
+
+.lg-container .input-icon:focus-within {
+    border-color: #9B0000;
+    box-shadow: 0 0 0 3px rgba(155, 0, 0, 0.15);
+}
+
+/* Enhanced buttons */
+.lg-container form button, 
+.form-register .button {
+    padding: 12px;
+    background-color: #9B0000;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(155, 0, 0, 0.2);
+}
+
+/* Improved typography */
+.header {
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #9B0000, #ff1a1a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lg-i {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+}
+
+/* Enhanced right section */
+.lg-container .right-c {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.right-c .content h1 {
+    font-size: 28px;
+    line-height: 1.4;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.right-c .content .right-btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Login link span styling */
+span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+span a {
+    color: #9B0000;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+span a:hover {
+    color: #ff1a1a;
+    text-decoration: underline;
+}
+
+/* Form validation error span styling */
+.form-invalid {
+    color: #FF0000;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    display: block;
+    padding-left: 15px;
+}
+
+/* Success message span styling */
+.success {
+    color: #4CAF50;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* Error message span styling */
+.error {
+    color: #FF0000;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    margin: 10px 0;
 }
