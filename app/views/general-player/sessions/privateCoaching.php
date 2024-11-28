@@ -106,5 +106,5 @@
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/privateCoaching.js?v=<?php echo time(); ?>"></script>
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>
