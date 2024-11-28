@@ -64,10 +64,12 @@ class M_Team {
                 team.teamId,
                 team.category, 
                 team.teamName, 
+                team.status,
+                team.managerName,
                 tournament.tournamentName
             FROM team
             INNER JOIN tournament ON team.tournamentId = tournament.tournamentID
-            WHERE team.status = 'Pending'
+            
         ");
         return $this->db->resultSet();
         }    

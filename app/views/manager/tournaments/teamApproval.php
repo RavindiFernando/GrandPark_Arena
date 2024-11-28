@@ -73,32 +73,36 @@
 
         <!-- Pending Teams Section -->
         <div class="content" id="teams-content">
-            <div class="filters">
-                <select class="filter" id="tournament-filter">
-                    <option>Tournament name</option>
-                </select>
-            </div>
-            <div class="team-list" id="pending-teams-list">
-                <?php if (!empty($data['tournaments'])): ?>
-                    <?php foreach ($data['tournaments'] as $team): ?>
-                        <div class="team-entry">
-                            <div class="team-info">
-                                <div class="date"><?= htmlspecialchars($team->category) ?></div>
-                                <div class="tournament-name"><?= htmlspecialchars($team->tournamentName) ?></div>
-                                <div class="team-name"><?= htmlspecialchars($team->teamName) ?></div>
-                            </div>
-                            <button class="view-info-btn">View info</button>
-                            <div class="action-buttons">
-                                <button class="accept-btn" data-id="<?= htmlspecialchars($team->teamId) ?>">Accept</button>
-                                <button class="decline-btn" data-id="<?= htmlspecialchars($team->teamId) ?>">Decline</button>
-                            </div>
+    <div class="filters">
+        <select class="filter" id="tournament-filter">
+            <option>Tournament name</option>
+        </select>
+    </div>
+    <div class="team-list" id="pending-teams-list">
+        <?php if (!empty($data['tournaments'])): ?>
+            <?php foreach ($data['tournaments'] as $team): ?>
+                <?php if ($team->status === 'Pending'): ?>
+                    <div class="team-entry">
+                        <div class="team-info">
+                            <div class="date"><?= htmlspecialchars($team->category) ?></div>
+                            <div class="tournament-name"><?= htmlspecialchars($team->tournamentName) ?></div>
+                            <div class="team-name"><?= htmlspecialchars($team->teamName) ?></div>
                         </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p>No pending teams found.</p>
+                        <button class="view-info-btn">View info</button>
+                        <div class="action-buttons">
+                            <button class="accept-btn" data-id="<?= htmlspecialchars($team->teamId) ?>">Accept</button>
+                            <button class="decline-btn" data-id="<?= htmlspecialchars($team->teamId) ?>">Decline</button>
+                        </div>
+                    </div>
                 <?php endif; ?>
-            </div>
-        </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No pending teams found.</p>
+        <?php endif; ?>
+    </div>
+</div>
+
+        
 
          
         <div class="content" id="completed-content" style="display: none;">
@@ -117,7 +121,7 @@
                         <tr>
                             <td><?= htmlspecialchars($team->category) ?></td>
                             <td><?= htmlspecialchars($team->tournamentName) ?></td>
-                            <td><?= htmlspecialchars($team->teamName) ?></td>
+                            <td><?= htmlspecialchars($team->managerName) ?></td>
                         </tr>
                     <?php endif; ?>
                 <?php endforeach; ?>
