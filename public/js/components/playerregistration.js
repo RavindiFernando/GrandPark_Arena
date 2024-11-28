@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
         signupLink: document.getElementById("sga"),
     };
 
-    // Helper function to toggle forms
     const toggleForm = (showAcademy) => {
         if (showAcademy) {
             elements.signinSection.classList.remove("active");
@@ -36,8 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
             elements.signupForm.style.opacity = "0";
         }
     };
-    
-    
+
     // Event listeners
     elements.signupButton.addEventListener("click", () => toggleForm(true));
     elements.loginButton.addEventListener("click", () => toggleForm(false));
