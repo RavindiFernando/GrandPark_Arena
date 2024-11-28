@@ -206,46 +206,56 @@
 <div class="form-container">
     <h2>Add a New Coach</h2>
 
+    <?php if (!empty($error)): ?>
+            <p class="error"><?php echo $error; ?></p>
+        <?php endif; ?>
+
+        <?php if (!empty($success)): ?>
+            <p class="success"><?php echo $success; ?></p>
+        <?php endif; ?>
+
     <form action="<?php echo URLROOT; ?>/users/addCoach" method="POST" enctype="multipart/form-data">
 
         <div class="form-group">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
+            <input type="text" id="name" name="name" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" required>
             
         </div>
         <span class="form-invalid"><?php echo isset($data['name_err']) ?  $data['name_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="specialties">Specialties</label>
-            <textarea id="specialties" name="specialties" rows="2" required></textarea>
+            <textarea id="specialties" name="specialties" rows="2" value="<?php echo isset($data['specialties']) ? htmlspecialchars($data['specialties']) : ''; ?>" required></textarea>
         </div>
+        <span class="form-invalid"><?php echo isset($data['specialties_err']) ?  $data['specialtiess_err'] : ''; ?> </span>
         
         <div class="form-group">
             <label for="credentials">Credentials</label>
-            <textarea id="credentials" name="credentials" rows="3" required></textarea>
+            <textarea id="credentials" name="credentials" rows="3" value="<?php echo isset($data['credentials']) ? htmlspecialchars($data['credentials']) : ''; ?>" required></textarea>
         </div>
         <span class="form-invalid"><?php echo isset($data['credentials_err']) ?  $data['credentials_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="chargePerHour">Charge per Hour</label>
-            <input type="number" id="chargePerHour" name="chargePerHour" step="0.01" required>
+            <input type="number" id="chargePerHour" name="chargePerHour" step="0.01" value="<?php echo isset($data['chargePerHour']) ? htmlspecialchars($data['chargePerHour']) : ''; ?>"required>
         </div>
         <span class="form-invalid"><?php echo isset($data['chargePerHour_err']) ?  $data['chargePerHour_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4" required></textarea>
+            <textarea id="description" name="description" rows="4" value="<?php echo isset($data['description']) ? htmlspecialchars($data['description']) : ''; ?>" required></textarea>
         </div>
+        <span class="form-invalid"><?php echo isset($data['description_err']) ?  $data['description_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="contactNumber">Contact Number</label>
-            <input type="text" id="contactNumber" name="contactNumber" required>
+            <input type="text" id="contactNumber" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required>
         </div>
         <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data['contactNumber_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>"required>
         </div>
         <span class="form-invalid"><?php echo isset($data['email_err']) ?  $data['email_err'] : ''; ?> </span>
 
@@ -263,7 +273,7 @@
 
         <div class="form-group">
             <label for="image">Profile Image</label>
-            <input type="file" id="image" name="image" accept="image/*" required>
+            <input type="file" id="image" name="image" accept="image/*" value="<?php echo isset($data['image']) ? htmlspecialchars($data['image']) : ''; ?>" required>
         </div>
 
 
