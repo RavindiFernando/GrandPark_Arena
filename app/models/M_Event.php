@@ -129,23 +129,20 @@ class M_Event
     }
     
     //for the calander
-    public function getConfirmedSlots($date) {
-        $query = "SELECT * FROM event WHERE  date = :date AND status = 'confirmed'";
+    public function getConfirmedSlots() {
+        $query = "SELECT DISTINCT date FROM event WHERE status = 'confirmed'";
         $this->db->query($query);
-        
-        $this->db->bind(':date', $date);
-        $this->db->execute();
-    
-                // If there are overlapping bookings, deny the new booking
-                if ($this->db->rowCount() > 0) {
-                    return true; // Slot is already booked for this time period
-                }
-            
-                // If no confirmed bookings for the entire day, and no overlap in the requested time slot, allow booking
-                return true;
+        if($this->db->execute()) {
+            return $this->db->resultSet();
+        }
+        return [];
     }
+    
 
 
+
+    
+    
     
     
     }

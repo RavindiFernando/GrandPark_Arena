@@ -148,13 +148,16 @@
 }
 .booking-table {
     max-width: 1205px;
-    margin: -10px auto; /* Remove top margin to bring the table closer to the buttons */
+    margin: -10px auto;
     background-color: rgb(206, 206, 206);
     padding: 20px;
     border-radius: 10px;
     color: black;
-    height: 50vh;
+    min-height: 50vh; /* Changed from fixed height to min-height */
+    height: auto; /* Allow height to grow with content */
     margin-left: 17%;
+    overflow-y: auto; /* Add scrolling if content exceeds viewport */
+    max-height: 80vh
 }
 
 .table-row2 {
@@ -335,9 +338,9 @@ declineButtons.forEach(button => {
         <h1 class="text1">BOOKINGS</h1>
     </div>-->
     <div class="tabs">
-        <button class="tab active" id="request-tab" onclick="showContent('request')">Request Booking</button>
-        <button class="tab" id="previous-tab" onclick="showContent('previous')">Accept Request Bookings</button>
-        <button class="tab" id="decline-tab" onclick="showContent('decline')">Confirm Booking</button>
+        <button class="tab active" id="request-tab" onclick="showContent('request')">Pending Booking</button>
+        <button class="tab" id="previous-tab" onclick="showContent('previous')">Confirmed Bookings</button>
+        <button class="tab" id="decline-tab" onclick="showContent('decline')">Paid Booking</button>
         
     </div>
     <div class="tab-contents">

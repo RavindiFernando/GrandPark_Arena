@@ -20,20 +20,27 @@
 </head>
 <body>
 <style>
+    #main-footer {
+    
+    bottom: 0;
+    width: 100%;
+    
+}
+
 .error-message {
     color: red;
     font-weight: bold;
     margin-bottom: 10px;
     padding: 1px;
-    background-color: #646262;
+    background-color: #a29f9f;
     
     border-radius: 5px;
 }
 
 .request1{
 
-    background-color: #606060;
-    color: whitesmoke;
+    background-color: white;
+    color: red;
     padding: 8px 5px;
     margin-top: 20px;
     border: 1px solid transparent;
@@ -60,121 +67,32 @@
 
 /* calander css*/
 
+.confirmed-date {
+    background-color: rgba(255, 0, 0, 0.2) !important;
+    pointer-events: none !important;
+    color: #999 !important;
+    cursor: not-allowed !important;
+    transition: all 0.3s ease-in-out;
+    opacity: 0.7;
+}
+
 </style>
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>
 <!-- <script>
         localStorage.setItem('userRole', 'general-player'); 
-    </script> -->
-<!--
-<script>
-    // Common Calendar Functions
-const venueSelect = document.getElementById('venue-select');
-const calendarGrid = document.getElementById('calendar-grid');
-const timeSlots = document.getElementById('time-slots');
-const currentMonthElement = document.getElementById('current-month');
-const prevMonthButton = document.getElementById('prev-month');
-const nextMonthButton = document.getElementById('next-month');
+    </script>
 
-let currentDate = new Date();
-let selectedDate = null;
-
-function renderCalendar() {
-    const year = currentDate.getFullYear();
-    const month = currentDate.getMonth();
-    
-    currentMonthElement.textContent = new Date(year, month, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
-    
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    
-    calendarGrid.innerHTML = '';
-    
-    // Pad empty divs for days before the 1st of the month
-    for (let i = 0; i < firstDay; i++) {
-        calendarGrid.appendChild(document.createElement('div'));
-    }
-    
-    // Render days of the month
-    for (let day = 1; day <= daysInMonth; day++) {
-        const dayElement = document.createElement('div');
-        dayElement.classList.add('calendar-day');
-        dayElement.textContent = day;
-        dayElement.addEventListener('click', () => selectDate(new Date(year, month, day)));
-        calendarGrid.appendChild(dayElement);
-    }
-    
-    updateCalendarState();
-}
-
-function selectDate(date) {
-    selectedDate = date;
-    updateCalendarState();
-}
-
-function updateCalendarState() {
-    renderTimeSlots(); // Render time slots based on the selected date and venue
-}
-
-function renderTimeSlots() {
-    timeSlots.innerHTML = '';
-    
-    if (selectedDate) {
-        const venue = venueSelect.value;
-        const formattedDate = formatDate(selectedDate);
-        
-        // Fetch and display available time slots for the selected venue and date
-        // You would typically make an AJAX call or fetch request to your backend here.
-        // Example: fetch(`/api/timeslots?date=${formattedDate}&venue=${venue}`).then(...)
-    }
-}
-
-function formatDate(date) {
-    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-}
-
-// Navigate to the previous or next month
-prevMonthButton.addEventListener('click', () => {
-    currentDate.setMonth(currentDate.getMonth() - 1);
-    renderCalendar();
-});
-nextMonthButton.addEventListener('click', () => {
-    currentDate.setMonth(currentDate.getMonth() + 1);
-    renderCalendar();
-});
-
-// Initial calendar render
-renderCalendar();
-
-    </script>-->
-
-    
-<!--
-    <div id="banner-section"></div>
-
-<script src="../../../../../public/js/components/banner.js"></script>
-<script>
-    // Example usage
-    const homeBannerItems = [
-        { text: "Welcome to Our Platform", src: "../../../../../public/images/image3.jpg", type: "image" },
-        { text: "Discover Our Services", src: "../../../../../public/images/image2.jpg", type: "image" },
-        { text: "Experience the Best", src: "../../../../../public/videos/video1.mp4", type: "video" }
-    ];
-
-    const bannerElement = createBanner(homeBannerItems, false);
-    document.getElementById('banner-section').appendChild(bannerElement);
-</script>
--->
     
     <div class="venue-select-container">
         <div id="venue-select">
-        Indoor Ground
+        Outdoor Ground
 </div>
     </div>
-
+    <div class="calendar">
     <div class="booking-container">
         <!-- Include the calendar component -->
-
+        
             <?php include APPROOT.'/views/components/calendar.php'; ?>
 
         <!-- Booking Details -->
@@ -188,10 +106,10 @@ renderCalendar();
 
         </div>
     </div>
-
+    </div>
 
     
-
+    
 
     <div class="booking-form-container">
         <div class="booking-form">
@@ -223,35 +141,35 @@ renderCalendar();
                     <label for="time-from">Time *</label>
                     <div class="time-selects">
                         <select id="time-from"  name="time_from" required>
-                            <option value="" disabled selected>From</option> 
+                            <option value="from" disabled selected>From</option> 
                             <option value="08:00">8.00 </option>
-                            
+                            <option value="10:00">9.00</option>
                             <option value="10:00">10.00</option>
-                            
+                            <option value="12:00">11.00</option>
                             <option value="12:00">12.00</option>
-                            
-                            <!--<option value="14:00">14.00</option>
-                            
+                            <option value="14:00">13.00</option>
+                            <option value="14:00">14.00</option>
+                            <option value="16:00">15.00</option>
                             <option value="16:00">16.00</option>
-                           
+                            <option value="16:00">17.00</option>
                             <option value="18:00">18.00</option>
-                            
-                            <option value="20:00">20.00</option>-->
+                            <option value="20:00">19.00</option>
+                            <option value="20:00">20.00</option>
                         </select>
                         <select id="time-to" name="time_to" required>
-                            <option value="" disabled selected>To</option> 
-                            <!--<option value="08:00">8.00 </option>
-                            
+                            <option value="To" disabled selected>To</option> 
+                            <option value="08:00">8.00 </option>
+                            <option value="10:00">9.00</option>
                             <option value="10:00">10.00</option>
-                            
+                            <option value="12:00">11.00</option>
                             <option value="12:00">12.00</option>
-                            
-                            <option value="14:00">14.00</option>-->
-                            
+                            <option value="14:00">13.00</option>
+                            <option value="14:00">14.00</option>
+                            <option value="16:00">15.00</option>
                             <option value="16:00">16.00</option>
-                           
+                            <option value="16:00">17.00</option>
                             <option value="18:00">18.00</option>
-                            
+                            <option value="20:00">19.00</option>
                             <option value="20:00">20.00</option>
                         </select>
                     </div>
@@ -286,16 +204,19 @@ renderCalendar();
         </div>
     </div>
 
+   
 
      
 
-    <script src="/GPA-FrontEnd/public/js/general-player/events/page2/page2.js"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/events/page2/page2.js?v=<?php echo time();?>"></script>
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
    
-    <script src="/GPA-FrontEnd/public/js/general-player/events/page2/booking.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/homecard.js"></script>
+    <script src="/GPA-FrontEnd/public/js/general-player/events/page2/booking.js?v=<?php echo time();?>"></script>
+    <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time();?>"></script>
     
 
 </body>
+
+
 
 </html>
