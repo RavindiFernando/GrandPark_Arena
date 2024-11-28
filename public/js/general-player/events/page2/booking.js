@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     const day = String(dateElement.textContent).padStart(2, '0');
                     const month = String(currentDate.getMonth() + 1).padStart(2, '0');
                     const year = currentDate.getFullYear();
-                    const fullDate = `${year}-${month}-${day}`;
+                    const fullDate = ${year}-${month}-${day};
                     
                     console.log('Checking date:', fullDate, 'Confirmed:', confirmedDatesSet.has(fullDate));
                     
@@ -64,6 +64,6 @@ document.addEventListener("DOMContentLoaded", function() {
             nextMonthBtn.addEventListener('click', () => {
                 setTimeout(updateCalendarWithConfirmedDates, 100);
             });
-        }
-    }
+        }
+    }
 });
