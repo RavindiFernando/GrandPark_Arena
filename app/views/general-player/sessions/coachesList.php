@@ -80,5 +80,5 @@
     <!-- <script src="../../../../public/js/general-player/sessions/coachesList.js"></script> -->
     
 </body>
-
+<?php include APPROOT . '/views/components/footer.php'; ?>
 </html>
