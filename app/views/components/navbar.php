@@ -30,7 +30,7 @@
     </div>
 
     <script>
-        const userRole = localStorage.getItem('userRole') || 'guest'; // Default to 'guest' if not set
+    var userRole = "<?php echo isset($_SESSION['user_role']) ? $_SESSION['user_role'] : 'guest'; ?>";
         function setNavbar(userRole) {
             const navbarActions = document.getElementById('navbar-actions');
             const navbarLinks = document.getElementById('navbar-links');
@@ -41,7 +41,7 @@
             navbarLinks.innerHTML = '';
             navbarSecondaryLinks.innerHTML = '';
 
-            if (userRole === 'manager') {
+            if (userRole === 'Manager') {
                 navbarActions.innerHTML = `
                     <a href="<?php echo URLROOT; ?>/pages/managerdashboard"><i class="fas fa-th-large"></i></a>
                     <a href="<?php echo URLROOT; ?>/pages/managenotifications"><i class="fas fa-flag"></i></a>
@@ -50,7 +50,7 @@
                 `;
                 navbarSecondaryLinks.innerHTML = `
                     <li>
-                        <a >
+                        <a>
                             <i class="fas fa-graduation-cap"></i>
                             <span class="navbar-text">Academy</span>
                         </a>
@@ -105,7 +105,7 @@
                         </a>
                     </li>
                 `;
-            } else if (userRole === 'admin') {
+            } else if (userRole === 'Admin') {
                 navbarActions.innerHTML = `
                     <a href="/"><i class="fas fa-th-large"></i></a>
                     <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
@@ -131,7 +131,7 @@
                         </a>
                     </li>
                 `;
-            } else if (userRole === 'academy-player') {
+            } else if (userRole === 'Academy-Player') {
                 navbarActions.innerHTML = `
                     <a href="<?php echo URLROOT; ?>pages/academyprofile"><i class="fas fa-user"></i></a>
                     <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
@@ -181,7 +181,7 @@
                         </ul>
                     </li>
                 `;
-            } else if (userRole === 'general-player') {
+            } else if (userRole === 'General-Player') {
                 navbarActions.innerHTML = `
                     <a href="<?php echo URLROOT; ?>pages/generalprofile"><i class="fas fa-user"></i></a>
                     <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
@@ -232,7 +232,7 @@
                 
                 sideNavbar.style.display = 'none';
 
-            } else if (userRole === 'coach') {
+            } else if (userRole === 'Coach') {
                 navbarActions.innerHTML = `
                     <a href="/Gpa-frontend/pages/coachdashboard"><i class="fas fa-th-large"></i></a>
 

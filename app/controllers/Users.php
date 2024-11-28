@@ -465,7 +465,7 @@
 
             $_SESSION['user_id'] = $loggedUser->userId;  // Change from $loggedUser['userId'] to $loggedUser->userId
             $_SESSION['email'] = $loggedUser->email;    // Change from $loggedUser['email'] to $loggedUser->email
-            $_SESSION['userType'] = $loggedUser->userType; // Optional: depending on your user type needs
+            $_SESSION['user_role'] = $loggedUser->userType; // Optional: depending on your user type needs
             $_SESSION['logged_in'] = true;
 
             session_regenerate_id(true);
@@ -483,7 +483,7 @@
                 case 'General-Player':
                     $redirectPage = 'pages/generalplayerdashboard';
                     break;
-                    case 'Academy-Player':
+                case 'Academy-Player':
                         $redirectPage = 'pages/academyplayerdashboard';
                         break;
                 default:

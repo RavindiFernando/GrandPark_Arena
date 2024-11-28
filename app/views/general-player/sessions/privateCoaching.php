@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,7 +22,6 @@
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
     <script>
-        localStorage.setItem('userRole', 'general-player');
 
         const userId = <?php echo isset($_SESSION['user_id']) ? json_encode($_SESSION['user_id']) : 'null'; ?>;
     </script>

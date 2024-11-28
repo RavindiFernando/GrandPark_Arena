@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['General-Player','Academy-Player'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,9 +17,9 @@
 </head>
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <script>
+    <!-- <script>
         localStorage.setItem('userRole', 'coach'); 
-    </script>
+    </script> -->
 
     
     <div class="confirmation-container">
