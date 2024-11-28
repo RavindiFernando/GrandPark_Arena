@@ -67,8 +67,7 @@
                         </a>
                         <ul>
                             <li><a href="/Gpa-frontend/pages/managerSessions"> <span class="navbar-text">→ View Sessions</span></a></li>
-                            <li><a href="/payments"> <span class="navbar-text">→ Payments</span></a></li>
-                            <li><a href="/Gpa-frontend/users/addCoach"> <span class="navbar-text">→ Coaches</span></a></li>
+                            <li><a href="/Gpa-frontend/users/addCoach"> <span class="navbar-text">→ Manage Coaches</span></a></li>
                         </ul>
                     </li>
                     <li>

@@ -8,7 +8,7 @@ body {
 
 header {
     text-align: center;
-    background-color: #9B0000;
+    background-color: #484848;
     color: white;
     padding: 20px;
     font-size: 24px;
@@ -34,14 +34,14 @@ header p {
 }
 
 .report-box {
-    background: white;
+    background: rgb(247, 247, 247);
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 20px;
     text-align: center;
     font-size: 18px;
     font-weight: bold;
-    color: #9B0000;
+    color: #575757;
     min-height: 180px;
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -76,7 +76,7 @@ header p {
 }
 
 .btn-generate {
-    background-color: #9B0000;
+    background-color: #1b1a1a;
     color: white;
     border: none;
     padding: 10px 15px;
