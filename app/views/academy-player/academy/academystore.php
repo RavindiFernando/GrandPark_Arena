@@ -137,6 +137,5 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<?php include APPROOT. '/views/components/footer.php'; ?>
 </body>
 </html>

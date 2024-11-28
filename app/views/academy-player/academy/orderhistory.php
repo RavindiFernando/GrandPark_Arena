@@ -206,7 +206,7 @@
 
         filterOrders('to-be-received');
     </script>
-    <?php include APPROOT . '/views/components/footer.php'; ?>
+    
 </body>
 
 </html>

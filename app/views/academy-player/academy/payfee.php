@@ -63,6 +63,6 @@
         </div>
     </div>
     
-    <?php include APPROOT . '/views/components/footer.php'; ?>
+    
 </body>
 </html>
