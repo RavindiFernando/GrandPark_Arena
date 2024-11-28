@@ -430,7 +430,7 @@
                 // Make sure errors are empty
                 if (empty($data['name_err']) && empty($data['contactNumber_err']) && 
                     empty($data['email_err']) && empty($data['password_err']) && 
-                    empty($data['confirmPassword_err']) && empty($data['description_err']) && empty($data['chargePerHour_err'])  {
+                    empty($data['confirmPassword_err']) && empty($data['description_err']) && empty($data['chargePerHour_err']) ) {
         
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
