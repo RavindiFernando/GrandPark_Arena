@@ -98,5 +98,5 @@
     </script>
     <script src="/GPA-FrontEnd/../public/js/components/navbar.js"></script>
 </body>
-<?php include APPROOT . '/views/components/footer.php'; ?>
+
 </html>

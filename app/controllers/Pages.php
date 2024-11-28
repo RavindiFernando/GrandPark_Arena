@@ -319,6 +319,11 @@
         require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
     }
 
+    public function chatSystem() {
+        // Load the view
+        require_once APPROOT . '/views/common/home/chat.php';
+    }
+
 
     }
 
