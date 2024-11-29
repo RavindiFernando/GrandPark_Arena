@@ -115,6 +115,11 @@ body {
     border-radius: 10px;
     position: relative;
     font-family: 'Arial', sans-serif;
+    margin-bottom: 40px;
+}
+
+.order-summary {
+    margin-bottom: 40px;
 }
 
 .order-details {

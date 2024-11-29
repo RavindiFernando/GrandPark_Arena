@@ -131,13 +131,45 @@
                         <p>Category: Equipment</p>
                         <p>Seller: GPA Academy Store</p>
                     </div>
+                    <div class="order-image">
+                        <img src="/GPA-FrontEnd/public/images/academy/kit2.webp" alt="GPA Gloves">
+                    </div>
+                    <div class="order-details">
+                        <p>Item: Gloves</p>
+                        <p>Quantity: 2</p>
+                        <p>Category: Equipment</p>
+                        <p>Seller: GPA Academy Store</p>
+                    </div>
+                    
                 </div>
+               
+            </div>
+            <div class="order-card" data-status="to-be-received">
+                <div class="order-summary">
+                    <p>Order <strong>#13234567</strong></p>
+                    <p>Total: Rs.1000.00</p>
+                    <p>Status: <span class="status-received">To be received</span></p>
+                    <p>Placed on: 03 February 2024 11:32:42</p>
+                </div>
+                <div class="order-details-hidden">
+                    <div class="order-image">
+                        <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Gloves">
+                    </div>
+                    <div class="order-details">
+                        <p>Item: Gloves</p>
+                        <p>Quantity: 2</p>
+                        <p>Category: Equipment</p>
+                        <p>Seller: GPA Academy Store</p>
+                    </div>
+                    
+                </div>
+               
             </div>
         </div>
 
 
         <div id="orderContainer" class="order-container">
-            <div class="order-card" data-status="to-be-received">
+            <div class="order-card" data-status="received">
                 <div class="order-summary">
                     <p>Order <strong>#13234567</strong></p>
                     <p>Total: Rs.1000.00</p>

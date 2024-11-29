@@ -1,41 +1,26 @@
-const toBeReceivedBtn = document.getElementById("toBeReceivedBtn");
-const receivedBtn = document.getElementById("receivedBtn");
-const viewCartBtn = document.getElementById("viewCartBtn");
-const searchBar = document.getElementById("searchBar");
-const orderCards = document.querySelectorAll(".order-card");
+document.addEventListener('DOMContentLoaded', function() {
+    const paidTab = document.getElementById('paid-tab');
+    const pendingTab = document.getElementById('pending-tab');
+    const paidTable = document.getElementById('paid-table');
+    const pendingTable = document.getElementById('pending-table');
 
-// Filter orders by status
-function filterOrders(status) {
-    orderCards.forEach(card => {
-        const cardStatus = card.getAttribute("data-status");
-        if (status === "all" || cardStatus === status) {
-            card.style.display = "flex";
+    function switchTab(showPaid) {
+        if (showPaid) {
+            paidTable.style.display = 'table';
+            pendingTable.style.display = 'none';
+            paidTab.classList.add('active');
+            pendingTab.classList.remove('active');
         } else {
-            card.style.display = "none";
+            paidTable.style.display = 'none';
+            pendingTable.style.display = 'table';
+            pendingTab.classList.add('active');
+            paidTab.classList.remove('active');
         }
-    });
-}
+    }
 
-// Event Listeners
-toBeReceivedBtn.addEventListener("click", () => {
-    filterOrders("to-be-received");
-    toBeReceivedBtn.classList.add("active-tab");
-    receivedBtn.classList.remove("active-tab");
+    paidTab.addEventListener('click', () => switchTab(true));
+    pendingTab.addEventListener('click', () => switchTab(false));
+
+    // Initialize with paid tab active
+    switchTab(true);
 });
-
-receivedBtn.addEventListener("click", () => {
-    filterOrders("received");
-    receivedBtn.classList.add("active-tab");
-    toBeReceivedBtn.classList.remove("active-tab");
-});
-
-searchBar.addEventListener("input", () => {
-    const query = searchBar.value.toLowerCase();
-    orderCards.forEach(card => {
-        const itemName = card.querySelector(".order-details p:nth-child(2)").textContent.toLowerCase();
-        card.style.display = itemName.includes(query) ? "flex" : "none";
-    });
-});
-
-// Initial Display
-filterOrders("to-be-received");

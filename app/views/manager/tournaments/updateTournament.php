@@ -27,33 +27,29 @@
                 <form class="team-registration-form">
                     <div class="form-group">
                         <label for="Tournament_name">Tournament Name</label>
-                        <input type="text" id="Tournament_name" name="Tournament_name" placeholder="Tournament Name">
+                        <input type="text" id="Tournament_name" name="Tournament_name" value="GPA Summer Championship 2024" placeholder="Tournament Name">
                     </div>
     
                     <div class="form-group">
                         <label for="Category">Category</label>
-                        <input type="text" id="Category" name="Category" placeholder="Category">
+                        <input type="text" id="Category" name="Category" value="Under 15" placeholder="Category">
                     </div>
     
                     <div class="form-group">
                         <label for="No_of_Teams">No of Teams</label>
-                        <input type="text" id="No_of_Teams" name="No_of_Teams" placeholder="No of Teams">
+                        <input type="text" id="No_of_Teams" name="No_of_Teams" value="16" placeholder="No of Teams">
                     </div>
     
                     <div class="form-group">
                         <label for="StartDate">Start Date</label>
-                        <input type="text" id="Date" name="Date" placeholder="Start Date">
+                        <input type="text" id="Date" name="Date" value="2024-06-15" placeholder="Start Date">
                     </div>
     
                     <div class="form-group">
                         <label for="EndDate">End Date</label>
-                        <input type="text" id="Date" name="Date" placeholder="End Date">
+                        <input type="text" id="Date" name="Date" value="2024-06-30" placeholder="End Date">
                     </div>
     
-                    <!-- 
-                    <button type="button" class="edit-button">Update</button> -->
-    
-                    <!-- Submit Button -->
                     <button type="submit" class="form-submitbutton">Update</button>
                 </form>
             </div>
@@ -62,4 +58,3 @@
 </body>
 
 </html>
-

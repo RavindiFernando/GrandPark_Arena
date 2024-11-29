@@ -56,6 +56,8 @@ if (isset($_POST['clear_chat'])) {
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            
+            
         }
 
         /* Chat header */
