@@ -43,9 +43,9 @@
 
             if (userRole === 'Manager') {
                 navbarActions.innerHTML = `
-                    <a href="<?php echo URLROOT; ?>/pages/managerdashboard"><i class="fas fa-th-large"></i></a>
-                    <a href="<?php echo URLROOT; ?>/pages/managenotifications"><i class="fas fa-flag"></i></a>
-                    <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
+                    <a href="/Gpa-frontend/pages/managerdashboard"><i class="fas fa-th-large"></i></a>
+                    <a href="/Gpa-frontend/pages/managenotifications"><i class="fas fa-flag"></i></a>
+                    <a href="/Gpa-frontend/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
@@ -55,9 +55,9 @@
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/inventory"> <span class="navbar-text">Academy Store</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/manageracschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/paymenthistory"> <span class="navbar-text">Payments</span></a></li>
+                            <li><a href="/Gpa-frontend/inventory"> <span class="navbar-text">Academy Store</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/manageracschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/paymenthistory"> <span class="navbar-text">Payments</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -93,12 +93,7 @@
                             <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
                         </ul>
                     </li>
-                    <li>
-                        <a href="/calendar">
-                            <i class="fas fa-calendar-day"></i>
-                            <span class="navbar-text">Calendar</span>
-                        </a>
-                    </li>
+                    
                     <li>
                         <a href="/GPA-frontEnd/Pages/reportGeneration">
                             <i class="fas fa-chart-line"></i>
@@ -109,7 +104,7 @@
             } else if (userRole === 'Admin') {
                 navbarActions.innerHTML = `
                     <a href="/Gpa-frontend/Pages/admindashboard"><i class="fas fa-th-large"></i></a>
-                    <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
+                    <a href="/Gpa-frontend/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
@@ -136,8 +131,8 @@
                 `;
             } else if (userRole === 'Academy-Player') {
                 navbarActions.innerHTML = `
-                    <a href="<?php echo URLROOT; ?>pages/academyprofile"><i class="fas fa-user"></i></a>
-                    <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
+                    <a href="/Gpa-frontendpages/academyprofile"><i class="fas fa-user"></i></a>
+                    <a href="/Gpa-frontend/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
@@ -147,9 +142,9 @@
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/pages/academystore"> <span class="navbar-text">Academy Store</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/academyschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/pages/payfee"> <span class="navbar-text">Pay Fees</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/academystore"> <span class="navbar-text">Academy Store</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/academyschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/payfee"> <span class="navbar-text">Pay Fees</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -170,8 +165,8 @@
                             <span class="navbar-text">Tournaments</span>
                         </a>
                         <ul>
-                            <li><a href="/registerTeam"><span class="navbar-text">→ Register a Team</span></a></li>
-                            <li><a href="/viewPastTournaments"><span class="navbar-text">→ View Past Tournaments</span></a></li>
+                            <li><a href="/Gpa-frontend/team"><span class="navbar-text">→ Register a Team</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/pastTournamentsAndMatches"><span class="navbar-text">→ View Past Tournaments</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -180,15 +175,15 @@
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/gonext1"><span class="navbar-text">→ Make a Booking</span></a></li>
-                            <li><a href=<?php echo URLROOT; ?>/EventController/v1_index><span class="navbar-text">→ Booking History</span></a></li>
+                            <li><a href="/Gpa-frontendpages/EventController/gonext1"><span class="navbar-text">→ Make a Booking</span></a></li>
+                            <li><a href="/Gpa-frontendpages/EventController/v1_index><span class="navbar-text">→ Booking History</span></a></li>
                         </ul>
                     </li>
                 `;
             } else if (userRole === 'General-Player') {
                 navbarActions.innerHTML = `
-                    <a href="<?php echo URLROOT; ?>pages/generalprofile"><i class="fas fa-user"></i></a>
-                    <a href="<?php echo URLROOT; ?>/pages/notifications"><i class="fas fa-bell"></i></a>
+                    <a href="/Gpa-frontend/pages/generalprofile"><i class="fas fa-user"></i></a>
+                    <a href="/Gpa-frontend/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
@@ -220,8 +215,8 @@
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
-                            <li><a href="<?php echo URLROOT; ?>/EventController/Bookinghistory"><span class="navbar-text">→ Booking History</span></a></li>
+                            <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
+                            <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→ Booking History</span></a></li>
                         </ul>
                     </li>
                 `;
@@ -242,7 +237,7 @@
                     <a href="/Gpa-frontend/pages/coachdashboard"><i class="fas fa-th-large"></i></a>
 
                     <a href="/GPA-FrontEnd/pages/coachprofile"><i class="fas fa-user"></i></a>
-                    <a href="<?php echo URLROOT; ?>pages/notifications"><i class="fas fa-bell"></i></a>
+                    <a href="/GPA-FrontEnd/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>`;
 
                     navbarSecondaryLinks.innerHTML = `
