@@ -49,9 +49,9 @@
     <?php
     $products = [
         ["name" => "Whole Cricket Pack", "price" => "Rs.8000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "kits"],
-        ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "equipment"],
-        ["name" => "Cricket Shoes", "price" => "Rs.4000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "shoes"],
-        ["name" => "Batting Pads", "price" => "Rs.5000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "equipment"];
+        ["name" => "Gloves", "price" => "Rs.8000.00", "image" => "/GPA-FrontEnd/public/images/academy/kit2.webp", "category" => "equipment"],
+        ["name" => "Cricket Shoes", "price" => "Rs.4000.00", "image" => "/GPA-FrontEnd/public/images/academy/batball.jpg", "category" => "shoes"],
+        ["name" => "Batting Pads", "price" => "Rs.5000.00", "image" => "/GPA-FrontEnd/public/images/academy/gloves.jpg", "category" => "equipment"]
 
     ];
         // Group products by category
