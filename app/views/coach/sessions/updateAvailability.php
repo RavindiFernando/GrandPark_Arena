@@ -1,3 +1,8 @@
+<?php
+    require_once APPROOT.'/helpers/auth_check.php';
+    authCheck(['Coach'])
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -76,12 +81,12 @@
         </div>
 
         <!-- Calendar Component -->
-        <div class="calendar-container">
-            <?php include APPROOT . '/views/components/calendar.php'; ?>
-        </div>
+        <?php include APPROOT . '/views/components/calendar.php'; ?>
     </div>
 
     <script src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
+    <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
+
     <script>
         // Add event listener for "Select All" checkbox
         document.getElementById('select-all').addEventListener('change', function() {
@@ -91,6 +96,7 @@
             });
         });
     </script>
+
 </body>
 
 </html>
