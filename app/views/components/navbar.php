@@ -92,12 +92,7 @@
                             <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"><i class="fas fa-cogs"></i> <span class="navbar-text">Manage Requests</span></a></li>
                         </ul>
                     </li>
-                    <li>
-                        <a href="/calendar">
-                            <i class="fas fa-calendar-day"></i>
-                            <span class="navbar-text">Calendar</span>
-                        </a>
-                    </li>
+                    
                     <li>
                         <a href="/GPA-frontEnd/Pages/reportGeneration">
                             <i class="fas fa-chart-line"></i>
