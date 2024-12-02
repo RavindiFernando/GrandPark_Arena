@@ -239,6 +239,7 @@
             require_once APPROOT . '/views/manager/tournaments/addTeams.php';
         }
 
+        
         /*
         public function teamApproval() {
             // Load the view
