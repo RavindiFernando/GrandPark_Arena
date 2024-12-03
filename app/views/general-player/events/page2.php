@@ -76,6 +76,30 @@
     opacity: 0.7;
 }
 
+.alert-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 </style>
 <!-- hello-->
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -198,13 +222,20 @@
                     
                    
                 </div>-->
+
                 <script  src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-                <button type="submit" class="request1">Send Request</button>
+                <button type="submit" name="submit" class="request1">Send Request</button>
             </form>
+            
+<?php 
+if(isset($_SESSION['booking_success']) && isset($_POST['submit'])) {
+    echo '<script>alert("Booking submitted successfully!");</script>';
+    unset($_SESSION['booking_success']);
+}
+?>
         </div>
     </div>
 
-   
 
      
 

@@ -235,7 +235,9 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    console.log("Booking deleted successfully.");
+                    alert("Event cancelled successfully!");
+                    //console.log("Booking deleted successfully.");
+                    
                 } else {
                     console.error("Failed to delete booking.");
                 }
