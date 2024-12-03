@@ -1,16 +1,9 @@
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-.navbar {
-    width: 100%;
-    position: fixed; /* Keeps it at the top */
-    top: 0;
-    left: 0;
-    background-color: #2b2b2b; /* Or your preferred color */
-    z-index: 10; /* Ensures it stays on top of other components */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
+
 body {
     background-color: #000;
     height: 100vh;
@@ -170,7 +163,7 @@ body {
     place-items: center;
     flex: 3;
     position: relative;
-    background-image: url(../../images/components/cricket.jpg);
+    background-image: url(../../images/signup.avif);
     background-size: cover;
     background-position: center;
     overflow: hidden;
@@ -215,6 +208,7 @@ body {
     align-self: center;
     width: 200px;
     transition: all 0.6s ease;
+    display: none;
 }
 
 .lg-container .right-c .content .right-btn:hover {
@@ -251,7 +245,7 @@ body {
 }
 
 .form-invalid {
-    color: #FF0000; /* Red color for error messages */
+    color: #b60202; /* Red color for error messages */
     font-size: 0.875rem; /* Slightly smaller font size */
     margin-top: 0px; /* Space between the input field and error message */
     margin-bottom: 15px; /* Bottom margin to separate from the next form field */
@@ -335,7 +329,7 @@ body {
 
 /* Enhanced container styling */
 .lg-container {
-    background-color: rgba(219, 219, 219, 0.566);
+    background-color: rgba(156, 156, 156, 0.566);
     width: 900px;
     border-radius: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
@@ -366,6 +360,7 @@ body {
 .lg-container form button, 
 .form-register .button {
     padding: 12px;
+    padding-bottom: 10px;
     background-color: #9B0000;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -378,7 +373,7 @@ body {
     font-size: 32px;
     letter-spacing: -0.5px;
     margin-bottom: 20px;
-    background: linear-gradient(45deg, #9B0000, #ff1a1a);
+    background: linear-gradient(45deg, #070707, #292929);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -454,4 +449,34 @@ span a:hover {
     font-weight: 500;
     text-align: center;
     margin: 10px 0;
+}
+
+.form-register .button {
+    background-color: #890101;
+    color: white;
+    padding: 35px  35px;
+    padding-top: 15px;
+
+
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(155, 0, 0, 0.2);
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+.form-register .button:hover {
+    background-color: #5a0000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(155, 0, 0, 0.3);
+}
+
+.form-register .button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(155, 0, 0, 0.2);
 }

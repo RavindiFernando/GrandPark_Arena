@@ -125,7 +125,7 @@
 </head>
 
 <body>
-<div class="navbar">
+<div class="navbar" style="position: fixed; top: 0; width: 100%; z-index: 1000;"></div>
 <?php include APPROOT . '/views/components/navbar.php'; ?>
 <!-- <script>
         localStorage.setItem('userRole', 'coach');

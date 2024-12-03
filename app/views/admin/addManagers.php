@@ -182,7 +182,31 @@
         localStorage.setItem('userRole', 'admin');
     </script> -->
 </div>
+<div class="manager-list">
+    <h3>Current Managers</h3>
+    <div class="manager-cards">
+        <!-- Manager 1 -->
+        <div class="manager-card">
+            <img src="/GPA-FrontEnd/public/images/manager1.png" alt="Manager 1 Photo">
+            <h4>John Fernando</h4>
+            <p>john@example.com</p>
+        </div>
 
+        <!-- Manager 2 -->
+        <div class="manager-card">
+            <img src="/GPA-FrontEnd/public/images/manager2.jpg" alt="Manager 2 Photo">
+            <h4>Kavindu Perera</h4>
+            <p>kavindu@example.com</p>
+        </div>
+
+        <!-- Manager 3 -->
+        <div class="manager-card">
+            <img src="/GPA-FrontEnd/public/images/manager3.jpg" alt="Manager 3 Photo">
+            <h4>Malin Ekanayake</h4>
+            <p>malin.brown@example.com</p>
+        </div>
+    </div>
+</div>
 <br/>
 <div class="form-container">
         <h2>Add a New Manager</h2>
@@ -233,31 +257,7 @@
         </form>
     </div>
 
-<div class="manager-list">
-    <h3>Current Managers</h3>
-    <div class="manager-cards">
-        <!-- Manager 1 -->
-        <div class="manager-card">
-            <img src="/GPA-FrontEnd/public/images/manager1.png" alt="Manager 1 Photo">
-            <h4>John Fernando</h4>
-            <p>john@example.com</p>
-        </div>
 
-        <!-- Manager 2 -->
-        <div class="manager-card">
-            <img src="/GPA-FrontEnd/public/images/manager2.jpg" alt="Manager 2 Photo">
-            <h4>Kavindu Perera</h4>
-            <p>kavindu@example.com</p>
-        </div>
-
-        <!-- Manager 3 -->
-        <div class="manager-card">
-            <img src="/GPA-FrontEnd/public/images/manager3.jpg" alt="Manager 3 Photo">
-            <h4>Malin Ekanayake</h4>
-            <p>malin.brown@example.com</p>
-        </div>
-    </div>
-</div>
  <!-- Modal Structure -->
  <div id="feedbackModal" class="modal">
         <div class="modal-content">

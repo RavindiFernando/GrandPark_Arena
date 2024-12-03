@@ -68,12 +68,17 @@
     </table>
 
     <button id="saveSchedule">Save Schedule</button>
+    
+<div id="successMessage" class="success-message">Schedule saved successfully!</div>
 
     <script src="/GPA-FrontEnd/public/js/manager/academy/academyschedule.js"></script>
-    <script >
-        document.addEventListener("DOMContentLoaded", function () ){
-    const searchInput = document.getElementById("search");
-    </script>
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const searchInput = document.getElementById("search");
+    });
+</script>
+
 
 </body>
 </html>

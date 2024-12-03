@@ -1,18 +1,18 @@
 document.getElementById("saveSchedule").addEventListener("click", function () {
     const schedule = [];
+    const successMessage = document.getElementById('successMessage');
 
-    document.querySelectorAll("#schedule td").forEach(function (cell) {
+    document.querySelectorAll("#schedule td[data-day]").forEach(function (cell) {
         const day = cell.getAttribute("data-day");
         const time = cell.getAttribute("data-time");
         const ageCategory = cell.textContent.trim();
 
-        if (ageCategory !== "") {
+        if (day && time && ageCategory !== "") {
             schedule.push({ day: day, time: time, age_category: ageCategory });
         }
     });
 
-    // Send the data to the server via AJAX
-    fetch('../../../../app/controllers/schedulecontroller.php', {
+    fetch('/GPA-FrontEnd/app/controllers/schedulecontroller.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -22,9 +22,15 @@ document.getElementById("saveSchedule").addEventListener("click", function () {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            alert('Schedule saved successfully');
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
         } else {
-            alert('Error saving schedule');
+            console.error('Error saving schedule:', data);
         }
+    })
+    .catch(error => {
+        console.error('Network error:', error);
     });
 });

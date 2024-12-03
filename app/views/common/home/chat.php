@@ -11,21 +11,24 @@
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f4f9;
+    background-color: #000;
 }
 
 .chat-container {
     display: flex;
-    height: 100vh;
+    height: 500px;
+    width: 700px;
+    margin: auto;
+    margin-top: 100px;
 }
 
 .sidebar {
     width: 25%;
-    background-color: #233E8D;
     color: #fff;
     padding: 20px;
     display: flex;
     flex-direction: column;
+    background-color: #333232;
 }
 
 .search-bar {
@@ -62,7 +65,7 @@
 }
 
 .chat-item.active {
-    background-color: #3C4E8C;
+    background-color: #6E6E6E;
 }
 
 .chat-item img {
@@ -98,7 +101,7 @@
     display: flex;
     align-items: center;
     padding: 20px;
-    background-color: #233E8D;
+    background-color: #4B4B4B;
     color: #fff;
 }
 
@@ -128,6 +131,7 @@
     padding: 10px;
     border-radius: 10px;
     display: inline-block;
+    background-color: #6E6E6E;
 }
 
 .message.received p {
@@ -135,7 +139,7 @@
 }
 
 .message.sent p {
-    background-color: #3C4E8C;
+    background-color: #858383;
     color: #fff;
     align-self: flex-end;
 }
@@ -189,14 +193,14 @@
                 <li class="chat-item active">
                     <img src="https://via.placeholder.com/40" alt="User 1">
                     <div class="chat-info">
-                        <span class="chat-name">John Doe</span>
+                        <span class="chat-name">Vajira Perera</span>
                         <span class="last-message">Hey! What's up?</span>
                     </div>
                 </li>
                 <li class="chat-item">
                     <img src="https://via.placeholder.com/40" alt="User 2">
                     <div class="chat-info">
-                        <span class="chat-name">Jane Smith</span>
+                        <span class="chat-name">Kavin Fernando</span>
                         <span class="last-message">See you tomorrow!</span>
                     </div>
                 </li>
@@ -206,10 +210,10 @@
             <div class="chat-header">
                 <img src="https://via.placeholder.com/40" alt="Chat User">
                 <div class="user-info">
-                    <span class="name">John Doe</span>
+                    <span class="name">Vajira Perera</span>
                     <span class="status">Online</span>
                 </div>
-                <i class="fas fa-cog settings"></i>
+                <!-- <i class="fas fa-cog settings"></i> -->
             </div>
             <div class="messages">
                 <div class="message received">

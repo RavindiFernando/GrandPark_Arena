@@ -107,8 +107,8 @@ function filterByDate() {
 
     <div class="tournament-container">
         <div class="tab-header">
-            <button class="tab-button active" id="upcoming-button">pending</button>
-            <button class="tab-button" id="completed-button">upcoming</button>
+            <button class="tab-button active" id="upcoming-button">Pending</button>
+            <button class="tab-button" id="completed-button">Upcoming</button>
             <button class="tab-button" id="completed-button">Completed</button>
         </div>
         <div class="header">
@@ -419,7 +419,5 @@ function filterByDate() {
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
 
-<footer id="main-footer">
-<?php include APPROOT . '/views/components/footer.php';?>
-</footer>
+
 </html>

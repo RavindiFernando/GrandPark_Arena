@@ -82,5 +82,6 @@ searchBar.addEventListener('input', () => {
 });
 
 document.querySelector('.checkout-btn').addEventListener('click', () => {
-    window.location.href = "<?php echo APPROOT . '/views/academy-player/academy/academystore.php;' ?>"; // Update the URL to your checkout page
+    window.location.href = '/GPA-FrontEnd/pages/paymentCheckOut';
+// Update the URL to your checkout page
 });

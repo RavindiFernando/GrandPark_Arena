@@ -19,9 +19,9 @@
 <?php include APPROOT. '/views/components/navbar.php'; ?>
 <script>
         localStorage.setItem('userRole', 'manager'); 
-    </script> -->
+    </script> 
     <div class="navbar">
-        <h1 class="text1">CANCEL PAID BOOKINGS</h1>
+        <h3 class="text1" >PREPAID BOOKING CANCELLATIONS</h3>
     </div>
     
     <div class="tabs">

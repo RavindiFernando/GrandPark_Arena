@@ -50,8 +50,8 @@
                         <input type="text" id="Date" name="Date" placeholder="End Date">
                     </div>
     
-                    <!-- Edit Button -->
-                    <button type="button" class="edit-button">Edit</button>
+                    <!-- Edit Button 
+                    <button type="button" class="edit-button">Edit</button>-->
     
                     <!-- Submit Button -->
                     <button type="submit" class="form-submitbutton">Create Tournament</button>

@@ -129,12 +129,12 @@
 
 
 
-                // Validate Password
+                /* // Validate Password
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter password';
                 } elseif(strlen($data['password']) < 6) {
                     $data['password_err'] = 'Password must be at least 6 characters';
-                }
+                } */
 
                 // Validate Confirm Password
                 if (empty($data['confirmPassword'])) {
@@ -240,13 +240,31 @@
                     }
                 }
 
-                // Validate Password
                 if (empty($data['password'])) {
-                    $data['password_err'] = 'Please enter password';
-                } elseif(strlen($data['password']) < 6) {
-                    $data['password_err'] = 'Password must be at least 6 characters';
+                    $data['password_err'] = 'Please enter a password';
+                } elseif (strlen($data['password']) < 8) {
+                    // Check if the password is at least 8 characters long
+                    $data['password_err'] = 'Password must be at least 8 characters long';
+                } elseif (!preg_match('/[A-Z]/', $data['password'])) {
+                    // Check if the password contains at least one uppercase letter
+                    $data['password_err'] = 'Password must contain at least one uppercase letter';
+                } elseif (!preg_match('/[a-z]/', $data['password'])) {
+                    // Check if the password contains at least one lowercase letter
+                    $data['password_err'] = 'Password must contain at least one lowercase letter';
+                } elseif (!preg_match('/\d/', $data['password'])) {
+                    // Check if the password contains at least one number
+                    $data['password_err'] = 'Password must contain at least one number';
+                } elseif (!preg_match('/[\W_]/', $data['password'])) {
+                    // Check if the password contains at least one special character (symbol)
+                    $data['password_err'] = 'Password must contain at least one special character';
+                } elseif (empty($data['confirm'])) {
+                    // Check if confirm password is empty
+                    $data['confirm_err'] = 'Please confirm the password';
+                } elseif ($data['password'] != $data['confirm']) {
+                    // Check if the password and confirm password match
+                    $data['confirm_err'] = 'Passwords do not match';
                 }
-
+        
                 // Validate Confirm Password
                 if (empty($data['confirmPassword'])) {
                     $data['confirmPassword_err'] = 'Please confirm password';
@@ -322,8 +340,10 @@
                     'profileImage' => '',
                     
                     'name_err' => '',
+                    'specialties_err' => '',
                      'chargePerHour_err' => '',
                      'credentials_err' => '',
+                     'description_err' => '',
                     'contactNumber_err' => '',
                     'email_err' => '',
                     'password_err' => '',
@@ -334,14 +354,19 @@
                 if (empty($data['name'])) {
                     $data['name_err'] = 'Please enter name';
                 }
-
+                if (empty($data['specialties'])) {
+                    $data['specialties_err'] = 'Please enter specialties';
+                }
                 if (empty($data['chargePerHour'])) {
                     $data['chargePerHour_err'] = 'Please enter charge per hour';
                 }
                 if (empty($data['credentials'])) {
                     $data['credentials_err'] = 'Please enter credentials';
                 }
-        
+                // Validate Description
+                if (empty($data['description'])) {
+                    $data['description_err'] = 'Please enter a description';
+                }
         
                 if (empty($data['contactNumber'])) {
                     $data['contactNumber_err'] = 'Please enter contact number';
@@ -366,12 +391,12 @@
                     }
                 }
         
-                // Validate Password
+                /* // Validate Password
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter password';
                 } elseif(strlen($data['password']) < 6) {
                     $data['password_err'] = 'Password must be at least 6 characters';
-                }
+                } */
 
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter a password';
@@ -422,9 +447,10 @@
         
                 // Make sure errors are empty
                 if (empty($data['name_err']) && empty($data['contactNumber_err']) && 
-                    empty($data['email_err']) && empty($data['password_err']) && 
-                    empty($data['confirmPassword_err'])) {
+                    empty($data['email_err']) && empty($data['specialties'])&& empty($data['password_err']) && empty($data['credentials_err']) && 
+                    empty($data['confirmPassword_err']) && empty($data['description_err']) && empty($data['chargePerHour_err']) && empty($data['profileImage_err']) ) {
         
+ 
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
         
@@ -569,11 +595,11 @@
                 } elseif ($data['contactNumber'][0] !== '0') {
                     $data['contactNumber_err'] = 'The contact number must start with 0'; // Check if it starts with 0
                 }
-                if (empty($data['password'])) {
+                /* if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter password';
                 } elseif(strlen($data['password']) < 6) {
                     $data['password_err'] = 'Password must be at least 6 characters';
-                }
+                } */
                 if ($data['password'] != $data['confirmPassword']) {
                     $data['confirmPassword_err'] = 'Passwords do not match';
                 }
@@ -655,12 +681,31 @@
                     }
                 }
         
-                // Password validation
-                if(empty($data['password'])) {
-                    $data['password_err'] = 'Please enter your password';
-                } elseif(strlen($data['password']) < 6) {
-                    $data['password_err'] = 'Password must be at least 6 characters';
+                if (empty($data['password'])) {
+                    $data['password_err'] = 'Please enter a password';
+                } elseif (strlen($data['password']) < 8) {
+                    // Check if the password is at least 8 characters long
+                    $data['password_err'] = 'Password must be at least 8 characters long';
+                } elseif (!preg_match('/[A-Z]/', $data['password'])) {
+                    // Check if the password contains at least one uppercase letter
+                    $data['password_err'] = 'Password must contain at least one uppercase letter';
+                } elseif (!preg_match('/[a-z]/', $data['password'])) {
+                    // Check if the password contains at least one lowercase letter
+                    $data['password_err'] = 'Password must contain at least one lowercase letter';
+                } elseif (!preg_match('/\d/', $data['password'])) {
+                    // Check if the password contains at least one number
+                    $data['password_err'] = 'Password must contain at least one number';
+                } elseif (!preg_match('/[\W_]/', $data['password'])) {
+                    // Check if the password contains at least one special character (symbol)
+                    $data['password_err'] = 'Password must contain at least one special character';
+                } elseif (empty($data['confirm'])) {
+                    // Check if confirm password is empty
+                    $data['confirm_err'] = 'Please confirm the password';
+                } elseif ($data['password'] != $data['confirm']) {
+                    // Check if the password and confirm password match
+                    $data['confirm_err'] = 'Passwords do not match';
                 }
+        
         
                 // Check for consecutive failed login attempts
                 if(isset($_SESSION['login_attempts']) && $_SESSION['login_attempts'] >= 3) {

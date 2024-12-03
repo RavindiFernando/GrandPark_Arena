@@ -224,6 +224,22 @@
             require_once APPROOT . '/views/manager/tournaments/createTournament.php';
         }
 
+        public function updateTournament() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/updateTournament.php';
+        }
+
+        public function upcomingTournaments() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/upcomingTournaments.php';
+        }
+
+        public function addTeams() {
+            // Load the view
+            require_once APPROOT . '/views/manager/tournaments/addTeams.php';
+        }
+
+        
         /*
         public function teamApproval() {
             // Load the view
