@@ -30,18 +30,33 @@ body {
     padding: 0;
 }
 
+.calendar {
+    display: flex;
+    flex-direction: column;
+    height: 490px; /* Fixed height for calendar section */
+    overflow: hidden;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 1fr); /* Fixed 6 rows for all months */
+    height: 400px; /* Fixed height for grid */
+}
+
 .booking-form-container {
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
     min-height: 100vh;
     padding-top: 150px;
-   
     width: 50%;
     float: right;
     margin-top: -650px;
-   
+    position: relative;
 }
+
+
 
 .booking-form {
     background-color: #a29f9f;

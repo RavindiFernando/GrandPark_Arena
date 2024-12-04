@@ -60,6 +60,30 @@
     margin-right: -6%;
 }
 
+.alert-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 
     </style>
 
@@ -99,11 +123,34 @@ function filterByDate() {
 </script>
 
 
+
+
+
 <?php include APPROOT. '/views/components/navbar.php'; ?>
 <!-- <script>
         localStorage.setItem('userRole', 'genaral-player'); 
     </script>
      -->
+
+     <!-- i add this  -->
+<?php if(isset($_SESSION['success_message'])): ?>
+    <div class="alert-success">
+        <?php 
+        echo $_SESSION['success_message'];
+        unset($_SESSION['success_message']);
+        ?>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            const alert = document.querySelector('.alert-success');
+            if(alert) {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 500);
+            }
+        }, 3000);
+    </script>
+<?php endif; ?>
 
     <div class="tournament-container">
         <div class="tab-header">
