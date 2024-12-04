@@ -5,7 +5,7 @@ body {
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-    background-color: whitesmoke;
+    background-color: black;
 }
 
 .no-bookings-message {

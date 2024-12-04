@@ -227,12 +227,13 @@
                 <button type="submit" name="submit" class="request1">Send Request</button>
             </form>
             
-<?php 
+            <?php 
 if(isset($_SESSION['booking_success']) && isset($_POST['submit'])) {
     echo '<script>alert("Booking submitted successfully!");</script>';
     unset($_SESSION['booking_success']);
 }
 ?>
+
         </div>
     </div>
 
