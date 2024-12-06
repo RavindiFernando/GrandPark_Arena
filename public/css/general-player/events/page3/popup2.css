@@ -3,20 +3,27 @@
   
  
   .popup-container {
-    background-color: #f5f5f5;
+    background-color: black;
     padding: 20px;
     border-radius: 10px;
     max-width: 600px;
     width: 100%;
     position: relative;
-    color:black;
+    color:white;
     z-index: 1001;
     max-height: calc(100vh - 200px); /* Account for footer space */
     overflow-y: auto;
   }
   
-  .event-details, .booking-details {
+  .event-details{
     margin-bottom: 20px;
+    background-color: black;
+  
+   
+  }
+   .booking-details {
+    margin-bottom: 20px;
+    
    
   }
   
@@ -24,6 +31,7 @@
     
     justify-content: space-between;
     margin-bottom: 10px;
+    color:white;
   }
   
   .label {
@@ -49,6 +57,7 @@
   table th {
     border-bottom: 2px solid #000;
     font-weight: normal;
+    
   }
   
   table td {

@@ -149,27 +149,36 @@ document.addEventListener("DOMContentLoaded", function() {
         document.addEventListener('DOMContentLoaded', function () {
             const upcomingButton = document.getElementById('upcoming-button');
             const completedButton = document.getElementById('completed-button');
+            const completButton = document.getElementById('complet-button');
             const upcomingSection = document.getElementById('upcoming-section');
             const completedSection = document.getElementById('completed-section');
-    
+            const completedSection2 = document.getElementById('completed-section2'); // Add this
+        
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
+                completedSection2.style.display = 'none';
                 upcomingButton.classList.add('active');
                 completedButton.classList.remove('active');
-    
-                // Update payment buttons when switching sections
-                updatePaymentButtons();
+                completButton.classList.remove('active');
             });
-    
+        
             completedButton.addEventListener('click', () => {
                 completedSection.style.display = 'block';
                 upcomingSection.style.display = 'none';
+                completedSection2.style.display = 'none';
                 completedButton.classList.add('active');
                 upcomingButton.classList.remove('active');
-    
-                // Update payment buttons when switching sections
-                updatePaymentButtons();
+                completButton.classList.remove('active');
+            });
+        
+            completButton.addEventListener('click', () => {
+                completedSection2.style.display = 'block';
+                upcomingSection.style.display = 'none';
+                completedSection.style.display = 'none';
+                completButton.classList.add('active');
+                upcomingButton.classList.remove('active');
+                completedButton.classList.remove('active');
             });
     
             // Attach event listener to the "Payment Process" button once
@@ -235,15 +244,17 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    alert("Event cancelled successfully!");
-                    //console.log("Booking deleted successfully.");
-                    
-                } else {
-                    console.error("Failed to delete booking.");
+                    // Set success message in session via another fetch call
+                    fetch('http://localhost/GPA-FrontEnd/EventController/setDeleteMessage', {
+                        method: 'POST'
+                    }).then(() => {
+                        window.location.reload(); // Reload to show the message
+                    });
                 }
             })
             .catch(error => console.error("Error:", error));
         }
+        
         
         
         
