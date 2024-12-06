@@ -73,6 +73,10 @@
     animation: slideIn 0.5s ease-out;
 }
 
+.price{
+    color:white;
+}
+
 @keyframes slideIn {
     from {
         transform: translateX(100%);
@@ -156,7 +160,7 @@ function filterByDate() {
         <div class="tab-header">
             <button class="tab-button active" id="upcoming-button">Pending</button>
             <button class="tab-button" id="completed-button">Upcoming</button>
-            <button class="tab-button" id="completed-button">Completed</button>
+            <button class="tab-button" id="complet-button">Completed</button>
         </div>
         <div class="header">
             <div class="category-filter">
@@ -167,15 +171,13 @@ function filterByDate() {
             </div>
         </div>
         
+        <!-- Pending Section -->
         <div class="tournament-table" id="upcoming-section">
-
             <div class="table-row1">
-<!--new one -->
                 <div class="table-cell head3">Name</div>
                 <div class="table-cell head4">Date</div>
                 <div class="table-cell head5">Time</div>
                 <div class="table-cell head">Email</div>
-                
                 <div class="table-cell head7">Type</div>
                 <div class="table-cell head8">Contact no</div>
                 <div class="table-cell head9">Status</div>
@@ -184,57 +186,37 @@ function filterByDate() {
                 <div class="table-cell head">Action</div>
             </div>
 
-<!--
-<div class="table-row2">
-                <div class="table-cell head1 name">Nimal </div>
-                <div class="table-cell head1 date">30 Jul 2024 </div> 
-                <div class="table-cell head1 time"> 12:00-13:00</div>
-                <div class="table-cell head1 email">Nimal@gmail.com</div>
-    
-                <div class="table-cell head1 type">sportmeet</div>
-                <div class="table-cell head2 venue">0703254035</div>
-                <div class="table-cell head2 status">Confirmed</div>
-                <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2 pay">Rs. 25000</div>
-               
-                <div class="button-container" >
-                   
-                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                  
-                    
-                   <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
-                    
-                </div>   
-            </div>
--->
+            <?php 
+            $hasPendingBookings = false;
+            if (!empty($data['bookings'])): 
+                foreach ($data['bookings'] as $booking):
+                    if ($booking->pay_status !== 'paid' && $booking->status !== 'confirmed'):
+                        $hasPendingBookings = true;
+            ?>
+                        <div class="table-row2">
+                            <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                            <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+                            <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                            <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
+                            <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+                            <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
+                            <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
+                            <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                            <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
+                            <div class="button-container">
+                                <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                                <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+                            </div>
+                        </div>
+            <?php 
+                    endif;
+                endforeach;
+            endif;
             
-
-
-<?php if (!empty($data['bookings'])): ?>    
-    <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->pay_status !== 'paid' && $booking->status !== 'confirmed'): // Filter rows where status is not 'paid' ?>
-            <div class="table-row2">
-                <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
-                <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-                <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
-                <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
-                <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
-                <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
-                <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-                <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
-                <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
-
-                <div class="button-container">
-                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                    <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
-                </div>
-            </div>
-        <?php endif; ?>
-    <?php endforeach; ?>
-<?php else: ?>
-    <p class="no-bookings-message">No bookings found.</p>
-<?php endif; ?>
-            </div>
+            if (!$hasPendingBookings): ?>
+                <p class="no-bookings-message">No bookings found.</p>
+            <?php endif; ?>
+        </div>
     
  
 
@@ -242,16 +224,13 @@ function filterByDate() {
        <!--</div>-->
         
 
-        <div class="tournament-table" id="completed-section" style="display:none;">
-            <!-- Completed section content -->
-             
+<!-- Upcoming Section -->
+<div class="tournament-table" id="completed-section" style="display:none;">
             <div class="table-row1">
-<!--new one -->
                 <div class="table-cell head3">Name</div>
                 <div class="table-cell head4">Date</div>
                 <div class="table-cell head5">Time</div>
                 <div class="table-cell head">Email</div>
-                
                 <div class="table-cell head7">Type</div>
                 <div class="table-cell head8">Contact no</div>
                 <div class="table-cell head9">Status</div>
@@ -260,59 +239,87 @@ function filterByDate() {
                 <div class="table-cell head">Action</div>
             </div>
 
-<!--
-<div class="table-row2">
-                <div class="table-cell head1 name">Nimal </div>
-                <div class="table-cell head1 date">30 Jul 2024 </div> 
-                <div class="table-cell head1 time"> 12:00-13:00</div>
-                <div class="table-cell head1 email">Nimal@gmail.com</div>
-    
-                <div class="table-cell head1 type">sportmeet</div>
-                <div class="table-cell head2 venue">0703254035</div>
-                <div class="table-cell head2 status">Confirmed</div>
-                <div class="table-cell head2 payment">Pending</div>
-                <div class="table-cell head2 pay">Rs. 25000</div>
-               
-                <div class="button-container" >
-                   
-                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                  
-                    
-                   <button class="cancel-button" id="openPopup" onclick="showPopup1(event)" >Cancel</button>
-                    
-                </div>   
-            </div>
--->
+            <?php 
+            $hasUpcomingBookings = false;
+            if (!empty($data['bookings'])): 
+                foreach ($data['bookings'] as $booking):
+                    if ($booking->pay_status == 'paid' || $booking->status == 'confirmed'):
+                        $hasUpcomingBookings = true;
+            ?>
+                        <div class="table-row2">
+                            <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                            <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+                            <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                            <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
+                            <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+                            <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
+                            <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
+                            <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                            <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
+                            <div class="button-container">
+                                <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                                <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+                            </div>
+                        </div>
+            <?php 
+                    endif;
+                endforeach;
+            endif;
             
+            if (!$hasUpcomingBookings): ?>
+                <p class="no-bookings-message">No bookings found.</p>
+            <?php endif; ?>
+        </div>
+
+ 
+        
 
 
-<?php if (!empty($data['bookings'])): ?>    
-    <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->pay_status == 'paid' || $booking->status == 'confirmed'): // Filter rows where status is not 'paid' ?>
-            <div class="table-row2">
-                <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
-                <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-                <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
-                <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
-                <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
-                <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
-                <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-                <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
-                <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
+               <!-- Completed Section -->
+<!-- Completed Section -->
+<div class="tournament-table" id="completed-section2" style="display:none;">
+    <div class="table-row1">
+        <div class="table-cell head3">Name</div>
+        <div class="table-cell head4">Date</div>
+        <div class="table-cell head5">Time</div>
+        <div class="table-cell head">Email</div>
+        <div class="table-cell head7">Type</div>
+        <div class="table-cell head8">Contact no</div>
+        <div class="table-cell head9">Status</div>
+        <div class="table-cell head10">Pay Status</div>
+        <div class="table-cell head">Payment</div>
+    </div>
 
-                <div class="button-container">
-                    <button class="button-primary1" onclick="showPopup(event)">Payment</button>
-                    <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+    <?php
+    $hasCompletedBookings = false;
+    if (!empty($data['bookings'])):
+        foreach ($data['bookings'] as $booking):
+            if (strtotime($booking->date) <= strtotime('today') && $booking->status == 'confirmed'):
+                $hasCompletedBookings = true;
+    ?>
+                <div class="table-row2">
+                    <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                    <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+                    <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                    <div class="table-cell head1 email"><?php echo htmlspecialchars($booking->email); ?></div>
+                    <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+                    <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
+                    <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
+                    <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                    <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>
-            </div>
-        <?php endif; ?>
-    <?php endforeach; ?>
-<?php else: ?>
-    <p class="no-bookings-message">No bookings found.</p>
-<?php endif; ?>
-            </div>
-        </div>
-        </div>
+    <?php
+            endif;
+        endforeach;
+    endif;
+    
+    if (!$hasCompletedBookings): ?>
+        <p class="no-bookings-message">No bookings found.</p>
+    <?php endif; ?>
+</div>
+
+    </div>
+
     
     
 

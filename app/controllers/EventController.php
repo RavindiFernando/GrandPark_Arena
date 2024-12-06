@@ -296,6 +296,11 @@ public function bookEvent()
         exit;
     }
     
+    //for alert
+    public function setDeleteMessage() {
+        $_SESSION['success_message'] = "Event cancelled successfully!";
+        echo json_encode(['success' => true]);
+    }
     
     
 
