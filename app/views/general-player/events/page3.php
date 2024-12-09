@@ -243,7 +243,7 @@ function filterByDate() {
             $hasUpcomingBookings = false;
             if (!empty($data['bookings'])): 
                 foreach ($data['bookings'] as $booking):
-                    if ($booking->pay_status == 'paid' || $booking->status == 'confirmed'):
+                    if (strtotime($booking->date) >= strtotime('today') && ($booking->pay_status == 'paid' || $booking->status == 'confirmed')):
                         $hasUpcomingBookings = true;
             ?>
                         <div class="table-row2">
