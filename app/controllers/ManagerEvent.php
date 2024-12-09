@@ -70,53 +70,38 @@ class ManagerEvent extends Controller
 
     }
  
-    public function declineEvent()
-    {
-        header('Content-Type: application/json'); // Ensure JSON response
+    public function declineEvent() {
+        header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $eventId = $_POST['eventId'] ?? null;
     
             if ($eventId) {
-               
                 $isDeclined = $this->eventModel->deleteEventById($eventId);
-    
-                if ($isDeclined) {
-                    echo json_encode(['success' => true]);
-                } else {
-                    echo json_encode(['success' => false, 'message' => 'Failed to decline the event.']);
-                }
-            } else {
-                echo json_encode(['success' => false, 'message' => 'Event ID is required.']);
+                echo json_encode(['success' => true]);
+                exit();
             }
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
         }
-        exit(); // Ensure no extra output
+        echo json_encode(['success' => false]);
+        exit();
     }
     
-    public function acceptEvent(){
-
-        header('Content-Type: application/json'); // Ensure JSON response
+    public function acceptEvent() {
+        header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $eventId = $_POST['eventId'] ?? null;
     
             if ($eventId) {
-               
-                $isDeclined = $this->eventModel->UpdateEventById($eventId);
-    
-                if ($isDeclined) {
-                    echo json_encode(['success' => true]);
-                } else {
-                    //echo json_encode(['success' => false, 'message' => 'Failed to update the event.']);
-                }
-            } else {
-                echo json_encode(['success' => false, 'message' => 'Event ID is required.']);
+                $isAccepted = $this->eventModel->UpdateEventById($eventId);
+                // Return success response
+                echo json_encode(['success' => true]);
+                exit();
             }
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
         }
-        exit(); // Ensure no extra output
+        // If we reach here, something went wrong
+        echo json_encode(['success' => false]);
+        exit();
     }
+    
 
 
 
