@@ -1,6 +1,6 @@
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Academy-Player'])
+    authCheck(['Academy-Player']);
 ?>
 
 <!DOCTYPE html>
@@ -39,57 +39,30 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>8.00 to 10.00</td>
-                <td></td>
-                <td></td>
-                <td>Under 13</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>Under 21</td>
-            </tr>
-            <tr>
-                <td>10.00 to 12.00</td>
-                <td></td>
-                <td>Under 10</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>13.00 to 15.00</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>Under 17</td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>15.00 to 17.00</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>Under 15</td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>17.00 to 19.00</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>Under 25</td>
-            </tr>
-        </tbody>
+    <?php
+    $timeslots = ["8.00 to 10.00", "10.00 to 12.00", "13.00 to 15.00", "15.00 to 17.00", "17.00 to 19.00"];
+    foreach ($timeslots as $timeslot) {
+        echo "<tr>";
+        echo "<td>$timeslot</td>";
+        
+        for ($day = 1; $day <= 7; $day++) {
+            $ageCategory = '';
+            if (isset($data['schedule'])) {
+                foreach ($data['schedule'] as $schedule) {
+                    if ($schedule->day == $day && $schedule->time_slot == $timeslot) {
+                        $ageCategory = $schedule->age_category;
+                        break;
+                    }
+                }
+            }
+            echo "<td>" . htmlspecialchars($ageCategory) . "</td>";
+        }
+        echo "</tr>";
+    }
+    ?>
+</tbody>
+
+
     </table>
 
     
