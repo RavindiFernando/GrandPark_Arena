@@ -34,12 +34,7 @@
 
     }
 
-    public function academyschedule()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyschedule.php';
-
-    }
+    
     public function payfee()
     {
         // Load the academystore.php file as a view
@@ -344,6 +339,16 @@
         // Load the view
         require_once APPROOT . '/views/common/home/chat.php';
     }
+
+    public function academyschedule() {
+        $scheduleModel = $this->model('Schedule');
+        $scheduleData = $scheduleModel->getSchedule();
+        $data = [
+            'schedule' => $scheduleData
+        ];
+        $this->view('academy-player/academy/academyschedule', $data);
+    }
+    
 
 
     }

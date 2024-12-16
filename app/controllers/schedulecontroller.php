@@ -1,55 +1,48 @@
-
 <?php
-class ScheduleController extends Controller
-{
+class ScheduleController extends Controller {
+    private $scheduleModel;
 
-
-    // Constructor initializes the model
-    public function __construct()
-    {
-        $this->scheduleModel = $this->model('schedulemodel');
+    public function __construct() {
+        $this->scheduleModel = $this->model('Schedule');
     }
 
     public function index() {
-        $this->view('manager/academy/academyschedule');
-    }
-
-    // Handle schedule update
-    public function updateSchedule()
-    {
-        // Fetch input data as JSON
-        $data = json_decode(file_get_contents("php://input"), true);
-
-        // Validate input data
-        if (!empty($data)) {
-            // Clear the current schedule
-            $this->scheduleModel->clearSchedule();
-
-            // Insert the new schedule
-            foreach ($data as $row) {
-                $this->scheduleModel->insertSchedule($row['day'], $row['time'], $row['age_category']);
+        $scheduleData = $this->scheduleModel->getSchedule();
+        $data = [
+            'schedule' => $scheduleData
+        ];
+    
+        // Check user type and load appropriate view
+        if (isset($_SESSION['user_type'])) {
+            if ($_SESSION['user_type'] === 'Manager') {
+                $this->view('manager/academy/academyschedule', $data);
+            } else if ($_SESSION['user_type'] === 'Academy-Player') {
+                $this->view('academy-player/academy/academyschedule', $data);
             }
-
-            // Return success response in JSON format
-            header('Content-Type: application/json');
-            echo json_encode(["success" => true]);
-        } else {
-            // Return error response for invalid data
-            header('Content-Type: application/json');
-            echo json_encode(['success' => false, 'message' => 'Invalid or empty data']);
         }
     }
+    
 
-    // Optional: You can add a method to fetch and display the schedule if needed
-    public function viewSchedule()
-    {
-        // Fetch the schedule data from the model
-        $scheduleData = $this->scheduleModel->getSchedule();
-
-        // Pass data to the view (optional, depending on whether you want to display it on the frontend)
-        $data = ['schedule' => $scheduleData];
-
-        // Load the view (create a corresponding view file if necessary)
-        $this->view('schedule/view', $data);
+    public function saveSchedule() {
+        // Set JSON header first
+        header('Content-Type: application/json');
+        
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $data = json_decode(file_get_contents('php://input'), true);
+            
+            if ($this->scheduleModel->updateSchedule($data['schedule'])) {
+                echo json_encode(['success' => true]);
+                exit;
+            }
+            
+            echo json_encode(['success' => false]);
+            exit;
+        }
     }
-}
+    
+    
+    
+}   
+    
+
+
