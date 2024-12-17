@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Styling for the player profile */
         * {
             margin: 0;
             padding: 0;
@@ -124,40 +123,49 @@
     </style>
 </head>
 
+
+
 <body>
 <div class="navbar">
-<?php include APPROOT . '/views/components/navbar.php'; ?>
-<!-- <script>
-        localStorage.setItem('userRole', 'general-player');
- </script> -->
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
 </div>
 
-    <div class="profile-container">
-        <div class="profile-left">
-            <img src="/GPA-FrontEnd/public/images/academy/pathirana.png" alt="Player Image">
-            <h2>Jane Smith</h2>
-            <p>22000941 <br> 26 yrs</p>
+
+
+
+<div class="profile-container">
+    <div class="profile-left">
+    <img src="/GPA-FrontEnd/public/images/academy/pathirana.png" alt="Player Image">
+        <h2><?php echo isset($data['player']) ? htmlspecialchars($data['player']->firstName . ' ' . $data['player']->lastName) : 'Name Not Available'; ?></h2>
+        <p><?php echo isset($data['player']) ? htmlspecialchars($data['player']->playerId) : 'ID Not Available'; ?><br>
+           <?php echo isset($data['player']) ? htmlspecialchars($data['player']->age) : '0'; ?> yrs</p>
+    </div>
+
+    <div class="profile-right">
+        <h2>Player Profile</h2>
+        <div class="profile-info">
+            
+            <label for="dob">Date of Birth</label>
+            <input type="text" id="dob" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->dateOfBirth) : ''; ?>" readonly>
+
+            <label for="gender">Gender</label>
+            <select id="gender" readonly>
+                <option value="Male" <?php echo (isset($data['player']) && $data['player']->gender === 'Male') ? 'selected' : ''; ?>>Male</option>
+                <option value="Female" <?php echo (isset($data['player']) && $data['player']->gender === 'Female') ? 'selected' : ''; ?>>Female</option>
+                <option value="Other" <?php echo (isset($data['player']) && $data['player']->gender === 'Other') ? 'selected' : ''; ?>>Other</option>
+            </select>
+
+            <label for="phone-number">Phone Number</label>
+            <input type="text" id="phone-number" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->contactNumber) : ''; ?>" readonly>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->email) : ''; ?>" readonly>
         </div>
+    
 
-        <div class="profile-right">
-            <h2>Player Profile</h2>
-            <div class="profile-info">
-                <label for="dob">Date of Birth</label>
-                <input type="text" id="dob" value="22 / 08 / 1998" readonly>
 
-                <label for="gender">Gender</label>
-                <select id="gender" readonly>
-                    <option value="Male" selected>Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                </select>
 
-                <label for="phone-number">Phone Number</label>
-                <input type="text" id="phone-number" value="987-654-3210" readonly>
 
-                <label for="email">E-mail</label>
-                <input type="email" id="email" value="jane.smith@example.com" readonly>
-            </div>
 
             <div class="profile-buttons">
                 <button id="editBtn">Edit</button>
@@ -169,13 +177,12 @@
     <script>
         const editBtn = document.getElementById('editBtn');
         const updateBtn = document.getElementById('updateBtn');
-
         const inputs = document.querySelectorAll('.profile-info input, .profile-info select');
 
         editBtn.addEventListener('click', () => {
             inputs.forEach(input => {
                 input.removeAttribute('readonly');
-                input.style.backgroundColor = '#222'; // Editable mode color
+                input.style.backgroundColor = '#222';
             });
             updateBtn.disabled = false;
         });
@@ -192,7 +199,7 @@
 
             inputs.forEach(input => {
                 input.setAttribute('readonly', true);
-                input.style.backgroundColor = '#444'; // Read-only mode color
+                input.style.backgroundColor = '#444';
             });
             updateBtn.disabled = true;
 
