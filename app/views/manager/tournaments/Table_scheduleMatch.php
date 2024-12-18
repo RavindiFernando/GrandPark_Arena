@@ -90,6 +90,7 @@
                     <div class="table-cell">${tournament.teams}</div>
                     <div class="table-cell">
                         <a href="/GPA-FrontEnd/pages/scheduleMatch" class="update-button">Schedule Matches</a>
+                        <a href="/GPA-FrontEnd/pages/addTeams" class="register-button">Add teams</a>
                     </div>
                 `;
 
