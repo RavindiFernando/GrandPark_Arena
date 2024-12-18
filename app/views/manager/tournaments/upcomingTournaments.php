@@ -97,8 +97,8 @@
                             ${
                                 type === 'upcoming'
                                     ? `<div class="table-cell">
-                                        <button class="register-button" onclick="location.href='/Gpa-frontend/pages/addTeams'">Add Teams</button>
-                                        <button class="update-button" onclick="location.href='/Gpa-frontend/pages/updateTournament'">Update</button>
+                                        <button class="register-button" onclick="location.href='/Gpa-frontend/pages/updateTournament'">Update</button>
+                                        <button class="update-button">Decline</button>
                                        </div>`
                                     : ''
                             }
