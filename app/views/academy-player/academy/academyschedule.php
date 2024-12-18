@@ -24,6 +24,7 @@
 </div>
 
 <body>
+<div class="schedule-container">
     <h2>Academy Schedule</h2>
     <table class="schedule-table">
         <thead>
@@ -64,7 +65,7 @@
 
 
     </table>
-
+</div>
     
 </body>
 

@@ -1,87 +1,79 @@
 // Select all cart items
 const cartItems = document.querySelectorAll('.cart-item');
 
-// Iterate through each cart item
-cartItems.forEach((item) => {
-    const incrementBtn = item.querySelector('.quantity-btn:nth-child(1)'); // "+" button
-    const decrementBtn = item.querySelector('.quantity-btn:nth-child(3)'); // "-" button
-    const quantityInput = item.querySelector('input[type="number"]'); // Quantity input field
-    const price = parseFloat(item.querySelector('td:nth-child(3)').innerText.replace('Rs.', '').replace(',', '')); // Product price
-    const totalPriceCell = item.querySelector('td:nth-child(5)'); // Total price cell
-    const trashIcon = item.querySelector('.fa-trash-alt'); // Trash icon
+// Handle quantity changes
+document.querySelectorAll('.quantity-input').forEach(input => {
+    input.addEventListener('change', async function() {
+        const cartItemId = this.closest('.cart-item').querySelector('.fa-trash-alt').dataset.itemId;
+        const quantity = this.value;
 
-    // Update the total price when the quantity changes
-    const updateTotalPrice = () => {
-        let quantity = parseInt(quantityInput.value);
-        if (isNaN(quantity) || quantity < 1) {
-            quantity = 1; // Ensure quantity is at least 1
-            quantityInput.value = 1;
-        }
-        const totalPrice = price * quantity;
-        totalPriceCell.innerText = 'Rs.' + totalPrice.toFixed(2); // Update total price in the table
-    };
+        const response = await fetch('/GPA-FrontEnd/Cart/updateQuantity', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `cartItemId=${cartItemId}&quantity=${quantity}`
+        });
 
-    // Add event listener for the increment button
-    incrementBtn.addEventListener('click', () => {
-        let quantity = parseInt(quantityInput.value);
-        quantity += 1; // Increment quantity
-        quantityInput.value = quantity; // Update the input field
-        updateTotalPrice(); // Update the total price
-    });
-
-    // Add event listener for the decrement button
-    decrementBtn.addEventListener('click', () => {
-        let quantity = parseInt(quantityInput.value);
-        if (quantity > 1) {
-            quantity -= 1; // Decrement quantity, but don't go below 1
-            quantityInput.value = quantity;
-            updateTotalPrice();
+        if (response.ok) {
+            location.reload();
         }
     });
+});
 
-    // Add event listener for manual input change
-    quantityInput.addEventListener('change', () => {
-        updateTotalPrice();
+// Handle increment/decrement buttons
+document.querySelectorAll('.quantity-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        const input = this.parentElement.querySelector('.quantity-input');
+        const currentValue = parseInt(input.value);
+        
+        if (this.textContent === '+') {
+            input.value = currentValue + 1;
+        } else if (currentValue > 1) {
+            input.value = currentValue - 1;
+        }
+        
+        input.dispatchEvent(new Event('change'));
     });
+});
 
-    // Add event listener for the trash icon to delete the row
-    trashIcon.addEventListener('click', () => {
-        item.remove(); // Remove the entire row
-        alert('Item removed from the cart.');
+// Handle delete buttons
+document.querySelectorAll('.fa-trash-alt').forEach(deleteBtn => {
+    deleteBtn.addEventListener('click', async function() {
+        const cartItemId = this.dataset.itemId;
+        
+        if (confirm('Are you sure you want to remove this item?')) {
+            const response = await fetch('/GPA-FrontEnd/Cart/deleteItem', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `cartItemId=${cartItemId}`
+            });
+            
+            if (response.ok) {
+                window.location.href = '/GPA-FrontEnd/Cart';
+            }
+        }
     });
 });
 
-// Handle "Update Cart" button click
-document.querySelector('.cart-btn').addEventListener('click', () => {
-    alert('Cart updated successfully!');
-    // Optionally, you can send the updated cart data to the backend here using AJAX or Fetch.
-});
-
-// Handle "Check Out" button click
-document.querySelector('.checkout-btn').addEventListener('click', () => {
-    alert('Proceeding to checkout...');
-    // Redirect to the checkout page or send the form data to the server
-});
-
-document.getElementById('view-orders-btn').addEventListener('click', () => {
-    window.location.href = '/GPA-FrontEnd/AllControllers/orderhistory'; // Update the URL to your orders page
-});
-
+// Handle search functionality
 const searchBar = document.getElementById('search-bar');
-
 searchBar.addEventListener('input', () => {
-    const searchValue = searchBar.value.toLowerCase(); // Convert input to lowercase
+    const searchValue = searchBar.value.toLowerCase();
     cartItems.forEach(item => {
-        const itemName = item.querySelector('td:nth-child(2)').innerText.toLowerCase(); // Get item name
-        if (itemName.includes(searchValue)) {
-            item.style.display = ''; // Show matching item
-        } else {
-            item.style.display = 'none'; // Hide non-matching item
-        }
+        const itemName = item.querySelector('td:nth-child(2)').innerText.toLowerCase();
+        item.style.display = itemName.includes(searchValue) ? '' : 'none';
     });
 });
 
+// Handle checkout button
 document.querySelector('.checkout-btn').addEventListener('click', () => {
     window.location.href = '/GPA-FrontEnd/pages/paymentCheckOut';
-// Update the URL to your checkout page
+});
+
+// Handle view orders button
+document.getElementById('view-orders-btn').addEventListener('click', () => {
+    window.location.href = '/GPA-FrontEnd/AllControllers/orderhistory';
 });
