@@ -24,7 +24,7 @@
     <div class="booking-form-container">
         <div class="box">
             <div class="rectangle">
-                <form class="team-registration-form">
+                <form class="team-registration-form" action="<?php echo URLROOT; ?>/tournaments/create" method="POST">
                     <div class="form-group">
                         <label for="Tournament_name">Tournament Name</label>
                         <input type="text" id="Tournament_name" name="Tournament_name" placeholder="Tournament Name">
@@ -42,18 +42,14 @@
     
                     <div class="form-group">
                         <label for="StartDate">Start Date</label>
-                        <input type="text" id="Date" name="Date" placeholder="Start Date">
+                        <input type="date" id="StartDate" name="StartDate" required>
                     </div>
     
                     <div class="form-group">
                         <label for="EndDate">End Date</label>
-                        <input type="text" id="Date" name="Date" placeholder="End Date">
+                        <input type="date" id="EndDate" name="EndDate" required>
                     </div>
     
-                    <!-- Edit Button 
-                    <button type="button" class="edit-button">Edit</button>-->
-    
-                    <!-- Submit Button -->
                     <button type="submit" class="form-submitbutton">Create Tournament</button>
                 </form>
             </div>
