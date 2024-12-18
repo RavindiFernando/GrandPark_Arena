@@ -27,13 +27,19 @@
 
   
     // In PagesController.php or a relevant controller
-    public function academystore()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academystore.php';
-
+    public function academystore() {
+        $inventoryModel = $this->model('M_Inventory');
+        $products = $inventoryModel->getAllItems();
+        
+        
+        
+        $data = [
+            'products' => $products ?? []
+        ];
+    
+        $this->view('academy-player/academy/academystore', $data);
     }
-
+    
     
     public function payfee()
     {
@@ -50,12 +56,7 @@
     }
 
     
-    public function viewcart()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/cart.php';
-
-    }
+    
     public function academyplayerhome()
     {
         // Load the academystore.php file as a view
@@ -349,7 +350,7 @@
         $this->view('academy-player/academy/academyschedule', $data);
     }
     
-
+   
 
     }
 
