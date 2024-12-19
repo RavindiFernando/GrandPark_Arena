@@ -236,7 +236,7 @@
                 navbarActions.innerHTML = `
                     <a href="/Gpa-frontend/pages/coachdashboard"><i class="fas fa-th-large"></i></a>
 
-                    <a href="/GPA-FrontEnd/pages/coachprofile"><i class="fas fa-user"></i></a>
+                     <a href="<?php echo URLROOT; ?>/Coaching/profile"><i class="fas fa-user"></i></a>
                     <a href="/GPA-FrontEnd/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>`;
 
