@@ -212,8 +212,7 @@
 </div>
                 </div>
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Email"  name="email" required>
+
                 </div>
                 <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
                 <!--<div class="button-container">
