@@ -90,7 +90,7 @@ public function bookEvent()
             'time_from' => $_POST['time_from'],
             'time_to' => $_POST['time_to'],
             'contact' => htmlspecialchars($_POST['contact']),
-            'email' => htmlspecialchars($_POST['email']),
+            'email' => $_SESSION['email'],
             'payment' => $_POST['payment'] ?? 'pending',
             'pay_status' => $_POST['pay_status'] ?? 'pending',
             'status' => $_POST['status'] ?? 'pending',
