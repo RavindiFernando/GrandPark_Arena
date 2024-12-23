@@ -135,7 +135,8 @@
 
 <div class="profile-container">
     <div class="profile-left">
-    <img src="/GPA-FrontEnd/public/images/academy/pathirana.png" alt="Player Image">
+    <img id="profile-image" src="<?php echo isset($data['player']->image) ? '/GPA-FrontEnd/public/images/players/' . $data['player']->image : '/GPA-FrontEnd/public/images/academy/pathirana.png'; ?>" alt="Player Image">
+    <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <h2><?php echo isset($data['player']) ? htmlspecialchars($data['player']->firstName . ' ' . $data['player']->lastName) : 'Name Not Available'; ?></h2>
         <p><?php echo isset($data['player']) ? htmlspecialchars($data['player']->playerId) : 'ID Not Available'; ?><br>
            <?php echo isset($data['player']) ? htmlspecialchars($data['player']->age) : '0'; ?> yrs</p>
@@ -159,7 +160,7 @@
             <input type="text" id="phone-number" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->contactNumber) : ''; ?>" readonly>
 
             <label for="email">E-mail</label>
-            <input type="email" id="email" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->email) : ''; ?>" readonly>
+            <input type="email" id="email" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->email) : ''; ?>" readonly disabled>
         </div>
     
 
@@ -178,34 +179,78 @@
         const editBtn = document.getElementById('editBtn');
         const updateBtn = document.getElementById('updateBtn');
         const inputs = document.querySelectorAll('.profile-info input, .profile-info select');
+        const profileImage = document.getElementById('profile-image');
+        const imageUpload = document.getElementById('image-upload');
 
         editBtn.addEventListener('click', () => {
+            const editableInputs = document.querySelectorAll('.profile-info input:not(#email), .profile-info select');
             inputs.forEach(input => {
                 input.removeAttribute('readonly');
                 input.style.backgroundColor = '#222';
             });
             updateBtn.disabled = false;
+
+            
+    profileImage.style.cursor = 'pointer';
+    profileImage.addEventListener('click', () => imageUpload.click());
+
+
+    imageUpload.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            profileImage.src = e.target.result;
+        };
+        reader.readAsDataURL(e.target.files[0]);
+    }
+});
         });
 
-        updateBtn.addEventListener('click', () => {
-            const updatedData = {
-                dob: document.getElementById('dob').value,
-                gender: document.getElementById('gender').value,
-                phoneNumber: document.getElementById('phone-number').value,
-                email: document.getElementById('email').value,
-            };
+        updateBtn.addEventListener('click', async () => {
+    const updatedData = {
+        playerId: "<?php echo $_SESSION['user_id']; ?>",
+        dateOfBirth: document.getElementById('dob').value,
+        gender: document.getElementById('gender').value,
+        contactNumber: document.getElementById('phone-number').value,
+        email: document.getElementById('email').value,
+        image: imageUpload.files[0] ? '/public/images/players/' + imageUpload.files[0].name : "<?php echo isset($data['player']->image) ? $data['player']->image : '/GPA-FrontEnd/public/images/academy/pathirana.png'; ?>"
+    };
 
-            console.log('Updated Player Info:', updatedData);
+    try {
+        const response = await fetch('/GPA-FrontEnd/players/updateProfile', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(updatedData)
+        });
 
+        const result = await response.json();
+        
+        if (result.status === 'success') {
             inputs.forEach(input => {
                 input.setAttribute('readonly', true);
                 input.style.backgroundColor = '#444';
             });
             updateBtn.disabled = true;
+            alert("Profile updated successfully!");
+            window.location.reload();
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert("Error updating profile");
+    }
+});
 
-            alert("Player profile updated successfully!");
-        });
+
+
+
+
+
     </script>
+
+
+
 </body>
 
 </html>
