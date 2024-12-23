@@ -17,5 +17,42 @@ class M_GPlayer {
     }
     
     
+    public function updatePlayer($data) {
+        $this->db->beginTransaction();
+        
+        try {
+            // Update Player table including image
+            $this->db->query("UPDATE Player SET 
+                dateOfBirth = :dateOfBirth,
+                gender = :gender,
+                contactNumber = :contactNumber,
+                image = :image
+                WHERE playerId = :playerId");
+                
+            $this->db->bind(':dateOfBirth', $data->dateOfBirth);
+            $this->db->bind(':gender', $data->gender);
+            $this->db->bind(':contactNumber', $data->contactNumber);
+            $this->db->bind(':image', $data->image);
+            $this->db->bind(':playerId', $data->playerId);
+            $this->db->execute();
+    
+            // Update Users table
+            $this->db->query("UPDATE Users SET 
+                email = :email 
+                WHERE userId = :userId");
+                
+            $this->db->bind(':email', $data->email);
+            $this->db->bind(':userId', $data->playerId);
+            $this->db->execute();
+    
+            $this->db->commit();
+            return true;
+        } catch (Exception $e) {
+            $this->db->rollback();
+            return false;
+        }
+    }
+    
+    
 }
 
