@@ -175,8 +175,8 @@
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontendpages/EventController/gonext1"><span class="navbar-text">→ Make a Booking</span></a></li>
-                            <li><a href="/Gpa-frontendpages/EventController/v1_index><span class="navbar-text">→ Booking History</span></a></li>
+                            <li><a href="/Gpa-frontendpages/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
+                            <li><a href="/Gpa-frontendpages/EventController/Bookinghistory><span class="navbar-text">→ Booking History</span></a></li>
                         </ul>
                     </li>
                 `;

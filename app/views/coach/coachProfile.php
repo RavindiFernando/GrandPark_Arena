@@ -94,7 +94,8 @@
     
     <div class="profile-container">
         <div class="profile-left">
-        <img src="/GPA-FrontEnd/public/images/cricketer.png" alt="Coach Image">
+        <img id="profile-image" src="<?php echo isset($data['coach']->image) ? '/GPA-FrontEnd/public/images/coaches/' . $data['coach']->image : '/GPA-FrontEnd/public/images/cricketer.png'; ?>" alt="Coach Image">
+        <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <p><?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->coachId) : 'ID Not Available'; ?><br>
            <?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->name) : '0'; ?> </p>
         </div>
@@ -118,7 +119,7 @@
                 <input type="text" id="contact-number" value="<?php echo htmlspecialchars($data['coach']->contactNo); ?>" readonly>
                 <p></p>
                 <label for="email">E-mail</label>
-                <input type="email" id="email" value="<?php echo htmlspecialchars($data['coach']->email); ?>" readonly>
+                <input type="email" id="email" value="<?php echo htmlspecialchars($data['coach']->email); ?>" readonly disabled>
             </div>
 
             <div class="profile-buttons">
@@ -132,6 +133,8 @@
         const editBtn = document.getElementById('editBtn');
         const updateBtn = document.getElementById('updateBtn');
         const inputs = document.querySelectorAll('.profile-info input, .profile-info textarea');
+        const profileImage = document.getElementById('profile-image');
+        const imageUpload = document.getElementById('image-upload');
 
         editBtn.addEventListener('click', () => {
             inputs.forEach(input => {
@@ -139,39 +142,60 @@
                 input.style.backgroundColor = '#222';
             });
             updateBtn.disabled = false;
+
+            profileImage.style.cursor = 'pointer';
+    profileImage.addEventListener('click', () => imageUpload.click());
+
+    imageUpload.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                profileImage.src = e.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
         });
 
         updateBtn.addEventListener('click', async () => {
-            const formData = {
-                specialties: document.getElementById('specialties').value,
-                credentials: document.getElementById('credentials').value,
-                chargePerHour: document.getElementById('charge-per-hour').value,
-                description: document.getElementById('description').value,
-                contactNumber: document.getElementById('contact-number').value,
-                email: document.getElementById('email').value,
-            };
+    const updatedData = {
+        coachId: "<?php echo $_SESSION['user_id']; ?>",
+        specialties: document.getElementById('specialties').value,
+        credentials: document.getElementById('credentials').value,
+        chargePerHour: document.getElementById('charge-per-hour').value,
+        description: document.getElementById('description').value,
+        contactNumber: document.getElementById('contact-number').value,
+        email: document.getElementById('email').value,
+                image: imageUpload.files[0] ? imageUpload.files[0].name : "<?php echo isset($data['coach']->image) ? $data['coach']->image : ''; ?>"
+    };
+    try {
+    const response = await fetch('/GPA-FrontEnd/coaching/updateProfile', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(updatedData)
+    });
 
-            try {
-                const response = await fetch(`${URLROOT}/coaches/updateProfile`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(formData)
-                });
-
-                if (response.ok) {
-                    inputs.forEach(input => {
-                        input.setAttribute('readonly', true);
-                        input.style.backgroundColor = '#444';
-                    });
-                    updateBtn.disabled = true;
-                    alert("Profile updated successfully!");
-                }
-            } catch (error) {
-                alert("Failed to update profile");
-            }
+    const result = await response.json();
+    
+    if (result.status === 'success') {
+        inputs.forEach(input => {
+            input.setAttribute('readonly', true);
+            input.style.backgroundColor = '#444';
         });
+        updateBtn.disabled = true;
+        alert("Profile updated successfully!");
+        window.location.reload();
+    } else {
+        throw new Error(result.message || 'Update failed');
+    }
+} catch (error) {
+    console.error('Error:', error);
+    alert("Error updating profile: " + error.message);
+}
+});
+
     </script>
 </body>
 </html>

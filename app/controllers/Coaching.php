@@ -20,5 +20,27 @@ class Coaching extends Controller {
         
         $this->view('coach/coachProfile', $data);
     }
+
+    public function updateProfile() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $data = json_decode(file_get_contents('php://input'));
+            
+            try {
+                if ($this->coachModel->updateCoach($data)) {
+                    echo json_encode(['status' => 'success']);
+                } else {
+                    http_response_code(500);
+                    echo json_encode(['status' => 'error', 'message' => 'Failed to update profile']);
+                }
+            } catch (Exception $e) {
+                http_response_code(500);
+                echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+            }
+        }
+    }
+    
+
+
+    
     
 }
