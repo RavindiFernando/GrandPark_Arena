@@ -131,7 +131,7 @@
                 `;
             } else if (userRole === 'Academy-Player') {
                 navbarActions.innerHTML = `
-                    <a href="/Gpa-frontendpages/academyprofile"><i class="fas fa-user"></i></a>
+                    <a href="<?php echo URLROOT; ?>/Academyplayers/profile"><i class="fas fa-user"></i></a>
                     <a href="/Gpa-frontend/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
@@ -175,8 +175,8 @@
                             <span class="navbar-text">Events</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontendpages/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
-                            <li><a href="/Gpa-frontendpages/EventController/Bookinghistory><span class="navbar-text">→ Booking History</span></a></li>
+                            <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
+                            <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→ Booking History</span></a></li>
                         </ul>
                     </li>
                 `;
