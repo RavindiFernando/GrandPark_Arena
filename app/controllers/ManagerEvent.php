@@ -24,11 +24,16 @@ class ManagerEvent extends Controller
                                 // Pass data to view for displaying
                                 $data = ['bookings' => $Bookings];
                                 $this->view('manager/events/page1/page1', $data);
+                            
 
                
-        
+                        
+                          
      
     }
+
+
+
 
     public function v_index()
     {
@@ -42,7 +47,11 @@ class ManagerEvent extends Controller
      
     }
     public function managingvent(){
-        $this->view('manager/events/page2/page2',);
+        $Bookings = $this->eventModel->getConfirmedBookings();
+
+        // Pass data to view for displaying
+        $data = ['bookings' => $Bookings];
+        $this->view('manager/events/page2/page2',$data);
     }
 
     public function ManageEvent()
@@ -55,6 +64,21 @@ class ManagerEvent extends Controller
                 $this->view('manager/events/page1/page1', $data);
     
      
+    }
+
+    public function refundEvent() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $eventId = $_POST['eventId'] ?? null;
+    
+            if ($eventId) {
+                $isRefunded = $this->eventModel->deleteEventBy($eventId);
+                echo json_encode(['success' => true]);
+                exit();
+            }
+        }
+        echo json_encode(['success' => false]);
+        exit();
     }
     //when clicked the request button then handle this function
     public function gonext1(){
