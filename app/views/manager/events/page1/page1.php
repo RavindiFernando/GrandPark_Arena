@@ -542,7 +542,7 @@ declineButtons.forEach(button => {
         $hasPaidBooking = false; // Flag to track if any 'paid' booking exists
         ?>
         <?php foreach ($data['bookings'] as $booking): ?>
-            <?php if ($booking->pay_status === 'confirmed'): ?>
+            <?php if ($booking->pay_status === 'paid'): ?>
                 <?php $hasPaidBooking = true; // Set the flag when a 'paid' booking is found ?>
                 <div class="table-row1">
                     <span><?php echo htmlspecialchars($booking->eventId); ?></span>
