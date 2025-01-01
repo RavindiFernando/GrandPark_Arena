@@ -191,7 +191,6 @@ document.addEventListener("DOMContentLoaded", function() {
     
         function showPopup1(event, eventId) {
             console.log("eventId is:", eventId);
-           
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex";
         
@@ -215,25 +214,36 @@ document.addEventListener("DOMContentLoaded", function() {
                 popupContainer.querySelector('.staying').textContent = status1;
         
                 const cancelButton = document.getElementById("clicking2");
-                cancelButton.replaceWith(cancelButton.cloneNode(true)); // Clear existing event listeners
+                cancelButton.replaceWith(cancelButton.cloneNode(true));
                 const newCancelButton = document.getElementById("clicking2");
         
-                // Add a click event listener to delete the row
-                newCancelButton.addEventListener("click", function () {
-                    // Remove the row from the DOM
-                    row.remove();
-        
-                    // Hide the popup
+                newCancelButton.addEventListener("click", function() {
+                    if (paymentStatus === 'paid' && status1 != 'refunded') {
+                        updateToRefunded(eventId);
+                    } else {
+                        deleteBookingFromDatabase(eventId);
+                    }
                     popup.style.display = "none";
-        
-                    // Optional: Make an AJAX call to delete the event from the database
-                    deleteBookingFromDatabase(eventId);
                 });
             } else {
                 console.error("Row not found.");
             }
         }
         
+        function updateToRefunded(eventId) {
+            fetch('http://localhost/GPA-FrontEnd/EventController/updateToRefunded', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ eventId: eventId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            });
+        }
+
         // Function to send AJAX request to the server to delete booking
         function deleteBookingFromDatabase(eventId) {
             fetch('http://localhost/GPA-FrontEnd/EventController/deleteEvent2', {

@@ -139,7 +139,13 @@ class M_Event
     }
     
 
-
+    public function updateStatusToRefunded($eventId) {
+        $this->db->query('UPDATE event SET status = :status WHERE eventId = :eventId');
+        $this->db->bind(':status', 'refunded');
+        $this->db->bind(':eventId', $eventId);
+        return $this->db->execute();
+    }
+    
 
     
     

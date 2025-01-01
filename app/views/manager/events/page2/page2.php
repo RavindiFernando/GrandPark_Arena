@@ -406,7 +406,7 @@ declineButtons.forEach(button => {
               
                     <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'confirmed'): ?>
+        <?php if ($booking->status === 'refunded'): ?>
             <div class="table-row2">
                 <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>

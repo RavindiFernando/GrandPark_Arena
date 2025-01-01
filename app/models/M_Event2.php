@@ -59,7 +59,7 @@ class M_Event2
     public function getConfirmedBookings()
     {
         $currentDate = date('Y-m-d');
-        $this->db->query('SELECT * FROM `event` WHERE status = "confirmed" AND date >= :currentDate');
+        $this->db->query('SELECT * FROM `event` WHERE status = "refunded" AND date >= :currentDate');
         $this->db->bind(':currentDate', $currentDate);
         
         if ($this->db->execute()) {

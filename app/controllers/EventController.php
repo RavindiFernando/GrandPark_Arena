@@ -302,6 +302,23 @@ public function bookEvent()
         echo json_encode(['success' => true]);
     }
     
+    public function updateToRefunded() {
+        header('Content-Type: application/json');
+        
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $data = json_decode(file_get_contents("php://input"));
+            
+            if (isset($data->eventId)) {
+                $result = $this->eventModel->updateStatusToRefunded($data->eventId);
+                
+                if ($result) {
+                    echo json_encode(['success' => true]);
+                } else {
+                    echo json_encode(['success' => false]);
+                }
+            }
+        }
+    }
     
 
     
