@@ -156,7 +156,7 @@
                             <li><a href="/Gpa-frontend/pages/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
                             <li><a href="/Gpa-frontend/coaches"> <span class="navbar-text">→ Book a Coach</span></a></li>
                             <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
-                            <li><a href="/Gpa-frontend/pages/chatSystem"><span class="navbar-text">→ Chat with Coach</span></a></li>
+                            <li><a href="/Gpa-frontend/chat"><span class="navbar-text">→ Chat with Coach</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -196,7 +196,7 @@
                             <li><a href="/Gpa-frontend/pages/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
                             <li><a href="/Gpa-frontend/coaches"><span class="navbar-text">→ Book a Coach</span></a></li>
                             <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
-                            <li><a href="/Gpa-frontend/pages/chatSystem"><span class="navbar-text">→ Chat with Coach</span></a></li>
+                            <li><a href="/Gpa-frontend/chat"><span class="navbar-text">→ Chat with Coach</span></a></li>
                         </ul>
                     </li>
                     <li>
@@ -255,7 +255,7 @@
                             <span class="navbar-text">Update Availability</span>
                         </a>
                     </li>
-                    <li><a href="/Gpa-frontend/pages/chatSystem"><i class="fas fa-comments"></i><span class="navbar-text">Chat with Player</span></a></li>
+                    <li><a href="/Gpa-frontend/chat"><i class="fas fa-comments"></i><span class="navbar-text">Chat with Player</span></a></li>
                 `;
                 
                 /* sideNavbar.style.display = 'none'; */
