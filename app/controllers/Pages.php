@@ -336,11 +336,7 @@
         require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
     }
 
-    public function chatSystem() {
-        // Load the view
-        require_once APPROOT . '/views/common/home/chat.php';
-    }
-
+   
     public function academyschedule() {
         $scheduleModel = $this->model('Schedule');
         $scheduleData = $scheduleModel->getSchedule();
