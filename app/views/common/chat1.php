@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -109,155 +110,167 @@
         }
     </style>
 </head>
+
 <body>
-<div class="chat-container">
-    <header class="chat-header">
-        <h2>Player-Coach Chat</h2>
-    </header>
-    
-    <div class="receiver-select">
-        <select id="receiverSelect" class="chat-select">
-            <?php foreach($data['users'] as $user): ?>
-                <option value="<?php echo $user->UserID; ?>"><?php echo $user->email; ?> (<?php echo ucfirst($user->userType); ?>)</option>
-            <?php endforeach; ?>
-        </select>
+    <div class="chat-container">
+        <header class="chat-header">
+            <h2>Player-Coach Chat</h2>
+        </header>
+
+
+        <div class="receiver-select">
+            <select id="receiverSelect" class="chat-select">
+                <?php foreach ($data['users'] as $user): ?>
+                    <option value="<?php echo $user->userId; ?>"><?php echo $user->email; ?> (<?php echo ucfirst($user->userType); ?>)</option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+
+
+        <div class="chat-box" id="chatBox">
+            <!-- Messages will be dynamically loaded here -->
+        </div>
+
+        <footer class="chat-footer">
+            <form class="chat-form" id="messageForm">
+                <input type="text" class="chat-input" placeholder="Type your message..." required>
+                <button type="submit" class="send-btn">Send</button>
+            </form>
+        </footer>
     </div>
 
-    <div class="chat-box" id="chatBox">
-        <!-- Messages will be dynamically loaded here -->
-    </div>
+    <style>
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            height: 400px;
+            overflow-y: auto;
+        }
 
-    <footer class="chat-footer">
-        <form class="chat-form" id="messageForm">
-            <input type="text" class="chat-input" placeholder="Type your message..." required>
-            <button type="submit" class="send-btn">Send</button>
-        </form>
-    </footer>
-</div>
+        .message {
+            max-width: 70%;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            position: relative;
+        }
 
-<style>
-.chat-box {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    height: 400px;
-    overflow-y: auto;
-}
+        .sent-message {
+            background: #4CAF50;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
 
-.message {
-    max-width: 70%;
-    margin-bottom: 20px;
-    padding: 10px 15px;
-    border-radius: 15px;
-    position: relative;
-}
+        .received-message {
+            background: #007BFF;
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
 
-.sent-message {
-    background: #4CAF50;
-    color: white;
-    align-self: flex-end;
-    border-bottom-right-radius: 5px;
-}
+        .message-time {
+            font-size: 0.7em;
+            opacity: 0.8;
+            margin-top: 5px;
+            text-align: right;
+        }
 
-.received-message {
-    background: #007BFF;
-    color: white;
-    align-self: flex-start;
-    border-bottom-left-radius: 5px;
-}
+        .message-sender {
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
 
-.message-time {
-    font-size: 0.7em;
-    opacity: 0.8;
-    margin-top: 5px;
-    text-align: right;
-}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatBox = document.getElementById('chatBox');
+            const messageForm = document.getElementById('messageForm');
+            const messageInput = messageForm.querySelector('.chat-input');
+            const receiverSelect = document.getElementById('receiverSelect');
+            let currentReceiverId = receiverSelect.value;
 
-.message-sender {
-    font-size: 0.8em;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-</style>
+            function createMessageElement(message, isOwnMessage) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isOwnMessage ? 'sent-message' : 'received-message'}`;
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const chatBox = document.getElementById('chatBox');
-    const messageForm = document.getElementById('messageForm');
-    const messageInput = messageForm.querySelector('.chat-input');
-    const receiverSelect = document.getElementById('receiverSelect');
-    let currentReceiverId = receiverSelect.value;
+                const senderDiv = document.createElement('div');
+                senderDiv.className = 'message-sender';
+                senderDiv.textContent = isOwnMessage ? 'You' : message.sender_name;
 
-    function createMessageElement(message, isOwnMessage) {
-        const messageDiv = document.createElement('div');
-        messageDiv.className = `message ${isOwnMessage ? 'sent-message' : 'received-message'}`;
-        
-        const senderDiv = document.createElement('div');
-        senderDiv.className = 'message-sender';
-        senderDiv.textContent = isOwnMessage ? 'You' : message.sender_name;
-        
-        const contentDiv = document.createElement('div');
-        contentDiv.className = 'message-content';
-        contentDiv.textContent = message.message;
-        
-        const timeDiv = document.createElement('div');
-        timeDiv.className = 'message-time';
-        timeDiv.textContent = new Date(message.timestamp).toLocaleTimeString();
-        
-        messageDiv.appendChild(senderDiv);
-        messageDiv.appendChild(contentDiv);
-        messageDiv.appendChild(timeDiv);
-        
-        return messageDiv;
-    }
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = message.message;
 
-    function loadMessages() {
-        fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
-            .then(response => response.json())
-            .then(messages => {
-                chatBox.innerHTML = '';
-                messages.forEach(message => {
-                    const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
-                    const messageElement = createMessageElement(message, isOwnMessage);
-                    chatBox.appendChild(messageElement);
-                });
-                chatBox.scrollTop = chatBox.scrollHeight;
-            });
-    }
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = new Date(message.timestamp).toLocaleTimeString();
 
-    messageForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const message = messageInput.value.trim();
-        if (!message) return;
+                messageDiv.appendChild(senderDiv);
+                messageDiv.appendChild(contentDiv);
+                messageDiv.appendChild(timeDiv);
 
-        const formData = new FormData();
-    formData.append('sender_id', '<?php echo $_SESSION["user_id"]; ?>');
-    formData.append('receiver_id', currentReceiverId);
-    formData.append('message', messageInput.value);
-    formData.append('sender_type', '<?php echo $_SESSION["user_role"]; ?>');
-
-        fetch('<?php echo URLROOT; ?>/chat/sendMessage', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
-            if(data.status === 'success') {
-                messageInput.value = '';
-                loadMessages();
+                return messageDiv;
             }
+
+            function loadMessages() {
+                fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
+                    .then(response => response.json())
+                    .then(messages => {
+                        chatBox.innerHTML = '';
+                        messages.forEach(message => {
+                            const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
+                            const messageElement = createMessageElement(message, isOwnMessage);
+                            chatBox.appendChild(messageElement);
+                        });
+                        chatBox.scrollTop = chatBox.scrollHeight;
+                    });
+            }
+
+            messageForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const message = messageInput.value.trim();
+                if (!message) return;
+
+                const formData = new FormData();
+                formData.append('sender_id', '<?php echo $_SESSION["user_id"]; ?>');
+
+                formData.append('receiver_id', receiverSelect.value);
+
+
+                formData.append('message', messageInput.value);
+                formData.append('sender_type', '<?php echo $_SESSION["user_role"]; ?>');
+
+                fetch('<?php echo URLROOT; ?>/chat/sendMessage', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: new URLSearchParams(formData)
+})
+
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            messageInput.value = '';
+                            loadMessages();
+                        }
+                    });
+            });
+
+            receiverSelect.addEventListener('change', function() {
+                currentReceiverId = this.value;
+                loadMessages();
+            });
+
+            loadMessages();
+            setInterval(loadMessages, 3000);
         });
-    });
-
-    receiverSelect.addEventListener('change', function() {
-        currentReceiverId = this.value;
-        loadMessages();
-    });
-
-    loadMessages();
-    setInterval(loadMessages, 3000);
-});
-</script>
+    </script>
 
 </body>
+
 </html>

@@ -20,21 +20,23 @@ class Chat_model {
     }
 
     public function saveMessage($data) {
-        $this->db->query('INSERT INTO chat_messages (sender_id, receiver_id, message_content, sender_type) 
-                         VALUES (:sender_id, :receiver_id, :message_content, :sender_type)');
+        $sql = 'INSERT INTO chat_messages (sender_id, receiver_id, message, sender_type, timestamp, is_read) 
+                VALUES (:sender_id, :receiver_id, :message, :sender_type, NOW(), 0)';
+                
+        $this->db->query($sql);
         
-        // Debug print to verify data
-        var_dump($data);
-        
-        $this->db->bind(':sender_id', trim($data['sender_id']));
-        $this->db->bind(':receiver_id', trim($data['receiver_id']));
-        $this->db->bind(':message_content', trim($data['message_content']));
-        $this->db->bind(':sender_type', trim($data['sender_type']));
+        $this->db->bind(':sender_id', $data['sender_id']);
+        $this->db->bind(':receiver_id', $data['receiver_id']);
+        $this->db->bind(':message', $data['message']);
+        $this->db->bind(':sender_type', $data['sender_type']);
         
         return $this->db->execute();
     }
     
-
+    
+    
+    
+    
     public function getMessages($sender_id, $receiver_id) {
         $this->db->query('SELECT m.*, u.email as sender_name 
                          FROM chat_messages m 

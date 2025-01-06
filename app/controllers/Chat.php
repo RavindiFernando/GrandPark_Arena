@@ -31,11 +31,14 @@ class Chat extends Controller {
                 'message' => trim($_POST['message']),
                 'sender_type' => $_SESSION['user_role']
             ];
-
+    
             $result = $this->chatModel->saveMessage($data);
             echo json_encode(['status' => $result ? 'success' : 'error']);
+            return;
         }
+        echo json_encode(['status' => 'error']);
     }
+    
 
     
 
