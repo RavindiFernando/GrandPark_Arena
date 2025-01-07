@@ -11,13 +11,16 @@ class Chat extends Controller {
 
     public function index() {
         $userRole = $_SESSION['user_role'];
+        $userId = $_SESSION['user_id'];
+        
         $data = [
             'title' => 'Chat System',
-            'users' => $userRole === 'Coach' ? $this->chatModel->getPlayers() : $this->chatModel->getCoaches()
+            'users' => $this->chatModel->getChattedUsers($userId)
         ];
         
         $this->view('common/chat1', $data);
     }
+    
 
 
     
@@ -38,18 +41,30 @@ class Chat extends Controller {
         }
         echo json_encode(['status' => 'error']);
     }
+    public function getChattedUsers() {
+        $users = $this->chatModel->getChattedUsers($_SESSION['user_id']);
+        echo json_encode($users);
+    }
     
 
     
 
-    public function getMessages() {
+    public function getMessages($sender_id = null, $receiver_id = null) {
         header('Content-Type: application/json');
         
-        if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['receiver_id'])) {
-            $messages = $this->chatModel->getMessages($_SESSION['user_id'], $_GET['receiver_id']);
+        // Get parameters from GET request if not passed directly
+        $receiver_id = $receiver_id ?? $_GET['receiver_id'] ?? null;
+        $sender_id = $sender_id ?? $_SESSION['user_id'] ?? null;
+        
+        if ($sender_id && $receiver_id) {
+            $messages = $this->chatModel->getMessages($sender_id, $receiver_id);
             echo json_encode($messages);
+        } else {
+            echo json_encode([]);
         }
     }
+    
+    
 
     public function markAsRead() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -66,6 +81,31 @@ class Chat extends Controller {
             echo json_encode($coaches);
         }
     }
+    public function searchPlayers() {
+        if (isset($_GET['term'])) {
+            $players = $this->chatModel->searchAllPlayers($_GET['term']);
+            echo json_encode($players);
+        }
+    }
+    public function messages() {
+    // Ensure only JSON is returned
+    header('Content-Type: application/json');
+    
+    if (!isset($_SESSION['user_id'])) {
+        echo json_encode(['error' => 'Not authenticated']);
+        exit();
+    }
+    
+    if (isset($_GET['receiver_id'])) {
+        $messages = $this->chatModel->getMessages($_SESSION['user_id'], $_GET['receiver_id']);
+        echo json_encode($messages);
+        exit();
+    }
+    
+    echo json_encode([]);
+    exit();
+}
+
     
     
 }
