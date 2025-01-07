@@ -50,4 +50,22 @@ class Chat extends Controller {
             echo json_encode($messages);
         }
     }
+
+    public function markAsRead() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $sender_id = $_POST['sender_id'];
+            $receiver_id = $_SESSION['user_id'];
+            
+            $result = $this->chatModel->updateReadStatus($receiver_id, $sender_id);
+            echo json_encode(['success' => $result]);
+        }
+    }
+    public function searchCoaches() {
+        if (isset($_GET['term'])) {
+            $coaches = $this->chatModel->searchAllCoaches($_GET['term']);
+            echo json_encode($coaches);
+        }
+    }
+    
+    
 }
