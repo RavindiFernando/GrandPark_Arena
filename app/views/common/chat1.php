@@ -17,48 +17,22 @@
 
         .chat-container {
             display: flex;
-            width: 85%;
-            height: 80vh;
+            width: 95%;
+            height: 90vh;
             margin: 0 auto;
             background: #242a38;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-            margin-top: 20px;
         }
 
         .sidebar {
             width: 35%;
             background: #2c3344;
             border-right: 1px solid #3a4156;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .search-container {
-            padding: 15px;
-            background: #2c3344;
-            border-bottom: 1px solid #3a4156;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 20px;
-            background: #343b4f;
-            color: #fff;
-            font-size: 14px;
-        }
-
-        .search-input:focus {
-            outline: none;
-            background: #3f4760;
         }
 
         .chat-list {
-            flex: 1;
-            overflow-y: auto;
             padding: 10px;
         }
 
@@ -70,7 +44,6 @@
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            cursor: pointer;
         }
 
         .chat-list-item:hover {
@@ -94,7 +67,6 @@
             justify-content: center;
             font-weight: bold;
             font-size: 18px;
-            color: white;
         }
 
         .chat-main {
@@ -133,14 +105,12 @@
             background: #4CAF50;
             margin-left: auto;
             border-bottom-right-radius: 5px;
-            color: white;
         }
 
         .received-message {
             background: #3a4156;
             margin-right: auto;
             border-bottom-left-radius: 5px;
-            color: white;
         }
 
         .chat-form {
@@ -188,12 +158,11 @@
         }
 
         .message-status {
-            font-size: 0.7rem;
-            color: #fff;
-            margin-top: 4px;
-            text-align: right;
+            font-size: 0.75rem;
+            color: #d4d4d4;
         }
 
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -210,41 +179,65 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #4a5472;
         }
+        .search-container {
+    padding: 15px;
+    background: #2c3344;
+    border-bottom: 1px solid #3a4156;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    background: #343b4f;
+    color: #fff;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: none;
+    background: #3f4760;
+}
+
     </style>
+
 </head>
 
 <body>
-    <?php include APPROOT . '/views/components/navbar.php'; ?>
-
     <div class="chat-container">
         <div class="sidebar">
-            <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search...">
-            </div>
-            <div class="chat-list">
-                <?php foreach ($data['users'] as $user): ?>
-                    <div class="chat-list-item" data-id="<?php echo isset($user->playerId) ? $user->playerId : $user->userId; ?>">
-                        <div class="user-avatar">
-                            <?php
-                            if ($_SESSION['user_role'] === 'Coach') {
-                                echo substr($user->firstName ?? '', 0, 1);
-                            } else {
-                                echo substr($user->name ?? '', 0, 1);
-                            }
-                            ?>
-                        </div>
-                        <span class="user-name">
-                            <?php
-                            if ($_SESSION['user_role'] === 'Coach') {
-                                echo isset($user->firstName) ? $user->firstName . ' ' . $user->lastName : '';
-                            } else {
-                                echo $user->name ?? '';
-                            }
-                            ?>
-                        </span>
-                    </div>
-                <?php endforeach; ?>
-            </div>
+        <div class="search-container">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+</div>
+
+        <div class="chat-list">
+    <?php foreach ($data['users'] as $user): ?>
+        <div class="chat-list-item" data-id="<?php echo $user->playerId ?? $user->userId; ?>">
+        <div class="user-avatar">
+    <?php 
+    if ($_SESSION['user_role'] === 'Coach') {
+        echo substr($user->firstName, 0, 1);
+    } else {
+        echo substr($user->name, 0, 1);
+    }
+    ?>
+</div>
+
+            <span class="user-name">
+                <?php 
+                if (isset($user->firstName)) {
+                    echo $user->firstName . ' ' . $user->lastName;
+                } else {
+                    echo $user->name;
+                }
+                ?>
+            </span>
+        </div>
+    <?php endforeach; ?>
+</div>
+
+
 
         </div>
 
@@ -261,26 +254,6 @@
     </div>
 
     <script>
-        function loadChattedUsers() {
-            fetch(`<?php echo URLROOT; ?>/chat/getChattedUsers`)
-                .then(response => response.json())
-                .then(users => {
-                    updateChatList(users);
-                });
-        }
-
-        document.getElementById('searchInput').addEventListener('input', function(e) {
-            const searchTerm = e.target.value.toLowerCase();
-
-            if (searchTerm.length > 0) {
-                fetch(`<?php echo URLROOT; ?>/chat/searchCoaches?term=${searchTerm}`)
-                    .then(response => response.json())
-                    .then(coaches => updateChatList(coaches));
-            } else {
-                loadChattedUsers();
-            }
-        });
-
         document.addEventListener('DOMContentLoaded', function() {
             const chatBox = document.getElementById('chatBox');
             const messageForm = document.getElementById('messageForm');
@@ -288,101 +261,64 @@
             const selectedUserName = document.getElementById('selected-user-name');
             let currentReceiverId = null;
 
-            function handleChatSelection(item) {
-                document.querySelectorAll('.chat-list-item').forEach(i => {
-                    i.classList.remove('active');
+            document.querySelectorAll('.chat-list-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.chat-list-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    currentReceiverId = this.getAttribute('data-id');
+                    selectedUserName.textContent = this.querySelector('.user-name').textContent;
+                    messageInput.disabled = false;
+                    loadMessages();
                 });
-                item.classList.add('active');
-                currentReceiverId = item.getAttribute('data-id');
-                selectedUserName.textContent = item.querySelector('.user-name').textContent;
-                messageInput.disabled = false;
-                loadMessages();
-            }
+            });
 
 
             function createMessageElement(message, isOwnMessage) {
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `message ${isOwnMessage ? 'sent-message' : 'received-message'}`;
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isOwnMessage ? 'sent-message' : 'received-message'}`;
 
-    const contentDiv = document.createElement('div');
-    contentDiv.className = 'message-content';
-    contentDiv.textContent = message.message;
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = message.message;
 
-    const timeDiv = document.createElement('div');
-    timeDiv.className = 'message-time';
-    timeDiv.textContent = new Date(message.timestamp).toLocaleTimeString();
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = new Date(message.timestamp).toLocaleTimeString();
 
-    if (isOwnMessage) {
-        const statusDiv = document.createElement('div');
-        statusDiv.className = 'message-status';
-        // Convert string '1' to number for proper comparison
-        statusDiv.textContent = parseInt(message.is_read) === 1 ? 'Read' : 'Unread';
-        messageDiv.appendChild(statusDiv);
-    }
+                const statusDiv = document.createElement('div');
+                statusDiv.className = `message-status ${message.is_read ? '' : 'unread'}`;
+                statusDiv.textContent = message.is_read ? 'Read' : 'Unread';
 
-    messageDiv.appendChild(contentDiv);
-    messageDiv.appendChild(timeDiv);
+                messageDiv.appendChild(contentDiv);
+                messageDiv.appendChild(timeDiv);
+                if (isOwnMessage) {
+                    messageDiv.appendChild(statusDiv);
+                }
 
-    return messageDiv;
-}
-
-
+                return messageDiv;
+            }
 
             function loadMessages() {
-    if (!currentReceiverId) return;
-    
-    fetch(`<?php echo URLROOT; ?>/chat/messages?receiver_id=${currentReceiverId}`)
-        .then(response => response.json())
-        .then(messages => {
-            chatBox.innerHTML = '';
-            messages.forEach(message => {
-                const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
-                const messageElement = createMessageElement(message, isOwnMessage);
-                chatBox.appendChild(messageElement);
-            });
-            chatBox.scrollTop = chatBox.scrollHeight;
-            
-            // Force refresh messages to update read status
-            setTimeout(loadMessages, 1000);
-        });
-}
+                if (!currentReceiverId) return;
 
+                console.log('Loading messages for receiver:', currentReceiverId);
 
-
-
-            document.getElementById('searchInput').addEventListener('input', function(e) {
-                const searchTerm = e.target.value.toLowerCase();
-                const isCoach = '<?php echo $_SESSION['user_role']; ?>' === 'Coach';
-
-                if (searchTerm.length > 0) {
-                    const searchEndpoint = isCoach ? 'searchPlayers' : 'searchCoaches';
-
-                    fetch(`<?php echo URLROOT; ?>/chat/${searchEndpoint}?term=${searchTerm}`)
-                        .then(response => response.json())
-                        .then(users => {
-                            const chatList = document.querySelector('.chat-list');
-                            chatList.innerHTML = users.map(user => `
-                    <div class="chat-list-item" data-id="${isCoach ? user.playerId : user.coachId}">
-                        <div class="user-avatar">
-                            ${isCoach ? user.firstName.charAt(0) : user.name.charAt(0)}
-                        </div>
-                        <span class="user-name">
-                            ${isCoach ? user.firstName + ' ' + user.lastName : user.name}
-                        </span>
-                    </div>
-                `).join('');
-
-                            document.querySelectorAll('.chat-list-item').forEach(item => {
-                                item.addEventListener('click', () => handleChatSelection(item));
-                            });
+                fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
+                    .then(response => response.json())
+                    .then(messages => {
+                        console.log('Received messages:', messages);
+                        chatBox.innerHTML = '';
+                        messages.forEach(message => {
+                            const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
+                            const messageElement = createMessageElement(message, isOwnMessage);
+                            chatBox.appendChild(messageElement);
                         });
-                }
-            });
-
-
-            document.querySelectorAll('.chat-list-item').forEach(item => {
-                item.addEventListener('click', () => handleChatSelection(item));
-            });
+                        chatBox.scrollTop = chatBox.scrollHeight;
+                    })
+                    .catch(error => console.error('Error loading messages:', error));
+            }
 
             messageForm.addEventListener('submit', function(e) {
                 e.preventDefault();
