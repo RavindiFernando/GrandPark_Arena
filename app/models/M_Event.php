@@ -15,14 +15,19 @@ class M_Event
         $this->db = new Database(); // Initialize Database connection
         
     }
-    public function addBooking($data,$playerId)
-    {
-
-        $this->db->query('INSERT INTO event (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment,userId)
-                          VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price, :playerId)');
-
+    public function addBooking($data, $playerId) {
+        // First get player name
+        $this->db->query('SELECT firstName, lastName FROM player WHERE playerId = :playerId');
+        $this->db->bind(':playerId', $playerId);
+        $player = $this->db->single();
         
-        $this->db->bind(':name', $data['name']);
+        $fullName = $player->firstName . ' ' . $player->lastName;
+    
+        // Insert booking with player name
+        $this->db->query('INSERT INTO event (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment, userId)
+                          VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price, :playerId)');
+    
+        $this->db->bind(':name', $fullName);
         $this->db->bind(':event_type', $data['event_type']);
         $this->db->bind(':date', $data['date']);
         $this->db->bind(':time_from', $data['time_from']);
@@ -41,6 +46,7 @@ class M_Event
             return false;
         }
     }
+    
     
     
 

@@ -144,11 +144,11 @@
             
             <form id="booking-form" action="<?php echo URLROOT;?>/EventController/bookEvent" method="POST">
 
-            
+            <!--
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" placeholder="Name" name="name" required>
-                </div>
+                </div>-->
                 <div class="form-group">
                     <label for="event-type">Type of event</label>
                     <input type="text" id="event-type" placeholder="Type of event" name="event_type" required>
