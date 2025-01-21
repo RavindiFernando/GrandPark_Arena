@@ -84,7 +84,7 @@ public function bookEvent()
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Sanitize and fetch input data
         $data = [
-            'name' => htmlspecialchars($_POST['name']),
+            
             'event_type' => htmlspecialchars($_POST['event_type']),
             'date' => $_POST['date'],
             'time_from' => $_POST['time_from'],
@@ -104,7 +104,7 @@ public function bookEvent()
         ];
 
         // Validate inputs
-        if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
+        if ( !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
             
             if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
                 $this->view('general-player/events/page2', $data);
