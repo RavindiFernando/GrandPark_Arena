@@ -93,33 +93,47 @@
 
 <script>
 function filterByDate() {
-    // Get the selected date
     const selectedDate = document.getElementById('category').value;
     console.log("Selected Date:", selectedDate);
 
-    // Determine which tab is currently active
-    const activeSection = document.querySelector('.tournament-table:not([style*="display: none"])');
+    // Get all tournament tables
+    const sections = document.querySelectorAll('.tournament-table');
     
-    // Get all rows in the currently visible table (excluding the header row)
-    const rows = activeSection.querySelectorAll('.table-row2');
+    sections.forEach(section => {
+        if (section.style.display !== 'none') {
+            // First remove any existing "no bookings" message
+            const existingMessage = section.querySelector('.no-bookings-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
 
-    rows.forEach(row => {
-        // Extract the date from the table row
-        const rowDateText = row.querySelector('.date').textContent.trim();
-        
-        // Convert the row date into YYYY-MM-DD format
-        const [year, month, day] = rowDateText.split('-');
-        const formattedRowDate = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-        console.log("Row Date:", formattedRowDate);
-
-        // Compare the selected date with the row date
-        if (selectedDate === formattedRowDate) {
-            row.style.display = 'flex';
-        } else {
-            row.style.display = 'none';
+            const rows = section.querySelectorAll('.table-row2');
+            let hasVisibleRows = false;
+            
+            rows.forEach(row => {
+                const rowDateText = row.querySelector('.date').textContent.trim();
+                const [year, month, day] = rowDateText.split('-');
+                const formattedRowDate = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+                
+                if (selectedDate === formattedRowDate) {
+                    row.style.display = 'flex';
+                    hasVisibleRows = true;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Only add "no bookings" message if there are no visible rows
+            if (!hasVisibleRows) {
+                const message = document.createElement('p');
+                message.className = 'no-bookings-message';
+                message.textContent = 'No bookings found.';
+                section.appendChild(message);
+            }
         }
     });
 }
+
 
 
 
