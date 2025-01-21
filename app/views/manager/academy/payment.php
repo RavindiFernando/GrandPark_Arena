@@ -1,6 +1,10 @@
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Manager'])
+    authCheck(['Manager']);
+
+    // Initialize arrays
+    $paidPayments = $data['paidPayments'] ?? [];
+    $pendingPayments = $data['pendingPayments'] ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,17 +13,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monthly Academy Payment History</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/academy/payment.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd//public/css/components/footer.css">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css">
 </head>
 <body>
-<?php include APPROOT. '/views/components/navbar.php'; ?>
+    <?php include APPROOT. '/views/components/navbar.php'; ?>
     <header class="header">
         <h1>Monthly Academy Membership Fee Payment History</h1>
     </header>
 
     <section class="filters-section">
         <div class="filters">
-            <label for="month-select">Select a month and age category to view →</label>
+            <label for="month-select">Select a month to view →</label>
             <select id="month-select" class="dropdown">
                <option value="January">January</option>
                <option value="February">February</option>
@@ -34,18 +38,13 @@
                <option value="November">November</option>
                <option value="December">December</option>
             </select>
-            <select id="age-select" class="dropdown">
-                <option value="Under 13">Under 13</option>
-                <option value="Under 15">Under 15</option>
-                <option value="Under 17">Under 17</option>
-            </select>
         </div>
     </section>
 
     <div class="tabs">
-    <button class="tab active-tab" id="paid-tab">Paid</button>
-    <button class="tab" id="pending-tab">Pending</button>
-</div>
+        <button class="tab active" id="paid-tab">Paid</button>
+        <button class="tab" id="pending-tab">Pending</button>
+    </div>
 
     <table class="history-table" id="paid-table">
         <thead>
@@ -54,28 +53,27 @@
                 <th>Name</th>
                 <th>Payment Date</th>
                 <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Transaction ID</th>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>P001</td>
-                <td>Ravindi Fernando</td>
-                <td>14/08/2024</td>
-                <td>Rs. 4600.00</td>
-            </tr>
-            <tr>
-                <td>P0002</td>
-                <td>Abinaia Kuganesan</td>
-                <td>12/08/2024</td>
-                <td>Rs. 2300.00</td>
-            </tr>
-
-            <tr>
-                <td>P0002</td>
-                <td>Malin Ekanayake</td>
-                <td>18/08/2024</td>
-                <td>Rs. 1000.00</td>
-            </tr>
+            <?php if (!empty($paidPayments)): ?>
+                <?php foreach ($paidPayments as $payment): ?>
+                    <tr>
+                        <td><?php echo $payment->player_id; ?></td>
+                        <td><?php echo $payment->firstName . ' ' . $payment->lastName; ?></td>
+                        <td><?php echo date('d/m/Y', strtotime($payment->payment_date)); ?></td>
+                        <td>Rs. <?php echo number_format($payment->amount, 2); ?></td>
+                        <td><?php echo $payment->payment_method; ?></td>
+                        <td><?php echo $payment->transaction_id; ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="6">No paid payments found for this month</td>
+                </tr>
+            <?php endif; ?>
         </tbody>
     </table>
 
@@ -86,24 +84,29 @@
                 <th>Name</th>
                 <th>Due Date</th>
                 <th>Amount</th>
+                <th>Status</th>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>22000943</td>
-                <td>Mike Wilson</td>
-                <td>20/08/2024</td>
-                <td>Rs. 2300.00</td>
-            </tr>
-            <tr>
-                <td>22000944</td>
-                <td>Emma Davis</td>
-                <td>21/08/2024</td>
-                <td>Rs. 2300.00</td>
-            </tr>
+            <?php if (!empty($pendingPayments)): ?>
+                <?php foreach ($pendingPayments as $payment): ?>
+                    <tr>
+                        <td><?php echo $payment->player_id; ?></td>
+                        <td><?php echo $payment->firstName . ' ' . $payment->lastName; ?></td>
+                        <td><?php echo date('d/m/Y', strtotime($payment->payment_date)); ?></td>
+                        <td>Rs. <?php echo number_format($payment->amount, 2); ?></td>
+                        <td><?php echo $payment->payment_status; ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="5">No pending payments found for this month</td>
+                </tr>
+            <?php endif; ?>
         </tbody>
     </table>
+
+    <?php include APPROOT. '/views/components/footer.php'; ?>
+    <script src="/GPA-FrontEnd/public/js/manager/academy/payment.js"></script>
 </body>
-<?php include APPROOT. '/views/components/footer.php'; ?>
-<script src="/GPA-FrontEnd/public/js/manager/academy/payment.js"></script>
 </html>
