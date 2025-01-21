@@ -93,17 +93,18 @@
 
 <script>
 function filterByDate() {
-   
-    
-    // Get the selected date from the date input (in YYYY-MM-DD format)
+    // Get the selected date
     const selectedDate = document.getElementById('category').value;
     console.log("Selected Date:", selectedDate);
 
-    // Get all rows in the table (excluding the header row)
-    const rows = document.querySelectorAll('.table-row2');
+    // Determine which tab is currently active
+    const activeSection = document.querySelector('.tournament-table:not([style*="display: none"])');
+    
+    // Get all rows in the currently visible table (excluding the header row)
+    const rows = activeSection.querySelectorAll('.table-row2');
 
     rows.forEach(row => {
-        // Extract the date from the table row (e.g., "2025-4-23")
+        // Extract the date from the table row
         const rowDateText = row.querySelector('.date').textContent.trim();
         
         // Convert the row date into YYYY-MM-DD format
@@ -113,14 +114,13 @@ function filterByDate() {
 
         // Compare the selected date with the row date
         if (selectedDate === formattedRowDate) {
-            // If the dates match, show the row
-            row.style.display = 'flex'; // Use 'flex' if you're using flexbox for layout
+            row.style.display = 'flex';
         } else {
-            // If the dates do not match, hide the row
             row.style.display = 'none';
         }
     });
 }
+
 
 
 
