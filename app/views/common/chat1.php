@@ -179,27 +179,52 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #4a5472;
         }
+
         .search-container {
-    padding: 15px;
-    background: #2c3344;
-    border-bottom: 1px solid #3a4156;
-}
+            padding: 15px;
+            background: #2c3344;
+            border-bottom: 1px solid #3a4156;
+        }
 
-.search-input {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 20px;
-    background: #343b4f;
-    color: #fff;
-    font-size: 14px;
-}
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            background: #343b4f;
+            color: #fff;
+            font-size: 14px;
+        }
 
-.search-input:focus {
-    outline: none;
-    background: #3f4760;
-}
+        .search-input:focus {
+            outline: none;
+            background: #3f4760;
+        }
 
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .user-type {
+            font-size: 12px;
+            color: #8a94a7;
+            margin-top: 2px;
+        }
+
+
+        .chat-list-item.unread {
+            background: #3a4156;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-left: auto;
+        }
     </style>
 
 </head>
@@ -207,35 +232,29 @@
 <body>
     <div class="chat-container">
         <div class="sidebar">
-        <div class="search-container">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search...">
-</div>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+            </div>
 
-        <div class="chat-list">
-    <?php foreach ($data['users'] as $user): ?>
-        <div class="chat-list-item" data-id="<?php echo $user->playerId ?? $user->userId; ?>">
-        <div class="user-avatar">
-    <?php 
-    if ($_SESSION['user_role'] === 'Coach') {
-        echo substr($user->firstName, 0, 1);
-    } else {
-        echo substr($user->name, 0, 1);
-    }
-    ?>
-</div>
+            <div class="chat-list">
+                <?php foreach ($data['users'] as $user): ?>
+                    <div class="chat-list-item" data-id="<?php echo $user->userId; ?>">
+                        <div class="user-avatar">
+                            <?php echo substr($_SESSION['user_role'] === 'Coach' ? $user->firstName : $user->name, 0, 1); ?>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">
+                                <?php echo isset($user->firstName) ? $user->firstName . ' ' . $user->lastName : $user->name; ?>
+                            </span>
+                            <?php if ($_SESSION['user_role'] === 'Coach'): ?>
+                                <span class="user-type"><?php echo $user->playerType; ?></span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
 
-            <span class="user-name">
-                <?php 
-                if (isset($user->firstName)) {
-                    echo $user->firstName . ' ' . $user->lastName;
-                } else {
-                    echo $user->name;
-                }
-                ?>
-            </span>
-        </div>
-    <?php endforeach; ?>
-</div>
+
 
 
 
@@ -299,6 +318,85 @@
 
                 return messageDiv;
             }
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value;
+                const userRole = '<?php echo $_SESSION['user_role']; ?>';
+                const endpoint = userRole === 'Coach' ? '/chat/searchPlayers' : '/chat/searchCoaches';
+
+                fetch(`<?php echo URLROOT; ?>${endpoint}?term=${searchTerm}`)
+                    .then(response => response.json())
+                    .then(users => {
+                        const chatList = document.querySelector('.chat-list');
+                        chatList.innerHTML = '';
+                        users.forEach(user => {
+                            const userElement = createUserElement(user);
+                            // Add click event listener to new elements
+                            userElement.addEventListener('click', function() {
+                                document.querySelectorAll('.chat-list-item').forEach(i => {
+                                    i.classList.remove('active');
+                                });
+                                this.classList.add('active');
+                                currentReceiverId = this.getAttribute('data-id');
+                                selectedUserName.textContent = this.querySelector('.user-name').textContent;
+                                messageInput.disabled = false;
+                                loadMessages();
+                            });
+                            chatList.appendChild(userElement);
+                        });
+                    });
+            });
+
+            function createUserElement(user) {
+    console.log('User data:', user); // Debug line to check data
+    
+    const div = document.createElement('div');
+    div.className = 'chat-list-item';
+    if(user.unread_count > 0) {
+        div.classList.add('unread');
+    }
+    div.setAttribute('data-id', user.playerId || user.coachId);
+    
+    const avatar = document.createElement('div');
+    avatar.className = 'user-avatar';
+    avatar.textContent = (user.firstName ? user.firstName[0] : user.name[0]);
+    
+    const userInfo = document.createElement('div');
+    userInfo.className = 'user-info';
+    
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'user-name';
+    nameSpan.textContent = user.firstName ? `${user.firstName} ${user.lastName}` : user.name;
+    
+    const typeSpan = document.createElement('span');
+    typeSpan.className = 'user-type';
+    typeSpan.textContent = user.playerType || '';
+    
+    userInfo.appendChild(nameSpan);
+    userInfo.appendChild(typeSpan);
+    div.appendChild(avatar);
+    div.appendChild(userInfo);
+    
+    // Make the dot more visible with updated CSS
+    if(user.unread_count > 0) {
+        const unreadDot = document.createElement('div');
+        unreadDot.className = 'unread-dot';
+        unreadDot.style.cssText = `
+            width: 10px;
+            height: 10px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: 10px;
+            display: block;
+        `;
+        div.appendChild(unreadDot);
+    }
+    
+    return div;
+}
+
+
 
             function loadMessages() {
                 if (!currentReceiverId) return;
