@@ -35,42 +35,7 @@ async function initializePrivateCoaching() {
     requestButton.disabled = true;
 }
 
-async function displayCoachDetails(coachId) {
-    try {
-        console.log('Fetching coach details for ID:', coachId);
-        const response = await fetch(`/GPA-FrontEnd/privateCoaching/getCoachDetails/${coachId}`);
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const coachData = await response.json();
-        console.log('Received coach data:', coachData);
 
-        const coachDetailsContainer = document.getElementById('coach-details-container');
-        
-        if (!coachDetailsContainer) {
-            console.error('Coach details container not found');
-            return;
-        }
-
-        coachDetailsContainer.innerHTML = `
-            <div class="coach-details-card">
-                <div class="coach-header">
-                    <h3>${coachData.name || 'Coach Name'}</h3>
-                    <span class="coach-rate">Rs. ${coachData.chargePerHour || 'N/A'}/hour</span>
-                </div>
-                <div class="coach-body">
-                    <p><strong>Specialties:</strong> ${coachData.specialties || 'Not specified'}</p>
-                </div>
-            </div>
-        `;
-
-        coachDetailsContainer.style.display = 'block';
-    } catch (error) {
-        console.error('Error fetching/displaying coach details:', error);
-    }
-}
 
 function isDateTimePast(date, timeSlot) {
     const now = new Date();

@@ -44,42 +44,38 @@
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
-    <div class="sub-navbar">
-        <h1>Private Coaching</h1>
         <div class="selects-container">
             <div class="select-group">
-                <label for="venue-select">Select Net</label>
+                <div class="venue-select-group">
+                <label for="venue-select">Net:</label>
                 <select id="venue-select">
+                <option value="" disabled selected>- Select -</option>
                     <option value="Net A - Machine">Net A (With Bowling Machine)</option>
                     <option value="Net A">Net A</option>
                     <option value="Net B">Net B</option>
                     <option value="Net C">Net C</option>
                     <option value="Net D">Net D</option>
                 </select>
-            </div>
-            <div class="select-group">
-                <label for="coach-select">Select Coach</label>
+                </div>
+                <div class="coach-select-group">               
+                <label for="coach-select">Coach:</label>
                 <select id="coach-select">
+                <option value="" disabled selected>- Select -</option>
                     <?php foreach ($data['coaches'] as $coach): ?>
                         <option value="<?php echo $coach->coachId; ?>" 
-                                data-rate="<?php echo $coach->chargePerHour; ?>">
-                            <?php echo $coach->name; ?>
+                                data-name="<?php echo htmlspecialchars($coach->name); ?>"
+                                data-specialties="<?php echo htmlspecialchars($coach->specialties); ?>"
+                                data-rate="<?php echo $coach->chargePerHour; ?>"
+                                data-image="<?php echo htmlspecialchars($coach->image); ?>">
+                                <?php echo htmlspecialchars($coach->name); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
+                </div>
             </div>
-            <!-- <div class="coach-card">
-                <img src="/GPA-FrontEnd/public/images/coach3.webp" alt="Coach 3">
-                <h4>Alice Johnson</h4>
-                <p>Specialty: Fielding, Batting</p>
-                <p>Charge: 2700/hr</p>
-            </div> -->
-        </div>
-    </div>
-
-    <div id="coach-details-container" style="display: none;" class="coach-details-sidebar">
-        <!-- Coach details will be dynamically inserted here -->
-    </div>
+                <div class="coach-card" style="display: flex; align-items: center;"></div>
+            </div>
+ 
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->
@@ -116,6 +112,43 @@
             </div>
         </div>
 <!-- In your .php file or within a <script> tag inside your HTML -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const coachSelect = document.getElementById('coach-select');
+    const coachCard = document.querySelector('.coach-card');
+
+    coachSelect.addEventListener('change', () => {
+        const selectedOption = coachSelect.options[coachSelect.selectedIndex];
+        const coachValue = selectedOption.value;
+
+        if (!coachValue) {
+            // If no coach is selected, display a placeholder message
+            coachCard.innerHTML = `
+                <h4>No coach is selected yet</h4>
+            `;
+        } else {
+            // Display the selected coach's details
+            const coachName = selectedOption.getAttribute('data-name');
+            const coachSpecialties = selectedOption.getAttribute('data-specialties');
+            const coachRate = selectedOption.getAttribute('data-rate');
+            const coachImage = selectedOption.getAttribute('data-image');
+
+            coachCard.innerHTML = `
+                <img src="${coachImage}" alt="${coachName}">
+                <div class="coach-card-details">
+                    <h4>${coachName}</h4>
+                    <p><strong>Specialty:</strong> ${coachSpecialties}</p>
+                    <p><strong>Charge:</strong> Rs. ${coachRate}/hr</p>
+                </div>
+            `;
+        }
+    });
+
+    // Trigger change event on page load to set the initial coach card details
+    coachSelect.dispatchEvent(new Event('change'));
+});
+
+</script>
 
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>

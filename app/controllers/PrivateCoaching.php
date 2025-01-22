@@ -13,28 +13,15 @@
 
         public function index(){
             $coaches = $this->privateCoachingModel->getCoachDetails();
-            $privateCoaching = $this->privateCoachingModel->getPrivateCoaching();
+            /* $privateCoaching = $this->privateCoachingModel->getPrivateCoaching(); */
             // Pass data to the view
-            $data = ['privateCoaching' => $privateCoaching,
+            $data = [/* 'privateCoaching' => $privateCoaching, */
                      'coaches' => $coaches];
 
             // Load the view
             $this->view('general-player/sessions/privateCoaching', $data);
         }
 
-
-        public function getCoachDetails($coachId) {
-            $coach = $this->privateCoachingModel->getCoachDetails($coachId);
-            echo json_encode([
-                'name' => $coach->name,
-                'chargePerHour' => $coach->chargePerHour,
-                'specialties' => $coach->specialties,
-            ]);
-        }
-        public function getCoachRate($coachId) {
-            $rate = $this->privateCoachingModel->getCoachHourlyRate($coachId);
-            echo json_encode(['chargePerHour' => $rate->chargePerHour]);
-        }
                 
         public function create(){
             $data = json_decode(file_get_contents('php://input'), true);

@@ -88,8 +88,8 @@
                             <div class="tournament-name"><?= htmlspecialchars($team->tournamentName) ?></div>
                             <div class="team-name"><?= htmlspecialchars($team->teamName) ?></div>
                         </div>
-                        <button class="view-info-btn">View info</button>
-                        <div class="action-buttons">
+<!--                         <button class="view-info-btn">View info</button>
+ -->                        <div class="action-buttons">
                             <button class="accept-btn" data-id="<?= htmlspecialchars($team->teamId) ?>">Accept</button>
                             <button class="decline-btn" data-id="<?= htmlspecialchars($team->teamId) ?>">Decline</button>
                         </div>
