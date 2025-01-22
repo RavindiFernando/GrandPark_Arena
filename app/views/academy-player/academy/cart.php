@@ -48,49 +48,46 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- First Cart Item -->
-                    <tr class="cart-item">
-                        <td>
-                            <input class="check_box" type="checkbox">
-                            <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="SS Gloves" class="cart-image">
-                        </td>
-                        <td>SS Gloves</td>
-                        <td>Rs.1500.00</td>
-                        <td>
-                            <div class="quantity-control">
-                                <button class="quantity-btn">+</button>
-                                <input class="quantity-input" type="number" value="2" min="1">
-                                <button class="quantity-btn">-</button>
-                            </div>
-                        </td>
-                        <td>Rs.3000.00</td>
-                        <td><i class="fas fa-trash-alt"></i></td>
-                    </tr>
-                    <!-- Repeat for more items if necessary -->
-                    <tr class="cart-item">
-                        <td>
-                            <input class="check_box" type="checkbox">
-                            <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="SS Gloves" class="cart-image">
-                        </td>
-                        <td>SS Gloves</td>
-                        <td>Rs.1500.00</td>
-                        <td>
-                            <div class="quantity-control">
-                                <button class="quantity-btn">+</button>
-                                <input class="quantity-input" type="number" value="2" min="1">
-                                <button class="quantity-btn">-</button>
-                            </div>
-                        </td>
-                        <td>Rs.3000.00</td>
-                        <td><i class="fas fa-trash-alt"></i></td>
-                    </tr>
-                </tbody>
+    <?php if (!empty($data['cartItems'])): ?>
+        <?php foreach ($data['cartItems'] as $item): ?>
+            <tr class="cart-item">
+                <td>
+                    <input class="check_box" type="checkbox">
+                    <img src="/GPA-FrontEnd/<?= htmlspecialchars($item->image) ?>" alt="<?= htmlspecialchars($item->name) ?>" class="cart-image">
+                </td>
+                <td><?= htmlspecialchars($item->name) ?></td>
+                <td>Rs.<?= number_format($item->price, 2) ?></td>
+                <td>
+                    <div class="quantity-control">
+                        <button class="quantity-btn">+</button>
+                        <input class="quantity-input" type="number" value="<?= $item->quantity ?>" min="1">
+                        <button class="quantity-btn">-</button>
+                    </div>
+                </td>
+                <td>Rs.<?= number_format($item->quantity * $item->price, 2) ?></td>
+                <td><i class="fas fa-trash-alt" data-item-id="<?= $item->cartItemId ?>"></i></td>
+            </tr>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <tr>
+            <td colspan="6" class="empty-cart-message">Your cart is empty</td>
+        </tr>
+    <?php endif; ?>
+</tbody>
+
+
             </table>
+            <div class="cart-summary">
+    <div class="total-amount">
+        <strong>Total Amount: </strong>
+        <span> Rs. <?= number_format($data['cartTotal'], 2) ?></span>
+    </div>
+</div>
+
         </section>
 
         <!-- Footer Buttons -->
         <div class="cart-buttons">
-            <button class="cart-btn">Update Cart</button>
             <button class="cart-btn checkout-btn">Check Out</button>
         </div>
     </div>

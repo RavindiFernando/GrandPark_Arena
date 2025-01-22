@@ -41,3 +41,4 @@ document.addEventListener("DOMContentLoaded", function() {
         return parseInt(hours) * 60 + parseInt(minutes);
     }
 });
+

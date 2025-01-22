@@ -76,6 +76,30 @@
     opacity: 0.7;
 }
 
+.alert-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 </style>
 <!-- hello-->
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -120,11 +144,11 @@
             
             <form id="booking-form" action="<?php echo URLROOT;?>/EventController/bookEvent" method="POST">
 
-            
+            <!--
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" placeholder="Name" name="name" required>
-                </div>
+                </div>-->
                 <div class="form-group">
                     <label for="event-type">Type of event</label>
                     <input type="text" id="event-type" placeholder="Type of event" name="event_type" required>
@@ -143,33 +167,33 @@
                         <select id="time-from"  name="time_from" required>
                             <option value="from" disabled selected>From</option> 
                             <option value="08:00">8.00 </option>
-                            <option value="10:00">9.00</option>
+                            <option value="09:00">9.00</option>
                             <option value="10:00">10.00</option>
-                            <option value="12:00">11.00</option>
+                            <option value="11:00">11.00</option>
                             <option value="12:00">12.00</option>
-                            <option value="14:00">13.00</option>
+                            <option value="13:00">13.00</option>
                             <option value="14:00">14.00</option>
-                            <option value="16:00">15.00</option>
+                            <option value="15:00">15.00</option>
                             <option value="16:00">16.00</option>
-                            <option value="16:00">17.00</option>
+                            <option value="17:00">17.00</option>
                             <option value="18:00">18.00</option>
-                            <option value="20:00">19.00</option>
+                            <option value="19:00">19.00</option>
                             <option value="20:00">20.00</option>
                         </select>
                         <select id="time-to" name="time_to" required>
                             <option value="To" disabled selected>To</option> 
                             <option value="08:00">8.00 </option>
-                            <option value="10:00">9.00</option>
+                            <option value="09:00">9.00</option>
                             <option value="10:00">10.00</option>
-                            <option value="12:00">11.00</option>
+                            <option value="11:00">11.00</option>
                             <option value="12:00">12.00</option>
-                            <option value="14:00">13.00</option>
+                            <option value="13:00">13.00</option>
                             <option value="14:00">14.00</option>
-                            <option value="16:00">15.00</option>
+                            <option value="15:00">15.00</option>
                             <option value="16:00">16.00</option>
-                            <option value="16:00">17.00</option>
+                            <option value="17:00">17.00</option>
                             <option value="18:00">18.00</option>
-                            <option value="20:00">19.00</option>
+                            <option value="19:00">19.00</option>
                             <option value="20:00">20.00</option>
                         </select>
                     </div>
@@ -188,8 +212,7 @@
 </div>
                 </div>
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Email"  name="email" required>
+
                 </div>
                 <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
                 <!--<div class="button-container">
@@ -198,13 +221,21 @@
                     
                    
                 </div>-->
+
                 <script  src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-                <button type="submit" class="request1">Send Request</button>
+                <button type="submit" name="submit" class="request1">Send Request</button>
             </form>
+            
+            <?php 
+if(isset($_SESSION['booking_success']) && isset($_POST['submit'])) {
+    echo '<script>alert("Booking submitted successfully!");</script>';
+    unset($_SESSION['booking_success']);
+}
+?>
+
         </div>
     </div>
-
-   
+    
 
      
 

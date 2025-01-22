@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", function() {
     const calendar = document.querySelector('.calendar');
+    let confirmedDatesCache = new Set();
 
-    async function updateCalendarWithConfirmedDates() {
+    async function fetchConfirmedDates() {
         try {
             const response = await fetch('/GPA-FrontEnd/EventController/getBookedSlots', {
                 method: 'POST',
@@ -11,59 +12,68 @@ document.addEventListener("DOMContentLoaded", function() {
             });
             
             const data = await response.json();
-            console.log('Received dates:', data.confirmedDates);
-
             if (data.success && data.confirmedDates) {
-                const dateElements = document.querySelectorAll('.calendar-day');
-                
-                // Store confirmed dates in a Set for faster lookup
-                const confirmedDatesSet = new Set(data.confirmedDates.map(d => d.date));
-                
-                dateElements.forEach(dateElement => {
-                    if (!dateElement.textContent.trim()) return;
-                    
-                    const day = String(dateElement.textContent).padStart(2, '0');
-                    const month = String(currentDate.getMonth() + 1).padStart(2, '0');
-                    const year = currentDate.getFullYear();
-                    const fullDate = ${year}-${month}-${day};
-                    
-                    console.log('Checking date:', fullDate, 'Confirmed:', confirmedDatesSet.has(fullDate));
-                    
-                    if (confirmedDatesSet.has(fullDate)) {
-                        dateElement.classList.add('confirmed-date');
-                        dateElement.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
-                        dateElement.style.pointerEvents = 'none';
-                        dateElement.style.color = '#999';
-                    } else {
-                        dateElement.classList.remove('confirmed-date');
-                        dateElement.style.backgroundColor = '';
-                        dateElement.style.pointerEvents = '';
-                        dateElement.style.color = '';
-                    }
-                });
+                confirmedDatesCache = new Set(data.confirmedDates.map(d => d.date));
             }
+            return confirmedDatesCache;
         } catch (error) {
             console.error('Fetch error:', error);
+            return new Set();
         }
     }
 
-    // Initial calendar update
+    async function updateCalendarWithConfirmedDates() {
+        // Fetch dates only if cache is empty
+        if (confirmedDatesCache.size === 0) {
+            await fetchConfirmedDates();
+        }
+
+        const dateElements = document.querySelectorAll('.calendar-day');
+        
+        dateElements.forEach(dateElement => {
+            if (!dateElement.textContent.trim()) return;
+            
+            const day = String(dateElement.textContent).padStart(2, '0');
+            const month = String(currentDate.getMonth() + 1).padStart(2, '0');
+            const year = currentDate.getFullYear();
+            const fullDate = `${year}-${month}-${day}`;
+            
+            if (confirmedDatesCache.has(fullDate)) {
+                dateElement.classList.add('confirmed-date');
+                dateElement.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
+                dateElement.style.pointerEvents = 'none';
+                dateElement.style.color = '#999';
+            } else {
+                dateElement.classList.remove('confirmed-date');
+                dateElement.style.backgroundColor = '';
+                dateElement.style.pointerEvents = '';
+                dateElement.style.color = '';
+            }
+        });
+    }
+
     if (calendar) {
+        // Initial fetch and update
         updateCalendarWithConfirmedDates();
         
-        // Update calendar when month/year changes
-        const prevMonthBtn = document.querySelector('.prev-month');
-        const nextMonthBtn = document.querySelector('.next-month');
+        const prevMonthBtn = document.querySelector('#prev-month');
+        const nextMonthBtn = document.querySelector('#next-month');
         
         if (prevMonthBtn) {
             prevMonthBtn.addEventListener('click', () => {
-                setTimeout(updateCalendarWithConfirmedDates, 100);
+                setTimeout(updateCalendarWithConfirmedDates, 50);
             });
         }
         if (nextMonthBtn) {
             nextMonthBtn.addEventListener('click', () => {
-                setTimeout(updateCalendarWithConfirmedDates, 100);
+                setTimeout(updateCalendarWithConfirmedDates, 50);
             });
-        }
-    }
+        }
+
+        // Refresh booking dates every minute
+        setInterval(async () => {
+            confirmedDatesCache.clear();
+            await updateCalendarWithConfirmedDates();
+        }, 60000);
+    }
 });

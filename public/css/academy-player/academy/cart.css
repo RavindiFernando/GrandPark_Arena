@@ -287,3 +287,17 @@ h1 {
         margin-top: 10px;
     }
 }
+
+
+.cart-summary {
+    margin-top: 20px;
+    text-align: right;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.total-amount {
+    font-size: 1.1em;
+    color: #333;
+}

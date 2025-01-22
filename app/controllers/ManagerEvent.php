@@ -24,11 +24,16 @@ class ManagerEvent extends Controller
                                 // Pass data to view for displaying
                                 $data = ['bookings' => $Bookings];
                                 $this->view('manager/events/page1/page1', $data);
+                            
 
                
-        
+                        
+                          
      
     }
+
+
+
 
     public function v_index()
     {
@@ -42,7 +47,11 @@ class ManagerEvent extends Controller
      
     }
     public function managingvent(){
-        $this->view('manager/events/page2/page2',);
+        $Bookings = $this->eventModel->getConfirmedBookings();
+
+        // Pass data to view for displaying
+        $data = ['bookings' => $Bookings];
+        $this->view('manager/events/page2/page2',$data);
     }
 
     public function ManageEvent()
@@ -55,6 +64,21 @@ class ManagerEvent extends Controller
                 $this->view('manager/events/page1/page1', $data);
     
      
+    }
+
+    public function refundEvent() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $eventId = $_POST['eventId'] ?? null;
+    
+            if ($eventId) {
+                $isRefunded = $this->eventModel->deleteEventBy($eventId);
+                echo json_encode(['success' => true]);
+                exit();
+            }
+        }
+        echo json_encode(['success' => false]);
+        exit();
     }
     //when clicked the request button then handle this function
     public function gonext1(){
@@ -70,53 +94,38 @@ class ManagerEvent extends Controller
 
     }
  
-    public function declineEvent()
-    {
-        header('Content-Type: application/json'); // Ensure JSON response
+    public function declineEvent() {
+        header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $eventId = $_POST['eventId'] ?? null;
     
             if ($eventId) {
-               
                 $isDeclined = $this->eventModel->deleteEventById($eventId);
-    
-                if ($isDeclined) {
-                    echo json_encode(['success' => true]);
-                } else {
-                    echo json_encode(['success' => false, 'message' => 'Failed to decline the event.']);
-                }
-            } else {
-                echo json_encode(['success' => false, 'message' => 'Event ID is required.']);
+                echo json_encode(['success' => true]);
+                exit();
             }
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
         }
-        exit(); // Ensure no extra output
+        echo json_encode(['success' => false]);
+        exit();
     }
     
-    public function acceptEvent(){
-
-        header('Content-Type: application/json'); // Ensure JSON response
+    public function acceptEvent() {
+        header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $eventId = $_POST['eventId'] ?? null;
     
             if ($eventId) {
-               
-                $isDeclined = $this->eventModel->UpdateEventById($eventId);
-    
-                if ($isDeclined) {
-                    echo json_encode(['success' => true]);
-                } else {
-                    //echo json_encode(['success' => false, 'message' => 'Failed to update the event.']);
-                }
-            } else {
-                echo json_encode(['success' => false, 'message' => 'Event ID is required.']);
+                $isAccepted = $this->eventModel->UpdateEventById($eventId);
+                // Return success response
+                echo json_encode(['success' => true]);
+                exit();
             }
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
         }
-        exit(); // Ensure no extra output
+        // If we reach here, something went wrong
+        echo json_encode(['success' => false]);
+        exit();
     }
+    
 
 
 

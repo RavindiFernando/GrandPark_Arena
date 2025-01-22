@@ -149,27 +149,36 @@ document.addEventListener("DOMContentLoaded", function() {
         document.addEventListener('DOMContentLoaded', function () {
             const upcomingButton = document.getElementById('upcoming-button');
             const completedButton = document.getElementById('completed-button');
+            const completButton = document.getElementById('complet-button');
             const upcomingSection = document.getElementById('upcoming-section');
             const completedSection = document.getElementById('completed-section');
-    
+            const completedSection2 = document.getElementById('completed-section2'); // Add this
+        
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
+                completedSection2.style.display = 'none';
                 upcomingButton.classList.add('active');
                 completedButton.classList.remove('active');
-    
-                // Update payment buttons when switching sections
-                updatePaymentButtons();
+                completButton.classList.remove('active');
             });
-    
+        
             completedButton.addEventListener('click', () => {
                 completedSection.style.display = 'block';
                 upcomingSection.style.display = 'none';
+                completedSection2.style.display = 'none';
                 completedButton.classList.add('active');
                 upcomingButton.classList.remove('active');
-    
-                // Update payment buttons when switching sections
-                updatePaymentButtons();
+                completButton.classList.remove('active');
+            });
+        
+            completButton.addEventListener('click', () => {
+                completedSection2.style.display = 'block';
+                upcomingSection.style.display = 'none';
+                completedSection.style.display = 'none';
+                completButton.classList.add('active');
+                upcomingButton.classList.remove('active');
+                completedButton.classList.remove('active');
             });
     
             // Attach event listener to the "Payment Process" button once
@@ -182,7 +191,6 @@ document.addEventListener("DOMContentLoaded", function() {
     
         function showPopup1(event, eventId) {
             console.log("eventId is:", eventId);
-           
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex";
         
@@ -206,25 +214,36 @@ document.addEventListener("DOMContentLoaded", function() {
                 popupContainer.querySelector('.staying').textContent = status1;
         
                 const cancelButton = document.getElementById("clicking2");
-                cancelButton.replaceWith(cancelButton.cloneNode(true)); // Clear existing event listeners
+                cancelButton.replaceWith(cancelButton.cloneNode(true));
                 const newCancelButton = document.getElementById("clicking2");
         
-                // Add a click event listener to delete the row
-                newCancelButton.addEventListener("click", function () {
-                    // Remove the row from the DOM
-                    row.remove();
-        
-                    // Hide the popup
+                newCancelButton.addEventListener("click", function() {
+                    if (paymentStatus === 'paid' && status1 != 'refunded') {
+                        updateToRefunded(eventId);
+                    } else {
+                        deleteBookingFromDatabase(eventId);
+                    }
                     popup.style.display = "none";
-        
-                    // Optional: Make an AJAX call to delete the event from the database
-                    deleteBookingFromDatabase(eventId);
                 });
             } else {
                 console.error("Row not found.");
             }
         }
         
+        function updateToRefunded(eventId) {
+            fetch('http://localhost/GPA-FrontEnd/EventController/updateToRefunded', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ eventId: eventId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            });
+        }
+
         // Function to send AJAX request to the server to delete booking
         function deleteBookingFromDatabase(eventId) {
             fetch('http://localhost/GPA-FrontEnd/EventController/deleteEvent2', {
@@ -235,13 +254,17 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    console.log("Booking deleted successfully.");
-                } else {
-                    console.error("Failed to delete booking.");
+                    // Set success message in session via another fetch call
+                    fetch('http://localhost/GPA-FrontEnd/EventController/setDeleteMessage', {
+                        method: 'POST'
+                    }).then(() => {
+                        window.location.reload(); // Reload to show the message
+                    });
                 }
             })
             .catch(error => console.error("Error:", error));
         }
+        
         
         
         

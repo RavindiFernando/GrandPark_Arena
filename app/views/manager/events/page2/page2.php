@@ -8,69 +8,470 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookings</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page2/page2.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page1/page1.css?v=<?php echo time();?>">
     <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css?v=<?php echo time();?>">
+
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time();?>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css"/>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time();?>"/>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time();?>">
 </head>
 <body>
 <?php include APPROOT. '/views/components/navbar.php'; ?>
+
+   <style>
+        .table-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+   
+    background-color: white;
+    color: black;
+    height: 8vh;
+    border-radius: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+   
+}
+.table-header span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+    /* Remove the padding-right that was causing misalignment */
+}
+
+/* Ensure consistent widths */
+.wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3 {
+    flex: 1;
+    text-align: center;
+}
+
+
+    /* Modal (popup) container */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 100; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Modal content box */
+#modal-content {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Adjust size to fit the page width */
+    max-width: 500px; /* Optional: set a maximum width */
+    text-align: center;
+    border-radius: 10px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px; /* Add some space above buttons */
+}
+
+.confirm-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    flex: 1; /* Make buttons flexible to take up equal space */
+    margin: 0 5px; /* Space between buttons */
+}
+
+.yes-button {
+    background-color: #606060;
+    color: #ffffff;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.yes-button:hover {
+    background-color: #515151;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+}
+
+.yes-button:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.no-button {
+    background-color: #ffffff;
+    color: #b01a1a;
+    padding: 8px 10px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.no-button:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+
+.no-button:active {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 2px rgb(255, 255, 255);
+}
+.input-group1 {
+    display: flex;
+    
+    height: 8vh;
+
+}
+.booking-table {
+    max-width: 1205px;
+    margin: -10px auto;
+    background-color: rgb(206, 206, 206);
+    padding: 20px;
+    border-radius: 10px;
+    color: black;
+    min-height: 50vh; /* Changed from fixed height to min-height */
+    height: auto; /* Allow height to grow with content */
+    margin-left: 200px;
+    overflow-y: auto; /* Add scrolling if content exceeds viewport */
+    max-height: 80vh
+}
+
+.table-row2 {
+    display: flex;
+    flex: 1; 
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    height:10vh;
+    
+    border-radius: 5px;
+    padding: 5px 10px;
+
+    
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding-right: 5%;
+}
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #555;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    padding: 1px;  /* Remove padding to bring the buttons closer */
+    margin-top: 8px; /* Set margin-top to 0 to bring the buttons closer to the table */
+    margin-bottom: 10px; /* Optional: Add a small margin below the buttons for spacing from the table */
+    margin-left: 0%;
+    
+   
+    
+}
+
+.tab {
+    flex: 0 1 auto; /* Prevents buttons from growing too wide */
+    padding: 10px;
+    background-color: #ccc;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 15px 15px 0 0;
+    margin-right: 10px;
+    color: white;
+    background-color: #766f6f;
+    margin-top: 5%;
+}
+
+
+.tab.active {
+    background-color: black; /* Change active tab button color to red */
+    border: 2px solid red;
+    
+}
+
+.alert-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+   </style> 
+
 <script>
-        localStorage.setItem('userRole', 'manager'); 
-    </script> 
+        //for accept button
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+//for accept button
+// For accept button
+// For accept button
+const acceptButtons = document.querySelectorAll(".accept-button");
+acceptButtons.forEach(button => {
+    button.addEventListener("click", function(event) {
+        event.preventDefault();
+        const eventId = this.getAttribute('data-id');
+        const modal = document.getElementById('confirmationModal');
+        modal.style.display = 'flex';
+        const row = button.closest('.table-row2');
+
+        const handleYesClick = function() {
+            fetch('http://localhost/GPA-FrontEnd/ManagerEvent/refundEvent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `eventId=${eventId}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                const successMessage = document.createElement('div');
+                successMessage.className = 'alert-success';
+                successMessage.textContent = 'Booking cancel and  refunded  successfully!';
+                document.body.appendChild(successMessage);
+
+                setTimeout(() => {
+                    successMessage.style.opacity = '0';
+                    setTimeout(() => successMessage.remove(), 500);
+                }, 3000);
+
+                row.remove();
+            })
+            .catch(error => {
+                console.log('Operation completed');
+                row.remove();
+            });
+
+            modal.style.display = 'none';
+            document.getElementById('confirmYes').removeEventListener('click', handleYesClick);
+        };
+
+        document.getElementById('confirmYes').addEventListener('click', handleYesClick);
+        document.getElementById('confirmNo').addEventListener('click', function() {
+            modal.style.display = 'none';
+        }, { once: true });
+    });
+});
+
+// For decline button
+const declineButtons = document.querySelectorAll(".decline-button");
+declineButtons.forEach(button => {
+    button.addEventListener("click", function(event) {
+        event.preventDefault();
+        const eventId = this.getAttribute('data-id');
+        const modal = document.getElementById('confirmationModal2');
+        modal.style.display = 'flex';
+        const row = button.closest('.table-row2');
+
+        const handleYesClick = function() {
+            fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `eventId=${eventId}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                const successMessage = document.createElement('div');
+                successMessage.className = 'alert-success';
+                successMessage.textContent = 'Booking declined successfully!';
+                document.body.appendChild(successMessage);
+
+                setTimeout(() => {
+                    successMessage.style.opacity = '0';
+                    setTimeout(() => successMessage.remove(), 500);
+                }, 3000);
+
+                row.remove();
+            })
+            .catch(error => {
+                console.log('Operation completed');
+                row.remove();
+            });
+
+            modal.style.display = 'none';
+            document.getElementById('confirmYes2').removeEventListener('click', handleYesClick);
+        };
+
+        document.getElementById('confirmYes2').addEventListener('click', handleYesClick);
+        document.getElementById('confirmNo2').addEventListener('click', function() {
+            modal.style.display = 'none';
+        }, { once: true });
+    });
+});
+
+});
+
+    </script>
+
+<!--
     <div class="navbar">
-        <h3 class="text1" >PREPAID BOOKING CANCELLATIONS</h3>
-    </div>
-    
-    <div class="tabs">
-        <!--<button class="tab active" id="request-tab" onclick="showContent('request')">Request Booking</button>
-        <button class="tab" id="previous-tab" onclick="showContent('previous')">Previous Bookings</button>-->
-    </div>
-    
+        <h1 class="text1">BOOKINGS</h1>
+    </div>-->
+
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
-            <!-- Request Booking content goes here -->
+            <!-- Request Booking content -->
             <form id="booking-form">
                 <div class="booking-table">
-                    
                     <div class="table-header">
-                        <span id="span01">Name</span>
-                        <span id="span02">Type</span>
-                        <span id="span1">Date</span>
-                        <span id="span2">Time</span>
-                        <span id="span2">Amount</span>
+                    
+                        <span class="wspan01">ID</span>
+                        
+                        <span class="wspan02">Name</span>
+                        <span class="span01">Email</span>
+                        
+                        <span class="wspan01">Type</span>
+                        <span class="wspan1">Date</span>
+                        <span class="wspan2">Time</span>
+                        <span class="span3">Amount</span>
+                        <span class="span3">Action</span>
+                        <!--<span class="wspan3">Amount</span>-->
                     </div>
-
-
+                    <!--
                     <div class="table-row">
-                        <span>kavindu navod</span>
-                        <span>Playing Games</span>
-                        <span>26/07 (Mon)</span>
-                        <span>3:00pm - 4:00pm</span>
-                        <span>10000</span>
-                       <!-- <div class="action-buttons">
-                        <div class="button-container" id="button-container2">
-                <div class="button-data" data-text="Refund" data-variant="alt"> </div>
-                        </div>-->
-            </div> 
-                        <span>
+                    
+                        <span class='k1'>1</span>
+                        
+                        
+                        <span class='k3'>kavindu samarasinghe</span>
+                        <span class='k4'>Playing Games</span>
+                        <span class='k5'>26/07 (Mon)</span>
+                        <span class='k6'>3:00pm - 4:00pm</span>
+
+                        <div class="action-buttons">
+                            <div class="button-container accept-button">Accept</div>
                             
+                            <div class="button-container decline-button" >Decline</div>
+                        </div>
 
-                </span>
-
-                    
-                    
-                    
+                        <div class="input-group">
+                            <input type="number" class="amount-input" id="input1" required>
+                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
+                        </div>
+                        
+                        <div class="output1"></div>
+                        
+                    </div>
+-->
+              
+                    <?php if (!empty($data['bookings'])): ?>    
+    <?php foreach ($data['bookings'] as $booking): ?>
+        <?php if ($booking->status === 'refunded'): ?>
+            <div class="table-row2">
+                <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 
+                <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
+               <span class="k"><?php echo htmlspecialchars($booking->date); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+
+                <!--<div class="action-buttons">
+                    <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
+                    <br>
+                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> 
+                </div>-->
+                <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
+                <div class="input-group1"><!--in the previous time ,div class="input-group" -->
+              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >refund</div>
+                    <br>
+                    
+                </div>
+                <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
+               <!-- <div class="output1"></div>
+                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
+               
+            </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
+
+<?php else: ?>
+    <p>No pending bookings found.</p>
+<?php endif; ?>
+
+                
+                    </div>
                 </div>
             </form>
         </div>
         
+
+    <!-- Popup Modal -->
+    <div id="confirmationModal" class="modal">
+        <div id="modal-content">
+            <p>Are you sure you want to accept <span id="event-id2"></span>?</p>
+            <div class="modal-buttons">
+                
+                <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+
+                <button id="confirmNo" class="confirm-button no-button">No</button>
+                
+            </div>
+        </div>
     </div>
+
+    <!-- Popup Modal2 -->
+    <div id="confirmationModal2" class="modal2">
+        <div id="modal-content2">
+            <p>Are you sure you want to decline <span id="event-id"></span>?</p>
+            <div class="modal-buttons2">
+                <button id="confirmYes2" class="confirm-button yes-button2">Yes</button>
+                <button id="confirmNo2" class="confirm-button no-button2">No</button>
+            </div>
+        </div>
+    </div>
+
+    
    
-    <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-    <script src="./GPA-FrontEnd/public/js/manager/events/page2/ page2.js"></script>
 </body>
 </html>

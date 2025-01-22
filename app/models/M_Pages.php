@@ -11,4 +11,3 @@
     }
   }
 ?>
-<!-- whenever this page is called , need to instantiate this database class here.Need to connect this model with the pages controller -->

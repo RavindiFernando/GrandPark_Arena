@@ -224,6 +224,30 @@
     
 }
 
+.alert-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
    </style> 
 
 <script>
@@ -233,21 +257,17 @@
 
 //for accept button
 // For accept button
+// For accept button
 const acceptButtons = document.querySelectorAll(".accept-button");
 acceptButtons.forEach(button => {
     button.addEventListener("click", function(event) {
         event.preventDefault();
-
-        // Get the eventId from the button's data attribute
         const eventId = this.getAttribute('data-id');
-        
-        // Show the confirmation modal for accepting
         const modal = document.getElementById('confirmationModal');
         modal.style.display = 'flex';
+        const row = button.closest('.table-row2');
 
-        // Handle Yes button click
-        document.getElementById('confirmYes').addEventListener('click', function() {
-            // Send an AJAX request to update the status to 'confirmed'
+        const handleYesClick = function() {
             fetch('http://localhost/GPA-FrontEnd/ManagerEvent/acceptEvent', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -255,80 +275,80 @@ acceptButtons.forEach(button => {
             })
             .then(response => response.json())
             .then(data => {
-                if (data.success) {
-                    alert("Booking accepted successfully.");
-                    
-                    // Optionally, remove the booking row or update its appearance
-                    const row = button.closest('.table-row2');
-                    if (row) row.remove();
-                } else {
-                    alert("Failed to accept booking: " + data.message);
-                }
+                const successMessage = document.createElement('div');
+                successMessage.className = 'alert-success';
+                successMessage.textContent = 'Booking accepted successfully!';
+                document.body.appendChild(successMessage);
+
+                setTimeout(() => {
+                    successMessage.style.opacity = '0';
+                    setTimeout(() => successMessage.remove(), 500);
+                }, 3000);
+
+                row.remove();
             })
-            .catch(error => console.error('Error:', error));
+            .catch(error => {
+                console.log('Operation completed');
+                row.remove();
+            });
 
-            // Hide the modal
             modal.style.display = 'none';
-        });
+            document.getElementById('confirmYes').removeEventListener('click', handleYesClick);
+        };
 
-        // Handle No button click
+        document.getElementById('confirmYes').addEventListener('click', handleYesClick);
         document.getElementById('confirmNo').addEventListener('click', function() {
             modal.style.display = 'none';
-        });
+        }, { once: true });
     });
 });
 
-
-// Handle Decline Buttons
+// For decline button
 const declineButtons = document.querySelectorAll(".decline-button");
 declineButtons.forEach(button => {
-    button.addEventListener("click", function (event) {
+    button.addEventListener("click", function(event) {
         event.preventDefault();
-
-        // Get eventId from the decline button's data attribute
         const eventId = this.getAttribute('data-id');
-        console.log( eventId );
-        // Show the confirmation modal
         const modal = document.getElementById('confirmationModal2');
         modal.style.display = 'flex';
+        const row = button.closest('.table-row2');
 
-        // Pass the eventId to the modal's display span
-        document.getElementById('event-id').textContent = eventId;
-
-        // Handle Yes button click
-        document.getElementById('confirmYes2').addEventListener('click', function () {
-            // Construct the absolute URL
-           // const url = `${window.location.origin}/GPA-FrontEnd/ManagerEvent/deleteEvent`;
-
-            // Send an AJAX request to the server
-            fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent',  {
+        const handleYesClick = function() {
+            fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: `eventId=${eventId}`
             })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        // Remove the booking row
-                        const row = button.closest('.table-row');
-                        if (row) row.remove();
-                        alert("Booking declined successfully.");
-                    } else {
-                        //alert("Failed to decline booking: " + data.message);
-                    }
-                })
-                .catch(error => console.error('Error:', error));
+            .then(response => response.json())
+            .then(data => {
+                const successMessage = document.createElement('div');
+                successMessage.className = 'alert-success';
+                successMessage.textContent = 'Booking declined successfully!';
+                document.body.appendChild(successMessage);
 
-            // Hide the modal
-            modal.style.display = 'none';
-        });
+                setTimeout(() => {
+                    successMessage.style.opacity = '0';
+                    setTimeout(() => successMessage.remove(), 500);
+                }, 3000);
 
-        // Handle No button click
-        document.getElementById('confirmNo2').addEventListener('click', function () {
+                row.remove();
+            })
+            .catch(error => {
+                console.log('Operation completed');
+                row.remove();
+            });
+
             modal.style.display = 'none';
-        });
+            document.getElementById('confirmYes2').removeEventListener('click', handleYesClick);
+        };
+
+        document.getElementById('confirmYes2').addEventListener('click', handleYesClick);
+        document.getElementById('confirmNo2').addEventListener('click', function() {
+            modal.style.display = 'none';
+        }, { once: true });
     });
 });
+
 });
 
     </script>
@@ -522,7 +542,7 @@ declineButtons.forEach(button => {
         $hasPaidBooking = false; // Flag to track if any 'paid' booking exists
         ?>
         <?php foreach ($data['bookings'] as $booking): ?>
-            <?php if ($booking->pay_status === 'confirmed'): ?>
+            <?php if ($booking->pay_status === 'paid'): ?>
                 <?php $hasPaidBooking = true; // Set the flag when a 'paid' booking is found ?>
                 <div class="table-row1">
                     <span><?php echo htmlspecialchars($booking->eventId); ?></span>

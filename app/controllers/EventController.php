@@ -84,13 +84,13 @@ public function bookEvent()
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Sanitize and fetch input data
         $data = [
-            'name' => htmlspecialchars($_POST['name']),
+            
             'event_type' => htmlspecialchars($_POST['event_type']),
             'date' => $_POST['date'],
             'time_from' => $_POST['time_from'],
             'time_to' => $_POST['time_to'],
             'contact' => htmlspecialchars($_POST['contact']),
-            'email' => htmlspecialchars($_POST['email']),
+            'email' => $_SESSION['email'],
             'payment' => $_POST['payment'] ?? 'pending',
             'pay_status' => $_POST['pay_status'] ?? 'pending',
             'status' => $_POST['status'] ?? 'pending',
@@ -104,7 +104,7 @@ public function bookEvent()
         ];
 
         // Validate inputs
-        if (!empty($data['name']) && !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
+        if ( !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
             
             if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
                 $this->view('general-player/events/page2', $data);
@@ -155,7 +155,10 @@ public function bookEvent()
 
                 // Insert booking into the database
                 if ($this->eventModel->addBooking($data, $playerId)) {
+                    $_SESSION['success_message'] = "Request sent successfully!";
                     $_SESSION['bookingData'] = $data;
+                    $_SESSION['booking_success'] = true;
+                    
                     redirect('EventController/Bookinghistory', $data);
                     return;
                 } else {
@@ -293,7 +296,29 @@ public function bookEvent()
         exit;
     }
     
+    //for alert
+    public function setDeleteMessage() {
+        $_SESSION['success_message'] = "Event cancelled successfully!";
+        echo json_encode(['success' => true]);
+    }
     
+    public function updateToRefunded() {
+        header('Content-Type: application/json');
+        
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $data = json_decode(file_get_contents("php://input"));
+            
+            if (isset($data->eventId)) {
+                $result = $this->eventModel->updateStatusToRefunded($data->eventId);
+                
+                if ($result) {
+                    echo json_encode(['success' => true]);
+                } else {
+                    echo json_encode(['success' => false]);
+                }
+            }
+        }
+    }
     
 
     

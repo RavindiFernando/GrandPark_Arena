@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
         icon.addEventListener('click', function () {
             const productId = this.closest('.product-item').dataset.id;
             const productName = this.closest('.product-item').dataset.name;
-            const productPrice = this.closest('.product-item').querySelector('p').textContent.replace('Rs. ', '').replace(/,/g, '');            
+            const productPrice = this.closest('.product-item').querySelector('p').textContent.replace('Rs. ', '').replace(/,/g, '');
             const productQuantity = this.closest('.product-item').querySelectorAll('p')[1].textContent.replace('Quantity: ', '');
 
             // Pre-fill the form with current product details

@@ -27,19 +27,20 @@
 
   
     // In PagesController.php or a relevant controller
-    public function academystore()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academystore.php';
-
+    public function academystore() {
+        $inventoryModel = $this->model('M_Inventory');
+        $products = $inventoryModel->getAllItems();
+        
+        
+        
+        $data = [
+            'products' => $products ?? []
+        ];
+    
+        $this->view('academy-player/academy/academystore', $data);
     }
-
-    public function academyschedule()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/academyschedule.php';
-
-    }
+    
+    
     public function payfee()
     {
         // Load the academystore.php file as a view
@@ -55,12 +56,7 @@
     }
 
     
-    public function viewcart()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/cart.php';
-
-    }
+    
     public function academyplayerhome()
     {
         // Load the academystore.php file as a view
@@ -239,6 +235,7 @@
             require_once APPROOT . '/views/manager/tournaments/addTeams.php';
         }
 
+        
         /*
         public function teamApproval() {
             // Load the view
@@ -339,11 +336,17 @@
         require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
     }
 
-    public function chatSystem() {
-        // Load the view
-        require_once APPROOT . '/views/common/home/chat.php';
+   
+    public function academyschedule() {
+        $scheduleModel = $this->model('Schedule');
+        $scheduleData = $scheduleModel->getSchedule();
+        $data = [
+            'schedule' => $scheduleData
+        ];
+        $this->view('academy-player/academy/academyschedule', $data);
     }
-
+    
+   
 
     }
 
