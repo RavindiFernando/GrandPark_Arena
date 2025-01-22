@@ -191,6 +191,40 @@ body {
     text-decoration: underline;
 }
 
+.filter-section {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-date input,
+.filter-coach input,
+.filter-type select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    width: 150px;
+}
+
+.filter-type select option:disabled {
+    color: gray;
+    font-style: italic;
+}
+
+button.clear-all {
+    background: none;
+    border: none;
+    color: #b1b0b0;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .coaches-container {

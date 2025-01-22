@@ -31,6 +31,32 @@
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
+    <div class="filter-section">
+    
+        <div class="filter-coach">
+            <input type="text" id="coach-search" name="coach-search" placeholder="Search by Coach Name">
+        </div>
+        <div class="filter-type">
+            <select name="speciality-filter" id="type-filter">
+                <option value="" disabled selected>Select Speciality</option>
+                <option value="Batting">Batting</option>
+                <option value="Bowling">Bowling</option>
+                <option value="Wicket Keeping">Wicket Keeping</option>
+                <option value="Fielding">Fielding</option>
+            </select>
+        </div>
+            
+            <!-- <div class="filter-dropdown">
+                <select name="payment-filter" id="payment-filter">
+                    <label for="payment-filter">Payment Status</label>
+                    <option value="" disabled selected>Payment Status</option>
+                    <option value="" disabled selected>Paid</option>
+                    <option value="" disabled selected>Unpaid</option>
+                    <option value="" disabled selected>Partially Paid</option>
+                </select>
+            </div> -->
+            <button class="clear-all" id="clear-filters">Clear All</button>
+        </div>
     <div id="coaches-container" class="coaches-container">
         <?php if(!empty($data['coaches'])): ?>
             <?php foreach($data['coaches'] as $coach): ?>
@@ -81,7 +107,7 @@
         });
     </script>        
     <!-- Add this script to handle fetching the data -->
-    <!-- <script src="../../../../public/js/general-player/sessions/coachesList.js"></script> -->
+    <script src="../../../../public/js/general-player/sessions/coachesList.js?v=<?php echo time(); ?>"></script>
     
 </body>
 

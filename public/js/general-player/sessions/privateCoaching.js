@@ -240,7 +240,6 @@ document.getElementById('request-button').addEventListener('click', () => {
 });
 
 // Handle the 'Yes' button in the confirmation modal
-// Handle the 'Yes' button in the confirmation modal
 document.getElementById('confirmYes').addEventListener('click', () => {
     const requestModal = document.getElementById('requestModal');
     const messageModal = document.getElementById('messageModal');

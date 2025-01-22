@@ -261,8 +261,48 @@ function handlePayNow() {
     const amountToPay = parseFloat(document.getElementById('amount-pay-input').value);
     console.log(`Processing payment of Rs. ${amountToPay.toFixed(2)}`);
     
-    // Redirect to payment page or send payment request
-    window.location.href = '/GPA-FrontEnd/pages/paymentChechout.php';
+    // Send booking details to backend
+    const bookingDetails = selectedBookings.map(booking => {
+        // Validate required fields
+        if (!booking.date || !booking.timeSlot || !booking.venue) {
+            throw new Error('Missing required booking information');
+        }
+
+        return {
+            playerId: userId, // Ensure userId is defined globally
+            coachId: "-",
+            date: booking.date,
+            startTime: booking.timeSlot, // Extract start time only
+            venue: booking.venue,
+            status: amountToPay >= totalAmount ? "Fully Paid" : "Partially Paid",
+            type: "Net Booking",
+            totalAmount: booking.price,
+            amountPaid: amountToPay
+        };
+    });
+
+    // Send data to the server using Fetch API
+    fetch('/GPA-FrontEnd/netBooking/create', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ bookings: bookingDetails,totalPayment: amountToPay, })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Store booking reference before redirect
+            sessionStorage.setItem('bookingReference', data.bookingReference);
+            window.location.href = '/GPA-FrontEnd/pages/paymentChechout.php';
+        } else {
+            alert('Failed to book session.');
+        }
+    })
+    .catch(error => console.error('Error:', error));
+
 }
+
+   
 
 document.getElementById('pay-now-button').addEventListener('click', handlePayNow);
