@@ -130,6 +130,18 @@
         </header>
         <br/>
         <div class="dashboard-grid">
+            <!-- Combined Chart Box -->
+            <div class="box box-sessions-net">
+                <h4>Sessions & Net Bookings Summary</h4>
+                <canvas id="combinedChart"></canvas>
+            </div>
+
+            <!-- Progress Box -->
+            <div class="box box-progress">
+                <h4>Session Progress</h4>
+                <p>Total Sessions Completed: 20</p>
+                <canvas id="progressChart"></canvas>
+            </div>
             <!-- Events Box -->
             <div class="box box-events">
                 <h4>Events</h4>
@@ -142,19 +154,6 @@
                 <h4>Upcoming Tournaments</h4>
                 <p>Winter Splash: 10 Dec 2024</p>
                 <p>King of Thrones: 15 Jan 2025</p>
-            </div>
-
-            <!-- Combined Chart Box -->
-            <div class="box box-sessions-net">
-                <h4>Sessions & Net Bookings Summary</h4>
-                <canvas id="combinedChart"></canvas>
-            </div>
-
-            <!-- Progress Box -->
-            <div class="box box-progress">
-                <h4>Session Progress</h4>
-                <p>Total Sessions Completed: 20</p>
-                <canvas id="progressChart"></canvas>
             </div>
 
             <!-- Top Coaches Box -->

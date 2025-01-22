@@ -44,10 +44,9 @@
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
-    <div class="sub-navbar">
-        <h1>Private Coaching</h1>
         <div class="selects-container">
             <div class="select-group">
+                <div class="venue-select-group">
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
                 <option value="" disabled selected>- Select -</option>
@@ -57,8 +56,8 @@
                     <option value="Net C">Net C</option>
                     <option value="Net D">Net D</option>
                 </select>
-            </div>
-            <div class="select-group">
+                </div>
+                <div class="coach-select-group">               
                 <label for="coach-select">Coach:</label>
                 <select id="coach-select">
                 <option value="" disabled selected>- Select -</option>
@@ -72,15 +71,11 @@
                         </option>
                     <?php endforeach; ?>
                 </select>
+                </div>
             </div>
-            <div class="coach-card" style="display: flex; align-items: center;">
-                
+                <div class="coach-card" style="display: flex; align-items: center;"></div>
             </div>
-            </div>
-
-        </div>
-    </div>
-
+ 
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->
