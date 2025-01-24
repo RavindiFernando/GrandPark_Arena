@@ -32,9 +32,10 @@
         </div>
     </header>
     <div class="filter-section">
-    
+    <label for="coach-search" style="font-size: 17px; color:rgba(204, 204, 204, 0.7);">Coach:</label>
         <div class="filter-coach">
-            <input type="text" id="coach-search" name="coach-search" placeholder="Search by Coach Name">
+        
+        <input type="text" id="coach-search" name="coach-search" placeholder="Search by Coach Name">
         </div>
         <div class="filter-speciality">
             <div class="filter-speciality">

@@ -234,7 +234,7 @@ body {
 /* Input styles */
 input[type="text"] {
     padding: 8px;
-    border: 1.7px solid #ffffff;
+    border: 1.5px solid #ffffff;
     border-radius: 4px;
     font-size: 14px;
     color: #fafafa;
@@ -242,11 +242,7 @@ input[type="text"] {
     width: 100%; /* Full width for the input */
 }
 
-/* Checkbox styles */
-input[type="checkbox"] {
-    background-color: #cccccc;
-    margin-right: 5px; /* Space between checkbox and label */
-}
+
 
 /* Responsive Design */
 @media (max-width: 768px) {
@@ -283,46 +279,51 @@ input[type="checkbox"] {
     }
 }
 
-/* Hide the default checkbox */
-.custom-checkbox input[type="checkbox"] {
-    display: none; /* Hide the default checkbox */
-}
-
-/* Create a custom checkbox */
 .custom-checkbox {
     position: relative;
-    padding-left: 30px; /* Space for the custom checkbox */
-    cursor: pointer; /* Change cursor to pointer */
-    color: #f0f0f0; /* Text color */
-    font-size: 14px; /* Font size */
+    padding-left: 30px;
+    cursor: pointer;
+    color: #f0f0f0;
+    font-size: 14px;
+    display: inline-block;
 }
 
-/* Create the custom checkbox appearance */
+.custom-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
 .custom-checkbox::before {
     content: '';
     position: absolute;
     left: 0;
     top: 50%;
-    transform: translateY(-50%); /* Center vertically */
-    width: 20px; /* Width of the custom checkbox */
-    height: 20px; /* Height of the custom checkbox */
-    border: 1px solid #ffffff; /* Border color */
-    border-radius: 4px; /* Rounded corners */
-    background-color: transparent; /* Background color */
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff;
+    border-radius: 4px;
+    background-color: transparent;
 }
 
-/* Style for checked state */
+.custom-checkbox::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-65%) rotate(45deg);
+    opacity: 0;
+}
+
 .custom-checkbox input[type="checkbox"]:checked + span::before {
-    background-color: #ffffff; /* Background color when checked */
+    background-color: #ffffff;
 }
 
 .custom-checkbox input[type="checkbox"]:checked + span::after {
-    content: '✔'; /* Checkmark character */
-    position: absolute;
-    left: 4px; /* Adjust as needed */
-    top: 50%;
-    transform: translateY(-50%); /* Center vertically */
-    color: white; /* Ensure this contrasts with the background */
-    font-size: 16px; /* Size of the checkmark */
-    display: block; /* Ensure it is displayed */
+    opacity: 1;
 }
