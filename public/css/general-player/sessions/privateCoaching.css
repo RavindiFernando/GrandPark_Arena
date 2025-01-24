@@ -13,8 +13,10 @@ label {
     margin-bottom: 5px;
     font-weight: bold;
     color: #9b9b9b;
-    font-size: 15px;
+    font-size: 18px;
 }
+
+
 
 /* Assuming the calendar is inside a container with a specific class or ID */
 .calendar-container {
@@ -146,15 +148,15 @@ label {
 
 /* Booking Details */
 .booking-details-section {
+    color: white;
     margin-left: 0px;
-    border: 10px solid #ccc;
+    /* order: 5px solid #737373; */
     padding: 20px;
-    border-radius: 4px;
-    width: 700px;
-    background-color: rgb(219, 217, 217);
-    min-height: 10px; /* Set an initial shorter height */
-    max-height: 500px; /* Optional: Add max-height to limit growth if needed */
-    overflow-y: auto; /* Add scrolling if content exceeds height */
+    /* border-radius: 4px; */
+    width: 550px;
+    background-color: transparent;
+    max-height: calc(100vh - 200px); /* Set max height based on the calendar's height */
+    overflow-y: auto; /* Enable scrolling if content exceeds max height */
     transition: height 0.3s ease-in-out; /* Smooth height transition */
 }
 

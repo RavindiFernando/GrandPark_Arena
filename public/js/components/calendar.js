@@ -5,6 +5,8 @@ const timeSlots = document.getElementById('time-slots');
 const currentMonthElement = document.getElementById('current-month');
 const prevMonthButton = document.getElementById('prev-month');
 const nextMonthButton = document.getElementById('next-month');
+const currentDateElement = document.querySelector('.current-date');
+const currentMonthYearElement = document.querySelector('.current-monthyear');
 
 let currentDate = new Date();
 let selectedDate = null;
@@ -18,6 +20,15 @@ function renderCalendar() {
 
     currentMonthElement.textContent = new Date(year, month, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
     
+    // Update the current date and month/year display
+    if (selectedDate) {
+        currentDateElement.textContent = selectedDate.toLocaleString('default', { day: 'numeric', weekday: 'long' });
+        currentMonthYearElement.textContent = selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+    } else {
+        currentDateElement.textContent = today.toLocaleString('default', { day: 'numeric', weekday: 'long' });
+        currentMonthYearElement.textContent = today.toLocaleString('default', { month: 'long' , year: 'numeric' });
+    } 
+
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     
@@ -37,7 +48,7 @@ function renderCalendar() {
         const currentDay = new Date(year, month, day);
         currentDay.setHours(0, 0, 0, 0);
 
-                // Check if the date is before today
+        // Check if the date is before today
         if (currentDay < today) {
             dayElement.classList.add('past-date');
         } else {
@@ -46,11 +57,18 @@ function renderCalendar() {
         calendarGrid.appendChild(dayElement);
     }
     
+    // Select the current date at the beginning
+    if (!selectedDate) {
+        selectDate(today);
+    }
+
     updateCalendarState();
 }
 
 function selectDate(date) {
     selectedDate = date;
+    currentDateElement.textContent = selectedDate.toLocaleString('default', { day: 'numeric', weekday: 'long' });
+    currentMonthYearElement.textContent = selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' });
     updateCalendarState();
 }
 
