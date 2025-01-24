@@ -193,49 +193,75 @@ body {
 
 .filter-section {
     display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 20px;
+    margin-top: 30px;
+    margin-left: 10%;
+    margin-right: 10%;
+    justify-content: space-between; /* Space between filter elements */
+    align-items: center; /* Center align items vertically */
+    margin-bottom: 10px; /* Space below the filter section */
+    padding: 20px; /* Add some padding for better spacing */
+    background-color: transparent; /* Dark background for the filter section */
+    border-radius: 5px; /* Rounded corners */
 }
 
-.filter-date input,
-.filter-coach input,
-.filter-type select {
-    padding: 6px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    color: #333;
-    background-color: #fff;
-    width: 150px;
+.filter-coach {
+    flex: 1; /* Allow this section to grow */
+    margin-right: 100px; /* Space between filters */
+    max-width: 300px;
+    margin-left: 30px;
 }
 
-.filter-type select option:disabled {
-    color: gray;
-    font-style: italic;
+.filter-speciality {
+    flex: 1; /* Allow this section to grow */
+    display: flex;
+    gap: 20px; /* Space between checkboxes */
 }
 
-button.clear-all {
+.filter-speciality label {
+    color: #f0f0f0; /* Light text color for better contrast */
+    font-size: 14px; /* Font size for labels */
+}
+
+.clear-all {
     background: none;
     border: none;
-    color: #b1b0b0;
-    font-size: 13px;
-    text-decoration: underline;
+    color: #bdbdbd; /* Highlight color for the clear button */
+    font-size: 14px;
     cursor: pointer;
-    padding: 0;
+    text-decoration: underline; /* Underline for emphasis */
+}
+
+/* Input styles */
+input[type="text"] {
+    padding: 8px;
+    border: 1.7px solid #ffffff;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #fafafa;
+    background-color: transparent;
+    width: 100%; /* Full width for the input */
+}
+
+/* Checkbox styles */
+input[type="checkbox"] {
+    background-color: #cccccc;
+    margin-right: 5px; /* Space between checkbox and label */
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .coaches-container {
-        flex-direction: column;
-        align-items: center;
+    .filter-section {
+        flex-direction: column; /* Stack filters vertically on small screens */
+        align-items: flex-start; /* Align items to the start */
     }
 
-    .card {
-        max-width: 90%;
+    .filter-coach,
+    .filter-speciality {
+        width: 100%; /* Full width for each filter */
+        margin-bottom: 10px; /* Space between stacked filters */
     }
 }
+
 
 @keyframes moveDown {
     0% {
@@ -255,4 +281,48 @@ button.clear-all {
         transform: translate(-50%, -50%); /* Final position */
         opacity: 1; /* Fully visible */
     }
+}
+
+/* Hide the default checkbox */
+.custom-checkbox input[type="checkbox"] {
+    display: none; /* Hide the default checkbox */
+}
+
+/* Create a custom checkbox */
+.custom-checkbox {
+    position: relative;
+    padding-left: 30px; /* Space for the custom checkbox */
+    cursor: pointer; /* Change cursor to pointer */
+    color: #f0f0f0; /* Text color */
+    font-size: 14px; /* Font size */
+}
+
+/* Create the custom checkbox appearance */
+.custom-checkbox::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%); /* Center vertically */
+    width: 20px; /* Width of the custom checkbox */
+    height: 20px; /* Height of the custom checkbox */
+    border: 1px solid #ffffff; /* Border color */
+    border-radius: 4px; /* Rounded corners */
+    background-color: transparent; /* Background color */
+}
+
+/* Style for checked state */
+.custom-checkbox input[type="checkbox"]:checked + span::before {
+    background-color: #ffffff; /* Background color when checked */
+}
+
+.custom-checkbox input[type="checkbox"]:checked + span::after {
+    content: '✔'; /* Checkmark character */
+    position: absolute;
+    left: 4px; /* Adjust as needed */
+    top: 50%;
+    transform: translateY(-50%); /* Center vertically */
+    color: white; /* Ensure this contrasts with the background */
+    font-size: 16px; /* Size of the checkmark */
+    display: block; /* Ensure it is displayed */
 }

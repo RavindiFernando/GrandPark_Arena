@@ -36,14 +36,24 @@
         <div class="filter-coach">
             <input type="text" id="coach-search" name="coach-search" placeholder="Search by Coach Name">
         </div>
-        <div class="filter-type">
-            <select name="speciality-filter" id="type-filter">
-                <option value="" disabled selected>Select Speciality</option>
-                <option value="Batting">Batting</option>
-                <option value="Bowling">Bowling</option>
-                <option value="Wicket Keeping">Wicket Keeping</option>
-                <option value="Fielding">Fielding</option>
-            </select>
+        <div class="filter-speciality">
+            <div class="filter-speciality">
+                <label for="speciality-filter" style="font-size: 17px; color:rgba(204, 204, 204, 0.7);">Speciality:</label>
+
+                <label class="custom-checkbox">
+                    <input type="checkbox" name="speciality-filter" value="Batting"> Batting
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox" name="speciality-filter" value="Bowling"> Bowling
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox" name="speciality-filter" value="Wicket Keeping"> Wicket Keeping
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox" name="speciality-filter" value="Fielding"> Fielding
+                </label>
+            </div>
+            
         </div>
             
             <!-- <div class="filter-dropdown">
