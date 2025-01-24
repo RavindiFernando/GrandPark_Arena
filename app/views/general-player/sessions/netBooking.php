@@ -45,15 +45,18 @@
         </div>
     </header>
     <div class="venue-select-container">
-        <select id="venue-select">
-            <option value="Net A - Machine">Net A (With Bowling Machine)</option>
-            <option value="Net A">Net A</option>
-            <option value="Net B">Net B</option>
-            <option value="Net C">Net C</option>
-            <option value="Net D">Net D</option>
-        </select>
+        <div class="venue-select-group">
+                <label for="venue-select">Net:</label>
+                <select id="venue-select">
+                <option value="" disabled selected style="font-size: 15px;">- Select -</option>
+                    <option value="Net A - Machine"style="font-size: 15px;">Net A (With Bowling Machine)</option>
+                    <option value="Net A"style="font-size: 15px;">Net A</option>
+                    <option value="Net B" style="font-size: 15px;">Net B</option>
+                    <option value="Net C"style="font-size: 15px;">Net C</option>
+                    <option value="Net D"style="font-size: 15px;">Net D</option>
+                </select>
     </div>
-    
+    </div>
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->
@@ -61,7 +64,7 @@
 
         <!-- Booking Details -->
         <div class="booking-details-section">
-            <h3>Booking Details</h3>
+            <h2>Booking Details</h2>
             <ul id="booking-details-list"></ul>
             <div class="total-price">
                 <span>Total Price:</span>

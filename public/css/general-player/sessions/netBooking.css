@@ -4,19 +4,41 @@
     margin-left: 170px;
     margin-right: 170px;  /* Adjust this value if necessary */
     margin-top: 10px; 
-    margin-bottom: 50px; /* Optional: Add top margin if needed */
+    margin-bottom: 50px; 
+    /* Optional: Add top margin if needed */
 }
 /* Assuming the calendar is inside a container with a specific class or ID */
 .calendar-container {
     flex: 0.8; /* Allows the calendar to take up available space */
 }
 
+.select-group {
+    flex: 1;
+    margin-right: 20px;
+    margin-left: 230px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #9b9b9b;
+    font-size: 18px;
+}
 .venue-select-container {
     margin-left: 200px;
     margin-top: 50px;
     padding-bottom: 30px;
     width: 300px;
+    
 }
+
+#venue-select:focus {
+    border-color: #a4a3a3;
+    outline: none;
+}
+
 .header-text {
     position: absolute;
     top: 45%;
@@ -46,15 +68,15 @@
 
 /* Booking Details */
 .booking-details-section {
+    color: white;
     margin-left: 0px;
-    border: 10px solid #ccc;
+    /* order: 5px solid #737373; */
     padding: 20px;
-    border-radius: 4px;
+    /* border-radius: 4px; */
     width: 550px;
-    background-color: rgb(219, 217, 217);
-    min-height: 10px; /* Set an initial shorter height */
-    max-height: 500px; /* Optional: Add max-height to limit growth if needed */
-    overflow-y: auto; /* Add scrolling if content exceeds height */
+    background-color: transparent;
+    max-height: calc(100vh - 200px); /* Set max height based on the calendar's height */
+    overflow-y: auto; /* Enable scrolling if content exceeds max height */
     transition: height 0.3s ease-in-out; /* Smooth height transition */
 }
 
@@ -69,8 +91,9 @@
 .booking-detail {
     display: flex;
     gap: 20px;
-    color: #333;
+    color: #c9c9c9;
     font-size: 15px;
+    margin-top: 25px;
 }
 
 .booking-item span {
@@ -79,7 +102,7 @@
 }
 
 .remove-booking {
-    color: #bb1010;
+    color: #9f9f9f;
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
@@ -116,7 +139,7 @@
 }
 /* Total Price Section */
 .total-price {
-    margin-top: 20px;
+    margin-top: 40px;
     display: flex;
     justify-content: space-between;
     font-size: 16px;
@@ -126,7 +149,7 @@
 /* Continue Button */
 /* Adjust button styles for better UX */
 #continue-button {
-    margin-top: 20px;
+    margin-top: 30px;
     padding: 10px 20px;
     font-size: 16px;
     cursor: pointer;
@@ -143,6 +166,9 @@
     background-color: #ccc;
     cursor: not-allowed;
 }
+
+
+
 
 /* Style for the payment modal */
 #payment-modal {

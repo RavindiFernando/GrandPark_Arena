@@ -33,7 +33,7 @@ header {
 
 /* Individual Box Styles */
 .box {
-    background: #d3d3d3;
+    background: #5e5e5e;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 20px;

@@ -8,19 +8,30 @@
 </head>
 <body>
     <div class="calendar-container">
-
+        <div class="calendar-top">
+            <!-- <i class="fa fa-calendar-check" aria-hidden="true"></i> -->
+            <p class="current-date">27 Tuesday</p>
+            <h2 class="current-monthyear">January 2024</h2>
+        </div>
         <div class="calendar-header">
-            <button id="prev-month">&lt;</button>
-            <h2 id="current-month">July 2024</h2>
-            <button id="next-month">&gt;</button>
+        <button id="prev-month" aria-label="Previous Month">&lt;</button>
+            <p id="current-month" aria-live="polite">July 2024</p>
+            <button id="next-month" aria-label="Next Month">&gt;</button>
         </div>
         <div class="calendar-body">
-            <div class="calendar-weekdays">
-                <div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div><div>Su</div>
+            <div class="calendar-weekdays" role="rowgroup">
+                <div role="columnheader">Sun</div>
+                <div role="columnheader">Mon</div>
+                <div role="columnheader">Tue</div>
+                <div role="columnheader">Wed</div>
+                <div role="columnheader">Thu</div>
+                <div role="columnheader">Fri</div>
+                <div role="columnheader">Sat</div>
+                
             </div>
-            <div class="calendar-grid" id="calendar-grid"></div>
+            <div class="calendar-grid" id="calendar-grid" role="grid"></div>
         </div>
-        <div class="time-slots" id="time-slots"></div>
+        <div class="time-slots" id="time-slots" role="group"></div>
     </div>
 
     <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
