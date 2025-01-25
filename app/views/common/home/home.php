@@ -20,7 +20,7 @@
     <script>
         localStorage.setItem('userRole', 'guest');
     </script>
-    <div id="banner-section"></div>
+    <!-- <div id="banner-section"></div>
     <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
     <script>
         const sessionBannerItems = [
@@ -30,8 +30,185 @@
         ];
 
         const bannerElement = createBanner(sessionBannerItems, false);
+
+        bannerElement.style.height = '100vh';
+        bannerElement.style.display = 'flex';
+        bannerElement.style.alignItems = 'center';
+        bannerElement.style.justifyContent = 'center';
+
         document.getElementById('banner-section').appendChild(bannerElement);
-    </script>
+    </script> -->
+
+    <!-- carousel -->
+    <div class="carousel">
+        <!-- list item -->
+        <div class="list">
+            <div class="item">
+                <img src="image/img1.png">
+                <div class="content">
+                    <div class="title">Discover the finest cricket training facilities at GPA!</div>
+                    <div class="topic">-GPA-</div>
+                    <div class="des">
+                        Experience world-class cricket training at GPA, featuring top-notch facilities designed to elevate your skills and performance.
+                    </div>
+                    <!-- <div class="buttons">
+                        <button>SEE MORE</button>
+                        <button>SUBSCRIBE</button>
+                    </div> -->
+                </div>
+            </div>
+            
+            <div class="item">
+                <img src="image/img2.png">
+                <div class="content">
+                    <div class="title">Personalized coaching.</div>
+                    <div class="topic">-GPA-</div>
+                    <div class="des">
+                        "Experience tailored guidance with personalized coaching designed to unlock your potential, achieve goals, and inspire lasting growth and success."
+                    </div>
+                    <!-- <div class="buttons">
+                        <button>SEE MORE</button>
+                        <button>SUBSCRIBE</button>
+                    </div> -->
+                </div>
+            </div>
+            <div class="item">
+                <img src="image/img3.png">
+                <div class="content">
+                    <div class="title">top-notch practice nets.</div>
+                    <div class="topic">-GPA-</div>
+                    <div class="des">
+                        Experience top-notch practice nets designed for unmatched performance, catering to cricket enthusiasts of all skill levels and ages!
+                    </div>
+                    <!-- <div class="buttons">
+                        <button>SEE MORE</button>
+                        <button>SUBSCRIBE</button>
+                    </div> -->
+                </div>
+            </div>
+            <div class="item">
+                <img src="image/img4.png">
+                <div class="content">
+                    <div class="title">Experience world-class training</div>
+                    <div class="topic">-GPA-</div>
+                    <div class="des">
+                        Elevate your skills with unparalleled training, designed to inspire growth, boost confidence, and unlock your full potential.
+                    </div>
+                    <!-- <div class="buttons">
+                        <button>SEE MORE</button>
+                        <button>SUBSCRIBE</button>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <!-- list thumnail -->
+        <div class="thumbnail">
+            <div class="item">
+                <img src="image/img1.png">
+                <div class="content">
+                    <div class="title">
+                        <!-- Name Slider -->
+                    </div>
+                    <div class="description">
+                        Training facilities
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="image/img2.png">
+                <div class="content">
+                    <div class="title">
+                        <!-- Name Slider -->
+                    </div>
+                    <div class="description">
+                        Personalized coaching
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="image/img3.png">
+                <div class="content">
+                    <div class="title">
+                        <!-- Name Slider -->
+                    </div>
+                    <div class="description">
+                        Top-notch practice nets
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="image/img4.png">
+                <div class="content">
+                    <div class="title">
+                        <!-- Name Slider -->
+                    </div>
+                    <div class="description">
+                        World-class training
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- next prev -->
+
+        <div class="arrows">
+            <button id="prev"><</button>
+            <button id="next">></button>
+        </div>
+        <!-- time running -->
+        <div class="time"></div>
+    </div>
+
+    <script>
+        //step 1: get DOM
+        let nextDom = document.getElementById('next');
+        let prevDom = document.getElementById('prev');
+
+        let carouselDom = document.querySelector('.carousel');
+        let SliderDom = carouselDom.querySelector('.carousel .list');
+        let thumbnailBorderDom = document.querySelector('.carousel .thumbnail');
+        let thumbnailItemsDom = thumbnailBorderDom.querySelectorAll('.item');
+        let timeDom = document.querySelector('.carousel .time');
+
+        thumbnailBorderDom.appendChild(thumbnailItemsDom[0]);
+        let timeRunning = 3000;
+        let timeAutoNext = 7000;
+
+        nextDom.onclick = function(){
+            showSlider('next');    
+        }
+
+        prevDom.onclick = function(){
+            showSlider('prev');    
+        }
+        let runTimeOut;
+        let runNextAuto = setTimeout(() => {
+            next.click();
+        }, timeAutoNext)
+        function showSlider(type){
+            let  SliderItemsDom = SliderDom.querySelectorAll('.carousel .list .item');
+            let thumbnailItemsDom = document.querySelectorAll('.carousel .thumbnail .item');
+            
+            if(type === 'next'){
+                SliderDom.appendChild(SliderItemsDom[0]);
+                thumbnailBorderDom.appendChild(thumbnailItemsDom[0]);
+                carouselDom.classList.add('next');
+            }else{
+                SliderDom.prepend(SliderItemsDom[SliderItemsDom.length - 1]);
+                thumbnailBorderDom.prepend(thumbnailItemsDom[thumbnailItemsDom.length - 1]);
+                carouselDom.classList.add('prev');
+            }
+            clearTimeout(runTimeOut);
+            runTimeOut = setTimeout(() => {
+                carouselDom.classList.remove('next');
+                carouselDom.classList.remove('prev');
+            }, timeRunning);
+
+            clearTimeout(runNextAuto);
+            runNextAuto = setTimeout(() => {
+                next.click();
+            }, timeAutoNext)
+        }
+    </script>    
     
     <section class="quote">
         <div class="quote-image-wrapper">
@@ -44,7 +221,162 @@
         </div>
     </section>
 
-    <div class="promo-container promo-container-grey">
+    <div class="blended-container">
+        <img src="image/img2.png" alt="Sample Image">
+
+        <div class="glass-container">
+        <div class="image">
+            <img id="promo-image-black" src="/GPA-FrontEnd/public/images/privateCoaching.jpg" alt="Private Coaching">
+        </div>
+            <div class="text">
+            <h2>Private Coaching</h2>
+            <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
+            <p>Hire our top professional coaches for private coaching sessions.</p>
+            <div class="button">
+                <a href="/Gpa-frontend/users">
+                    Book Now
+                </a>
+            </div>
+        </div>
+        </div>
+
+        <div class="glass-container-2">
+            <div class="text-2">
+                <h2>Net Booking</h2>
+                <p>Need a place to practice? Our full-length cricket lanes provide everything you need to sharpen your game.</p>
+                <p>Book an hour today and you'll be on your way to improve!</p>
+                <div class="button">
+                    <a href="/Gpa-frontend/users">Book Now</a>
+                </div>
+            </div>
+
+            <div class="image-2">
+                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/netBooking.jpg" alt="Net Booking">
+            </div>
+        </div>
+
+
+        <div class="glass-container-3">
+            <div class="image-3">
+                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/sema.jpg" alt="Promo Image">
+            </div>
+            <div class="text-3">
+                <h2>GPA Academy</h2>
+                <p>"Keep your plans on track and never miss an important moment."</p>
+                <p>Check your session schedule now to stay ahead and organized!</p>
+                <div class="button">
+                    <a href="<?php echo URLROOT; ?>/pages/academyschedule">
+                        View Schedule
+                    </a>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="card">
+    <div class="card-content">
+        <div class="stat">
+            <h2>Total Players</h2>
+            <p>120</p>
+        </div>
+        <div class="stat">
+            <h2>Total Coaches</h2>
+            <p>15</p>
+        </div>
+        <div class="stat">
+            <h2>Tournaments Conducted</h2>
+            <p>8</p>
+        </div>
+    </div>
+</div>
+
+        <div class="blended-container-2">
+            <img src="image/img4.png" alt="Sample Image">
+
+            <div class="glass-container-4">
+            <div class="image-4">
+                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/batball.jpg" alt="Promo Image">
+            </div>
+                <div class="text-4">
+                <h2>Got that shopping mood kicking in? </h2>
+                <p>Explore our store now and uncover a world of exciting products waiting just for you.</p>
+                <p>Be our academy member to access all our products</p>
+                <div class="button">
+                    <a href="/Gpa-frontend/users">
+                        View Store
+                    </a>
+                </div>
+            </div>
+            </div>
+
+            <div class="glass-container-5">
+            <div class="text-5">
+                <h2>Register Teams for upcoming tournaments </h2>
+                <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
+                <div class="button">
+                    <a href="/GPA-FrontEnd/pages/upcomingTournament">View More</a>
+                </div>
+            </div>
+
+            <div class="image-5">
+            <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/tournament/usa.jpg" alt="Promo Image">
+            </div>
+        </div>
+
+
+            <div class="glass-container-6">
+                <div class="image-6">
+                    <img id="promo-image-black" src="/GPA-FrontEnd/public/images/tournament/banuka.jpg" alt="Promo Image">
+                </div>
+                <div class="text-6">
+                    <h2>Past tournaments & Matches</h2>
+                    <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
+                    <div class="button">
+                        <a href="<?php echo URLROOT; ?>/GPA-FrontEnd/pages/pastTournamentsAndMatchesGuest">
+                            View More
+                        </a>
+                </div>
+            </div>
+            </div>
+
+            <div class="glass-container-7">
+            <div class="text-7">
+                <p>Create Unforgettable Moments! </p>
+                <h2>Book our spacious outdoor venue </h2>
+                <p>for thrilling softball matches, vibrant parties, or special celebrations.</p>
+                <div class="button">
+                    <a href="/Gpa-frontend/users">Book Now</a>
+                </div>
+            </div>
+
+            <div class="image-7">
+                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/grand-park-arena.png" alt="Promo Image">
+            </div>
+        </div>
+        </div>
+
+        <script>
+        // Function to trigger when elements come into view
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add the 'visible' class when the element is in view
+                    entry.target.classList.add('visible');
+                    // Stop observing this element after it becomes visible
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 }); // Threshold of 50% visibility for triggering
+
+        // Target all the glass containers for observation
+        document.querySelectorAll('.glass-container, .glass-container-2, .glass-container-3, .glass-container-4, .glass-container-5, .glass-container-6, .glass-container-7')
+            .forEach(container => observer.observe(container));
+
+    </script>
+
+
+
+    <!-- <div class="promo-container promo-container-grey">
         <div class="image-container">
             <img id="promo-image-black" src="/GPA-FrontEnd/public/images/privateCoaching.jpg" alt="Private Coaching">
         </div>
@@ -59,7 +391,7 @@
                     font-size: 16px;
                     color: #fff;
                     text-decoration: none;
-                    background-color: #6c757d; /* Gray background */
+                    background-color: #000000; /* Gray background */
                     border-radius: 15px; /* Rounded corners */
                     text-align: center;
                     cursor: pointer;
@@ -69,9 +401,9 @@
                 </a>
             </div>
         </div>
-    </div>
+    </div> -->
 
-    <div class="promo-container promo-container-black">
+    <!-- <div class="promo-container promo-container-black">
         <div class="image-container">
             <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/netBooking.jpg" alt="Net Booking">
         </div>
@@ -86,7 +418,7 @@
                     font-size: 16px;
                     color: #fff;
                     text-decoration: none;
-                    background-color: #6c757d; /* Gray background */
+                    background-color: #000000; /* Gray background */
                     border-radius: 15px; /* Rounded corners */
                     text-align: center;
                     cursor: pointer;
@@ -96,7 +428,9 @@
                 </a>
             </div>
         </div>
-    </div>
+    </div> -->
+
+    
 
     <!-- <div class="promo-container promo-container-grey">
         <div class="image-container">
@@ -113,7 +447,7 @@
             </a>
         </div>
     </div> -->
-    <div class="promo-container promo-container-grey">
+    <!-- <div class="promo-container promo-container-grey">
         <div class="image-container">
             <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/sema.jpg" alt="Promo Image">
         </div>
@@ -128,7 +462,7 @@
                     font-size: 16px;
                     color: #fff;
                     text-decoration: none;
-                    background-color: #6c757d; /* Gray background */
+                    background-color: #000000; /* Gray background */
                     border-radius: 15px; /* Rounded corners */
                     text-align: center;
                     cursor: pointer;
@@ -156,7 +490,7 @@
                     font-size: 16px;
                     color: #fff;
                     text-decoration: none;
-                    background-color: #6c757d; /* Gray background */
+                    background-color: #000000; /* Gray background */
                     border-radius: 15px; /* Rounded corners */
                     text-align: center;
                     cursor: pointer;
@@ -183,7 +517,7 @@
                     font-size: 16px;
                     color: #fff;
                     text-decoration: none;
-                    background-color: #6c757d; /* Gray background */
+                    background-color: #000000; /* Gray background */
                     border-radius: 15px; /* Rounded corners */
                     text-align: center;
                     cursor: pointer;
@@ -209,7 +543,7 @@
                     font-size: 16px;
                     color: #fff;
                     text-decoration: none;
-                    background-color: #6c757d; /* Gray background */
+                    background-color: #000000; /* Gray background */
                     border-radius: 15px; /* Rounded corners */
                     text-align: center;
                     cursor: pointer;
@@ -235,7 +569,7 @@
                     font-size: 16px;
                     color: #fff;
                     text-decoration: none;
-                    background-color: #6c757d; /* Gray background */
+                    background-color: #000000; /* Gray background */
                     border-radius: 15px; /* Rounded corners */
                     text-align: center;
                     cursor: pointer;
@@ -245,7 +579,7 @@
                 </a>
             </div>
         </div>
-    </div>
+    </div> -->
     
 
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>

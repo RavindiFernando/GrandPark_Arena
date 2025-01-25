@@ -1,22 +1,23 @@
 <?php
 class Tournaments extends Controller {
     private $tournamentModel;
-    
+
     public function __construct() {
         $this->tournamentModel = $this->model('M_Tournaments');
     }
 
     public function index() {
-        // Fetch all tournaments
-        $tournaments = $this->tournamentModel->getTournaments();
+        $upcomingTournaments = $this->tournamentModel->getUpcomingTournaments();
+        echo "Data received from model:";
+        var_dump($upcomingTournaments); // Verify data at controller level
         
         $data = [
-            'tournaments' => $tournaments
+            'upcoming_tournaments' => $upcomingTournaments
         ];
         
-        $this->view('manager/tournaments/index', $data);
+        $this->view('manager/tournaments/upcomingTournaments', $data);
     }
-
+    
     public function create() {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $data = [
@@ -36,5 +37,18 @@ class Tournaments extends Controller {
             $this->view('manager/tournaments/createTournament');
         }
     }
+
+    public function managerView() {
+        $upcomingTournaments = $this->tournamentModel->getUpcomingTournaments();
+        var_dump($upcomingTournaments); // This will show us the data being fetched
+        
+        $data = [
+            'upcoming_tournaments' => $upcomingTournaments
+        ];
+        
+        $this->view('manager/tournaments/upcomingTournaments', $data);
+    }
+    
     
 }
+
