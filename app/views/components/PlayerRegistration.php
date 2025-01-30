@@ -14,6 +14,58 @@
     <link href="/GPA-FrontEnd/public/css/components/playerregistration.css" rel="stylesheet">
 </head>
 
+<style>
+    .password-container {
+    position: relative;
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    cursor: pointer !important;
+    z-index: 10;
+}
+
+.fa-lock {
+    left: 10px;
+}
+
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // For General Player Form
+        const togglePassword1 = document.getElementById('togglePassword1');
+        const password1 = document.getElementById('password1');
+        const toggleConfirmPassword1 = document.getElementById('toggleConfirmPassword1');
+        const confirmPassword1 = document.getElementById('confirmPassword1');
+
+        // For Academy Player Form
+        const togglePassword2 = document.getElementById('togglePassword2');
+        const password2 = document.getElementById('password2');
+        const toggleConfirmPassword2 = document.getElementById('toggleConfirmPassword2');
+        const confirmPassword2 = document.getElementById('confirmPassword2');
+
+        function togglePasswordVisibility(toggleButton, passwordField) {
+            toggleButton.addEventListener('click', () => {
+                const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordField.setAttribute('type', type);
+                toggleButton.classList.toggle('fa-eye-slash');
+            });
+        }
+
+        // Setup toggle functionality for all password fields
+        togglePasswordVisibility(togglePassword1, password1);
+        togglePasswordVisibility(toggleConfirmPassword1, confirmPassword1);
+        togglePasswordVisibility(togglePassword2, password2);
+        togglePasswordVisibility(toggleConfirmPassword2, confirmPassword2);
+    });
+</script>
+
+
 <body>
     <div class="lg-container">
         <div class="left-c">
@@ -66,15 +118,22 @@
                     <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
 
                     <div class="input-icon">
-                        <input class="input-i" type="password" name="password" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
-                        <i class="fas fa-lock"></i>
-                    </div>
+    <div class="password-container">
+        <input class="input-i" type="password" name="password" id="password1" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
+        <i class="fas fa-lock"></i>
+        <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
+    </div>
+</div>
                     <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
 
+
                     <div class="input-icon">
-                        <input class="input-i" type="password" name="confirmPassword" value="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
-                        <i class="fas fa-lock"></i>
-                    </div>
+    <div class="password-container">
+        <input class="input-i" type="password" name="confirmPassword" id="confirmPassword1" value="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
+        <i class="fas fa-lock"></i>
+        <i class="fas fa-eye toggle-password" id="toggleConfirmPassword1"></i>
+    </div>
+</div>
                     <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
 
                     <div class="form-register">
@@ -146,15 +205,22 @@
                     </div>
 
                     <div class="input-icon">
-                        <input class="input-i" type="password" name="password" required placeholder="Enter password">
-                        <i class="fas fa-lock"></i>
-                    </div>
+    <div class="password-container">
+        <input class="input-i" type="password" name="password" id="password2" required placeholder="Enter password">
+        <i class="fas fa-lock"></i>
+        <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
+    </div>
+</div>
                     <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
 
+
                     <div class="input-icon">
-                        <input class="input-i" type="password" name="confirmPassword" required placeholder="Confirm password">
-                        <i class="fas fa-lock"></i>
-                    </div>
+    <div class="password-container">
+        <input class="input-i" type="password" name="confirmPassword" id="confirmPassword2" required placeholder="Confirm password">
+        <i class="fas fa-lock"></i>
+        <i class="fas fa-eye toggle-password" id="toggleConfirmPassword2"></i>
+    </div>
+</div>
                     <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
 
                     <div class="form-register">
