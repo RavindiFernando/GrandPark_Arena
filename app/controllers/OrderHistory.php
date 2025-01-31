@@ -8,18 +8,16 @@ class OrderHistory extends Controller {
 
     public function index() {
         $userId = $_SESSION['user_id'];
-        $orders = $this->orderModel->getOrdersByUser($userId);
+        $orderModel = $this->model('OrderModel');
+        $orders = $orderModel->getOrderHistory($userId);
         
         $data = [
+            'title' => 'Order History',
             'orders' => $orders
         ];
         
         $this->view('academy-player/academy/orderhistory', $data);
     }
+    
 
-    public function getOrders() {
-        $userId = $_SESSION['user_id'];
-        $orders = $this->orderModel->getOrdersByUser($userId);
-        echo json_encode($orders);
-    }
 }

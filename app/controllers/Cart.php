@@ -53,26 +53,18 @@ class Cart extends Controller {
         $cartId = $this->cartModel->getActiveCart($userId);
         $cartItems = $this->cartModel->getCartItems($cartId);
         $cartTotal = $this->cartModel->getCartTotal($cartId);
-    
-        // Generate sequential order ID
-        $lastOrderId = $this->cartModel->getLastOrderId();
-        $orderId = $this->cartModel->generateNextId($lastOrderId, 'ORD');
         
         $orderData = [
-            'orderId' => $orderId,
             'userId' => $userId,
             'total_amount' => $cartTotal,
             'status' => 'processing'
         ];
         
         if ($this->cartModel->createOrder($orderData)) {
+            $orderId = $this->cartModel->getLastInsertedOrderId();
+            
             foreach ($cartItems as $item) {
-                // Generate sequential order item ID
-                $lastOrderItemId = $this->cartModel->getLastOrderItemId();
-                $orderItemId = $this->cartModel->generateNextId($lastOrderItemId, 'ITM');
-                
                 $orderItemData = [
-                    'orderitemId' => $orderItemId,
                     'orderId' => $orderId,
                     'id' => $item->productId,
                     'quantity' => $item->quantity,
@@ -87,5 +79,6 @@ class Cart extends Controller {
             redirect('orderhistory');
         }
     }
+    
     
 }

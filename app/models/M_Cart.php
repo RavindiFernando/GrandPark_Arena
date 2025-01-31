@@ -69,10 +69,9 @@ class M_Cart {
     }
     
     public function createOrder($data) {
-        $this->db->query('INSERT INTO orders (orderId, userId, total_amount, status) 
-                          VALUES (:orderId, :userId, :total_amount, :status)');
+        $this->db->query('INSERT INTO orders (userId, total_amount, status) 
+                          VALUES (:userId, :total_amount, :status)');
         
-        $this->db->bind(':orderId', $data['orderId']);
         $this->db->bind(':userId', $data['userId']);
         $this->db->bind(':total_amount', $data['total_amount']);
         $this->db->bind(':status', $data['status']);
@@ -80,14 +79,15 @@ class M_Cart {
         return $this->db->execute();
     }
     
+    public function getLastInsertedOrderId() {
+        $this->db->query('SELECT orderId FROM orders ORDER BY orderId DESC LIMIT 1');
+        return $this->db->single()->orderId;
+    }
+    
     public function createOrderItem($data) {
-        $this->db->query('INSERT INTO order_items (orderitemId, orderId, id, quantity, price) 
-                          VALUES (:orderitemId, :orderId, :id, :quantity, :price)');
+        $this->db->query('INSERT INTO order_items (orderId, id, quantity, price) 
+                          VALUES (:orderId, :id, :quantity, :price)');
         
-        // Ensure orderitemId is exactly 11 characters
-        $orderitemId = substr('ITM' . uniqid(), 0, 11);
-        
-        $this->db->bind(':orderitemId', $orderitemId);
         $this->db->bind(':orderId', $data['orderId']);
         $this->db->bind(':id', $data['id']);
         $this->db->bind(':quantity', $data['quantity']);
@@ -95,6 +95,8 @@ class M_Cart {
         
         return $this->db->execute();
     }
+    
+    
     
     
     
