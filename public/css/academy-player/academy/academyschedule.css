@@ -51,7 +51,7 @@ h2 {
     text-align: center;
     color: #34495e;
     font-size: 0.9rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #97a8bf;
     background-color: #ffffff;
     transition: all 0.3s ease;
 }
@@ -69,13 +69,13 @@ h2 {
 }
 
 .schedule-table tbody td:not(:empty):not(:first-child) {
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    color: white;
+    background:  #c4e0ed;
+    color: #000;
     border-radius: 6px;
     margin: 4px;
     font-weight: 500;
     box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
-    border: 2px solid #2980b9;
+    border: 2px solid #962d18;
 }
 
 .schedule-table tbody tr {
@@ -95,4 +95,74 @@ h2 {
     h2 {
         font-size: 1.8em;
     }
+}
+
+/* Add these animations to your existing CSS */
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes glowCell {
+    0% { box-shadow: 0 0 5px rgba(52, 152, 219, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(52, 152, 219, 0.5); }
+    100% { box-shadow: 0 0 5px rgba(52, 152, 219, 0.3); }
+}
+
+/* Apply animations to elements */
+.schedule-table {
+    animation: fadeInScale 0.8s ease-out;
+}
+
+.schedule-table tbody tr {
+    opacity: 0;
+}
+
+.schedule-table tbody tr.animate {
+    animation: slideInRow 0.5s ease-out forwards;
+}
+
+.schedule-table tbody td:not(:empty):not(:first-child) {
+    animation: glowCell 3s infinite;
+}
+
+h2 {
+    animation: fadeInScale 1s ease-out;
+}
+
+.schedule-table tbody td {
+    padding: 18px;
+    text-align: center;
+    color: #34495e;
+    font-size: 0.9rem;
+    border: 1px solid #97a8bf;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    /* Add these lines */
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.schedule-table tbody td br {
+    content: "";
+    display: block;
+    margin: 5px 0;
 }

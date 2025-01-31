@@ -1,6 +1,6 @@
 <?php
-    require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Academy-Player'])
+require_once APPROOT . '/helpers/auth_check.php';
+authCheck(['Academy-Player'])
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,19 +15,17 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        
-
         body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-}
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
 
-.wrapper {
-    flex: 1;
-    padding: 20px;
-}
+        .wrapper {
+            flex: 1;
+            padding: 20px;
+        }
 
 
         .order-container {
@@ -52,7 +50,7 @@
         .order-card:hover {
             box-shadow: 0 3px 3px #900000;
             transform: scale(1.02);
-        transition: transform 0.3s ease;
+            transition: transform 0.3s ease;
         }
 
         .order-summary {
@@ -93,7 +91,7 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--     <script>
+    <!--     <script>
         localStorage.setItem('userRole', 'general-player');
     </script> -->
 
@@ -101,7 +99,7 @@
         <h1>Welcome to GPA Academy Store !!</h1>
         <div class="header-buttons">
             <a href="<?php echo URLROOT; ?>/pages/viewcart">
-            <button class="btn white-btn" id="viewCartBtn">View Cart</button>
+                <button class="btn white-btn" id="viewCartBtn">View Cart</button>
             </a>
             <input type="text" placeholder="Search your item" class="search-bar" id="searchBar">
         </div>
@@ -114,131 +112,98 @@
         </div>
 
         <div id="orderContainer" class="order-container">
-            <div class="order-card" data-status="to-be-received">
-                <div class="order-summary">
-                    <p>Order <strong>#13234567</strong></p>
-                    <p>Total: Rs.1000.00</p>
-                    <p>Status: <span class="status-received">To be received</span></p>
-                    <p>Placed on: 03 February 2024 11:32:42</p>
+    <?php if (!empty($data['orders'])): ?>
+        <?php 
+        $currentOrderId = '';
+        $orderTotal = 0;
+        ?>
+        <?php foreach ($data['orders'] as $order): ?>
+            <?php if ($currentOrderId !== $order->orderId): ?>
+                <?php if ($currentOrderId !== ''): ?>
+                    </div></div>
+                <?php endif; ?>
+                
+                <div class="order-card" data-status="<?php echo htmlspecialchars($order->status); ?>">
+                    <div class="order-summary">
+                        <p>Order <strong>#<?php echo htmlspecialchars($order->orderId); ?></strong></p>
+                        <p>Total: Rs.<?php echo number_format($order->total_amount, 2); ?></p>
+                        <p>Status: <span class="status-received"><?php echo htmlspecialchars($order->status); ?></span></p>
+                        <p>Placed on: <?php echo date('d F Y H:i:s', strtotime($order->order_date)); ?></p>
+                    </div>
+                    <div class="order-details-hidden">
+            <?php endif; ?>
+            
+            <div class="order-item">
+                <div class="order-image">
+                    <img src="<?php echo URLROOT . '/' . htmlspecialchars($order->image); ?>" alt="<?php echo htmlspecialchars($order->product_name); ?>">
                 </div>
-                <div class="order-details-hidden">
-                    <div class="order-image">
-                        <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Gloves">
-                    </div>
-                    <div class="order-details">
-                        <p>Item: Gloves</p>
-                        <p>Quantity: 2</p>
-                        <p>Category: Equipment</p>
-                        <p>Seller: GPA Academy Store</p>
-                    </div>
-                    <div class="order-image">
-                        <img src="/GPA-FrontEnd/public/images/academy/kit2.webp" alt="GPA Gloves">
-                    </div>
-                    <div class="order-details">
-                        <p>Item: Gloves</p>
-                        <p>Quantity: 2</p>
-                        <p>Category: Equipment</p>
-                        <p>Seller: GPA Academy Store</p>
-                    </div>
-                    
-                </div>
-               
-            </div>
-            <div class="order-card" data-status="to-be-received">
-                <div class="order-summary">
-                    <p>Order <strong>#13234567</strong></p>
-                    <p>Total: Rs.1000.00</p>
-                    <p>Status: <span class="status-received">To be received</span></p>
-                    <p>Placed on: 03 February 2024 11:32:42</p>
-                </div>
-                <div class="order-details-hidden">
-                    <div class="order-image">
-                        <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Gloves">
-                    </div>
-                    <div class="order-details">
-                        <p>Item: Gloves</p>
-                        <p>Quantity: 2</p>
-                        <p>Category: Equipment</p>
-                        <p>Seller: GPA Academy Store</p>
-                    </div>
-                    
-                </div>
-               
-            </div>
-        </div>
-
-
-        <div id="orderContainer" class="order-container">
-            <div class="order-card" data-status="received">
-                <div class="order-summary">
-                    <p>Order <strong>#13234567</strong></p>
-                    <p>Total: Rs.1000.00</p>
-                    <p>Status: <span class="status-received">To be received</span></p>
-                    <p>Placed on: 03 February 2024 11:32:42</p>
-                </div>
-                <div class="order-details-hidden">
-                    <div class="order-image">
-                        <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Gloves">
-                    </div>
-                    <div class="order-details">
-                        <p>Item: Gloves</p>
-                        <p>Quantity: 2</p>
-                        <p>Category: Equipment</p>
-                        <p>Seller: GPA Academy Store</p>
-                    </div>
+                <div class="order-details">
+                    <p>Item: <?php echo htmlspecialchars($order->product_name); ?></p>
+                    <p>Quantity: <?php echo htmlspecialchars($order->quantity); ?></p>
+                    <p>Category: <?php echo htmlspecialchars($order->category); ?></p>
+                    <p>Seller: GPA Academy Store</p>
                 </div>
             </div>
-        </div>
-    </div>
+            
+            <?php $currentOrderId = $order->orderId; ?>
+        <?php endforeach; ?>
+        <?php if (!empty($data['orders'])): ?>
+            </div></div>
+        <?php endif; ?>
+    <?php else: ?>
+        <p class="no-orders">No orders found.</p>
+    <?php endif; ?>
+</div>
 
-    <script>
-        const toBeReceivedBtn = document.getElementById('toBeReceivedBtn');
-        const receivedBtn = document.getElementById('receivedBtn');
-        const searchBar = document.getElementById('searchBar');
-        const orderCards = document.querySelectorAll('.order-card');
 
-        function filterOrders(status) {
-            const searchQuery = searchBar.value.toLowerCase();
+<script>
+    const toBeReceivedBtn = document.getElementById('toBeReceivedBtn');
+    const receivedBtn = document.getElementById('receivedBtn');
+    const searchBar = document.getElementById('searchBar');
+    const orderCards = document.querySelectorAll('.order-card');
 
-            orderCards.forEach(card => {
-                const cardStatus = card.getAttribute('data-status');
-                const cardSummaryText = card.querySelector('.order-summary').textContent.toLowerCase();
-
-                if ((cardStatus === status || status === 'all') &&
-                    (cardSummaryText.includes(searchQuery) || searchQuery === '')) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
+    function filterOrders(status) {
+        const searchQuery = searchBar.value.toLowerCase();
 
         orderCards.forEach(card => {
-            card.addEventListener('click', () => {
-                card.classList.toggle('expanded');
-            });
-        });
+            const cardStatus = card.getAttribute('data-status');
+            const cardSummaryText = card.querySelector('.order-summary').textContent.toLowerCase();
 
-        toBeReceivedBtn.addEventListener('click', () => {
-            filterOrders('to-be-received');
-            toBeReceivedBtn.classList.add('active-tab');
-            receivedBtn.classList.remove('active-tab');
+            if ((cardStatus === status || status === 'all') &&
+                (cardSummaryText.includes(searchQuery) || searchQuery === '')) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
         });
+    }
 
-        receivedBtn.addEventListener('click', () => {
-            filterOrders('received');
-            receivedBtn.classList.add('active-tab');
-            toBeReceivedBtn.classList.remove('active-tab');
+    orderCards.forEach(card => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('expanded');
         });
+    });
 
-        searchBar.addEventListener('input', () => {
-            const activeTab = toBeReceivedBtn.classList.contains('active-tab') ? 'to-be-received' : 'received';
-            filterOrders(activeTab);
-        });
-
+    toBeReceivedBtn.addEventListener('click', () => {
         filterOrders('to-be-received');
-    </script>
-    
+        toBeReceivedBtn.classList.add('active-tab');
+        receivedBtn.classList.remove('active-tab');
+    });
+
+    receivedBtn.addEventListener('click', () => {
+        filterOrders('received');
+        receivedBtn.classList.add('active-tab');
+        toBeReceivedBtn.classList.remove('active-tab');
+    });
+
+    searchBar.addEventListener('input', () => {
+        const activeTab = toBeReceivedBtn.classList.contains('active-tab') ? 'to-be-received' : 'received';
+        filterOrders(activeTab);
+    });
+
+    filterOrders('to-be-received');
+</script>
+
 </body>
 
 </html>

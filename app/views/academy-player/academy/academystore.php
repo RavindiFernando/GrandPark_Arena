@@ -27,7 +27,7 @@ authCheck(['Academy-Player'])
         </div>
 
         <div class="header-buttons">
-            <a href="<?php echo URLROOT; ?>/pages/orderhistory">
+            <a href="<?php echo URLROOT; ?>/orderhistory">
                 <button id="view-orders">View Orders</button>
             </a>
             <a href="<?php echo URLROOT; ?>/Cart">
@@ -163,6 +163,68 @@ authCheck(['Academy-Player'])
                 });
             });
         });
+
+        // Add this to your existing script section
+
+// Add this to your existing script section
+document.addEventListener('DOMContentLoaded', function() {
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Add small delay for each item to create a cascade effect
+                const delay = Array.from(entry.target.parentElement.children).indexOf(entry.target) * 100;
+                entry.target.style.animationDelay = `${delay}ms`;
+                entry.target.classList.add('animate');
+            }
+        });
+    }, observerOptions);
+
+    const productItems = document.querySelectorAll('.product-item');
+    productItems.forEach(item => observer.observe(item));
+});
+
+// Add this to your existing script section
+document.addEventListener('DOMContentLoaded', function() {
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    // Observer for category headings
+    const headingObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate');
+            }
+        });
+    }, observerOptions);
+
+    // Observer for products (existing code)
+    const productObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const delay = Array.from(entry.target.parentElement.children).indexOf(entry.target) * 100;
+                entry.target.style.animationDelay = `${delay}ms`;
+                entry.target.classList.add('animate');
+            }
+        });
+    }, observerOptions);
+
+    // Observe both headings and products
+    const categoryHeadings = document.querySelectorAll('.category-heading');
+    const productItems = document.querySelectorAll('.product-item');
+
+    categoryHeadings.forEach(heading => headingObserver.observe(heading));
+    productItems.forEach(item => productObserver.observe(item));
+});
+
     </script>
 </body>
 
