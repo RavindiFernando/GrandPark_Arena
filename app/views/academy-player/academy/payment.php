@@ -27,7 +27,7 @@ try {
 
     $checkout_session = \Stripe\Checkout\Session::create([
         "mode" => "payment",
-        "success_url" => URLROOT . "/Cart/success?session_id={CHECKOUT_SESSION_ID}",
+        "success_url" => URLROOT . "/Cart/paymentSuccess?session_id={CHECKOUT_SESSION_ID}",
         "cancel_url" => URLROOT . "/Cart",
         "line_items" => [
             [
@@ -54,4 +54,3 @@ try {
 } catch (Exception $e) {
     echo "Error creating checkout session: " . $e->getMessage();
 }
-?>

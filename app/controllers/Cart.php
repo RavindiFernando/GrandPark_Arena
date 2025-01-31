@@ -1,4 +1,5 @@
 <?php
+require_once APPROOT . '/helpers/flash_helper.php';
 
 class Cart extends Controller {
     private $cartModel;
@@ -45,5 +46,39 @@ class Cart extends Controller {
             echo json_encode(['success' => $result]);
         }
     }
+
+    
+    public function paymentSuccess() {
+        $userId = $_SESSION['user_id'];
+        $cartId = $this->cartModel->getActiveCart($userId);
+        $cartItems = $this->cartModel->getCartItems($cartId);
+        $cartTotal = $this->cartModel->getCartTotal($cartId);
+        
+        $orderData = [
+            'userId' => $userId,
+            'total_amount' => $cartTotal,
+            'status' => 'processing'
+        ];
+        
+        if ($this->cartModel->createOrder($orderData)) {
+            $orderId = $this->cartModel->getLastInsertedOrderId();
+            
+            foreach ($cartItems as $item) {
+                $orderItemData = [
+                    'orderId' => $orderId,
+                    'id' => $item->productId,
+                    'quantity' => $item->quantity,
+                    'price' => $item->price
+                ];
+                
+                $this->cartModel->createOrderItem($orderItemData);
+            }
+            
+            $this->cartModel->clearCart($userId);
+            flash('payment_success', 'Order placed successfully!');
+            redirect('orderhistory');
+        }
+    }
+    
     
 }

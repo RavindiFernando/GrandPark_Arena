@@ -1,6 +1,6 @@
 <?php
-    require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Academy-Player']);
+require_once APPROOT . '/helpers/auth_check.php';
+authCheck(['Academy-Player']);
 ?>
 
 <!DOCTYPE html>
@@ -18,55 +18,78 @@
 </head>
 <div class="navbar">
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--     <script>
+    <!--     <script>
         localStorage.setItem('userRole', 'academy-player');
     </script> -->
 </div>
 
 <body>
-<div class="schedule-container">
-    <h2>Academy Schedule</h2>
-    <table class="schedule-table">
-        <thead>
-            <tr>
-                <th>Time</th>
-                <th>Monday</th>
-                <th>Tuesday</th>
-                <th>Wednesday</th>
-                <th>Thursday</th>
-                <th>Friday</th>
-                <th>Saturday</th>
-                <th>Sunday</th>
-            </tr>
-        </thead>
-        <tbody>
-    <?php
-    $timeslots = ["8.00 to 10.00", "10.00 to 12.00", "13.00 to 15.00", "15.00 to 17.00", "17.00 to 19.00"];
-    foreach ($timeslots as $timeslot) {
-        echo "<tr>";
-        echo "<td>$timeslot</td>";
-        
-        for ($day = 1; $day <= 7; $day++) {
-            $ageCategory = '';
-            if (isset($data['schedule'])) {
-                foreach ($data['schedule'] as $schedule) {
-                    if ($schedule->day == $day && $schedule->time_slot == $timeslot) {
-                        $ageCategory = $schedule->age_category;
-                        break;
+    <div class="schedule-container">
+        <h2>Academy Schedule</h2>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                    <th>Saturday</th>
+                    <th>Sunday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+                $timeslots = ["8.00 to 10.00", "10.00 to 12.00", "13.00 to 15.00", "15.00 to 17.00", "17.00 to 19.00"];
+                foreach ($timeslots as $timeslot) {
+                    echo "<tr>";
+                    echo "<td>$timeslot</td>";
+
+                    for ($day = 1; $day <= 7; $day++) {
+                        $ageCategory = '';
+                        if (isset($data['schedule'])) {
+                            foreach ($data['schedule'] as $schedule) {
+                                if ($schedule->day == $day && $schedule->time_slot == $timeslot) {
+                                    // Split the string into separate categories, 8 characters each
+                                    $categories = str_split(str_replace(' ', '', $schedule->age_category), 7);
+                                    $formattedCategories = implode('<br>', $categories);
+                                    $ageCategory .= ($ageCategory ? '<br>' : '') . $formattedCategories;
+                                }
+                            }
+                        }
+                        echo "<td>" . $ageCategory . "</td>";
+                        
                     }
+                    echo "</tr>";
                 }
-            }
-            echo "<td>" . htmlspecialchars($ageCategory) . "</td>";
-        }
-        echo "</tr>";
-    }
-    ?>
-</tbody>
+                ?>
+            </tbody>
 
 
-    </table>
-</div>
-    
+        </table>
+    </div>
+    <!-- Add this script before closing body tag -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableRows = document.querySelectorAll('.schedule-table tbody tr');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Add staggered delay for each row
+                        entry.target.style.animationDelay = `${index * 150}ms`;
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            tableRows.forEach(row => observer.observe(row));
+        });
+    </script>
+
 </body>
 
 </html>
