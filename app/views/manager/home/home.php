@@ -24,7 +24,7 @@
     </script> -->
     <div class="dashboard">
         <header>
-            <h3>Welcome to the Grand Park Arena Manager's Portal!</h3>
+            <h3 class="welcome-text">Welcome to the Grand Park Arena Manager's Portal!</h3>
         </header>
         <div class="dashboard-grid">
             <div class="box box-coaches">
@@ -305,6 +305,8 @@
         // Pie chart for total players distribution
         
     </script>
+
+    
   
 </body>
 
