@@ -1,10 +1,10 @@
 .booking-container {
     display: flex;
     justify-content: space-between;
-    margin-left: 100px;
-    margin-right: 100px;  /* Adjust this value if necessary */
+    margin-left: 170px;
+    margin-right: 170px;  
     margin-top: 10px; 
-    margin-bottom: 50px; /* Optional: Add top margin if needed */
+    margin-bottom: 50px; 
 }
 
 label {
@@ -69,16 +69,19 @@ label {
 .selects-container {
     display: flex;
     margin-top: 35px;
-    margin-left: 100px;
-    margin-right: 100px;
+    margin-left: 250px;
+    margin-right: 250px;
     margin-bottom: 35px;
+    position: relative;
+
 }
 
 .select-group {
     flex: 1;
     margin-right: 20px;
-    margin-left: 230px;
+    margin-left: 100px;  /* Reduced from 230px */
 }
+
 
 .select-group label {
     display: block;
@@ -101,58 +104,12 @@ label {
     outline: none;
 }
 
-.coach-card {
-    background-color: #393939;
-    margin-right: 230px;
-    align-items: center; /* Vertically center items */
-    padding: 20px;
-    border-radius: 10px;
-    width: 400px; /* Increased width to accommodate side-by-side layout */
-    text-align: left; /* Align text to the left */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
-    gap: 20px; /* Add some space between image and details */
-}
-
-.coach-card img {
-    width: 130px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 10px;
-    flex-shrink: 0; /* Prevent image from shrinking */
-}
-
-.coach-card-details {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.coach-card-details h4 {
-    margin: 0;
-    margin-right: 15px;
-    color: #ccc;
-}
-
-.coach-card-details p {
-    margin: 0;
-    color: #ccc;
-    display: flex;
-    align-items: center;
-}
-
-.coach-card-details p strong {
-    margin-right: 5px;
-}
-
 
 /* Booking Details */
 .booking-details-section {
     color: white;
     margin-left: 0px;
-    /* order: 5px solid #737373; */
     padding: 20px;
-    /* border-radius: 4px; */
     width: 550px;
     background-color: transparent;
     max-height: calc(100vh - 200px); /* Set max height based on the calendar's height */
@@ -171,56 +128,136 @@ label {
 .booking-detail {
     display: flex;
     gap: 20px;
-    color: #333;
+    color: #c9c9c9;
     font-size: 15px;
+    margin-top: 25px;
 }
 
 .booking-item span {
     font-weight: 600;
-    gap: 40px;
-    margin-right: 20px;
-
+    gap: 20px;
 }
 
-.coach-details-sidebar {
-    background-color: #f4f4f4;
-    border-radius: 8px;
-    padding: 15px;
-    margin-left: 20px;
-    width: 250px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-.coach-details-card .coach-header {
+/* Enhanced coach card styling */
+.coach-card {
+    background: linear-gradient(145deg, #2c2c2c, #3a3a3a);
+    border-radius: 15px;
+    padding: 28px;
+    width: 400px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #e0e0e0;
+    gap: 28px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(187, 16, 16, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.coach-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+    pointer-events: none;
+}
+
+.coach-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4),
+                0 0 50px rgba(187, 16, 16, 0.15);
+}
+
+.coach-card img {
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.coach-card:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.coach-card-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.coach-card-details h4 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
     padding-bottom: 10px;
-    margin-bottom: 10px;
 }
 
-.coach-details-card .coach-rate {
-    color: #007bff;
-    font-weight: bold;
+.coach-card-details h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: #c80606;
+    border-radius: 2px;
 }
 
-.coach-details-card .coach-body p {
-    margin: 5px 0;
+.coach-card-details p {
+    color: #f1f1f1;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease;
 }
 
-.calendar-day.past-date {
-    color: #aaaaaa;
-    background-color: #f0f0f0;
-    cursor: not-allowed;
+.coach-card-details p:hover {
+    transform: translateX(5px);
 }
 
-.time-slot.past-slot, .time-slot.disabled {
-    background-color: #f0f0f0;
-    color: #9c9c9c;
-    cursor: not-allowed;
-    text-decoration: line-through;
+.coach-card-details p strong {
+    color: #a3a3a3;
+    font-weight: 600;
+    min-width: 90px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
 }
+
+/* Style for when no coach is selected */
+.coach-card h4:only-child {
+    color: #999;
+    text-align: center;
+    width: 100%;
+    font-size: 1.2rem;
+    font-weight: normal;
+    font-style: italic;
+    padding-bottom: 0;
+}
+
+.coach-card h4:only-child::after {
+    display: none;
+}
+
+
+
+
 
 #request-booking-details {
     margin: 10px 0;
@@ -246,7 +283,7 @@ label {
 
 
 .remove-booking {
-    color: #bb1010;
+    color: #9f9f9f;
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
@@ -259,7 +296,7 @@ label {
 
 /* Total Price Section */
 .total-price {
-    margin-top: 20px;
+    margin-top: 40px;
     display: flex;
     justify-content: space-between;
     font-size: 16px;
@@ -269,7 +306,7 @@ label {
 /* Continue Button */
 /* Adjust button styles for better UX */
 #request-button {
-    margin-top: 20px;
+    margin-top: 30px;
     padding: 10px 20px;
     font-size: 16px;
     cursor: pointer;
@@ -376,21 +413,32 @@ label {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
+
+
+/* Responsive adjustments */
 @media (max-width: 768px) {
+    .selects-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .select-group {
+        margin: 0;
+    }
+    
+    .coach-card {
+        width: 100%;
+        max-width: 480px;
+    }
+
     .booking-container {
         flex-direction: column;
-        margin: 20px;
+        align-items: center;
+        gap: 30px;
     }
 
-    .venue-select-container, .coach-select-container {
-        margin: 20px 0;
-    }
-
-    .booking-details-section {
-        width: 100%;
-    }
 }
-
 @keyframes moveDown {
     0% {
         transform: translate(-50%, -500px); /* Move up while keeping it horizontally centered */

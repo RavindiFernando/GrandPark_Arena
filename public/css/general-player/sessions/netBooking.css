@@ -2,10 +2,9 @@
     display: flex;
     justify-content: space-between;
     margin-left: 170px;
-    margin-right: 170px;  /* Adjust this value if necessary */
+    margin-right: 170px;  
     margin-top: 10px; 
     margin-bottom: 50px; 
-    /* Optional: Add top margin if needed */
 }
 /* Assuming the calendar is inside a container with a specific class or ID */
 .calendar-container {
@@ -70,9 +69,7 @@ label {
 .booking-details-section {
     color: white;
     margin-left: 0px;
-    /* order: 5px solid #737373; */
     padding: 20px;
-    /* border-radius: 4px; */
     width: 550px;
     background-color: transparent;
     max-height: calc(100vh - 200px); /* Set max height based on the calendar's height */
@@ -298,4 +295,22 @@ label {
         transform: translate(-50%, -50%); /* Final position */
         opacity: 1; /* Fully visible */
     }
+}
+
+
+.time-slot.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.time-slot.booked-slot {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.time-slot.past-slot {
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+    color: #6c757d;
 }

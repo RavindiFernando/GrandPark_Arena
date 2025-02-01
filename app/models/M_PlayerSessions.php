@@ -34,7 +34,7 @@ class M_PlayerSessions
             $this->db->query('SELECT ps.date, ps.startTime, ps.type, ps.venue, ps.status,ps.totalAmount, ps.amountPaid, c.name
                                         FROM privateSession ps
                                         JOIN coach c ON ps.coachId = c.coachId
-                                        WHERE ps.status != "Pending" AND ps.status != "Completed"      
+                                        WHERE ps.status != "Pending" AND ps.status != "Completed" AND ps.status != "Cancelled" 
                                         AND ps.playerId = :playerId                          
                                         ORDER BY ps.date, ps.startTime;
                                         ');
@@ -67,6 +67,23 @@ class M_PlayerSessions
             }
         }
 
+        public function getCancelledPlayerSessions($playerId)
+        {
+            $this->db->query('SELECT ps.date, ps.startTime, ps.venue,ps.type, ps.totalAmount,ps.amountPaid, c.name
+                                        FROM privateSession ps
+                                        JOIN coach c ON ps.coachId = c.coachId
+                                        WHERE ps.status = "Cancelled"
+                                        AND ps.playerId = :playerId
+                                        ORDER BY ps.date, ps.startTime');
+    
+            $this->db->bind(':playerId', $playerId);
+    
+            if ($this->db->execute()) {
+                return $this->db->resultSet();
+            } else {
+                die("Database query failed: ");
+            }
+        }
         public function deletePendingSession($sessionId)
         {
             $this->db->query('DELETE FROM privateSession WHERE privateSessionId = :sessionId');

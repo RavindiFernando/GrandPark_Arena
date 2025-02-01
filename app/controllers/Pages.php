@@ -139,9 +139,11 @@
             require_once APPROOT . '/views/general-player/sessions/netBookingConfirmation.php';
         }
 
-        public function netpaymentcheckout() {
-            // Load the view
-            require_once APPROOT . '/views/general-player/sessions/netpaymentcheckout.php';
+
+        public function sessionPayment() {
+            require_once APPROOT . '/views/general-player/sessions/payment.php';
+        
+            
         }
 
         public function sessionsMain() {

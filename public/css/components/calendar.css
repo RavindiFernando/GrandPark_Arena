@@ -196,10 +196,15 @@
 }
 
 .time-slot.disabled {
-    color: #ccc;
-    border-color: #ccc;
+    color: #898989;
+    background-color: #2e2e2e;
+    border-color: #4d4c4c;
     cursor: not-allowed;
+    text-decoration: line-through;
 }
+
+
+
 
 .time-slot:active {
     background-color: #bb1010; /* Highlight color for selected day */

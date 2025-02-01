@@ -69,8 +69,8 @@ body {
 .card {
     width: 600px;
     height: 425px;
-    background-color: #777777;
-    color: #000000;
+    background-color: #323232;
+    color: #ffffff;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     overflow: hidden;
@@ -99,7 +99,7 @@ body {
 .card-body {
     display: flex;
     padding: 30px;
-    color: #000000;
+    color: #ffffff;
     flex-grow: 1 /* Ensures the body takes up available space */
 }
 
@@ -139,13 +139,13 @@ body {
 .details-section h3 {
     font-size: 1.2rem;
     margin: 10px 0;
-    color: #000000;
+    color: #dfdede;
 }
 
 .details-section p, .details-section ul {
     margin: 5px 0;
     font-size: 0.9rem;
-    color: #000000;
+    color: #ffffff;
 }
 
 .details-section ul {
@@ -168,7 +168,7 @@ body {
 
 .charges .charging {
     font-weight: bold;
-    color: #101010;
+    color: #ffffff;
 }
 
 /* Footer Link */
@@ -193,49 +193,71 @@ body {
 
 .filter-section {
     display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 20px;
+    margin-top: 30px;
+    margin-left: 10%;
+    margin-right: 10%;
+    justify-content: space-between; /* Space between filter elements */
+    align-items: center; /* Center align items vertically */
+    margin-bottom: 10px; /* Space below the filter section */
+    padding: 20px; /* Add some padding for better spacing */
+    background-color: transparent; /* Dark background for the filter section */
+    border-radius: 5px; /* Rounded corners */
 }
 
-.filter-date input,
-.filter-coach input,
-.filter-type select {
-    padding: 6px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    color: #333;
-    background-color: #fff;
-    width: 150px;
+.filter-coach {
+    flex: 1; /* Allow this section to grow */
+    margin-right: 100px; /* Space between filters */
+    max-width: 300px;
+    margin-left: 30px;
 }
 
-.filter-type select option:disabled {
-    color: gray;
-    font-style: italic;
+.filter-speciality {
+    flex: 1; /* Allow this section to grow */
+    display: flex;
+    gap: 20px; /* Space between checkboxes */
 }
 
-button.clear-all {
+.filter-speciality label {
+    color: #f0f0f0; /* Light text color for better contrast */
+    font-size: 14px; /* Font size for labels */
+}
+
+.clear-all {
     background: none;
     border: none;
-    color: #b1b0b0;
-    font-size: 13px;
-    text-decoration: underline;
+    color: #bdbdbd; /* Highlight color for the clear button */
+    font-size: 14px;
     cursor: pointer;
-    padding: 0;
+    text-decoration: underline; /* Underline for emphasis */
 }
+
+/* Input styles */
+input[type="text"] {
+    padding: 8px;
+    border: 1.5px solid #ffffff;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #fafafa;
+    background-color: transparent;
+    width: 100%; /* Full width for the input */
+}
+
+
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .coaches-container {
-        flex-direction: column;
-        align-items: center;
+    .filter-section {
+        flex-direction: column; /* Stack filters vertically on small screens */
+        align-items: flex-start; /* Align items to the start */
     }
 
-    .card {
-        max-width: 90%;
+    .filter-coach,
+    .filter-speciality {
+        width: 100%; /* Full width for each filter */
+        margin-bottom: 10px; /* Space between stacked filters */
     }
 }
+
 
 @keyframes moveDown {
     0% {
@@ -255,4 +277,62 @@ button.clear-all {
         transform: translate(-50%, -50%); /* Final position */
         opacity: 1; /* Fully visible */
     }
+}
+
+/* Custom Checkbox Styles */
+.custom-checkbox {
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    color: #f0f0f0;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.custom-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Unchecked state - the box */
+.custom-checkbox span {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #fafafa;
+    border-radius: 4px;
+    background-color: transparent;
+    display: block;
+}
+
+/* Checked state - the background */
+.custom-checkbox input[type="checkbox"]:checked + span {
+    background-color: #d2d2d2;
+}
+
+/* Checked state - the checkmark */
+.custom-checkbox input[type="checkbox"]:checked + span:after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid #2b2b2b;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: block;
+}
+
+/* Hover and focus states */
+.custom-checkbox:hover input[type="checkbox"] + span {
+    border-color: #ffffff;
+}
+
+.custom-checkbox input[type="checkbox"]:focus + span {
+    box-shadow: 0 0 3px #ffffff;
 }

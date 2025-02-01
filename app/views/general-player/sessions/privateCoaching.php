@@ -73,13 +73,20 @@
                 </select>
                 </div>
             </div>
-                <div class="coach-card" style="display: flex; align-items: center;"></div>
+            <div class="coach-card">
+                <img src="${coachImage}" alt="${coachName}">
+                <div class="coach-card-details">
+                    <h4>${coachName}</h4>
+                    <p><strong>Specialty:</strong> ${coachSpecialties}</p>
+                    <p><strong>Charge:</strong> Rs. ${coachRate}/hr</p>
+                </div>
+            </div>
             </div>
  
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->
-            <?php include APPROOT . '/views/components/calendar.php'; ?>
+        <?php include APPROOT . '/views/components/calendar.php'; ?>
 
         <!-- Booking Details -->
         <div class="booking-details-section">

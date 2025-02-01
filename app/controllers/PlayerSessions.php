@@ -11,11 +11,13 @@
             $pendingSessions = $this->playerSessionsModel->getPendingPlayerSessions($playerId);
             $upcomingSessions = $this->playerSessionsModel->getUpcomingPlayerSessions($playerId);
             $completedSessions = $this->playerSessionsModel->getCompletedPlayerSessions($playerId);
+            $cancelledSessions = $this->playerSessionsModel->getCancelledPlayerSessions($playerId);
 
             $data = [
                 'pendingSessions' => $pendingSessions,
                 'upcomingSessions' => $upcomingSessions,
-                'completedSessions' => $completedSessions
+                'completedSessions' => $completedSessions,
+                'cancelledSessions' => $cancelledSessions
             ];
  
             // Load the view

@@ -215,3 +215,15 @@ button.clear-all {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
+.refund-toggle {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.refund-toggle.collected {
+    background-color: #28a745;
+    color: white;
+}
+
