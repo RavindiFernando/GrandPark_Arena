@@ -1,5 +1,5 @@
 * {
-    box-sizing: border-box;
+    
     margin: 0;
     padding: 0;
 }
@@ -13,37 +13,40 @@ body {
 }
 
 .lg-container {
-    background-color: #dbdbdb;
-    width: 800px;
-    height: fit-content;
-    border-radius: 8px;
+    width: 100vw;
+    height: 100vh;
     display: flex;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
 }
 
 .lg-container .left-c {
-    padding: 25px 20px;
-    flex: 2.5;
+    flex: 1;
+    padding: 40px 60px;
+    background: linear-gradient(to right bottom, rgba(156, 156, 156, 0.7), rgba(156, 156, 156, 0.3));
+    backdrop-filter: blur(10px);
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    height: 100vh;
+}
+
+.lg-container .right-c {
+    flex: 1;
+    background-image: url(../../images/signup.avif);
+    background-size: cover;
+    background-position: center;
 }
 
 .header {
-    font-size: 28px;
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 10px;
+    font-size: 22px;
+    margin-bottom: 5px;
     color: #fff;
+    margin-left: 220px;
 }
 
 .lg-link {
     justify-content: center;
     display: flex;
-    font-size: 12px;
-    margin-bottom: 20px;
-    gap: 50px;
-    width: 100%;
+    gap: 10px;
+    margin-bottom: 5px;
 }
 
 .lg-i {
@@ -52,7 +55,6 @@ body {
     font-size: larger;
     position: relative;
     cursor: pointer;
-
 }
 
 .lg-i::after {
@@ -65,12 +67,6 @@ body {
     left: 0px;
     border-radius: 5px;
     transition: all 0.6s ease;
-
-}
-
-.lg-i:hover {
-    color: #fff;
-    transition: all 0.6s ease;
 }
 
 .lg-i:hover::after {
@@ -78,405 +74,359 @@ body {
 }
 
 .lg-i.active::after {
-    color: #fff;
-    transition: all 0.6s ease;
     width: 75%;
 }
 
-.lg-i.active{
-    color: #fff;
-}
-
 .content {
-    position: relative;
-    display: flex;
-    overflow: hidden;
-}
-
-.signup-container {
-    position: relative;
-    transition: all 0.8s ease;
-    position: relative;
-    width: 100%;
-}
-
-.signup-container .sg-b{
-  font-family: "Inter";
-  line-height: 1.1;
-}
-
-.login-container {
-    transition: all 0.8s ease;
-    position: absolute;
-    transform: translateX(110%);
-    width: 100%;
-}
-
-.lg-container form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.lg-container form input {
-    border: none;
-    outline: none;
-    font-size: medium;
-    background-color: #F6F5F7;
-    font-family: 'Inter';
-}
-
-.lg-container .input-icon {
-    border-radius: 5px;
-    padding: 15px;
-    background-color: #F6F5F7;
-    font-size: medium;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: rgba(0, 0, 0, 0.532);
-}
-
-.lg-container form button {
-    padding: 5px;
-    border: none;
-    outline: none;
-    background-color: #9B0000;
-    color: white;
-    border-radius: 5px;
-    font-size: medium;
-    cursor: pointer;
-    width: 100%;
-    transition: all 0.6s ease;
-}
-
-.lg-container form button:hover {
-    transform: scale(1.1);
-    cursor: pointer;
-    transition: all 0.6s ease;
-}
-
-
-.lg-container .right-c {
+    height: calc(100vh - 100px);
     display: grid;
-    place-items: center;
-    flex: 3;
-    position: relative;
-    background-image: url(../../images/signup.avif);
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-}
-
-.lg-container .right-c::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(50, 52, 50, 0.5);
-    /* Adjust opacity as needed */
-    z-index: 1;
-}
-
-.right-c .content {
-    display: none;
-    flex-direction: column;
-    position: relative;
-    gap: 25px;
-    text-align: center;
-    z-index: 2;
-    color: white;
-    padding: 20px;
-}
-
-.right-c .content.active{
-    display: flex;
-}
-
-.lg-container .right-c .content .right-btn {
-    padding: 15px;
-    border: none;
-    outline: none;
-    background-color: white;
-    color: #9B0000;
-    border-radius: 5px;
-    font-size: larger;
-    cursor: pointer;
-    align-self: center;
-    width: 200px;
-    transition: all 0.6s ease;
-    display: none;
-}
-
-.lg-container .right-c .content .right-btn:hover {
-    color: white;
-    background-color: #9B0000;
-    transform: scale(1.1);
-    transition: all 0.6s ease;
-}
-
-/* Add space around the overall container */
-.lg-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
     
-    width: 800px;
-    height: fit-content;
-    border-radius: 8px;
-    display: flex;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-    margin: 20px; /* Adds space around the container */
-    padding: 20px; /* Adds padding inside the container for additional spacing */
-}
-
-/* Reduce height and padding of each input field */
-.lg-container .input-icon {
-    border-radius: 5px;
-    padding: 8px 10px; /* Reduced padding */
-    background-color: #F6F5F7;
-    font-size: medium;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: rgba(0, 0, 0, 0.532);
-    height: 35px; /* Reduced height */
-}
-
-.form-invalid {
-    color: #b60202; /* Red color for error messages */
-    font-size: 0.875rem; /* Slightly smaller font size */
-    margin-top: 0px; /* Space between the input field and error message */
-    margin-bottom: 15px; /* Bottom margin to separate from the next form field */
-    display: block; /* Ensure error message is on its own line */
-}
-
-/* Adjust input field height */
-.lg-container form input {
-    border: none;
-    outline: none;
-    font-size: medium;
-    background-color: #F6F5F7;
-    font-family: 'Inter';
-    height: 30px; /* Adjusted height for input fields */
-}
-
-/* Button styling remains the same */
-.lg-container form button {
-    padding: 5px;
-    border: none;
-    outline: none;
-    background-color: #9B0000;
-    color: white;
-    border-radius: 5px;
-    font-size: medium;
-    cursor: pointer;
-    width: 100%;
-    transition: all 0.6s ease;
 }
 
 .content {
+    flex: 1;
+    display: flex;
     position: relative;
-    width: 100%;
-    height: auto;
+    
 }
-
 .signup-container, .login-container {
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
     transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
-    position: absolute;
-    top: 0;
-    left: 0;
 }
-
 .signup-container {
+    position: absolute;
     transform: translateX(100%);
     opacity: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+    margin-top: 80px;
 }
 
 .login-container {
+    margin-top: 50px;
+    position: relative;
     transform: translateX(0);
     opacity: 1;
-}
-
-.content {
-    position: relative;
-    width: 100%;
-    min-height: 400px; /* Increased height to accommodate academy form */
-    overflow: visible;
-}
-
-.signup-container, .login-container {
-    width: 100%;
-    height: auto; /* Allow natural height */
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
     transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
-    padding-bottom: 20px; /* Add some bottom spacing */
 }
 
 .lg-container .left-c {
-    padding: 25px 20px;
-    flex: 2.5;
+    flex: 1;
+    padding: 40px 60px;
+    background: #000;
+    backdrop-filter: blur(10px);
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    overflow-y: auto; /* Enable scrolling if content is too long */
-    max-height: 90vh; /* Limit maximum height to viewport height */
+    height: 100vh;
 }
 
-/* Enhanced container styling */
-.lg-container {
-    background-color: rgba(156, 156, 156, 0.566);
-    width: 900px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    margin: 30px;
-    padding: 25px;
+.content {
+    flex: 1;
+    display: flex;
+    position: relative;
+    
 }
 
-/* Refined input fields */
+.signup-container,
+.login-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-content: center;
+}
+
+
 .lg-container .input-icon {
-    border-radius: 8px;
-    padding: 12px 15px;
-    background-color: #ffffff;
-    border: 1px solid #e0e0e0;
-    transition: all 0.3s ease;
+    height: 28px;
+    padding: 4px 8px;
+    background-color: #F6F5F7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(0, 0, 0, 0.532);
 }
 
-.lg-container .input-icon:hover {
-    border-color: #9B0000;
-    box-shadow: 0 0 0 2px rgba(155, 0, 0, 0.1);
-}
-
-.lg-container .input-icon:focus-within {
-    border-color: #9B0000;
-    box-shadow: 0 0 0 3px rgba(155, 0, 0, 0.15);
-}
-
-/* Enhanced buttons */
-.lg-container form button, 
-.form-register .button {
-    padding: 12px;
-    padding-bottom: 10px;
-    background-color: #9B0000;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(155, 0, 0, 0.2);
-}
-
-/* Improved typography */
-.header {
-    font-size: 32px;
-    letter-spacing: -0.5px;
-    margin-bottom: 20px;
-    background: linear-gradient(45deg, #070707, #292929);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.lg-i {
-    font-size: 16px;
-    font-weight: 500;
-    padding: 5px 10px;
-    transition: all 0.3s ease;
-}
-
-/* Enhanced right section */
-.lg-container .right-c {
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.right-c .content h1 {
-    font-size: 28px;
-    line-height: 1.4;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.right-c .content .right-btn {
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* Login link span styling */
-span {
-    font-size: 14px;
-    font-weight: 500;
-}
-
-span a {
-    color: #9B0000;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-span a:hover {
-    color: #ff1a1a;
-    text-decoration: underline;
-}
-
-/* Form validation error span styling */
-.form-invalid {
-    color: #FF0000;
-    font-size: 14px;
-    font-weight: 500;
-    margin-top: 1px;
-    margin-bottom: 1px;
-    display: block;
-    padding-left: 15px;
-}
-
-/* Success message span styling */
-.success {
-    color: #4CAF50;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-    margin: 10px 0;
-}
-
-/* Error message span styling */
-.error {
-    color: #FF0000;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-    margin: 10px 0;
+.lg-container form input {
+    border: none;
+    outline: none;
+    font-size: medium;
+    background-color: #F6F5F7;
+    font-family: 'Inter';
+    height: 25px;
+    
 }
 
 .form-register .button {
     background-color: #890101;
     color: white;
-    padding: 35px  35px;
-    padding-top: 15px;
-
-
+    padding: 6px;
+    height: 35px;
+    margin: 6px 0;
     border: none;
     border-radius: 10px;
     font-size: 16px;
+    cursor: pointer;
+}
+
+.form-invalid {
+    color: #b60202;
+    font-size: 9px;
+    margin: 0;
+}
+
+
+span a {
+    color: #9B0000;
+    text-decoration: none;
+    font-weight: 600;
+    
+}
+
+.lg-container .left-c {
+    flex: 1;
+    padding: 40px 60px;
+    background: #000;
+    backdrop-filter: blur(10px);
+}
+
+.header {
+    font-size: 28px;
     font-weight: 600;
     letter-spacing: 1px;
-    cursor: pointer;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.lg-link {
+    margin-bottom: 30px;
+}
+
+.lg-i {
+    font-size: 16px;
+    padding: 8px 16px;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(155, 0, 0, 0.2);
+}
+
+.lg-container .input-icon {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.lg-container .input-icon:focus-within {
+    border-bottom-color: #fff;
+}
+
+.lg-container form input, 
+.lg-container form select {
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+}
+
+.lg-container form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-register .button {
+    background: #fff;
+    color: #890101;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
     text-transform: uppercase;
-    margin: 15px 0;
+    letter-spacing: 1px;
 }
 
 .form-register .button:hover {
-    background-color: #5a0000;
+    background: #890101;
+    color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(155, 0, 0, 0.3);
 }
 
-.form-register .button:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 10px rgba(155, 0, 0, 0.2);
+.form-invalid {
+    font-size: 11px;
+    color: #ff9999;
+    margin-top: -10px;
+    margin-bottom: 10px;
 }
+
+/* Icons styling */
+.input-icon i {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Select dropdown styling */
+select.input-i {
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+select.input-i option {
+    background: #333;
+    color: #fff;
+}
+
+
+.content {
+    width: 80%;
+    margin: 0 auto;
+    height: calc(100vh - 150px);
+}
+
+.signup-container,
+.login-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    position: absolute;
+}
+
+.lg-container .input-icon {
+    width: 100%;
+    padding: 12px 20px;
+    margin-bottom: 5px;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.lg-container form input,
+.lg-container form select {
+    width: 90%;
+    font-size: 16px;
+    padding: 8px 0;
+    background: transparent;
+    color: #fff;
+}
+
+.lg-container form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+}
+
+.form-register {
+    margin-top: 20px;
+}
+
+.form-register .button {
+    width: 200px;
+    padding: 12px 0;
+}
+
+.lg-container form select {
+    width: 90%;
+    font-size: 16px;
+    padding: 8px 0;
+    background: transparent;
+    color: #fff;
+    border: none;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.lg-container form select option {
+    background-color: rgba(156, 156, 156, 0.9);
+    color: #fff;
+}
+
+
+.lg-container form input[type="date"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    right: 380px;
+    filter: invert(1);
+}
+
+.lg-container form input[type="date"] {
+    position: relative;
+}
+
+.lg-link {
+    justify-content: center;
+    display: flex;
+    gap: 30px;
+    margin-bottom: 3px; /* Reduced from 15px */
+}
+
+.content {
+    margin-top: 3px; /* Added to fine-tune spacing */
+}
+
+.lg-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+}
+
+.lg-container .right-c {
+    flex: 1;
+    width: 50%;
+    height: 140vh;
+    background-image: url(../../images/signuppageimage.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+
+.signup-container,
+.login-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 6px; /* Reduced from 15px */
+}
+
+.lg-container .input-icon {
+    width: 100%;
+    padding: 8px 17px; /* Reduced from 12px */
+    margin-bottom: 2px; /* Reduced from 5px */
+}
+
+.form-invalid {
+    font-size: 9px;
+    margin: 0;
+    padding: 0;
+}
+
+.form-register {
+    margin-top: 10px; /* Reduced from 20px */
+}
+
+.form-register .button {
+    width: 180px;
+    padding: 10px 0;
+    background: transparent;
+    border: 1.5px solid #fff;
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.form-register .button:hover {
+    background: #fff;
+    color: #890101;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+

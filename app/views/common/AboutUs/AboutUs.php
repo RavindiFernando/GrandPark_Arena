@@ -125,7 +125,7 @@
 
 <!-- Header Section -->
 <div class="header-section">
-    <h1>Welcome to Grand Park Arena</h1>
+    <h1>ABOUT US</h1>
 </div>
 
 <!-- Content Section -->

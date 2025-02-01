@@ -5,26 +5,6 @@ body {
     overflow-x: hidden;
 }
 
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #fff;
-    padding: 15px 20px;
-    color: black;
-    height: 30px;
-    margin-left: 60px;
-}
-
-header h1 {
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.header-buttons {
-    display: flex;
-    align-items: center;
-}
 
 /* Common button styles */
 #view-orders, #view-cart, #search, #category-filter {
@@ -60,6 +40,7 @@ header h1 {
 
 main {
     margin-left: 70px;
+    padding-top: 70px;
 }
 
 /* Product grid and items */
@@ -140,4 +121,186 @@ main {
     color: #fff;
     border-bottom: 2px solid #fff;
     padding-bottom: 10px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to right, #1a1a1a, #333);
+    padding: 20px 40px;
+    color: white;
+    height: 40px;
+    margin-left: 60px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border-bottom: 2px solid #444;
+    position: fixed;
+    top: 80px; 
+    right: 0;
+    left: 1px;
+    z-index: 99; /* Keeps it below navbar but above other content */
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #fff, #e6e6e6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#view-orders, #view-cart, #search, #category-filter {
+    padding: 10px 15px;
+    border: 1px solid #444;
+    border-radius: 25px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+#search {
+    width: 250px;
+    margin-left: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 20px;
+}
+
+#category-filter {
+    background: rgba(255, 255, 255, 0.05);
+    min-width: 150px;
+}
+
+#view-orders:hover, #view-cart:hover, #search:hover, #category-filter:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#search::placeholder {
+    color: #ccc;
+    opacity: 0.8;
+}
+
+
+#category-filter option {
+    background: #1a1a1a;
+    color: white;
+    padding: 10px;
+}
+
+/* Add fade-in animation for products */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.product-item {
+    /* Add to existing product-item styles */
+    animation: fadeIn 0.6s ease-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Add pulse animation for cart/buy buttons */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.add-to-cart:hover, .buy-now:hover {
+    animation: pulse 0.8s infinite;
+    background-color: rgb(31, 187, 25);
+}
+
+/* Smooth category transition */
+.category-section {
+    transition: all 0.5s ease-in-out;
+}
+
+/* Header gradient animation */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    background: linear-gradient(270deg, #1a1a1a, #333, #1a1a1a);
+    background-size: 200% 200%;
+    animation: gradientFlow 10s ease infinite;
+}
+
+/* Product image hover effect */
+.product-item img {
+    transition: transform 0.3s ease;
+}
+
+.product-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Category heading animation */
+@keyframes borderGlow {
+    0% { border-bottom-color: #fff; }
+    50% { border-bottom-color: rgb(156, 41, 18); }
+    100% { border-bottom-color: #fff; }
+}
+
+.category-heading {
+    animation: borderGlow 3s infinite;
+}
+
+
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-item {
+    opacity: 0;
+}
+
+.product-item.animate {
+    animation: slideInFromTop 0.6s ease-out forwards;
+}
+
+@keyframes slideInHeading {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.category-heading {
+    opacity: 0;
+}
+
+.category-heading.animate {
+    animation: slideInHeading 0.8s ease-out forwards;
 }

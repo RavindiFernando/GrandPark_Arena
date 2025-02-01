@@ -368,6 +368,10 @@ margin-left: 0;
     /* Remove margin-left to prevent extra spacing */
 }
 
+/*i add this for hiding the cancel button but hold the space which cancel button has*/
+.cancel-button {
+    min-width: 75px; /* Maintains button width even when invisible */
+}
 
 
 

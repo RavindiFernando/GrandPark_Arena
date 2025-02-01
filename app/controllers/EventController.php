@@ -176,6 +176,7 @@ public function bookEvent()
             $this->view('general-player/events/page2', $data);
         }
     }
+    
 }
 
 

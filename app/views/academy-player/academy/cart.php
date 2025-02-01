@@ -91,7 +91,19 @@
             <button class="cart-btn checkout-btn">Check Out</button>
         </div>
     </div>
-    <script src="/GPA-FrontEnd/public/js/academyplayer/academy/cart.js"></script>    
-    
+    <script src="/GPA-FrontEnd/public/js/academyplayer/academy/cart.js"></script>  
+    <!-- Add this before </body> -->
+<!-- Order Summary Modal -->
+<div id="orderSummaryModal" class="modal">
+    <div class="modal-content">
+        <h2>Order Summary</h2>
+        <div id="itemsList" class="summary-content"></div>
+        <div id="modalTotal"></div>
+        <div class="modal-buttons">
+            <button id="confirmCheckout">Confirm</button>
+            <button id="cancelCheckout">Cancel</button>
+        </div>
+    </div>
+</div>
 </body>
 </html>

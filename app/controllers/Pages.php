@@ -48,12 +48,7 @@
 
     }
 
-    public function orderhistory()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/orderhistory.php';
-
-    }
+    
 
     
     
@@ -104,12 +99,17 @@
 
     
 
-   public function paymentCheckOut()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/components/paymentCheckOut.php';
+   public function paymentCheckOut() {
+    $total = isset($_GET['total']) ? $_GET['total'] : null;
+    $_SESSION['cart_total'] = $total;
+    
+    $data = [
+        'total' => $total
+    ];
 
-    }
+    $this->view('academy-player/academy/payment', $data);
+}
+
 
     
 
