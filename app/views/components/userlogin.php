@@ -12,9 +12,32 @@
     color: #ff4040;
     margin-right: 5px;
 }
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute !important;
+    right: 35px !important;  /* Moved the eye icon more to the left */
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    cursor: pointer !important;
+    z-index: 10;
+}
+
+.fa-lock {
+    right: 10px;  /* Changed from left to right positioning */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
 </style>
 </head>
 <body>
+
+
 
 <div class="navbar">
 <?php include APPROOT . '/views/components/navbar.php'; ?>
@@ -40,6 +63,7 @@
 
                 <div class="input-icon">
                     <input type="password" name="password" placeholder="Enter password">
+                    <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
                     <i class="fas fa-lock"></i>
                 </div>
 
@@ -59,6 +83,24 @@
             </form>
         </div>
     </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const togglePassword = document.querySelector('#togglePassword1');
+    const password = document.querySelector('input[name="password"]');
+    
+    togglePassword.addEventListener('click', function() {
+        // Toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        
+        // Toggle the eye icon
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+});
+
+    </script>
     <script src="/GPA-FrontEnd/public/js/components/userlogin.js"></script>
 </body>
 </html>
