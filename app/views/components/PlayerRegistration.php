@@ -15,14 +15,14 @@
 </head>
 
 <style>
-    .password-container {
+.password-container {
     position: relative;
     width: 100%;
 }
 
 .toggle-password {
     position: absolute !important;
-    right: 10px !important;
+    right: 35px !important;  /* Moved the eye icon more to the left */
     top: 50% !important;
     transform: translateY(-50%) !important;
     cursor: pointer !important;
@@ -30,8 +30,12 @@
 }
 
 .fa-lock {
-    left: 10px;
+    right: 10px;  /* Changed from left to right positioning */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
 }
+
 
 </style>
 
