@@ -8,6 +8,7 @@ const allTimeSlots = [
     "14:00 - 15:00",
     "15:00 - 16:00",
     "16:00 - 17:00",
+    "17:00 - 18:00",
     "18:00 - 19:00",
     "19:00 - 20:00"
 ];
@@ -33,9 +34,32 @@ async function initializePrivateCoaching() {
     document.getElementById('payment-section').style.display = 'none';
     const requestButton = document.getElementById('request-button');
     requestButton.disabled = true;
+    addBookedSlotsIndicators();
 }
 
+function addBookedSlotsIndicators() {
+    // This function will add visual indicators for already booked slots
+    const dayElements = calendarGrid.querySelectorAll('.calendar-day');
+    const venue = venueSelect.value;
 
+    dayElements.forEach(dayElement => {
+        const day = parseInt(dayElement.textContent);
+        if (day) {
+            const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+            const dateString = formatDate(date);
+            
+            // Find all sessions for this date and venue
+            const dateSessions = bookingData.filter(session => 
+                session.venue === venue && session.date === dateString
+            );
+
+            // If all time slots are booked, add a 'fully-booked' class
+            if (dateSessions.length === allTimeSlots.length) {
+                dayElement.classList.add('fully-booked');
+            }
+        }
+    });
+}
 
 function isDateTimePast(date, timeSlot) {
     const now = new Date();
@@ -250,9 +274,8 @@ document.getElementById('confirmYes').addEventListener('click', () => {
     // Send booking details to backend
     const bookingDetails = selectedBookings.map(booking => ({
         // Assuming you can get the coachId
-        playerId: userId, // Use the userId from the session
-/*         coachId: document.getElementById('coach-select').value,
- */     coachId: booking.coachId,
+        playerId: userId,
+        coachId: booking.coachId,
         date: booking.date,
         startTime: booking.timeSlot,
         venue: booking.venue,

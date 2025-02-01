@@ -9,7 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = {
         pending: document.getElementById('pending-section'),
         upcoming: document.getElementById('upcoming-section'),
-        completed: document.getElementById('completed-section')
+        completed: document.getElementById('completed-section'),
+        cancelled: document.getElementById('cancelled-section')
     };
 
     // Function to filter rows
@@ -135,4 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reload the page
         location.reload();
     });
+
+    
+        
+    
 });

@@ -93,11 +93,11 @@
                 A minimum payment of 40% is required to confirm your booking*
             </div>
             
-            <a href="/GPA-FrontEnd/pages/netBookingConfirmation">
+            
                 <div class="button-container">
                     <button id="pay-now-button">Pay Now</button>
                 </div>
-            </a>
+
         </div>
     </div>
 
