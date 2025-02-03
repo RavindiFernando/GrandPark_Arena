@@ -37,18 +37,21 @@
     flex: 1;
     text-align: center;
     padding: 0 10px;
+    width: 100%;
+    display: inline-block;
 }
 .table-row2 span {
     flex: 1;
     text-align: center;
+    width: 100%;
+    display: inline-block;
     padding: 0 10px;
-    /* Remove the padding-right that was causing misalignment */
 }
 
-/* Ensure consistent widths */
-.wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3 {
-    flex: 1;
-    text-align: center;
+/* Make sure all spans have consistent widths */
+.wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3, .k {
+    width: calc(100% / 8); /* Since there are 8 columns */
+    min-width: 0;
 }
 
 
@@ -141,38 +144,36 @@
     box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
 .input-group1 {
+    flex: 1;
     display: flex;
-    
-    height: 8vh;
-
+    justify-content: center;
+    align-items: center;
+    width: calc(100% / 8);
 }
 .booking-table {
     max-width: 1205px;
-    margin: -10px auto;
+    margin: 60px auto; /* Added top margin */
     background-color: rgb(206, 206, 206);
     padding: 20px;
     border-radius: 10px;
     color: black;
-    min-height: 50vh; /* Changed from fixed height to min-height */
-    height: auto; /* Allow height to grow with content */
+    min-height: 50vh;
+    height: auto;
     margin-left: 200px;
-    overflow-y: auto; /* Add scrolling if content exceeds viewport */
+    overflow-y: auto;
     max-height: 80vh
 }
 
 .table-row2 {
     display: flex;
-    flex: 1; 
     justify-content: space-between;
     align-items: center;
     background-color: white;
     margin-bottom: 10px;
-    height:10vh;
-    
+    height: 10vh;
     border-radius: 5px;
     padding: 5px 10px;
-
-    
+}  
 }
 .table-row2 span {
     flex: 1;

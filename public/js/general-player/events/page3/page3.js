@@ -153,7 +153,9 @@ document.addEventListener("DOMContentLoaded", function() {
             const upcomingSection = document.getElementById('upcoming-section');
             const completedSection = document.getElementById('completed-section');
             const completedSection2 = document.getElementById('completed-section2'); // Add this
-        
+            
+
+
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
@@ -239,10 +241,25 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    window.location.reload();
+                    const alert = document.createElement('div');
+                    alert.className = 'alert-success';
+                    alert.textContent = 'Successfully cancelled the event!';
+                    document.body.appendChild(alert);
+                    
+                    // Click the completed button (upcoming section) immediately
+                    document.getElementById('completed-button').click();
+                    
+                    setTimeout(() => {
+                        window.location.reload();
+                        // Store the target section
+                        localStorage.setItem('activeTab', 'upcoming');
+                    }, 3000);
                 }
             });
         }
+        
+        
+        
 
         // Function to send AJAX request to the server to delete booking
         function deleteBookingFromDatabase(eventId) {
@@ -389,7 +406,20 @@ document.addEventListener("DOMContentLoaded", function() {
         
    */     
         
-
+        function showSuccessMessage(message) {
+            const alert = document.querySelector('.alert-success');
+            const messageSpan = document.getElementById('success-message');
+            messageSpan.textContent = message;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                    alert.style.opacity = '1';
+                }, 500);
+            }, 3000);
+        }
 
     // You can add an event listener to close the modal when clicking outside the container
  
