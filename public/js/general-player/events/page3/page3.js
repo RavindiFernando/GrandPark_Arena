@@ -73,6 +73,9 @@ document.addEventListener("DOMContentLoaded", function() {
                 const status = currentSelectedRow.querySelector('.status').textContent.trim();
                 const paymentStatus = currentSelectedRow.querySelector('.payment').textContent.trim();
                 const payment = currentSelectedRow.querySelector('.pay').textContent.trim();
+                const paymentButton = currentSelectedRow.querySelector('.button-primary1');
+                const eventId = paymentButton.id;
+        
     
                 // Store these details in localStorage
                 const sessionDetails = {
@@ -87,7 +90,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 localStorage.setItem('sessionDetails', JSON.stringify(sessionDetails));
     
                 // Redirect to page4.html
-                window.location.href = './page4.php';
+                        // Redirect to payment processing
+                        window.location.href = `/GPA-FrontEnd/EventController/event_payment?eventId=${eventId}`;
+
+   
+                    
 
 
 

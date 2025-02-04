@@ -338,6 +338,10 @@
         require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
     }
 
+    public function payEvent() {
+        // Load the view
+        require_once APPROOT . '/views/general-player/event_payment.php';
+    }
    
     public function academyschedule() {
         $scheduleModel = $this->model('Schedule');

@@ -4,6 +4,7 @@
 //require_once '../config/config.php';
 //require_once '../models/M_Event.php';
 
+
 class EventController extends Controller
 { 
     // add to this line for eventmodel error
@@ -321,8 +322,24 @@ public function bookEvent()
         }
     }
     
+    public function event_payment() {
+        $eventId = isset($_GET['eventId']) ? $_GET['eventId'] : null;
+        
+        if ($eventId) {
+            $data = [
+                'eventId' => $eventId
+            ];
+            $this->view('general-player/events/event_payment', $data);
+        }
+    }
 
-    
+    public function paymentSuccess() {
+        if (isset($_GET['session_id']) && isset($_SESSION['event_id'])) {
+            $this->eventModel->updatePaymentStatus($_SESSION['event_id'], 'paid');
+            $_SESSION['success_message'] = "Payment completed successfully!";
+        }
+        redirect('EventController/Bookinghistory');
+    }
     
 
     

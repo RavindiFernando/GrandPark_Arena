@@ -153,7 +153,21 @@ class M_Event
     }
     
 
+    // add to payment process
+    public function updatePaymentStatus($eventId, $status) {
+        $query = "UPDATE event SET pay_status = :status WHERE eventId = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':status', $status);
+        $this->db->bind(':eventId', $eventId);
+        return $this->db->execute();
+    }
     
+    public function getEventById($eventId) {
+        $query = "SELECT * FROM event WHERE eventId = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        return $this->db->single();
+    }
     
     
     
