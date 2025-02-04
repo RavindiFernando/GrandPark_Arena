@@ -209,12 +209,11 @@
             // Load the view
             require_once APPROOT . '/views/manager/tournaments/scheduleMatch.php';
         }
-
-        public function Table_scheduleMatch() {
-            // Load the view
-            require_once APPROOT . '/views/manager/tournaments/Table_scheduleMatch.php';
-        }
-
+          public function Table_scheduleMatch() {
+              $tournamentModel = $this->model('Tournament');
+              $data['tournaments'] = $tournamentModel->getUpcomingTournaments();
+              $this->view('manager/tournaments/Table_scheduleMatch', $data);
+          }
         public function createTournament() {
             // Load the view
             require_once APPROOT . '/views/manager/tournaments/createTournament.php';
