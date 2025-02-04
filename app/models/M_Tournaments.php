@@ -7,15 +7,22 @@ class M_Tournaments {
     }
 
     public function getUpcomingTournaments() {
-        $this->db->query("SELECT * FROM tournament ORDER BY startDate ASC");
+        $this->db->query("SELECT * FROM tournaments ORDER BY start_date ASC");
         $results = $this->db->resultSet();
-        var_dump($results); // Check what data is being returned
+        
+        // Debugging Output
+        echo "<pre>";
+        print_r($results);
+        echo "</pre>";
+        
         return $results;
     }
+    
     public function createTournament($data) {
         $this->db->query('INSERT INTO tournaments (tournament_name, category, no_of_teams, start_date, end_date, status, created_at) 
                          VALUES (:tournament_name, :category, :no_of_teams, :start_date, :end_date, :status, NOW())');
 
+        // Data Binding
         $this->db->bind(':tournament_name', $data['tournament_name']);
         $this->db->bind(':category', $data['category']);
         $this->db->bind(':no_of_teams', $data['no_of_teams']);
@@ -26,3 +33,4 @@ class M_Tournaments {
         return $this->db->execute();
     }
 }
+?>

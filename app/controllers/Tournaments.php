@@ -21,8 +21,8 @@ class Tournaments extends Controller {
     public function create() {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $data = [
-                'tournament_name' => trim($_POST['Tournament_name']),
-                'category' => trim($_POST['Category']),
+                'tournament_name' => trim($_POST['Tournament_name']),  // Corrected key
+                'category' => trim($_POST['Category']), 
                 'no_of_teams' => trim($_POST['No_of_Teams']),
                 'start_date' => trim($_POST['StartDate']),
                 'end_date' => trim($_POST['EndDate'])
@@ -48,7 +48,5 @@ class Tournaments extends Controller {
         
         $this->view('manager/tournaments/upcomingTournaments', $data);
     }
-    
-    
 }
-
+?>
