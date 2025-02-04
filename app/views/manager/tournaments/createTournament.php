@@ -24,32 +24,32 @@
     <div class="booking-form-container">
         <div class="box">
             <div class="rectangle">
-                <form class="team-registration-form" action="<?php echo URLROOT; ?>/tournaments/create" method="POST">
+                <form class="team-registration-form" action="<?php echo URLROOT; ?>/TournamentController/create" method="POST">
                     <div class="form-group">
-                        <label for="Tournament_name">Tournament Name</label>
-                        <input type="text" id="Tournament_name" name="Tournament_name" placeholder="Tournament Name">
+                        <label for="tournamentName">Tournament Name</label>
+                        <input type="text" id="tournamentName" name="tournamentName" required>
                     </div>
-    
+
                     <div class="form-group">
-                        <label for="Category">Category</label>
-                        <input type="text" id="Category" name="Category" placeholder="Category">
+                        <label for="category">Category</label>
+                        <input type="text" id="category" name="category" required>
                     </div>
-    
+
                     <div class="form-group">
-                        <label for="No_of_Teams">No of Teams</label>
-                        <input type="text" id="No_of_Teams" name="No_of_Teams" placeholder="No of Teams">
+                        <label for="noOfTeams">No of Teams</label>
+                        <input type="number" id="noOfTeams" name="noOfTeams" required>
                     </div>
-    
+
                     <div class="form-group">
-                        <label for="StartDate">Start Date</label>
-                        <input type="date" id="StartDate" name="StartDate" required>
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate" name="startDate" required>
                     </div>
-    
+
                     <div class="form-group">
-                        <label for="EndDate">End Date</label>
-                        <input type="date" id="EndDate" name="EndDate" required>
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate" name="endDate" required>
                     </div>
-    
+
                     <button type="submit" class="form-submitbutton">Create Tournament</button>
                 </form>
             </div>
