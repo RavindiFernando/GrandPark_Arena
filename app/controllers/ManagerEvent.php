@@ -116,15 +116,17 @@ class ManagerEvent extends Controller
     
             if ($eventId) {
                 $isAccepted = $this->eventModel->UpdateEventById($eventId);
-                // Return success response
-                echo json_encode(['success' => true]);
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Event accepted successfully'
+                ]);
                 exit();
             }
         }
-        // If we reach here, something went wrong
         echo json_encode(['success' => false]);
         exit();
     }
+    
     
 
 

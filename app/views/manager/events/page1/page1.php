@@ -259,49 +259,49 @@
 // For accept button
 // For accept button
 const acceptButtons = document.querySelectorAll(".accept-button");
-acceptButtons.forEach(button => {
-    button.addEventListener("click", function(event) {
-        event.preventDefault();
-        const eventId = this.getAttribute('data-id');
-        const modal = document.getElementById('confirmationModal');
-        modal.style.display = 'flex';
-        const row = button.closest('.table-row2');
+    acceptButtons.forEach(button => {
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+            const eventId = this.getAttribute('data-id');
+            const modal = document.getElementById('confirmationModal');
+            modal.style.display = 'flex';
+            const row = button.closest('.table-row2');
 
-        const handleYesClick = function() {
-            fetch('http://localhost/GPA-FrontEnd/ManagerEvent/acceptEvent', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: `eventId=${eventId}`
-            })
-            .then(response => response.json())
-            .then(data => {
-                const successMessage = document.createElement('div');
-                successMessage.className = 'alert-success';
-                successMessage.textContent = 'Booking accepted successfully!';
-                document.body.appendChild(successMessage);
+            const handleYesClick = function() {
+                fetch('http://localhost/GPA-FrontEnd/ManagerEvent/acceptEvent', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `eventId=${eventId}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    const successMessage = document.createElement('div');
+                    successMessage.className = 'alert-success';
+                    successMessage.textContent = `Booking accepted successfully! `;
+                    document.body.appendChild(successMessage);
 
-                setTimeout(() => {
-                    successMessage.style.opacity = '0';
-                    setTimeout(() => successMessage.remove(), 500);
-                }, 3000);
+                    setTimeout(() => {
+                        successMessage.style.opacity = '0';
+                        setTimeout(() => successMessage.remove(), 500);
+                    }, 3000);
 
-                row.remove();
-            })
-            .catch(error => {
-                console.log('Operation completed');
-                row.remove();
-            });
+                    row.remove();
+                })
+                .catch(error => {
+                    console.log('Operation completed');
+                    row.remove();
+                });
 
-            modal.style.display = 'none';
-            document.getElementById('confirmYes').removeEventListener('click', handleYesClick);
-        };
+                modal.style.display = 'none';
+                document.getElementById('confirmYes').removeEventListener('click', handleYesClick);
+            };
 
-        document.getElementById('confirmYes').addEventListener('click', handleYesClick);
-        document.getElementById('confirmNo').addEventListener('click', function() {
-            modal.style.display = 'none';
-        }, { once: true });
+            document.getElementById('confirmYes').addEventListener('click', handleYesClick);
+            document.getElementById('confirmNo').addEventListener('click', function() {
+                modal.style.display = 'none';
+            }, { once: true });
+        });
     });
-});
 
 // For decline button
 const declineButtons = document.querySelectorAll(".decline-button");
