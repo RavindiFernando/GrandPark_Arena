@@ -49,11 +49,14 @@ class M_Event2
     }
     
     public function UpdateEventById($eventId){
-        $query = "UPDATE `event` SET `status` = 'confirmed' WHERE `eventId` = :eventId";
+        $currentDate = date('Y-m-d'); // Get only current date without time
+        $query = "UPDATE `event` SET `status` = 'confirmed', `confirmed_date` = :confirmed_date WHERE `eventId` = :eventId";
         $this->db->query($query);
         $this->db->bind(':eventId', $eventId);
-        $this->db->execute();
+        $this->db->bind(':confirmed_date', $currentDate);
+        return $this->db->execute();
     }
+    
     
 
     public function getConfirmedBookings()
