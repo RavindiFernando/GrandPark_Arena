@@ -120,6 +120,7 @@ class ManagerEvent extends Controller
                     'success' => true,
                     'message' => 'Event accepted successfully'
                 ]);
+                $isAccepted2 = $this->eventModel->UpdateEventById3($eventId);
                 exit();
             }
         }
