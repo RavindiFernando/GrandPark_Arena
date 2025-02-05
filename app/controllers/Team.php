@@ -2,15 +2,17 @@
 
 class Team extends Controller {
     private $teamModel;
+    private $tournamentModel;
 
     public function __construct() {
         // Load the M_Team model
         $this->teamModel = $this->model('M_Team');
+        $this->tournamentModel = $this->model('Tournament');
     }
 
     // Show the team registration form
     public function index() {
-        $tournaments = $this->teamModel->getTournaments(); // Fetch tournaments from the database
+        $tournaments = $this->tournamentModel->getCurrentTournaments(); // Fetch current tournaments from the database
         $data = [
             'tournaments' => $tournaments
         ];
@@ -60,8 +62,6 @@ class Team extends Controller {
         }
     }
     
-    
-
     // Show all pending teams
     public function pendingTeams() {
         $teams = $this->teamModel->getPendingTeams();
@@ -91,4 +91,3 @@ class Team extends Controller {
         redirect('teams/pendingTeams');
     }
 }
-

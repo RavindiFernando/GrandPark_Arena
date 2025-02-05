@@ -161,10 +161,9 @@
                 <label for="Tournament">Tournament</label>
                 <select id="Tournament" name="Tournament" required>
                     <option value="" disabled selected>Select Tournament</option>
-                    <option value="102">junior premire league</option>
-                    <option value="101">GPA sixers</option>
-                    <!-- <option value="104">Summer Champ</option> -->
-                    <option value="103">Dominators League</option>
+                    <?php foreach ($data['tournaments'] as $tournament): ?>
+                        <option value="<?php echo $tournament->tournamentID; ?>"><?php echo $tournament->tournamentName; ?></option>
+                    <?php endforeach; ?>
                 </select>
                 <input type="hidden" id="TournamentName" name="TournamentName">
             </div>
