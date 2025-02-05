@@ -57,6 +57,24 @@ class M_Event2
         return $this->db->execute();
     }
     
+    public function UpdateEventById3($eventId){
+        // First get the date from the specified event
+        $dateQuery = "SELECT `date` FROM `event` WHERE `eventId` = :eventId";
+        $this->db->query($dateQuery);
+        $this->db->bind(':eventId', $eventId);
+        $eventDate = $this->db->single()->date;
+    
+        // Then update all other events with the same date
+        $updateQuery = "UPDATE `event` SET `status` = 'declined' 
+                       WHERE `eventId` != :eventId 
+                       AND `date` = :date";
+        $this->db->query($updateQuery);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':date', $eventDate);
+        
+        return $this->db->execute();
+    }
+    
     
 
     public function getConfirmedBookings()
