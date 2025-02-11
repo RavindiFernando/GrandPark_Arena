@@ -82,6 +82,7 @@ class EventController extends Controller
 public function bookEvent()
 {
     $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
+    
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Sanitize and fetch input data
         $data = [
@@ -104,6 +105,12 @@ public function bookEvent()
             'all_err' => ''
         ];
 
+        $selectedDate = strtotime($data['date']);
+        $today = strtotime('today');
+        $daysDifference = floor(($selectedDate - $today) / (60 * 60 * 24));
+
+
+
         // Validate inputs
         if ( !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
             
@@ -124,8 +131,16 @@ public function bookEvent()
                 return;
             }
 
+  
+
             if ($data['time_from'] >= $data['time_to']) {
                 $data['time_err'] = 'The (time from) cannot be greater than (time to).';
+                $this->view('general-player/events/page2', $data);
+                return;
+            }
+
+            if ($daysDifference <= 2) {
+                $data['date_err'] = 'Bookings must be made at least 3 days in advance.';
                 $this->view('general-player/events/page2', $data);
                 return;
             }
@@ -141,6 +156,7 @@ public function bookEvent()
 
                 $cutoffTime = strtotime('18:00');
                 $price = 0;
+                
 
                 // Calculate cost for hours before and after 18:00
                 while ($startTime < $endTime) {
@@ -172,11 +188,18 @@ public function bookEvent()
                 $this->view('general-player/events/page2', $data);
                 return;
             }
+            if ($daysDifference <= 2) {
+                $data['date_err'] = 'Bookings must be made at least 3 days in advance.';
+                $this->view('general-player/events/page2', $data);
+                return;
+            }
         } else {
             $data['all_err'] = 'Please fill all required fields.';
             $this->view('general-player/events/page2', $data);
         }
     }
+
+
     
 }
 
@@ -260,6 +283,7 @@ public function bookEvent()
             $data = json_decode(file_get_contents("php://input"));
             
             if (isset($data->eventId)) {
+                
                 $result = $this->eventModel->deleteEventById2($data->eventId);
                 
                 if ($result) {

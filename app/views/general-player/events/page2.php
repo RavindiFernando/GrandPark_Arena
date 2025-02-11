@@ -89,6 +89,14 @@
     animation: slideIn 0.5s ease-out;
 }
 
+.restricted-date {
+    background-color: rgba(255, 255, 0, 0.2) !important;
+    pointer-events: none !important;
+    color: #999 !important;
+    cursor: not-allowed !important;
+}
+
+
 @keyframes slideIn {
     from {
         transform: translateX(100%);
@@ -165,7 +173,7 @@
                     <label for="time-from">Time *</label>
                     <div class="time-selects">
                         <select id="time-from"  name="time_from" required>
-                            <option value="from" disabled selected>From</option> 
+                            <option value="" disabled selected>From</option> 
                             <option value="08:00">8.00 </option>
                             <option value="09:00">9.00</option>
                             <option value="10:00">10.00</option>
@@ -181,7 +189,7 @@
                             <option value="20:00">20.00</option>
                         </select>
                         <select id="time-to" name="time_to" required>
-                            <option value="To" disabled selected>To</option> 
+                            <option value="" disabled selected>To</option> 
                             <option value="08:00">8.00 </option>
                             <option value="09:00">9.00</option>
                             <option value="10:00">10.00</option>
@@ -225,13 +233,8 @@
                 <script  src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
                 <button type="submit" name="submit" class="request1">Send Request</button>
             </form>
-            
-            <?php 
-if(isset($_SESSION['booking_success']) && isset($_POST['submit'])) {
-    echo '<script>alert("Booking submitted successfully!");</script>';
-    unset($_SESSION['booking_success']);
-}
-?>
+           
+
 
         </div>
     </div>
