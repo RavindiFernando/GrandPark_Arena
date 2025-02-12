@@ -168,6 +168,11 @@ class ManagerEvent extends Controller
         exit();
     }
     
-
+    public function home() {
+        $upcomingEvents = $this->eventModel->getUpcomingEvents();
+        $data = ['events' => $upcomingEvents];
+        $this->view('manager/home/home', $data);
+    }
+    
     
 }

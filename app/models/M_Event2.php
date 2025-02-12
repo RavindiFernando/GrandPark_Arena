@@ -115,6 +115,18 @@ class M_Event2
         return $this->db->execute();
     }
 
+    public function getUpcomingEvents() {
+        $currentDate = date('Y-m-d');
+        $this->db->query('SELECT * FROM `event` WHERE date >= :currentDate AND status = "confirmed" ORDER BY date ASC LIMIT 2');
+        $this->db->bind(':currentDate', $currentDate);
+        
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: " . $this->db->error());
+        }
+    }
+    
 
     }
 
