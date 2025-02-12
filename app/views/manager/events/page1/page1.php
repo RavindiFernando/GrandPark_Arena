@@ -359,12 +359,92 @@ declineButtons.forEach(button => {
 
 });
 
+
+function filterByDate() {
+    const selectedDate = document.getElementById('category').value;
+    const sections = document.querySelectorAll('.booking-table');
+    
+    sections.forEach(section => {
+        if (section.style.display !== 'none') {
+            // Remove any existing "no bookings" message
+            const existingMessage = section.querySelector('.no-bookings-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+
+            const rows = section.querySelectorAll('.table-row1, .table-row2');
+            let hasVisibleRows = false;
+            
+            rows.forEach(row => {
+                const dateSpan = row.querySelector('[data-date]');
+                if (dateSpan) {
+                    const rowDate = dateSpan.getAttribute('data-date');
+                    if (selectedDate === rowDate) {
+                        row.style.display = 'flex';
+                        hasVisibleRows = true;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Add "no bookings" message if no visible rows
+            if (!hasVisibleRows) {
+                const message = document.createElement('p');
+                message.className = 'no-bookings-message';
+                message.textContent = 'No bookings found for this date.';
+                message.style.color = 'black';
+                message.style.textAlign = 'center';
+                message.style.padding = '20px';
+                section.appendChild(message);
+            }
+        }
+    });
+}   
+
+
+// Add this event listener for the clear all button
+document.querySelector('.clear-all').addEventListener('click', () => {
+    document.getElementById('category').value = '';
+    
+    const sections = document.querySelectorAll('.booking-table');
+    sections.forEach(section => {
+        const existingMessage = section.querySelector('.no-bookings-message');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+
+        const rows = section.querySelectorAll('.table-row1, .table-row2');
+        rows.forEach(row => {
+            if (section.style.display !== 'none') {
+                row.style.display = 'flex';
+            }
+        });
+    });
+});
+
+
+
+
+
+
     </script>
 
 <!--
     <div class="navbar">
         <h1 class="text1">BOOKINGS</h1>
     </div>-->
+    <div class="tab-contents">
+    <div class="header" style="margin-top: 20px; margin-bottom: 30px;">
+        <div class="category-filter" style="display: flex; justify-content: right; align-items: center; gap: 10px;">
+            <label for="category" style="color: white; font-weight: 500;">Select Date:</label>
+            <input type="date" id="category" name="category" onchange="filterByDate()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+            <button class="clear-all" style="padding: 8px 15px; background: #606060; color: white; border: none; border-radius: 5px; cursor: pointer;">Clear All</button>
+        </div>
+    </div>
+
+
+
     <div class="tabs">
         <button class="tab active" id="request-tab" onclick="showContent('request')">Pending Booking</button>
         <button class="tab" id="previous-tab" onclick="showContent('previous')">Confirmed Bookings</button>
@@ -490,7 +570,9 @@ declineButtons.forEach(button => {
                 <span class="k5"><?php echo htmlspecialchars($booking->contact); ?></span>
                 <span class="k4"><?php echo htmlspecialchars($booking->email); ?></span>
                 <span class="k5"><?php echo htmlspecialchars($booking->event_type); ?></span>
-                <span class="k5"><?php echo htmlspecialchars($booking->date); ?></span>
+                <span class="k5" data-date="<?php echo htmlspecialchars($booking->date); ?>">
+    <?php echo htmlspecialchars($booking->date); ?>
+</span>
                 <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
                 <span class="k5"><?php echo htmlspecialchars($booking->payment); ?></span>
 
@@ -560,7 +642,9 @@ declineButtons.forEach(button => {
                     <span><?php echo htmlspecialchars($booking->contact); ?></span>
                     <span><?php echo htmlspecialchars($booking->email); ?></span>
                     <span><?php echo htmlspecialchars($booking->event_type); ?></span>
-                    <span><?php echo htmlspecialchars($booking->date); ?></span>
+                    <span data-date="<?php echo htmlspecialchars($booking->date); ?>">
+    <?php echo htmlspecialchars($booking->date); ?>
+</span>
                    <span><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
                   <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
                 </div>

@@ -352,12 +352,49 @@ declineButtons.forEach(button => {
 
 });
 
+
+function filterByDate() {
+    const selectedDate = document.getElementById('category').value;
+    const allTables = ['table-row2', 'table-row1'];  // Classes for all table rows
+    
+    allTables.forEach(tableClass => {
+        const rows = document.querySelectorAll(`.${tableClass}`);
+        
+        rows.forEach(row => {
+            const dateSpan = row.querySelector('[data-date]');
+            const rowDate = dateSpan.getAttribute('data-date');
+            
+            if (selectedDate === rowDate) {
+                row.style.display = 'flex';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+}
+
+    
+
     </script>
 
 <!--
     <div class="navbar">
         <h1 class="text1">BOOKINGS</h1>
     </div>-->
+
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin: 40px 0;">
+    <div style="margin-left: 200px;">
+        <button class="manual-accept-button" onclick="window.location.href='/GPA-FrontEnd/ManagerEvent/manualPayment'" style="padding: 10px 20px; background-color: green; color: white; border: none; border-radius: 10px; cursor: pointer;">Manual payment</button>
+    </div>
+
+    <div class="category-filter" style="display: flex; justify-content: right; align-items: center; gap: 10px; margin-right: 20px;">
+        <label for="category" style="color: white; font-weight: 500;">Select Date:</label>
+        <input type="date" id="category" name="category" onchange="filterByDate()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+        <button class="clear-all" style="padding: 8px 15px; background: #606060; color: white; border: none; border-radius: 5px; cursor: pointer;">Clear All</button>
+    </div>
+</div>
+
 
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
@@ -414,7 +451,10 @@ declineButtons.forEach(button => {
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
-               <span class="k"><?php echo htmlspecialchars($booking->date); ?></span>
+                <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
+    <?php echo htmlspecialchars($booking->date); ?>
+</span>
+
                 <span class="k"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
 
                 <!--<div class="action-buttons">

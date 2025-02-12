@@ -147,9 +147,27 @@ class ManagerEvent extends Controller
 
 
 
-
+    public function manualPayment() {
+        $Bookings = $this->eventModel->getManualPaymentBookings();
+        $data = ['bookings' => $Bookings];
+        $this->view('manager/events/page3/page3', $data);
+    }
     
-
+    public function manualpaid() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $eventId = $_POST['eventId'] ?? null;
+    
+            if ($eventId) {
+                $isDeclined = $this->eventModel->UpdateEventById4($eventId);
+                echo json_encode(['success' => true]);
+                exit();
+            }
+        }
+        echo json_encode(['success' => false]);
+        exit();
+    }
+    
 
     
 }

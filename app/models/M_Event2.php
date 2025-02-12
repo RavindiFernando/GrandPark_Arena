@@ -90,7 +90,30 @@ class M_Event2
         }
     }
     
-
+    public function getManualPaymentBookings() {
+        $this->db->query('SELECT * FROM `event` WHERE status = "confirmed"');
+        
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: " . $this->db->error());
+        }
+    }
+    
+    
+    public function UpdateEventById4($eventId) {
+        $currentDate = date('Y-m-d');
+        $query = "UPDATE `event` 
+                  SET `pay_status` = 'paid',
+                      `paid_date` = :paid_date 
+                  WHERE `eventId` = :eventId";
+    
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':paid_date', $currentDate);
+        
+        return $this->db->execute();
+    }
 
 
     }
