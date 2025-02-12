@@ -246,8 +246,10 @@
 
         public function managerdashboard()
         {
-            // Load the academystore.php file as a view
-            require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
+            //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
+            $events = $this->pagesModel->getUpcomingEvents();
+            $data = ['events' => $events];
+            $this->view('manager/home/home', $data);
     
         }    
     public function admindashboard()
