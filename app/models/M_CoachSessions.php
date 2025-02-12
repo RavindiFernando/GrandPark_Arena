@@ -33,7 +33,7 @@ class M_CoachSessions
         $this->db->query('SELECT ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName
                                     FROM privateSession ps
                                     JOIN player p ON ps.playerId = p.playerId
-                                    WHERE (ps.status = "Paid" OR ps.status = "Unpaid")
+                                    WHERE ps.status NOT IN ("Pending", "Completed", "Cancelled")
                                     AND ps.coachId = :coachId
                                     ORDER BY ps.date, ps.startTime;
                                     ');
@@ -54,6 +54,25 @@ class M_CoachSessions
                                     FROM privateSession ps
                                     JOIN player p ON ps.playerId = p.playerId
                                     WHERE ps.status = "Completed"
+                                    AND ps.coachId = :coachId
+                                    ORDER BY ps.date, ps.startTime');
+
+        $this->db->bind(':coachId', $coachId);
+
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: ");
+        }
+    }
+
+    public function getCancelledCoachSessions($coachId)
+    {
+        $this->db->query('SELECT ps.date, ps.startTime, ps.venue, p.firstName, p.lastName, sc.reason, sc.cancelledBy
+                                    FROM privateSession ps
+                                    JOIN player p ON ps.playerId = p.playerId
+                                    LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId
+                                    WHERE ps.status = "Cancelled"
                                     AND ps.coachId = :coachId
                                     ORDER BY ps.date, ps.startTime');
 

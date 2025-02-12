@@ -27,6 +27,7 @@
             <button class="tab-button active" id="upcoming-button">Upcoming</button>
             <button class="tab-button" id="completed-button">Completed</button>
             <button class="tab-button" id="pending-button">Pending</button>
+            <button class="tab-button" id="cancelled-button">Cancelled</button>
         </div>
         <div class="filter-section">
         <div class="filter-date">
@@ -154,6 +155,41 @@
             <?php endif; ?>
         </div>
         
+        <!-- Cancelled Tab -->
+        <div class="booking-table" id="cancelled-section" style="display:none;">
+            <div class="table-row">
+                <div class="table-cell head">Date</div>
+                <div class="table-cell head">Time</div>
+                <div class="table-cell head">Venue</div>
+                <div class="table-cell head">Player</div>
+                <div class="table-cell head">Cancelled By</div>
+                <div class="table-cell head">Reason for Cancellation</div>
+            </div>
+            <?php if (!empty($data['cancelledSessions'])): ?>
+                <?php foreach ($data['cancelledSessions'] as $session): ?>
+                    <div class="table-row">
+                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
+                        <div class="table-cell time">
+                            <?php
+                                $startTime = new DateTime($session->startTime);
+                                $endTime = clone $startTime;
+                                $endTime->modify('+1 hour');
+                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                            ?>
+                        </div>                        
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
+                        <div class="table-cell cancelledBy"><?= htmlspecialchars($session->cancelledBy) ?></div>
+                        <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="table-row">
+                    <div class="table-cell" colspan="5">No cancelled sessions found</div>
+                </div>
+            <?php endif; ?>
+        </div>
+
         <!-- Popup Modal for Accept -->
         <div id="confirmation" class="popup">
             <div id="content">
@@ -189,38 +225,57 @@
             const upcomingSection = document.getElementById('upcoming-section');
             const completedSection = document.getElementById('completed-section');
             const pendingSection = document.getElementById('pending-section');
+            const cancelledSection = document.getElementById('cancelled-section');
             const upcomingButton = document.getElementById('upcoming-button');
             const completedButton = document.getElementById('completed-button');
             const pendingButton = document.getElementById('pending-button');
+            const cancelledButton = document.getElementById('cancelled-button');
 
             // Event listeners for the tabs
             pendingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'none';
                 completedSection.style.display = 'none';
                 pendingSection.style.display = 'block';
+                cancelledSection.style.display = 'none';
                 pendingButton.classList.add('active');
                 upcomingButton.classList.remove('active');
                 completedButton.classList.remove('active');
+                cancelledButton.classList.remove('active');
             });
 
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
                 pendingSection.style.display = 'none';
+                cancelledSection.style.display = 'none';
                 upcomingButton.classList.add('active');
                 completedButton.classList.remove('active');
                 pendingButton.classList.remove('active');
+                cancelledButton.classList.remove('active');
             });
 
             completedButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'none';
                 completedSection.style.display = 'block';
                 pendingSection.style.display = 'none';
+                cancelledSection.style.display = 'none';
                 completedButton.classList.add('active');
                 upcomingButton.classList.remove('active');
                 pendingButton.classList.remove('active');
+                cancelledButton.classList.remove('active');
             });
+
+            cancelledButton.addEventListener('click', () => {
+                upcomingSection.style.display = 'none';
+                completedSection.style.display = 'none';
+                pendingSection.style.display = 'none';
+                cancelledSection.style.display = 'block';
+                cancelledButton.classList.add('active');
+                upcomingButton.classList.remove('active');
+                completedButton.classList.remove('active');
+                pendingButton.classList.remove('active');
         });
+    });
     </script>
 
     

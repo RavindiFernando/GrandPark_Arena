@@ -120,6 +120,12 @@
 
     }
 
+    public function manageCoaches()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/sessions/manageCoaches.php';
+
+    }
     public function managerorderhistory()
     {
         // Load the academystore.php file as a view

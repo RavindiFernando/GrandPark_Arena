@@ -53,7 +53,28 @@ body {
     margin-top: 60px;
 }
 
+.add-coach-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color:rgb(152, 12, 2);
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    margin-top: -10px ;
 
+}
+
+.add-coach-btn:hover {
+    background-color:rgb(179, 6, 6);
+}
+
+.add-coach-btn i {
+    margin-right: 8px;
+}
 
 .coaches-container {
     display: flex;
@@ -95,6 +116,8 @@ body {
     line-height: 0; /* Ensures proper line height */
 }
 
+
+
 /* Card Body */
 .card-body {
     display: flex;
@@ -109,6 +132,7 @@ body {
     gap: 120px;
     margin-bottom: 10px;
     align-self: flex-end; /* Keeps the button container fixed at the end */
+    z-index: 2000;
 }
 
 /* Image Section */

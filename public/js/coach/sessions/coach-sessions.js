@@ -11,7 +11,8 @@ document.addEventListener("DOMContentLoaded", function() {
         const tableSections = [
             document.getElementById('upcoming-section'),
             document.getElementById('completed-section'),
-            document.getElementById('pending-section')
+            document.getElementById('pending-section'),
+            document.getElementById('cancelled-section')
         ];
 
         tableSections.forEach(section => {
@@ -54,7 +55,8 @@ document.addEventListener("DOMContentLoaded", function() {
             const tableSections = [
                 document.getElementById('upcoming-section'),
                 document.getElementById('completed-section'),
-                document.getElementById('pending-section')
+                document.getElementById('pending-section'),
+                document.getElementById('cancelled-section')
             ];
 
             tableSections.forEach(section => {

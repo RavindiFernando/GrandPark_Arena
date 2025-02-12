@@ -6,17 +6,28 @@
         }
 
         public function index(){
-            // Fetch all inventory items
-            $coaches = $this->coachesModel->getCoaches();
-            // Pass data to the view
-            $data = ['coaches' => $coaches];
-
-            // Load the view
-            $this->view('general-player/sessions/coachesList', $data);
+            try {
+                $coaches = $this->coachesModel->getCoaches();
+                $data = ['coaches' => $coaches];
+        
+                $userRole = $this->getUserRole();
+        
+                if ($userRole === 'Manager') {
+                    $this->view('manager/sessions/manageCoaches', $data);
+                } else {
+                    $this->view('general-player/sessions/coachesList', $data);
+                }
+            } catch (Exception $e) {
+                // Handle error appropriately
+                $data = ['error' => 'Unable to fetch coaches'];
+                $this->view('errors/error', $data);
+            }
         }
-        public function create(){
-            $data = [];
-            $this->view('general-player/sessions/coachesList', $data);
+        
+        private function getUserRole() {
+            // Implement your user role checking logic here
+            // This could involve checking session data, JWT tokens, etc.
+            return isset($_SESSION['user_role']) ? $_SESSION['user_role'] : null;
         }
 
         public function show() {

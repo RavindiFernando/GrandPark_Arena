@@ -11,11 +11,13 @@
             $pendingSessions = $this->coachSessionsModel->getPendingCoachSessions($coachId);
             $upcomingSessions = $this->coachSessionsModel->getUpcomingCoachSessions($coachId);
             $completedSessions = $this->coachSessionsModel->getCompletedCoachSessions($coachId);
+            $cancelledSessions = $this->coachSessionsModel->getCancelledCoachSessions($coachId);
 
             $data = [
                 'pendingSessions' => $pendingSessions,
                 'upcomingSessions' => $upcomingSessions,
-                'completedSessions' => $completedSessions
+                'completedSessions' => $completedSessions,
+                'cancelledSessions' => $cancelledSessions
             ];
 
             // Load the view
