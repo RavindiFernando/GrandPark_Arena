@@ -73,20 +73,22 @@
             <!-- Upcoming Events Box -->
             <!-- Upcoming Events Box -->
             <div class="box box-events">
-                <h4>Upcoming Events</h4>
-                <div class="event-list">
-                    <div class="event">
-                        <p><strong>Event 1</strong></p>
-                        <p>Date: December 2024</p>
-                        <p>Days Left: <span class="days-left" data-date="2024-12-15"></span></p>
-                    </div>
-                    <div class="event">
-                        <p><strong>Event 2</strong></p>
-                        <p>Date: January 2025</p>
-                        <p>Days Left: <span class="days-left" data-date="2025-01-20"></span></p>
-                    </div>
+    <h4>Upcoming Events</h4>
+    <div class="event-list">
+        <?php if (!empty($data['events'])): ?>
+            <?php foreach ($data['events'] as $event): ?>
+                <div class="event">
+                    <p><strong><?php echo htmlspecialchars($event->event_type); ?></strong></p>
+                    <p>Date: <?php echo htmlspecialchars($event->date); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo htmlspecialchars($event->date); ?>"></span></p>
                 </div>
-            </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No upcoming events found</p>
+        <?php endif; ?>
+    </div>
+</div>
+
             <script>
                 // Function to calculate days left
                 function calculateDaysLeft(dateString) {
