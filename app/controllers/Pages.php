@@ -262,8 +262,10 @@
     public function generalplayerdashboard()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/general-player/home/home.php';
-
+       // require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/general-player/home/home.php';
+       $events = $this->pagesModel-> getEvents();
+       $data = ['events2' => $events];
+       $this->view('general-player/home/home', $data);
     }
 
     public function academyplayerdashboard()
