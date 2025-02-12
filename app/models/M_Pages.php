@@ -22,6 +22,19 @@
       }
   }
   
+  public function getEvents() {
+    $currentDate = date('Y-m-d');
+    $this->db->query('SELECT COUNT(*) as total_events FROM `event` WHERE date >= :currentDate AND status = "confirmed" AND pay_status="paid"');
+    $this->db->bind(':currentDate', $currentDate);
+    $totalEvents = $this->db->single()->total_events;
+    
+    $this->db->query('SELECT COUNT(*) as upcoming_events FROM `event` WHERE date >= :currentDate AND status = "confirmed"');
+    $this->db->bind(':currentDate', $currentDate);
+    $upcomingEvents = $this->db->single()->upcoming_events;
+    
+    return ['total' => $totalEvents, 'upcoming' => $upcomingEvents];
+}
+
   
   
   }

@@ -144,10 +144,17 @@
             </div>
             <!-- Events Box -->
             <div class="box box-events">
-                <h4>Events</h4>
-                <p>Events Booked: 3</p>
-                <p>Upcoming Events: 2</p>
-            </div>
+    <h4>Events</h4>
+    <?php if (isset($data['events2'])): ?>
+        <p>Events Booked: <?php echo $data['events2']['total']; ?></p>
+        <p>Upcoming Events: <?php echo $data['events2']['upcoming']; ?></p>
+    <?php else: ?>
+        <p>Events Booked: 0</p>
+        <p>Upcoming Events: 0</p>
+    <?php endif; ?>
+</div>
+
+
 
             <!-- Tournaments Box -->
             <div class="box box-tournaments">
