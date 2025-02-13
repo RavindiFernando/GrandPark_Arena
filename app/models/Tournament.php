@@ -20,12 +20,12 @@ class Tournament {
     }
 
     public function getUpcomingTournaments() {
-        $this->db->query('SELECT * FROM tournament WHERE startDate >= CURDATE() ORDER BY startDate ASC');
+        $this->db->query('SELECT * FROM tournament  ORDER BY startDate ASC');
         return $this->db->resultSet();
     }
 
     public function getCurrentTournaments() {
-        $this->db->query('SELECT * FROM tournament WHERE startDate >= CURDATE() AND endDate >= CURDATE() ORDER BY startDate ASC');
+        $this->db->query('SELECT * FROM tournament WHERE  endDate >= CURDATE() ORDER BY startDate ASC');
         return $this->db->resultSet();
     }
 }
