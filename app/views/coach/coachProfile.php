@@ -86,6 +86,19 @@
             cursor: pointer;
             transition: 0.3s;
         }
+
+        .profile-buttons button#updateBtn {
+    display: none;
+    background-color: #555;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
     </style>
 </head>
 
@@ -141,6 +154,7 @@
                 input.removeAttribute('readonly');
                 input.style.backgroundColor = '#222';
             });
+            updateBtn.style.display = 'block'; 
             updateBtn.disabled = false;
 
             profileImage.style.cursor = 'pointer';
