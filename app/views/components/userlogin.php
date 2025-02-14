@@ -33,6 +33,8 @@
     top: 50%;
     transform: translateY(-50%);
 }
+
+
 </style>
 </head>
 <body>
@@ -53,9 +55,9 @@
         </div>
         <div class="right-section">
             <form method="POST" action="">
-                <h2>Hello Again!</h2>
-                <p>Welcome back, you've been missed!</p>
-                
+            <h2>Welcome to Grand Park Arena</h2>
+<p>Please enter your credentials to access your account</p>
+
                 <div class="input-icon">
                     <input type="email" name="email" value="<?php echo isset($data['email']) ? $data['email'] : ''; ?>" placeholder="Enter email">
                     <i class="fas fa-envelope"></i>

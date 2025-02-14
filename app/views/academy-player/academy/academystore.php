@@ -23,7 +23,7 @@ authCheck(['Academy-Player'])
 
     <header>
         <div class="logo">
-            <h1>Welcome to GPA Academy Store !!</h1>
+            <h1>GPA STORES</h1>
         </div>
 
         <div class="header-buttons">
