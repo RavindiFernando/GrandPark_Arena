@@ -25,7 +25,6 @@ body {
 
 .navbar__logo img {
   max-width: 130px;
-  margin-left: 20px;
 }
 
 .navbar__links {
@@ -66,14 +65,14 @@ body {
 
 /* Style the icons */
 .navbar__links a i {
-  margin-right: 8px; /* Adds space between the icon and the text */
+  margin-right: 5px; /* Adds space between the icon and the text */
 }
 
 .navbar__actions {
   display: flex;
   align-items: center;
-  gap: 30px;
-  margin-right: 50px;
+  gap: 15px;
+  margin-right: 30px;
 }
 
 .navbar__actions i {
@@ -277,4 +276,133 @@ body {
   background-color: #353535;
   box-shadow: inset 3px 0 0 #d32f2f;
   transition: all 0.3s ease;
+}
+
+/* Update existing side-navbar styles */
+.side-navbar a {
+  padding: 20px 15px; /* Increased vertical padding */
+  margin: 5px 0; /* Added margin between items */
+  transition: all 0.3s ease;
+}
+
+.side-navbar a i {
+  margin-right: 10px; /* Increased space between icon and text */
+  min-width: 25px; /* Slightly wider icon area */
+  font-size: 18px; /* Slightly larger icons */
+}
+
+/* Add new hover effects for more elegance */
+.side-navbar > ul > li > a:hover {
+  background: linear-gradient(to right, #2a2a2a, #353535);
+  transform: translateX(5px);
+}
+
+/* Style submenu items */
+.side-navbar ul ul li a {
+  padding: 15px 15px 15px 45px; /* Adjusted padding for submenu items */
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Smooth transition for submenu */
+.side-navbar ul ul {
+  transition: all 0.3s ease-in-out;
+  margin: 5px 0;
+}
+
+
+/* Enhanced main navbar styling */
+#navbar {
+  background: linear-gradient(to right, #000000, #1a1a1a);
+  padding: 12px 25px;
+  height: 65px;
+  border-bottom: 3px solid #d32f2f;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Improved logo styling */
+.navbar__logo img {
+  max-width: 140px;
+  transition: transform 0.3s ease;
+}
+
+.navbar__logo img:hover {
+  transform: scale(1.05);
+}
+
+/* Enhanced navbar actions styling */
+.navbar__actions {
+  gap: 35px;
+  margin-right: 60px;
+}
+
+.navbar__actions i {
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.navbar__actions i:hover {
+  color: #d32f2f;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Animated notification icon */
+.navbar__actions .fa-bell {
+  animation: bell-shake 6s infinite;
+}
+
+@keyframes bell-shake {
+  0%, 92%, 96%, 100% { transform: rotate(0deg); }
+  94% { transform: rotate(15deg); }
+  98% { transform: rotate(-15deg); }
+}
+
+/* Enhanced navbar links */
+.navbar__links a {
+  padding: 8px 35px;
+  margin: 0 5px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.navbar__links a:hover {
+  background-color: rgba(211, 47, 47, 0.1);
+  transform: translateY(-2px);
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__logo img {
+  max-width: 130px;
+}
+
+#navbar {
+  padding: 12px 0; /* Removed left padding */
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__logo img {
+  max-width: 130px;
+  margin-left: 0; /* Removed left margin */
+}
+
+.brand-name {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(45deg, #ffffff, #d32f2f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
