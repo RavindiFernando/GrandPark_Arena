@@ -33,7 +33,7 @@ class M_Team {
 
     // Approve a team
     public function approveTeam($teamId) {
-        $this->db->query('UPDATE teams SET status = "Approved" WHERE teamId = :teamId');
+        $this->db->query('UPDATE teams SET status = "confirmed" WHERE teamId = :teamId');
         $this->db->bind(':teamId', $teamId);
         return $this->db->execute(); // Execute the update
     }
@@ -86,6 +86,20 @@ class M_Team {
             $this->db->bind(':teamId', $teamId);
     
             return $this->db->execute();
+        }
+
+        public function getAcceptedTeams() {
+            $this->db->query('
+                SELECT 
+                    t.teamId,
+                    t.teamName,
+                    t.managerName,
+                    tour.tournamentName
+                FROM team t
+                INNER JOIN tournament tour ON t.tournamentId = tour.tournamentID
+                WHERE t.status = "Approved" OR t.status = "confirmed"
+            ');
+            return $this->db->resultSet();
         }
 
     

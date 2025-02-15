@@ -90,4 +90,12 @@ class Team extends Controller {
         }
         redirect('teams/pendingTeams');
     }
+
+    public function acceptedTeams() {
+        $teams = $this->teamModel->getAcceptedTeams();
+        $data = [
+            'acceptedTeams' => $teams
+        ];
+        $this->view('manager/tournaments/addTeams', $data); // Note: Check case sensitivity in path
+    }
 }
