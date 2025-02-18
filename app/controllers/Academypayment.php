@@ -1,48 +1,36 @@
 <?php
 class Academypayment extends Controller {
-    private $paymentModel;
+    private $academyPaymentModel;
 
     public function __construct() {
-        $this->paymentModel = $this->model('M_AcademyPayment');
+        $this->academyPaymentModel = $this->model('M_AcademyPayment');
     }
 
     public function index() {
-        $currentMonth = date('F'); // Gets current month name
-        
-        // Set the current month as selected in the dropdown
-        echo "<script>
-            document.addEventListener('DOMContentLoaded', function() {
-                document.getElementById('month-select').value = '$currentMonth';
-            });
-        </script>";
-        
-        $paidPayments = $this->paymentModel->getPaymentsByMonth($currentMonth);
-        $pendingPayments = $this->paymentModel->getPendingPayments($currentMonth);
-    
+        $currentMonth = date('F');
+        $paidPayments = $this->academyPaymentModel->getPaidPayments($currentMonth);
+        $pendingPayments = $this->academyPaymentModel->getPendingPayments($currentMonth);
+
         $data = [
             'paidPayments' => $paidPayments,
-            'pendingPayments' => $pendingPayments,
-            'currentMonth' => $currentMonth
+            'pendingPayments' => $pendingPayments
         ];
-    
+
         $this->view('manager/academy/payment', $data);
     }
-    
-    
+
     public function filterPayments() {
-        header('Content-Type: application/json');
+        $month = $_POST['month'] ?? date('F');
         
-        if(isset($_POST['month'])) {
-            $month = $_POST['month'];
-            $paidPayments = $this->paymentModel->getPaymentsByMonth($month);
-            $pendingPayments = $this->paymentModel->getPendingPayments($month);
-            
-            echo json_encode([
-                'paid' => $paidPayments,
-                'pending' => $pendingPayments
-            ]);
-        }
-        exit();
+        $paidPayments = $this->academyPaymentModel->getPaidPayments($month);
+        $pendingPayments = $this->academyPaymentModel->getPendingPayments($month);
+
+        $data = [
+            'paidPayments' => $paidPayments,
+            'pendingPayments' => $pendingPayments
+        ];
+
+        header('Content-Type: application/json');
+        echo json_encode($data);
     }
-    
 }

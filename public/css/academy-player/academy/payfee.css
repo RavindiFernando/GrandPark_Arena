@@ -6,114 +6,104 @@
 
 body {
     background-color: #000;
-    justify-content: center;
-    align-items: center;
     height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .navbar {
-    border-bottom: 3px solid #fff;
+    border-bottom: 3px solid #000;
 }
 
 .payment-container {
-    display: flex;
     background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 4px;
-    width: 80%;
-    max-width: 900px;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 30px;
-    margin-left: 360px;
-}
-
-.payment-form {
-    display: flex;
-    flex-direction: column;
-    width: 60%;
-    gap: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    width: 450px;
+    margin: 50px auto;
+    padding: 40px;
 }
 
 .payment-form h2 {
-    text-align: left;
-    margin-bottom: 10px;
-    color: #333;
-    margin-left: 20px;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
 }
 
 .form-group {
-    display: flex;
-    flex-direction: column;
-    margin-left: 25px;
+    margin-bottom: 25px;
 }
 
 .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #4a4a4a;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e1e1e1;
+    border-radius: 8px;
     font-size: 14px;
-    margin-bottom: 5px;
+    transition: border-color 0.3s ease;
 }
 
-.form-group input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 14px;
-    width: 80%;
-    
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #000;
 }
 
-.payment-options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-left: 20px;
-}
-
-.payment-options img {
-    width: 70px;
-    vertical-align: middle;
-}
-
-.terms {
-    font-size: 12px;
-    margin-left: 20px;
-}
-
-.terms a {
-    color: #007bff;
-    text-decoration: none;
-}
-
-.terms a:hover {
-    text-decoration: underline;
+.form-group select {
+    cursor: pointer;
+    background-color: white;
 }
 
 .pay-btn {
     background-color: #000;
     color: white;
-    padding: 10px;
+    width: 100%;
+    padding: 14px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
     margin-top: 10px;
-    width: 80%;
-    margin-left: 20px;
 }
 
 .pay-btn:hover {
-    background-color: #333;
+    background-color: #1a1a1a;
+    transform: translateY(-2px);
 }
 
-.payment-image{
-    background-color: #000;
-    width: 450px;
-    height: 800px;
+/* ... previous CSS ... */
+
+#card-element {
+    padding: 12px;
+    border: 2px solid #e1e1e1;
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
-.payment-image img {
-    height: 800px;
-    width: 450px;
+#card-errors {
+    color: #dc3545;
+    font-size: 14px;
+    margin-bottom: 15px;
 }
 
+.form-group input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.form-group input[type="number"]::-webkit-outer-spin-button,
+.form-group input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

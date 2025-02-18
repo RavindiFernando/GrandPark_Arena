@@ -1,4 +1,4 @@
-<?php
+<?php 
 class M_AcademyPayment {
     private $db;
 
@@ -6,29 +6,25 @@ class M_AcademyPayment {
         $this->db = new Database;
     }
 
-    public function getPaymentsByMonth($month) {
-        $this->db->query("SELECT p.firstName, p.lastName, 
-                          a.player_id, a.payment_date, a.amount, 
-                          a.payment_method, a.transaction_id, a.payment_status
-                          FROM academy_fee_payments a 
-                          JOIN player p ON a.player_id = p.playerId 
-                          WHERE a.payment_month = :month 
-                          AND a.payment_status = 'Completed'
-                          ORDER BY a.payment_date DESC");
-        $this->db->bind(':month', $month);
-        return $this->db->resultSet();
+    private function generatePaymentId() {
+        return 'PAY' . date('Ymd') . rand(1000, 9999);
     }
+
+    public function addPayment($paymentData) {
+        $paymentId = $this->generatePaymentId();
+        
+        $this->db->query('INSERT INTO academy_payments (paymentId, playerId, payment_month, amount, payment_date, payment_method, transaction_id, payment_status) 
+                         VALUES (:payment_id, :player_id, :payment_month, :amount, :payment_date, :payment_method, :transaction_id, :payment_status)');
     
-    public function getPendingPayments($month) {
-        $this->db->query("SELECT p.firstName, p.lastName, 
-                          a.player_id, a.payment_date, a.amount,
-                          a.payment_method, a.transaction_id, a.payment_status
-                          FROM academy_fee_payments a 
-                          JOIN player p ON a.player_id = p.playerId 
-                          WHERE a.payment_month = :month 
-                          AND a.payment_status = 'Pending'
-                          ORDER BY a.payment_date DESC");
-        $this->db->bind(':month', $month);
-        return $this->db->resultSet();
+        $this->db->bind(':payment_id', $paymentId);
+        $this->db->bind(':player_id', $paymentData['player_id']);
+        $this->db->bind(':payment_month', $paymentData['payment_month']);
+        $this->db->bind(':amount', $paymentData['amount']);
+        $this->db->bind(':payment_date', $paymentData['payment_date']);
+        $this->db->bind(':payment_method', $paymentData['payment_method']);
+        $this->db->bind(':transaction_id', $paymentData['transaction_id']);
+        $this->db->bind(':payment_status', 'Completed');
+    
+        return $this->db->execute();
     }
-}    
+}
