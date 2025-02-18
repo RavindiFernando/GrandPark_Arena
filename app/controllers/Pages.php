@@ -20,6 +20,8 @@
             $this->view('v_about', $data);
         }
 
+        
+
         public function netBooking() {
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/netBooking.php';
@@ -272,6 +274,13 @@
     {
         // Load the academystore.php file as a view
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/home.php';
+
+    }
+
+    public function processFeePayment()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/processFeePayment.php';
 
     }
 

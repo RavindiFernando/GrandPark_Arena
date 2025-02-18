@@ -1,35 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Player-Coach Chat</title>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 20px;
-            background: #1a1f2c;
+            padding: 0;
+            background: #0a0a0a;
             color: #f4f4f4;
-            height: 100vh;
+            min-height: 100vh;
+        }
+
+        .chat-wrapper {
+            padding: 20px;
+            margin-top: 10px;
         }
 
         .chat-container {
             display: flex;
             width: 95%;
-            height: 90vh;
+            height: 80vh;
             margin: 0 auto;
-            background: #242a38;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-left: 50px;
+            
+        }
+
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            z-index: -1;
         }
 
         .sidebar {
             width: 35%;
-            background: #2c3344;
-            border-right: 1px solid #3a4156;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(8px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .chat-list {
@@ -40,26 +63,28 @@
             padding: 15px 20px;
             margin: 5px 0;
             border-radius: 12px;
-            background: #343b4f;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
         }
 
         .chat-list-item:hover {
-            background: #3f4760;
+            background: rgba(255, 255, 255, 0.08);
             transform: translateX(5px);
         }
 
         .chat-list-item.active {
-            background: #4a5472;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .user-avatar {
             width: 45px;
             height: 45px;
-            background: #566083;
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             margin-right: 15px;
             display: flex;
@@ -67,30 +92,26 @@
             justify-content: center;
             font-weight: bold;
             font-size: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
         }
 
         .chat-main {
             width: 65%;
             display: flex;
             flex-direction: column;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
         }
 
         .chat-header {
             padding: 20px;
-            background: #2c3344;
-            border-bottom: 1px solid #3a4156;
-        }
-
-        .chat-header h3 {
-            margin: 0;
-            font-size: 1.2rem;
-            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .chat-box {
             flex: 1;
             padding: 20px;
-            background: #242a38;
             overflow-y: auto;
         }
 
@@ -102,20 +123,23 @@
         }
 
         .sent-message {
-            background: #4CAF50;
-            margin-left: auto;
-            border-bottom-right-radius: 5px;
-        }
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(76, 175, 80, 0.05));
+    backdrop-filter: blur(8px);
+    margin-left: auto;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
 
-        .received-message {
-            background: #3a4156;
-            margin-right: auto;
-            border-bottom-left-radius: 5px;
-        }
+.received-message {
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.15), rgba(33, 150, 243, 0.05));
+    backdrop-filter: blur(8px);
+    margin-right: auto;
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
 
         .chat-form {
             padding: 20px;
-            background: #2c3344;
+            background: rgba(255, 255, 255, 0.03);
             display: flex;
             gap: 15px;
         }
@@ -125,18 +149,20 @@
             padding: 15px;
             border: none;
             border-radius: 25px;
-            background: #343b4f;
+            background: rgba(255, 255, 255, 0.05);
             color: #fff;
             font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .chat-input:focus {
             outline: none;
-            background: #3f4760;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
         .send-btn {
-            background: #4CAF50;
+            background: rgba(255, 255, 255, 0.1);
             color: white;
             border: none;
             padding: 12px 25px;
@@ -147,58 +173,23 @@
         }
 
         .send-btn:hover {
-            background: #45a049;
+            background: rgba(255, 255, 255, 0.15);
             transform: scale(1.05);
-        }
-
-        .message-time {
-            font-size: 0.75rem;
-            opacity: 0.8;
-            margin-top: 5px;
-        }
-
-        .message-status {
-            font-size: 0.75rem;
-            color: #d4d4d4;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #242a38;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #3a4156;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #4a5472;
         }
 
         .search-container {
             padding: 15px;
-            background: #2c3344;
-            border-bottom: 1px solid #3a4156;
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .search-input {
-            width: 100%;
+            width: 95%;
             padding: 12px;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 20px;
-            background: #343b4f;
+            background: rgba(255, 255, 255, 0.05);
             color: #fff;
             font-size: 14px;
-        }
-
-        .search-input:focus {
-            outline: none;
-            background: #3f4760;
         }
 
         .user-info {
@@ -209,66 +200,86 @@
 
         .user-type {
             font-size: 12px;
-            color: #8a94a7;
+            color: rgba(255, 255, 255, 0.6);
             margin-top: 2px;
-        }
-
-
-        .chat-list-item.unread {
-            background: #3a4156;
         }
 
         .unread-dot {
             width: 8px;
             height: 8px;
-            background: #4CAF50;
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             margin-left: auto;
         }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .message-status {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
     </style>
-
 </head>
-
 <body>
-    <div class="chat-container">
-        <div class="sidebar">
-            <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search...">
-            </div>
-
-            <div class="chat-list">
-                <?php foreach ($data['users'] as $user): ?>
-                    <div class="chat-list-item" data-id="<?php echo $user->userId; ?>">
-                        <div class="user-avatar">
-                            <?php echo substr($_SESSION['user_role'] === 'Coach' ? $user->firstName : $user->name, 0, 1); ?>
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
+    
+    <div class="chat-wrapper">
+        <div class="chat-container">
+            <div class="sidebar">
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+                </div>
+                <div class="chat-list">
+                    <?php foreach ($data['users'] as $user): ?>
+                        <div class="chat-list-item" data-id="<?php echo $user->userId; ?>">
+                            <div class="user-avatar">
+                                <?php echo substr($_SESSION['user_role'] === 'Coach' ? $user->firstName : $user->name, 0, 1); ?>
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name">
+                                    <?php echo isset($user->firstName) ? $user->firstName . ' ' . $user->lastName : $user->name; ?>
+                                </span>
+                                <?php if ($_SESSION['user_role'] === 'Coach'): ?>
+                                    <span class="user-type"><?php echo $user->playerType; ?></span>
+                                <?php endif; ?>
+                            </div>
                         </div>
-                        <div class="user-info">
-                            <span class="user-name">
-                                <?php echo isset($user->firstName) ? $user->firstName . ' ' . $user->lastName : $user->name; ?>
-                            </span>
-                            <?php if ($_SESSION['user_role'] === 'Coach'): ?>
-                                <span class="user-type"><?php echo $user->playerType; ?></span>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                </div>
             </div>
 
-
-
-
-
-        </div>
-
-        <div class="chat-main">
-            <div class="chat-header">
-                <h3 id="selected-user-name">Select a chat to start messaging</h3>
+            <div class="chat-main">
+                <div class="chat-header">
+                    <h3 id="selected-user-name">Select a chat to start messaging</h3>
+                </div>
+                <div class="chat-box" id="chatBox"></div>
+                <form class="chat-form" id="messageForm">
+                    <input type="text" class="chat-input" placeholder="Type your message..." required disabled>
+                    <button type="submit" class="send-btn">Send</button>
+                </form>
             </div>
-            <div class="chat-box" id="chatBox"></div>
-            <form class="chat-form" id="messageForm">
-                <input type="text" class="chat-input" placeholder="Type your message..." required disabled>
-                <button type="submit" class="send-btn">Send</button>
-            </form>
         </div>
     </div>
 
@@ -292,7 +303,6 @@
                     loadMessages();
                 });
             });
-
 
             function createMessageElement(message, isOwnMessage) {
                 const messageDiv = document.createElement('div');
@@ -318,95 +328,12 @@
 
                 return messageDiv;
             }
-            const searchInput = document.getElementById('searchInput');
-            searchInput.addEventListener('input', function() {
-                const searchTerm = this.value;
-                const userRole = '<?php echo $_SESSION['user_role']; ?>';
-                const endpoint = userRole === 'Coach' ? '/chat/searchPlayers' : '/chat/searchCoaches';
-
-                fetch(`<?php echo URLROOT; ?>${endpoint}?term=${searchTerm}`)
-                    .then(response => response.json())
-                    .then(users => {
-                        const chatList = document.querySelector('.chat-list');
-                        chatList.innerHTML = '';
-                        users.forEach(user => {
-                            const userElement = createUserElement(user);
-                            // Add click event listener to new elements
-                            userElement.addEventListener('click', function() {
-                                document.querySelectorAll('.chat-list-item').forEach(i => {
-                                    i.classList.remove('active');
-                                });
-                                this.classList.add('active');
-                                currentReceiverId = this.getAttribute('data-id');
-                                selectedUserName.textContent = this.querySelector('.user-name').textContent;
-                                messageInput.disabled = false;
-                                loadMessages();
-                            });
-                            chatList.appendChild(userElement);
-                        });
-                    });
-            });
-
-            function createUserElement(user) {
-    console.log('User data:', user); // Debug line to check data
-    
-    const div = document.createElement('div');
-    div.className = 'chat-list-item';
-    if(user.unread_count > 0) {
-        div.classList.add('unread');
-    }
-    div.setAttribute('data-id', user.playerId || user.coachId);
-    
-    const avatar = document.createElement('div');
-    avatar.className = 'user-avatar';
-    avatar.textContent = (user.firstName ? user.firstName[0] : user.name[0]);
-    
-    const userInfo = document.createElement('div');
-    userInfo.className = 'user-info';
-    
-    const nameSpan = document.createElement('span');
-    nameSpan.className = 'user-name';
-    nameSpan.textContent = user.firstName ? `${user.firstName} ${user.lastName}` : user.name;
-    
-    const typeSpan = document.createElement('span');
-    typeSpan.className = 'user-type';
-    typeSpan.textContent = user.playerType || '';
-    
-    userInfo.appendChild(nameSpan);
-    userInfo.appendChild(typeSpan);
-    div.appendChild(avatar);
-    div.appendChild(userInfo);
-    
-    // Make the dot more visible with updated CSS
-    if(user.unread_count > 0) {
-        const unreadDot = document.createElement('div');
-        unreadDot.className = 'unread-dot';
-        unreadDot.style.cssText = `
-            width: 10px;
-            height: 10px;
-            background: #4CAF50;
-            border-radius: 50%;
-            margin-left: auto;
-            margin-right: 10px;
-            display: block;
-        `;
-        div.appendChild(unreadDot);
-    }
-    
-    return div;
-}
-
-
 
             function loadMessages() {
                 if (!currentReceiverId) return;
-
-                console.log('Loading messages for receiver:', currentReceiverId);
-
                 fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
                     .then(response => response.json())
                     .then(messages => {
-                        console.log('Received messages:', messages);
                         chatBox.innerHTML = '';
                         messages.forEach(message => {
                             const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
@@ -414,8 +341,7 @@
                             chatBox.appendChild(messageElement);
                         });
                         chatBox.scrollTop = chatBox.scrollHeight;
-                    })
-                    .catch(error => console.error('Error loading messages:', error));
+                    });
             }
 
             messageForm.addEventListener('submit', function(e) {
@@ -427,16 +353,16 @@
                 formData.append('message', messageInput.value);
 
                 fetch('<?php echo URLROOT; ?>/chat/sendMessage', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.status === 'success') {
-                            messageInput.value = '';
-                            loadMessages();
-                        }
-                    });
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        messageInput.value = '';
+                        loadMessages();
+                    }
+                });
             });
 
             setInterval(() => {
@@ -447,5 +373,4 @@
         });
     </script>
 </body>
-
 </html>
