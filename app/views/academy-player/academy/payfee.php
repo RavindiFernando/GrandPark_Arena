@@ -3,6 +3,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/academy-player/academy/payfee.css">
     <script src="https://js.stripe.com/v3/"></script>
 </head>
+
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
 
@@ -21,66 +23,129 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
                 <input type="text" id="player-id" value="<?php echo $_SESSION['user_id']; ?>" readonly>
             </div>
             <div class="form-group">
+                <label for="payment-year">Select Year</label>
+                <select id="payment-year" name="year" required>
+                    <?php
+                    $currentYear = date('Y');
+                    $previousYear = $currentYear - 1;
+                    ?>
+                    <option value="<?php echo $currentYear; ?>"><?php echo $currentYear; ?></option>
+                    <option value="<?php echo $previousYear; ?>"><?php echo $previousYear; ?></option>
+                </select>
+            </div>
+
+            <div class="form-group">
                 <label for="payment-month">Select Month</label>
                 <select id="payment-month" name="month" required>
                     <option value="">Choose month</option>
                     <?php
-                    $months = ['January', 'February', 'March', 'April', 'May', 'June', 
-                              'July', 'August', 'September', 'October', 'November', 'December'];
-                    foreach($months as $month):
-                    ?>
-                    <option value="<?php echo strtolower($month); ?>"><?php echo $month; ?></option>
+                    $months = [
+                        'January',
+                        'February',
+                        'March',
+                        'April',
+                        'May',
+                        'June',
+                        'July',
+                        'August',
+                        'September',
+                        'October',
+                        'November',
+                        'December'
+                    ];
+                    $currentMonth = date('n');
+
+                    foreach ($months as $key => $month):
+                        $monthNum = $key + 1;
+                        $disabled = ($payment_year == $currentYear && $monthNum > $currentMonth) ? 'disabled' : '';
+                        ?>
+                        <option value="<?php echo strtolower($month); ?>" <?php echo $disabled; ?>><?php echo $month; ?>
+                        </option>
                     <?php endforeach; ?>
                 </select>
             </div>
+
+
             <div class="form-group">
-                <label for="amount">Amount (Rs.)</label>
-                <input type="number" id="amount" name="amount" required>
-            </div>
+    <label for="amount">Amount (Rs.)</label>
+    <input type="number" 
+           id="amount" 
+           name="amount" 
+           min="1000" 
+           value="1000"
+           required 
+           oninvalid="this.setCustomValidity('Minimum payment amount is Rs. 1000')"
+           oninput="this.setCustomValidity('')">
+    <small class="form-text">Minimum payment amount: Rs. 1000</small>
+</div>
+
             <button type="submit" class="pay-btn">Proceed to Payment</button>
         </form>
     </div>
 
     <script>
-        
-    const URLROOT = '<?php echo URLROOT; ?>';
+
+        const URLROOT = '<?php echo URLROOT; ?>';
 
         const stripe = Stripe('pk_test_51Qk0xIK6OliV3Y3adYgSucbO8sc7at5ROFs8ByAqH4vOYVRZQrkvHlF5QFYpir1AXxxqx3Kf89EYxCRUjp9bYTck00vc4EMoNC');
 
-document.getElementById('paymentForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const paymentData = {
-        payment_month: document.getElementById('payment-month').value,
-        amount: parseFloat(document.getElementById('amount').value)
-    };
+        document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('amount').value);
+    if (amount < 1000) {
+        alert('Minimum payment amount is Rs. 1000');
+        return;
+    }
 
-    try {
-        const response = await fetch(`${URLROOT}/academyfee/createCheckoutSession`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(paymentData)
+            const paymentData = {
+                payment_month: document.getElementById('payment-month').value,
+                amount: parseFloat(document.getElementById('amount').value)
+            };
+
+            try {
+                const response = await fetch(`${URLROOT}/academyfee/createCheckoutSession`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(paymentData)
+                });
+
+                const session = await response.json();
+
+                if (session.id) {
+                    const result = await stripe.redirectToCheckout({
+                        sessionId: session.id
+                    });
+
+                    if (result.error) {
+                        alert(result.error.message);
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Payment processing failed');
+            }
         });
 
-        const session = await response.json();
-        
-        if (session.id) {
-            const result = await stripe.redirectToCheckout({
-                sessionId: session.id
-            });
+        document.getElementById('payment-year').addEventListener('change', function () {
+            const selectedYear = this.value;
+            const currentYear = new Date().getFullYear();
+            const currentMonth = new Date().getMonth() + 1;
+            const monthSelect = document.getElementById('payment-month');
+            const monthOptions = monthSelect.options;
 
-            if (result.error) {
-                alert(result.error.message);
+            for (let i = 0; i < monthOptions.length; i++) {
+                if (selectedYear == currentYear) {
+                    monthOptions[i].disabled = (i > currentMonth);
+                } else {
+                    monthOptions[i].disabled = false;
+                }
             }
-        }
-    } catch (error) {
-        console.error('Error:', error);
-        alert('Payment processing failed');
-    }
-});
+        });
+
 
     </script>
 </body>
+
 </html>

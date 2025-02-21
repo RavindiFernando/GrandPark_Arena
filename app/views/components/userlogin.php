@@ -13,6 +13,7 @@
     margin-right: 5px;
 }
 
+
 .password-container {
     position: relative;
     width: 100%;
@@ -20,16 +21,16 @@
 
 .toggle-password {
     position: absolute !important;
-    right: 35px !important;  /* Moved the eye icon more to the left */
-    top: 50% !important;
+    right: 40px !important;
+    top: 54% !important;
     transform: translateY(-50%) !important;
     cursor: pointer !important;
     z-index: 10;
 }
 
 .fa-lock {
-    right: 10px;  /* Changed from left to right positioning */
     position: absolute;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
 }
