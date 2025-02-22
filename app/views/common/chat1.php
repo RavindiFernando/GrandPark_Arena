@@ -371,6 +371,25 @@
                 }
             }, 3000);
         });
+
+        const searchInput = document.getElementById('searchInput');
+
+searchInput.addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const chatItems = document.querySelectorAll('.chat-list-item');
+    
+    chatItems.forEach(item => {
+        const userName = item.querySelector('.user-name').textContent.toLowerCase();
+        const userType = item.querySelector('.user-type')?.textContent.toLowerCase() || '';
+        
+        if (userName.includes(searchTerm) || userType.includes(searchTerm)) {
+            item.style.display = 'flex';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+
     </script>
 </body>
 </html>

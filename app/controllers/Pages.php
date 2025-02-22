@@ -122,12 +122,33 @@
 
     }
 
-    public function managerorderhistory()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/orderhistory.php';
-
+    public function managerorderhistory() {
+        $managerOrderModel = $this->model('ManagerOrderModel');
+        $orders = $managerOrderModel->getAllOrders();
+        
+        $data = [
+            'orders' => $orders
+        ];
+    
+        $this->view('manager/academy/orderhistory', $data);
     }
+    
+        public function updateOrderStatus() {
+            header('Content-Type: application/json');
+            
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $orderId = $_POST['orderId'];
+                $newStatus = $_POST['status'];
+                
+                $managerOrderModel = $this->model('ManagerOrderModel');
+                $success = $managerOrderModel->updateOrderStatus($orderId, $newStatus);
+                
+                echo json_encode(['success' => $success]);
+                exit;
+            }
+        }
+        
+    
 
     public function manageracschedule()
     {
