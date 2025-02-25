@@ -216,6 +216,49 @@ class ManagerEvent extends Controller
         $this->view('manager/manageNotifications', $data);
     }
     
+    //delete the notification
+    public function deleteNotification() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $notificationId = $_POST['id'] ?? null;
+            if ($notificationId) {
+                $success = $this->eventModel->deleteNotification($notificationId);
+                echo json_encode(['success' => $success]);
+                exit();
+            }
+        }
+        echo json_encode(['success' => false]);
+        exit();
+    }
+    
+    public function updateNotification() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $notificationId = $_POST['id'] ?? null;
+            
+            // Handle image upload
+            $imagePath = $_POST['image'] ?? null;
+            if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = APPROOT . '/../public/images/notifications/';
+                $fileName = uniqid() . '_' . basename($_FILES['image']['name']);
+                $targetPath = $uploadDir . $fileName;
+                
+                if (move_uploaded_file($_FILES['image']['tmp_name'], $targetPath)) {
+                    $imagePath = 'public/images/notifications/' . $fileName;
+                }
+            }
+    
+            $data = [
+                'role' => $_POST['role'],
+                'description' => $_POST['description'],
+                'image' => $imagePath
+            ];
+            
+            $success = $this->eventModel->updateNotification($notificationId, $data);
+            echo json_encode(['success' => $success]);
+            exit();
+        }
+    }
     
     
     
