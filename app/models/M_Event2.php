@@ -127,6 +127,29 @@ class M_Event2
         }
     }
     
+    public function addNotification($data)
+    {
+        $query = "INSERT INTO manage_Notification (role, description, image) VALUES (:role, :description, :image)";
+        $this->db->query($query);
+        $this->db->bind(':role', $data['role']);
+        $this->db->bind(':description', $data['description']);
+        $this->db->bind(':image', $data['image']);
+
+        return $this->db->execute();
+    }
+
+    public function getAllNotifications() {
+        $this->db->query('SELECT * FROM manage_Notification ORDER BY id DESC');
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        }
+        return [];
+    }
+
+    
+    
+    
+    
 
     }
 

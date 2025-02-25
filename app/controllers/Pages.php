@@ -315,14 +315,31 @@
     public function notifications()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/common/notify.php';
+        //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/common/notify.php';
+        $userRole = $_SESSION['user_role'] ?? '';
+    
+        if ($userRole === 'Manager') {
+            // Manager sees all notifications
+            $notifications = $this->pagesModel->getAllNotifications();
+            $data = ['notifications' => $notifications];
+            $this->view('common/notify', $data);
+        } else {
+            // Other users see only their role-specific notifications
+            $notifications = $this->pagesModel->getUserNotifications($userRole);
+            $data = ['notifications' => $notifications];
+            $this->view('common/notify', $data);
+        }
 
     }
 
     public function managenotifications()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/manageNotifications.php';
+        $notifications = $this->pagesModel->getAllNotifications();
+        
+        $data = ['notifications' => $notifications];
+        $this->view('manager/manageNotifications', $data);
+        //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/manageNotifications.php';
 
     }
 

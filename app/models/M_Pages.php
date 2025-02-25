@@ -35,7 +35,19 @@
     return ['total' => $totalEvents, 'upcoming' => $upcomingEvents];
 }
 
+public function getAllNotifications() {
+  $this->db->query('SELECT * FROM manage_Notification ORDER BY id DESC');
+  if ($this->db->execute()) {
+      return $this->db->resultSet();
+  }
+  return [];
+}
   
+public function getUserNotifications($userRole) {
+  $this->db->query('SELECT * FROM manage_Notification WHERE role = :role OR role = "all" ORDER BY id DESC');
+  $this->db->bind(':role', $userRole);
+  return $this->db->resultSet();
+}
   
   }
 ?>
