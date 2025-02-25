@@ -24,19 +24,13 @@
         <div class="header-text">
             <h2>COACHES</h2>
             <div class="button-container" style="text-align: center; margin-top: 20px;">
-    <a href="/GPA-FrontEnd/privateCoaching" class="add-coach-btn">
-        <i class="fas fa-plus"></i> Add a New Coach
-    </a>
-</div>
+                <a href="/GPA-FrontEnd/users/addCoach" class="add-coach-btn">
+                    <i class="fas fa-plus"></i> Add a New Coach
+                </a>
+            </div>
         </div>
     </header>
-    <!-- Replace this section -->
 
-
-<!-- Add this CSS to your coachesList.css file -->
-<style>
-
-</style>
     <div class="filter-section">
         
         <label for="coach-search" style="font-size: 17px; color:rgba(204, 204, 204, 0.7);">Coach:</label>

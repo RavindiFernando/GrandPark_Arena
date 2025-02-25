@@ -218,9 +218,9 @@
                                 } */
                             ?>
                         </div>
-                        <div class="table-cell">
+                        <!-- <div class="table-cell">
                             <button class="refund-toggle" data-status="Not Collected">Not Collected</button>
-                        </div>
+                        </div> -->
                        
                     </div>
                 <?php endforeach; ?>

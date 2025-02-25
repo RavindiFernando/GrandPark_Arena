@@ -17,133 +17,176 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--     <script>
-        localStorage.setItem('userRole', 'manager'); 
-    </script> -->
+
 
     <div class="booking-container">
         <div class="tab-header">
             <button class="tab-button active" id="upcoming-button">Upcoming</button>
             <button class="tab-button" id="completed-button">Completed</button>
-            <button class="tab-button" id="pending-button">Pending</button>
+            <button class="tab-button" id="cancelled-button">Cancelled</button>
+        </div>
+            <div class="filter-section">
+            <div class="filter-date">
+                <input type="date" id="start-date" name="start-date" placeholder="Select Date">
+            </div>
+            <div class="filter-player">
+                <input type="text" id="player-search" name="player-search" placeholder="Search by Player Name">
+            </div>
+            <button class="clear-all" id="clear-filters">Clear All</button>
         </div>
 
-        <!-- Upcoming Sessions -->
+        <!-- Upcoming Tab -->
         <div class="booking-table" id="upcoming-section">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
-                <div class="table-cell head">Payment</div>
-                <div class="table-cell head">Status</div>
+                <div class="table-cell head">Coach</div>
+                <div class="table-cell head">Type</div>
+                <div class="table-cell head">Payment Status</div>
+                <div class="table-cell head"></div>
             </div>
-            <div class="table-row">
-                <div class="table-cell">2024-12-01</div>
-                <div class="table-cell">10:00 - 11:00</div>
-                <div class="table-cell">Indoor Net 1</div>
-                <div class="table-cell">John Doe</div>
-                <div class="table-cell">
-                    <button class="accept-button">paid</button>&nbsp &nbsp 
-                    <button class="decline-button">Not paid</button>
+            <?php if (!empty($data['upcomingSessions'])): ?>
+                <?php foreach ($data['upcomingSessions'] as $session): ?>
+                    <div class="table-row">
+                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
+                        <div class="table-cell time">
+                            <?php
+                                $startTime = new DateTime($session->startTime);
+                                $endTime = clone $startTime;
+                                $endTime->modify('+1 hour');
+                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                            ?>
+                        </div>                        
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        
+                        <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
+                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
+                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>
+                        <div class="table-cell payment"><?= htmlspecialchars($session->status) ?></div>
+                        <div class="table-cell">
+                            <div class="button-container">
+                                <div class="button-data" data-text="Cancel" data-variant="secondary" type="button"></div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="table-row">
+                    <div class="table-cell" colspan="5">No upcoming sessions found</div>
                 </div>
-                <div class="table-cell">
-                    <button class="accept-button">Complete</button>&nbsp &nbsp 
-                    <button class="decline-button">Not Complete</button>
-                </div>
-            </div>
-            <div class="table-row">
-                <div class="table-cell">2024-12-02</div>
-                <div class="table-cell">14:00 - 15:00</div>
-                <div class="table-cell">Outdoor Area</div>
-                <div class="table-cell">Jane Smith</div>
-                <div class="table-cell">
-                    <button class="accept-button">paid</button>&nbsp &nbsp 
-                    <button class="decline-button">Not paid</button>
-                </div>
-                <div class="table-cell">
-                    <button class="accept-button">Complete</button>&nbsp &nbsp 
-                    <button class="decline-button">Not Complete</button>
-                </div>
-            </div>
+            <?php endif; ?>
         </div>
 
-        <!-- Completed Sessions -->
-        <div class="booking-table" id="completed-section" style="display: none;">
+        <!-- Completed Tab -->
+        <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
+                <div class="table-cell head">Coach</div>
+                <div class="table-cell head">Type</div>
             </div>
-            <div class="table-row">
-                <div class="table-cell">2024-11-20</div>
-                <div class="table-cell">15:00 - 16:00</div>
-                <div class="table-cell">Indoor Net 2</div>
-                <div class="table-cell">Michael Brown</div>
-            </div>
+            <?php if (!empty($data['completedSessions'])): ?>
+                <?php foreach ($data['completedSessions'] as $session): ?>
+                    <div class="table-row">
+                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
+                        <div class="table-cell time">
+                            <?php
+                                $startTime = new DateTime($session->startTime);
+                                $endTime = clone $startTime;
+                                $endTime->modify('+1 hour');
+                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                            ?>
+                        </div>
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="table-row">
+                    <div class="table-cell" colspan="5">No completed sessions found</div>
+                </div>
+            <?php endif; ?>
         </div>
-
-        <!-- Pending Sessions -->
-        <div class="booking-table" id="pending-section" style="display: none;">
+        
+        <!-- Cancelled Tab -->
+        <div class="booking-table" id="cancelled-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
-                <div class="table-cell head">Actions</div>
+                <div class="table-cell head">Cancelled By</div>
+                <div class="table-cell head">Reason for Cancellation</div>
             </div>
-            <div class="table-row">
-                <div class="table-cell">2024-12-03</div>
-                <div class="table-cell">09:00 - 10:00</div>
-                <div class="table-cell">Indoor Net 3</div>
-                <div class="table-cell">Emily Davis</div>
-                <div class="table-cell">
-                    <button class="accept-button">Accept</button>&nbsp &nbsp &nbsp
-                    <button class="decline-button">Decline</button>
+            <?php if (!empty($data['cancelledSessions'])): ?>
+                <?php foreach ($data['cancelledSessions'] as $session): ?>
+                    <div class="table-row">
+                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
+                        <div class="table-cell time">
+                            <?php
+                                $startTime = new DateTime($session->startTime);
+                                $endTime = clone $startTime;
+                                $endTime->modify('+1 hour');
+                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                            ?>
+                        </div>                        
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
+                        <div class="table-cell cancelledBy"><?= htmlspecialchars($session->cancelledBy) ?></div>
+                        <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="table-row">
+                    <div class="table-cell" colspan="5">No cancelled sessions found</div>
                 </div>
-            </div>
+            <?php endif; ?>
         </div>
-    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const upcomingSection = document.getElementById('upcoming-section');
             const completedSection = document.getElementById('completed-section');
-            const pendingSection = document.getElementById('pending-section');
+            const cancelledSection = document.getElementById('cancelled-section');
             const upcomingButton = document.getElementById('upcoming-button');
             const completedButton = document.getElementById('completed-button');
-            const pendingButton = document.getElementById('pending-button');
-
+            const cancelledButton = document.getElementById('cancelled-button');
+            
             // Tab Switching Logic
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';
                 completedSection.style.display = 'none';
-                pendingSection.style.display = 'none';
+                cancelledSection.style.display = 'none';
                 upcomingButton.classList.add('active');
                 completedButton.classList.remove('active');
-                pendingButton.classList.remove('active');
+                cancelledButton.classList.remove('active');
             });
 
             completedButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'none';
                 completedSection.style.display = 'block';
-                pendingSection.style.display = 'none';
+                cancelledSection.style.display = 'none';
                 completedButton.classList.add('active');
                 upcomingButton.classList.remove('active');
-                pendingButton.classList.remove('active');
+                cancelledButton.classList.remove('active');
             });
 
-            pendingButton.addEventListener('click', () => {
+            cancelledButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'none';
                 completedSection.style.display = 'none';
-                pendingSection.style.display = 'block';
-                pendingButton.classList.add('active');
+                cancelledSection.style.display = 'block';
+                cancelledButton.classList.add('active');
                 upcomingButton.classList.remove('active');
                 completedButton.classList.remove('active');
             });
         });
     </script>
+    <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
+    <script src="/GPA-FrontEnd/public/js/manager/sessions/manager-sessions.js?v=<?php echo time(); ?>"></script>
 </body>
 
 </html>
