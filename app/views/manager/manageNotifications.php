@@ -3,7 +3,168 @@
     authCheck(['Manager'])
 ?>
 
+<style>
+body {
+    background: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
 
+.notification-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.notification-container h2 {
+    font-size: 36px;
+    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.notification-form {
+    background: #2d2d2d;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    margin-bottom: 40px;
+}
+
+#description {
+    background: #363636;
+    color: #ffffff;
+    border: 2px solid #4a4a4a;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#description:focus {
+    border-color: #4ECDC4;
+    box-shadow: 0 0 15px rgba(78, 205, 196, 0.2);
+}
+
+#target {
+    background: #363636;
+    color: #ffffff;
+    border: 2px solid #4a4a4a;
+    border-radius: 10px;
+    padding: 15px;
+    width: 100%;
+    margin: 15px 0;
+}
+
+input[type="file"] {
+    background: #363636;
+    color: #ffffff;
+    border: 2px dashed #4ECDC4;
+    border-radius: 10px;
+    padding: 15px;
+    width: 100%;
+    margin: 15px 0;
+}
+
+button {
+    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.notification {
+    background: #2d2d2d;
+    border-radius: 15px;
+    margin: 25px 0;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.notification:hover {
+    transform: translateY(-5px);
+}
+
+.notification-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+}
+
+.notification-content {
+    padding: 25px;
+}
+
+.notification-text {
+    color: #e0e0e0;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.target-info {
+    color: #4ECDC4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.read-more {
+    color: #FF6B6B;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.edit-btn {
+    background: linear-gradient(45deg, #4ECDC4, #2ECC71);
+}
+
+.delete-btn {
+    background: linear-gradient(45deg, #FF6B6B, #FF4757);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notification {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@media (max-width: 768px) {
+    .notification-container {
+        padding: 15px;
+    }
+    
+    .notification-container h2 {
+        font-size: 28px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+
+
+
+</style>
 
 
 
@@ -54,7 +215,7 @@
 <?php 
 if (isset($data['notifications']) && !empty($data['notifications'])): ?>
     <?php foreach ($data['notifications'] as $notification): ?>
-        <div class="notification">
+        <div class="notification" data-notification-id="<?php echo $notification->id; ?>">
             <?php if (!empty($notification->image)): ?>
                 <img src="/GPA-FrontEnd/<?php echo htmlspecialchars($notification->image); ?>" alt="Notification Image" class="notification-image">
             <?php endif; ?>
@@ -96,13 +257,73 @@ if (isset($data['notifications']) && !empty($data['notifications'])): ?>
             });
         });
 
-        function editNotification(index) {
-            alert('Edit functionality is under development!'); // Placeholder for editing logic
-        }
+        function editNotification(id) {
+    const notificationDiv = document.querySelector(`[data-notification-id="${id}"]`);
+    const description = notificationDiv.querySelector('.notification-text .full-text').textContent;
+    const role = notificationDiv.querySelector('.target-info').textContent.split(': ')[1];
+    
+    notificationDiv.innerHTML = `
+        <form class="edit-form" onsubmit="saveNotification(event, ${id})">
+            <textarea name="description" required>${description}</textarea>
+            <select name="role" required>
+                <option value="all" ${role === 'all' ? 'selected' : ''}>All</option>
+                <option value="general-player" ${role === 'general-player' ? 'selected' : ''}>General Player</option>
+                <option value="academy-player" ${role === 'academy-player' ? 'selected' : ''}>Academy Player</option>
+                <option value="coach" ${role === 'coach' ? 'selected' : ''}>Coach</option>
+                <option value="guest" ${role === 'guest' ? 'selected' : ''}>Guest</option>
+            </select>
+            <input type="file" name="image">
+            <button type="submit">Save</button>
+            <button type="button" onclick="cancelEdit(${id})">Cancel</button>
+        </form>
+    `;
+}
 
-        function deleteNotification(index) {
-            alert('Delete functionality is under development!'); // Placeholder for deletion logic
+function saveNotification(event, id) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    formData.append('id', id);
+    
+    fetch('/GPA-FrontEnd/ManagerEvent/updateNotification', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert('Error updating notification');
         }
+    });
+}
+
+function cancelEdit(id) {
+    location.reload();
+}
+
+
+        function deleteNotification(id) {
+    if (confirm('Are you sure you want to delete this notification?')) {
+        fetch('/GPA-FrontEnd/ManagerEvent/deleteNotification', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `id=${id}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error deleting notification');
+            }
+        });
+    }
+}
+
     </script>
 
 

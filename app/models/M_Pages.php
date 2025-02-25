@@ -48,6 +48,8 @@ public function getUserNotifications($userRole) {
   $this->db->bind(':role', $userRole);
   return $this->db->resultSet();
 }
+
+
   
   }
 ?>

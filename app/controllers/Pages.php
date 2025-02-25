@@ -343,6 +343,9 @@
 
     }
 
+    
+    
+
     public function gallery() {
         // Load the view
         require_once APPROOT . '/views/common/gallery/gallery.php';

@@ -146,6 +146,35 @@ class M_Event2
         return [];
     }
 
+    public function deleteNotification($id) {
+        $this->db->query('DELETE FROM manage_Notification WHERE id = :id');
+        $this->db->bind(':id', $id);
+        return $this->db->execute();
+      }
+    
+      public function updateNotification($id, $data) {
+        $query = "UPDATE manage_Notification 
+                  SET role = :role, 
+                      description = :description";
+        
+        // Only update image if provided
+        if ($data['image']) {
+            $query .= ", image = :image";
+        }
+        
+        $query .= " WHERE id = :id";
+        
+        $this->db->query($query);
+        $this->db->bind(':id', $id);
+        $this->db->bind(':role', $data['role']);
+        $this->db->bind(':description', $data['description']);
+        
+        if ($data['image']) {
+            $this->db->bind(':image', $data['image']);
+        }
+        
+        return $this->db->execute();
+    }
     
     
     
