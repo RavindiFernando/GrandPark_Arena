@@ -21,6 +21,9 @@ class M_GPlayer {
         $this->db->beginTransaction();
         
         try {
+            // Handle image path if provided
+            $imagePath = isset($data->image) ? $data->image : null;
+            
             // Update Player table including image
             $this->db->query("UPDATE Player SET 
                 dateOfBirth = :dateOfBirth,
@@ -32,7 +35,7 @@ class M_GPlayer {
             $this->db->bind(':dateOfBirth', $data->dateOfBirth);
             $this->db->bind(':gender', $data->gender);
             $this->db->bind(':contactNumber', $data->contactNumber);
-            $this->db->bind(':image', $data->image);
+            $this->db->bind(':image', $imagePath);
             $this->db->bind(':playerId', $data->playerId);
             $this->db->execute();
     

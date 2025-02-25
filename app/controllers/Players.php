@@ -16,8 +16,34 @@ class Players extends Controller {
 
     public function updateProfile() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $data = json_decode(file_get_contents('php://input'));
+            $data = new stdClass();
+            $data->playerId = $_POST['playerId'];
+            $data->dateOfBirth = $_POST['dateOfBirth'];
+            $data->gender = $_POST['gender'];
+            $data->contactNumber = $_POST['contactNumber'];
+            $data->email = $_POST['email'];
             
+            // Get current player data to preserve existing image if no new one is uploaded
+            $currentPlayer = $this->playerModel->getPlayerById($data->playerId);
+            
+            // Use existing image if no new image is uploaded
+            $data->image = $currentPlayer->image;
+            
+            // Only update image if new one is uploaded
+            if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = APPROOT . '/../public/images/players/';
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+                
+                $fileName = uniqid() . '_' . basename($_FILES['image']['name']);
+                $targetPath = $uploadDir . $fileName;
+                
+                if (move_uploaded_file($_FILES['image']['tmp_name'], $targetPath)) {
+                    $data->image = 'public/images/players/' . $fileName;
+                }
+            }
+    
             if ($this->playerModel->updatePlayer($data)) {
                 echo json_encode(['status' => 'success']);
             } else {
@@ -26,6 +52,9 @@ class Players extends Controller {
             }
         }
     }
+    
+    
+    
     
 }
 
