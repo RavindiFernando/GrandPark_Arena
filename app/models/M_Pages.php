@@ -49,6 +49,30 @@ public function getUserNotifications($userRole) {
   return $this->db->resultSet();
 }
 
+public function getPlayerCounts() {
+  $this->db->query('SELECT COUNT(*) as total FROM player');
+  $totalPlayers = $this->db->single()->total;
+
+  $this->db->query('SELECT COUNT(*) as academy FROM player WHERE playerType = "academy"');
+  $academyPlayers = $this->db->single()->academy;
+
+  $this->db->query('SELECT COUNT(*) as general FROM player WHERE playerType = "general"');
+  $generalPlayers = $this->db->single()->general;
+
+  return [
+      'total' => $totalPlayers,
+      'academy' => $academyPlayers,
+      'general' => $generalPlayers
+  ];
+}
+
+public function getUpcomingTournaments() {
+  $currentDate = date('Y-m-d');
+  $this->db->query('SELECT tournamentName, startDate FROM tournament WHERE startDate >= :currentDate ORDER BY startDate ASC LIMIT 5');
+  $this->db->bind(':currentDate', $currentDate);
+  
+  return $this->db->resultSet();
+}
 
   
   }
