@@ -27,38 +27,26 @@
             <h3 class="welcome-text">Welcome to the Grand Park Arena Manager's Portal!</h3>
         </header>
         <div class="dashboard-grid">
-            <div class="box box-coaches">
-                <h4>Top Coaches</h4>
-                <ul>
-                    <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach1.jpg" alt="Coach 1" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">Vajira Sampath</p>
-                                <p class="sessions-booked">Sessions Booked: 80</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach2.jpg" alt="Coach 2" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">John Doe</p>
-                                <p class="sessions-booked">Sessions Booked: 75</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach3.jpeg" alt="Coach 3" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">Alice Johnson</p>
-                                <p class="sessions-booked">Sessions Booked: 70</p>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+        <div class="box box-coaches">
+    <h4>Top Coaches</h4>
+    <ul>
+        <?php foreach ($data['coaches'] as $coach): ?>
+            <li>
+                <div class="coach-info">
+                <img src="/GPA-FrontEnd/<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
+
+
+                    <div class="coach-details">
+                        <p class="coach-name"><?php echo htmlspecialchars($coach->name); ?></p>
+                        
+                        <p class="charge-rate">Charge per Hour: $<?php echo htmlspecialchars($coach->chargePerHour); ?></p>
+                    </div>
+                </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</div>
+
 
             <!-- Players Box -->
             <!-- Players Box -->

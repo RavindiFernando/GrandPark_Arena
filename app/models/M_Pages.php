@@ -74,6 +74,12 @@ public function getUpcomingTournaments() {
   return $this->db->resultSet();
 }
 
+public function getTopCoaches() {
+  $this->db->query('SELECT name, credentials,chargePerHour,image FROM coach ORDER BY chargePerHour DESC LIMIT 3');
+  return $this->db->resultSet();
+}
+
+
   
   }
 ?>
