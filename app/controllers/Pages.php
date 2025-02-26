@@ -271,15 +271,18 @@
             $events = $this->pagesModel->getUpcomingEvents();
             $playerCounts = $this->pagesModel->getPlayerCounts();
             $tournaments = $this->pagesModel->getUpcomingTournaments();
+            $topCoaches = $this->pagesModel->getTopCoaches();
             
             $data = [
                 'events' => $events,
                 'players' => $playerCounts,
-                'tournaments' => $tournaments
+                'tournaments' => $tournaments,
+                'coaches' => $topCoaches
             ];
             
             $this->view('manager/home/home', $data);
         }
+        
         
            
     public function admindashboard()
