@@ -63,11 +63,12 @@
             <!-- Players Box -->
             <!-- Players Box -->
             <div class="box box-players">
-                <h4>Players</h4>
-                <p>Total Players: 150</p>
-                <p>Academy Players: 100</p>
-                <p>General Players: 50</p>
-            </div>
+    <h4>Players</h4>
+    <p>Total Players: <?php echo $data['players']['total']; ?></p>
+    <p>Academy Players: <?php echo $data['players']['academy']; ?></p>
+    <p>General Players: <?php echo $data['players']['general']; ?></p>
+</div>
+
 
 
             <!-- Upcoming Events Box -->
@@ -111,20 +112,17 @@
             <!-- Tournaments Box -->
             <!-- Tournaments Box -->
             <div class="box box-tournaments">
-                <h4>Upcoming Tournaments</h4>
-                <div class="tournament-list">
-                    <div class="tournament">
-                        <p><strong>Winter Splash</strong></p>
-                        <p>Date:10 December 2024</p>
-                        <p>Days Left: <span class="days-left" data-date="2024-12-10"></span></p>
-                    </div>
-                    <div class="tournament">
-                        <p><strong>King of Thrones</strong></p>
-                        <p>Date: 15 January 2025</p>
-                        <p>Days Left: <span class="days-left" data-date="2025-01-15"></span></p>
-                    </div>
-                </div>
+    <h4>Upcoming Tournaments</h4>
+    <div class="tournament-list">
+        <?php foreach ($data['tournaments'] as $tournament): ?>
+            <div class="tournament">
+                <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
             </div>
+        <?php endforeach; ?>
+    </div>
+</div>
             <script>
                 // Function to calculate days left
                 function calculateDaysLeft(dateString) {
