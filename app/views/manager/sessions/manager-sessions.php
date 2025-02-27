@@ -38,18 +38,25 @@
         <!-- Upcoming Tab -->
         <div class="booking-table" id="upcoming-section">
             <div class="table-row">
+            <div class="table-cell head"></div>
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
                 <div class="table-cell head">Coach</div>
-                <div class="table-cell head">Type</div>
-                <div class="table-cell head">Payment Status</div>
+                <div class="table-cell head">Payment</div>
                 <div class="table-cell head"></div>
             </div>
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
                     <div class="table-row">
+                        <div class="table-cell">
+                            <?php if ($session->type == 'Private Coaching'): ?>
+                                <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                            <?php else: ?>
+                                <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                            <?php endif; ?>
+                        </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
                         <div class="table-cell time">
                             <?php
@@ -62,13 +69,60 @@
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
-                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
-                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>
-                        <div class="table-cell payment"><?= htmlspecialchars($session->status) ?></div>
-                        <div class="table-cell">
-                            <div class="button-container">
-                                <div class="button-data" data-text="Cancel" data-variant="secondary" type="button"></div>
+                        <div class="table-cell coach">
+                            <?php if ($session->type == 'Private Coaching'): ?>
+                                <?= htmlspecialchars($session->name) ?>
+                            <?php else: ?>
+                                -
+                            <?php endif; ?>
+                        </div>
+                        <div class="table-cell payment">
+                            <div class="payment-status">
+                                <?php
+                                    if ($session->amountPaid < $session->totalAmount) {
+                                        echo 'Partially';
+                                    } else {
+                                        echo 'Fully';
+                                    }
+                                ?>
                             </div>
+                            <button class="payment-details-toggle" data-title="Payment Details">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                            
+                            <!-- Payment details dropdown (hidden by default) -->
+                            <div class="payment-details-dropdown">
+                                <div class="payment-details-content">
+                                    <div class="payment-detail">
+                                        <span>Amount Paid:</span>
+                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
+                                    </div>
+                                    <div class="payment-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div>
+                                    <div class="payment-detail">
+                                        <span>Remaining:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount - $session->amountPaid, 2) ?></span>
+                                    </div>
+                                    <?php if ($session->amountPaid < $session->totalAmount): ?>
+                                        <button class="mark-paid-button" data-session-id="<?= $session->privateSessionId ?>">
+                                            Mark as Fully Paid
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-cell ">
+                        <div class="button-container">
+                            <button class="complete-button" data-title="Mark as Completed" data-session-id="<?= $session->privateSessionId ?>">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            
+                        </div>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -82,16 +136,24 @@
         <!-- Completed Tab -->
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
+            <div class="table-cell head"></div>
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
                 <div class="table-cell head">Coach</div>
-                <div class="table-cell head">Type</div>
+                <div class="table-cell head">Payment</div>
             </div>
             <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
                     <div class="table-row">
+                    <div class="table-cell">
+                        <?php if ($session->type == 'Private Coaching'): ?>
+                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                        <?php else: ?>
+                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                        <?php endif; ?>
+                    </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
                         <div class="table-cell time">
                             <?php
@@ -103,6 +165,14 @@
                         </div>
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
+                        <div class="table-cell coach">
+                            <?php if ($session->type == 'Private Coaching'): ?>
+                                <?= htmlspecialchars($session->name) ?>
+                            <?php else: ?>
+                                -
+                            <?php endif; ?>
+                        </div>
+                        <div class="table-cell payment"><?= htmlspecialchars($session->amountPaid) ?></div>
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
@@ -115,30 +185,79 @@
         <!-- Cancelled Tab -->
         <div class="booking-table" id="cancelled-section" style="display:none;">
             <div class="table-row">
-                <div class="table-cell head">Date</div>
-                <div class="table-cell head">Time</div>
-                <div class="table-cell head">Venue</div>
+                <div class="table-cell head"></div>
                 <div class="table-cell head">Player</div>
                 <div class="table-cell head">Cancelled By</div>
+                <div class="table-cell head">Cancelled At</div>
                 <div class="table-cell head">Reason for Cancellation</div>
+                <div class="table-cell head">Refund</div>
+                <div class="table-cell head"></div>
             </div>
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
                     <div class="table-row">
-                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
-                        <div class="table-cell time">
-                            <?php
-                                $startTime = new DateTime($session->startTime);
-                                $endTime = clone $startTime;
-                                $endTime->modify('+1 hour');
-                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
-                            ?>
-                        </div>                        
-                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
-                        <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
-                        <div class="table-cell cancelledBy"><?= htmlspecialchars($session->cancelledBy) ?></div>
-                        <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
+                    <div class="table-cell">
+                        <?php if ($session->type == 'Private Coaching'): ?>
+                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                        <?php else: ?>
+                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                        <?php endif; ?>
                     </div>
+                        <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
+                        <div class="table-cell cancelledBy">
+                            <?php
+                                if (strpos($session->cancelledBy, 'C') === 0) {
+                                    echo 'Coach';
+                                } elseif (strpos($session->cancelledBy, 'P') === 0) {
+                                    echo 'Player';
+                                } else {
+                                    echo 'Manager';
+                                }
+                            ?>
+                        </div>
+                        <div class="table-cell cancelledAt"><?= htmlspecialchars($session->cancelledAt) ?></div>
+                        <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
+                        <div class="table-cell refund">
+                            <div class="refund-status">
+                            <?= htmlspecialchars($session->refundStatus) ?>
+                            </div>
+                            <button class="refund-details-toggle" data-title="Refund Details">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <!-- Refund details dropdown (hidden by default) -->
+                            <div class="refund-details-dropdown">
+                                <div class="refund-details-content">
+                                    <div class="refund-detail">
+                                        <span>Amount Paid:</span>
+                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
+                                    </div>
+                                    <div class="refund-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div>
+                                    <div class="refund-detail">
+                                        <span>Refund Amount:</span>
+                                        <span>Rs.<?= number_format($session->refundAmount , 2) ?></span>
+                                    </div>
+                                    <?php if ($session->refundStatus == "To be Collected"): ?>
+                                            <button class="mark-collected-button" data-session-id="<?= $session->privateSessionId ?>">
+                                                Mark as Collected
+                                            </button>
+                                        <?php else: ?>
+                                            <div class="refund-collected-at">
+                                                <span>Refund Collected At:</span>
+                                                <span><?= htmlspecialchars($session->refundCollectedAt) ?></span>
+                                            </div>
+                                        <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>                  
+                        <div class="table-cell action">
+                            <button class="refund-button" data-title="Session Details" data-session-id="<?= $session->privateSessionId ?>">
+                                Session Details
+                            </button>
+                        </div>
                 <?php endforeach; ?>
             <?php else: ?>
                 <div class="table-row">
@@ -147,44 +266,52 @@
             <?php endif; ?>
         </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const upcomingSection = document.getElementById('upcoming-section');
-            const completedSection = document.getElementById('completed-section');
-            const cancelledSection = document.getElementById('cancelled-section');
-            const upcomingButton = document.getElementById('upcoming-button');
-            const completedButton = document.getElementById('completed-button');
-            const cancelledButton = document.getElementById('cancelled-button');
-            
-            // Tab Switching Logic
-            upcomingButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'block';
-                completedSection.style.display = 'none';
-                cancelledSection.style.display = 'none';
-                upcomingButton.classList.add('active');
-                completedButton.classList.remove('active');
-                cancelledButton.classList.remove('active');
-            });
+        <!-- Popup Modal for Accept -->
+        <div id="confirmation" class="popup">
+            <div id="content">
+                <p>Are you sure you want to mark this session as 'Completed'?</p>
+                <div class="buttons">
+                    <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+                    <button id="confirmNo" class="confirm-button no-button">No</button>
+                </div>
+            </div>
+        </div>
 
-            completedButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'none';
-                completedSection.style.display = 'block';
-                cancelledSection.style.display = 'none';
-                completedButton.classList.add('active');
-                upcomingButton.classList.remove('active');
-                cancelledButton.classList.remove('active');
-            });
+        <!-- Popup Modal for Decline -->
+        <div id="confirmation2" class="popup">
+            <div id="content">
+                <p>Are you sure you want to cancel this session?</p>
+                <label for="cancellationReason">Cancellation Reason:</label>
+                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                
+                <div class="buttons">
+                    <button id="confirmYes2" class="confirm-button yes-button">Yes</button>
+                    <button id="confirmNo2" class="confirm-button no-button">No</button>
+                </div>
+            </div>
+        </div>
 
-            cancelledButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'none';
-                completedSection.style.display = 'none';
-                cancelledSection.style.display = 'block';
-                cancelledButton.classList.add('active');
-                upcomingButton.classList.remove('active');
-                completedButton.classList.remove('active');
-            });
-        });
-    </script>
+        <!-- Popup Modal for Payment -->
+        <div id="confirmation3" class="popup">
+            <div id="content">
+                <p>Are you sure you want to mark this session as fully paid?</p>
+                <div class="buttons">
+                    <button id="confirmYes3" class="confirm-button yes-button">Yes</button>
+                    <button id="confirmNo3" class="confirm-button no-button">No</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- General Popup Modal -->
+        <div id="messageModal" class="popup">
+            <div id="content">
+                <p id="modalMessage">This is a placeholder message.</p>
+                <button id="modalOkButton" class="confirm-button">OK</button>
+            </div>
+        </div>
+
+    
     <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/manager/sessions/manager-sessions.js?v=<?php echo time(); ?>"></script>
 </body>

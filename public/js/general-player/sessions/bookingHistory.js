@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Get all table sections
     const sections = {
-        pending: document.getElementById('pending-section'),
         upcoming: document.getElementById('upcoming-section'),
         completed: document.getElementById('completed-section'),
         cancelled: document.getElementById('cancelled-section')
@@ -83,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // Handle the 'cancel' button click
+    /* // Handle the 'cancel' button click
     document.getElementById('pending-section').addEventListener('click', (e) => {
         if (e.target && e.target.tagName === 'BUTTON' && e.target.id === 'cancel-pending-button') {
             const cancelModal = document.getElementById('cancelModal');
@@ -94,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Attach the session ID to the modal for further actions
             cancelModal.dataset.sessionId = e.target.dataset.id;
         }
-    });
+    }); */
 
     // Handle the 'Yes' button in the confirmation modal
     document.getElementById('confirmYes').addEventListener('click', () => {
@@ -137,7 +136,45 @@ document.addEventListener('DOMContentLoaded', () => {
         location.reload();
     });
 
+    const overlay = document.createElement('div');
+    overlay.className = 'dropdown-overlay';
+    document.body.appendChild(overlay);
     
+    // Add click event listeners to payment toggle buttons
+    const paymentToggleButtons = document.querySelectorAll('.payment-details-toggle');
+    if (paymentToggleButtons.length > 0) {
+        paymentToggleButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent event from bubbling up
+                
+                // Close all other dropdowns first
+                document.querySelectorAll('.payment-details-dropdown.active').forEach(dropdown => {
+                    if (dropdown !== this.nextElementSibling) {
+                        dropdown.classList.remove('active');
+                    }
+                });
+                
+                // Toggle this dropdown
+                const dropdown = this.nextElementSibling;
+                dropdown.classList.toggle('active');
+                
+                // Show/hide overlay
+                if (dropdown.classList.contains('active')) {
+                    overlay.classList.add('active');
+                } else {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    }
+    
+    // Close dropdown when clicking on the overlay
+    overlay.addEventListener('click', () => {
+        document.querySelectorAll('.payment-details-dropdown.active').forEach(dropdown => {
+            dropdown.classList.remove('active');
+        });
+        overlay.classList.remove('active');
+    });
         
     
 });

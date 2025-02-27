@@ -83,6 +83,9 @@ button.clear-all {
     font-size: 16px;
     color: #333;
     padding: 5px 0;
+    display: flex;
+    align-items: center; /* Ensures vertical alignment */
+    justify-content: center;
 }
 
 .table-cell.head {
@@ -100,35 +103,236 @@ button.clear-all {
     flex: 2;
 }
 
+/* Container for buttons */
 .button-container {
     display: flex;
+    gap: 25px;
     justify-content: center;
-    align-items: center;
-    gap: 30px;
-    padding: 0px 0px 0px 0px;
-    margin-top: -25px;
-    margin-left: 60px;
-    font-size: 15px;
-    font-weight: 300;
 }
 
-.accept-button,
-.decline-button {
-    padding: 8px;
-    font-size: 15px;
-    border-radius: 8px;
+/* Base styles shared by both buttons */
+.cancel-button,
+.complete-button {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    margin-top: 18px;
+    transition: all 0.2s ease;
+    border: none;
+    position: relative;
+}
+
+/* Cancel button specific styling */
+.cancel-button {
+    background-color: #f44336;
+    color: white;
+}
+
+.cancel-button:hover {
+    background-color: #d32f2f;
+    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Complete button specific styling */
+.complete-button {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.complete-button:hover {
+    background-color: #45a049;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Icon sizing */
+.cancel-button i,
+.complete-button i {
+    font-size: 13px;
+}
+
+/* Tooltip styling */
+.cancel-button::after,
+.complete-button::after,
+.payment-details-toggle::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Tooltip arrow */
+.cancel-button::before,
+.complete-button::before,
+.payment-details-toggle::before  {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #333 transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Show tooltip on hover */
+.cancel-button:hover::after,
+.cancel-button:hover::before,
+.payment-details-toggle:hover::after ,
+.payment-details-toggle:hover::before ,
+.complete-button:hover::after,
+.complete-button:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Active state */
+.cancel-button:active,
+.complete-button:active,
+.payment-details-toggle:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Focus state for accessibility */
+.cancel-button:focus,
+.complete-button:focus,
+.payment-details-toggle:focus  {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46, 47, 48, 0.3);
+}
+
+.table-cell.payment {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+}
+
+/* Style the payment status text */
+.payment-status {
+    margin-right: 5px;
+}
+
+/* Style the info button */
+.payment-details-toggle {
+    background: none;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    margin-right: -20px;
+    transition: all 0.2s ease;
+
+}
+
+.payment-details-toggle:hover {
+    color: #545455;
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+/* Dropdown container */
+.payment-details-dropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    width: 220px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    display: none;
+    overflow: hidden;
+    padding: 8px;
+}
+
+/* Show the dropdown when active */
+.payment-details-dropdown.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+/* Content inside the dropdown */
+.payment-details-content {
+    padding: 12px;
+}
+
+/* Individual payment detail rows */
+.payment-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Mark as paid button */
+.mark-paid-button {
+    width: 100%;
+    padding: 8px;
+    background-color: #2e302e;
     color: white;
     border: none;
+    border-radius: 4px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-.accept-button {
-    background-color: #4caf50;
+.mark-paid-button:hover {
+    background-color: #474646;
 }
 
-.decline-button {
-    background-color: #f44336;
+/* Animation for dropdown */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Add overlay to close dropdown when clicking outside */
+.dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 90;
+    display: none;
+}
+
+.dropdown-overlay.active {
+    display: block;
 }
 
 .popup {
@@ -206,7 +410,22 @@ button.clear-all {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
+#cancellationReason {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    margin-bottom: 20px;
+    resize: vertical;
+    box-sizing: border-box;
+}
 
+/* Textarea Placeholder Style */
+#cancellationReason::placeholder {
+    color: #888;
+    font-style: italic;
+}
 @media (max-width: 768px) {
     .tab-header {
         flex-direction: column;
@@ -227,4 +446,7 @@ button.clear-all {
         width: 100%;
         margin-bottom: 10px;
     }
+
+    
 }
+

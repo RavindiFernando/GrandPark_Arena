@@ -203,6 +203,44 @@ function showModal(message) {
         modal.style.display = 'none';
     });
 
-    
-
 }
+
+const overlay = document.createElement('div');
+    overlay.className = 'dropdown-overlay';
+    document.body.appendChild(overlay);
+    
+    // Add click event listeners to payment toggle buttons
+    const paymentToggleButtons = document.querySelectorAll('.payment-details-toggle');
+    if (paymentToggleButtons.length > 0) {
+        paymentToggleButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent event from bubbling up
+                
+                // Close all other dropdowns first
+                document.querySelectorAll('.payment-details-dropdown.active').forEach(dropdown => {
+                    if (dropdown !== this.nextElementSibling) {
+                        dropdown.classList.remove('active');
+                    }
+                });
+                
+                // Toggle this dropdown
+                const dropdown = this.nextElementSibling;
+                dropdown.classList.toggle('active');
+                
+                // Show/hide overlay
+                if (dropdown.classList.contains('active')) {
+                    overlay.classList.add('active');
+                } else {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    }
+    
+    // Close dropdown when clicking on the overlay
+    overlay.addEventListener('click', () => {
+        document.querySelectorAll('.payment-details-dropdown.active').forEach(dropdown => {
+            dropdown.classList.remove('active');
+        });
+        overlay.classList.remove('active');
+    });

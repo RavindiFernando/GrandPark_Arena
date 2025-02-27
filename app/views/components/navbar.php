@@ -66,7 +66,7 @@
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/pages/managerSessions"> <span class="navbar-text">→ View Sessions</span></a></li>
+                            <li><a href="/Gpa-frontend/managerSessions"> <span class="navbar-text">→ View Sessions</span></a></li>
                             <li><a href="/Gpa-frontend/users/addCoach"> <span class="navbar-text">→ Add a Coach</span></a></li>
                             <li><a href="/Gpa-frontend/coaches"> <span class="navbar-text">→ Manage Coaches</span></a></li>
                         </ul>

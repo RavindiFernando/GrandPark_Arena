@@ -30,7 +30,7 @@ class M_CoachSessions
         // Add a method for getting upcoming sessions
     public function getUpcomingCoachSessions($coachId)
     {
-        $this->db->query('SELECT ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName
+        $this->db->query('SELECT ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName,  ps.totalAmount, ps.amountPaid
                                     FROM privateSession ps
                                     JOIN player p ON ps.playerId = p.playerId
                                     WHERE ps.status NOT IN ("Pending", "Completed", "Cancelled")
@@ -50,7 +50,7 @@ class M_CoachSessions
     // Add a method for getting completed sessions
     public function getCompletedCoachSessions($coachId)
     {
-        $this->db->query('SELECT ps.date, ps.startTime, ps.venue, p.firstName, p.lastName
+        $this->db->query('SELECT ps.date, ps.startTime, ps.venue, p.firstName, p.lastName, ps.totalAmount, ps.amountPaid
                                     FROM privateSession ps
                                     JOIN player p ON ps.playerId = p.playerId
                                     WHERE ps.status = "Completed"
@@ -68,7 +68,7 @@ class M_CoachSessions
 
     public function getCancelledCoachSessions($coachId)
     {
-        $this->db->query('SELECT ps.date, ps.startTime, ps.venue, p.firstName, p.lastName, sc.reason, sc.cancelledBy
+        $this->db->query('SELECT ps.date, ps.startTime, ps.venue, p.firstName, p.lastName, sc.reason, sc.cancelledBy, ps.totalAmount, ps.amountPaid
                                     FROM privateSession ps
                                     JOIN player p ON ps.playerId = p.playerId
                                     LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId

@@ -24,7 +24,6 @@
 
     <div class="booking-container">
         <div class="tab-header">
-            <button class="tab-button" id="pending-button">Requests</button>
             <button class="tab-button active" id="upcoming-button">Upcoming</button>
             <button class="tab-button" id="completed-button">Completed</button>
             <button class="tab-button" id="cancelled-button">Cancelled</button>
@@ -56,49 +55,13 @@
             </div> -->
             <button class="clear-all" id="clear-filters">Clear All</button>
         </div>
-        <div class="booking-table" id="pending-section">
-            <div class="table-row">
-                <div class="table-cell head">Date</div>
-                <div class="table-cell head">Time</div>
-                <div class="table-cell head">Type</div>
-                <div class="table-cell head">Venue</div>
-                <div class="table-cell head">Coach</div>
-                <div class="table-cell head">Payment</div>
-                <div class="table-cell head"></div>
-            </div>
-            <?php if (!empty($data['pendingSessions'])): ?>
-                <?php foreach ($data['pendingSessions'] as $session): ?>
-                    <div class="table-row">
-                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
-                        <div class="table-cell time">
-                            <?php
-                                $startTime = new DateTime($session->startTime);
-                                $endTime = clone $startTime;
-                                $endTime->modify('+1 hour');
-                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
-                            ?>
-                        </div> 
-                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>                       
-                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
-                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
-                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
-                        <div class="table-cell">
-                            <button id="cancel-pending-button" data-id="<?= $session->privateSessionId ?>">Cancel</button>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <div class="table-row">
-                    <div class="table-cell" colspan="5">No pending sessions found</div>
-                </div>
-            <?php endif; ?>
-        </div>
+        
 
-        <div class="booking-table" id="upcoming-section" style="display:none">
+        <div class="booking-table" id="upcoming-section">
             <div class="table-row">
+            <div class="table-cell head"></div>
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
-                <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Coach</div>
                 <div class="table-cell head">Payment</div>
@@ -107,6 +70,13 @@
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
                     <div class="table-row">
+                    <div class="table-cell">
+                        <?php if ($session->type == 'Private Coaching'): ?>
+                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                        <?php else: ?>
+                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                        <?php endif; ?>
+                    </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
                         <div class="table-cell time">
                             <?php
@@ -116,23 +86,54 @@
                                 echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
                             ?>
                         </div>               
-                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>                       
+                                              
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
 
                         <div class="table-cell payment">
-                            <?php
-                                if ($session->amountPaid == 0) {
-                                    echo 'To be paid';
-                                } elseif ($session->amountPaid < $session->totalAmount) {
-                                    echo 'Partially paid';
-                                } else {
-                                    echo 'Paid';
-                                }
-                            ?>
+                            <div class="payment-status">
+                                <?php
+                                    if ($session->amountPaid < $session->totalAmount) {
+                                        echo 'Partially';
+                                    } else {
+                                        echo 'Fully';
+                                    }
+                                ?>
+                            </div>
+                            <button class="payment-details-toggle" data-title="Payment Details">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                            
+                            <!-- Payment details dropdown (hidden by default) -->
+                            <div class="payment-details-dropdown">
+                                <div class="payment-details-content">
+                                    <div class="payment-detail">
+                                        <span>Amount Paid:</span>
+                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
+                                    </div>
+                                    <div class="payment-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div>
+                                    <div class="payment-detail">
+                                        <span>Remaining:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount - $session->amountPaid, 2) ?></span>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            </div>
+                            <div class="table-cell ">
+                        <div class="button-container">
+                            <?php if ($session->amountPaid < $session->totalAmount): ?>
+                                <button class="pay-button" data-title="Pay Now" data-session-id="<?= $session->privateSessionId ?>">
+                                    <i class="fas fa-credit-card"></i>
+                                </button>
+                            <?php endif; ?>
+                            <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
+                                <i class="fas fa-times"></i>
+                            </button>
                         </div>
-                        <div class="table-cell">
-                            <button id="cancel-upcoming-button" class="cancel-upcoming-button">cancel</>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -145,9 +146,9 @@
 
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
+            <div class="table-cell head"></div>
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
-                <div class="table-cell head">Type</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Coach</div>
                 <div class="table-cell head">Payment</div>
@@ -155,6 +156,13 @@
         <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
                     <div class="table-row">
+                    <div class="table-cell">
+                        <?php if ($session->type == 'Private Coaching'): ?>
+                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                        <?php else: ?>
+                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                        <?php endif; ?>
+                    </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
                         <div class="table-cell time">
                             <?php
@@ -163,8 +171,7 @@
                                 $endTime->modify('+1 hour');
                                 echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
                             ?>
-                        </div>
-                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>                       
+                        </div>                     
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
                         <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
@@ -179,48 +186,75 @@
 
         <div class="booking-table" id="cancelled-section" style="display:none">
             <div class="table-row">
-                <div class="table-cell head">Date</div>
-                <div class="table-cell head">Time</div>
-                <div class="table-cell head">Type</div>
-                <div class="table-cell head">Venue</div>
-                <div class="table-cell head">Coach</div>
-                <div class="table-cell head">Refund Amount</div>
+            <div class="table-cell head"></div>
+            <div class="table-cell head"></div>
+                <div class="table-cell head">Cancelled By</div>
+                <div class="table-cell head">Cancelled At</div>
+                <div class="table-cell head">Reason for Cancellation</div>
+                <div class="table-cell head">Refund</div>
                 <div class="table-cell head"></div>
             </div>
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
                     <div class="table-row">
-                        <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
-                        <div class="table-cell time">
+                    <div class="table-cell">
+                        <?php if ($session->type == 'Private Coaching'): ?>
+                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                        <?php else: ?>
+                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                        <?php endif; ?>
+                    </div>
+                    <div class="table-cell cancelledBy">
                             <?php
-                                $startTime = new DateTime($session->startTime);
-                                $endTime = clone $startTime;
-                                $endTime->modify('+1 hour');
-                                echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
-                            ?>
-                        </div>               
-                        <div class="table-cell type"><?= htmlspecialchars($session->type) ?></div>                       
-                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
-                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>                  
-                        <div class="table-cell refundAmount"><?= htmlspecialchars($session->amountPaid - (0.4 * $session->totalAmount)) ?></div>
-                            <?php
-                            
-                                /* $cancelTime = new DateTime($session->cancelTime);
-                                $sessionTime = new DateTime($session->startTime);
-                                $interval = $cancelTime->diff($sessionTime);
-                                $hours = $interval->h + ($interval->days * 24);
-
-                                if ($hours >= 48) {
-                                    echo htmlspecialchars($session->amountPaid);
+                                if (strpos($session->cancelledBy, 'C') === 0) {
+                                    echo 'Coach';
+                                } elseif (strpos($session->cancelledBy, 'P') === 0) {
+                                    echo 'Player';
                                 } else {
-                                    $refundAmount = $session->amountPaid - (0.4 * $session->totalAmount);
-                                    echo htmlspecialchars($refundAmount);
-                                } */
+                                    echo 'Manager';
+                                }
                             ?>
                         </div>
-                        <!-- <div class="table-cell">
-                            <button class="refund-toggle" data-status="Not Collected">Not Collected</button>
-                        </div> -->
+                        <div class="table-cell cancelledAt"><?= htmlspecialchars($session->cancelledAt) ?></div>
+                        <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
+                        <div class="table-cell refund">
+                            <div class="refund-status">
+                            <?= htmlspecialchars($session->refundStatus) ?>
+                            </div>
+                            <button class="refund-details-toggle" data-title="Refund Details">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <!-- Refund details dropdown (hidden by default) -->
+                            <div class="refund-details-dropdown">
+                                <div class="refund-details-content">
+                                    <div class="refund-detail">
+                                        <span>Amount Paid:</span>
+                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
+                                    </div>
+                                    <div class="refund-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div>
+                                    <div class="refund-detail">
+                                        <span>Refund Amount:</span>
+                                        <span>Rs.<?= number_format($session->refundAmount , 2) ?></span>
+                                    </div>
+                                    <?php if ($session->refundStatus == "Collected"): ?>
+                                            <div class="refund-collected-at">
+                                                <span>Refund Collected At:</span>
+                                                <span><?= htmlspecialchars($session->refundCollectedAt) ?></span>
+                                            </div>
+                                        <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>                  
+                        <div class="table-cell action">
+                            <button class="refund-button" data-title="Session Details" data-session-id="<?= $session->privateSessionId ?>">
+                                Session Details
+                            </button>
+                        </div>
+                        
                        
                     </div>
                 <?php endforeach; ?>
@@ -254,11 +288,9 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-        const pendingSection = document.getElementById('pending-section');
         const upcomingSection = document.getElementById('upcoming-section');
         const completedSection = document.getElementById('completed-section');
         const cancelledSection = document.getElementById('cancelled-section');
-        const pendingButton = document.getElementById('pending-button');
         const upcomingButton = document.getElementById('upcoming-button');
         const completedButton = document.getElementById('completed-button');
         const cancelledButton = document.getElementById('cancelled-button');
@@ -269,12 +301,7 @@
         function updateTable(type, bookings, section) {
             section.innerHTML = ''; 
             let actions = '';
-            if (type === 'pending') {
-                actions = `
-                    <div class="table-cell">
-                        <button class="cancel-button">Cancel</button>
-                    </div>`;
-            } else if (type === 'upcoming') {
+            if (type === 'upcoming') {
                 actions = `
                     <div class="table-cell">
                         <button class="pay-button">Pay</button>
@@ -316,58 +343,41 @@
             });
         }
 
-        // Show the Pending section by default
-        pendingSection.style.display = 'block';
-        upcomingSection.style.display = 'none';
+
+       
+        upcomingSection.style.display = 'block';
         completedSection.style.display = 'none';
         cancelledSection.style.display = 'none';
 
-        // Set the Pending button as active by default
-        pendingButton.classList.add('active');
-        upcomingButton.classList.remove('active');
+       
+        upcomingButton.classList.add('active');
         completedButton.classList.remove('active');
         cancelledButton.classList.remove('active');
 
         // Event listeners for the tabs
-        pendingButton.addEventListener('click', () => {
-            pendingSection.style.display = 'block';
-            upcomingSection.style.display = 'none';
-            completedSection.style.display = 'none';
-            cancelledSection.style.display = 'none';
-            pendingButton.classList.add('active');
-            upcomingButton.classList.remove('active');
-            completedButton.classList.remove('active');
-            cancelledButton.classList.remove('active');
-        });
-
+        
         upcomingButton.addEventListener('click', () => {
-            pendingSection.style.display = 'none';
             upcomingSection.style.display = 'block';
             completedSection.style.display = 'none';
             cancelledSection.style.display = 'none';
-            pendingButton.classList.remove('active');
             upcomingButton.classList.add('active');
             completedButton.classList.remove('active');
             cancelledButton.classList.remove('active');
         });
 
         completedButton.addEventListener('click', () => {
-            pendingSection.style.display = 'none';
             upcomingSection.style.display = 'none';
             completedSection.style.display = 'block';
             cancelledSection.style.display = 'none';
-            pendingButton.classList.remove('active');
             completedButton.classList.add('active');
             upcomingButton.classList.remove('active');
             cancelledButton.classList.remove('active');
         });
 
         cancelledButton.addEventListener('click', () => {
-            pendingSection.style.display = 'none';
             upcomingSection.style.display = 'none';
             completedSection.style.display = 'none';
             cancelledSection.style.display = 'block';
-            pendingButton.classList.remove('active');
             completedButton.classList.remove('active');
             upcomingButton.classList.remove('active');
             cancelledButton.classList.add('active');
