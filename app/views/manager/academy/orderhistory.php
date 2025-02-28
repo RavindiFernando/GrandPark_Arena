@@ -1,10 +1,9 @@
 <?php
-    require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Manager'])
+require_once APPROOT.'/helpers/auth_check.php';
+authCheck(['Manager']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,144 +13,173 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <style>
+        
+    </style>
 </head>
-
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--     <script>
-        localStorage.setItem('userRole', 'general-player');
-    </script> -->
 
     <div class="store-header">
         <h1>Welcome to GPA Academy Store !!</h1>
         <div class="header-buttons">
-            <input type="text" placeholder="Search your item" class="search-bar" id="searchBar">
+            <input type="text" placeholder="Search orders" class="search-bar" id="searchBar">
         </div>
-        
     </div>
 
-
-    
     <div class="wrapper">
-    <div class="order-status-tabs">
-        <button class="tab-btn active-tab" id="toBeReceivedBtn">To be received</button>
-        <button class="tab-btn" id="receivedBtn">Received</button>
-    </div>
+        <div class="order-status-tabs">
+            <button class="tab-btn active-tab" id="processingBtn">Processing</button>
+            <button class="tab-btn" id="shippedBtn">Shipped</button>
+            <button class="tab-btn" id="completedBtn">Completed</button>
+            <button class="tab-btn" id="cancelledBtn">Cancelled</button>
+        </div>
 
-        <div class="order-container" id="orderContainer">
-            <div class="order-card" data-status="to-be-received">
-                <div class="order-image">
-                    <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Jersey">
-                </div>
-                <div class="order-details">
-                    <p>Order <strong>#13234567</strong></p>
-                    <p>Gloves</p>
-                    <p>Qty: 2</p>
-                    <p>Total: Rs.1000.00</p>
-                    <p>Status: <span class="status-received">To be received</span></p>
-                </div>
+        <div id="orderContainer" class="order-container">
+            <?php if (!empty($data['orders'])): ?>
+                <?php
+                $currentOrderId = '';
+                foreach ($data['orders'] as $order):
+                    if ($currentOrderId !== $order->orderId):
+                        if ($currentOrderId !== ''): ?>
+                            </div>
+                        </div>
+                        <?php endif; ?>
 
-                <div class="order-date">
-    <p>Placed on 03 February 2024 11.32.42</p>
-    </div>
-    <div class="order-actions">
-        <button class="update-btn">Update</button>
-        <button class="cancel-btn">Cancel</button>
-    </div>
+                        <div class="order-card" data-status="<?php echo htmlspecialchars($order->status); ?>">
+                            <div class="order-summary">
+                                <p><i class="fas fa-shopping-cart"></i> Order <strong>#<?php echo htmlspecialchars($order->orderId); ?></strong></p>
+                                <p><i class="fas fa-user"></i> Customer ID: <strong><?php echo htmlspecialchars($order->userId); ?></strong></p>
+                                <p><i class="fas fa-envelope"></i> Customer Email: <strong><?php echo htmlspecialchars($order->customer_email); ?></strong></p>
+                                <p><i class="fas fa-money-bill"></i> Total: Rs.<?php echo number_format($order->total_amount, 2); ?></p>
+                                <p><i class="fas fa-clock"></i> Status: <span class="status-received"><?php echo htmlspecialchars($order->status); ?></span></p>
+                                <p><i class="fas fa-calendar"></i> Placed on: <?php echo date('d F Y H:i:s', strtotime($order->order_date)); ?></p>
+                                
+                                <div class="status-actions">
+                                    <?php if($order->status === 'shipped'): ?>
+                                        <button class="status-btn complete-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="completed">Mark Completed</button>
+                                        <button class="status-btn cancel-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="cancelled">Cancel Order</button>
+                                    <?php endif; ?>
+                                    <?php if($order->status === 'processing'): ?>
+                                        <button class="status-btn ship-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="shipped">Mark Shipped</button>
+                                        <button class="status-btn cancel-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="cancelled">Cancel Order</button>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                            <div class="order-details-hidden">
+                    <?php endif; ?>
 
+                    <div class="order-item">
+                        <div class="order-image">
+                            <img src="<?php echo URLROOT . '/' . htmlspecialchars($order->image); ?>" alt="<?php echo htmlspecialchars($order->product_name); ?>">
+                        </div>
+                        <div class="order-details">
+                            <p>Item: <?php echo htmlspecialchars($order->product_name); ?></p>
+                            <p>Quantity: <?php echo htmlspecialchars($order->quantity); ?></p>
+                            <p>Price: Rs.<?php echo number_format($order->price, 2); ?></p>
+                            
+                        </div>
+                    </div>
 
-            </div>
-
-            <div class="order-card" data-status="received">
-                <div class="order-image">
-                    <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Jersey">
+                    <?php 
+                    $currentOrderId = $order->orderId;
+                endforeach;
+                
+                if (!empty($data['orders'])): ?>
+                    </div>
                 </div>
-                <div class="order-details">
-                    <p>Order <strong>#13234568</strong></p>
-                    <p>GPA Jersey</p>
-                    <p>Qty: 1</p>
-                    <p>Total: Rs.500.00</p>
-                    <p>Status: <span class="status-received">Received</span></p>
-                </div>
-
-                <div class="order-date">
-                    <p>Placed on 02 January 2024 12.30.45</p>
-                </div>
-                <div class="order-actions">
-        <button class="update-btn">Update</button>
-        <button class="cancel-btn">Cancel</button>
-    </div>
-            </div>
-
-            <div class="order-card" data-status="to-be-received">
-                <div class="order-image">
-                    <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Jersey">
-                </div>
-                <div class="order-details">
-                    <p>Order <strong>#13234569</strong></p>
-                    <p>GPA Jersey</p>
-                    <p>Qty: 3</p>
-                    <p>Total: Rs.1500.00</p>
-                    <p>Status: <span class="status-received">To be received</span></p>
-                </div>
-
-                <div class="order-date">
-                    <p>Placed on 01 March 2024 10.20.35</p>
-                </div>
-                <div class="order-actions">
-        <button class="update-btn">Update</button>
-        <button class="cancel-btn">Cancel</button>
-    </div>
-            </div>
-            <div class="order-card" data-status="received">
-                <div class="order-image">
-                    <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Jersey">
-                </div>
-                <div class="order-details">
-                    <p>Order <strong>#13234569</strong></p>
-                    <p>GPA Jersey</p>
-                    <p>Qty: 3</p>
-                    <p>Total: Rs.1500.00</p>
-                    <p>Status: <span class="status-received">Received</span></p>
-                </div>
-
-                <div class="order-date">
-                    <p>Placed on 01 March 2024 10.20.35</p>
-                </div>
-                <div class="order-actions">
-        <button class="update-btn">Update</button>
-        <button class="cancel-btn">Cancel</button>
-    </div>
-            </div>
-            <div class="order-card" data-status="to-be-received">
-                <div class="order-image">
-                    <img src="/GPA-FrontEnd/public/images/academy/gloves.jpg" alt="GPA Jersey">
-                </div>
-                <div class="order-details">
-                    <p>Order <strong>#13234569</strong></p>
-                    <p>GPA Jersey</p>
-                    <p>Qty: 3</p>
-                    <p>Total: Rs.1500.00</p>
-                    <p>Status: <span class="status-received">To be received</span></p>
-                </div>
-
-                <div class="order-date">
-                    <p>Placed on 01 March 2024 10.20.35</p>
-                </div>
-                <div class="order-actions">
-        <button class="update-btn">Update</button>
-        <button class="cancel-btn">Cancel</button>
-    </div>
-            </div>
-
+                <?php endif; ?>
+            <?php else: ?>
+                <p class="no-orders">No orders found.</p>
+            <?php endif; ?>
         </div>
     </div>
 
-    <script src="/GPA-FrontEnd/public/js/manager/academy/orderhistory.js"></script>
-    <script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>
-    </div>
-</body>
-<?php include APPROOT . '/views/components/footer.php'; ?>
+    <script>
+        document.querySelectorAll('.order-summary').forEach(summary => {
+            summary.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('status-btn')) {
+                    const card = summary.closest('.order-card');
+                    card.classList.toggle('expanded');
+                }
+            });
+        });
 
+        const processingBtn = document.getElementById('processingBtn');
+        const shippedBtn = document.getElementById('shippedBtn');
+        const completedBtn = document.getElementById('completedBtn');
+        const cancelledBtn = document.getElementById('cancelledBtn');
+        const searchBar = document.getElementById('searchBar');
+        const orderCards = document.querySelectorAll('.order-card');
+
+        function filterOrders(status) {
+            const searchQuery = searchBar.value.toLowerCase();
+
+            orderCards.forEach(card => {
+                const cardStatus = card.getAttribute('data-status');
+                const cardSummaryText = card.querySelector('.order-summary').textContent.toLowerCase();
+
+                if ((cardStatus === status || status === 'all') &&
+                    (cardSummaryText.includes(searchQuery) || searchQuery === '')) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.querySelectorAll('.status-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const orderId = this.dataset.orderid;
+                const status = this.dataset.status;
+                
+                fetch('/GPA-FrontEnd/pages/updateOrderStatus', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `orderId=${orderId}&status=${status}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.reload();
+                    }
+                });
+            });
+        });
+
+        processingBtn.addEventListener('click', () => {
+            filterOrders('processing');
+            processingBtn.classList.add('active-tab');
+            [shippedBtn, completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
+        });
+
+        shippedBtn.addEventListener('click', () => {
+            filterOrders('shipped');
+            shippedBtn.classList.add('active-tab');
+            [processingBtn, completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
+        });
+
+        completedBtn.addEventListener('click', () => {
+            filterOrders('completed');
+            completedBtn.classList.add('active-tab');
+            [processingBtn, shippedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
+        });
+
+        cancelledBtn.addEventListener('click', () => {
+            filterOrders('cancelled');
+            cancelledBtn.classList.add('active-tab');
+            [processingBtn, shippedBtn, completedBtn].forEach(btn => btn.classList.remove('active-tab'));
+        });
+
+        searchBar.addEventListener('input', () => {
+            const activeTab = document.querySelector('.active-tab').id.replace('Btn', '').toLowerCase();
+            filterOrders(activeTab);
+        });
+
+        filterOrders('processing');
+    </script>
+</body>
 </html>

@@ -120,6 +120,21 @@
         .profile-buttons button:hover {
             background-color: #777;
         }
+
+        /*add today */
+        .profile-buttons button#updateBtn {
+    display: none;
+    background-color: #555;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+        
     </style>
 </head>
 
@@ -134,8 +149,8 @@
 
 
 <div class="profile-container">
-    <div class="profile-left">
-    <img id="profile-image" src="<?php echo isset($data['player']->image) ? '/GPA-FrontEnd/public/images/players/' . $data['player']->image : '/GPA-FrontEnd/public/images/academy/pathirana.png'; ?>" alt="Player Image">
+<div class="profile-left">
+    <img id="profile-image" src="<?php echo isset($data['player']->image) ? '/GPA-FrontEnd/' . $data['player']->image : '/GPA-FrontEnd/public/images/academy/pathirana.png'; ?>" alt="Player Image">
     <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <h2><?php echo isset($data['player']) ? htmlspecialchars($data['player']->firstName . ' ' . $data['player']->lastName) : 'Name Not Available'; ?></h2>
         <p><?php echo isset($data['player']) ? htmlspecialchars($data['player']->playerId) : 'ID Not Available'; ?><br>
@@ -188,6 +203,7 @@
                 input.removeAttribute('readonly');
                 input.style.backgroundColor = '#222';
             });
+            updateBtn.style.display = 'block';
             updateBtn.disabled = false;
 
             
@@ -207,22 +223,21 @@
         });
 
         updateBtn.addEventListener('click', async () => {
-    const updatedData = {
-        playerId: "<?php echo $_SESSION['user_id']; ?>",
-        dateOfBirth: document.getElementById('dob').value,
-        gender: document.getElementById('gender').value,
-        contactNumber: document.getElementById('phone-number').value,
-        email: document.getElementById('email').value,
-        image: imageUpload.files[0] ? '/public/images/players/' + imageUpload.files[0].name : "<?php echo isset($data['player']->image) ? $data['player']->image : '/GPA-FrontEnd/public/images/academy/pathirana.png'; ?>"
-    };
+    const formData = new FormData();
+    formData.append('playerId', "<?php echo $_SESSION['user_id']; ?>");
+    formData.append('dateOfBirth', document.getElementById('dob').value);
+    formData.append('gender', document.getElementById('gender').value);
+    formData.append('contactNumber', document.getElementById('phone-number').value);
+    formData.append('email', document.getElementById('email').value);
+    
+    if (imageUpload.files[0]) {
+        formData.append('image', imageUpload.files[0]);
+    }
 
     try {
         const response = await fetch('/GPA-FrontEnd/players/updateProfile', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(updatedData)
+            body: formData
         });
 
         const result = await response.json();

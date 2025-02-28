@@ -34,7 +34,7 @@
                         header('Content-Type: application/json');
                         echo json_encode([
                             'success' => true,
-                            'message' => 'Session status updated to Unpaid.',
+                            'message' => 'Session status updated to Completed.',
                             'sessionId' => $sessionId
                         ]);
                         exit();

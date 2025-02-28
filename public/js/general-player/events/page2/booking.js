@@ -23,12 +23,12 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     async function updateCalendarWithConfirmedDates() {
-        // Fetch dates only if cache is empty
         if (confirmedDatesCache.size === 0) {
             await fetchConfirmedDates();
         }
-
+    
         const dateElements = document.querySelectorAll('.calendar-day');
+        const today = new Date();
         
         dateElements.forEach(dateElement => {
             if (!dateElement.textContent.trim()) return;
@@ -38,19 +38,31 @@ document.addEventListener("DOMContentLoaded", function() {
             const year = currentDate.getFullYear();
             const fullDate = `${year}-${month}-${day}`;
             
+            const elementDate = new Date(fullDate);
+            const diffDays = Math.ceil((elementDate - today) / (1000 * 60 * 60 * 24));
+    
             if (confirmedDatesCache.has(fullDate)) {
+                // Keep existing red styling for confirmed dates
                 dateElement.classList.add('confirmed-date');
                 dateElement.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
                 dateElement.style.pointerEvents = 'none';
                 dateElement.style.color = '#999';
+            } else if (diffDays >= 0 && diffDays <= 2) {
+                // Add yellow styling for next 3 days (including today)
+                dateElement.classList.add('restricted-date');
+                dateElement.style.backgroundColor = 'rgba(255, 255, 0, 0.2)';
+                dateElement.style.pointerEvents = 'none';
+                dateElement.style.color = '#999';
             } else {
-                dateElement.classList.remove('confirmed-date');
+                // Reset styling for available dates
+                dateElement.classList.remove('confirmed-date', 'restricted-date');
                 dateElement.style.backgroundColor = '';
                 dateElement.style.pointerEvents = '';
                 dateElement.style.color = '';
             }
         });
     }
+    
 
     if (calendar) {
         // Initial fetch and update

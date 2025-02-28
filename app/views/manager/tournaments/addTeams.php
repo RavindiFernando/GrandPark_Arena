@@ -28,7 +28,6 @@
 <body>
     <!-- Navbar -->
     <div class="navbar">
-        <!-- Include Navbar Here -->
         <?php include APPROOT . '/views/components/navbar.php'; ?>
     </div>
 
@@ -49,37 +48,20 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Hardcoded Rows -->
-                    <tr>
-                        <td>Team Alpha</td>
-                        <td>Tournament A</td>
-                        <td>Manager John Doe</td>
-                        <td><button class="add-team-btn">Add Team</button></td>
-                    </tr>
-                    <tr>
-                        <td>Team Bravo</td>
-                        <td>Tournament B</td>
-                        <td>Manager Jane Smith</td>
-                        <td><button class="add-team-btn">Add Team</button></td>
-                    </tr>
-                    <tr>
-                        <td>Team Charlie</td>
-                        <td>Tournament C</td>
-                        <td>Manager Mark Taylor</td>
-                        <td><button class="add-team-btn">Add Team</button></td>
-                    </tr>
-                    <tr>
-                        <td>Team Delta</td>
-                        <td>Tournament D</td>
-                        <td>Manager Sarah Johnson</td>
-                        <td><button class="add-team-btn">Add Team</button></td>
-                    </tr>
-                    <tr>
-                        <td>Team Echo</td>
-                        <td>Tournament E</td>
-                        <td>Manager Emma Wilson</td>
-                        <td><button class="add-team-btn">Add Team</button></td>
-                    </tr>
+                    <?php if (!empty($data['acceptedTeams'])): ?>
+                        <?php foreach ($data['acceptedTeams'] as $team): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($team->teamName) ?></td>
+                                <td><?= htmlspecialchars($team->tournamentName) ?></td>
+                                <td><?= htmlspecialchars($team->managerName) ?></td>
+                                <td><button class="add-team-btn">Add Team</button></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="4">No accepted teams available.</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

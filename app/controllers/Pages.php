@@ -20,6 +20,8 @@
             $this->view('v_about', $data);
         }
 
+        
+
         public function netBooking() {
             // Load the view
             require_once APPROOT . '/views/general-player/sessions/netBooking.php';
@@ -120,18 +122,40 @@
 
     }
 
+    public function managerorderhistory() {
+        $managerOrderModel = $this->model('ManagerOrderModel');
+        $orders = $managerOrderModel->getAllOrders();
+        
+        $data = [
+            'orders' => $orders
+        ];
+    
+        $this->view('manager/academy/orderhistory', $data);
+    }
+    
+        public function updateOrderStatus() {
+            header('Content-Type: application/json');
+            
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $orderId = $_POST['orderId'];
+                $newStatus = $_POST['status'];
+                
+                $managerOrderModel = $this->model('ManagerOrderModel');
+                $success = $managerOrderModel->updateOrderStatus($orderId, $newStatus);
+                
+                echo json_encode(['success' => $success]);
+                exit;
+            }
+        }
+        
+    
     public function manageCoaches()
     {
         // Load the academystore.php file as a view
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/sessions/manageCoaches.php';
 
     }
-    public function managerorderhistory()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/academy/orderhistory.php';
-
-    }
+    
 
     public function manageracschedule()
     {
@@ -250,12 +274,24 @@
         }   */     
 
 
-        public function managerdashboard()
-        {
-            // Load the academystore.php file as a view
-            require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/home/home.php';
-    
-        }    
+        public function managerdashboard() {
+            $events = $this->pagesModel->getUpcomingEvents();
+            $playerCounts = $this->pagesModel->getPlayerCounts();
+            $tournaments = $this->pagesModel->getUpcomingTournaments();
+            $topCoaches = $this->pagesModel->getTopCoaches();
+            
+            $data = [
+                'events' => $events,
+                'players' => $playerCounts,
+                'tournaments' => $tournaments,
+                'coaches' => $topCoaches
+            ];
+            
+            $this->view('manager/home/home', $data);
+        }
+        
+        
+           
     public function admindashboard()
     {
         // Load the academystore.php file as a view
@@ -266,14 +302,23 @@
     public function generalplayerdashboard()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/general-player/home/home.php';
-
+       // require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/general-player/home/home.php';
+       $events = $this->pagesModel-> getEvents();
+       $data = ['events2' => $events];
+       $this->view('general-player/home/home', $data);
     }
 
     public function academyplayerdashboard()
     {
         // Load the academystore.php file as a view
         require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/home.php';
+
+    }
+
+    public function processFeePayment()
+    {
+        // Load the academystore.php file as a view
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/processFeePayment.php';
 
     }
 
@@ -287,20 +332,44 @@
     public function notifications()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/common/notify.php';
+        //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/common/notify.php';
+        $userRole = $_SESSION['user_role'] ?? '';
+    
+        if ($userRole === 'Manager') {
+            // Manager sees all notifications
+            $notifications = $this->pagesModel->getAllNotifications();
+            $data = ['notifications' => $notifications];
+            $this->view('common/notify', $data);
+        } else {
+            // Other users see only their role-specific notifications
+            $notifications = $this->pagesModel->getUserNotifications($userRole);
+            $data = ['notifications' => $notifications];
+            $this->view('common/notify', $data);
+        }
 
     }
 
     public function managenotifications()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/manageNotifications.php';
+        $notifications = $this->pagesModel->getAllNotifications();
+        
+        $data = ['notifications' => $notifications];
+        $this->view('manager/manageNotifications', $data);
+        //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/manager/manageNotifications.php';
 
     }
+
+    
+    
 
     public function gallery() {
         // Load the view
         require_once APPROOT . '/views/common/gallery/gallery.php';
+    } 
+    public function agecategory() {
+        // Load the view
+        require_once APPROOT . '/views/academy-player/academy/agecategory.php';
     } 
 
     public function galleryAdmin() {

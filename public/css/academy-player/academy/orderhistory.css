@@ -10,7 +10,7 @@ body {
 }
 
 .store-header {
-    background-color: #dbdbdb;
+    background: linear-gradient(to right, #1a1a1a, #333);
     padding: 20px;
     display: flex;
     justify-content: space-between;
@@ -20,7 +20,8 @@ body {
 
 .store-header h1 {
     font-size: 24px;
-    color: #000;
+    color: #fff;
+    margin-left: 50px;
 }
 
 .header-buttons {
@@ -29,7 +30,7 @@ body {
 }
 
 .header-buttons .white-btn:hover {
-    background-color: #000;
+    background-color: #121111;
     color: #fff;
 }
 
@@ -77,7 +78,7 @@ body {
     max-width: 300px;
     padding: 10px;
     border: none;
-    background-color: #565656;
+    background: #000;
     border-radius: 10px 10px 0 0;
     font-size: 16px;
     font-weight: bold;
@@ -97,11 +98,11 @@ body {
 .order-container {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
     margin-left: 50px;
     width: 95%;
     margin-top: 0px;
-    background-color: #dbdbdb;
+    background: linear-gradient(to right, #1a1a1a, #333);
 
 }
 
@@ -115,7 +116,7 @@ body {
     border-radius: 10px;
     position: relative;
     font-family: 'Arial', sans-serif;
-    margin-bottom: 40px;
+    margin-bottom: 10px;
 }
 
 .order-summary {
@@ -156,11 +157,32 @@ width: 100%;
     max-width: 1200px;
     margin: auto;
     margin-top: 20px;
-    background-color: #dbdbdb;
+    background: linear-gradient(to right, #1a1a1a, #333);
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+/* Enhanced button hover effects */
+.header-buttons .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(211, 47, 47, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* Search bar hover effect */
+.search-bar:hover {
+    background-color: #1a1a1a;
+    border: 1px solid #d32f2f;
+    transition: all 0.3s ease;
+}
+
+/* Search bar focus effect */
+.search-bar:focus {
+    outline: none;
+    background-color: #1a1a1a;
+    border: 1px solid #d32f2f;
+    box-shadow: 0 0 5px rgba(211, 47, 47, 0.3);
+}
 
 

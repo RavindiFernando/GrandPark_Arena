@@ -1,7 +1,6 @@
 * {
     margin: 0;
     padding: 0;
-   
 }
 
 body {
@@ -13,7 +12,7 @@ body {
 h2 {
     text-align: center;
     color: #ffffff;
-    margin: 40px 0;
+    margin: 0px 0 0px 0; /* Reduced bottom margin */
     font-size: 2.2em;
     font-weight: 600;
     letter-spacing: 1px;
@@ -23,63 +22,92 @@ h2 {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    animation: tableReveal 0.8s ease-out forwards;
 }
 
 .schedule-table {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 2px;
-    background: #ccc;
-    border-radius: 12px;
+    border-spacing: 1px; /* Reduced from 3px to 1px for tighter cells */
+    background: #484848;
+    border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
 .schedule-table thead th {
-    background-color: #2c3e50;
-    color: #ffffff;
-    padding: 20px 15px;
-    font-weight: 500;
-    font-size: 0.95rem;
+    padding: 25px 20px;
+    font-weight: 600;
+    font-size: 1rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border: 1px solid #34495e;
+    letter-spacing: 1px;
+    border: none;
+    position: relative;
+    background-color: #1d1d1d;
+    color: #ffffff;
+}
+
+.schedule-table thead th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #d32f2f, transparent);
 }
 
 .schedule-table tbody td {
-    padding: 18px;
+    padding: 22px;
     text-align: center;
-    color: #34495e;
-    font-size: 0.9rem;
-    border: 1px solid #97a8bf;
-    background-color: #ffffff;
-    transition: all 0.3s ease;
+    color: #fff;
+    font-size: 0.95rem;
+    border: none;
+    background-color: #484848;
+    transition: all 0.4s ease;
+    line-height: 1.5;
+    vertical-align: middle;
 }
 
 .schedule-table tbody td:first-child {
     font-weight: 600;
-    color: #2c3e50;
-    background-color: #f8fafc;
+    color: #fff;
+    background-color: #484848;
     border-left: 2px solid #2c3e50;
 }
 
 .schedule-table tbody tr:hover td {
-    background-color: #f8fafc;
-    transform: scale(1.01);
+    transform: scale(1.01) translateX(5px);
+    
 }
 
 .schedule-table tbody td:not(:empty):not(:first-child) {
-    background:  #c4e0ed;
-    color: #000;
-    border-radius: 6px;
-    margin: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    border-radius: 8px;
+    margin: 6px;
     font-weight: 500;
-    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
-    border: 2px solid #962d18;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    animation: glowCell 3s infinite;
 }
+
 
 .schedule-table tbody tr {
     border-bottom: 2px solid #eef2f7;
+    opacity: 0;
+}
+
+.schedule-table tbody tr.animate {
+    animation: slideInRow 0.5s ease-out forwards;
+}
+
+.schedule-table tbody td br {
+    content: "";
+    display: block;
+    margin: 5px 0;
 }
 
 @media (max-width: 768px) {
@@ -96,8 +124,6 @@ h2 {
         font-size: 1.8em;
     }
 }
-
-/* Add these animations to your existing CSS */
 
 @keyframes fadeInScale {
     from {
@@ -127,42 +153,55 @@ h2 {
     100% { box-shadow: 0 0 5px rgba(52, 152, 219, 0.3); }
 }
 
-/* Apply animations to elements */
-.schedule-table {
-    animation: fadeInScale 0.8s ease-out;
+@keyframes tableReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.schedule-table tbody tr {
-    opacity: 0;
-}
-
-.schedule-table tbody tr.animate {
-    animation: slideInRow 0.5s ease-out forwards;
-}
-
-.schedule-table tbody td:not(:empty):not(:first-child) {
-    animation: glowCell 3s infinite;
-}
-
-h2 {
-    animation: fadeInScale 1s ease-out;
+.schedule-table thead th {
+    border: 1px solid #000000; /* Added visible border */
 }
 
 .schedule-table tbody td {
-    padding: 18px;
-    text-align: center;
-    color: #34495e;
-    font-size: 0.9rem;
-    border: 1px solid #97a8bf;
-    background-color: #ffffff;
-    transition: all 0.3s ease;
-    /* Add these lines */
-    line-height: 1.5;
-    vertical-align: middle;
+    border: 1px solid #0000002b; /* Added visible border */
 }
 
-.schedule-table tbody td br {
-    content: "";
-    display: block;
-    margin: 5px 0;
+.schedule-table tbody td:not(:empty):not(:first-child) {
+    border: 1px solid #000408; /* Added visible border for filled cells */
 }
+
+.category-btn-container {
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.category-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0px;
+    padding: 12px 24px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+    background: #e53935;
+}
+
+.category-btn i {
+    font-size: 16px;
+}
+

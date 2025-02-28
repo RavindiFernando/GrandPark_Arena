@@ -13,6 +13,7 @@
     margin-right: 5px;
 }
 
+
 .password-container {
     position: relative;
     width: 100%;
@@ -20,19 +21,21 @@
 
 .toggle-password {
     position: absolute !important;
-    right: 35px !important;  /* Moved the eye icon more to the left */
-    top: 50% !important;
+    right: 40px !important;
+    top: 54% !important;
     transform: translateY(-50%) !important;
     cursor: pointer !important;
     z-index: 10;
 }
 
 .fa-lock {
-    right: 10px;  /* Changed from left to right positioning */
     position: absolute;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
 }
+
+
 </style>
 </head>
 <body>
@@ -53,9 +56,9 @@
         </div>
         <div class="right-section">
             <form method="POST" action="">
-                <h2>Hello Again!</h2>
-                <p>Welcome back, you've been missed!</p>
-                
+            <h2>Welcome to Grand Park Arena</h2>
+<p>Please enter your credentials to access your account</p>
+
                 <div class="input-icon">
                     <input type="email" name="email" value="<?php echo isset($data['email']) ? $data['email'] : ''; ?>" placeholder="Enter email">
                     <i class="fas fa-envelope"></i>

@@ -90,8 +90,95 @@ class M_Event2
         }
     }
     
+    public function getManualPaymentBookings() {
+        $this->db->query('SELECT * FROM `event` WHERE status = "confirmed"');
+        
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: " . $this->db->error());
+        }
+    }
+    
+    
+    public function UpdateEventById4($eventId) {
+        $currentDate = date('Y-m-d');
+        $query = "UPDATE `event` 
+                  SET `pay_status` = 'paid',
+                      `paid_date` = :paid_date 
+                  WHERE `eventId` = :eventId";
+    
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':paid_date', $currentDate);
+        
+        return $this->db->execute();
+    }
 
+    public function getUpcomingEvents() {
+        $currentDate = date('Y-m-d');
+        $this->db->query('SELECT * FROM `event` WHERE date >= :currentDate AND status = "confirmed" ORDER BY date ASC LIMIT 2');
+        $this->db->bind(':currentDate', $currentDate);
+        
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: " . $this->db->error());
+        }
+    }
+    
+    public function addNotification($data)
+    {
+        $query = "INSERT INTO manage_Notification (role, description, image) VALUES (:role, :description, :image)";
+        $this->db->query($query);
+        $this->db->bind(':role', $data['role']);
+        $this->db->bind(':description', $data['description']);
+        $this->db->bind(':image', $data['image']);
 
+        return $this->db->execute();
+    }
+
+    public function getAllNotifications() {
+        $this->db->query('SELECT * FROM manage_Notification ORDER BY id DESC');
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        }
+        return [];
+    }
+
+    public function deleteNotification($id) {
+        $this->db->query('DELETE FROM manage_Notification WHERE id = :id');
+        $this->db->bind(':id', $id);
+        return $this->db->execute();
+      }
+    
+      public function updateNotification($id, $data) {
+        $query = "UPDATE manage_Notification 
+                  SET role = :role, 
+                      description = :description";
+        
+        // Only update image if provided
+        if ($data['image']) {
+            $query .= ", image = :image";
+        }
+        
+        $query .= " WHERE id = :id";
+        
+        $this->db->query($query);
+        $this->db->bind(':id', $id);
+        $this->db->bind(':role', $data['role']);
+        $this->db->bind(':description', $data['description']);
+        
+        if ($data['image']) {
+            $this->db->bind(':image', $data['image']);
+        }
+        
+        return $this->db->execute();
+    }
+    
+    
+    
+    
 
     }
 

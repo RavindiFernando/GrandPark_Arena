@@ -12,6 +12,9 @@
 
     //WEBSITE_NAME
     define('SITENAME', 'GrandParkArena');
+    define('STRIPE_PUBLISHABLE_KEY', '');
+define('STRIPE_SECRET_KEY', 'sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg');
+
 
     /* $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 

@@ -119,7 +119,7 @@
                 <?php foreach ($data['tournaments'] as $team): ?>
                     <?php if ($team->status === 'confirmed'): ?>
                         <tr>
-                            <td><?= htmlspecialchars($team->category) ?></td>
+                            <td><?= htmlspecialchars($team->teamName) ?></td>
                             <td><?= htmlspecialchars($team->tournamentName) ?></td>
                             <td><?= htmlspecialchars($team->managerName) ?></td>
                         </tr>

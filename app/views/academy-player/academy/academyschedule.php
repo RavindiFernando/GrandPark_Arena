@@ -26,6 +26,12 @@ authCheck(['Academy-Player']);
 <body>
     <div class="schedule-container">
         <h2>Academy Schedule</h2>
+        <div class="category-btn-container">
+        <a href="<?php echo URLROOT; ?>/pages/agecategory" class="category-btn">
+            <i class="fas fa-users"></i>
+            View Age Categories
+        </a>
+    </div>
         <table class="schedule-table">
             <thead>
                 <tr>

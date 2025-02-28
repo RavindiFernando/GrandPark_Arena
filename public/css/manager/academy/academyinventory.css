@@ -235,11 +235,49 @@ main {
    
 }
 
+header {
+    background: linear-gradient(270deg, #1a1a1a, #333, #1a1a1a);
+    background-size: 200% 200%;
+    animation: gradientFlow 10s ease infinite;
+    padding: 30px;
+    margin-bottom: 0px;
+}
 
+.logo h1 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+}
 
+.header-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+}
 
+#add-item, #category-filter {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #1a1a1a;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
 
+#search-item {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 300px;
+}
 
+#category-filter {
+    padding: 10px;
+    background-color: #34495e;
+}
 
 
 

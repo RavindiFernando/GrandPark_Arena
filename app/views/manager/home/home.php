@@ -27,66 +27,57 @@
             <h3 class="welcome-text">Welcome to the Grand Park Arena Manager's Portal!</h3>
         </header>
         <div class="dashboard-grid">
-            <div class="box box-coaches">
-                <h4>Top Coaches</h4>
-                <ul>
-                    <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach1.jpg" alt="Coach 1" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">Vajira Sampath</p>
-                                <p class="sessions-booked">Sessions Booked: 80</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach2.jpg" alt="Coach 2" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">John Doe</p>
-                                <p class="sessions-booked">Sessions Booked: 75</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="coach-info">
-                            <img src="/GPA-FrontEnd/public/images/coaches/coach3.jpeg" alt="Coach 3" class="coach-image">
-                            <div class="coach-details">
-                                <p class="coach-name">Alice Johnson</p>
-                                <p class="sessions-booked">Sessions Booked: 70</p>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+        <div class="box box-coaches">
+    <h4>Top Coaches</h4>
+    <ul>
+        <?php foreach ($data['coaches'] as $coach): ?>
+            <li>
+                <div class="coach-info">
+                <img src="/GPA-FrontEnd/<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
+
+
+                    <div class="coach-details">
+                        <p class="coach-name"><?php echo htmlspecialchars($coach->name); ?></p>
+                        
+                        <p class="charge-rate">Charge per Hour: $<?php echo htmlspecialchars($coach->chargePerHour); ?></p>
+                    </div>
+                </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</div>
+
 
             <!-- Players Box -->
             <!-- Players Box -->
             <div class="box box-players">
-                <h4>Players</h4>
-                <p>Total Players: 150</p>
-                <p>Academy Players: 100</p>
-                <p>General Players: 50</p>
-            </div>
+    <h4>Players</h4>
+    <p>Total Players: <?php echo $data['players']['total']; ?></p>
+    <p>Academy Players: <?php echo $data['players']['academy']; ?></p>
+    <p>General Players: <?php echo $data['players']['general']; ?></p>
+</div>
+
 
 
             <!-- Upcoming Events Box -->
             <!-- Upcoming Events Box -->
             <div class="box box-events">
-                <h4>Upcoming Events</h4>
-                <div class="event-list">
-                    <div class="event">
-                        <p><strong>Event 1</strong></p>
-                        <p>Date: December 2024</p>
-                        <p>Days Left: <span class="days-left" data-date="2024-12-15"></span></p>
-                    </div>
-                    <div class="event">
-                        <p><strong>Event 2</strong></p>
-                        <p>Date: January 2025</p>
-                        <p>Days Left: <span class="days-left" data-date="2025-01-20"></span></p>
-                    </div>
+    <h4>Upcoming Events</h4>
+    <div class="event-list">
+        <?php if (!empty($data['events'])): ?>
+            <?php foreach ($data['events'] as $event): ?>
+                <div class="event">
+                    <p><strong><?php echo htmlspecialchars($event->event_type); ?></strong></p>
+                    <p>Date: <?php echo htmlspecialchars($event->date); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo htmlspecialchars($event->date); ?>"></span></p>
                 </div>
-            </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No upcoming events found</p>
+        <?php endif; ?>
+    </div>
+</div>
+
             <script>
                 // Function to calculate days left
                 function calculateDaysLeft(dateString) {
@@ -109,20 +100,17 @@
             <!-- Tournaments Box -->
             <!-- Tournaments Box -->
             <div class="box box-tournaments">
-                <h4>Upcoming Tournaments</h4>
-                <div class="tournament-list">
-                    <div class="tournament">
-                        <p><strong>Winter Splash</strong></p>
-                        <p>Date:10 December 2024</p>
-                        <p>Days Left: <span class="days-left" data-date="2024-12-10"></span></p>
-                    </div>
-                    <div class="tournament">
-                        <p><strong>King of Thrones</strong></p>
-                        <p>Date: 15 January 2025</p>
-                        <p>Days Left: <span class="days-left" data-date="2025-01-15"></span></p>
-                    </div>
-                </div>
+    <h4>Upcoming Tournaments</h4>
+    <div class="tournament-list">
+        <?php foreach ($data['tournaments'] as $tournament): ?>
+            <div class="tournament">
+                <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
             </div>
+        <?php endforeach; ?>
+    </div>
+</div>
             <script>
                 // Function to calculate days left
                 function calculateDaysLeft(dateString) {

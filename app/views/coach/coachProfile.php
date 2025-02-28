@@ -86,6 +86,19 @@
             cursor: pointer;
             transition: 0.3s;
         }
+
+        .profile-buttons button#updateBtn {
+    display: none;
+    background-color: #555;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
     </style>
 </head>
 
@@ -93,9 +106,9 @@
     <?php include APPROOT . '/views/components/navbar.php'; ?>
     
     <div class="profile-container">
-        <div class="profile-left">
-        <img id="profile-image" src="<?php echo isset($data['coach']->image) ? '/GPA-FrontEnd/public/images/coaches/' . $data['coach']->image : '/GPA-FrontEnd/public/images/cricketer.png'; ?>" alt="Coach Image">
-        <input type="file" id="image-upload" accept="image/*" style="display: none;">
+    <div class="profile-left">
+    <img id="profile-image" src="<?php echo isset($data['coach']->image) && !empty($data['coach']->image) ? '/GPA-FrontEnd/' . $data['coach']->image : '/GPA-FrontEnd/public/images/academy/pathirana.png'; ?>" alt="Coaching Image">
+    <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <p><?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->coachId) : 'ID Not Available'; ?><br>
            <?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->name) : '0'; ?> </p>
         </div>
@@ -141,6 +154,7 @@
                 input.removeAttribute('readonly');
                 input.style.backgroundColor = '#222';
             });
+            updateBtn.style.display = 'block'; 
             updateBtn.disabled = false;
 
             profileImage.style.cursor = 'pointer';
@@ -158,42 +172,40 @@
         });
 
         updateBtn.addEventListener('click', async () => {
-    const updatedData = {
-        coachId: "<?php echo $_SESSION['user_id']; ?>",
-        specialties: document.getElementById('specialties').value,
-        credentials: document.getElementById('credentials').value,
-        chargePerHour: document.getElementById('charge-per-hour').value,
-        description: document.getElementById('description').value,
-        contactNumber: document.getElementById('contact-number').value,
-        email: document.getElementById('email').value,
-                image: imageUpload.files[0] ? imageUpload.files[0].name : "<?php echo isset($data['coach']->image) ? $data['coach']->image : ''; ?>"
-    };
-    try {
-    const response = await fetch('/GPA-FrontEnd/coaching/updateProfile', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(updatedData)
-    });
-
-    const result = await response.json();
+    const formData = new FormData();
+    formData.append('coachId', "<?php echo $_SESSION['user_id']; ?>");
+    formData.append('specialties', document.getElementById('specialties').value);
+    formData.append('credentials', document.getElementById('credentials').value);
+    formData.append('chargePerHour', document.getElementById('charge-per-hour').value);
+    formData.append('description', document.getElementById('description').value);
+    formData.append('contactNumber', document.getElementById('contact-number').value);
+    formData.append('email', document.getElementById('email').value);
     
-    if (result.status === 'success') {
-        inputs.forEach(input => {
-            input.setAttribute('readonly', true);
-            input.style.backgroundColor = '#444';
-        });
-        updateBtn.disabled = true;
-        alert("Profile updated successfully!");
-        window.location.reload();
-    } else {
-        throw new Error(result.message || 'Update failed');
+    if (imageUpload.files[0]) {
+        formData.append('image', imageUpload.files[0]);
     }
-} catch (error) {
-    console.error('Error:', error);
-    alert("Error updating profile: " + error.message);
-}
+
+    try {
+        const response = await fetch('/GPA-FrontEnd/coaching/updateProfile', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            inputs.forEach(input => {
+                input.setAttribute('readonly', true);
+                input.style.backgroundColor = '#444';
+            });
+            updateBtn.disabled = true;
+            alert("Profile updated successfully!");
+            window.location.reload();
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert("Error updating profile");
+    }
 });
 
     </script>

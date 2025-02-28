@@ -87,7 +87,12 @@
                                 ?>
                             </div>
                             <button class="payment-details-toggle" data-title="Payment Details">
-                                <i class="fas fa-info-circle"></i>
+                                <?php if ($session->amountPaid == $session->totalAmount): ?>
+                                    <i class="fas fa-info-circle"></i>
+                                <?php else: ?>
+                                    <i class="fas fa-circle-chevron-down"></i>
+                                <?php endif; ?>
+                                
                             </button>
                             
                             <!-- Payment details dropdown (hidden by default) -->
@@ -110,18 +115,51 @@
                                             Mark as Fully Paid
                                         </button>
                                     <?php endif; ?>
+                                    <!-- Popup Modal for Payment -->
+                                    <div id="confirmation3" class="popup">
+                                    <div id="content">
+                                        <p>Are you sure you want to mark this session as fully paid?</p>
+                                        <div class="buttons">
+                                        <button id="confirmYes3" class="confirm-button yes-button" data-id="">Yes</button>
+                                        <button id="confirmNo3" class="confirm-button no-button">No</button>
+                                        </div>
+                                    </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <div class="table-cell ">
                         <div class="button-container">
+                        <?php if ($session->amountPaid == $session->totalAmount): ?>
                             <button class="complete-button" data-title="Mark as Completed" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-check"></i>
                             </button>
+                            <?php endif; ?>
+                            <!-- Popup Modal for Accept/Complete -->
+                            <div id="confirmation" class="popup">
+                                    <div id="content">
+                                        <p>Are you sure you want to mark this session as 'Completed'?</p>
+                                        <div class="buttons">
+                                        <button id="confirmYes" class="confirm-button yes-button" data-id="">Yes</button>
+                                        <button id="confirmNo" class="confirm-button no-button">No</button>
+                                        </div>
+                                    </div>
+                            </div>
                             <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-times"></i>
                             </button>
-                            
+                            <!-- Popup Modal for Decline/Cancel -->
+                            <div id="confirmation2" class="popup">
+                            <div id="content">
+                                <p>Are you sure you want to cancel this session?</p>
+                                <label for="cancellationReason">Cancellation Reason:</label>
+                                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                <div class="buttons">
+                                <button id="confirmYes2" class="confirm-button yes-button" data-id="">Yes</button>
+                                <button id="confirmNo2" class="confirm-button no-button">No</button>
+                                </div>
+                            </div>
+                            </div>
                         </div>
                         </div>
                     </div>
@@ -132,7 +170,7 @@
                 </div>
             <?php endif; ?>
         </div>
-
+        
         <!-- Completed Tab -->
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
@@ -266,49 +304,18 @@
             <?php endif; ?>
         </div>
 
-        <!-- Popup Modal for Accept -->
-        <div id="confirmation" class="popup">
-            <div id="content">
-                <p>Are you sure you want to mark this session as 'Completed'?</p>
-                <div class="buttons">
-                    <button id="confirmYes" class="confirm-button yes-button">Yes</button>
-                    <button id="confirmNo" class="confirm-button no-button">No</button>
-                </div>
-            </div>
-        </div>
+        
 
-        <!-- Popup Modal for Decline -->
-        <div id="confirmation2" class="popup">
-            <div id="content">
-                <p>Are you sure you want to cancel this session?</p>
-                <label for="cancellationReason">Cancellation Reason:</label>
-                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
-                
-                <div class="buttons">
-                    <button id="confirmYes2" class="confirm-button yes-button">Yes</button>
-                    <button id="confirmNo2" class="confirm-button no-button">No</button>
-                </div>
-            </div>
-        </div>
+        
 
-        <!-- Popup Modal for Payment -->
-        <div id="confirmation3" class="popup">
-            <div id="content">
-                <p>Are you sure you want to mark this session as fully paid?</p>
-                <div class="buttons">
-                    <button id="confirmYes3" class="confirm-button yes-button">Yes</button>
-                    <button id="confirmNo3" class="confirm-button no-button">No</button>
-                </div>
-            </div>
-        </div>
-
+        
 
         <!-- General Popup Modal -->
         <div id="messageModal" class="popup">
-            <div id="content">
-                <p id="modalMessage">This is a placeholder message.</p>
-                <button id="modalOkButton" class="confirm-button">OK</button>
-            </div>
+        <div id="content">
+            <p id="modalMessage">This is a placeholder message.</p>
+            <button id="modalOkButton" class="confirm-button">OK</button>
+        </div>
         </div>
 
     

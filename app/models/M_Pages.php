@@ -9,5 +9,77 @@
         $this->db->query('SELECT * FROM Users');
         return $this->db->resultSet();
     }
+
+    public function getUpcomingEvents() {
+      $currentDate = date('Y-m-d');
+      $this->db->query('SELECT * FROM `event` WHERE date >= :currentDate AND status = "confirmed" AND pay_status ="paid" ORDER BY date ASC LIMIT 2');
+      $this->db->bind(':currentDate', $currentDate);
+      
+      if ($this->db->execute()) {
+          return $this->db->resultSet();
+      } else {
+          die("Database query failed: " . $this->db->error());
+      }
+  }
+  
+  public function getEvents() {
+    $currentDate = date('Y-m-d');
+    $this->db->query('SELECT COUNT(*) as total_events FROM `event` WHERE date >= :currentDate AND status = "confirmed" AND pay_status="paid"');
+    $this->db->bind(':currentDate', $currentDate);
+    $totalEvents = $this->db->single()->total_events;
+    
+    $this->db->query('SELECT COUNT(*) as upcoming_events FROM `event` WHERE date >= :currentDate AND status = "confirmed"');
+    $this->db->bind(':currentDate', $currentDate);
+    $upcomingEvents = $this->db->single()->upcoming_events;
+    
+    return ['total' => $totalEvents, 'upcoming' => $upcomingEvents];
+}
+
+public function getAllNotifications() {
+  $this->db->query('SELECT * FROM manage_Notification ORDER BY id DESC');
+  if ($this->db->execute()) {
+      return $this->db->resultSet();
+  }
+  return [];
+}
+  
+public function getUserNotifications($userRole) {
+  $this->db->query('SELECT * FROM manage_Notification WHERE role = :role OR role = "all" ORDER BY id DESC');
+  $this->db->bind(':role', $userRole);
+  return $this->db->resultSet();
+}
+
+public function getPlayerCounts() {
+  $this->db->query('SELECT COUNT(*) as total FROM player');
+  $totalPlayers = $this->db->single()->total;
+
+  $this->db->query('SELECT COUNT(*) as academy FROM player WHERE playerType = "academy"');
+  $academyPlayers = $this->db->single()->academy;
+
+  $this->db->query('SELECT COUNT(*) as general FROM player WHERE playerType = "general"');
+  $generalPlayers = $this->db->single()->general;
+
+  return [
+      'total' => $totalPlayers,
+      'academy' => $academyPlayers,
+      'general' => $generalPlayers
+  ];
+}
+
+public function getUpcomingTournaments() {
+  $currentDate = date('Y-m-d');
+  $this->db->query('SELECT tournamentName, startDate FROM tournament WHERE startDate >= :currentDate ORDER BY startDate ASC LIMIT 5');
+  $this->db->bind(':currentDate', $currentDate);
+  
+  return $this->db->resultSet();
+}
+
+public function getTopCoaches() {
+  $this->db->query('SELECT name, credentials,chargePerHour,image FROM coach ORDER BY chargePerHour DESC LIMIT 3');
+  return $this->db->resultSet();
+}
+
+
+  
   }
 ?>

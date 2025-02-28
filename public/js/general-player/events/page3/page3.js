@@ -248,6 +248,7 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
+                    
                     const alert = document.createElement('div');
                     alert.className = 'alert-success';
                     alert.textContent = 'Successfully cancelled the event!';
@@ -265,6 +266,7 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         }
         
+
         
         
 

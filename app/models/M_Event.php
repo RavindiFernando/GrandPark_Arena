@@ -146,11 +146,18 @@ class M_Event
     
 
     public function updateStatusToRefunded($eventId) {
-        $this->db->query('UPDATE event SET status = :status WHERE eventId = :eventId');
+        $currentDate = date('Y-m-d');
+        
+        $this->db->query("UPDATE event SET status = :status, cancel_date = :cancel_date 
+                          WHERE eventId = :eventId AND pay_status = 'paid'");
+        
         $this->db->bind(':status', 'refunded');
+        $this->db->bind(':cancel_date', $currentDate);
         $this->db->bind(':eventId', $eventId);
+        
         return $this->db->execute();
     }
+    
     
 
     // add to payment process
@@ -169,6 +176,13 @@ class M_Event
         return $this->db->single();
     }
     
+    public function updateCancellationDate($eventId) {
+        $currentDate = date('Y-m-d');
+        $this->db->query("UPDATE event SET cancel_date = :cancel_date WHERE eventId = :eventId AND pay_status = 'paid'");
+        $this->db->bind(':cancel_date', $currentDate);
+        $this->db->bind(':eventId', $eventId);
+        return $this->db->execute();
+    }
     
     
     }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,12 +9,14 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
+
 <body>
     <!-- Navbar HTML -->
     <nav id="navbar">
-        <div class="navbar__logo">
-            <img src="/GPA-FrontEnd/public/images/logo.png" alt="GPA Cricket Logo">
-        </div>
+    <div class="navbar__logo">
+        <img src="/GPA-FrontEnd/public/images/logo.png" alt="GPA Cricket Logo">
+        <span class="brand-name">Grand Park Arena</span>
+    </div>
         <ul id="navbar-links" class="navbar__links">
             <!-- Links will be inserted here based on the user role -->
         </ul>
@@ -30,7 +33,8 @@
     </div>
 
     <script>
-    var userRole = "<?php echo isset($_SESSION['user_role']) ? $_SESSION['user_role'] : 'guest'; ?>";
+        var userRole = "<?php echo isset($_SESSION['user_role']) ? $_SESSION['user_role'] : 'guest'; ?>";
+
         function setNavbar(userRole) {
             const navbarActions = document.getElementById('navbar-actions');
             const navbarLinks = document.getElementById('navbar-links');
@@ -131,6 +135,7 @@
                 `;
             } else if (userRole === 'Academy-Player') {
                 navbarActions.innerHTML = `
+                    <a href="/Gpa-frontend/pages/academyplayerdashboard"><i class="fas fa-th-large"></i></a>
                     <a href="<?php echo URLROOT; ?>/Academyplayers/profile"><i class="fas fa-user"></i></a>
                     <a href="/Gpa-frontend/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
@@ -231,7 +236,7 @@
                     <a href="/GPA-FrontEnd/pages/aboutus"><i class="fas fa-info-circle"></i> About Us</a>
                     <a href="/GPA-FrontEnd/pages/contactus"><i class="fas fa-phone"></i> Contact Us</a>
                     <a href="/GPA-FrontEnd/pages/gallery"><i class="fas fa-images"></i> Gallery</a>`;
-                
+
                 sideNavbar.style.display = 'none';
 
             } else if (userRole === 'Coach') {
@@ -242,7 +247,7 @@
                     <a href="/GPA-FrontEnd/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>`;
 
-                    navbarSecondaryLinks.innerHTML = `
+                navbarSecondaryLinks.innerHTML = `
                     
                     
                     <li>
@@ -259,17 +264,16 @@
                     </li>
                     <li><a href="/Gpa-frontend/chat"><i class="fas fa-comments"></i><span class="navbar-text">Chat with Player</span></a></li>
                 `;
-                
-                /* sideNavbar.style.display = 'none'; */
-    }
-        }
-    //Call the function to set the navbar when the document is ready
-    document.addEventListener('DOMContentLoaded', function() {
-        setNavbar(userRole); // Set navbar based on the role
-    });
 
+                /* sideNavbar.style.display = 'none'; */
+            }
+        }
+        //Call the function to set the navbar when the document is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            setNavbar(userRole); // Set navbar based on the role
+        });
     </script>
 
 </body>
+
 </html>
-    

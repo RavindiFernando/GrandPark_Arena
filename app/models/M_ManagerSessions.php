@@ -84,6 +84,7 @@ class M_ManagerSessions
             die("Database query failed.");
         }
     }
+    
     public function updateAmountPaid($sessionId)
     {
         $this->db->query('UPDATE privateSession

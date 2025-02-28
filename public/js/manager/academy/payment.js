@@ -5,83 +5,78 @@ document.addEventListener('DOMContentLoaded', function() {
     const pendingTable = document.getElementById('pending-table');
     const monthSelect = document.getElementById('month-select');
 
-    // Get current month and trigger filter on page load
-    const currentMonth = monthSelect.value;
-    fetch('/GPA-FrontEnd/Academypayment/filterPayments', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: 'month=' + currentMonth
-    })
-    .then(response => response.json())
-    .then(data => {
-        updateTables(data);
+    paidTab.addEventListener('click', function() {
+        paidTab.classList.add('active');
+        pendingTab.classList.remove('active');
+        paidTable.style.display = 'table';
+        pendingTable.style.display = 'none';
     });
 
-    function switchTab(showPaid) {
-        if (showPaid) {
-            paidTable.style.display = 'table';
-            pendingTable.style.display = 'none';
-            paidTab.classList.add('active');
-            pendingTab.classList.remove('active');
-        } else {
-            paidTable.style.display = 'none';
-            pendingTable.style.display = 'table';
-            pendingTab.classList.add('active');
-            paidTab.classList.remove('active');
-        }
-    }
+    pendingTab.addEventListener('click', function() {
+        pendingTab.classList.add('active');
+        paidTab.classList.remove('active');
+        pendingTable.style.display = 'table';
+        paidTable.style.display = 'none';
+    });
 
     monthSelect.addEventListener('change', function() {
-        fetch('/GPA-FrontEnd/Academypayment/filterPayments', {
+        const selectedMonth = this.value;
+        
+        fetch('/GPA-FrontEnd/academypayment/filterPayments', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
             },
-            body: 'month=' + this.value
+            body: JSON.stringify({ month: selectedMonth })
         })
         .then(response => response.json())
-        .then(data => {
-            updateTables(data);
-        });
+        .then(data => updateTables(data))
+        .catch(error => console.error('Error:', error));
     });
 
     function updateTables(data) {
-        updatePaidTable(data.paid);
-        updatePendingTable(data.pending);
+        updatePaidTable(data.paidPayments);
+        updatePendingTable(data.pendingPayments);
     }
 
     function updatePaidTable(payments) {
         const tbody = paidTable.querySelector('tbody');
-        tbody.innerHTML = payments.map(payment => `
-            <tr>
-                <td>${payment.player_id}</td>
-                <td>${payment.firstName} ${payment.lastName}</td>
-                <td>${new Date(payment.payment_date).toLocaleDateString()}</td>
-                <td>Rs. ${parseFloat(payment.amount).toFixed(2)}</td>
-                <td>${payment.payment_method}</td>
-                <td>${payment.transaction_id}</td>
-            </tr>
-        `).join('');
+        tbody.innerHTML = payments.length ? 
+            payments.map(payment => `
+                <tr>
+                    <td>${payment.player_id}</td>
+                    <td>${payment.firstName} ${payment.lastName}</td>
+                    <td>${formatDate(payment.payment_date)}</td>
+                    <td>Rs. ${formatAmount(payment.amount)}</td>
+                    <td>${payment.payment_method}</td>
+                    <td>${payment.transaction_id}</td>
+                </tr>
+            `).join('') :
+            '<tr><td colspan="6">No paid payments found for this month</td></tr>';
     }
 
     function updatePendingTable(payments) {
         const tbody = pendingTable.querySelector('tbody');
-        tbody.innerHTML = payments.map(payment => `
-            <tr>
-                <td>${payment.player_id}</td>
-                <td>${payment.firstName} ${payment.lastName}</td>
-                <td>${new Date(payment.payment_date).toLocaleDateString()}</td>
-                <td>Rs. ${parseFloat(payment.amount).toFixed(2)}</td>
-                <td>${payment.payment_status}</td>
-            </tr>
-        `).join('');
+        tbody.innerHTML = payments.length ?
+            payments.map(payment => `
+                <tr>
+                    <td>${payment.player_id}</td>
+                    <td>${payment.firstName} ${payment.lastName}</td>
+                    <td>${formatDate(payment.payment_date)}</td>
+                    <td>Rs. ${formatAmount(payment.amount)}</td>
+                    <td>${payment.payment_status}</td>
+                </tr>
+            `).join('') :
+            '<tr><td colspan="5">No pending payments found for this month</td></tr>';
     }
 
-    paidTab.addEventListener('click', () => switchTab(true));
-    pendingTab.addEventListener('click', () => switchTab(false));
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-GB');
+    }
 
-    // Initialize with paid tab active
-    switchTab(true);
+    function formatAmount(amount) {
+        return Number(amount).toFixed(2);
+    }
 });
