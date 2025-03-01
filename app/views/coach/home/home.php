@@ -25,20 +25,30 @@
         <div class="dashboard-grid">
             <!-- Session Statistics Box -->
             <div class="box box-session-stats">
-                <h4>Session Statistics</h4>
-                <p>Sessions This Month: <span id="monthlySessions">15</span></p>
-                <p>Total Sessions: <span id="totalSessions">120</span></p>
-            </div>
+    <h4>Session Statistics</h4>
+    <p>Sessions This Month: <span id="monthlySessions"><?php echo $data['sessionStats']->monthly_sessions; ?></span></p>
+    <p>Total Sessions: <span id="totalSessions"><?php echo $data['sessionStats']->total_sessions; ?></span></p>
+</div>
+
 
             <!-- Upcoming Sessions Box -->
             <div class="box box-upcoming-sessions">
-                <h4>Upcoming Sessions</h4>
-                <ul id="upcomingSessions">
-                    <li>March 5, 2024 - Private Coaching</li>
-                    <li>March 10, 2024 - Net Booking</li>
-                    <li>March 12, 2024 - Group Training</li>
-                </ul>
-            </div>
+    <h4>Upcoming Sessions</h4>
+    <ul id="upcomingSessions">
+        <?php if (!empty($data['upcomingSessions'])): ?>
+            <?php foreach($data['upcomingSessions'] as $session): ?>
+                <li>
+                    <?php echo date('F j, Y', strtotime($session->date)) . ' - ' . 
+                              date('g:i A', strtotime($session->startTime)) . ' - ' . 
+                              $session->type . ' with ' . 
+                              $session->firstName . ' ' . $session->lastName; ?>
+                </li>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <li>No upcoming sessions</li>
+        <?php endif; ?>
+    </ul>
+</div>
 
             <!-- Session Types Comparison Box -->
             <div class="box box-session-summary">
