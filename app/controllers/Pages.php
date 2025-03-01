@@ -319,14 +319,17 @@
         $coachId = $_SESSION['user_id'];
         $sessionStats = $this->pagesModel->getCoachSessionStats($coachId);
         $upcomingSessions = $this->pagesModel->getUpcomingSessions($coachId);
+        $monthlyTypes = $this->pagesModel->getMonthlySessionTypes($coachId);
         
         $data = [
             'sessionStats' => $sessionStats,
-            'upcomingSessions' => $upcomingSessions
+            'upcomingSessions' => $upcomingSessions,
+            'monthlyTypes' => $monthlyTypes
         ];
         
         $this->view('coach/home/home', $data);
     }
+    
     
     
 

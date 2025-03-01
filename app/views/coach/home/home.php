@@ -72,6 +72,7 @@
 
     <script>
         // Example Chart.js scripts for each box
+        /*
         var ctx1 = document.getElementById('sessionChart').getContext('2d');
         var sessionChart = new Chart(ctx1, {
             type: 'bar',
@@ -83,7 +84,44 @@
                     backgroundColor: ['rgba(54, 162, 235, 0.7)', 'rgba(255, 99, 132, 0.7)'],
                 }]
             },
-        });
+        });*/
+
+        var sessionData = <?php 
+    $labels = [];
+    $counts = [];
+    foreach($data['monthlyTypes'] as $type) {
+        $labels[] = $type->type;
+        $counts[] = $type->session_count;
+    }
+    echo json_encode([
+        'labels' => $labels,
+        'counts' => $counts
+    ]);
+?>;
+
+var ctx1 = document.getElementById('sessionChart').getContext('2d');
+var sessionChart = new Chart(ctx1, {
+    type: 'bar',
+    data: {
+        labels: ['Private', 'Academy'],
+        datasets: [{
+            label: 'Sessions per Month',
+            data: [sessionData.counts[0], 7], // Private data from backend, Academy hardcoded
+            backgroundColor: ['rgba(54, 162, 235, 0.7)', 'rgba(255, 99, 132, 0.7)'],
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+
 
         var ctx2 = document.getElementById('progressChart').getContext('2d');
         var progressChart = new Chart(ctx2, {

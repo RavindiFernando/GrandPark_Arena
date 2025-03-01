@@ -106,6 +106,22 @@ public function getUpcomingSessions($coachId) {
   return $this->db->resultSet();
 }
 
-  
+public function getMonthlySessionTypes($coachId) {
+  $this->db->query("SELECT 
+                      type,
+                      COUNT(*) as session_count
+                    FROM privatesession 
+                    WHERE coachId = :coachId 
+                    AND MONTH(date) = MONTH(CURRENT_DATE())
+                    AND YEAR(date) = YEAR(CURRENT_DATE())
+                    AND status = 'confirmed'
+                    GROUP BY type");
+  $this->db->bind(':coachId', $coachId);
+  return $this->db->resultSet();
+}
+
+
+
+
   }
 ?>
