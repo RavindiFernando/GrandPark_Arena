@@ -79,6 +79,32 @@ public function getTopCoaches() {
   return $this->db->resultSet();
 }
 
+public function getCoachSessionStats($coachId) {
+  $this->db->query("SELECT 
+                      (SELECT COUNT(*) FROM privatesession 
+                       WHERE coachId = :coachId 
+                       AND MONTH(date) = MONTH(CURRENT_DATE())
+                       AND YEAR(date) = YEAR(CURRENT_DATE())
+                       AND status = 'confirmed') as monthly_sessions,
+                      (SELECT COUNT(*) FROM privatesession 
+                       WHERE coachId = :coachId 
+                       AND status = 'Confirmed') as total_sessions");
+  $this->db->bind(':coachId', $coachId);
+  return $this->db->single();
+}
+
+public function getUpcomingSessions($coachId) {
+  $this->db->query("SELECT p.*, pl.firstName, pl.lastName 
+                    FROM privatesession p
+                    JOIN player pl ON p.playerId = pl.playerId
+                    WHERE p.coachId = :coachId 
+                    AND p.date >= CURRENT_DATE()
+                    AND p.status = 'confirmed'
+                    ORDER BY p.date ASC, p.startTime ASC
+                    LIMIT 3");
+  $this->db->bind(':coachId', $coachId);
+  return $this->db->resultSet();
+}
 
   
   }

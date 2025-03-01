@@ -315,12 +315,20 @@
 
     }
 
-    public function coachdashboard()
-    {
-        // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/coach/home/home.php';
-
+    public function coachdashboard() {
+        $coachId = $_SESSION['user_id'];
+        $sessionStats = $this->pagesModel->getCoachSessionStats($coachId);
+        $upcomingSessions = $this->pagesModel->getUpcomingSessions($coachId);
+        
+        $data = [
+            'sessionStats' => $sessionStats,
+            'upcomingSessions' => $upcomingSessions
+        ];
+        
+        $this->view('coach/home/home', $data);
     }
+    
+    
 
     public function notifications()
     {
