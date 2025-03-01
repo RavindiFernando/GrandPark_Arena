@@ -133,6 +133,31 @@
     transition: 0.3s;
 }
 
+.success-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: none;
+    animation: slideIn 0.5s ease-out;
+    z-index: 1000;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
     </style>
 </head>
 
@@ -248,12 +273,28 @@
                 input.style.backgroundColor = '#444';
             });
             updateBtn.disabled = true;
-            alert("Profile updated successfully!");
-            window.location.reload();
+            
+            // Show dynamic success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = "Profile updated successfully!";
+            successMessage.style.display = 'block';
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                window.location.reload();
+            }, 3000);
         }
     } catch (error) {
         console.error('Error:', error);
-        alert("Error updating profile");
+        const successMessage = document.getElementById('successMessage');
+        successMessage.textContent = "Error updating profile";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
     }
 });
 
@@ -264,6 +305,7 @@
 
     </script>
 
+<div id="successMessage" class="success-message"></div>
 
 
 </body>
