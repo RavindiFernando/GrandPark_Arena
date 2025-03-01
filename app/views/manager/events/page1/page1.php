@@ -563,7 +563,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                 </div>-->
                 <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'confirmed'): ?>
+        <?php if ($booking->status === 'confirmed' && $booking->pay_status === 'pending'): ?>
             <div class="table-row1">
                 <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>

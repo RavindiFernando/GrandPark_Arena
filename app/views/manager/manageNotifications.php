@@ -162,6 +162,78 @@ button:hover {
     }
 }
 
+.success-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: none;
+    animation: slideIn 0.5s ease-out;
+    z-index: 1000;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #2d2d2d;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    min-width: 300px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.confirm-delete {
+    background: linear-gradient(45deg, #FF6B6B, #FF4757);
+}
+
+.cancel-delete {
+    background: linear-gradient(45deg, #4ECDC4, #2ECC71);
+}
+
 
 
 </style>
@@ -292,10 +364,25 @@ function saveNotification(event, id) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            location.reload();
-        } else {
-            alert('Error updating notification');
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = "Notification updated successfully!";
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                location.reload();
+            }, 3000);
         }
+    })
+    .catch(error => {
+        const successMessage = document.getElementById('successMessage');
+        successMessage.textContent = "Error updating notification";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
     });
 }
 
@@ -304,8 +391,14 @@ function cancelEdit(id) {
 }
 
 
-        function deleteNotification(id) {
-    if (confirm('Are you sure you want to delete this notification?')) {
+function deleteNotification(id) {
+    const modal = document.getElementById('deleteModal');
+    const confirmBtn = document.getElementById('confirmDelete');
+    const cancelBtn = document.getElementById('cancelDelete');
+    
+    modal.style.display = 'block';
+
+    confirmBtn.onclick = function() {
         fetch('/GPA-FrontEnd/ManagerEvent/deleteNotification', {
             method: 'POST',
             headers: {
@@ -316,13 +409,41 @@ function cancelEdit(id) {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                location.reload();
-            } else {
-                alert('Error deleting notification');
+                const successMessage = document.getElementById('successMessage');
+                successMessage.textContent = "Notification deleted successfully!";
+                successMessage.style.display = 'block';
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    location.reload();
+                }, 3000);
             }
+            modal.style.display = 'none';
+        })
+        .catch(error => {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = "Error deleting notification";
+            successMessage.style.backgroundColor = "#f44336";
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+            modal.style.display = 'none';
         });
-    }
+    };
+
+    cancelBtn.onclick = function() {
+        modal.style.display = 'none';
+    };
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    };
 }
+
 
     </script>
 
@@ -338,7 +459,6 @@ document.getElementById('notificationForm').addEventListener('submit', function(
     fetch(this.action, {
         method: 'POST',
         body: formData,
-
     })
     .then(response => {
         if (!response.ok) {
@@ -349,21 +469,43 @@ document.getElementById('notificationForm').addEventListener('submit', function(
     .then(data => {
         if(data.success) {
             this.reset();
-            alert('Notification added successfully!');
-            location.reload();
-        } else {
-            alert('Error adding notification');
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = "Notification added successfully!";
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                location.reload();
+            }, 3000);
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        alert('Error processing request');
+        const successMessage = document.getElementById('successMessage');
+        successMessage.textContent = "Error adding notification";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
     });
 });
 </script>
 
+<div id="deleteModal" class="modal">
+    <div class="modal-content">
+        <h3>Delete Notification</h3>
+        <p>Are you sure you want to delete this notification?</p>
+        <div class="modal-buttons">
+            <button class="confirm-delete" id="confirmDelete">Delete</button>
+            <button class="cancel-delete" id="cancelDelete">Cancel</button>
+        </div>
+    </div>
+</div>
 
 
+<div id="successMessage" class="success-message"></div>
 
 
 
