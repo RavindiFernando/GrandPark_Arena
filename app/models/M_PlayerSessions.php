@@ -9,9 +9,9 @@ class M_PlayerSessions
     }
 
 
-        public function getPendingPlayerSessions($playerId)
+        /* public function getPendingPlayerSessions($playerId)
         {
-            $this->db->query('SELECT ps.privateSessionId, ps.date,ps.type, ps.startTime, ps.venue,ps.totalAmount, c.name 
+            $this->db->query('SELECT ps.privateSessionId, ps.date,ps.type, ps.startTime, ps.venue,ps.totalAmount, c.name, ps.coachId
                                     FROM privateSession ps
                                     JOIN coach c ON ps.coachId = c.coachId
                                     WHERE ps.status = "Pending"
@@ -27,13 +27,13 @@ class M_PlayerSessions
                 die("Database query failed.");
             }
         }
-    
+     */
 
         public function getUpcomingPlayerSessions($playerId)
         {
-            $this->db->query('SELECT ps.date, ps.startTime, ps.type, ps.venue, ps.status,ps.totalAmount, ps.amountPaid, c.name
+            $this->db->query('SELECT ps.date, ps.startTime, ps.type, ps.venue, ps.status,ps.totalAmount, ps.amountPaid, c.name, ps.coachId
                                         FROM privateSession ps
-                                        JOIN coach c ON ps.coachId = c.coachId
+                                        LEFT JOIN coach c ON ps.coachId = c.coachId
                                         WHERE ps.status != "Pending" AND ps.status != "Completed" AND ps.status != "Cancelled" 
                                         AND ps.playerId = :playerId                          
                                         ORDER BY ps.date, ps.startTime;
@@ -53,7 +53,7 @@ class M_PlayerSessions
         {
             $this->db->query('SELECT ps.date, ps.startTime, ps.venue,ps.type, ps.totalAmount, c.name
                                         FROM privateSession ps
-                                        JOIN coach c ON ps.coachId = c.coachId
+                                        LEFT JOIN coach c ON ps.coachId = c.coachId
                                         WHERE ps.status = "Completed"
                                         AND ps.playerId = :playerId
                                         ORDER BY ps.date, ps.startTime');
@@ -73,20 +73,22 @@ class M_PlayerSessions
                             p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid,
                             sc.reason, sc.cancelledBy, sc.cancelledAt, sc.refundAmount, sc.refundStatus, sc.refundCollectedAt
                      FROM privateSession ps
-                     JOIN player p ON ps.playerId = p.playerId
+                     LEFT JOIN player p ON ps.playerId = p.playerId
                      LEFT JOIN coach c ON ps.coachId = c.coachId
                      LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId
                      WHERE ps.status = "Cancelled"
+                     AND ps.playerId = :playerId
                      ORDER BY ps.date, ps.startTime');
 
+                    $this->db->bind(':playerId', $playerId);
 
-        if ($this->db->execute()) {
-            return $this->db->resultSet();
-        } else {
-            die("Database query failed: ");
+                            if ($this->db->execute()) {
+                                return $this->db->resultSet();
+                            } else {
+                                die("Database query failed: ");
+                            }
         }
-        }
-        public function deletePendingSession($sessionId)
+        /* public function deletePendingSession($sessionId)
         {
             $this->db->query('DELETE FROM privateSession WHERE privateSessionId = :sessionId');
             $this->db->bind(':sessionId', $sessionId);
@@ -96,6 +98,60 @@ class M_PlayerSessions
             } else {
                 die("Database query failed.");
             }
+        } */
+
+        public function getAmountPaid($sessionId) {
+            $this->db->query('SELECT amountPaid FROM privateSession WHERE privateSessionId = :sessionId');
+            $this->db->bind(':sessionId', $sessionId);
+            $row = $this->db->single();
+            return $row ? $row->amountPaid : 0; // Return refund amount or 0 if not found
         }
+
+        public function cancelSessionWithReason($sessionId, $reason, $user_id) {
+            try {
+                $this->db->beginTransaction(); // Start transaction
+        
+                // 1. Update session status
+                $updateQuery = "UPDATE privateSession SET status = 'Cancelled' WHERE privateSessionId = :sessionId";
+                $this->db->query($updateQuery);
+                $this->db->bind(':sessionId', $sessionId);
+        
+                if (!$this->db->execute()) {
+                    $this->db->rollBack(); // Rollback if update fails
+                    return ['success' => false, 'error' => 'Failed to update session status'];
+                }
+        
+                // 2. Insert cancellation record
+                $cancelledAt = date("Y-m-d H:i:s");
+                $refundAmount = $this->getAmountPaid($sessionId);
+        
+                $refundStatus = 'To be Collected'; // Default refund status when there's a refund
+                
+
+                $insertQuery = "INSERT INTO sessionCancellation 
+                                 (privateSessionId, cancelledAt, cancelledBy, reason, refundAmount, refundStatus, refundCollectedAt) 
+                                 VALUES (:privateSessionId, :cancelledAt, :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
+        
+                $this->db->query($insertQuery);
+                $this->db->bind(':privateSessionId', $sessionId);
+                $this->db->bind(':cancelledAt', $cancelledAt);
+                $this->db->bind(':cancelledBy', $user_id);
+                $this->db->bind(':reason', $reason);
+                $this->db->bind(':refundAmount', $refundAmount);
+                $this->db->bind(':refundStatus', $refundStatus);
+        
+                if (!$this->db->execute()) {
+                    $this->db->rollBack(); // Rollback if insert fails
+                    return ['success' => false, 'error' => 'Failed to insert cancellation record'];
+                }
+        
+                $this->db->commit(); // Commit transaction if both succeed
+                return ['success' => true];
+            } catch (Exception $e) {
+                $this->db->rollBack(); // Rollback on error
+                return ['success' => false, 'error' => $e->getMessage()];
+            }
+        }
+        
 
 }

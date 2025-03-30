@@ -70,48 +70,55 @@
 
         public function cancel($sessionId) {
             header('Content-Type: application/json');
+        
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                if (!isset($_SESSION['user_id'])) {
+                    http_response_code(401); // Unauthorized
+                    echo json_encode([
+                        'success' => false,
+                        'message' => 'User is not logged in.'
+                    ]);
+                    exit();
+                }
+        
+                $user_id = $_SESSION['user_id']; // Get userId from session
                 $data = json_decode(file_get_contents("php://input"));
-                
-                // Check if status is valid
-                if ($data && isset($data->status) && $data->status === 'Cancelled') {
-                    // Update the session status in the database
-                    if ($this->managerSessionsModel->updateSessionStatus($sessionId, 'Cancelled')) {
-                        // Respond with success message
-                        header('Content-Type: application/json');
+        
+                if ($data && isset($data->status) && $data->status === 'Cancelled' && isset($data->reason) && isset($data->refundRate) ) {
+                    $reason = $data->reason;
+                    $refundRate = $data->refundRate; 
+                    // Use a transaction to ensure both operations succeed together
+                    $result = $this->managerSessionsModel->cancelSessionWithReason($sessionId, $reason, $user_id, $refundRate);
+                    
+                    if ($result['success']) {
                         echo json_encode([
                             'success' => true,
-                            'message' => 'Session status updated to Cancelled.',
+                            'message' => 'Session cancelled and recorded successfully.',
                             'sessionId' => $sessionId
                         ]);
-                        exit();
                     } else {
-                        // Handle failure in updating session
-                        header('Content-Type: application/json', true, 500);
+                        http_response_code(500);
                         echo json_encode([
                             'success' => false,
-                            'message' => 'Failed to update session status.'
+                            'message' => 'Failed to cancel session: ' . ($result['error'] ?? 'Unknown error'),
+                            'details' => $result['error'] ?? 'No additional details available'
                         ]);
-                        exit();
                     }
                 } else {
-                    // Invalid status or missing data
-                    header('Content-Type: application/json', true, 400);
+                    http_response_code(400);
                     echo json_encode([
                         'success' => false,
                         'message' => 'Invalid status or missing data.'
                     ]);
-                    exit();
                 }
             } else {
-                // Method not allowed for non-POST requests
-                header('Content-Type: application/json', true, 405);
+                http_response_code(405);
                 echo json_encode([
                     'success' => false,
-                    'message' => 'Method Not Allowed. Only POST requests are Declined.'
+                    'message' => 'Method Not Allowed. Only POST requests are accepted.'
                 ]);
-                exit();
             }
+            exit();
         }
 
         public function markAsPaid($sessionId) {
@@ -149,7 +156,7 @@
             }
         }
 
-        public function markAsColleted($sessionId) {
+        public function markAsCollected($sessionId) {
             header('Content-Type: application/json');
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $data = json_decode(file_get_contents("php://input"));

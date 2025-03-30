@@ -88,8 +88,13 @@
                         </div>               
                                               
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
-                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
-
+                        <div class="table-cell coach">
+                            <?php if ($session->type == 'Private Coaching'): ?>
+                                <?= htmlspecialchars($session->name) ?>
+                            <?php else: ?>
+                                -
+                            <?php endif; ?>
+                        </div>
                         <div class="table-cell payment">
                             <div class="payment-status">
                                 <?php
@@ -187,7 +192,6 @@
         <div class="booking-table" id="cancelled-section" style="display:none">
             <div class="table-row">
             <div class="table-cell head"></div>
-            <div class="table-cell head"></div>
                 <div class="table-cell head">Cancelled By</div>
                 <div class="table-cell head">Cancelled At</div>
                 <div class="table-cell head">Reason for Cancellation</div>
@@ -245,14 +249,44 @@
                                                 <span>Refund Collected At:</span>
                                                 <span><?= htmlspecialchars($session->refundCollectedAt) ?></span>
                                             </div>
-                                        <?php endif; ?>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>                  
                         <div class="table-cell action">
-                            <button class="refund-button" data-title="Session Details" data-session-id="<?= $session->privateSessionId ?>">
+                            <button class="session-button" data-title="Session Details" data-session-id="<?= $session->privateSessionId ?>">
                                 Session Details
                             </button>
+                            <div class="session-details-dropdown">
+                                <div class="session-details-content">
+                                    <div class="session-detail">
+                                        <span>Date:</span>
+                                        <span><?= htmlspecialchars($session->date) ?></span>
+                                    </div>
+                                    <div class="session-detail">
+                                        <span>Time:</span>
+                                        <span><?php
+                                            $startTime = new DateTime($session->startTime);
+                                            $endTime = clone $startTime;
+                                            $endTime->modify('+1 hour');
+                                            echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                                        ?></span>
+                                    </div>
+                                    <div class="session-detail">
+                                        <span>Venue:</span>
+                                        <span><?= htmlspecialchars($session->venue) ?></span>
+                                    </div>
+                                    <div class="session-detail">
+                                        <span>Coach:</span>
+                                        <?php if ($session->type == 'Private Coaching'): ?>
+                                            <?= htmlspecialchars($session->name) ?>
+                                        <?php else: ?>
+                                            -
+                                        <?php endif; ?>
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
                         
                        

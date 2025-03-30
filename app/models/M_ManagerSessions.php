@@ -84,7 +84,7 @@ class M_ManagerSessions
             die("Database query failed.");
         }
     }
-    
+
     public function updateAmountPaid($sessionId)
     {
         $this->db->query('UPDATE privateSession
@@ -102,40 +102,76 @@ class M_ManagerSessions
     }
 
     public function updateRefundStatus($sessionId)
-    {
-        $this->db->query('UPDATE sessionCancellation
-                                SET refundStatus = "Collected"
-                                WHERE privateSessionId = :sessionId;
-                                ');
+        {
+            $this->db->query('UPDATE sessionCancellation
+                            SET refundStatus = "Collected", 
+                                refundCollectedAt = NOW()
+                            WHERE privateSessionId = :sessionId');
 
-        $this->db->bind(':sessionId', $sessionId);
+            $this->db->bind(':sessionId', $sessionId);
 
-        if ($this->db->execute()) {
-            return true;
-        } else {
-            die("Database query failed.");
+            if ($this->db->execute()) {
+                return true;
+            } else {
+                die("Database query failed.");
+            }
         }
-    }
 
-    public function updateSessionCancellation($privateSessionId, $cancelledAt, $cancelledBy, $reason, $refundAmount, $refundStatus, $refundCollectedAt)
-{
+        public function getAmountPaid($sessionId) {
+            $this->db->query('SELECT amountPaid FROM privateSession WHERE privateSessionId = :sessionId');
+            $this->db->bind(':sessionId', $sessionId);
+            $row = $this->db->single();
+            return $row ? $row->amountPaid : 0; // Return refund amount or 0 if not found
+        }
+
+        public function cancelSessionWithReason($sessionId, $reason, $user_id, $refundRate) {
+            try {
+                $this->db->beginTransaction(); // Start transaction
+        
+                // 1. Update session status
+                $updateQuery = "UPDATE privateSession SET status = 'Cancelled' WHERE privateSessionId = :sessionId";
+                $this->db->query($updateQuery);
+                $this->db->bind(':sessionId', $sessionId);
+        
+                if (!$this->db->execute()) {
+                    $this->db->rollBack(); // Rollback if update fails
+                    return ['success' => false, 'error' => 'Failed to update session status'];
+                }
+        
+                // 2. Insert cancellation record
+                $cancelledAt = date("Y-m-d H:i:s");
+                $refundAmount = $this->getAmountPaid($sessionId)*$refundRate;
+        
+                if ($refundRate == 0) {
+                    $refundStatus = 'No Refund'; // No refund, so refundStatus is NULL
+                } else {
+                    $refundStatus = 'To be Collected'; // Default refund status when there's a refund
+                }
+
+                $insertQuery = "INSERT INTO sessionCancellation 
+                                 (privateSessionId, cancelledAt, cancelledBy, reason, refundAmount, refundStatus, refundCollectedAt) 
+                                 VALUES (:privateSessionId, :cancelledAt, :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
+        
+                $this->db->query($insertQuery);
+                $this->db->bind(':privateSessionId', $sessionId);
+                $this->db->bind(':cancelledAt', $cancelledAt);
+                $this->db->bind(':cancelledBy', $user_id);
+                $this->db->bind(':reason', $reason);
+                $this->db->bind(':refundAmount', $refundAmount);
+                $this->db->bind(':refundStatus', $refundStatus);
+        
+                if (!$this->db->execute()) {
+                    $this->db->rollBack(); // Rollback if insert fails
+                    return ['success' => false, 'error' => 'Failed to insert cancellation record'];
+                }
+        
+                $this->db->commit(); // Commit transaction if both succeed
+                return ['success' => true];
+            } catch (Exception $e) {
+                $this->db->rollBack(); // Rollback on error
+                return ['success' => false, 'error' => $e->getMessage()];
+            }
+        }
+        
     
-        $this->db->query('INSERT INTO sessionCancellation
-                          (privateSessionId, cancelledAt, cancelledBy, reason, refundAmount, refundStatus, refundCollectedAt)
-                          VALUES (:privateSessionId, :cancelledAt, :cancelledBy, :reason, :refundAmount, :refundStatus, :refundCollectedAt)');
-
-        $this->db->bind(':privateSessionId', $privateSessionId);
-        $this->db->bind(':cancelledAt', $cancelledAt);
-        $this->db->bind(':cancelledBy', $cancelledBy);
-        $this->db->bind(':reason', $reason);
-        $this->db->bind(':refundAmount', $refundAmount);
-        $this->db->bind(':refundStatus', $refundStatus);
-        $this->db->bind(':refundCollectedAt', $refundCollectedAt);
-
-        if ($this->db->execute()) {
-            return true;
-        } else {
-            die("Database query failed during insert.");
-        }
-    }
 }

@@ -107,6 +107,20 @@
                         <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-times"></i>
                             </button>
+                            <!-- Popup Modal for Decline/Cancel -->
+                            <div id="confirmation2" class="popup">
+                            <div id="content">
+                                <p>Are you sure you want to cancel this session?</p>
+                                <label for="cancellationReason">Cancellation Reason:</label>
+                                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                
+
+                                <div class="buttons">
+                                <button id="confirmYes2" class="confirm-button yes-button" data-id="">Yes</button>
+                                <button id="confirmNo2" class="confirm-button no-button">No</button>
+                                </div>
+                            </div>
+                            </div>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -155,9 +169,9 @@
             <div class="table-row">
                 <div class="table-cell head">Date</div>
                 <div class="table-cell head">Time</div>
-                <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
                 <div class="table-cell head">Cancelled By</div>
+                <div class="table-cell head">Cancelled At</div>
                 <div class="table-cell head">Reason for Cancellation</div>
             </div>
             <?php if (!empty($data['cancelledSessions'])): ?>
@@ -171,10 +185,20 @@
                                 $endTime->modify('+1 hour');
                                 echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
                             ?>
-                        </div>                        
-                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        </div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
-                        <div class="table-cell cancelledBy"><?= htmlspecialchars($session->cancelledBy) ?></div>
+                        <div class="table-cell cancelledBy">
+                            <?php
+                                if (strpos($session->cancelledBy, 'C') === 0) {
+                                    echo 'Coach';
+                                } elseif (strpos($session->cancelledBy, 'P') === 0) {
+                                    echo 'Player';
+                                } else {
+                                    echo 'Manager';
+                                }
+                            ?>
+                        </div>
+                        <div class="table-cell cancelledAt"><?= htmlspecialchars($session->cancelledAt) ?></div>
                         <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
                     </div>
                 <?php endforeach; ?>
@@ -185,27 +209,6 @@
             <?php endif; ?>
         </div>
 
-        <!-- Popup Modal for Accept -->
-        <div id="confirmation" class="popup">
-            <div id="content">
-                <p>Are you sure you want to accept?</p>
-                <div class="buttons">
-                    <button id="confirmYes" class="confirm-button yes-button">Yes</button>
-                    <button id="confirmNo" class="confirm-button no-button">No</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Popup Modal for Decline -->
-        <div id="confirmation2" class="popup">
-            <div id="content">
-                <p>Are you sure you want to decline?</p>
-                <div class="buttons">
-                    <button id="confirmYes2" class="confirm-button yes-button">Yes</button>
-                    <button id="confirmNo2" class="confirm-button no-button">No</button>
-                </div>
-            </div>
-        </div>
 
         <!-- General Popup Modal -->
         <div id="messageModal" class="popup">

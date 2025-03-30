@@ -32,6 +32,17 @@
             <div class="filter-player">
                 <input type="text" id="player-search" name="player-search" placeholder="Search by Player Name">
             </div>
+            <div class="filter-coach">
+                <input type="text" id="coach-search" name="coach-search" placeholder="Search by Coach Name">
+            </div>
+            <div class="filter-type">
+                <select id="session-type-filter">
+                    <option value="" disabled selected>Search by Session Type</option>
+                    <option value="Private Coaching">Private Coaching</option>
+                    <option value="Net Booking">Net Booking</option>
+                    <!-- Add more options here -->
+                </select>
+            </div>
             <button class="clear-all" id="clear-filters">Clear All</button>
         </div>
 
@@ -49,8 +60,8 @@
             </div>
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
-                    <div class="table-row">
-                        <div class="table-cell">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                        <div class="table-cell type">
                             <?php if ($session->type == 'Private Coaching'): ?>
                                 <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                             <?php else: ?>
@@ -115,8 +126,12 @@
                                             Mark as Fully Paid
                                         </button>
                                     <?php endif; ?>
-                                    <!-- Popup Modal for Payment -->
-                                    <div id="confirmation3" class="popup">
+                                    
+                                </div>
+                                
+                            </div>
+                            <!-- Popup Modal for Payment -->
+                            <div id="confirmation3" class="popup">
                                     <div id="content">
                                         <p>Are you sure you want to mark this session as fully paid?</p>
                                         <div class="buttons">
@@ -125,8 +140,6 @@
                                         </div>
                                     </div>
                                     </div>
-                                </div>
-                            </div>
                         </div>
                         <div class="table-cell ">
                         <div class="button-container">
@@ -145,6 +158,8 @@
                                         </div>
                                     </div>
                             </div>
+
+                            
                             <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-times"></i>
                             </button>
@@ -154,6 +169,15 @@
                                 <p>Are you sure you want to cancel this session?</p>
                                 <label for="cancellationReason">Cancellation Reason:</label>
                                 <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                
+                                <!-- Refund Rate Selection Section -->
+                                <label for="refundRate">Refund Rate:</label>
+                                <select id="refundRate" class="input-box">
+                                    <option value="full">Full Amount</option>
+                                    <option value="40%">40% of Amount</option>
+                                    <option value="none">No Refund</option>
+                                </select>
+
                                 <div class="buttons">
                                 <button id="confirmYes2" class="confirm-button yes-button" data-id="">Yes</button>
                                 <button id="confirmNo2" class="confirm-button no-button">No</button>
@@ -283,18 +307,59 @@
                                                 Mark as Collected
                                             </button>
                                         <?php else: ?>
-                                            <div class="refund-collected-at">
+                                            <div class="refund-detail">
                                                 <span>Refund Collected At:</span>
                                                 <span><?= htmlspecialchars($session->refundCollectedAt) ?></span>
                                             </div>
                                         <?php endif; ?>
                                 </div>
                             </div>
+                            <!-- Popup Modal for Payment -->
+                            <div id="confirmation4" class="popup">
+                                    <div id="content">
+                                        <p>Are you sure you want to mark this refund as collected?</p>
+                                        <div class="buttons">
+                                        <button id="confirmYes4" class="confirm-button yes-button" data-id="">Yes</button>
+                                        <button id="confirmNo4" class="confirm-button no-button">No</button>
+                                        </div>
+                                    </div>
+                                    </div>
                         </div>                  
                         <div class="table-cell action">
-                            <button class="refund-button" data-title="Session Details" data-session-id="<?= $session->privateSessionId ?>">
+                            <button class="session-button" data-title="Session Details" data-session-id="<?= $session->privateSessionId ?>">
                                 Session Details
                             </button>
+                            <div class="session-details-dropdown">
+                                <div class="session-details-content">
+                                    <div class="session-detail">
+                                        <span>Date:</span>
+                                        <span><?= htmlspecialchars($session->date) ?></span>
+                                    </div>
+                                    <div class="session-detail">
+                                        <span>Time:</span>
+                                        <span><?php
+                                            $startTime = new DateTime($session->startTime);
+                                            $endTime = clone $startTime;
+                                            $endTime->modify('+1 hour');
+                                            echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+                                        ?></span>
+                                    </div>
+                                    <div class="session-detail">
+                                        <span>Venue:</span>
+                                        <span><?= htmlspecialchars($session->venue) ?></span>
+                                    </div>
+                                    <div class="session-detail">
+                                        <span>Coach:</span>
+                                        <?php if ($session->type == 'Private Coaching'): ?>
+                                            <?= htmlspecialchars($session->name) ?>
+                                        <?php else: ?>
+                                            -
+                                        <?php endif; ?>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
                         </div>
                 <?php endforeach; ?>
             <?php else: ?>
@@ -303,12 +368,6 @@
                 </div>
             <?php endif; ?>
         </div>
-
-        
-
-        
-
-        
 
         <!-- General Popup Modal -->
         <div id="messageModal" class="popup">

@@ -215,14 +215,14 @@ button.clear-all {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.refund-toggle {
+.refund-details-toggle {
     background-color: #f0f0f0;
     border: 1px solid #ccc;
     padding: 8px 15px;
     cursor: pointer;
 }
 
-.refund-toggle.collected {
+.refund-details-toggle.collected {
     background-color: #28a745;
     color: white;
 }
@@ -261,12 +261,12 @@ button.clear-all {
 
 /* Complete button specific styling */
 .pay-button {
-    background-color: #4CAF50;
+    background-color: #0f0284;
     color: white;
 }
 
 .pay-button:hover {
-    background-color: #45a049;
+    background-color: #032477;
     box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
     transform: translateY(-2px);
 }
@@ -349,13 +349,6 @@ button.clear-all {
     box-shadow: 0 0 0 3px rgba(46, 47, 48, 0.3);
 }
 
-.table-cell.payment {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-right: 10px;
-}
 
 /* Style the payment status text */
 .payment-status,
@@ -408,7 +401,8 @@ button.clear-all {
 }
 /* Dropdown container */
 .payment-details-dropdown,
-.refund-details-dropdown {
+.refund-details-dropdown,
+.session-details-dropdown {
     position: absolute;
     top: calc(100% + 5px);
     right: 0;
@@ -422,22 +416,35 @@ button.clear-all {
     padding: 8px;
 }
 
+.table-cell.payment,
+.table-cell.refund,
+.table-cell.action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+}
 /* Show the dropdown when active */
 .payment-details-dropdown.active ,
-.refund-details-dropdown.active {
+.refund-details-dropdown.active,
+.session-details-dropdown.active {
     display: block;
     animation: fadeIn 0.2s ease;
 }
 
 /* Content inside the dropdown */
 .payment-details-content,
-.refund-details-content {
+.refund-details-content,
+.session-details-content
+{
     padding: 12px;
 }
 
 /* Individual payment detail rows */
 .payment-detail,
-.refund-detail {
+.refund-detail,
+.session-detail {
     display: flex;
     justify-content: space-between;
     margin-bottom: 8px;
@@ -461,7 +468,7 @@ button.clear-all {
 }
 
 /* Style the session details button */
-.refund-button {
+.session-button {
     background-color: #000000;
     color: white;
     border: none;
@@ -472,19 +479,19 @@ button.clear-all {
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.refund-button:hover {
+.session-button:hover {
     background-color: #333333;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
-.refund-button:active {
+.session-button:active {
     background-color: #1a1a1a;
     transform: translateY(0);
     box-shadow: none;
 }
 
-.refund-button:focus {
+.session-button:focus {
     outline: none;
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.5);
 }
