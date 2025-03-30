@@ -110,110 +110,7 @@ button.clear-all {
     flex: 2;
 }
 
-#cancel-pending-button {
-    margin-top: 0px;
-    padding: 10px 10px;
-    font-size: 16px;
-    cursor: pointer;
-    background-color: #1f1f1f;
-    color: white;
-    padding: 8px;
-    font-size: 14px;
-    border: none;
-    border-radius: 10px;
-    transition: background-color 0.3s ease;
-}
 
-
-#cancelModal, #messageModal {
-    display: none; /* Hide by default */
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); /* Transparent background */
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-#cancel-content, #content {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    text-align: center;
-    width: 700px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-#content p {
-    margin: 10px 0; /* Add space between paragraphs */
-    font-size: 16px;
-    color: #333; /* Ensure readable text color */
-}
-
-#content p:first-child {
-    font-size: 24px;
-    color: #00a236; /* Green for success */
-    font-weight: bold;
-    margin-bottom: 20px; /* Extra space below the title */
-}
-
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 10px;
-}
-
-/* Yes Button */
-.yes-button, .no-button, .cancelOkButton {
-    background-color: #d5d5d5;
-    color: #00a236; /* Default text color for Yes */
-    max-width: 60px;
-    padding: 5px 8px;
-    margin-top: -0px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 1px 1px 1px #000000;
-    transition: background-color 0.3s, box-shadow 0.3s;
-}
-
-.no-button {
-    color: #ce0505; /* Default text color for No */
-}
-
-.cancelOkButton {
-    font-size: 14px;
-    color: #000000; /* Dark gray text color */
-    background-color: #c2c2c2; /* Light gray button background */
-    padding: 5px 8px; /* Increased padding for better UX */
-    border-radius: 10px; /* Rounded corners */
-    cursor: pointer;
-    box-shadow: 1px 1px 1px #000000;
-    transition: background-color 0.3s ease;
-}
-
-.cancelOkButton:hover {
-    background-color: #929090; /* Darker gray on hover */
-}
-
-/* Hover State (Consistent for Yes, No, Ok) */
-.yes-button:hover, .no-button:hover, .ok-button:hover {
-    background-color: #bdbdbd;
-    box-shadow: 0 4px 6px rgb(134, 134, 134);
-}
-
-/* Active State (Consistent for Yes, No, Ok) */
-.yes-button:active, .no-button:active, .ok-button:active {
-    background-color: #707070;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
 
 .refund-details-toggle {
     background-color: #f0f0f0;
@@ -494,4 +391,128 @@ button.clear-all {
 .session-button:focus {
     outline: none;
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal styling */
+.popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000; /* Higher than other elements */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.525);
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .popup p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #b2b2b2;
+    line-height: 1.5;
+    margin: 20px;
+    text-align: center;
+  }
+  
+  .popup #content {
+    color: #b2b2b2;
+    background-color: #2d2d2d;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 10px;
+  }
+  
+  /* Yes Button */
+  .yes-button, .no-button, #modalOkButton {
+    background-color: #ababab;
+    color: #015e20; /* Default text color for Yes */
+    min-width: 60px; /* Changed from max-width to min-width */
+    padding: 8px 15px; /* Slightly larger padding */
+    margin-top: 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+  
+  .no-button {
+    color: #ce0505; /* Default text color for No */
+  }
+  
+  #modalOkButton {
+    color: #505050; /* Dark gray text color for Ok */
+  }
+  
+  /* Hover State (Consistent for Yes, No, Ok) */
+  .yes-button:hover, .no-button:hover, #modalOkButton:hover {
+    background-color: #bdbdbd;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+  }
+  
+  /* Active State (Consistent for Yes, No, Ok) */
+  .yes-button:active, .no-button:active, #modalOkButton:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  #cancellationReason {
+    width: 90%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #444343;
+    background-color: #525252;
+    font-size: 14px;
+    margin-bottom: 20px;
+    resize: vertical;
+    box-sizing: border-box;
+  }
+  
+  /* Textarea Placeholder Style */
+  #cancellationReason::placeholder {
+    color: #888;
+    font-style: italic;
+  }
+
+  #messageModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999; /* Ensure it's above everything else */
+    display: none; /* Will be changed to flex by JavaScript */
+    justify-content: center;
+    align-items: center;
+}
+
+#messageModal #content {
+    background-color: #2d2d2d;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+}
+
+#modalOkButton {
+    margin-top: 15px;
+    padding: 8px 20px;
+    cursor: pointer;
 }

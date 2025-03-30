@@ -129,15 +129,35 @@
                             </div>
                             </div>
                             <div class="table-cell ">
-                        <div class="button-container">
+                            <div class="button-container">
                             <?php if ($session->amountPaid < $session->totalAmount): ?>
                                 <button class="pay-button" data-title="Pay Now" data-session-id="<?= $session->privateSessionId ?>">
                                     <i class="fas fa-credit-card"></i>
                                 </button>
                             <?php endif; ?>
-                            <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
+
+                            <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>" data-start-time="<?= $session->startTime ?>" data-date="<?= $session->date ?>" data-amount-paid="<?= $session->amountPaid ?>">
                                 <i class="fas fa-times"></i>
                             </button>
+                            <div id="confirmation2" class="popup">
+                            <div id="content">
+                                <h3>Cancel Session</h3>
+                                
+                                <label for="cancellationReason">Cancellation Reason:</label>
+                                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                
+                                <p><strong>Refund Amount:</strong> <span id="refundAmount">Rs.0.00</span></p>
+                                <div class="refund-details">
+                                    <ul>A full refund is available if cancelled more than 48 hours before the session, otherwise, 60% refund applies.</ul>
+                                    <ul>You can collect your refund from the Grand Park Arena office during working hours.</ul>
+                                </div>
+                                <p>Are you sure you want to cancel this session?</p>
+                                <div class="buttons">
+                                    <button id="confirmYes2" class="confirm-button yes-button" data-id="">Yes</button>
+                                    <button id="confirmNo2" class="confirm-button no-button">No</button>
+                                </div>
+                            </div>
+                        </div>
                         </div>
                         </div>
                     </div>
@@ -148,7 +168,8 @@
                 </div>
             <?php endif; ?>
         </div>
-
+        
+        
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
             <div class="table-cell head"></div>
@@ -299,23 +320,13 @@
             <?php endif; ?>
         </div>
         
-        <div id="cancelModal" style="display: none;" >
-            <div id="cancel-content">
-                <p>Are you sure you want to cancel the following session request?</p>
-                <div id="cancel-booking-details" class="booking-details"></div> <!-- Add this container -->
-                    <div class="buttons">
-                        <button id="confirmYes" class="confirm-button yes-button">Yes</button>
-                        <button id="confirmNo" class="confirm-button no-button">No</button>
-                    </div>
-            </div>
-        </div>        
+              
         <!-- General Popup Modal -->
-        <div id="messageModal" class="popup" style="display: none;">
-            <div id="content">
-                <p>Request cancelled!</p>
-                <p>Your request for private coaching session has been cancelled successfully.</p>
-                    <button id="cancelOkButton" class="cancelOkButton">OK</button>
-            </div>
+        <div id="messageModal" class="popup">
+        <div id="content">
+            <p id="modalMessage">This is a placeholder message.</p>
+            <button id="modalOkButton" class="confirm-button">OK</button>
+        </div>
         </div>
 
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js"></script>

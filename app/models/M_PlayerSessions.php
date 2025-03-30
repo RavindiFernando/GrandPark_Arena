@@ -31,10 +31,10 @@ class M_PlayerSessions
 
         public function getUpcomingPlayerSessions($playerId)
         {
-            $this->db->query('SELECT ps.date, ps.startTime, ps.type, ps.venue, ps.status,ps.totalAmount, ps.amountPaid, c.name, ps.coachId
+            $this->db->query('SELECT ps.privateSessionId, ps.date, ps.startTime, ps.type, ps.venue, ps.status,ps.totalAmount, ps.amountPaid, c.name, ps.coachId
                                         FROM privateSession ps
                                         LEFT JOIN coach c ON ps.coachId = c.coachId
-                                        WHERE ps.status != "Pending" AND ps.status != "Completed" AND ps.status != "Cancelled" 
+                                        WHERE  ps.status != "Completed" AND ps.status != "Cancelled" 
                                         AND ps.playerId = :playerId                          
                                         ORDER BY ps.date, ps.startTime;
                                         ');
@@ -51,7 +51,7 @@ class M_PlayerSessions
         // Add a method for getting completed sessions
         public function getCompletedPlayerSessions($playerId)
         {
-            $this->db->query('SELECT ps.date, ps.startTime, ps.venue,ps.type, ps.totalAmount, c.name
+            $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue,ps.type, ps.totalAmount, c.name
                                         FROM privateSession ps
                                         LEFT JOIN coach c ON ps.coachId = c.coachId
                                         WHERE ps.status = "Completed"
@@ -107,7 +107,7 @@ class M_PlayerSessions
             return $row ? $row->amountPaid : 0; // Return refund amount or 0 if not found
         }
 
-        public function cancelSessionWithReason($sessionId, $reason, $user_id) {
+        public function cancelSessionWithReason($sessionId, $reason, $user_id, $refundAmount, $cancelledAt) {
             try {
                 $this->db->beginTransaction(); // Start transaction
         
@@ -122,11 +122,13 @@ class M_PlayerSessions
                 }
         
                 // 2. Insert cancellation record
-                $cancelledAt = date("Y-m-d H:i:s");
-                $refundAmount = $this->getAmountPaid($sessionId);
+                /* $refundAmount = $this->getAmountPaid($sessionId)*$refundRate; */
         
-                $refundStatus = 'To be Collected'; // Default refund status when there's a refund
-                
+                 if ($refundAmount == 0) {
+                    $refundStatus = 'No Refund'; // No refund, so refundStatus is NULL
+                } else {
+                    $refundStatus = 'To be Collected'; // Default refund status when there's a refund
+                } 
 
                 $insertQuery = "INSERT INTO sessionCancellation 
                                  (privateSessionId, cancelledAt, cancelledBy, reason, refundAmount, refundStatus, refundCollectedAt) 

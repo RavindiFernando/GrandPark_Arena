@@ -112,11 +112,60 @@ document.addEventListener("DOMContentLoaded", function () {
                 event.stopPropagation();
     
                 const sessionId = this.getAttribute("data-session-id");
-                const modal = document.getElementById(modalId);
+            
+                const sessionStartTimeString = this.getAttribute('data-start-time');
+                const sessionDate = this.getAttribute('data-date');
+
+                // Combine date and time into a full datetime string (e.g., '2025-03-30T10:00:00')
+                const fullDateTimeString = sessionDate + 'T' + sessionStartTimeString;
+                console.log('Full DateTime String:', fullDateTimeString);
+
+                // Create a Date object from the combined string
+                const sessionStartTime = new Date(fullDateTimeString);
+                console.log('Parsed session start time:', sessionStartTime);
+
+                // Check if the Date object is valid
+                if (isNaN(sessionStartTime)) {
+                    console.error('Invalid session start time:', fullDateTimeString);
+                    return;
+                }
     
+                const amountPaid = parseFloat(this.getAttribute("data-amount-paid") || 0);
+                
+                const modal = document.getElementById(modalId);
                 if (modal) {
                     modal.style.display = 'flex';
                     
+                    // Calculate the time difference between now and the session start time
+                    const currentTime = new Date();
+                    const timeDifference = sessionStartTime - currentTime; // in milliseconds
+                    const hoursToSessionStart = timeDifference / (1000 * 60 * 60); // Convert to hours
+                    console.log('Hours to session start:', hoursToSessionStart);
+                    // Calculate the refund rate and amount
+                    let refundRate = 0;
+                    let refundAmount = 0;
+                    
+                    if (hoursToSessionStart > 48) {
+                        refundRate = 1; // Full refund
+                        refundAmount = amountPaid;
+                    } else if (hoursToSessionStart > 0 && hoursToSessionStart <= 48) {
+                        refundRate = 0.6; // 60% refund
+                        refundAmount = amountPaid * 0.6;
+                    } else {
+                        refundRate = 0; // No refund if the session has already started
+                        refundAmount = 0;
+                    }
+                    
+                    console.log("Refund calculation:", {
+                        hoursToSessionStart,
+                        refundAmount
+                    });
+
+                    // Update the refund amount in the modal
+                    const refundAmountElement = document.getElementById("refundAmount");
+                    if (refundAmountElement) {
+                        refundAmountElement.textContent = "Rs." + refundAmount.toFixed(2);
+                    } 
                     // Get confirm buttons by their specific IDs based on the modal
                     let confirmId;
                     let noId;
@@ -135,7 +184,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         confirmButton.onclick = function () {
                             // Create the base request body
                             const requestBody = {
-                                status: successMessage
+                                status: successMessage,
+                                cancelledAt: new Date().toISOString(),
                             };
     
                             // Add reason only for cancellation
@@ -154,9 +204,10 @@ document.addEventListener("DOMContentLoaded", function () {
                                     alert("Cancellation reason field not found");
                                     return;
                                 }
-    
-                                
+                                requestBody.refundRate = refundRate;
                             }
+
+
                             
                             console.log("Sending request:", requestBody);
                             

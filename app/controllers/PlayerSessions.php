@@ -38,11 +38,11 @@
                 $user_id = $_SESSION['user_id']; // Get userId from session
                 $data = json_decode(file_get_contents("php://input"));
         
-                if ($data && isset($data->status) && $data->status === 'Cancelled' && isset($data->reason)  ) {
+                if ($data && isset($data->status) && $data->status === 'Cancelled' && isset($data->reason) && isset($data->refundAmount) && isset($data->cancelledAt)) {
                     $reason = $data->reason;
-                    
+                    $refundAmount = $data->refundRate; 
                     // Use a transaction to ensure both operations succeed together
-                    $result = $this->playerSessionsModel->cancelSessionWithReason($sessionId, $reason, $user_id);
+                    $result = $this->playerSessionsModel->cancelSessionWithReason($sessionId, $reason, $user_id, $refundAmount);
                     
                     if ($result['success']) {
                         echo json_encode([
