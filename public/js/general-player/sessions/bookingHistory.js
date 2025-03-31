@@ -1,143 +1,293 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Get filter elements
-    const startDateFilter = document.getElementById('start-date');
-    const coachSearchFilter = document.getElementById('coach-search');
-    const typeFilter = document.getElementById('type-filter');
+document.addEventListener("DOMContentLoaded", function () {
+    const startDateInput = document.getElementById('start-date');
+    const playerSearchInput = document.getElementById('player-search');
+    const coachSearchInput = document.getElementById('coach-search');
     const clearFiltersButton = document.getElementById('clear-filters');
 
-    // Get all table sections
-    const sections = {
-        pending: document.getElementById('pending-section'),
-        upcoming: document.getElementById('upcoming-section'),
-        completed: document.getElementById('completed-section'),
-        cancelled: document.getElementById('cancelled-section')
+    // Tab elements
+    const tabs = {
+        upcoming: {
+            section: document.getElementById('upcoming-section'),
+            button: document.getElementById('upcoming-button')
+        },
+        completed: {
+            section: document.getElementById('completed-section'),
+            button: document.getElementById('completed-button')
+        },
+        cancelled: {
+            section: document.getElementById('cancelled-section'),
+            button: document.getElementById('cancelled-button')
+        }
     };
 
-    // Function to filter rows
-    function filterRows(section) {
-        const rows = section.querySelectorAll('.table-row:not(.table-row .table-cell.head)');
-        const headerRow = section.querySelector('.table-row .table-cell.head').closest('.table-row');
-        let visibleRowsExist = false;
-
-        rows.forEach(row => {
-            if (row === headerRow) return;
-
-            const dateCell = row.querySelector('.date');
-            const coachCell = row.querySelector('.coach');
-            const typeCell = row.querySelector('.type');
-
-            const matchesDate = !startDateFilter.value || 
-                (dateCell && dateCell.textContent.includes(startDateFilter.value));
-            
-            const matchesCoach = !coachSearchFilter.value || 
-                (coachCell && coachCell.textContent.toLowerCase().includes(coachSearchFilter.value.toLowerCase()));
-            
-            const matchesType = !typeFilter.value || 
-                (typeCell && typeCell.textContent === typeFilter.value);
-
-            const isVisible = matchesDate && matchesCoach && matchesType;
-            row.style.display = isVisible ? '' : 'none';
-
-            // Track if any rows are visible
-            if (isVisible) {
-                visibleRowsExist = true;
-            }
-        });
-        /* // Handle "No sessions found" row
-        let noSessionsRow = section.querySelector('.no-sessions-row');
-        if (!noSessionsRow) {
-            noSessionsRow = document.createElement('div');
-            noSessionsRow.classList.add('table-row', 'no-sessions-row');
-            const noSessionsCell = document.createElement('div');
-            noSessionsCell.classList.add('table-cell');
-            noSessionsCell.setAttribute('colspan', '7');
-            noSessionsCell.textContent = 'No sessions found';
-            noSessionsRow.appendChild(noSessionsCell);
-            section.appendChild(noSessionsRow);
-        }
-
-        // Show/hide "No sessions found" row
-        noSessionsRow.style.display = visibleRowsExist ? 'none' : 'table-row'; */
+    function closeAllDropdowns() {
+        document.querySelectorAll('.payment-details-dropdown.active, .refund-details-dropdown.active, .session-details-dropdown.active')
+            .forEach(dropdown => dropdown.classList.remove('active'));
+        document.querySelector('.dropdown-overlay')?.classList.remove('active');
     }
 
-    // Add event listeners to filters
-    [startDateFilter, coachSearchFilter, typeFilter].forEach(filter => {
-        filter.addEventListener('input', () => {
-            Object.values(sections).forEach(filterRows);
+    function closeAllModals() {
+        ['confirmation', 'confirmation2', 'confirmation3','confirmation4', 'messageModal'].forEach(id => {
+            const modal = document.getElementById(id);
+            if (modal) modal.style.display = 'none';
         });
+    }
+
+    function switchTab(activeTab) {
+        Object.values(tabs).forEach(tab => {
+            tab.section.style.display = (tab === activeTab) ? 'block' : 'none';
+            tab.button.classList.toggle('active', tab === activeTab);
+        });
+        closeAllDropdowns();
+        closeAllModals();
+    }
+
+    Object.entries(tabs).forEach(([key, tab]) => {
+        tab.button?.addEventListener('click', () => switchTab(tab));
     });
 
-    // Clear filters functionality
-    clearFiltersButton.addEventListener('click', () => {
-        startDateFilter.value = '';
-        coachSearchFilter.value = '';
-        typeFilter.selectedIndex = 0;
+    function filterData() {
+        const startDate = startDateInput?.value;
+        const playerSearch = playerSearchInput?.value.toLowerCase().trim();
+        const coachSearch = coachSearchInput?.value.toLowerCase().trim();
 
-        // Show all rows
-        Object.values(sections).forEach(section => {
-            const rows = section.querySelectorAll('.table-row:not(.table-row .table-cell.head)');
-            rows.forEach(row => {
-                row.style.display = '';
+        const currentTab = Object.values(tabs).find(tab => tab.section.style.display !== 'none') || tabs.upcoming;
+        currentTab.section.querySelectorAll('.table-row:not(:first-child)').forEach(row => {
+            const dateCell = row.querySelector('.table-cell.date');
+            const playerCell = row.querySelector('.table-cell.player');
+
+            const dateMatch = dateCell ? dateCell.textContent.trim() === startDate || !startDate : true;
+            const playerMatch = playerCell ? playerCell.textContent.toLowerCase().includes(playerSearch) : true;
+
+            row.style.display = (dateMatch && playerMatch) ? '' : 'none';
+        });
+    }
+
+    startDateInput?.addEventListener('change', filterData);
+    playerSearchInput?.addEventListener('input', filterData);
+    clearFiltersButton?.addEventListener('click', () => {
+        startDateInput.value = '';
+        playerSearchInput.value = '';
+        coachSearchInput.value = '';
+
+        filterData();
+    });
+
+    const overlay = document.createElement('div');
+    overlay.className = 'dropdown-overlay';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', closeAllDropdowns);
+
+    function setupDropdownToggle(buttonClass, dropdownClass) {
+        document.querySelectorAll(buttonClass).forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const dropdown = this.nextElementSibling;
+
+                console.log(`Toggling dropdown for ${buttonClass}`);
+                console.log(dropdown);
+                document.querySelectorAll(dropdownClass).forEach(el => {
+                    if (el !== dropdown) el.classList.remove('active');
+                });
+
+                dropdown.classList.toggle('active');
+                console.log(dropdown.classList);
+                overlay.classList.toggle('active', document.querySelectorAll(dropdownClass + '.active').length > 0);
             });
         });
-    });
+    }
+
+    setupDropdownToggle('.payment-details-toggle', '.payment-details-dropdown.active');
+    setupDropdownToggle('.refund-details-toggle', '.refund-details-dropdown.active');
+    setupDropdownToggle('.session-button', '.session-details-dropdown.active');
+
+  
 
 
-    // Handle the 'cancel' button click
-    document.getElementById('pending-section').addEventListener('click', (e) => {
-        if (e.target && e.target.tagName === 'BUTTON' && e.target.id === 'cancel-pending-button') {
-            const cancelModal = document.getElementById('cancelModal');
+    // The issue is in the setupConfirmation function
+    function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
+        document.querySelectorAll(buttonClass).forEach(button => {
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+    
+                const sessionId = this.getAttribute("data-session-id");
+            
+                const sessionStartTimeString = this.getAttribute('data-start-time');
+                const sessionDate = this.getAttribute('data-date');
 
-            // Show the confirmation modal
-            cancelModal.style.display = 'flex';
+                // Combine date and time into a full datetime string (e.g., '2025-03-30T10:00:00')
+                const fullDateTimeString = sessionDate + 'T' + sessionStartTimeString;
+                console.log('Full DateTime String:', fullDateTimeString);
 
-            // Attach the session ID to the modal for further actions
-            cancelModal.dataset.sessionId = e.target.dataset.id;
-        }
-    });
+                // Create a Date object from the combined string
+                const sessionStartTime = new Date(fullDateTimeString);
+                console.log('Parsed session start time:', sessionStartTime);
 
-    // Handle the 'Yes' button in the confirmation modal
-    document.getElementById('confirmYes').addEventListener('click', () => {
-        const cancelModal = document.getElementById('cancelModal');
-        const sessionId = cancelModal.dataset.sessionId; // Get session ID from modal
-
-        // Hide the confirmation modal
-        cancelModal.style.display = 'none';
-
-        // Delete booking request from the database
-        fetch(`/GPA-FrontEnd/playerSessions/cancelPending/${sessionId}`, {
-            method: 'DELETE',
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    const messageModal = document.getElementById('messageModal');
-                    messageModal.style.display = 'flex'; // Show success message modal
-                } else {
-                    alert('Failed to delete the booking request.');
+                // Check if the Date object is valid
+                if (isNaN(sessionStartTime)) {
+                    console.error('Invalid session start time:', fullDateTimeString);
+                    return;
                 }
-            })
-            .catch(error => console.error('Error:', error));
-    });
-
-    // Handle the 'No' button in the confirmation modal
-    document.getElementById('confirmNo').addEventListener('click', () => {
-        const cancelModal = document.getElementById('cancelModal');
-        cancelModal.style.display = 'none'; // Close the confirmation modal
-    });
-
-    // Handle the 'OK' button in the message modal
-    document.getElementById('cancelOkButton').addEventListener('click', () => {
-        const messageModal = document.getElementById('messageModal');
-        messageModal.style.display = 'none'; // Close the message modal
-        // Reload the page
-        location.reload();
-    });
-
     
-        
+                const amountPaid = parseFloat(this.getAttribute("data-amount-paid") || 0);
+                
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'flex';
+                    
+                    // Calculate the time difference between now and the session start time
+                    const currentTime = new Date();
+                    const timeDifference = sessionStartTime - currentTime; // in milliseconds
+                    const hoursToSessionStart = timeDifference / (1000 * 60 * 60); // Convert to hours
+                    console.log('Hours to session start:', hoursToSessionStart);
+                    // Calculate the refund rate and amount
+                    let refundRate = 0;
+                    let refundAmount = 0;
+                    
+                    if (hoursToSessionStart > 48) {
+                        refundRate = 1; // Full refund
+                        refundAmount = amountPaid;
+                    } else if (hoursToSessionStart > 0 && hoursToSessionStart <= 48) {
+                        refundRate = 0.6; // 60% refund
+                        refundAmount = amountPaid * 0.6;
+                    } else {
+                        refundRate = 0; // No refund if the session has already started
+                        refundAmount = 0;
+                    }
+                    
+                    console.log("Refund calculation:", {
+                        hoursToSessionStart,
+                        refundAmount
+                    });
+
+                    // Update the refund amount in the modal
+                    const refundAmountElement = document.getElementById("refundAmount");
+                    if (refundAmountElement) {
+                        refundAmountElement.textContent = "Rs." + refundAmount.toFixed(2);
+                    } 
+                    // Get confirm buttons by their specific IDs based on the modal
+                    let confirmId;
+                    let noId;
+                    let reasonId;
+                    
+                    if (modalId === "confirmation2") {
+                        confirmId = "confirmYes2";
+                        noId = "confirmNo2";
+                        reasonId = "cancellationReason";
+                    }
+                    
+                    const confirmButton = document.getElementById(confirmId);
+                    if (confirmButton) {
+                        confirmButton.setAttribute("data-id", sessionId);
+                        
+                        confirmButton.onclick = function () {
+                            // Create the base request body
+                            const requestBody = {
+                                status: successMessage,
+                                cancelledAt: new Date().toISOString(),
+                            };
     
+                            // Add reason only for cancellation
+                            if (successMessage === "Cancelled") {
+                                const reasonInput = document.getElementById(reasonId);
+                                if (reasonInput) {
+                                    requestBody.reason = reasonInput.value;
+                                    
+                                    // Validation: Check if reason is provided
+                                    if (!requestBody.reason || requestBody.reason.trim() === "") {
+                                        alert("Please provide a cancellation reason");
+                                        return;
+                                    }
+                                } else {
+                                    console.error("Cancellation reason input not found with ID:", reasonId);
+                                    alert("Cancellation reason field not found");
+                                    return;
+                                }
+                                requestBody.refundRate = refundRate;
+                            }
+
+
+                            
+                            console.log("Sending request:", requestBody);
+                            
+                            fetch(`${apiEndpoint}/${sessionId}`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(requestBody)
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                // Close confirmation modal AND dropdown
+                                modal.style.display = 'none';
+                                closeAllDropdowns();
+                                
+                                if (data.success) {
+                                    let displayMessage = successMessage === "Completed" ? 
+                                        "Session marked as 'Completed'" : 
+                                        "Session Cancelled Successfully!";
+                                    console.log("About to show modal");
+                                    showModal(displayMessage, true);
+                                    console.log("After calling showModal");
+                                } else {
+                                    showModal("Failed to update. Please try again.", true);
+                                }
+                            })
+                            .catch(error => {
+                                console.error("Error:", error);
+                                modal.style.display = 'none';
+                                closeAllDropdowns();
+                                showModal("An error occurred.", true);
+                            });
+                        };
+                    }
+                    
+                    // Add event handler for No button
+                    const noButton = document.getElementById(noId);
+                    if (noButton) {
+                        noButton.onclick = function() {
+                            // Reset modal fields when 'No' is clicked
+                            if (reasonId) {
+                                document.getElementById(reasonId).value = ''; // Reset cancellation reason
+                            }
+                            
+                            const refundRateSelect = document.getElementById("refundRate");
+                            if (refundRateSelect) {
+                                refundRateSelect.value = ""; // Reset refund rate selection
+                            }
+                            modal.style.display = 'none';
+                        };
+                    }
+                }
+            });
+        });
+    }
+    
+        // Setup for other buttons
+        setupConfirmation(".cancel-button", "confirmation2", "/GPA-FrontEnd/managerSessions/cancel", "Cancelled");
+
+    function showModal(message, shouldReload = false) {
+        console.log("Showing modal with message:", message);
+        const modal = document.getElementById('messageModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalOkButton = document.getElementById('modalOkButton');
+    
+        if (!modal || !modalMessage || !modalOkButton) {
+            console.error("Modal elements missing.");
+            alert(message);
+            return;
+        }
+    
+        modalMessage.textContent = message;
+        modal.style.display = 'flex';
+    
+        modalOkButton.onclick = () => {
+            modal.style.display = 'none';
+            if (shouldReload) {
+                location.reload();
+            }
+        };
+    }
+
+    console.log("All scripts initialized successfully!");
 });

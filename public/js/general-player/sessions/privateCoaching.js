@@ -273,14 +273,13 @@ document.getElementById('confirmYes').addEventListener('click', () => {
 
     // Send booking details to backend
     const bookingDetails = selectedBookings.map(booking => ({
-        // Assuming you can get the coachId
         playerId: userId,
         coachId: booking.coachId,
         date: booking.date,
         startTime: booking.timeSlot,
         venue: booking.venue,
-        status: "Pending", // Assuming new bookings are in 'Pending' status
-        type: "Private Coaching", // Assuming all are private coaching sessions
+        status: "Pending", 
+        type: "Private Coaching", 
         totalAmount: booking.price,
         amountPaid: 0
 
