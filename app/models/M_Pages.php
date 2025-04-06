@@ -79,6 +79,24 @@ public function getTopCoaches() {
   return $this->db->resultSet();
 }
 
+public function getCoaches() {
+  $this->db->query('
+    SELECT 
+      name, 
+      credentials, 
+      chargePerHour, 
+      image, 
+      (SELECT COUNT(*) FROM coach) as total_count 
+    FROM coach 
+    ORDER BY chargePerHour DESC 
+    LIMIT 3
+  ');
+
+  return $this->db->resultSet();
+}
+
+
+
 public function getCoachSessionStats($coachId) {
   $this->db->query("SELECT 
                       (SELECT COUNT(*) FROM privatesession 

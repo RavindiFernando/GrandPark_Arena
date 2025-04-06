@@ -29,26 +29,56 @@
         <div class="dashboard-grid">
             <!-- Overview Cards -->
             <div class="box overview-box">
-                <h3>Total Players</h3>
-                <p class="count">150</p>
-                <p>Academy Players: <span>100</span></p>
-                <p>General Players: <span>50</span></p>
+    <h3>Total Players</h3>
+    <?php if (!empty($data['players'])): ?>
+        <p class="count"><?php echo htmlspecialchars($data['players']['total']); ?></p>
+        <p>Academy Players: <span><?php echo htmlspecialchars($data['players']['academy']); ?></span></p>
+        <p>General Players: <span><?php echo htmlspecialchars($data['players']['general']); ?></span></p>
+    <?php else: ?>
+        <p class="count">0</p>
+        <p>Academy Players: <span>0</span></p>
+        <p>General Players: <span>0</span></p>
+    <?php endif; ?>
+</div>
+
+<div class="box overview-box">
+    <h3>Active Coaches</h3>
+    <?php if (!empty($data['coaches'])): ?>
+        <p class="count"><?php echo htmlspecialchars($data['coaches'][0]->total_count); ?></p>
+        <p>Top Coach: <span><?php echo htmlspecialchars($data['coaches'][0]->name); ?></span></p>
+    <?php else: ?>
+        <p class="count">0</p>
+        <p>No coaches found</p>
+    <?php endif; ?>
+</div>
+
+            <div class="box overview-box">
+            <h4>Upcoming Events</h4>
+    <div class="event-list">
+        <?php if (!empty($data['events'])): ?>
+            <?php foreach ($data['events'] as $event): ?>
+                <div class="event">
+                    <p><strong><?php echo htmlspecialchars($event->event_type); ?></strong></p>
+                    <p>Date: <?php echo htmlspecialchars($event->date); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo htmlspecialchars($event->date); ?>"></span></p>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No upcoming events found</p>
+        <?php endif; ?>
+    </div>
             </div>
             <div class="box overview-box">
-                <h3>Active Coaches</h3>
-                <p class="count">15</p>
-                <p>Sessions this month: <span>180</span></p>
-            </div>
-            <div class="box overview-box">
-                <h3>Upcoming Events</h3>
-                <p class="count">2</p>
-                <p>Next: <span>Winter Splash (10 Dec 2024)</span></p>
-            </div>
-            <div class="box overview-box">
-                <h3>New Registrations</h3>
-                <p class="count">25</p>
-                <p>Last Month: <span>20</span></p>
-            </div>
+    <h3>New Registrations</h3>
+    <?php if (!empty($data['registrations'])): ?>
+        <p class="count"><?php echo htmlspecialchars($data['registrations']['current']); ?></p>
+        <p>Last Month: <span><?php echo htmlspecialchars($data['registrations']['last']); ?></span></p>
+    <?php else: ?>
+        <p class="count">0</p>
+        <p>Last Month: <span>0</span></p>
+    <?php endif; ?>
+</div>
+
 
             <!-- Detailed Sections 
             <div class="box detailed-box">
@@ -82,20 +112,22 @@
             </div>
 
             <div class="box events-box">
-                <h3>Upcoming Tournaments</h3>
-                <ul>
-                    <li>
-                        <strong>Winter Splash</strong>
-                        <p>Date: 10 December 2024</p>
-                        <p>Days Left: <span class="days-left" data-date="2024-12-10"></span></p>
-                    </li>
-                    <li>
-                        <strong>King of Thrones</strong>
-                        <p>Date: 15 January 2025</p>
-                        <p>Days Left: <span class="days-left" data-date="2025-01-15"></span></p>
-                    </li>
-                </ul>
-            </div>
+    <h3>Upcoming Tournaments</h3>
+    <?php if (!empty($data['tournaments'])): ?>
+        <ul>
+            <?php foreach ($data['tournaments'] as $tournament): ?>
+                <li>
+                    <strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong>
+                    <p>Date: <?php echo htmlspecialchars($tournament->startDate); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo htmlspecialchars($tournament->startDate); ?>"></span></p>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else: ?>
+        <p>No upcoming tournaments found</p>
+    <?php endif; ?>
+</div>
+
 
             <!--
             <div class="box reports-box">
@@ -109,17 +141,20 @@
     <script>
         // Example charts using Chart.js
         const playerCtx = document.getElementById('playerChart').getContext('2d');
-        const playerChart = new Chart(playerCtx, {
-            type: 'pie',
-            data: {
-                labels: ['Academy Players', 'General Players'],
-                datasets: [{
-                    label: 'Player Distribution',
-                    data: [100, 50],
-                    backgroundColor: ['#3498db', '#e74c3c']
-                }]
-            }
-        });
+    const playerChart = new Chart(playerCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Academy Players', 'General Players'],
+            datasets: [{
+                label: 'Player Distribution',
+                data: [
+                    <?php echo isset($data['players']) ? $data['players']['academy'] : 0; ?>, 
+                    <?php echo isset($data['players']) ? $data['players']['general'] : 0; ?>
+                ],
+                backgroundColor: ['#3498db', '#e74c3c']
+            }]
+        }
+    });
 
         const growthCtx = document.getElementById('growthChart').getContext('2d');
         const growthChart = new Chart(growthCtx, {
