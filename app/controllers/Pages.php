@@ -295,7 +295,21 @@
     public function admindashboard()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/admin/home/home.php';
+        //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/admin/home/home.php';
+        $events = $this->pagesModel->getUpcomingEvents();
+        $playerCounts = $this->pagesModel->getPlayerCounts();
+        $tournaments = $this->pagesModel->getUpcomingTournaments();
+        $Coaches = $this->pagesModel->getCoaches();
+        
+        $data = [
+            'events' => $events,
+            'players' => $playerCounts,
+            'tournaments' => $tournaments,
+            'coaches' => $Coaches
+            
+        ];
+        
+        $this->view('admin/home/home', $data);
 
     }
 
