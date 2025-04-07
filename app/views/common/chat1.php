@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Player-Coach Chat</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
             margin: 0;
             padding: 0;
-            background: #0a0a0a;
+            background: #000;
             color: #f4f4f4;
             min-height: 100vh;
         }
@@ -25,16 +28,15 @@
             width: 95%;
             height: 80vh;
             margin: 0 auto;
-            background: linear-gradient(to right bottom, #131010, #7d2a2a);
+            background: #000;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid #fff;
             border-radius: 20px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
             position: relative;
             overflow: hidden;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             margin-left: 50px;
-            
+
         }
 
         .chat-container::before {
@@ -44,16 +46,15 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(to right bottom, #131010, #7d2a2a);
-           /*  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));*/
-           z-index: -1;        
-         }
+            background: none;
+            z-index: -1;
+        }
 
         .sidebar {
             width: 35%;
-            background: linear-gradient(to right bottom, #131010, #7d2a2a);
+            background: #000;
             backdrop-filter: blur(8px);
-            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid #fff;
         }
 
         .chat-list {
@@ -64,9 +65,9 @@
             padding: 15px 20px;
             margin: 5px 0;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
+            background: #000;
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid #fff;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
@@ -100,14 +101,15 @@
             width: 65%;
             display: flex;
             flex-direction: column;
-             background: linear-gradient(to right bottom, #131010, #7d2a2a);
+            background: #000;
             backdrop-filter: blur(8px);
         }
 
         .chat-header {
             padding: 20px;
             background: rgba(255, 255, 255, 0.03);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid #fff;
+
         }
 
         .chat-box {
@@ -124,18 +126,18 @@
         }
 
         .sent-message {
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(76, 175, 80, 0.05));
-    backdrop-filter: blur(8px);
-    margin-left: auto;
-    border: 1px solid rgba(76, 175, 80, 0.2);
-}
+            background: linear-gradient(135deg, rgba(11, 165, 73, 0.15), rgba(76, 175, 80, 0.05));
+            backdrop-filter: blur(8px);
+            margin-left: auto;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
 
-.received-message {
-    background: linear-gradient(135deg, rgba(33, 150, 243, 0.15), rgba(33, 150, 243, 0.05));
-    backdrop-filter: blur(8px);
-    margin-right: auto;
-    border: 1px solid rgba(33, 150, 243, 0.2);
-}
+        .received-message {
+            background: linear-gradient(135deg, rgba(106, 117, 110, 0.15), rgba(76, 175, 80, 0.05));
+            backdrop-filter: blur(8px);
+            margin-right: auto;
+            border: 1px solid hsla(210, 2.00%, 39.20%, 0.20);
+        }
 
 
         .chat-form {
@@ -169,8 +171,8 @@
             padding: 12px 25px;
             border-radius: 25px;
             cursor: pointer;
-            font-weight: bold;
             transition: all 0.3s ease;
+            font-size: 16px;
         }
 
         .send-btn:hover {
@@ -240,17 +242,22 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(255, 255, 255, 0.15);
         }
-        
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 17px;
+        }
     </style>
 </head>
+
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    
+
     <div class="chat-wrapper">
         <div class="chat-container">
             <div class="sidebar">
                 <div class="search-container">
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search Coaches">
                 </div>
                 <div class="chat-list">
                     <?php foreach ($data['users'] as $user): ?>
@@ -277,7 +284,7 @@
                 </div>
                 <div class="chat-box" id="chatBox"></div>
                 <form class="chat-form" id="messageForm">
-                    <input type="text" class="chat-input" placeholder="Type your message..." required disabled>
+                    <input type="text" class="chat-input" placeholder="Type your message here." required disabled>
                     <button type="submit" class="send-btn">Send</button>
                 </form>
             </div>
@@ -285,7 +292,7 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const chatBox = document.getElementById('chatBox');
             const messageForm = document.getElementById('messageForm');
             const messageInput = messageForm.querySelector('.chat-input');
@@ -293,7 +300,7 @@
             let currentReceiverId = null;
 
             document.querySelectorAll('.chat-list-item').forEach(item => {
-                item.addEventListener('click', function() {
+                item.addEventListener('click', function () {
                     document.querySelectorAll('.chat-list-item').forEach(i => {
                         i.classList.remove('active');
                     });
@@ -345,7 +352,7 @@
                     });
             }
 
-            messageForm.addEventListener('submit', function(e) {
+            messageForm.addEventListener('submit', function (e) {
                 e.preventDefault();
                 if (!currentReceiverId) return;
 
@@ -357,13 +364,13 @@
                     method: 'POST',
                     body: formData
                 })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.status === 'success') {
-                        messageInput.value = '';
-                        loadMessages();
-                    }
-                });
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            messageInput.value = '';
+                            loadMessages();
+                        }
+                    });
             });
 
             setInterval(() => {
@@ -375,22 +382,23 @@
 
         const searchInput = document.getElementById('searchInput');
 
-searchInput.addEventListener('input', function() {
-    const searchTerm = this.value.toLowerCase();
-    const chatItems = document.querySelectorAll('.chat-list-item');
-    
-    chatItems.forEach(item => {
-        const userName = item.querySelector('.user-name').textContent.toLowerCase();
-        const userType = item.querySelector('.user-type')?.textContent.toLowerCase() || '';
-        
-        if (userName.includes(searchTerm) || userType.includes(searchTerm)) {
-            item.style.display = 'flex';
-        } else {
-            item.style.display = 'none';
-        }
-    });
-});
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const chatItems = document.querySelectorAll('.chat-list-item');
+
+            chatItems.forEach(item => {
+                const userName = item.querySelector('.user-name').textContent.toLowerCase();
+                const userType = item.querySelector('.user-type')?.textContent.toLowerCase() || '';
+
+                if (userName.includes(searchTerm) || userType.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
 
     </script>
 </body>
+
 </html>
