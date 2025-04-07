@@ -29,7 +29,8 @@
         <header>
             <h1>Welcome to your cart page !!</h1>
             <div class="header-buttons">
-            <button id="view-orders-btn" class="header-btn">View Orders</button>
+            <a href="<?php echo URLROOT; ?>/orderhistory">
+            <button id="view-orders-btn" class="header-btn">View Orders</button> </a>
             <input id="search-bar" type="text" placeholder="Search your item" class="search-bar">
 
             </div>

@@ -14,78 +14,6 @@ authCheck(['Academy-Player'])
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            margin: 0;
-        }
-
-        .wrapper {
-            flex: 1;
-            padding: 20px;
-        }
-
-        .order-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .order-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            transition: box-shadow 0.3s ease;
-        }
-
-        .order-card:hover {
-            box-shadow: 0 3px 3px #900000;
-            transform: scale(1.02);
-            transition: transform 0.3s ease;
-        }
-
-        .order-summary {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            font-size: 14px;
-        }
-
-        .status-received {
-            color: green;
-            font-weight: bold;
-        }
-
-        .order-details-hidden {
-            display: none;
-            margin-top: 15px;
-        }
-
-        .order-card.expanded .order-details-hidden {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .order-image img {
-            width: 100px;
-            height: auto;
-            border-radius: 5px;
-        }
-
-        .order-details {
-            font-size: 14px;
-            color: #333;
-        }
-    </style>
 </head>
 
 <body>
@@ -123,9 +51,9 @@ authCheck(['Academy-Player'])
 
 <div class="order-card" data-status="<?php echo htmlspecialchars($order->status); ?>">
     <div class="order-summary">
-        <p>Order <strong>#<?php echo htmlspecialchars($order->orderId); ?></strong></p>
+        <p>Order: #<?php echo htmlspecialchars($order->orderId); ?></p>
         <p>Total: Rs.<?php echo number_format($order->total_amount, 2); ?></p>
-        <p>Status: <span class="status-received"><?php echo htmlspecialchars($order->status); ?></span></p>
+        <p>Status: <span class="status-<?php echo strtolower(htmlspecialchars($order->status)); ?>"><?php echo htmlspecialchars($order->status); ?></span></p>
         <p>Placed on: <?php echo date('d F Y H:i:s', strtotime($order->order_date)); ?></p>
     </div>
     <div class="order-details-hidden">

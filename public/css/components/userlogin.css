@@ -48,13 +48,14 @@ body {
 
 .right-section {
     flex: 1;
-    background: linear-gradient(135deg, #9c9b9b, #2b2b2b);
+    background: none;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 40px;
     text-align: center;
+    border: 1px solid #fff;
 }
 
 .right-section h2 {
@@ -84,9 +85,10 @@ body {
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 16px;
-    color: #000000;
+    color: #fff;
     outline: none;
     transition: 0.3s;
+    background-color: #000;
 }
 
 .input-icon i {
