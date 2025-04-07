@@ -175,9 +175,9 @@ h2 {
     align-items: center;
     gap: 0px;
     padding: 12px 24px;
-    background: #d32f2f;
+    background: none;
     color: white;
-    border: none;
+    border: 1px solid #fff;
     border-radius: 8px;
     text-decoration: none;
     font-weight: 500;
@@ -187,7 +187,6 @@ h2 {
 .category-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
-    background: #e53935;
 }
 
 .category-btn i {

@@ -39,24 +39,22 @@ h2 {
     border-collapse: separate;
     border-spacing: 0;
     color: #fff;
+    border: 1px solid #fff;
+    border-radius: 6px;
 }
 
 .categories-table th {
-    background-color: #d32f2f;
+    background-color: none;
     padding: 20px;
     text-align: left;
     font-size: 1.1em;
     text-transform: uppercase;
     letter-spacing: 1px;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    
 }
 
-.categories-table th:first-child {
-    border-top-left-radius: 10px;
-}
-
-.categories-table th:last-child {
-    border-top-right-radius: 10px;
-}
 
 .category-row {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -74,7 +72,7 @@ h2 {
 
 .category-name {
     font-weight: 600;
-    color: #d32f2f;
+    color: #fff;
     font-size: 1.1em;
 }
 
