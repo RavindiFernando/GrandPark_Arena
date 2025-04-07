@@ -69,7 +69,8 @@
                                 $endTime->modify('+1 hour');
                                 echo htmlspecialchars($startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
                             ?>
-                        </div>                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
+                        </div>                        
+                        <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
                         <div class="table-cell payment">
                             <div class="payment-status">
@@ -199,7 +200,9 @@
                             ?>
                         </div>
                         <div class="table-cell cancelledAt"><?= htmlspecialchars($session->cancelledAt) ?></div>
-                        <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
+                        <div class="table-cell reason" data-full-text="<?= htmlspecialchars($session->reason) ?>">
+                            <?= htmlspecialchars(substr($session->reason, 0, 20) . (strlen($session->reason) > 30 ? '...' : '')) ?>
+                        </div>
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>

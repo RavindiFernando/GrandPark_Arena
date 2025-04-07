@@ -8,82 +8,126 @@ body {
   font-family: 'Poppins', sans-serif;
 }
 
+/* Main Navbar Styles */
 #navbar {
-  background-color: #000000;
+  background: linear-gradient(to right, #000000, #1a1a1a);
   color: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  height: 60px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 12px 0;
+  height: 65px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   border-bottom: 3px solid #d32f2f;
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
-.navbar__logo img {
-  max-width: 130px;
+/* Logo Styling */
+.navbar__logo {
+  display: flex;
+  align-items: center;
 }
 
+.navbar__logo img {
+  max-width: 130px;
+  margin-left: 0;
+  transition: transform 0.3s ease;
+}
+
+.navbar__logo img:hover {
+  transform: scale(1.05);
+}
+
+.brand-name {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(45deg, #7d7d7d, #f0efef);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navbar Links */
 .navbar__links {
   display: flex;
-  justify-content: space-around; /* Distributes space evenly between items */
-  list-style-type: none; /* Removes default list styling */
+  justify-content: space-around;
+  list-style-type: none;
   padding: 0;
   margin: 0;
 }
 
-/* Style individual link items */
 .navbar__links a {
-  color: white; /* Sets the text color to white */
-  text-decoration: none; /* Removes underline */
-  font-size: 16px; /* Adjust font size */
-  position: relative; /* Needed for positioning the underline */
-  display: flex; /* Makes the icon and text align horizontally */
-  align-items: center; /* Centers the icon and text vertically */
-  padding: 5px 30px; /* Adds padding around the link */
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 35px;
+  margin: 0 5px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
 }
 
-/* Add the underline animation */
 .navbar__links a::after {
-  content: ''; /* Creates an empty content to use as the underline */
+  content: '';
   position: absolute;
   bottom: 0;
   left: 0;
   width: 0;
   height: 2px;
-  background-color: red; /* Red color for the underline */
-  transition: width 0.3s ease; /* Smooth transition */
+  background-color: red;
+  transition: width 0.3s ease;
 }
 
-/* On hover, animate the underline */
 .navbar__links a:hover::after {
-  width: 100%; /* Expands the underline to the full width of the link */
+  width: 100%;
 }
 
-/* Style the icons */
+.navbar__links a:hover {
+  background-color: rgba(211, 47, 47, 0.1);
+  transform: translateY(-2px);
+}
+
 .navbar__links a i {
-  margin-right: 5px; /* Adds space between the icon and the text */
+  margin-right: 5px;
 }
 
+/* Navbar Actions */
 .navbar__actions {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-right: 30px;
+  gap: 35px;
+  margin-right: 60px;
 }
 
 .navbar__actions i {
-  font-size: 16px;
+  font-size: 18px;
   color: #fff;
   cursor: pointer;
-  transition: color 0.3s;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
 }
 
 .navbar__actions i:hover {
   color: #d32f2f;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.navbar__actions .fa-bell {
+  animation: bell-shake 6s infinite;
+}
+
+@keyframes bell-shake {
+  0%, 92%, 96%, 100% { transform: rotate(0deg); }
+  94% { transform: rotate(15deg); }
+  98% { transform: rotate(-15deg); }
 }
 
 .navbar__actions a {
@@ -97,36 +141,31 @@ body {
   left: 0;
   width: 60px;
   height: calc(100% - 60px);
-  background-color: #262626;
+  background-color: #000000;
   box-shadow: 2px 0 5px rgba(0,0,0,0.2);
   overflow: hidden;
   transition: width 0.3s;
   z-index: 999;
+  border-right: 1.5px solid rgb(144, 0, 0);
 }
 
 .side-navbar:hover {
   width: 250px;
+  background-color: #000000;
+  overflow-y: auto;
 }
 
-.side-navbar > ul > li > a {
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+.side-navbar::-webkit-scrollbar {
+  width: 6px;
 }
 
-.side-navbar > ul > li > a::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: -100%;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(to right, transparent, #d32f2f, transparent);
-  transition: left 0.3s ease;
+.side-navbar::-webkit-scrollbar-track {
+  background: #000000;
 }
 
-.side-navbar > ul > li > a:hover::before {
-  left: 0;
+.side-navbar::-webkit-scrollbar-thumb {
+  background: #d32f2f;
+  border-radius: 3px;
 }
 
 .side-navbar ul {
@@ -135,75 +174,24 @@ body {
   list-style-type: none;
 }
 
-.side-navbar ul ul {
-  background-color: #2a2a2a;
-  border-left: 3px solid #d32f2f;
-  transition: background-color 0.3s ease;
-}
-
 .side-navbar > ul > li {
   position: relative;
 }
 
+/* Sidebar Links */
 .side-navbar a {
-  color: white;
+  color: rgb(167, 166, 166);
   text-decoration: none;
   display: flex;
   align-items: center;
-  padding: 15px;
+  padding: 20px 15px;
+  margin: 5px 0;
   white-space: nowrap;
-}
-
-.side-navbar a i {
-  margin-right: 15px;
-  min-width: 20px;
+  transition: all 0.3s ease;
 }
 
 .side-navbar > ul > li > a {
   font-weight: bold;
-}
-
-/* Submenu Styles */
-.side-navbar ul ul {
-  display: none;
-  background-color: #373737;
-}
-
-.side-navbar li:hover > ul {
-  display: block;
-}
-
-.side-navbar ul ul li a {
-  padding-left: 40px;
-  font-weight: normal;
-}
-
-.side-navbar li:hover {
-  background-color: #575757;
-}
-
-.side-navbar a:hover {
-  color: #f1f1f1;
-}
-
-/* Hover effect for text visibility */
-.side-navbar:not(:hover) .navbar-text {
-  display: none;
-}
-
-
-/* Existing styles remain the same, with these additional/modified styles */
-
-.side-navbar {
-  background-color: #1e1e1e;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
-}
-
-.side-navbar:hover {
-  background-color: #252525;
-}
-
-.side-navbar > ul > li > a {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -224,19 +212,16 @@ body {
   left: 0;
 }
 
-.side-navbar ul ul {
-  background-color: #2a2a2a;
-  border-left: 3px solid #d32f2f;
-  transition: background-color 0.3s ease;
-}
-
-.side-navbar ul ul li:hover {
-  background-color: #3a3a3a;
+.side-navbar > ul > li > a:hover {
+  background: linear-gradient(to right, #000000, #282828);
+  transform: translateX(5px);
 }
 
 .side-navbar a i {
-  color: #ffffff;
-  margin-right: 15px;
+  color: rgb(225, 225, 225);
+  margin-right: 10px;
+  min-width: 25px;
+  font-size: 18px;
   transition: transform 0.3s ease;
 }
 
@@ -253,156 +238,40 @@ body {
   color: #ffffff;
 }
 
-/* Subtle scrollbar styling */
-.side-navbar:hover {
-  overflow-y: auto;
+.side-navbar:not(:hover) .navbar-text {
+  display: none;
 }
 
-.side-navbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-.side-navbar::-webkit-scrollbar-track {
-  background: #2a2a2a;
-}
-
-.side-navbar::-webkit-scrollbar-thumb {
-  background: #d32f2f;
-  border-radius: 3px;
-}
-
-/* Hover effect with slight elevation */
-.side-navbar li:hover {
-  background-color: #353535;
-  box-shadow: inset 3px 0 0 #d32f2f;
-  transition: all 0.3s ease;
-}
-
-/* Update existing side-navbar styles */
-.side-navbar a {
-  padding: 20px 15px; /* Increased vertical padding */
-  margin: 5px 0; /* Added margin between items */
-  transition: all 0.3s ease;
-}
-
-.side-navbar a i {
-  margin-right: 10px; /* Increased space between icon and text */
-  min-width: 25px; /* Slightly wider icon area */
-  font-size: 18px; /* Slightly larger icons */
-}
-
-/* Add new hover effects for more elegance */
-.side-navbar > ul > li > a:hover {
-  background: linear-gradient(to right, #2a2a2a, #353535);
-  transform: translateX(5px);
-}
-
-/* Style submenu items */
-.side-navbar ul ul li a {
-  padding: 15px 15px 15px 45px; /* Adjusted padding for submenu items */
-  font-size: 14px;
-  opacity: 0.9;
-}
-
-/* Smooth transition for submenu */
+/* Submenu Styles */
 .side-navbar ul ul {
+  display: none;
+  background-color: #000000;
+  border-left: 3px solid #d32f2f;
   transition: all 0.3s ease-in-out;
   margin: 5px 0;
 }
 
-
-/* Enhanced main navbar styling */
-#navbar {
-  background: linear-gradient(to right, #000000, #1a1a1a);
-  padding: 12px 25px;
-  height: 65px;
-  border-bottom: 3px solid #d32f2f;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+.side-navbar li:hover > ul {
+  display: block;
 }
 
-/* Improved logo styling */
-.navbar__logo img {
-  max-width: 140px;
-  transition: transform 0.3s ease;
+.side-navbar ul ul li a {
+  padding: 15px 15px 15px 45px;
+  font-size: 14px;
+  opacity: 0.9;
+  font-weight: normal;
 }
 
-.navbar__logo img:hover {
-  transform: scale(1.05);
-}
-
-/* Enhanced navbar actions styling */
-.navbar__actions {
-  gap: 35px;
-  margin-right: 60px;
-}
-
-.navbar__actions i {
-  font-size: 18px;
-  padding: 10px;
-  border-radius: 50%;
+.side-navbar li:hover {
+  background-color: #000000;
+  box-shadow: inset 3px 0 0 #d32f2f;
   transition: all 0.3s ease;
 }
 
-.navbar__actions i:hover {
-  color: #d32f2f;
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
+.side-navbar ul ul li:hover {
+  background-color: #000000;
 }
 
-/* Animated notification icon */
-.navbar__actions .fa-bell {
-  animation: bell-shake 6s infinite;
-}
-
-@keyframes bell-shake {
-  0%, 92%, 96%, 100% { transform: rotate(0deg); }
-  94% { transform: rotate(15deg); }
-  98% { transform: rotate(-15deg); }
-}
-
-/* Enhanced navbar links */
-.navbar__links a {
-  padding: 8px 35px;
-  margin: 0 5px;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-}
-
-.navbar__links a:hover {
-  background-color: rgba(211, 47, 47, 0.1);
-  transform: translateY(-2px);
-}
-
-.navbar__logo {
-  display: flex;
-  align-items: center;
-}
-
-.navbar__logo img {
-  max-width: 130px;
-}
-
-#navbar {
-  padding: 12px 0; /* Removed left padding */
-}
-
-.navbar__logo {
-  display: flex;
-  align-items: center;
-}
-
-.navbar__logo img {
-  max-width: 130px;
-  margin-left: 0; /* Removed left margin */
-}
-
-.brand-name {
-  color: white;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  font-family: 'Poppins', sans-serif;
-  background: linear-gradient(45deg, #ffffff, #d32f2f);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.side-navbar a:hover {
+  color: #f1f1f1;
 }
