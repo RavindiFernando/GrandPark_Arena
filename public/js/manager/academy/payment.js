@@ -4,79 +4,111 @@ document.addEventListener('DOMContentLoaded', function() {
     const paidTable = document.getElementById('paid-table');
     const pendingTable = document.getElementById('pending-table');
     const monthSelect = document.getElementById('month-select');
+    const yearSelect = document.getElementById('year-select');
 
-    paidTab.addEventListener('click', function() {
+    // Tab switching
+    paidTab.addEventListener('click', () => {
         paidTab.classList.add('active');
         pendingTab.classList.remove('active');
         paidTable.style.display = 'table';
         pendingTable.style.display = 'none';
     });
 
-    pendingTab.addEventListener('click', function() {
+    pendingTab.addEventListener('click', () => {
         pendingTab.classList.add('active');
         paidTab.classList.remove('active');
         pendingTable.style.display = 'table';
         paidTable.style.display = 'none';
     });
 
-    monthSelect.addEventListener('change', function() {
-        const selectedMonth = this.value;
+    function updateAvailableMonths() {
+        const selectedYear = parseInt(yearSelect.value);
+        const currentDate = new Date();
+        const currentYear = currentDate.getFullYear();
+        const currentMonth = currentDate.getMonth();
+
+        Array.from(monthSelect.options).forEach((option, index) => {
+            option.disabled = false;
+            if (selectedYear === currentYear && index > currentMonth) {
+                option.disabled = true;
+            }
+        });
+
+        if (monthSelect.selectedIndex > currentMonth && selectedYear === currentYear) {
+            monthSelect.selectedIndex = currentMonth;
+        }
+
+        fetchPayments();
+    }
+
+    function fetchPayments() {
+        const year = yearSelect.value;
+        const month = monthSelect.value;
         
-        fetch('/GPA-FrontEnd/academypayment/filterPayments', {
+        fetch('/GPA-FrontEnd/Payments/getPaymentsByMonth', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
+                'Content-Type': 'application/x-www-form-urlencoded',
             },
-            body: JSON.stringify({ month: selectedMonth })
+            body: `month=${month}&year=${year}`
         })
         .then(response => response.json())
-        .then(data => updateTables(data))
-        .catch(error => console.error('Error:', error));
-    });
+        .then(data => updateTables(data));
+    }
+
+    function updatePaidTable(paidPayments) {
+        const paidTableBody = document.querySelector('#paid-table tbody');
+        let html = '';
+
+        if (paidPayments && paidPayments.length > 0) {
+            paidPayments.forEach(payment => {
+                html += `
+                    <tr>
+                        <td>${payment.playerId}</td>
+                        <td>${payment.firstName} ${payment.lastName}</td>
+                        <td>${new Date(payment.payment_date).toLocaleDateString()}</td>
+                        <td>Rs. ${parseFloat(payment.amount).toFixed(2)}</td>
+                        <td>${payment.payment_method}</td>
+                        <td>${payment.transaction_id}</td>
+                    </tr>
+                `;
+            });
+        } else {
+            html = '<tr><td colspan="6">No paid payments found for this month</td></tr>';
+        }
+        paidTableBody.innerHTML = html;
+    }
+
+    function updatePendingTable(pendingPayments) {
+        const pendingTableBody = document.querySelector('#pending-table tbody');
+        let html = '';
+
+        if (pendingPayments && pendingPayments.length > 0) {
+            pendingPayments.forEach(payment => {
+                html += `
+                    <tr>
+                        <td>${payment.playerId}</td>
+                        <td>${payment.firstName} ${payment.lastName}</td>
+                        <td>${new Date(payment.payment_date).toLocaleDateString()}</td>
+                        <td>Rs. ${parseFloat(payment.amount).toFixed(2)}</td>
+                        <td>${payment.payment_status}</td>
+                    </tr>
+                `;
+            });
+        } else {
+            html = '<tr><td colspan="5">No pending payments found for this month</td></tr>';
+        }
+        pendingTableBody.innerHTML = html;
+    }
 
     function updateTables(data) {
         updatePaidTable(data.paidPayments);
         updatePendingTable(data.pendingPayments);
     }
 
-    function updatePaidTable(payments) {
-        const tbody = paidTable.querySelector('tbody');
-        tbody.innerHTML = payments.length ? 
-            payments.map(payment => `
-                <tr>
-                    <td>${payment.player_id}</td>
-                    <td>${payment.firstName} ${payment.lastName}</td>
-                    <td>${formatDate(payment.payment_date)}</td>
-                    <td>Rs. ${formatAmount(payment.amount)}</td>
-                    <td>${payment.payment_method}</td>
-                    <td>${payment.transaction_id}</td>
-                </tr>
-            `).join('') :
-            '<tr><td colspan="6">No paid payments found for this month</td></tr>';
-    }
+    yearSelect.addEventListener('change', updateAvailableMonths);
+    monthSelect.addEventListener('change', fetchPayments);
 
-    function updatePendingTable(payments) {
-        const tbody = pendingTable.querySelector('tbody');
-        tbody.innerHTML = payments.length ?
-            payments.map(payment => `
-                <tr>
-                    <td>${payment.player_id}</td>
-                    <td>${payment.firstName} ${payment.lastName}</td>
-                    <td>${formatDate(payment.payment_date)}</td>
-                    <td>Rs. ${formatAmount(payment.amount)}</td>
-                    <td>${payment.payment_status}</td>
-                </tr>
-            `).join('') :
-            '<tr><td colspan="5">No pending payments found for this month</td></tr>';
-    }
-
-    function formatDate(dateString) {
-        const date = new Date(dateString);
-        return date.toLocaleDateString('en-GB');
-    }
-
-    function formatAmount(amount) {
-        return Number(amount).toFixed(2);
-    }
+    // Initial load
+    updateAvailableMonths();
 });

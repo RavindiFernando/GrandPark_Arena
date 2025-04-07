@@ -23,20 +23,27 @@
 
     <section class="filters-section">
         <div class="filters">
-            <label for="month-select">Select a month to view →</label>
+            <label for="year-select">Select year →</label>
+            <select id="year-select" class="dropdown">
+                <?php
+                    $currentYear = date('Y');
+                    for($year = $currentYear - 2; $year <= $currentYear + 2; $year++) {
+                        echo "<option value='$year'" . ($year == $currentYear ? ' selected' : '') . ">$year</option>";
+                    }
+                ?>
+            </select>
+
+            <label for="month-select">Select month →</label>
             <select id="month-select" class="dropdown">
-               <option value="January">January</option>
-               <option value="February">February</option>
-               <option value="March">March</option>
-               <option value="April">April</option>
-               <option value="May">May</option>
-               <option value="June">June</option>
-               <option value="July">July</option>
-               <option value="August">August</option>
-               <option value="September">September</option>
-               <option value="October">October</option>
-               <option value="November">November</option>
-               <option value="December">December</option>
+                <?php
+                    $months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                              'July', 'August', 'September', 'October', 'November', 'December'];
+                    $currentMonth = date('n') - 1; // 0-based index
+                    foreach($months as $index => $month) {
+                        $selected = ($index == $currentMonth) ? 'selected' : '';
+                        echo "<option value='$month' $selected>$month</option>";
+                    }
+                ?>
             </select>
         </div>
     </section>
@@ -61,7 +68,7 @@
             <?php if (!empty($paidPayments)): ?>
                 <?php foreach ($paidPayments as $payment): ?>
                     <tr>
-                        <td><?php echo $payment->player_id; ?></td>
+                        <td><?php echo $payment->playerId; ?></td>
                         <td><?php echo $payment->firstName . ' ' . $payment->lastName; ?></td>
                         <td><?php echo date('d/m/Y', strtotime($payment->payment_date)); ?></td>
                         <td>Rs. <?php echo number_format($payment->amount, 2); ?></td>
@@ -91,7 +98,7 @@
             <?php if (!empty($pendingPayments)): ?>
                 <?php foreach ($pendingPayments as $payment): ?>
                     <tr>
-                        <td><?php echo $payment->player_id; ?></td>
+                        <td><?php echo $payment->playerId; ?></td>
                         <td><?php echo $payment->firstName . ' ' . $payment->lastName; ?></td>
                         <td><?php echo date('d/m/Y', strtotime($payment->payment_date)); ?></td>
                         <td>Rs. <?php echo number_format($payment->amount, 2); ?></td>

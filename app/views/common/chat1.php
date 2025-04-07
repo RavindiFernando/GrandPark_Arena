@@ -25,7 +25,7 @@
             width: 95%;
             height: 80vh;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.05);
+            background: linear-gradient(to right bottom, #131010, #7d2a2a);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 20px;
@@ -44,13 +44,14 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-            z-index: -1;
-        }
+            background: linear-gradient(to right bottom, #131010, #7d2a2a);
+           /*  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));*/
+           z-index: -1;        
+         }
 
         .sidebar {
             width: 35%;
-            background: rgba(255, 255, 255, 0.01);
+            background: linear-gradient(to right bottom, #131010, #7d2a2a);
             backdrop-filter: blur(8px);
             border-right: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -99,7 +100,7 @@
             width: 65%;
             display: flex;
             flex-direction: column;
-            background: rgba(0, 0, 0, 0.2);
+             background: linear-gradient(to right bottom, #131010, #7d2a2a);
             backdrop-filter: blur(8px);
         }
 

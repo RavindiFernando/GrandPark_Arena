@@ -28,7 +28,7 @@ h2 {
 }
 
 .table-container {
-    background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+    background: none;
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);

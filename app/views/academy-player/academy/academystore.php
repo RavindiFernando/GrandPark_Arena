@@ -16,6 +16,116 @@ authCheck(['Academy-Player'])
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.summary-content {
+    margin: 20px 0;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.summary-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.summary-details h3 {
+    margin: 0 0 10px 0;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.quantity-control label {
+    margin-right: 10px;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    background-color: #333;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.quantity-input {
+    width: 50px;
+    height: 30px;
+    text-align: center;
+    margin: 0 10px;
+    background-color: #222;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 4px;
+}
+
+#quickOrderTotal {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#confirmQuickOrder {
+    background-color: #222;
+    color: white;
+}
+
+#cancelQuickOrder {
+    background-color: #f44336;
+    color: white;
+}
+
+</style>
 </head>
 
 <body>
@@ -226,6 +336,29 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
     </script>
+ <!-- Order Summary Modal -->
+<div id="quickOrderModal" class="modal">
+    <div class="modal-content">
+        <h2>Quick Order Summary</h2>
+        <div id="quickOrderItem" class="summary-content">
+            <!-- Item details will be inserted here -->
+        </div>
+        <div class="quantity-control">
+            <label for="quick-quantity">Quantity:</label>
+            <button class="quantity-btn" id="decrease-btn">-</button>
+            <input id="quick-quantity" class="quantity-input" type="number" value="1" min="1">
+            <button class="quantity-btn" id="increase-btn">+</button>
+        </div>
+        <div id="quickOrderTotal"></div>
+        <div class="modal-buttons">
+            <button id="confirmQuickOrder">Proceed to Payment</button>
+            <button id="cancelQuickOrder">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="/GPA-FrontEnd/public/js/academyplayer/academy/quickorder.js"></script>
+
 </body>
 
 </html>
