@@ -1,0 +1,518 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #100f0f;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.booking-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #9e9d9d;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tab-header {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab-button {
+    flex: 1;
+    max-width: 200px;
+    padding: 8px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    background-color: #565656;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.tab-button.active {
+    background-color: #090909;
+    outline: 2px solid #ce0202;
+}
+
+.filter-section {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-date input,
+.filter-coach input,
+.filter-type select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    width: 150px;
+}
+
+.filter-type select option:disabled {
+    color: gray;
+    font-style: italic;
+}
+
+button.clear-all {
+    background: none;
+    border: none;
+    color: #282828;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    background-color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+}
+
+.table-cell {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    color: #333;
+    padding: 5px 0;
+}
+
+.table-cell.head {
+    font-weight: bold;
+}
+
+.table-cell.actions {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.name {
+    flex: 2;
+}
+
+
+
+.refund-details-toggle {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.refund-details-toggle.collected {
+    background-color: #28a745;
+    color: white;
+}
+
+.button-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.cancel-button,
+.pay-button {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    position: relative;
+}
+
+/* Cancel button specific styling */
+.cancel-button {
+    background-color: #f44336;
+    color: white;
+}
+
+.cancel-button:hover {
+    background-color: #d32f2f;
+    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Complete button specific styling */
+.pay-button {
+    background-color: #0f0284;
+    color: white;
+}
+
+.pay-button:hover {
+    background-color: #032477;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Icon sizing */
+.cancel-button i,
+.pay-button i {
+    font-size: 13px;
+}
+
+/* Tooltip styling */
+.cancel-button::after,
+.pay-button::after,
+.payment-details-toggle::after,
+.refund-details-toggle::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Tooltip arrow */
+.cancel-button::before,
+.pay-button::before,
+.payment-details-toggle::before,
+.refund-details-toggle::before  {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #333 transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Show tooltip on hover */
+.cancel-button:hover::after,
+.cancel-button:hover::before,
+.payment-details-toggle:hover::after ,
+.payment-details-toggle:hover::before ,
+.refund-details-toggle:hover::after ,
+.refund-details-toggle:hover::before ,
+.pay-button:hover::after,
+.pay-button:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Active state */
+.cancel-button:active,
+.pay-button:active,
+.payment-details-toggle:active ,
+.refund-details-toggle:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Focus state for accessibility */
+.cancel-button:focus,
+.pay-button:focus,
+.payment-details-toggle:focus,
+.refund-details-toggle:focus  {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46, 47, 48, 0.3);
+}
+
+
+/* Style the payment status text */
+.payment-status,
+.refund-status {
+    margin-right: 5px;
+}
+
+/* Style the info button */
+.payment-details-toggle,
+.refund-details-toggle {
+    background: none;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    margin-right: -20px;
+    transition: all 0.2s ease;
+
+}
+.refund-details-toggle{
+    background-color: #8f8c8c;
+    color: rgb(52, 51, 51);
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+}
+.payment-details-toggle:hover,
+.refund-details-toggle:hover {
+    color: #545455;
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+/* Add overlay to close dropdown when clicking outside */
+.dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    display: none;
+}
+
+.dropdown-overlay.active {
+    display: block;
+}
+/* Dropdown container */
+.payment-details-dropdown,
+.refund-details-dropdown,
+.session-details-dropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    width: 220px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: none;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.table-cell.payment,
+.table-cell.refund,
+.table-cell.action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+}
+/* Show the dropdown when active */
+.payment-details-dropdown.active ,
+.refund-details-dropdown.active,
+.session-details-dropdown.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+/* Content inside the dropdown */
+.payment-details-content,
+.refund-details-content,
+.session-details-content
+{
+    padding: 12px;
+}
+
+/* Individual payment detail rows */
+.payment-detail,
+.refund-detail,
+.session-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Add overlay to close dropdown when clicking outside */
+.dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    display: none;
+}
+
+.dropdown-overlay.active {
+    display: block;
+}
+
+/* Style the session details button */
+.session-button {
+    background-color: #000000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.session-button:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.session-button:active {
+    background-color: #1a1a1a;
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.session-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal styling */
+.popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000; /* Higher than other elements */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.525);
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .popup p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #b2b2b2;
+    line-height: 1.5;
+    margin: 20px;
+    text-align: center;
+  }
+  
+  .popup #content {
+    color: #b2b2b2;
+    background-color: #2d2d2d;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 10px;
+  }
+  
+  /* Yes Button */
+  .yes-button, .no-button, #modalOkButton {
+    background-color: #ababab;
+    color: #015e20; /* Default text color for Yes */
+    min-width: 60px; /* Changed from max-width to min-width */
+    padding: 8px 15px; /* Slightly larger padding */
+    margin-top: 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px #000000;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+  
+  .no-button {
+    color: #ce0505; /* Default text color for No */
+  }
+  
+  #modalOkButton {
+    color: #505050; /* Dark gray text color for Ok */
+  }
+  
+  /* Hover State (Consistent for Yes, No, Ok) */
+  .yes-button:hover, .no-button:hover, #modalOkButton:hover {
+    background-color: #bdbdbd;
+    box-shadow: 0 4px 6px rgb(134, 134, 134);
+  }
+  
+  /* Active State (Consistent for Yes, No, Ok) */
+  .yes-button:active, .no-button:active, #modalOkButton:active {
+    background-color: #707070;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  #cancellationReason {
+    width: 90%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #444343;
+    background-color: #525252;
+    font-size: 14px;
+    margin-bottom: 20px;
+    resize: vertical;
+    box-sizing: border-box;
+  }
+  
+  /* Textarea Placeholder Style */
+  #cancellationReason::placeholder {
+    color: #888;
+    font-style: italic;
+  }
+
+  #messageModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999; /* Ensure it's above everything else */
+    display: none; /* Will be changed to flex by JavaScript */
+    justify-content: center;
+    align-items: center;
+}
+
+#messageModal #content {
+    background-color: #2d2d2d;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+}
+
+#modalOkButton {
+    margin-top: 15px;
+    padding: 8px 20px;
+    cursor: pointer;
+}
