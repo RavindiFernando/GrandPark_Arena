@@ -62,6 +62,7 @@
                             <li><a href="/Gpa-frontend/inventory"> <span class="navbar-text">Academy Store</span></a></li>
                             <li><a href="/Gpa-frontend/pages/manageracschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
                             <li><a href="/Gpa-frontend/pages/paymenthistory"> <span class="navbar-text">Payments</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/managerorderhistory"> <span class="navbar-text">Order History</span></a></li>
                         </ul>
                     </li>
                     <li>

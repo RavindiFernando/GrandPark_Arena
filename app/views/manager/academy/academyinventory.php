@@ -12,6 +12,7 @@ authCheck(['Manager'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/academy/academyinventory.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -19,17 +20,39 @@ authCheck(['Manager'])
     <!-- <script>
         localStorage.setItem('userRole', 'manager');
 </script> -->
-    <header>
-        <div class="logo">
-            <h1>GPA Academy Inventory</h1>
-        </div>
+<header>
+    <div class="logo">
+        <h1>GPA Academy Inventory</h1>
+    </div>
 
+    <div class="header-buttons">
+        <button id="add-item"><i class="fa fa-cart-plus"></i> Add item </button>
+        
+        <?php
+        // Initialize categories dynamically from the data
+        $categories = [];
+        if (!empty($data['items'])) {
+            foreach ($data['items'] as $item) {
+                if (!isset($categories[$item->category])) {
+                    $categories[$item->category] = [];
+                }
+                $categories[$item->category][] = $item;
+            }
+        }
 
-        <div class="header-buttons">
-            <button id="add-item"><i class="fa fa-cart-plus"></i> Add item </button>
-            <input type="text" id="search-item" placeholder="Search your item">
-        </div>
-    </header>
+        // Dynamic category filter dropdown
+        echo "<select id='category-filter'>";
+        echo "<option value='all'>All Categories</option>";
+        foreach (array_keys($categories) as $cat) {
+            echo "<option value='" . htmlspecialchars($cat) . "'>" . htmlspecialchars(ucfirst($cat)) . "</option>";
+        }
+        echo "</select>";
+        ?>
+        
+        <input type="text" id="search-item" placeholder="Search your item">
+    </div>
+</header>
+ 
 
     <main>
         <div class="product-grid" id="product-grid">
@@ -164,6 +187,55 @@ authCheck(['Manager'])
             });
         });
 
+        document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("search-item");
+    const categoryFilter = document.getElementById("category-filter");
+    const categoryGroups = document.querySelectorAll(".category-group");
+
+    // Search functionality to filter product items by name
+    searchInput.addEventListener("input", function () {
+        filterProducts();
+    });
+    
+    // Category filter functionality
+    categoryFilter.addEventListener("change", function() {
+        filterProducts();
+    });
+    
+    function filterProducts() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedCategory = categoryFilter.value;
+        
+        categoryGroups.forEach((group) => {
+            const categoryName = group.querySelector(".category-name").textContent.toLowerCase();
+            const products = group.querySelectorAll(".product-item");
+            let hasVisibleProducts = false;
+            
+            // Show/hide category based on filter
+            const categoryVisible = selectedCategory === "all" || 
+                                   categoryName.includes(selectedCategory.toLowerCase());
+            
+            if (categoryVisible) {
+                // Filter products within visible categories
+                products.forEach((product) => {
+                    const productName = product.querySelector("h2").textContent.toLowerCase();
+                    
+                    if (productName.includes(searchTerm)) {
+                        product.style.display = "block";
+                        hasVisibleProducts = true;
+                    } else {
+                        product.style.display = "none";
+                    }
+                });
+                
+                // Show category only if it has visible products
+                group.style.display = hasVisibleProducts ? "block" : "none";
+            } else {
+                group.style.display = "none";
+            }
+        });
+    }
+});
 
     </script>
 
