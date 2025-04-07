@@ -69,26 +69,28 @@ document.addEventListener('DOMContentLoaded', () => {
         icon.addEventListener('click', function () {
             const productId = this.closest('.product-item').dataset.id;
             const productName = this.closest('.product-item').dataset.name;
+            // Update this line to properly extract the price
             const productPrice = this.closest('.product-item').querySelector('p').textContent.replace('Rs. ', '').replace(/,/g, '');
             const productQuantity = this.closest('.product-item').querySelectorAll('p')[1].textContent.replace('Quantity: ', '');
-
-            // Pre-fill the form with current product details
+    
             document.getElementById('update-item-id').value = productId;
             document.getElementById('update-item-name').value = productName;
-            document.getElementById('update-item-price').value = productPrice;
+            // The price will now be correctly set
+            document.getElementById('update-item-price').value = parseFloat(productPrice);
             document.getElementById('update-item-quantity').value = productQuantity;
-
-            // Clear the file input to allow re-selection of the same image
+    
+            fetchCategories('update-item-category');
+            
             const fileInput = document.getElementById('update-item-image');
-            fileInput.value = ''; // Reset file input on click
+            fileInput.value = '';
             fileInput.addEventListener('click', () => {
-                fileInput.value = ''; // Ensure clearing every time it's clicked
+                fileInput.value = '';
             });
-
-            // Show the update item form in the modal
+    
             showUpdateItemForm();
         });
     });
+    
 
     // Handle form submission for updating item
     document.getElementById('update-item-form').addEventListener('submit', function (e) {

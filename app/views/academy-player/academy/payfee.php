@@ -65,37 +65,34 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
                 </select>
             </div>
 
-
             <div class="form-group">
-    <label for="amount">Amount (Rs.)</label>
-    <input type="number" 
-           id="amount" 
-           name="amount" 
-           min="1000" 
-           value="1000"
-           required 
-           oninvalid="this.setCustomValidity('Minimum payment amount is Rs. 1000')"
-           oninput="this.setCustomValidity('')">
-    <small class="form-text">Minimum payment amount: Rs. 1000</small>
-</div>
+                <label for="amount">Amount (Rs.)</label>
+                <input type="number" 
+                       id="amount" 
+                       name="amount" 
+                       min="1000" 
+                       value="1000"
+                       required 
+                       oninvalid="this.setCustomValidity('Minimum payment amount is Rs. 1000')"
+                       oninput="this.setCustomValidity('')">
+                <small class="form-text">Minimum payment amount: Rs. 1000</small>
+            </div>
 
             <button type="submit" class="pay-btn">Proceed to Payment</button>
         </form>
     </div>
 
     <script>
-
         const URLROOT = '<?php echo URLROOT; ?>';
-
         const stripe = Stripe('pk_test_51Qk0xIK6OliV3Y3adYgSucbO8sc7at5ROFs8ByAqH4vOYVRZQrkvHlF5QFYpir1AXxxqx3Kf89EYxCRUjp9bYTck00vc4EMoNC');
 
         document.getElementById('paymentForm').addEventListener('submit', async function (e) {
             e.preventDefault();
             const amount = parseFloat(document.getElementById('amount').value);
-    if (amount < 1000) {
-        alert('Minimum payment amount is Rs. 1000');
-        return;
-    }
+            if (amount < 1000) {
+                alert('Minimum payment amount is Rs. 1000');
+                return;
+            }
 
             const paymentData = {
                 payment_month: document.getElementById('payment-month').value,
@@ -143,8 +140,6 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
                 }
             }
         });
-
-
     </script>
 </body>
 
