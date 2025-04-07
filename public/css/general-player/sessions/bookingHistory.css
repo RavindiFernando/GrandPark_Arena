@@ -538,3 +538,70 @@ button.clear-all {
     padding: 8px 20px;
     cursor: pointer;
 }
+
+.table-cell.reason {
+    max-width: 200px; /* Adjust this value as needed */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal; /* Changed from nowrap to normal */
+    word-wrap: break-word; /* Allows words to break */
+    line-height: 1.3; /* Add some spacing between lines */
+    max-height: 3.9em; /* Limits to about 3 lines (3 × line-height) */
+    position: relative;
+}
+
+/* Add tooltip functionality to display full text on hover */
+.table-cell.reason:hover {
+    overflow: visible;
+    z-index: 10;
+}
+
+/* Create a hover effect popup for long text */
+.table-cell.reason:hover::after {
+    content: attr(data-full-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    width: 250px;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 14px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    white-space: normal;
+    z-index: 100;
+    text-align: left;
+}
+
+.table-cell:first-child {
+    flex: 0.3; /* Make it smaller than other cells */
+    min-width: 40px; /* Ensure it doesn't get too small */
+    margin-left: 20px;
+    position: relative;
+}
+
+.table-cell:first-child::after {
+    content: attr(data-type);
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.table-cell:first-child:hover::after {
+    opacity: 1;
+    visibility: visible;
+}

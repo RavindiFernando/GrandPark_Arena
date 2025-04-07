@@ -70,7 +70,7 @@
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
                     <div class="table-row">
-                    <div class="table-cell">
+                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -182,7 +182,7 @@
         <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
                     <div class="table-row">
-                    <div class="table-cell">
+                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -222,7 +222,7 @@
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
                     <div class="table-row">
-                    <div class="table-cell">
+                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -241,7 +241,9 @@
                             ?>
                         </div>
                         <div class="table-cell cancelledAt"><?= htmlspecialchars($session->cancelledAt) ?></div>
-                        <div class="table-cell reason"><?= htmlspecialchars($session->reason) ?></div> 
+                        <div class="table-cell reason" data-full-text="<?= htmlspecialchars($session->reason) ?>">
+                            <?= htmlspecialchars(substr($session->reason, 0, 20) . (strlen($session->reason) > 30 ? '...' : '')) ?>
+                        </div>
                         <div class="table-cell refund">
                             <div class="refund-status">
                             <?= htmlspecialchars($session->refundStatus) ?>
