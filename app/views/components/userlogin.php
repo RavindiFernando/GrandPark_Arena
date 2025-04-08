@@ -9,31 +9,48 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <style>
         .asterisk {
-    color: #ff4040;
-    margin-right: 5px;
-}
+            color: #ff4040;
+            margin-right: 5px;
+        }
+
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .toggle-password {
+            position: absolute !important;
+            right: 40px !important;
+            top: 54% !important;
+            transform: translateY(-50%) !important;
+            cursor: pointer !important;
+            z-index: 10;
+            color: #ffffff !important; /* Changed to white for visibility on dark background */
+        }
+
+        .fa-lock {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffffff !important; /* Changed to white for visibility on dark background */
+        }
+
+        .fa-envelope {
+            color: #ffffff !important; /* Changed to white for visibility on dark background */
+        }
+
+        /* Ensure all icons in input fields are visible */
+        .input-icon i {
+            color: #ffffff !important; /* Changed to white for visibility on dark background */
+        }
+
+        /* Optional: Add a subtle glow effect to make icons stand out more */
+        .input-icon i:hover {
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
 
 
-.password-container {
-    position: relative;
-    width: 100%;
-}
-
-.toggle-password {
-    position: absolute !important;
-    right: 40px !important;
-    top: 54% !important;
-    transform: translateY(-50%) !important;
-    cursor: pointer !important;
-    z-index: 10;
-}
-
-.fa-lock {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-}
 
 
 </style>
