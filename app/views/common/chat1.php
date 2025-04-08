@@ -20,7 +20,8 @@
 
         .chat-wrapper {
             padding: 20px;
-            margin-top: 10px;
+            margin-top: 20px;
+            margin-left: 35px;
         }
 
         .chat-container {
@@ -51,7 +52,7 @@
         }
 
         .sidebar {
-            width: 35%;
+            width: 26%;
             background: #000;
             backdrop-filter: blur(8px);
             border-right: 1px solid #fff;
@@ -62,11 +63,12 @@
         }
 
         .chat-list-item {
-            padding: 15px 20px;
+            padding: 6px 7px;
             margin: 5px 0;
             border-radius: 12px;
             background: #000;
             backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.1);
             border: 1px solid #fff;
             transition: all 0.3s ease;
             display: flex;
@@ -79,8 +81,9 @@
         }
 
         .chat-list-item.active {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(243, 33, 33, 0.1);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid brown;
         }
 
         .user-avatar {
@@ -98,7 +101,7 @@
         }
 
         .chat-main {
-            width: 65%;
+            width: 75%;
             display: flex;
             flex-direction: column;
             background: #000;
@@ -106,9 +109,11 @@
         }
 
         .chat-header {
-            padding: 20px;
+            padding: 2px;
             background: rgba(255, 255, 255, 0.03);
             border-bottom: 1px solid #fff;
+            width: 1800px;
+            margin-left: 10px;
 
         }
 
@@ -116,10 +121,14 @@
             flex: 1;
             padding: 20px;
             overflow-y: auto;
+            direction: rtl;
         }
 
+        .chat-box > * {
+        direction: ltr; /* This keeps the content left-to-right */
+    }
         .message {
-            max-width: 75%;
+            max-width: 50%;
             margin: 15px 0;
             padding: 12px 20px;
             border-radius: 18px;
@@ -130,7 +139,8 @@
             backdrop-filter: blur(8px);
             margin-left: auto;
             border: 1px solid rgba(76, 175, 80, 0.2);
-        }
+    }
+        
 
         .received-message {
             background: linear-gradient(135deg, rgba(106, 117, 110, 0.15), rgba(76, 175, 80, 0.05));
@@ -145,6 +155,7 @@
             background: rgba(255, 255, 255, 0.03);
             display: flex;
             gap: 15px;
+            width: 1000px;
         }
 
         .chat-input {
@@ -183,6 +194,7 @@
         .search-container {
             padding: 15px;
             background: rgba(255, 255, 255, 0.03);
+            
         }
 
         .search-input {
@@ -193,6 +205,7 @@
             background: rgba(255, 255, 255, 0.05);
             color: #fff;
             font-size: 14px;
+            border: 1px solid #fff;
         }
 
         .user-info {
@@ -228,6 +241,8 @@
 
         ::-webkit-scrollbar {
             width: 6px;
+            position: absolute;
+            right: 0;
         }
 
         ::-webkit-scrollbar-track {
@@ -247,6 +262,8 @@
             color: rgba(255, 255, 255, 0.5);
             font-size: 17px;
         }
+
+        
     </style>
 </head>
 
