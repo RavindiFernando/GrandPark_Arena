@@ -133,6 +133,18 @@ body {
     color: white;
     background-color: #766f6f;
 }
+.table-cell.head10 {
+    margin-right: 22px; /* Increase this value to create more gap */
+}
+
+/* For the data rows, add margin to the payment status cell */
+.table-cell.head2.payment {
+    margin-right: 22px; /* Match the header margin */
+}
+.head1{
+    flex: 1;
+        text-align: center;
+}
 .head3{
     margin-left: -2%;
 }
@@ -143,9 +155,12 @@ body {
 .head5{
     margin-left: -1.7%;
 }
-.head7{
-    margin-left: 2%;
+.head7, .head9, .head10 {
+    flex: 1;
+    text-align: center;
 }
+
+ 
 .tab-button.active {
     border: 2px solid red;
     background-color: black;

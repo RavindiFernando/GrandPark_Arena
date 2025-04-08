@@ -88,6 +88,9 @@
     }
 }
 
+
+
+
     </style>
 
 <script>
@@ -132,6 +135,7 @@ function filterByDate() {
         }
     });
 }
+
 
 
 
@@ -195,7 +199,7 @@ function filterByDate() {
                 
                 <div class="table-cell head9">Status</div>
                 <div class="table-cell head10">Pay Status</div>
-                <div class="table-cell head">Payment</div>
+                <div class="table-cell head1">Payment</div>
                 <div class="table-cell head"></div>
             </div>
 
