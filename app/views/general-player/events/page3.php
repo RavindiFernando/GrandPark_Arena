@@ -18,13 +18,7 @@
 </head>
 <body>
     <style>
-            #upcoming-section{
-        
-        table-layout: fixed;
-        gap:5%;
-        width:100%;
-        padding-left: 1%;
-    }
+            
     .no-bookings-message {
     display: flex;
     justify-content: center;
@@ -88,9 +82,188 @@
     }
 }
 
+/* Style the date label to be white */
+.category-filter label {
+        color: white;
+    }
+    
+    /* Style the date input field to have white text */
+    #category {
+        color: white;
+        background-color: transparent;
+        border: 1px solid #555;
+    }
+    
+    /* Style the date input placeholder to be white */
+    #category::placeholder {
+        color: white;
+        opacity: 0.7;
+    }
+    
+    /* Make the calendar icon white */
+    #category::-webkit-calendar-picker-indicator {
+        filter: invert(1); /* This inverts the color, making it white */
+    }
+    
+    /* For Firefox */
+    #category::-moz-calendar-picker-indicator {
+        filter: invert(1);
+    }
+    
+    /* For other browsers */
+    #category::-ms-calendar-picker-indicator {
+        filter: invert(1);
+    }
+    
+    /* Ensure the date input maintains white text when filled */
+    #category:-webkit-autofill,
+    #category:-webkit-autofill:hover, 
+    #category:-webkit-autofill:focus,
+    #category:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px black inset !important;
+        -webkit-text-fill-color: white !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
 
 
 
+        /* Change table headers text color to white */
+        .table-row1 .table-cell {
+        color: white !important;
+    }
+    
+    /* Ensure the table header row has proper contrast */
+    .table-row1 {
+        background-color: #222222 !important; /* Dark background for headers */
+        color: white !important;
+    }
+    
+    /* Make sure the header text is bold and visible */
+    .table-row1 .table-cell {
+        font-weight: bold;
+    }
+    
+    /* Ensure consistent styling across all three tables */
+    #upcoming-section .table-row1 .table-cell,
+    #completed-section .table-row1 .table-cell,
+    #completed-section2 .table-row1 .table-cell {
+        color: white !important;
+    }
+
+
+
+        /* Style all table rows with dark background and white text */
+        .table-row1, .table-row2 {
+        background-color: #222222 !important; /* Dark background */
+        color: white !important;
+    }
+    
+    /* Ensure all table cells have white text */
+    .table-cell {
+        color: white !important;
+    }
+    
+    /* Make sure data cells are visible with proper contrast */
+    .table-row2 .table-cell {
+        color: white !important;
+    }
+    
+    /* Apply consistent styling across all three tables */
+    #upcoming-section .table-row2 .table-cell,
+    #completed-section .table-row2 .table-cell,
+    #completed-section2 .table-row2 .table-cell {
+        color: white !important;
+    }
+    
+    /* Ensure status and payment cells remain readable */
+    .table-cell.status, 
+    .table-cell.payment,
+    .table-cell.pay {
+        color: white !important;
+        font-weight: normal;
+    }
+    
+    /* Add subtle separation between rows */
+    .table-row2 {
+        margin-bottom: 5px;
+        border-bottom: 1px solid #333;
+    }
+    
+    /* Style the "No bookings found" message to be visible on dark background */
+    .no-bookings-message {
+        color: white !important;
+    }
+
+
+
+    /*add this*/
+
+    /* Update the table row styles to have equal left and right padding */
+.table-row1, .table-row2, .table-row3, .table-row4 {
+    display: flex;
+    justify-content: space-between;
+    background-color: #222222;
+    padding: 15px 30px; /* Equal left and right padding */
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    align-items: center;
+}
+
+/* Make data rows slightly different in color but same padding */
+.table-row2, .table-row3, .table-row4 {
+    background-color: #333333;
+}
+
+/* Reset all the individual margin adjustments that cause uneven spacing */
+.head01, .head03, .head04, .head05, .head06, .head07, .head08, .head09, .head10 {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Ensure consistent cell padding and alignment */
+.table-cell {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    color: white !important;
+    padding: 10px;
+}
+
+/* Adjust the tournament table container to have consistent padding */
+#upcoming-section, #completed-section, #completed-section2 {
+    table-layout: fixed;
+    width: 100%;
+    padding-left: 0; /* Remove the 1% padding-left from #upcoming-section */
+}
+
+
+
+    /* Force the background color for all table elements */
+    #popupOverlay table,
+    #popupOverlay table tr,
+    #popupOverlay table th,
+    #popupOverlay table td,
+    #popupOverlay .location,
+    #popupOverlay .timing,
+    #popupOverlay .staying,
+    .covered {
+        background-color: #2c2c2c !important;
+        color: white !important;
+    }
+    
+    /* Override any browser default styling */
+    #popupOverlay table {
+        background-color: #2c2c2c !important;
+    }
+    
+    /* Ensure no borders or other styling affects the background */
+    #popupOverlay table td,
+    #popupOverlay table th {
+        border-color: #444 !important;
+        background-clip: padding-box !important;
+    }
+    
     </style>
 
 <script>
@@ -181,7 +354,7 @@ function filterByDate() {
         </div>
         <div class="header">
             <div class="category-filter">
-            <label for="category">Select Date:</label>
+            <label for="category"></label>
 <input type="date" id="category" name="category" onchange="filterByDate()">
 
                 <button class="clear-all">Clear All</button>
@@ -217,8 +390,8 @@ function filterByDate() {
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
-                            <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-                            <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                            <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                            <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
                                 <button class="button-primary1" onclick="showPopup(event)">Payment</button>
@@ -274,8 +447,8 @@ function filterByDate() {
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
-                            <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-                            <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                            <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                            <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
                             <button class="button-primary1" id='<?php echo $booking->eventId; ?>' onclick="showPopup(event)">Payment</button>
@@ -329,8 +502,8 @@ function filterByDate() {
 
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
 
-                    <div class="table-cell head2 status"><?php echo htmlspecialchars($booking->status); ?></div>
-                    <div class="table-cell head2 payment"><?php echo htmlspecialchars($booking->pay_status); ?></div>
+                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                    <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>
     <?php
@@ -355,7 +528,7 @@ function filterByDate() {
                 <div class="request-sent">
                     <div class="success-message">
                         <span class="icon">&#10004;</span>
-                        <span class="text">Request Confirmed!</span>
+                        <span class="text">payment</span>
                     </div>
                     <p class="info-text">You can pay and book your event </p>
                 </div>
@@ -399,22 +572,22 @@ function filterByDate() {
     <!--second popup message-->
 
     <div class="popup-overlay" id="popupOverlay">
-  <div class="popup-container">
+  <div class="popup-container" >
     <div class="event-details">
       <div class="event-row">
-        <span class="label">Event Name</span>
+        <span class="label">Event:</span>
         
         <span class="typing"></span>
 
       </div><p></p>
       <br><br><br><br>
       <div class="event-row">
-        <span class="label">Booking Date</span>
+        <span class="label">Booking Date:</span>
         <span class="dating"></span>
       </div>
       <br><br><br><br>
       <div class="event-row">
-        <span class="label">Price</span>
+        <span class="label">Price:</span>
         <span class="price"></span>
       </div>
     </div>
@@ -424,7 +597,7 @@ function filterByDate() {
       <table>
         <thead>
           <tr>
-            <th>Booking Venue</th>
+            <th>Contact No</th>
             
             <th>Time</th>
             <th>Status</th>
@@ -438,7 +611,8 @@ function filterByDate() {
           </tr>
         </tbody>
       </table>
-    </div>
+    
+</div>
     <p>Are you sure you want to decline <span id="event-id"></span>?</p>
     
     <div class="button-container" id="clicking2">

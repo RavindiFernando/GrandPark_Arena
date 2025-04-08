@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     }*/
 
                         //newly added
-                        if (status === 'confirmed' && payment === 'pending') {
+                        if (status === 'Confirmed' && payment === 'Pending') {
                             paymentButton.style.display = 'inline-block'; // Show payment button
                         }
                         //comment this line of the latest update
@@ -227,7 +227,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 const newCancelButton = document.getElementById("clicking2");
         
                 newCancelButton.addEventListener("click", function() {
-                    if (paymentStatus === 'paid' && status1 != 'refunded') {
+                    if (paymentStatus === 'Paid' && status1 != 'Refunded') {
                         updateToRefunded(eventId);
                     } else {
                         deleteBookingFromDatabase(eventId);
