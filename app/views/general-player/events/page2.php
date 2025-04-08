@@ -32,37 +32,37 @@
     font-weight: bold;
     margin-bottom: 10px;
     padding: 1px;
-    background-color: #a29f9f;
+    background-color: #1a1a1a;
     
     border-radius: 5px;
 }
 
-.request1{
-
-    background-color: white;
-    color: red;
-    padding: 8px 5px;
-    margin-top: 20px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 1px 1px 1px #000000;
-    transition: background-color 0.3s, box-shadow 0.3s;
-    align-items: center;
-
-
-}
-.request1:hover {
-    background-color: #515151;
-    box-shadow: 0 4px 6px rgb(134, 134, 134);
-}
-
-.request1:active {
-    background-color: #707070;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
+.request1 {
+        background-color: #e60000; /* Red background */
+        color: white; /* White text */
+        padding: 8px 15px;
+        margin-top: 20px;
+        border: none; /* Remove border for cleaner look */
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        transition: background-color 0.3s, box-shadow 0.3s;
+        align-items: center;
+    }
+    
+    /* Hover state - slightly darker red */
+    .request1:hover {
+        background-color: #cc0000; /* Darker red on hover */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Active/pressed state */
+    .request1:active {
+        background-color: #b30000; /* Even darker red when clicked */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
 
 
 /* calander css*/
@@ -107,6 +107,141 @@
         opacity: 1;
     }
 }
+
+
+
+
+    /* Style form inputs and selects with black background */
+    .form-group input, 
+    .form-group select,
+    .time-selects select {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #333; /* Dark border */
+        border-radius: 5px;
+        box-sizing: border-box;
+        background-color: #000000; /* Black background */
+        color: white; /* White text */
+    }
+    
+    /* Style input focus state */
+    .form-group input:focus, 
+    .form-group select:focus,
+    .time-selects select:focus {
+        outline: none;
+        border-color: #555; /* Slightly lighter border on focus */
+        box-shadow: 0 0 3px rgba(85, 85, 85, 0.5);
+    }
+    
+    /* Style select dropdown options */
+    .form-group select option,
+    .time-selects select option {
+        background-color: #000000; /* Black background */
+        color: white; /* White text */
+    }
+    
+    /* Style placeholders */
+    .form-group input::placeholder {
+        color: #aaa; /* Light gray placeholder text */
+    }
+    
+    /* Style the date input specifically */
+    #date {
+        background-color: #000000; /* Black background */
+        color: white; /* White text */
+        border: 1px solid #333;
+    }
+    
+    /* Style the time selects specifically */
+    #time-from, #time-to {
+        background-color: #000000; /* Black background */
+        color: white; /* White text */
+        border: 1px solid #333;
+    }
+    
+    /* Style the contact input specifically */
+    #contact {
+        background-color: #000000; /* Black background */
+        color: white; /* White text */
+        border: 1px solid #333;
+    }
+    
+    /* Style the event-type input specifically */
+    #event-type {
+        background-color: #000000; /* Black background */
+        color: white; /* White text */
+        border: 1px solid #333;
+    }
+
+
+
+        /* Make the calendar icon in the date field white */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(1); /* This inverts the color, making it white */
+    }
+    
+    /* For Firefox */
+    input[type="date"]::-moz-calendar-picker-indicator {
+        filter: invert(1);
+    }
+    
+    /* For other browsers */
+    input[type="date"]::-ms-calendar-picker-indicator {
+        filter: invert(1);
+    }
+
+
+
+    /* Make the calendar icon in the date field white */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(1); /* This inverts the color, making it white */
+    }
+    
+    /* For Firefox */
+    input[type="date"]::-moz-calendar-picker-indicator {
+        filter: invert(1);
+    }
+    
+    /* For other browsers */
+    input[type="date"]::-ms-calendar-picker-indicator {
+        filter: invert(1);
+    }
+    
+    /* Ensure input fields remain black even after being filled */
+    .form-group input:-webkit-autofill,
+    .form-group input:-webkit-autofill:hover, 
+    .form-group input:-webkit-autofill:focus,
+    .form-group input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px black inset !important;
+        -webkit-text-fill-color: white !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+    
+    /* Additional styles to ensure inputs remain black */
+    .form-group input,
+    .form-group select,
+    .time-selects select {
+        background-color: #000000 !important;
+        color: white !important;
+    }
+    
+    /* Ensure focus state also maintains black background */
+    .form-group input:focus,
+    .form-group select:focus,
+    .time-selects select:focus {
+        background-color: #000000 !important;
+        color: white !important;
+    }
+    
+    /* Ensure filled state also maintains black background */
+    .form-group input:not(:placeholder-shown),
+    .form-group select:not([value=""]) {
+        background-color: #000000 !important;
+        color: white !important;
+    }
+</style>
+
 
 </style>
 <!-- hello-->

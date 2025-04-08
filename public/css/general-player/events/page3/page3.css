@@ -108,10 +108,12 @@ body {
 .tournament-container {
     width: 81%;
     margin: 40px auto;
-    padding: 20px;
-    background-color: rgba(206, 206, 206, 0.805);
+    padding: 45px;
+    background-color: black;
     border-radius: 15px;
-    margin-left: 15%;
+    margin-left: 8%;
+    padding-right: 5%;
+    margin-right: 5%;
     
 }
 
@@ -193,7 +195,7 @@ body {
 .clear-all {
     background-color: transparent;
     border: none;
-    color: rgb(140, 35, 35);
+    color: white;
     font-size: 14px;
     cursor: pointer;
     text-decoration: underline;
@@ -222,7 +224,7 @@ body {
 .table-row1 {
     display: flex;
     justify-content: space-between;
-    background-color: #fff;
+    background-color: #222222;
     padding: 25.5px;
     padding-left: 50px;
     border-radius: 5px;
@@ -230,6 +232,7 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
     font-weight: bold;
+    
    
     
 }
