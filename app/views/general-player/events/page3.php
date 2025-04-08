@@ -187,7 +187,7 @@ function filterByDate() {
         <!-- Pending Section -->
         <div class="tournament-table" id="upcoming-section">
             <div class="table-row1">
-                <div class="table-cell head3">Name</div>
+               
                 <div class="table-cell head4">Date</div>
                 <div class="table-cell head5">Time</div>
                 
@@ -207,7 +207,7 @@ function filterByDate() {
                         $hasPendingBookings = true;
             ?>
                         <div class="table-row2">
-                            <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                            
                             <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                             <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
@@ -244,7 +244,7 @@ function filterByDate() {
 <!-- Upcoming Section -->
 <div class="tournament-table" id="completed-section" style="display:none;">
             <div class="table-row1">
-                <div class="table-cell head3">Name</div>
+                
                 <div class="table-cell head4">Date</div>
                 <div class="table-cell head5">Time</div>
                 <!--<div class="table-cell head">Email</div>-->
@@ -264,7 +264,7 @@ function filterByDate() {
                         $hasUpcomingBookings = true;
             ?>
                         <div class="table-row2">
-                            <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                            
                             <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                             <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
