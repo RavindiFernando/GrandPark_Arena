@@ -174,7 +174,7 @@
     border-radius: 5px;
     padding: 5px 10px;
 }  
-}
+
 .table-row2 span {
     flex: 1;
     text-align: center;
@@ -248,6 +248,7 @@
         opacity: 1;
     }
 }
+
 
    </style> 
 
@@ -385,7 +386,7 @@ function filterByDate() {
         <div class="category-filter" style="display: flex; justify-content: right; align-items: center; gap: 10px;">
             <label for="category" style="color: white; font-weight: 500;">Select Date:</label>
             <input type="date" id="category" name="category" onchange="filterByDate()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-            <button class="clear-all" style="padding: 8px 15px; background: #606060; color: white; border: none; border-radius: 5px; cursor: pointer;">Clear All</button>
+            <button class="clear-all" style="padding: 8px 15px; background: #606060; color: white; border: none; border-radius: 5px; cursor: pointer;text-decoration: underline;">Clear All</button>
         </div>
     </div>
 

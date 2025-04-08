@@ -44,8 +44,8 @@ body {
     justify-content: space-between;
     padding: 10px;
     
-    background-color: white;
-    color: black;
+    background-color: #2d2d2d;
+    color: white;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
@@ -57,9 +57,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: white;
+    background-color: #2d2d2d;
     margin-bottom: 10px;
-    
+    color:white;
     padding: 15px;
     border-radius: 5px;
 }
