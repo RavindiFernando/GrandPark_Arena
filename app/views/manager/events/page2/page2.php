@@ -174,7 +174,7 @@
     border-radius: 5px;
     padding: 5px 10px;
 }  
-}
+
 .table-row2 span {
     flex: 1;
     text-align: center;

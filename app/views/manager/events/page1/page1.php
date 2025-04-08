@@ -25,8 +25,8 @@
     justify-content: space-between;
     padding: 10px;
    
-    background-color: white;
-    color: black;
+    background-color: #2d2d2d;
+    color: white;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
@@ -149,7 +149,7 @@
 .booking-table {
     max-width: 1205px;
     margin: -10px auto;
-    background-color: rgb(206, 206, 206);
+    background-color:black;
     padding: 20px;
     border-radius: 10px;
     color: black;
@@ -165,10 +165,10 @@
     flex: 1; 
     justify-content: space-between;
     align-items: center;
-    background-color: white;
+    background-color: #2d2d2d;
     margin-bottom: 10px;
     height:10vh;
-    
+    color:white;
     border-radius: 5px;
     padding: 5px 10px;
 
@@ -194,27 +194,28 @@
 .tabs {
     display: flex;
     justify-content: center;
-    padding: 1px;  /* Remove padding to bring the buttons closer */
-    margin-top: 8px; /* Set margin-top to 0 to bring the buttons closer to the table */
-    margin-bottom: 10px; /* Optional: Add a small margin below the buttons for spacing from the table */
-    margin-left: 0%;
-    
-   
+    padding: 1px;
+    margin-top: 1px; /* Increase this value to move tabs higher */
+    margin-bottom: 10px;
+    margin-left: -33%;
+    gap: 0px;
+    padding-top: 2%;
     
 }
 
 .tab {
-    flex: 0 1 auto; /* Prevents buttons from growing too wide */
-    padding: 10px;
+    flex: 0 1 auto;
+    padding: 7px 12px;
     background-color: #ccc;
     border: none;
-    font-size: 15px;
+    font-size: 14px;
     cursor: pointer;
     border-radius: 15px 15px 0 0;
-    margin-right: 10px;
+    margin-right: 2px;
+    width: 200px; 
     color: white;
     background-color: #766f6f;
-    margin-top: 5%;
+    margin-top: 0; /* Remove the top margin */
 }
 
 
@@ -435,13 +436,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
         <h1 class="text1">BOOKINGS</h1>
     </div>-->
     <div class="tab-contents">
-    <div class="header" style="margin-top: 20px; margin-bottom: 30px;">
-        <div class="category-filter" style="display: flex; justify-content: right; align-items: center; gap: 10px;">
-            <label for="category" style="color: white; font-weight: 500;">Select Date:</label>
-            <input type="date" id="category" name="category" onchange="filterByDate()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-            <button class="clear-all" style="padding: 8px 15px; background: #606060; color: white; border: none; border-radius: 5px; cursor: pointer;">Clear All</button>
-        </div>
-    </div>
+
 
 
 
@@ -451,6 +446,14 @@ document.querySelector('.clear-all').addEventListener('click', () => {
         <button class="tab" id="decline-tab" onclick="showContent('decline')">Paid Booking</button>
         
     </div>
+    <!-- Move this div closer to the tabs -->
+<div class="header" style="margin-top: 5px; margin-bottom: 15px;">
+    <div class="category-filter" style="display: flex; justify-content: flex-end; margin-right: 5%; width: 95%;">
+        <label for="category" style="color: white; font-weight: 500; margin-right: 10px;"></label>
+        <input type="date" id="category" name="category" onchange="filterByDate()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+        <button class="clear-all" style="padding: 5px 15px; background: transparent; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; text-decoration: underline;">Clear All</button>
+    </div>
+</div>
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
             <!-- Request Booking content -->
@@ -466,7 +469,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
-                        <span class="span3">Action</span>
+                        <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
                     <!--
