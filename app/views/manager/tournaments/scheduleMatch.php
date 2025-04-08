@@ -1,6 +1,11 @@
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Manager'])
+    authCheck(['Manager']);
+    
+    // Load the Tournament model
+    require_once APPROOT . '/models/Tournament.php';
+    $tournamentModel = new Tournament();
+    $tournaments = $tournamentModel->getCurrentTournaments();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -145,9 +150,9 @@
             <div class="tournament-select">
                 <label for="tournament">Select Tournament:</label>
                 <select id="tournament">
-                    <option value="GPA sixers">GPA sixers</option>
-                    <option value="junior premire league">junior premire league</option>
-                    <option value="Dominators League">Dominators League</option>
+                    <?php foreach($tournaments as $tournament): ?>
+                        <option value="<?php echo $tournament->tournamentName; ?>"><?php echo $tournament->tournamentName; ?></option>
+                    <?php endforeach; ?>
                 </select>
             </div>
         </div>
@@ -187,22 +192,25 @@
     </div>
 
     <script>
-        // Hardcoded JSON data from PHP
+        // Tournament data from PHP
         const jsonData = <?php
             $data = [
-                "tournaments" => [
-                    "gpa-super-8s" => [
-                        "Team A",
-                        "Team B",
-                        "Team C",
-                        "Team D",
-                        "Team E",
-                        "Team F",
-                        "Team G",
-                        "Team H"
-                    ]
-                ]
+                "tournaments" => []
             ];
+            
+            // Add each tournament and its teams to the data array
+            foreach($tournaments as $tournament) {
+                $data["tournaments"][$tournament->tournamentName] = [
+                    "Team A",
+                    "Team B",
+                    "Team C",
+                    "Team D",
+                    "Team E",
+                    "Team F",
+                    "Team G",
+                    "Team H"
+                ];
+            }
             echo json_encode($data);
         ?>;
 
