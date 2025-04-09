@@ -22,7 +22,6 @@ class ScheduleController extends Controller {
         }
     }
     
-
     public function saveSchedule() {
         // Set JSON header first
         header('Content-Type: application/json');
@@ -39,10 +38,4 @@ class ScheduleController extends Controller {
             exit;
         }
     }
-    
-    
-    
-}   
-    
-
-
+}

@@ -11,44 +11,87 @@
     <title>Academy Player Approval</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: black;
-            color: black;
+            background-color: #000;
+            color: #fff;
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
         
-        /* General container styling */
+        /* Main container styling */
         .player-approval-container {
-            max-width: 900px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #e6e6e6;
-            border-radius: 10px;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: #000;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #ff3a3a;
         }
 
+        /* Tab styling */
         .tabs {
             display: flex;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            justify-content: center;
         }
 
         .tab {
-            padding: 10px 20px;
-            margin-right: 10px;
+            padding: 12px 25px;
+            margin: 0 5px;
             border: none;
-            border-bottom: 2px solid transparent;
-            background-color: #fff;
+            background-color: transparent;
+            color: #fff;
             cursor: pointer;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab:hover {
+            color:rgb(183, 16, 16);
         }
 
         .tab.active {
-            border-bottom: 2px solid red;
+            color:rgb(183, 16, 16);
+        }
+        
+        .tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: rgb(183, 16, 16);;
         }
 
+        /* Player list styling */
         .player-list {
-            background-color: #f8f8f8;
-            padding: 20px;
+            background-color: #000;
             border-radius: 10px;
         }
 
@@ -56,11 +99,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            padding: 10px;
-            background-color: #fff;
+            margin-bottom: 15px;
+            padding: 20px;
+            background-color: #000;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-left: 4px solid #ff3a3a;
+        }
+        
+        .player-entry:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         .player-info {
@@ -69,23 +119,35 @@
             width: 60%;
         }
 
-        .name,
-        .age,
-        .email,
-        .contact,
-        .parent-name,
-        .age-category,
-        .medical-issues {
-            margin-bottom: 5px;
+        .name, .age, .email, .contact, .parent-name, .age-category, .medical-issues, .status {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #fff;
+        }
+        
+        .name {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .status span {
+            font-weight: 600;
         }
 
+        /* Button styling */
         .view-info-btn {
-            padding: 10px 20px;
-            background-color: #000;
+            padding: 10px 18px;
+            background-color: #333;
             color: #fff;
             border: none;
             border-radius: 5px;
             cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .view-info-btn:hover {
+            background-color: #555;
         }
 
         .action-buttons {
@@ -93,24 +155,35 @@
             gap: 10px;
         }
 
-        .accept-btn,
-        .decline-btn {
-            padding: 10px 20px;
+        .accept-btn, .decline-btn {
+            padding: 10px 18px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
         }
 
         .accept-btn {
             background-color: #28a745;
             color: #fff;
         }
+        
+        .accept-btn:hover {
+            background-color: #218838;
+        }
 
         .decline-btn {
             background-color: #dc3545;
             color: #fff;
         }
+        
+        .decline-btn:hover {
+            background-color: #c82333;
+        }
 
+        /* Content display */
         .content {
             display: none;
         }
@@ -119,46 +192,67 @@
             display: block;
         }
 
+        /* Player details section */
         .player-details {
             display: none;
-            background-color: #fff;
+            background-color: #000;
             padding: 20px;
-            border-radius: 10px;
-            margin-top: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff3a3a;
+            font-size: 14px;
+            animation: fadeIn 0.3s ease;
+            color: #fff;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .player-details.show {
             display: block;
         }
+        
+        .player-details div {
+            margin-bottom: 8px;
+        }
 
+        /* Message styling */
         .no-players-message {
             text-align: center;
-            padding: 20px;
+            padding: 30px;
             font-style: italic;
-            color: #666;
+            color: #888;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            margin: 20px 0;
         }
 
         .flash-message {
-            padding: 10px 20px;
-            margin-bottom: 20px;
-            border-radius: 5px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
             text-align: center;
+            font-weight: 500;
+            animation: fadeIn 0.5s ease;
         }
 
         .flash-success {
             background-color: #d4edda;
             color: #155724;
-            border: 1px solid #c3e6cb;
+            border-left: 4px solid #28a745;
         }
 
         .flash-error {
             background-color: #f8d7da;
             color: #721c24;
-            border: 1px solid #f5c6cb;
+            border-left: 4px solid #dc3545;
         }
     </style>
 </head>
+
 
 <body>
     <div class="navbar">
@@ -285,7 +379,8 @@
     </div>
 
        <!-- JavaScript -->
-       <script>
+          <!-- JavaScript -->
+    <script>
         document.addEventListener("DOMContentLoaded", () => {
             // Tab switching functionality
             const pendingTab = document.getElementById("pending-tab");
@@ -338,7 +433,22 @@
                     }
                 });
             });
+            
+            // Auto-hide flash messages after 5 seconds
+            const flashMessages = document.querySelectorAll('.flash-message');
+            if (flashMessages.length > 0) {
+                setTimeout(() => {
+                    flashMessages.forEach(msg => {
+                        msg.style.opacity = '0';
+                        msg.style.transition = 'opacity 0.5s ease';
+                        setTimeout(() => {
+                            msg.style.display = 'none';
+                        }, 500);
+                    });
+                }, 5000);
+            }
         });
     </script>
+
 </body>
 </html>

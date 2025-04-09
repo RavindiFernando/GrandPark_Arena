@@ -11,24 +11,19 @@ body {
 header.header {
     text-align: center;
     padding: 25px;
-    background-color: #fff;
+    background-color:  #3a3939;;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 header h1 {
-    font-size: 24px;
-    color: #333;
+    font-size: 20px;
+    color: #fff;
     margin: 0;
 }
 
 .filters-section {
     margin: 30px auto;
     text-align: center;
-    background-color: #333;
-    padding: 20px;
-    border-radius: 10px;
-    width: 90%;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .filters label {
@@ -36,7 +31,9 @@ header h1 {
     font-weight: 600;
     color: #fff;
     margin-right: 20px;
+    margin-left: 100px;
 }
+
 
 .dropdown {
     padding: 8px 15px;
@@ -44,7 +41,8 @@ header h1 {
     border: 1px solid #ddd;
     border-radius: 5px;
     font-size: 14px;
-    background-color: #fff;
+    background-color: #000;
+    color: #fff;
 }
 
 .tabs {
@@ -57,23 +55,26 @@ header h1 {
 .tab {
     padding: 12px 40px;
     font-size: 16px;
-    border: none;
-    background-color: #e9ecef;
-    color: #495057;
+    border: 1px solid #fff;
+    background-color: #000;
+    color: #fff;
     cursor: pointer;
     border-radius: 8px;
     transition: all 0.3s ease;
+
 }
 
 .tab.active {
     background-color: #333;
     color: #fff;
+    border: 3px solid #fff;
+
 }
 
 .history-table {
     width: 90%;
     margin: 20px auto;
-    background-color: #fff;
+    background-color: #000;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -93,10 +94,10 @@ header h1 {
 .history-table td {
     padding: 15px;
     text-align: center;
-    color: #2c3e50;
+    color: #fff;
     border-bottom: 1px solid #eee;
 }
 
 .history-table tbody tr:hover {
-    background-color: #f8f9fa;
+    background-color:#1d1d1d;
 }

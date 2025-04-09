@@ -1,3 +1,4 @@
+
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
     authCheck(['Manager'])
@@ -9,12 +10,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/academy/academyschedule.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <title>Academy Schedule</title>
+    <style>
+        .category-line {
+            display: block;
+            margin-bottom: 5px;
+        }
+        td[contenteditable="true"] {
+            white-space: pre-line;
+            vertical-align: top;
+            min-height: 50px;
+        }
+        .header-wrapper {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .header-wrapper h3 {
+            margin-left: 500px;
+        }
+        #viewAgeCategory {
+            padding: 10px;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            background-color: #000;
+            font-size: 14px;
+            color: #fff;
+            width: 150px;
+            text-align: center;
+            margin-left: 260px;
+        }
+
+        #viewAgeCategory:hover {
+            background-color: #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: scale(1.05);
+            border: 2px solid rgba(236, 45, 45, 0.78);
+        }
+    </style>
 </head>
 <body>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/components/navbar.php'; ?>
 
-    <h1>GPA Academy Schedule</h1>
+    <div class="header-wrapper">
+        <h3>GPA Academy Schedule</h3>
+        <a href="<?php echo URLROOT; ?>/pages/agecategory">
+        <button id="viewAgeCategory">View Age Category</button>
+        </a>
+    </div>
 
     <table id="schedule">
         <tr>
@@ -58,7 +103,9 @@
             for ($i = 1; $i <= 7; $i++) {
                 // Check if there is a saved value for this day and timeslot
                 $ageCategory = isset($savedSchedule[$i][$timeslot]) ? $savedSchedule[$i][$timeslot] : '';
-                echo "<td contenteditable='true' data-day='$i' data-time='$timeslot'>$ageCategory</td>";
+                // Format the display with line breaks if there are multiple categories
+                $displayValue = str_replace(',', "\n", $ageCategory);
+                echo "<td contenteditable='true' data-day='$i' data-time='$timeslot'>$displayValue</td>";
             }
             echo "</tr>";
         }
@@ -69,16 +116,8 @@
 
     <button id="saveSchedule">Save Schedule</button>
     
-<div id="successMessage" class="success-message">Schedule saved successfully!</div>
-
+    <div id="successMessage" class="success-message">Schedule saved successfully!</div>
     <script src="/GPA-FrontEnd/public/js/manager/academy/academyschedule.js"></script>
-    
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const searchInput = document.getElementById("search");
-    });
-</script>
-
 
 </body>
 </html>
