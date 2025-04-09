@@ -15,8 +15,63 @@ class M_Event
         $this->db = new Database(); // Initialize Database connection
         
     }
+    /*
     public function addBooking($data, $playerId) {
         // First get player name
+        $this->db->query('SELECT firstName, lastName FROM player WHERE playerId = :playerId');
+        $this->db->bind(':playerId', $playerId);
+        $player = $this->db->single();
+        
+        $fullName = $player->firstName . ' ' . $player->lastName;
+    
+        // Insert booking with player name
+        $this->db->query('INSERT INTO event (name, event_type, date, time_from, time_to, contact, email, pay_status, status, payment, userId)
+                          VALUES (:name, :event_type, :date, :time_from, :time_to, :contact, :email, :pay_status, :status, :price, :playerId)');
+    
+        $this->db->bind(':name', $fullName);
+        $this->db->bind(':event_type', $data['event_type']);
+        $this->db->bind(':date', $data['date']);
+        $this->db->bind(':time_from', $data['time_from']);
+        $this->db->bind(':time_to', $data['time_to']);
+        $this->db->bind(':contact', $data['contact']);
+        $this->db->bind(':email', $data['email']);
+        $this->db->bind(':pay_status', $data['pay_status']);
+        $this->db->bind(':playerId', $playerId);
+        $this->db->bind(':status', $data['status']);
+        $this->db->bind(':price', $data['price']);
+    
+        try {
+            return $this->db->execute();
+        } catch (Exception $e) {
+            error_log('Database error: ' . $e->getMessage());
+            return false;
+        }
+    }
+    */
+
+    public function addBooking($data, $playerId) {
+        // First check if this is a duplicate request
+        $this->db->query('SELECT COUNT(*) as count FROM event 
+                         WHERE userId = :playerId 
+                         AND date = :date 
+                         AND time_from = :time_from 
+                         AND time_to = :time_to 
+                         AND event_type = :event_type');
+        
+        $this->db->bind(':playerId', $playerId);
+        $this->db->bind(':date', $data['date']);
+        $this->db->bind(':time_from', $data['time_from']);
+        $this->db->bind(':time_to', $data['time_to']);
+        $this->db->bind(':event_type', $data['event_type']);
+        
+        $result = $this->db->single();
+        
+        // If a duplicate exists, don't create another entry
+        if ($result->count > 0) {
+            return true; // Return true to indicate "success" without creating duplicate
+        }
+        
+        // Get player name
         $this->db->query('SELECT firstName, lastName FROM player WHERE playerId = :playerId');
         $this->db->bind(':playerId', $playerId);
         $player = $this->db->single();
