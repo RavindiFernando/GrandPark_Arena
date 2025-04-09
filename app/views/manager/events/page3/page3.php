@@ -25,8 +25,8 @@
     justify-content: space-between;
     padding: 10px;
    
-    background-color: white;
-    color: black;
+    background-color: #2d2d2d;
+    color: white;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
@@ -152,8 +152,8 @@
 }
 .booking-table {
     max-width: 1205px;
-    margin: 60px auto; /* Added top margin */
-    background-color: rgb(206, 206, 206);
+    margin: 100px auto; /* Added top margin */
+    background-color: black;
     padding: 20px;
     border-radius: 10px;
     color: black;
@@ -168,11 +168,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: white;
+    background-color: #2d2d2d;
     margin-bottom: 10px;
     height: 10vh;
     border-radius: 5px;
     padding: 5px 10px;
+    color:white;
 }  
 
 .table-row2 span {
@@ -248,6 +249,31 @@
         opacity: 1;
     }
 }
+
+/* Style for date input field */
+#category {
+    background-color: transparent;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Style for calendar icon */
+#category::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Makes the calendar icon white */
+}
+
+/* For Firefox */
+#category::-moz-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* For Edge/IE */
+#category::-ms-clear {
+    filter: invert(1);
+}
+
 
 
    </style> 
@@ -381,14 +407,15 @@ function filterByDate() {
         <h1 class="text1">BOOKINGS</h1>
     </div>-->
 
-    <div class="tab-contents">
-    <div class="header" style="margin-top: 20px; margin-bottom: 30px;">
-        <div class="category-filter" style="display: flex; justify-content: right; align-items: center; gap: 10px;">
-            <label for="category" style="color: white; font-weight: 500;">Select Date:</label>
+    <div class="tab-contents" style="position: relative;">
+    <div class="header" style="position: absolute; right: 0; top: -30px; z-index: 10; width: 100%;">
+        <div class="category-filter" style="display: flex; justify-content: right; align-items: center; gap: 10px; margin-right: 100px;">
+            <label for="category" style="color: white; font-weight: 500;"></label>
             <input type="date" id="category" name="category" onchange="filterByDate()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-            <button class="clear-all" style="padding: 8px 15px; background: #606060; color: white; border: none; border-radius: 5px; cursor: pointer;text-decoration: underline;">Clear All</button>
+            <button class="clear-all" style="padding: 8px 15px; background: transparent; color: white; border: none; border-radius: 5px; cursor: pointer;text-decoration: underline;">Clear All</button>
         </div>
     </div>
+
 
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
@@ -406,7 +433,7 @@ function filterByDate() {
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
                         <span class="span3">Amount</span>
-                        <span class="span3">Action</span>
+                        <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
                     <!--

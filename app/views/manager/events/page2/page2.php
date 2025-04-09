@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookings</title>
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page1/page1.css?v=<?php echo time();?>">
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/events/page2/page2.css?v=<?php echo time();?>">
     <link rel="stylesheet" href="/GPA-FrontEnd/views/components/buttons/buttons.css?v=<?php echo time();?>">
 
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css?v=<?php echo time();?>">
@@ -25,8 +25,8 @@
     justify-content: space-between;
     padding: 10px;
    
-    background-color: white;
-    color: black;
+    background-color: #2d2d2d;
+    color: white;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
@@ -153,7 +153,7 @@
 .booking-table {
     max-width: 1205px;
     margin: 60px auto; /* Added top margin */
-    background-color: rgb(206, 206, 206);
+    background-color: black;
     padding: 20px;
     border-radius: 10px;
     color: black;
@@ -168,11 +168,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: white;
+    background-color: #2d2d2d;
     margin-bottom: 10px;
     height: 10vh;
     border-radius: 5px;
     padding: 5px 10px;
+    color:white;
 }  
 
 .table-row2 span {
@@ -248,6 +249,32 @@
         opacity: 1;
     }
 }
+
+/* Style for date input field */
+#category {
+    background-color: transparent;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Style for calendar icon */
+#category::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Makes the calendar icon white */
+}
+
+/* For Firefox */
+#category::-moz-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* For Edge/IE */
+#category::-ms-clear {
+    filter: invert(1);
+}
+
+
 
    </style> 
 
@@ -383,17 +410,18 @@ function filterByDate() {
     </div>-->
 
     
-    <div style="display: flex; justify-content: space-between; align-items: center; margin: 40px 0;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin: 40px 0; position: relative;">
     <div style="margin-left: 200px;">
-        <button class="manual-accept-button" onclick="window.location.href='/GPA-FrontEnd/ManagerEvent/manualPayment'" style="padding: 10px 20px; background-color: green; color: white; border: none; border-radius: 10px; cursor: pointer;">Manual payment</button>
+        <button class="manual-accept-button" onclick="window.location.href='/GPA-FrontEnd/ManagerEvent/manualPayment'" style="padding: 10px 20px; background-color: #2d2d2d; color: white; border: none; border-radius: 10px; cursor: pointer;">Manual payment</button>
     </div>
 
-    <div class="category-filter" style="display: flex; justify-content: right; align-items: center; gap: 10px; margin-right: 20px;">
-        <label for="category" style="color: white; font-weight: 500;">Select Date:</label>
+    <div class="category-filter" style="position: absolute; right: 100px; top: 50px; display: flex; justify-content: right; align-items: center; gap: 10px;">
+        <label for="category" style="color: white; font-weight: 500;"></label>
         <input type="date" id="category" name="category" onchange="filterByDate()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-        <button class="clear-all" style="padding: 8px 15px; background: #606060; color: white; border: none; border-radius: 5px; cursor: pointer;">Clear All</button>
+        <button class="clear-all" style="padding: 8px 15px; background: transparent; color: white; border: none; border-radius: 5px; cursor: pointer;text-decoration: underline;">Clear All</button>
     </div>
 </div>
+
 
 
     <div class="tab-contents">
