@@ -36,7 +36,20 @@
     transform: translateY(-50%);
 }
 
+.academy-notice {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    color: #fff;
+    font-size: 0.9rem;
+    text-align: left;
+    margin-top: -50px; /* Add negative margin to move it upwards */
+    margin-bottom: 15px; /* Add some bottom margin for spacing */
+    padding: 8px; /* Add some padding for better appearance */
+}
 
+.academy-notice strong {
+    color: #ff9800;
+}
 </style>
 
 <script>
@@ -122,22 +135,21 @@
                     <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
 
                     <div class="input-icon">
-    <div class="password-container">
-        <input class="input-i" type="password" name="password" id="password1" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
-        <i class="fas fa-lock"></i>
-        <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
-    </div>
-</div>
+                        <div class="password-container">
+                            <input class="input-i" type="password" name="password" id="password1" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
+                            <i class="fas fa-lock"></i>
+                            <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
+                        </div>
+                    </div>
                     <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
 
-
                     <div class="input-icon">
-    <div class="password-container">
-        <input class="input-i" type="password" name="confirmPassword" id="confirmPassword1" value="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
-        <i class="fas fa-lock"></i>
-        <i class="fas fa-eye toggle-password" id="toggleConfirmPassword1"></i>
-    </div>
-</div>
+                        <div class="password-container">
+                            <input class="input-i" type="password" name="confirmPassword" id="confirmPassword1" value="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
+                            <i class="fas fa-lock"></i>
+                            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword1"></i>
+                        </div>
+                    </div>
                     <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
 
                     <div class="form-register">
@@ -147,7 +159,11 @@
                 </form>
 
                 <!-- Academy Player Form -->
-                <form class="signup-container" id="sign_up" method="POST" action="/GPA-FrontEnd/users/registerAcademyPlayer">
+                <form class="signup-container" id="sign_up" method="POST" action="/GPA-FrontEnd/users/registerAcademyRequest">
+                    <div class="academy-notice">
+                        <strong>Note:</strong> Academy player registrations require admin approval. You will be notified after approval.
+                    </div>
+                    
                     <div class="input-icon">
                         <input class="input-i" type="text" name="firstName" required placeholder="First Name">
                         <i class="fas fa-user"></i>
@@ -209,26 +225,25 @@
                     </div>
 
                     <div class="input-icon">
-    <div class="password-container">
-        <input class="input-i" type="password" name="password" id="password2" required placeholder="Enter password">
-        <i class="fas fa-lock"></i>
-        <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
-    </div>
-</div>
+                        <div class="password-container">
+                            <input class="input-i" type="password" name="password" id="password2" required placeholder="Enter password">
+                            <i class="fas fa-lock"></i>
+                            <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
+                        </div>
+                    </div>
                     <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
 
-
                     <div class="input-icon">
-    <div class="password-container">
-        <input class="input-i" type="password" name="confirmPassword" id="confirmPassword2" required placeholder="Confirm password">
-        <i class="fas fa-lock"></i>
-        <i class="fas fa-eye toggle-password" id="toggleConfirmPassword2"></i>
-    </div>
-</div>
+                        <div class="password-container">
+                            <input class="input-i" type="password" name="confirmPassword" id="confirmPassword2" required placeholder="Confirm password">
+                            <i class="fas fa-lock"></i>
+                            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword2"></i>
+                        </div>
+                    </div>
                     <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
 
                     <div class="form-register">
-                        <center><input class="button" type="submit" value="Register"></center>
+                        <center><input class="button" type="submit" value="Submit"></center>
                     </div>
                     <span style="color: white;margin-left:160px;">Already have an account? <a href="/GPA-FrontEnd/users/login">Login</a></span>
                 </form>

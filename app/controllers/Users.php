@@ -12,6 +12,7 @@
             $this->managerModel = $this->model('M_Manager');
             $this->coachesModel = $this->model('M_Coaches');
             $this->academyPlayerModel = $this->model('M_AcademyPlayer');
+            $this->requestModel = $this->model('AcademyPlayerRequest');
             $this->db = new Database();
         }
 
@@ -495,168 +496,6 @@
         }
 
 
-        public function registerAcademyPlayer() {
-            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                
-                $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
-                error_log('Academy Player Registration POST data: ' . print_r($_POST, true));
-        
-                $data = [
-                    'firstName' => trim($_POST['firstName']),
-                    'lastName' => trim($_POST['lastName']),
-                    'dateOfBirth' => trim($_POST['dateOfBirth']),
-                    'gender' => trim($_POST['gender']),
-                    'contactNumber' => trim($_POST['contactNumber']),
-                    'email' => trim($_POST['email']),
-                    'password' => trim($_POST['password']),
-                    'confirmPassword' => trim($_POST['confirmPassword']),
-                    'parentName' => trim($_POST['parentName']),
-                    'medicalIssues' => trim($_POST['medicalIssues']),
-                    'ageCategory' => trim($_POST['ageCategory']),
-                    
-                    'firstName_err' => '',
-                    'lastName_err' => '',
-                    'dateOfBirth_err' => '',
-                    'gender_err' => '',
-                    'contactNumber_err' => '',
-                    'email_err' => '',
-                    'password_err' => '',
-                    'confirmPassword_err' => '',
-                    'parentName_err' => '',
-                    'ageCategory_err' => ''
-                ];
-        
-                // Validate all fields
-                if (empty($data['firstName'])) {
-                    $data['firstName_err'] = 'Please enter first name';
-                }
-                if (empty($data['lastName'])) {
-                    $data['lastName_err'] = 'Please enter last name';
-                }
-                if (empty($data['parentName'])) {
-                    $data['parentName_err'] = 'Please enter parent name';
-                }
-                if (empty($data['ageCategory'])) {
-                    $data['ageCategory_err'] = 'Please select age category';
-                }
-                if (empty($data['email'])) {
-                    $data['email_err'] = 'Please enter email';
-                } elseif ($this->userModel->findUserByEmail($data['email'])) {
-                    $data['email_err'] = 'Email already exists';
-                }
-
-                // Validate Email
-                if (empty($data['email'])) {
-                    $data['email_err'] = 'Please enter an email';
-                } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                    $data['email_err'] = 'Please enter a valid email format (e.g., abc@gmail.com)';
-                } else {
-                    // Check if email is already registered
-                    if ($this->userModel->findUserByEmail($data['email'])) {
-                        $data['email_err'] = 'This email is already registered';
-                    }
-                }
-
-
-                if (empty($data['password'])) {
-                    $data['password_err'] = 'Please enter a password';
-                } elseif (strlen($data['password']) < 8) {
-                    // Check if the password is at least 8 characters long
-                    $data['password_err'] = 'Password must be at least 8 characters long';
-                } elseif (!preg_match('/[A-Z]/', $data['password'])) {
-                    // Check if the password contains at least one uppercase letter
-                    $data['password_err'] = 'Password must contain at least one uppercase letter';
-                } elseif (!preg_match('/[a-z]/', $data['password'])) {
-                    // Check if the password contains at least one lowercase letter
-                    $data['password_err'] = 'Password must contain at least one lowercase letter';
-                } elseif (!preg_match('/\d/', $data['password'])) {
-                    // Check if the password contains at least one number
-                    $data['password_err'] = 'Password must contain at least one number';
-                } elseif (!preg_match('/[\W_]/', $data['password'])) {
-                    // Check if the password contains at least one special character (symbol)
-                    $data['password_err'] = 'Password must contain at least one special character';
-                } elseif (empty($data['confirm'])) {
-                    // Check if confirm password is empty
-                    $data['confirm_err'] = 'Please confirm the password';
-                } elseif ($data['password'] != $data['confirm']) {
-                    // Check if the password and confirm password match
-                    $data['confirm_err'] = 'Passwords do not match';
-                }
-
-                if (empty($data['contactNumber'])) {
-                    $data['contactNumber_err'] = 'Please enter a contact number'; // Check if the field is empty
-                
-                } elseif (strlen($data['contactNumber']) !== 10) {
-                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long'; // Check if it is exactly 10 digits
-
-                }elseif (!ctype_digit($data['contactNumber']) || !is_numeric($data['contactNumber'])) {
-                        $data['contactNumber_err'] = 'The contact number must contain only numbers'; // Check if it contains only numeric characters
-    
-                } elseif ($data['contactNumber'][0] !== '0') {
-                    $data['contactNumber_err'] = 'The contact number must start with 0'; // Check if it starts with 0
-                }
-                /* if (empty($data['password'])) {
-                    $data['password_err'] = 'Please enter password';
-                } elseif(strlen($data['password']) < 6) {
-                    $data['password_err'] = 'Password must be at least 6 characters';
-                } */
-                if ($data['password'] != $data['confirmPassword']) {
-                    $data['confirmPassword_err'] = 'Passwords do not match';
-                }
-
-                if (empty($data['confirmPassword'])) {
-                    $data['confirmPassword_err'] = 'Please confirm password';
-                } elseif ($data['password'] != $data['confirmPassword']) {
-                    $data['confirmPassword_err'] = 'Passwords do not match';
-                }
-        
-                if (empty($data['firstName_err']) && empty($data['lastName_err']) && 
-                    empty($data['email_err']) && empty($data['password_err']) && 
-                    empty($data['confirmPassword_err']) && empty($data['parentName_err']) && 
-                    empty($data['ageCategory_err'])) {
-        
-                    $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
-        
-                    if ($this->academyPlayerModel->registerAcademyPlayer($data)) {
-                        
-                        redirect('users/login');
-                    } else {
-                        error_log('Academy Player Registration failed in model');
-                        die('Something went wrong');
-                    }
-                } else {
-                    $this->view('components/playerRegistration', $data);
-                }
-            } else {
-                $data = [
-                    'firstName' => '',
-                    'lastName' => '',
-                    'dateOfBirth' => '',
-                    'gender' => '',
-                    'contactNumber' => '',
-                    'email' => '',
-                    'password' => '',
-                    'confirmPassword' => '',
-                    'parentName' => '',
-                    'medicalIssues' => '',
-                    'ageCategory' => '',
-                    'firstName_err' => '',
-                    'lastName_err' => '',
-                    'dateOfBirth_err' => '',
-                    'gender_err' => '',
-                    'contactNumber_err' => '',
-                    'email_err' => '',
-                    'password_err' => '',
-                    'confirmPassword_err' => '',
-                    'parentName_err' => '',
-                    'ageCategory_err' => ''
-                ];
-        
-                $this->view('components/playerRegistration', $data);
-            }
-        }
-        
-        
         
 
         public function login() {
@@ -809,5 +648,197 @@
                 return false;
             }
         }
+        // Add this method to your Users controller
+public function registerAcademyRequest() {
+    // Check for POST
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        // Process form
+        
+        // Sanitize POST data
+        $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+
+        // Init data
+        $data = [
+            'firstName' => trim($_POST['firstName']),
+            'lastName' => trim($_POST['lastName']),
+            'dateOfBirth' => trim($_POST['dateOfBirth']),
+            'gender' => trim($_POST['gender']),
+            'contactNumber' => trim($_POST['contactNumber']),
+            'email' => trim($_POST['email']),
+            'parentName' => trim($_POST['parentName']),
+            'medicalIssues' => trim($_POST['medicalIssues']),
+            'ageCategory' => trim($_POST['ageCategory']),
+            'password' => trim($_POST['password']),
+            'confirmPassword' => trim($_POST['confirmPassword']),
+            'firstName_err' => '',
+            'lastName_err' => '',
+            'dateOfBirth_err' => '',
+            'gender_err' => '',
+            'contactNumber_err' => '',
+            'email_err' => '',
+            'parentName_err' => '',
+            'ageCategory_err' => '',
+            'password_err' => '',
+            'confirmPassword_err' => ''
+        ];
+
+        // Validate Email
+        if(empty($data['email'])) {
+            $data['email_err'] = 'Please enter email';
+        } else {
+    
+            // Check email
+            if($this->userModel->findUserByEmail($data['email'])) {
+                $data['email_err'] = 'Email is already taken';
+            }
+            
+            // Load request model
+           
+            // Check if email exists in requests
+            if($this->requestModel->findRequestByEmail($data['email'])) {
+                $data['email_err'] = 'A request with this email is already pending';
+            }
+        }
+
+        // Validate Name
+        if(empty($data['firstName'])) {
+            $data['firstName_err'] = 'Please enter first name';
+        }
+        if(empty($data['lastName'])) {
+            $data['lastName_err'] = 'Please enter last name';
+        }
+
+        // Validate Date of Birth
+        if(empty($data['dateOfBirth'])) {
+            $data['dateOfBirth_err'] = 'Please enter date of birth';
+        }
+
+        // Validate Gender
+        if(empty($data['gender'])) {
+            $data['gender_err'] = 'Please select gender';
+        }
+
+        // Validate Contact Number
+        if(empty($data['contactNumber'])) {
+            $data['contactNumber_err'] = 'Please enter contact number';
+        }
+
+        // Validate Parent Name
+        if(empty($data['parentName'])) {
+            $data['parentName_err'] = 'Please enter parent name';
+        }
+
+        // Validate Age Category
+        if(empty($data['ageCategory'])) {
+            $data['ageCategory_err'] = 'Please select age category';
+        }
+
+        // Validate Password
+        if(empty($data['password'])) {
+            $data['password_err'] = 'Please enter password';
+        } elseif(strlen($data['password']) < 6) {
+            $data['password_err'] = 'Password must be at least 6 characters';
+        }
+
+        // Validate Confirm Password
+        if(empty($data['confirmPassword'])) {
+            $data['confirmPassword_err'] = 'Please confirm password';
+        } else {
+            if($data['password'] != $data['confirmPassword']) {
+                $data['confirmPassword_err'] = 'Passwords do not match';
+            }
+        }
+
+        // Make sure errors are empty
+        if(empty($data['email_err']) && empty($data['firstName_err']) && empty($data['lastName_err']) && 
+           empty($data['dateOfBirth_err']) && empty($data['gender_err']) && empty($data['contactNumber_err']) && 
+           empty($data['parentName_err']) && empty($data['ageCategory_err']) && 
+           empty($data['password_err']) && empty($data['confirmPassword_err'])) {
+            
+            // Hash Password
+            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+
+            // Register User
+            if($this->requestModel->createRequest($data)) {
+                flash('register_success', 'Your registration request has been submitted and is pending approval');
+                redirect('users/login');
+            } else {
+                die('Something went wrong');
+            }
+        } else {
+            // Load view with errors
+            $this->view('components/PlayerRegistration', $data);
+        }
+    } else {
+        // Init data
+        $data = [
+            'firstName' => '',
+            'lastName' => '',
+            'dateOfBirth' => '',
+            'gender' => '',
+            'contactNumber' => '',
+            'email' => '',
+            'parentName' => '',
+            'medicalIssues' => '',
+            'ageCategory' => '',
+            'password' => '',
+            'confirmPassword' => '',
+            'firstName_err' => '',
+            'lastName_err' => '',
+            'dateOfBirth_err' => '',
+            'gender_err' => '',
+            'contactNumber_err' => '',
+            'email_err' => '',
+            'parentName_err' => '',
+            'ageCategory_err' => '',
+            'password_err' => '',
+            'confirmPassword_err' => ''
+        ];
+
+        // Load view
+        $this->view('components/PlayerRegistration', $data);
     }
+}
+
+// Add this method to your User model
+public function registerAcademyPlayer($data) {
+    // First register the user
+    $this->db->query('INSERT INTO users (firstName, lastName, dateOfBirth, gender, contactNumber, email, password, role) 
+                      VALUES (:firstName, :lastName, :dateOfBirth, :gender, :contactNumber, :email, :password, :role)');
+    
+    // Bind values
+    $this->db->bind(':firstName', $data['firstName']);
+    $this->db->bind(':lastName', $data['lastName']);
+    $this->db->bind(':dateOfBirth', $data['dateOfBirth']);
+    $this->db->bind(':gender', $data['gender']);
+    $this->db->bind(':contactNumber', $data['contactNumber']);
+    $this->db->bind(':email', $data['email']);
+    $this->db->bind(':password', $data['password']);
+    $this->db->bind(':role', $data['role']);
+    
+    // Execute
+    if($this->db->execute()) {
+        // Get the last inserted user ID
+        $userId = $this->db->lastId();
+        
+        // Now insert academy player specific data
+        $this->db->query('INSERT INTO academy_players (userId, parentName, medicalIssues, ageCategory) 
+                          VALUES (:userId, :parentName, :medicalIssues, :ageCategory)');
+        
+        // Bind values
+        $this->db->bind(':userId', $userId);
+        $this->db->bind(':parentName', $data['parentName']);
+        $this->db->bind(':medicalIssues', $data['medicalIssues']);
+        $this->db->bind(':ageCategory', $data['ageCategory']);
+        
+        // Execute
+        return $this->db->execute();
+    } else {
+        return false;
+    }
+}
+
+
+    }
+
 ?>
