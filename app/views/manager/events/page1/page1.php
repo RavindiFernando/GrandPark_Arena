@@ -249,6 +249,34 @@
     }
 }
 
+/* Date input styling */
+input[type="date"] {
+    background-color: transparent;
+    color: white;
+    border: 1px solid #444;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+/* Calendar icon styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Makes the calendar icon white */
+    cursor: pointer;
+}
+
+/* For Firefox */
+input[type="date"]::-moz-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* For Edge/IE */
+input[type="date"]::-ms-clear,
+input[type="date"]::-ms-reveal {
+    filter: invert(1);
+    cursor: pointer;
+}
+
    </style> 
 
 <script>
