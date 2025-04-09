@@ -7,14 +7,10 @@ class Academyplayers extends Controller {
         $this->playerModel = $this->model('M_APlayer');
     }
 
-    public function profile() {
-        if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'Academy-Player') {
-            redirect('pages/dashboard');
-            return;
-        }
-        
+    public function Profile() {
         $playerId = $_SESSION['user_id'];
-        $playerData = $this->playerModel->getPlayerById($playerId);
+        $playerData = $this->playerModel->getPlayerById2($playerId);
+        
         $this->view('academy-player/Academyprofile', ['player' => $playerData]);
     }
 

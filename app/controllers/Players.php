@@ -14,7 +14,16 @@ class Players extends Controller {
         $this->view('general-player/generalProfile', ['player' => $playerData]);
     }
 
+
+    
+
     public function updateProfile() {
+        // Make sure no output has been sent before this point
+        if (headers_sent()) {
+            // If headers have been sent, it's too late to send JSON properly
+            exit;
+        }
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = new stdClass();
             $data->playerId = $_POST['playerId'];
@@ -44,15 +53,70 @@ class Players extends Controller {
                 }
             }
     
+            // Set proper content type header
+            header('Content-Type: application/json');
+            
             if ($this->playerModel->updatePlayer($data)) {
                 echo json_encode(['status' => 'success']);
             } else {
                 http_response_code(500);
                 echo json_encode(['status' => 'error']);
             }
+            exit; // Ensure no additional output
         }
     }
     
+    
+    public function updateProfile2() {
+        // Make sure no output has been sent before this point
+        if (headers_sent()) {
+            // If headers have been sent, it's too late to send JSON properly
+            exit;
+        }
+        
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $data = new stdClass();
+            $data->playerId = $_POST['playerId'];
+            $data->dateOfBirth = $_POST['dateOfBirth'];
+            $data->gender = $_POST['gender'];
+            $data->contactNumber = $_POST['contactNumber'];
+            $data->email = $_POST['email'];
+            $data->parentName = $_POST['parentName'] ?? ''; // Add parent name
+            $data->medicalIssues = $_POST['medicalIssues'] ?? ''; // Add medical issues
+            
+            // Get current player data to preserve existing image if no new one is uploaded
+            $currentPlayer = $this->playerModel->getPlayerById2($data->playerId);
+            
+            // Use existing image if no new image is uploaded
+            $data->image = $currentPlayer->image;
+            
+            // Only update image if new one is uploaded
+            if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = APPROOT . '/../public/images/players/';
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+                
+                $fileName = uniqid() . '_' . basename($_FILES['image']['name']);
+                $targetPath = $uploadDir . $fileName;
+                
+                if (move_uploaded_file($_FILES['image']['tmp_name'], $targetPath)) {
+                    $data->image = 'public/images/players/' . $fileName;
+                }
+            }
+    
+            // Set proper content type header
+            header('Content-Type: application/json');
+            
+            if ($this->playerModel->updatePlayer2($data)) {
+                echo json_encode(['status' => 'success']);
+            } else {
+                http_response_code(500);
+                echo json_encode(['status' => 'error']);
+            }
+            exit; // Ensure no additional output
+        }
+    }
     
     
     
