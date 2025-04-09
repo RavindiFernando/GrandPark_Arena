@@ -21,6 +21,46 @@
         }
     }
 
+
+    public function registerAcademyPlayer($data) {
+        $this->db->query('INSERT INTO Users (email, password, userType) VALUES(:email, :password, :userType)');
+        
+        $this->db->bind(':email', $data['email']);
+        $this->db->bind(':password', $data['password']);
+        $this->db->bind(':userType', 'Academy-Player');
+    
+        if($this->db->execute()) {
+            $userId = $this->db->lastId();
+            
+            // Now insert into academy_players table
+            $this->db->query('INSERT INTO academy_players (userId, firstName, lastName, dateOfBirth, gender, contactNumber, parentName, medicalIssues, ageCategory) 
+                              VALUES (:userId, :firstName, :lastName, :dateOfBirth, :gender, :contactNumber, :parentName, :medicalIssues, :ageCategory)');
+            
+            $this->db->bind(':userId', $userId);
+            $this->db->bind(':firstName', $data['firstName']);
+            $this->db->bind(':lastName', $data['lastName']);
+            $this->db->bind(':dateOfBirth', $data['dateOfBirth']);
+            $this->db->bind(':gender', $data['gender']);
+            $this->db->bind(':contactNumber', $data['contactNumber']);
+            $this->db->bind(':parentName', $data['parentName']);
+            $this->db->bind(':medicalIssues', $data['medicalIssues']);
+            $this->db->bind(':ageCategory', $data['ageCategory']);
+            
+            if($this->db->execute()) {
+                return $userId;
+            } else {
+                // If academy player insertion fails, delete the user
+                $this->db->query('DELETE FROM Users WHERE userId = :userId');
+                $this->db->bind(':userId', $userId);
+                $this->db->execute();
+                return false;
+            }
+        }
+        else{
+            return false;
+        }
+    }
+    
     public function findUserByEmail($email) {
         $this->db->query('SELECT * FROM Users WHERE email = :email');
         $this->db->bind(':email', $email);
