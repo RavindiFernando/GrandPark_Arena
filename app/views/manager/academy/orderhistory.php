@@ -14,7 +14,31 @@ authCheck(['Manager']);
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Add styles for the success message popup */
+        .success-popup {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: fadeIn 0.3s, fadeOut 0.3s 2.7s;
+            font-family: 'Poppins', sans-serif;
+        }
         
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        @keyframes fadeOut {
+            from {opacity: 1; transform: translateY(0);}
+            to {opacity: 0; transform: translateY(-20px);}
+        }
     </style>
 </head>
 <body>
@@ -95,6 +119,9 @@ authCheck(['Manager']);
         </div>
     </div>
 
+    <!-- Success message popup -->
+    <div id="successPopup" class="success-popup"></div>
+
     <script>
         document.querySelectorAll('.order-summary').forEach(summary => {
             summary.addEventListener('click', (e) => {
@@ -111,6 +138,18 @@ authCheck(['Manager']);
         const cancelledBtn = document.getElementById('cancelledBtn');
         const searchBar = document.getElementById('searchBar');
         const orderCards = document.querySelectorAll('.order-card');
+        const successPopup = document.getElementById('successPopup');
+
+        // Function to show success message
+        function showSuccessMessage(message) {
+            successPopup.textContent = message;
+            successPopup.style.display = 'block';
+            
+            // Hide the message after 3 seconds
+            setTimeout(() => {
+                successPopup.style.display = 'none';
+            }, 3000);
+        }
 
         function filterOrders(status) {
             const searchQuery = searchBar.value.toLowerCase();
@@ -144,8 +183,28 @@ authCheck(['Manager']);
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        window.location.reload();
+                        // Show appropriate success message based on the action
+                        let successMessage = '';
+                        
+                        if (status === 'shipped') {
+                            successMessage = `Order #${orderId} has been marked as shipped!`;
+                        } else if (status === 'completed') {
+                            successMessage = `Order #${orderId} has been marked as completed!`;
+                        } else if (status === 'cancelled') {
+                            successMessage = `Order #${orderId} has been cancelled!`;
+                        }
+                        
+                        showSuccessMessage(successMessage);
+                        
+                        // Reload the page after a short delay to show the updated status
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 1500);
                     }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showSuccessMessage('An error occurred. Please try again.');
                 });
             });
         });
