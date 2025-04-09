@@ -116,7 +116,7 @@
             
                     
                     <li>
-                        <a href="/Gpa-frontend/Pages/approveAcademyPlayers">
+                        <a href="/Gpa-frontend/Admin/approveAcademyPlayers">
                             <i class="fas fa-users-cog"></i>
                             <span class="navbar-text">Player Requests</span>
                         </a>
