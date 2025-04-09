@@ -1,17 +1,35 @@
 document.addEventListener('DOMContentLoaded', function() {
     const saveButton = document.getElementById('saveSchedule');
     
+    // Handle line breaks when editing
+    const cells = document.querySelectorAll('#schedule td[contenteditable="true"]');
+    cells.forEach(cell => {
+        cell.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                // Insert a line break instead of default behavior
+                e.preventDefault();
+                document.execCommand('insertText', false, '\n');
+            }
+        });
+    });
+    
     saveButton.addEventListener('click', function() {
         const scheduleData = [];
         const cells = document.querySelectorAll('#schedule td[contenteditable="true"]');
         
         cells.forEach(cell => {
-            const ageCategory = cell.textContent.trim();
-            if (ageCategory !== '') {
+            const content = cell.textContent.trim();
+            if (content !== '') {
+                // Split by line breaks and trim each category
+                const categories = content.split('\n')
+                    .map(cat => cat.trim())
+                    .filter(cat => cat !== '');
+                
+                // Join with commas for database storage
                 scheduleData.push({
                     day: cell.dataset.day,
                     time_slot: cell.dataset.time,
-                    age_category: ageCategory
+                    age_category: categories.join(',')
                 });
             }
         });
@@ -24,8 +42,6 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             body: JSON.stringify({schedule: scheduleData})
         })
-        
-        
         .then(response => {
             if (!response.ok) {
                 throw new Error('Network response was not ok');

@@ -19,13 +19,14 @@
     padding: 0 20px;
 }
 
-h2 {
+h5 {
     text-align: center;
-    font-size: 2.2em;
-    margin-bottom: 30px;
+    font-size: 2em;
+    margin-bottom: 10px;
     color: #fff;
     text-transform: uppercase;
     letter-spacing: 2px;
+    margin-top: 10px;
 }
 
 .table-container {
@@ -52,7 +53,6 @@ h2 {
     text-transform: uppercase;
     letter-spacing: 1px;
     border: 1px solid #fff;
-    border-radius: 6px;
     
 }
 
@@ -119,7 +119,7 @@ h2 {
     <?php require APPROOT . '/views/components/navbar.php'; ?>
     
     <div class="categories-container">
-        <h2>Age Categories & Training Programs</h2>
+        <h5>Age Categories & Training Programs</h5>
         <div class="table-container">
             <table class="categories-table">
                 <thead>
@@ -177,7 +177,7 @@ h2 {
                         </td>
                     </tr>
                     <tr class="category-row">
-                        <td class="category-name">Open Category</td>
+                        <td class="category-name">Open Category(Above 21)</td>
                         <td>21+ and above</td>
                         <td>
                             <ul>

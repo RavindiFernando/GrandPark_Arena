@@ -14,6 +14,7 @@
     <title>Monthly Academy Payment History</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/academy/payment.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -23,7 +24,7 @@
 
     <section class="filters-section">
         <div class="filters">
-            <label for="year-select">Select year →</label>
+            <label for="year-select">Select year  →</label>
             <select id="year-select" class="dropdown">
                 <?php
                     $currentYear = date('Y');
