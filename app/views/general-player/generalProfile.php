@@ -41,7 +41,7 @@
         }
 
         .profile-left {
-            background-color: #333;
+            background-color:black;
             color: white;
             padding: 10px;
             text-align: center;
@@ -61,7 +61,7 @@
         }
 
         .profile-right {
-            background-color: #252525;
+            background-color: #2d2d2d;
             padding: 20px;
             width: 70%;
             overflow: auto;
@@ -159,6 +159,15 @@
     }
 }
 
+/* Remove dropdown arrow from disabled select */
+select:disabled {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none !important;
+    cursor: not-allowed;
+}
+
         
     </style>
 </head>
@@ -186,11 +195,11 @@
         <h2>Player Profile</h2>
         <div class="profile-info">
             
-            <label for="dob">Date of Birth</label>
-            <input type="text" id="dob" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->dateOfBirth) : ''; ?>" readonly>
+            <label for="dob" >Date of Birth</label>
+            <input type="text" id="dob" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->dateOfBirth) : ''; ?>" readonly disabled>
 
             <label for="gender">Gender</label>
-            <select id="gender" readonly>
+            <select id="gender" readonly disabled>
                 <option value="Male" <?php echo (isset($data['player']) && $data['player']->gender === 'Male') ? 'selected' : ''; ?>>Male</option>
                 <option value="Female" <?php echo (isset($data['player']) && $data['player']->gender === 'Female') ? 'selected' : ''; ?>>Female</option>
                 <option value="Other" <?php echo (isset($data['player']) && $data['player']->gender === 'Other') ? 'selected' : ''; ?>>Other</option>
@@ -200,7 +209,7 @@
             <input type="text" id="phone-number" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->contactNumber) : ''; ?>" readonly>
 
             <label for="email">E-mail</label>
-            <input type="email" id="email" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->email) : ''; ?>" readonly disabled>
+            <input type="email" id="email" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->email) : ''; ?>" readonly >
         </div>
     
 
@@ -299,6 +308,34 @@
 });
 
 
+
+editBtn.addEventListener('click', () => {
+    const editableInputs = document.querySelectorAll('.profile-info input:not(#email), .profile-info select');
+    inputs.forEach(input => {
+        input.removeAttribute('readonly');
+        input.style.backgroundColor = '#222';
+    });
+    
+    // Hide the Edit button
+    editBtn.style.display = 'none';
+    
+    // Show the Update button
+    updateBtn.style.display = 'block';
+    updateBtn.disabled = false;
+
+    profileImage.style.cursor = 'pointer';
+    profileImage.addEventListener('click', () => imageUpload.click());
+
+    imageUpload.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                profileImage.src = e.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+});
 
 
 

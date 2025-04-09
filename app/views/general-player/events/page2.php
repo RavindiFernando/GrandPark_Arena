@@ -38,7 +38,7 @@
 }
 
 .request1 {
-        background-color: #e60000; /* Red background */
+        background-color: #2d2d2d; /* Red background */
         color: white; /* White text */
         padding: 8px 15px;
         margin-top: 20px;
