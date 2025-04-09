@@ -41,7 +41,7 @@
         }
 
         .profile-left {
-            background-color: #333;
+            background-color: black;
             color: white;
             padding: 10px;
             text-align: center;
@@ -61,7 +61,7 @@
         }
 
         .profile-right {
-            background-color: #252525;
+            background-color: #2d2d2d;
             padding: 20px;
             width: 70%;
             overflow: auto;
@@ -158,6 +158,16 @@
     }
 }
 
+
+/* Remove dropdown arrow from disabled select */
+select:disabled {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none !important;
+    cursor: not-allowed;
+}
+
     </style>
 </head>
 
@@ -187,20 +197,27 @@
         <div class="profile-info">
             
             <label for="dob">Date of Birth</label>
-            <input type="text" id="dob" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->dateOfBirth) : ''; ?>" readonly>
+            <input type="text" id="dob" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->dateOfBirth) : ''; ?>" readonly disabled>
 
             <label for="gender">Gender</label>
-            <select id="gender" readonly>
+            <select id="gender" readonly disabled>
                 <option value="Male" <?php echo (isset($data['player']) && $data['player']->gender === 'Male') ? 'selected' : ''; ?>>Male</option>
                 <option value="Female" <?php echo (isset($data['player']) && $data['player']->gender === 'Female') ? 'selected' : ''; ?>>Female</option>
                 <option value="Other" <?php echo (isset($data['player']) && $data['player']->gender === 'Other') ? 'selected' : ''; ?>>Other</option>
             </select>
 
+            <label for="parent-name">Parent Name</label>
+<input type="text" id="parent-name" value="<?php echo isset($data['player']->parentName) ? htmlspecialchars($data['player']->parentName) : ''; ?>" readonly>
+
+<label for="medical-issues">Medical Issues</label>
+<input type="text" id="medical-issues" value="<?php echo isset($data['player']->medicalIssues) ? htmlspecialchars($data['player']->medicalIssues) : ''; ?>" readonly>
+
+
             <label for="phone-number">Phone Number</label>
             <input type="text" id="phone-number" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->contactNumber) : ''; ?>" readonly>
 
             <label for="email">E-mail</label>
-            <input type="email" id="email" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->email) : ''; ?>" readonly disabled>
+            <input type="email" id="email" value="<?php echo isset($data['player']) ? htmlspecialchars($data['player']->email) : ''; ?>" readonly >
         </div>
     
 
@@ -254,16 +271,22 @@
     formData.append('gender', document.getElementById('gender').value);
     formData.append('contactNumber', document.getElementById('phone-number').value);
     formData.append('email', document.getElementById('email').value);
+    formData.append('parentName', document.getElementById('parent-name').value);
+    formData.append('medicalIssues', document.getElementById('medical-issues').value);
     
     if (imageUpload.files[0]) {
         formData.append('image', imageUpload.files[0]);
     }
 
     try {
-        const response = await fetch('/GPA-FrontEnd/players/updateProfile', {
+        const response = await fetch('/GPA-FrontEnd/players/updateProfile2', {
             method: 'POST',
             body: formData
         });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
 
         const result = await response.json();
         
@@ -273,6 +296,8 @@
                 input.style.backgroundColor = '#444';
             });
             updateBtn.disabled = true;
+            updateBtn.style.display = 'none'; // Hide update button
+            editBtn.style.display = 'block';  // Show edit button again
             
             // Show dynamic success message
             const successMessage = document.getElementById('successMessage');
@@ -284,11 +309,13 @@
                 successMessage.style.display = 'none';
                 window.location.reload();
             }, 3000);
+        } else {
+            throw new Error('Update failed');
         }
     } catch (error) {
         console.error('Error:', error);
         const successMessage = document.getElementById('successMessage');
-        successMessage.textContent = "Error updating profile";
+        successMessage.textContent = "Error updating profile: " + error.message;
         successMessage.style.backgroundColor = "#f44336";
         successMessage.style.display = 'block';
         
@@ -300,7 +327,33 @@
 
 
 
+editBtn.addEventListener('click', () => {
+    const editableInputs = document.querySelectorAll('.profile-info input:not(#email), .profile-info select');
+    inputs.forEach(input => {
+        input.removeAttribute('readonly');
+        input.style.backgroundColor = '#222';
+    });
+    
+    // Hide the Edit button
+    editBtn.style.display = 'none';
+    
+    // Show the Update button
+    updateBtn.style.display = 'block';
+    updateBtn.disabled = false;
 
+    profileImage.style.cursor = 'pointer';
+    profileImage.addEventListener('click', () => imageUpload.click());
+
+    imageUpload.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                profileImage.src = e.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+});
 
 
     </script>

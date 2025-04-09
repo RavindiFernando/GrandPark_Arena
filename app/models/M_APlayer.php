@@ -6,14 +6,20 @@ class M_APlayer {
         $this->db = new Database;
     }
 
-    public function getPlayerById($playerId) {
-        $this->db->query("SELECT p.*, u.email, 
+    public function getPlayerById2($playerId) {
+        $this->db->query("SELECT p.*, u.email, ap.parentName, ap.medicalIssues,
                          TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) as age
                          FROM Player p 
                          JOIN Users u ON p.playerId = u.userId 
+                         LEFT JOIN academyplayer ap ON p.playerId = ap.playerId
                          WHERE p.playerId = :playerId");
         $this->db->bind(':playerId', $playerId);
-        return $this->db->single();
+        $result = $this->db->single();
+        
+        // Debug output
+        error_log('Database Query Result: ' . print_r($result, true));
+        
+        return $result;
     }
     
     

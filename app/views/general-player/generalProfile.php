@@ -274,30 +274,43 @@ select:disabled {
             body: formData
         });
 
-        const result = await response.json();
+        // Get the raw text response for debugging
+        const responseText = await response.text();
+        console.log("Raw response:", responseText);
         
-        if (result.status === 'success') {
-            inputs.forEach(input => {
-                input.setAttribute('readonly', true);
-                input.style.backgroundColor = '#444';
-            });
-            updateBtn.disabled = true;
+        try {
+            // Try to parse the response as JSON
+            const result = JSON.parse(responseText);
             
-            // Show dynamic success message
-            const successMessage = document.getElementById('successMessage');
-            successMessage.textContent = "Profile updated successfully!";
-            successMessage.style.display = 'block';
-            
-            // Hide message after 3 seconds
-            setTimeout(() => {
-                successMessage.style.display = 'none';
-                window.location.reload();
-            }, 3000);
+            if (result.status === 'success') {
+                inputs.forEach(input => {
+                    input.setAttribute('readonly', true);
+                    input.style.backgroundColor = '#444';
+                });
+                updateBtn.disabled = true;
+                updateBtn.style.display = 'none';
+                editBtn.style.display = 'block';
+                
+                const successMessage = document.getElementById('successMessage');
+                successMessage.textContent = "Profile updated successfully!";
+                successMessage.style.display = 'block';
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    window.location.reload();
+                }, 3000);
+            } else {
+                throw new Error('Update failed');
+            }
+        } catch (jsonError) {
+            console.error('JSON Parse Error:', jsonError);
+            console.error('Raw Response:', responseText);
+            throw new Error('Invalid response from server: ' + jsonError.message);
         }
     } catch (error) {
         console.error('Error:', error);
         const successMessage = document.getElementById('successMessage');
-        successMessage.textContent = "Error updating profile";
+        successMessage.textContent = "Error updating profile: " + error.message;
         successMessage.style.backgroundColor = "#f44336";
         successMessage.style.display = 'block';
         
@@ -306,6 +319,7 @@ select:disabled {
         }, 3000);
     }
 });
+
 
 
 
