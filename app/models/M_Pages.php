@@ -162,6 +162,60 @@ public function getMonthlySessionTypes($coachId) {
 
 
 
+public function getPlayerSessionStats($playerId) {
+  // Get current month and year
+  $currentMonth = date('m');
+  $currentYear = date('Y');
+  
+  // Get total sessions completed
+  $this->db->query("SELECT COUNT(*) as total_completed 
+                   FROM privatesession 
+                   WHERE playerId = :playerId 
+                   AND status = 'Confirmed' 
+                   AND date <= CURRENT_DATE()");
+  $this->db->bind(':playerId', $playerId);
+  $totalCompleted = $this->db->single()->total_completed;
+  
+  // Get weekly sessions data for the current month
+  $this->db->query("SELECT 
+                      WEEK(date, 1) - WEEK(DATE_SUB(date, INTERVAL DAYOFMONTH(date)-1 DAY), 1) + 1 as week_number,
+                      COUNT(CASE WHEN type = 'Private Coaching' THEN 1 END) as coaching_sessions,
+                      COUNT(CASE WHEN type = 'Net Booking' THEN 1 END) as net_bookings
+                    FROM privatesession 
+                    WHERE playerId = :playerId 
+                    AND MONTH(date) = :month 
+                    AND YEAR(date) = :year
+                    AND status = 'confirmed'
+                    GROUP BY week_number
+                    ORDER BY week_number");
+  $this->db->bind(':playerId', $playerId);
+  $this->db->bind(':month', $currentMonth);
+  $this->db->bind(':year', $currentYear);
+  $weeklyData = $this->db->resultSet();
+  
+  // Get monthly progress data for the last 4 months
+  $this->db->query("SELECT 
+                      MONTH(date) as month,
+                      YEAR(date) as year,
+                      COUNT(*) as session_count
+                    FROM privatesession 
+                    WHERE playerId = :playerId 
+                    AND status = 'confirmed'
+                    AND date <= CURRENT_DATE()
+                    GROUP BY YEAR(date), MONTH(date)
+                    ORDER BY YEAR(date) DESC, MONTH(date) DESC
+                    LIMIT 4");
+  $this->db->bind(':playerId', $playerId);
+  $monthlyProgress = $this->db->resultSet();
+  
+  return [
+      'total_completed' => $totalCompleted,
+      'weekly_data' => $weeklyData,
+      'monthly_progress' => $monthlyProgress
+  ];
+}
+
+
 
   }
 ?>
