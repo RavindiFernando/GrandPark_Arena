@@ -263,6 +263,72 @@
         border-color: #444 !important;
         background-clip: padding-box !important;
     }
+
+    /* Cancellation reason styling */
+.cancellation-reason {
+  margin: 15px 0;
+  width: 100%;
+}
+
+.reasonLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: white;
+  font-size: 14px;
+}
+
+.cancelReasonInput {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background-color: #333;
+  color: white;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.cancelReasonInput:focus {
+  outline: none;
+  border-color: #666;
+  box-shadow: 0 0 5px rgba(255,255,255,0.2);
+}
+
+
+/* Add this to your existing <style> section */
+
+/* Remove scrollbars from popup container */
+.popup-container {
+    overflow: hidden !important; /* Prevents both horizontal and vertical scrollbars */
+    max-height: none !important; /* Removes any max-height constraint that might cause vertical scrollbar */
+    width: auto !important; /* Ensures container fits content without horizontal scrollbar */
+}
+
+/* Adjust the height of the popup content to fit without scrolling */
+.event-details, .booking-details {
+    margin-bottom: 15px; /* Add some spacing between sections */
+}
+
+/* Reduce the spacing between elements to make everything fit better */
+.event-row {
+    margin-bottom: 10px !important; /* Reduce the space between rows */
+}
+
+/* Remove the extra <br> tags that are causing additional spacing */
+.event-row + br + br + br + br {
+    display: none;
+}
+
+/* Make the table more compact */
+.booking-details table {
+    margin-bottom: 15px;
+}
+
+/* Adjust the cancellation reason textarea to be more compact */
+.cancelReasonInput {
+    max-height: 60px; /* Limit the height of the textarea */
+}
+
     
     </style>
 
@@ -613,6 +679,12 @@ function filterByDate() {
       </table>
     
 </div>
+  <!-- Add cancellation reason input field here -->
+  <div class="cancellation-reason">
+    <label for="cancelReason" class="reasonLabel">Please let us know why you're cancelling:</label>
+    <textarea id="cancelReason" class="cancelReasonInput" rows="3" placeholder="Enter your reason for cancellation"></textarea>
+  </div>
+
     <p>Are you sure you want to decline <span id="event-id"></span>?</p>
     
     <div class="button-container" id="clicking2">
