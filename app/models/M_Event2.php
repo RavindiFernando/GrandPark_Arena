@@ -129,14 +129,22 @@ class M_Event2
     
     public function addNotification($data)
     {
-        $query = "INSERT INTO manage_Notification (role, description, image) VALUES (:role, :description, :image)";
-        $this->db->query($query);
-        $this->db->bind(':role', $data['role']);
-        $this->db->bind(':description', $data['description']);
-        $this->db->bind(':image', $data['image']);
-
-        return $this->db->execute();
+        try {
+            $query = "INSERT INTO manage_Notification (role, description, image) VALUES (:role, :description, :image)";
+            $this->db->query($query);
+            $this->db->bind(':role', $data['role']);
+            $this->db->bind(':description', $data['description']);
+            $this->db->bind(':image', $data['image']);
+    
+            return $this->db->execute();
+        } catch (Exception $e) {
+            // Log the error
+            error_log('Error adding notification: ' . $e->getMessage());
+            return false;
+        }
     }
+    
+    
 
     public function getAllNotifications() {
         $this->db->query('SELECT * FROM manage_Notification ORDER BY id DESC');
