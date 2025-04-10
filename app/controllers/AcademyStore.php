@@ -100,4 +100,3 @@ class AcademyStore extends Controller {
     
 }
     
-

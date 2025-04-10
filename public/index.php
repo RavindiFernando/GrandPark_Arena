@@ -10,6 +10,4 @@
     // Add this line to include your session helper
     require_once '../app/helpers/session_helper.php';
     
-    // Init Core Library
-    $init = new Core;
   

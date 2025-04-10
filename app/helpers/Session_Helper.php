@@ -2,7 +2,7 @@
 session_start();
 
 // Flash message helper
-function flash($name = '', $message = '', $class = 'alert alert-success'){
+/* function flash($name = '', $message = '', $class = 'alert alert-success'){
     if(!empty($name)){
         // Create flash message
         if(!empty($message) && empty($_SESSION[$name])){
@@ -24,9 +24,9 @@ function flash($name = '', $message = '', $class = 'alert alert-success'){
         }
     }
 }
-
+ */
 // Check if user is logged in
-function isLoggedIn(){
+/* function isLoggedIn(){
     if(isset($_SESSION['user_id'])){
         return true;
     } else {
@@ -44,4 +44,4 @@ function hasRole($role){
     return isset($_SESSION['user_role']) && $_SESSION['user_role'] === $role;
 }
 
-
+ */

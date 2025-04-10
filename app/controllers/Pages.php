@@ -103,17 +103,18 @@
 
     
 
-   public function paymentCheckOut() {
-    $total = isset($_GET['total']) ? $_GET['total'] : null;
-    $_SESSION['cart_total'] = $total;
+    public function paymentCheckOut() {
+        $total = isset($_GET['total']) ? $_GET['total'] : null;
+        $_SESSION['cart_total'] = $total;
+        
+        $data = [
+            'total' => $total
+        ];
     
-    $data = [
-        'total' => $total
-    ];
-
-    $this->view('academy-player/academy/payment', $data);
-}
-
+        $this->view('academy-player/academy/payment', $data);
+    }
+    
+    
 
     
 
