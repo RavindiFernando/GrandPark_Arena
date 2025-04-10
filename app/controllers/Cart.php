@@ -53,84 +53,72 @@ class Cart extends Controller
     }
 
 
-    public function paymentSuccess() {
-        error_log('Payment success method started');
-        
+    public function paymentSuccess()
+    {
         $userId = $_SESSION['user_id'];
-        error_log('User ID: ' . $userId);
-        
         $cartId = $this->cartModel->getActiveCart($userId);
-        error_log('Cart ID: ' . ($cartId ? $cartId : 'Not found'));
-        
-        if (!$cartId) {
-            error_log('No active cart found for user');
-            flash('payment_error', 'No active cart found.');
-            redirect('Cart');
-            return;
-        }
-        
-        // Check if we have the session ID from Stripe
-        if (isset($_GET['session_id'])) {
-            error_log('Stripe session ID: ' . $_GET['session_id']);
-        } else {
-            error_log('No Stripe session ID found in request');
-        }
-        
+
+        // Check if this is a quick order
+        $isQuickOrder = isset($_SESSION['quick_order']) && $_SESSION['quick_order'] === true;
+
         // Get selected items from the session
+        $selectedItems = [];
         if (isset($_SESSION['selected_cart_items'])) {
             $selectedItems = $_SESSION['selected_cart_items'];
             error_log('Selected items from session: ' . print_r($selectedItems, true));
-        } else {
-            error_log('No selected items found in session');
-            // Process all items as fallback
-            $selectedItems = [];
+        } else if (isset($_GET['items'])) {
+            // Fallback to URL parameters
+            $selectedItems = explode(',', $_GET['items']);
+            error_log('Selected items from URL: ' . print_r($selectedItems, true));
+        } else if ($isQuickOrder) {
+            // For quick orders without selected items, process all items in the cart
+            // (which should only be the one item we just added)
             $allCartItems = $this->cartModel->getCartItems($cartId);
             foreach ($allCartItems as $item) {
                 $selectedItems[] = $item->cartItemId;
             }
-            error_log('Using all cart items as fallback: ' . print_r($selectedItems, true));
+            error_log('Quick order - using all cart items: ' . print_r($selectedItems, true));
         }
-        
+
         // Get all cart items
         $allCartItems = $this->cartModel->getCartItems($cartId);
-        error_log('All cart items: ' . print_r($allCartItems, true));
-        
+
         // Filter to only include selected items
         $selectedCartItems = [];
         $cartTotal = 0;
-        
+
         foreach ($allCartItems as $item) {
             if (in_array($item->cartItemId, $selectedItems)) {
                 $selectedCartItems[] = $item;
                 $cartTotal += $item->quantity * $item->price;
             }
         }
-        
-        error_log('Selected cart items after filtering: ' . print_r($selectedCartItems, true));
-        error_log('Cart total: ' . $cartTotal);
-        
-        // If no items were found after filtering, use all items
-        if (empty($selectedCartItems)) {
+
+        // If no items were found after filtering, use all items (fallback)
+        if (empty($selectedCartItems) && !empty($allCartItems)) {
             error_log('No matching cart items found for the selected IDs, using all items');
             $selectedCartItems = $allCartItems;
             $cartTotal = $this->cartModel->getCartTotal($cartId);
         }
-        
+
+        // If still no items, redirect back
+        if (empty($selectedCartItems)) {
+            error_log('No cart items found');
+            flash('payment_error', 'No items found in cart.');
+            redirect('Cart');
+            return;
+        }
+
         $orderData = [
             'userId' => $userId,
             'total_amount' => $cartTotal,
             'status' => 'processing'
         ];
-        
-        error_log('Attempting to create order with data: ' . print_r($orderData, true));
-        
-        $orderCreated = $this->cartModel->createOrder($orderData);
-        error_log('Order creation result: ' . ($orderCreated ? 'Success' : 'Failed'));
-        
-        if ($orderCreated) {
+
+        if ($this->cartModel->createOrder($orderData)) {
             $orderId = $this->cartModel->getLastInsertedOrderId();
-            error_log('New order ID: ' . $orderId);
-            
+
+            // In the Cart.php controller's paymentSuccess method:
             foreach ($selectedCartItems as $item) {
                 $orderItemData = [
                     'orderId' => $orderId,
@@ -138,27 +126,24 @@ class Cart extends Controller
                     'quantity' => $item->quantity,
                     'price' => $item->price
                 ];
-                
-                error_log('Creating order item: ' . print_r($orderItemData, true));
-                $itemCreated = $this->cartModel->createOrderItem($orderItemData);
-                error_log('Order item creation result: ' . ($itemCreated ? 'Success' : 'Failed'));
-                
-                if ($itemCreated) {
-                    $itemDeleted = $this->cartModel->deleteCartItem($item->cartItemId);
-                    error_log('Cart item deletion result: ' . ($itemDeleted ? 'Success' : 'Failed'));
+
+                $this->cartModel->createOrderItem($orderItemData);
+
+                // Only remove items from cart if it's not a quick order
+                if (!$isQuickOrder) {
+                    $this->cartModel->deleteCartItem($item->cartItemId);
                 }
             }
-            
-            // Clear the session variable after processing
+
+            // Clear the session variables
             unset($_SESSION['selected_cart_items']);
-            
+            unset($_SESSION['quick_order']);
+
             flash('payment_success', 'Order placed successfully!');
             redirect('orderhistory');
         } else {
-            error_log('Failed to create order');
             flash('payment_error', 'Failed to create your order. Please try again.');
             redirect('Cart');
         }
     }
-    
 }

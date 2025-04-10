@@ -214,37 +214,37 @@ document.addEventListener("DOMContentLoaded", () => {
         updateModalContent();
     });
     
-    // Confirm order button
-    confirmBtn.addEventListener("click", async () => {
-        if (!currentProduct) return;
-        
-        const quantity = parseInt(quantityInput.value);
-        
-        try {
-            // First add to cart
-            const response = await fetch("/GPA-FrontEnd/AcademyStore/quickCheckout", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-                body: `productId=${currentProduct.id}&quantity=${quantity}`,
-            });
-            
-            const result = await response.json();
-            
-            if (result.success) {
-                // Redirect to payment page with the total amount
-                const total = currentProduct.price * quantity;
-                window.location.href = `/GPA-FrontEnd/Pages/paymentCheckOut?total=${total}`;
-            } else {
-                alert("Error: " + (result.message || "Failed to process order"));
-            }
-        } catch (error) {
-            console.error("Error processing order:", error);
-            alert("An error occurred while processing your order.");
+  // Confirm order button
+confirmBtn.addEventListener("click", async () => {
+    if (!currentProduct) return;
+
+    const quantity = parseInt(quantityInput.value);
+
+    try {
+        // Create a special quick order cart that's separate from the main cart
+        const response = await fetch("/GPA-FrontEnd/AcademyStore/quickCheckout", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: `productId=${currentProduct.id}&quantity=${quantity}&quickOrder=true`,
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // Redirect to payment page with the total amount and a flag for quick order
+            const total = currentProduct.price * quantity;
+            window.location.href = `/GPA-FrontEnd/Pages/paymentCheckOut?total=${total}&quickOrder=true&items=${result.cartItemId}`;
+        } else {
+            alert("Error: " + (result.message || "Failed to process order"));
         }
-    });
-    
+    } catch (error) {
+        console.error("Error processing order:", error);
+        alert("An error occurred while processing your order.");
+    }
+});
+
     // Cancel button
     cancelBtn.addEventListener("click", () => {
         modal.style.display = "none";

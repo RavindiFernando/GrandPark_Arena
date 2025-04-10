@@ -9,6 +9,12 @@ if (isset($_GET['items'])) {
     error_log('Selected items stored in session: ' . print_r($_SESSION['selected_cart_items'], true));
 }
 
+// Check if this is a quick order
+if (isset($_GET['quickOrder']) && $_GET['quickOrder'] === 'true') {
+    $_SESSION['quick_order'] = true;
+    error_log('Quick order flag set');
+}
+
 // Your existing code starts here
 require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
 
