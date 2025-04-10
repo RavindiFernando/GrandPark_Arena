@@ -151,7 +151,7 @@
                     <span class="full-text" style="display: none;"><?php echo htmlspecialchars($notification->description); ?></span>
                 </p>
             </div>
-            <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
+            <!--<button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>-->
         </div>
     <?php endforeach; ?>
 <?php else: ?>

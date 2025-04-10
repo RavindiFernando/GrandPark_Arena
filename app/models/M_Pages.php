@@ -42,12 +42,33 @@ public function getAllNotifications() {
   }
   return [];
 }
-  
+ /* 
 public function getUserNotifications($userRole) {
   $this->db->query('SELECT * FROM manage_Notification WHERE role = :role OR role = "all" ORDER BY id DESC');
   $this->db->bind(':role', $userRole);
   return $this->db->resultSet();
+}*/
+
+public function getUserNotifications($userRole) {
+  // For academy-player and general-player, also check if role is "general-academy"
+  if ($userRole == 'General-Player' || $userRole == 'Academy-Player' ) {
+      $this->db->query('SELECT * FROM manage_Notification 
+                       WHERE role = :role 
+                       OR role = "all" 
+                       OR role = "general-academy" 
+                       ORDER BY id DESC');
+  } else {
+      // For other roles, keep the original query
+      $this->db->query('SELECT * FROM manage_Notification 
+                       WHERE role = :role 
+                       OR role = "all" 
+                       ORDER BY id DESC');
+  }
+  
+  $this->db->bind(':role', $userRole);
+  return $this->db->resultSet();
 }
+
 
 public function getPlayerCounts() {
   $this->db->query('SELECT COUNT(*) as total FROM player');

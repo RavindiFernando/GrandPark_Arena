@@ -18,11 +18,10 @@ body {
 
 .notification-container h2 {
     font-size: 36px;
-    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+
     text-align: center;
     margin-bottom: 40px;
+    color: white
 }
 
 .notification-form {
@@ -68,7 +67,7 @@ input[type="file"] {
 }
 
 button {
-    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+    background: #1d1d1d;
     color: white;
     border: none;
     padding: 15px 30px;
@@ -126,7 +125,7 @@ button:hover {
 }
 
 .edit-btn {
-    background: linear-gradient(45deg, #4ECDC4, #2ECC71);
+    background: #1d1d1d;
 }
 
 .delete-btn {
@@ -278,6 +277,7 @@ button:hover {
         <option value="all" name="target" >All</option>
         <option value="general-player">General Player</option>
         <option value="academy-player">Academy Player</option>
+        <option value="general-academy">General Player & Academy Player</option>
         <option value="coach">Coach</option>
         <option value="guest">Guest</option>
     </select>
@@ -332,7 +332,13 @@ if (isset($data['notifications']) && !empty($data['notifications'])): ?>
         function editNotification(id) {
     const notificationDiv = document.querySelector(`[data-notification-id="${id}"]`);
     const description = notificationDiv.querySelector('.notification-text .full-text').textContent;
-    const role = notificationDiv.querySelector('.target-info').textContent.split(': ')[1];
+    const roleText = notificationDiv.querySelector('.target-info').textContent.split(': ')[1];
+    
+    // Convert displayed role text back to the value format used in the database
+    let role = roleText.toLowerCase();
+    if (role === "general player") role = "general-player";
+    if (role === "academy player") role = "academy-player";
+    if (role === "general player & academy player") role = "general-academy";
     
     notificationDiv.innerHTML = `
         <form class="edit-form" onsubmit="saveNotification(event, ${id})">
@@ -341,6 +347,7 @@ if (isset($data['notifications']) && !empty($data['notifications'])): ?>
                 <option value="all" ${role === 'all' ? 'selected' : ''}>All</option>
                 <option value="general-player" ${role === 'general-player' ? 'selected' : ''}>General Player</option>
                 <option value="academy-player" ${role === 'academy-player' ? 'selected' : ''}>Academy Player</option>
+                <option value="general-academy" ${role === 'general-academy' ? 'selected' : ''}>General Player & Academy Player</option>
                 <option value="coach" ${role === 'coach' ? 'selected' : ''}>Coach</option>
                 <option value="guest" ${role === 'guest' ? 'selected' : ''}>Guest</option>
             </select>
@@ -350,6 +357,7 @@ if (isset($data['notifications']) && !empty($data['notifications'])): ?>
         </form>
     `;
 }
+
 
 function saveNotification(event, id) {
     event.preventDefault();

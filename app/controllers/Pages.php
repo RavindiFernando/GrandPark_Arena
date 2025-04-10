@@ -361,6 +361,7 @@
         // Load the academystore.php file as a view
         //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/common/notify.php';
         $userRole = $_SESSION['user_role'] ?? '';
+        error_log("Current user role: " . $userRole);
     
         if ($userRole === 'Manager') {
             // Manager sees all notifications
