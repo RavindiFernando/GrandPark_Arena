@@ -19,9 +19,6 @@ class AcademyStore extends Controller {
     }
 
     public function addToCart() {
-        // Set the content type header first
-        header('Content-Type: application/json');
-        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $userId = $_SESSION['user_id'];
             $productId = $_POST['productId'];
@@ -36,35 +33,18 @@ class AcademyStore extends Controller {
                 $cartId = $this->cartModel->getActiveCart($userId);
             }
             
-            // Check if this product is already in the cart
-            $existingItem = $this->cartModel->getCartItemByProductId($cartId, $productId);
+            // Let the trigger handle cartItemId generation
+            $product = $this->inventoryModel->getItemById($productId);
             
-            if ($existingItem) {
-                // Update quantity instead of adding a new item
-                $newQuantity = $existingItem->quantity + $quantity;
-                if ($this->cartModel->updateCartItemQuantity($existingItem->cartItemId, $newQuantity)) {
-                    echo json_encode(['success' => true]);
-                } else {
-                    echo json_encode(['success' => false, 'message' => 'Failed to update item quantity']);
-                }
+            if ($this->cartModel->addCartItem(null, $cartId, $productId, $quantity, $product->price)) {
+                echo json_encode(['success' => true]);
             } else {
-                // Add new item to cart
-                $product = $this->inventoryModel->getItemById($productId);
-                
-                if ($this->cartModel->addCartItem(null, $cartId, $productId, $quantity, $product->price)) {
-                    echo json_encode(['success' => true]);
-                } else {
-                    echo json_encode(['success' => false, 'message' => 'Failed to add item to cart']);
-                }
+                echo json_encode(['success' => false, 'message' => 'Failed to add item to cart']);
             }
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Invalid request method']);
         }
-        exit;
     }
-    
-    
-        public function quickCheckout() {
+
+    public function quickCheckout() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $userId = $_SESSION['user_id'];
             $productId = $_POST['productId'];
@@ -88,7 +68,6 @@ class AcademyStore extends Controller {
                 echo json_encode(['success' => false, 'message' => 'Failed to add item to cart']);
             }
         }
-        exit;
     }
     
     public function getProductDetails() {
@@ -121,4 +100,3 @@ class AcademyStore extends Controller {
     
 }
     
-
