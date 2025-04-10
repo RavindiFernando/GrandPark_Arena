@@ -1,17 +1,20 @@
 <?php
 require_once APPROOT . '/helpers/flash_helper.php';
 
-class Cart extends Controller {
+class Cart extends Controller
+{
     private $cartModel;
-    
-    public function __construct() {
+
+    public function __construct()
+    {
         $this->cartModel = $this->model('M_Cart');
     }
 
-    public function index() {
+    public function index()
+    {
         $userId = $_SESSION['user_id'];
         $cartId = $this->cartModel->getActiveCart($userId);
-        
+
         if ($cartId) {
             $cartItems = $this->cartModel->getCartItems($cartId);
             $cartTotal = $this->cartModel->getCartTotal($cartId);
@@ -19,54 +22,78 @@ class Cart extends Controller {
                 'cartItems' => $cartItems,
                 'cartTotal' => $cartTotal
             ];
-            
+
             $this->view('academy-player/academy/cart', $data);
         } else {
             $this->view('academy-player/academy/cart', ['cartItems' => [], 'cartTotal' => 0]);
         }
     }
 
-    public function deleteItem() {
+    public function deleteItem()
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cartItemId'])) {
             $cartItemId = $_POST['cartItemId'];
             $result = $this->cartModel->deleteCartItem($cartItemId);
-            
-            header('Content-Type: application/json');
-            echo json_encode(['success' => $result]);
-        }
-    }
-    
-    public function updateQuantity() {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $cartItemId = $_POST['cartItemId'];
-            $quantity = $_POST['quantity'];
-            $result = $this->cartModel->updateCartItemQuantity($cartItemId, $quantity);
-            
+
             header('Content-Type: application/json');
             echo json_encode(['success' => $result]);
         }
     }
 
-    
+    public function updateQuantity()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $cartItemId = $_POST['cartItemId'];
+            $quantity = $_POST['quantity'];
+            $result = $this->cartModel->updateCartItemQuantity($cartItemId, $quantity);
+
+            header('Content-Type: application/json');
+            echo json_encode(['success' => $result]);
+        }
+    }
+
+
     public function paymentSuccess() {
-        $userId = $_SESSION['user_id'];
-        $cartId = $this->cartModel->getActiveCart($userId);
+        error_log('Payment success method started');
         
-        // Get selected items from the session
-        $selectedItems = [];
-        if (isset($_SESSION['selected_cart_items'])) {
-            $selectedItems = $_SESSION['selected_cart_items'];
-            error_log('Selected items from session: ' . print_r($selectedItems, true));
-        } else {
-            // If no items were selected, redirect back to cart
-            error_log('No selected items found in session');
-            flash('payment_error', 'No items were selected for checkout.');
+        $userId = $_SESSION['user_id'];
+        error_log('User ID: ' . $userId);
+        
+        $cartId = $this->cartModel->getActiveCart($userId);
+        error_log('Cart ID: ' . ($cartId ? $cartId : 'Not found'));
+        
+        if (!$cartId) {
+            error_log('No active cart found for user');
+            flash('payment_error', 'No active cart found.');
             redirect('Cart');
             return;
         }
         
+        // Check if we have the session ID from Stripe
+        if (isset($_GET['session_id'])) {
+            error_log('Stripe session ID: ' . $_GET['session_id']);
+        } else {
+            error_log('No Stripe session ID found in request');
+        }
+        
+        // Get selected items from the session
+        if (isset($_SESSION['selected_cart_items'])) {
+            $selectedItems = $_SESSION['selected_cart_items'];
+            error_log('Selected items from session: ' . print_r($selectedItems, true));
+        } else {
+            error_log('No selected items found in session');
+            // Process all items as fallback
+            $selectedItems = [];
+            $allCartItems = $this->cartModel->getCartItems($cartId);
+            foreach ($allCartItems as $item) {
+                $selectedItems[] = $item->cartItemId;
+            }
+            error_log('Using all cart items as fallback: ' . print_r($selectedItems, true));
+        }
+        
         // Get all cart items
         $allCartItems = $this->cartModel->getCartItems($cartId);
+        error_log('All cart items: ' . print_r($allCartItems, true));
         
         // Filter to only include selected items
         $selectedCartItems = [];
@@ -79,12 +106,14 @@ class Cart extends Controller {
             }
         }
         
-        // If no items were found after filtering, redirect back
+        error_log('Selected cart items after filtering: ' . print_r($selectedCartItems, true));
+        error_log('Cart total: ' . $cartTotal);
+        
+        // If no items were found after filtering, use all items
         if (empty($selectedCartItems)) {
-            error_log('No matching cart items found for the selected IDs');
-            flash('payment_error', 'Selected items not found in cart.');
-            redirect('Cart');
-            return;
+            error_log('No matching cart items found for the selected IDs, using all items');
+            $selectedCartItems = $allCartItems;
+            $cartTotal = $this->cartModel->getCartTotal($cartId);
         }
         
         $orderData = [
@@ -93,8 +122,14 @@ class Cart extends Controller {
             'status' => 'processing'
         ];
         
-        if ($this->cartModel->createOrder($orderData)) {
+        error_log('Attempting to create order with data: ' . print_r($orderData, true));
+        
+        $orderCreated = $this->cartModel->createOrder($orderData);
+        error_log('Order creation result: ' . ($orderCreated ? 'Success' : 'Failed'));
+        
+        if ($orderCreated) {
             $orderId = $this->cartModel->getLastInsertedOrderId();
+            error_log('New order ID: ' . $orderId);
             
             foreach ($selectedCartItems as $item) {
                 $orderItemData = [
@@ -104,10 +139,14 @@ class Cart extends Controller {
                     'price' => $item->price
                 ];
                 
-                $this->cartModel->createOrderItem($orderItemData);
+                error_log('Creating order item: ' . print_r($orderItemData, true));
+                $itemCreated = $this->cartModel->createOrderItem($orderItemData);
+                error_log('Order item creation result: ' . ($itemCreated ? 'Success' : 'Failed'));
                 
-                // Remove only the selected items from the cart
-                $this->cartModel->deleteCartItem($item->cartItemId);
+                if ($itemCreated) {
+                    $itemDeleted = $this->cartModel->deleteCartItem($item->cartItemId);
+                    error_log('Cart item deletion result: ' . ($itemDeleted ? 'Success' : 'Failed'));
+                }
             }
             
             // Clear the session variable after processing
@@ -116,10 +155,10 @@ class Cart extends Controller {
             flash('payment_success', 'Order placed successfully!');
             redirect('orderhistory');
         } else {
+            error_log('Failed to create order');
             flash('payment_error', 'Failed to create your order. Please try again.');
             redirect('Cart');
         }
     }
-    
     
 }
