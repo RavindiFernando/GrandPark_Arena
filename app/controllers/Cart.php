@@ -51,8 +51,41 @@ class Cart extends Controller {
     public function paymentSuccess() {
         $userId = $_SESSION['user_id'];
         $cartId = $this->cartModel->getActiveCart($userId);
-        $cartItems = $this->cartModel->getCartItems($cartId);
-        $cartTotal = $this->cartModel->getCartTotal($cartId);
+        
+        // Get selected items from the session
+        $selectedItems = [];
+        if (isset($_SESSION['selected_cart_items'])) {
+            $selectedItems = $_SESSION['selected_cart_items'];
+            error_log('Selected items from session: ' . print_r($selectedItems, true));
+        } else {
+            // If no items were selected, redirect back to cart
+            error_log('No selected items found in session');
+            flash('payment_error', 'No items were selected for checkout.');
+            redirect('Cart');
+            return;
+        }
+        
+        // Get all cart items
+        $allCartItems = $this->cartModel->getCartItems($cartId);
+        
+        // Filter to only include selected items
+        $selectedCartItems = [];
+        $cartTotal = 0;
+        
+        foreach ($allCartItems as $item) {
+            if (in_array($item->cartItemId, $selectedItems)) {
+                $selectedCartItems[] = $item;
+                $cartTotal += $item->quantity * $item->price;
+            }
+        }
+        
+        // If no items were found after filtering, redirect back
+        if (empty($selectedCartItems)) {
+            error_log('No matching cart items found for the selected IDs');
+            flash('payment_error', 'Selected items not found in cart.');
+            redirect('Cart');
+            return;
+        }
         
         $orderData = [
             'userId' => $userId,
@@ -63,7 +96,7 @@ class Cart extends Controller {
         if ($this->cartModel->createOrder($orderData)) {
             $orderId = $this->cartModel->getLastInsertedOrderId();
             
-            foreach ($cartItems as $item) {
+            foreach ($selectedCartItems as $item) {
                 $orderItemData = [
                     'orderId' => $orderId,
                     'id' => $item->productId,
@@ -72,11 +105,19 @@ class Cart extends Controller {
                 ];
                 
                 $this->cartModel->createOrderItem($orderItemData);
+                
+                // Remove only the selected items from the cart
+                $this->cartModel->deleteCartItem($item->cartItemId);
             }
             
-            $this->cartModel->clearCart($userId);
+            // Clear the session variable after processing
+            unset($_SESSION['selected_cart_items']);
+            
             flash('payment_success', 'Order placed successfully!');
             redirect('orderhistory');
+        } else {
+            flash('payment_error', 'Failed to create your order. Please try again.');
+            redirect('Cart');
         }
     }
     

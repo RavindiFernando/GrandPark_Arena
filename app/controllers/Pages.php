@@ -104,6 +104,10 @@
     
 
     public function paymentCheckOut() {
+        if (isset($_GET['items'])) {
+            $_SESSION['selected_cart_items'] = explode(',', $_GET['items']);
+        }
+        
         $total = isset($_GET['total']) ? $_GET['total'] : null;
         $_SESSION['cart_total'] = $total;
         

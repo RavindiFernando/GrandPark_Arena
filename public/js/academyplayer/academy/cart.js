@@ -115,23 +115,36 @@ if (checkoutBtn) {
 }
 
 
-  // Confirm checkout button handler
-// Confirm checkout button handler
-// Confirm checkout button handler
+// Add this debugging code to the confirmCheckout button handler
 const confirmCheckoutBtn = document.getElementById("confirmCheckout");
 if (confirmCheckoutBtn) {
     confirmCheckoutBtn.addEventListener("click", () => {
         const totalElement = document.querySelector('#modalTotal');
+        // Get all selected item IDs
+        const selectedItems = [];
+        document.querySelectorAll('.cart-item').forEach(item => {
+            const checkbox = item.querySelector('.check_box');
+            if (checkbox && checkbox.checked) {
+                const itemId = item.querySelector('.fa-trash-alt').dataset.itemId;
+                selectedItems.push(itemId);
+            }
+        });
+        
+        console.log("Selected items:", selectedItems); // Debug log
+        
         if (totalElement) {
             const total = totalElement.innerText
                 .replace('Total: Rs.', '')
                 .replace(/,/g, '');
-            window.location.href = `/GPA-FrontEnd/Pages/paymentCheckOut?total=${total}`;
+            console.log("Total amount:", total); // Debug log
+            
+            // Store the selected items in localStorage as a backup
+            localStorage.setItem('selectedCartItems', JSON.stringify(selectedItems));
+            
+            window.location.href = `/GPA-FrontEnd/Pages/paymentCheckOut?total=${total}&items=${selectedItems.join(',')}`;
         }
     });
 }
-
-
 
 
   // Cancel checkout button handler
