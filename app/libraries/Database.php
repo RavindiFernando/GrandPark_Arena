@@ -89,13 +89,5 @@ class Database
       return $this->dbh->rollBack();
    }
 
-   // Get error info
-   public function errorInfo()
-   {
-      return $this->stmt->errorInfo();
-   }
-
-
 
 }
-?>

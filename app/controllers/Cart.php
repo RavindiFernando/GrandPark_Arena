@@ -1,5 +1,5 @@
 <?php
-require_once APPROOT . '/helpers/flash_helper.php';
+require_once APPROOT . '/helpers/Session_Helper.php';
 
 class Cart extends Controller {
     private $cartModel;

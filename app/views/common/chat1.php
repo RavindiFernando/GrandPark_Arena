@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Player-Coach Chat</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -37,7 +35,6 @@
             overflow: hidden;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             margin-left: 50px;
-
         }
 
         .chat-container::before {
@@ -114,7 +111,6 @@
             border-bottom: 1px solid #fff;
             width: 1800px;
             margin-left: 10px;
-
         }
 
         .chat-box {
@@ -125,8 +121,9 @@
         }
 
         .chat-box > * {
-        direction: ltr; /* This keeps the content left-to-right */
-    }
+            direction: ltr; /* This keeps the content left-to-right */
+        }
+
         .message {
             max-width: 50%;
             margin: 15px 0;
@@ -139,8 +136,7 @@
             backdrop-filter: blur(8px);
             margin-left: auto;
             border: 1px solid rgba(76, 175, 80, 0.2);
-    }
-        
+        }
 
         .received-message {
             background: linear-gradient(135deg, rgba(106, 117, 110, 0.15), rgba(76, 175, 80, 0.05));
@@ -148,7 +144,6 @@
             margin-right: auto;
             border: 1px solid hsla(210, 2.00%, 39.20%, 0.20);
         }
-
 
         .chat-form {
             padding: 20px;
@@ -194,7 +189,6 @@
         .search-container {
             padding: 15px;
             background: rgba(255, 255, 255, 0.03);
-            
         }
 
         .search-input {
@@ -262,8 +256,6 @@
             color: rgba(255, 255, 255, 0.5);
             font-size: 17px;
         }
-
-        
     </style>
 </head>
 
@@ -370,8 +362,8 @@
             }
 
             messageForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                if (!currentReceiverId) return;
+                e.preventDefault(); // Prevent default form submission
+                if (!currentReceiverId) return; // Ensure a receiver is selected
 
                 const formData = new FormData();
                 formData.append('receiver_id', currentReceiverId);
@@ -384,9 +376,12 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.status === 'success') {
-                            messageInput.value = '';
-                            loadMessages();
+                            messageInput.value = ''; // Clear input after sending
+                            loadMessages(); // Load messages to update chat
                         }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
                     });
             });
 
@@ -417,5 +412,4 @@
 
     </script>
 </body>
-
 </html>

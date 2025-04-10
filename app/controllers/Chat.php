@@ -20,10 +20,7 @@ class Chat extends Controller {
         
         $this->view('common/chat1', $data);
     }
-    
 
-
-    
     public function sendMessage() {
         header('Content-Type: application/json');
         
@@ -34,20 +31,19 @@ class Chat extends Controller {
                 'message' => trim($_POST['message']),
                 'sender_type' => $_SESSION['user_role']
             ];
-    
+
             $result = $this->chatModel->saveMessage($data);
             echo json_encode(['status' => $result ? 'success' : 'error']);
-            return;
+            exit; // Prevent any further output
         }
         echo json_encode(['status' => 'error']);
+        exit; // Prevent any further output
     }
+
     public function getChattedUsers() {
         $users = $this->chatModel->getChattedUsers($_SESSION['user_id']);
         echo json_encode($users);
     }
-    
-
-    
 
     public function getMessages($sender_id = null, $receiver_id = null) {
         header('Content-Type: application/json');
@@ -58,13 +54,13 @@ class Chat extends Controller {
         
         if ($sender_id && $receiver_id) {
             $messages = $this->chatModel->getMessages($sender_id, $receiver_id);
-            echo json_encode($messages);
+            echo json_encode($messages); // Ensure this is the only output
+            exit; // Prevent any further output
         } else {
-            echo json_encode([]);
+            echo json_encode([]); // Ensure this is also the only output
+            exit; // Prevent any further output
         }
     }
-    
-    
 
     public function markAsRead() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -75,37 +71,37 @@ class Chat extends Controller {
             echo json_encode(['success' => $result]);
         }
     }
+
     public function searchCoaches() {
         if (isset($_GET['term'])) {
             $coaches = $this->chatModel->searchAllCoaches($_GET['term']);
             echo json_encode($coaches);
         }
     }
+
     public function searchPlayers() {
         if (isset($_GET['term'])) {
             $players = $this->chatModel->searchAllPlayers($_GET['term']);
             echo json_encode($players);
         }
     }
-    public function messages() {
-    // Ensure only JSON is returned
-    header('Content-Type: application/json');
-    
-    if (!isset($_SESSION['user_id'])) {
-        echo json_encode(['error' => 'Not authenticated']);
-        exit();
-    }
-    
-    if (isset($_GET['receiver_id'])) {
-        $messages = $this->chatModel->getMessages($_SESSION['user_id'], $_GET['receiver_id']);
-        echo json_encode($messages);
-        exit();
-    }
-    
-    echo json_encode([]);
-    exit();
-}
 
-    
-    
+    public function messages() {
+        // Ensure only JSON is returned
+        header('Content-Type: application/json');
+        
+        if (!isset($_SESSION['user_id'])) {
+            echo json_encode(['error' => 'Not authenticated']);
+            exit();
+        }
+        
+        if (isset($_GET['receiver_id'])) {
+            $messages = $this->chatModel->getMessages($_SESSION['user_id'], $_GET['receiver_id']);
+            echo json_encode($messages);
+            exit();
+        }
+        
+        echo json_encode([]);
+        exit();
+    }
 }
