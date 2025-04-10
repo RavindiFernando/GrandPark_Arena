@@ -245,27 +245,49 @@ document.addEventListener("DOMContentLoaded", function() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ eventId: eventId })
             })
-            .then(response => response.json())
+            .then(response => {
+                return response.text().then(text => {
+                    try {
+                        // If we have multiple JSON objects, just take the first one
+                        if (text.includes('}{')) {
+                            text = text.substring(0, text.indexOf('}')+1);
+                        }
+                        return JSON.parse(text);
+                    } catch (e) {
+                        // If we can't parse the JSON, but we know it contains "success":true
+                        if (text.includes('"success":true')) {
+                            return { success: true };
+                        }
+                        throw e;
+                    }
+                });
+            })
             .then(data => {
                 if (data.success) {
-                    
-                    const alert = document.createElement('div');
-                    alert.className = 'alert-success';
-                    alert.textContent = 'Successfully cancelled the event!';
-                    document.body.appendChild(alert);
-                    
-                    // Click the completed button (upcoming section) immediately
-                    document.getElementById('completed-button').click();
-                    
-                    setTimeout(() => {
+                    // Set success message in session and reload
+                    fetch('http://localhost/GPA-FrontEnd/EventController/setDeleteMessage', {
+                        method: 'POST'
+                    })
+                    .then(() => {
+                        // Just reload the page - no immediate alert
                         window.location.reload();
-                        // Store the target section
                         localStorage.setItem('activeTab', 'upcoming');
-                    }, 3000);
+                    })
+                    .catch(error => {
+                        console.error("Error setting delete message:", error);
+                        window.location.reload();
+                    });
                 }
+            })
+            .catch(error => {
+                console.error("Error:", error);
             });
         }
         
+        
+        
+        
+        //localStorage.setItem('activeTab', 'upcoming');
 
         
         

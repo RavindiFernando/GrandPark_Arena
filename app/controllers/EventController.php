@@ -326,6 +326,7 @@ public function bookEvent()
     public function setDeleteMessage() {
         $_SESSION['success_message'] = "Event cancelled successfully!";
         echo json_encode(['success' => true]);
+        exit;
     }
     
     public function updateToRefunded() {
@@ -366,5 +367,6 @@ public function bookEvent()
     }
     
 
+    
     
 }
