@@ -301,115 +301,128 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const chatBox = document.getElementById('chatBox');
-            const messageForm = document.getElementById('messageForm');
-            const messageInput = messageForm.querySelector('.chat-input');
-            const selectedUserName = document.getElementById('selected-user-name');
-            let currentReceiverId = null;
+    document.addEventListener('DOMContentLoaded', function () {
+        const chatBox = document.getElementById('chatBox');
+        const messageForm = document.getElementById('messageForm');
+        const messageInput = messageForm.querySelector('.chat-input');
+        const selectedUserName = document.getElementById('selected-user-name');
+        let currentReceiverId = null;
+        let lastMessageTimestamp = null; // Track the last message timestamp
 
-            document.querySelectorAll('.chat-list-item').forEach(item => {
-                item.addEventListener('click', function () {
-                    document.querySelectorAll('.chat-list-item').forEach(i => {
-                        i.classList.remove('active');
-                    });
-                    this.classList.add('active');
-                    currentReceiverId = this.getAttribute('data-id');
-                    selectedUserName.textContent = this.querySelector('.user-name').textContent;
-                    messageInput.disabled = false;
-                    loadMessages();
+        document.querySelectorAll('.chat-list-item').forEach(item => {
+            item.addEventListener('click', function () {
+                document.querySelectorAll('.chat-list-item').forEach(i => {
+                    i.classList.remove('active');
                 });
+                this.classList.add('active');
+                currentReceiverId = this.getAttribute('data-id');
+                selectedUserName.textContent = this.querySelector('.user-name').textContent;
+                messageInput.disabled = false;
+                loadMessages();
             });
+        });
 
-            function createMessageElement(message, isOwnMessage) {
-                const messageDiv = document.createElement('div');
-                messageDiv.className = `message ${isOwnMessage ? 'sent-message' : 'received-message'}`;
+        function createMessageElement(message, isOwnMessage) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isOwnMessage ? 'sent-message' : 'received-message'}`;
 
-                const contentDiv = document.createElement('div');
-                contentDiv.className = 'message-content';
-                contentDiv.textContent = message.message;
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = message.message;
 
-                const timeDiv = document.createElement('div');
-                timeDiv.className = 'message-time';
-                timeDiv.textContent = new Date(message.timestamp).toLocaleTimeString();
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'message-time';
+            timeDiv.textContent = new Date(message.timestamp).toLocaleTimeString();
 
-                const statusDiv = document.createElement('div');
-                statusDiv.className = `message-status ${message.is_read ? '' : 'unread'}`;
-                statusDiv.textContent = message.is_read ? 'Read' : 'Unread';
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `message-status ${message.is_read ? '' : 'unread'}`;
+            statusDiv.textContent = message.is_read ? 'Read' : 'Unread';
 
-                messageDiv.appendChild(contentDiv);
-                messageDiv.appendChild(timeDiv);
-                if (isOwnMessage) {
-                    messageDiv.appendChild(statusDiv);
-                }
-
-                return messageDiv;
+            messageDiv.appendChild(contentDiv);
+            messageDiv.appendChild(timeDiv);
+            if (isOwnMessage) {
+                messageDiv.appendChild(statusDiv);
             }
 
-            function loadMessages() {
-                if (!currentReceiverId) return;
+            return messageDiv;
+        }
+
+        function loadMessages() {
+            if (!currentReceiverId) return;
+            fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
+                .then(response => response.json())
+                .then(messages => {
+                    chatBox.innerHTML = '';
+                    messages.forEach(message => {
+                        const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
+                        const messageElement = createMessageElement(message, isOwnMessage);
+                        chatBox.appendChild(messageElement);
+                    });
+                    chatBox.scrollTop = chatBox.scrollHeight;
+
+                    // Update last message timestamp
+                    if (messages.length > 0) {
+                        lastMessageTimestamp = messages[messages.length - 1].timestamp;
+                    }
+                });
+        }
+
+        messageForm.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent default form submission
+            if (!currentReceiverId) return; // Ensure a receiver is selected
+
+            const formData = new FormData();
+            formData.append('receiver_id', currentReceiverId);
+            formData.append('message', messageInput.value);
+
+            fetch('<?php echo URLROOT; ?>/chat/sendMessage', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        messageInput.value = ''; // Clear input after sending
+                        loadMessages(); // Load messages to update chat
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        });
+
+        setInterval(() => {
+            if (currentReceiverId) {
                 fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
                     .then(response => response.json())
                     .then(messages => {
-                        chatBox.innerHTML = '';
-                        messages.forEach(message => {
-                            const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
-                            const messageElement = createMessageElement(message, isOwnMessage);
-                            chatBox.appendChild(messageElement);
-                        });
-                        chatBox.scrollTop = chatBox.scrollHeight;
+                        // Check if there are new messages
+                        if (messages.length > 0 && new Date(messages[messages.length - 1].timestamp) > new Date(lastMessageTimestamp)) {
+                            loadMessages(); // Load new messages
+                        }
                     });
             }
+        }, 3000);
+    });
 
-            messageForm.addEventListener('submit', function (e) {
-                e.preventDefault(); // Prevent default form submission
-                if (!currentReceiverId) return; // Ensure a receiver is selected
+    const searchInput = document.getElementById('searchInput');
 
-                const formData = new FormData();
-                formData.append('receiver_id', currentReceiverId);
-                formData.append('message', messageInput.value);
+    searchInput.addEventListener('input', function () {
+        const searchTerm = this.value.toLowerCase();
+        const chatItems = document.querySelectorAll('.chat-list-item');
 
-                fetch('<?php echo URLROOT; ?>/chat/sendMessage', {
-                    method: 'POST',
-                    body: formData
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.status === 'success') {
-                            messageInput.value = ''; // Clear input after sending
-                            loadMessages(); // Load messages to update chat
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                    });
-            });
+        chatItems.forEach(item => {
+            const userName = item.querySelector('.user-name').textContent.toLowerCase();
+            const userType = item.querySelector('.user-type')?.textContent.toLowerCase() || '';
 
-            setInterval(() => {
-                if (currentReceiverId) {
-                    loadMessages();
-                }
-            }, 3000);
+            if (userName.includes(searchTerm) || userType.includes(searchTerm)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
         });
+    });
+</script>
 
-        const searchInput = document.getElementById('searchInput');
-
-        searchInput.addEventListener('input', function () {
-            const searchTerm = this.value.toLowerCase();
-            const chatItems = document.querySelectorAll('.chat-list-item');
-
-            chatItems.forEach(item => {
-                const userName = item.querySelector('.user-name').textContent.toLowerCase();
-                const userType = item.querySelector('.user-type')?.textContent.toLowerCase() || '';
-
-                if (userName.includes(searchTerm) || userType.includes(searchTerm)) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        });
-
-    </script>
 </body>
 </html>

@@ -43,6 +43,16 @@ class M_Cart {
         return $this->db->resultSet();
     }
     
+
+    public function getCartItemByProductId($cartId, $productId) {
+        $this->db->query('
+            SELECT * FROM cart_items 
+            WHERE cartId = :cartId AND id = :productId
+        ');
+        $this->db->bind(':cartId', $cartId);
+        $this->db->bind(':productId', $productId);
+        return $this->db->single();
+    }
     
     
     public function getCartTotal($cartId) {
