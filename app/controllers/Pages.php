@@ -317,12 +317,24 @@
 
     public function generalplayerdashboard()
     {
-        // Load the academystore.php file as a view
-       // require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/general-player/home/home.php';
-       $events = $this->pagesModel-> getEvents();
-       $data = ['events2' => $events];
-       $this->view('general-player/home/home', $data);
+        $events = $this->pagesModel->getEvents();
+        $tournaments = $this->pagesModel->getUpcomingTournaments();
+        $topCoaches = $this->pagesModel->getTopCoaches();
+        
+        // Get player session stats
+        $playerId = $_SESSION['user_id'];
+        $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
+        
+        $data = [
+            'events2' => $events,
+            'tournaments' => $tournaments,
+            'coaches' => $topCoaches,
+            'sessionStats' => $sessionStats
+        ];
+    
+        $this->view('general-player/home/home', $data);
     }
+    
 
     public function academyplayerdashboard()
     {

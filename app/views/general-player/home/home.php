@@ -138,10 +138,10 @@
 
             <!-- Progress Box -->
             <div class="box box-progress">
-                <h4>Session Progress</h4>
-                <p>Total Sessions Completed: 20</p>
-                <canvas id="progressChart"></canvas>
-            </div>
+    <h4>Session Progress</h4>
+    <p>Total Sessions Completed: <?php echo $data['sessionStats']['total_completed']; ?></p>
+    <canvas id="progressChart"></canvas>
+</div>
             <!-- Events Box -->
             <div class="box box-events">
     <h4>Events</h4>
@@ -158,89 +158,146 @@
 
             <!-- Tournaments Box -->
             <div class="box box-tournaments">
-                <h4>Upcoming Tournaments</h4>
-                <p>Winter Splash: 10 Dec 2024</p>
-                <p>King of Thrones: 15 Jan 2025</p>
+    <h4>Upcoming Tournaments</h4>
+    <div class="tournament-list">
+        <?php foreach ($data['tournaments'] as $tournament): ?>
+            <div class="tournament">
+                <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
             </div>
+        <?php endforeach; ?>
+    </div>
+</div>
 
             <!-- Top Coaches Box -->
-            <div class="box box-coaches">
-                <h4>Top Coaches</h4>
-                <br/>
-                <ul>
-                    <li class="coach-info">
-                        <img src="/GPA-FrontEnd/public/images/coach1.jpeg" alt="Coach 1" class="coach-image">
-                        <div class="coach-details">
-                            <span class="coach-name">Vajira Sampath</span>
-                            <span class="sessions-booked">Sessions: 25</span>
-                        </div>
-                    </li>
-                    <br/><br/>
-                    <li class="coach-info">
-                        <img src="/GPA-FrontEnd/public/images/coach3.webp" alt="Coach 2" class="coach-image">
-                        <div class="coach-details">
-                            <span class="coach-name">John Doe</span>
-                            <span class="sessions-booked">Sessions: 18</span>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+<!-- Top Coaches Box -->
+<div class="box box-coaches">
+    <h4>Top Coaches</h4>
+    <br/>
+    <ul>
+        <?php if(isset($data['coaches']) && !empty($data['coaches'])): ?>
+            <?php foreach($data['coaches'] as $coach): ?>
+                <li class="coach-info">
+                    <img src="/GPA-FrontEnd/<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
+                    <div class="coach-details">
+                        <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                        <span class="sessions-booked">Charge per Hour: $<?php echo htmlspecialchars($coach->chargePerHour); ?></span>
+                    </div>
+                </li>
+                <br/><br/>
+            <?php endforeach; ?>
+        <?php else: ?>
+
+        <?php endif; ?>
+    </ul>
+</div>
+
         </div>
     </div>
 
     <script>
-        // Combined Chart for Session Summary and Net Booking Summary
-        var ctxCombined = document.getElementById('combinedChart').getContext('2d');
-        new Chart(ctxCombined, {
-            type: 'bar',
-            data: {
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                datasets: [
-                    {
-                        label: 'Private Coaching Sessions',
-                        data: [3, 5, 4, 6],
-                        backgroundColor: 'rgba(75, 192, 192, 0.7)',
-                        borderColor: 'rgba(75, 192, 192, 1)',
-                        borderWidth: 1
-                    },
-                    {
-                        label: 'Net Bookings',
-                        data: [2, 3, 4, 5],
-                        backgroundColor: 'rgba(255, 159, 64, 0.7)',
-                        borderColor: 'rgba(255, 159, 64, 1)',
-                        borderWidth: 1
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    y: { beginAtZero: true }
+    // Combined Chart for Session Summary and Net Booking Summary
+    var ctxCombined = document.getElementById('combinedChart').getContext('2d');
+    
+    // Process weekly data
+    var weekLabels = [];
+    var coachingData = [];
+    var netBookingData = [];
+    
+    <?php if (!empty($data['sessionStats']['weekly_data'])): ?>
+        <?php foreach($data['sessionStats']['weekly_data'] as $week): ?>
+            weekLabels.push('Week <?php echo $week->week_number; ?>');
+            coachingData.push(<?php echo $week->coaching_sessions; ?>);
+            netBookingData.push(<?php echo $week->net_bookings; ?>);
+        <?php endforeach; ?>
+    <?php else: ?>
+        weekLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+        coachingData = [0, 0, 0, 0];
+        netBookingData = [0, 0, 0, 0];
+    <?php endif; ?>
+    
+    new Chart(ctxCombined, {
+        type: 'bar',
+        data: {
+            labels: weekLabels,
+            datasets: [
+                {
+                    label: 'Private Coaching Sessions',
+                    data: coachingData,
+                    backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Net Bookings',
+                    data: netBookingData,
+                    backgroundColor: 'rgba(255, 159, 64, 0.7)',
+                    borderColor: 'rgba(255, 159, 64, 1)',
+                    borderWidth: 1
                 }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
             }
-        });
+        }
+    });
 
-        // Chart for Progress Overview
-        var ctxProgress = document.getElementById('progressChart').getContext('2d');
-        new Chart(ctxProgress, {
-            type: 'line',
-            data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr'],
-                datasets: [{
-                    label: 'Sessions Progress',
-                    data: [5, 7, 10, 20],
-                    borderColor: '#9B0000',
-                    fill: false
-                }]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    y: { beginAtZero: true }
-                }
+    // Chart for Progress Overview
+    var ctxProgress = document.getElementById('progressChart').getContext('2d');
+    
+    // Process monthly progress data
+    var monthLabels = [];
+    var progressData = [];
+    
+    <?php if (!empty($data['sessionStats']['monthly_progress'])): ?>
+        <?php foreach(array_reverse($data['sessionStats']['monthly_progress']) as $progress): ?>
+            monthLabels.push('<?php echo date("M", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
+            progressData.push(<?php echo $progress->session_count; ?>);
+        <?php endforeach; ?>
+    <?php else: ?>
+        monthLabels = ['Jan', 'Feb', 'Mar', 'Apr'];
+        progressData = [0, 0, 0, 0];
+    <?php endif; ?>
+    
+    new Chart(ctxProgress, {
+        type: 'line',
+        data: {
+            labels: monthLabels,
+            datasets: [{
+                label: 'Sessions Progress',
+                data: progressData,
+                borderColor: '#9B0000',
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
             }
-        });
-    </script>
+        }
+    });
+
+    // Function to calculate days left
+    function calculateDaysLeft(dateString) {
+        const tournamentDate = new Date(dateString);
+        const today = new Date();
+        const timeDifference = tournamentDate - today;
+        const daysLeft = Math.ceil(timeDifference / (1000 * 3600 * 24)); // Convert milliseconds to days
+        return daysLeft;
+    }
+
+    // Update the days left for each tournament
+    document.querySelectorAll('.days-left').forEach(element => {
+        const tournamentDate = element.getAttribute('data-date');
+        const daysLeft = calculateDaysLeft(tournamentDate);
+        element.textContent = daysLeft > 0 ? daysLeft : 'Event Started';
+    });
+</script>
 </body>
 <?php include APPROOT . '/views/components/footer.php'; ?>
 </html>
