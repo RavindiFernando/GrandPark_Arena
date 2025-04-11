@@ -132,13 +132,13 @@
         <div class="dashboard-grid">
             <!-- Combined Chart Box -->
             <div class="box box-sessions-net">
-                <h4>Sessions & Net Bookings Summary</h4>
+                <h4>Sessions & Net Bookings Summary - <?php echo date('F Y'); ?></h4>
                 <canvas id="combinedChart"></canvas>
             </div>
 
             <!-- Progress Box -->
             <div class="box box-progress">
-    <h4>Session Progress</h4>
+    <h4>Session Progress - <?php echo date('F Y'); ?></h4>
     <p>Total Sessions Completed: <?php echo $data['sessionStats']['total_completed']; ?></p>
     <canvas id="progressChart"></canvas>
 </div>

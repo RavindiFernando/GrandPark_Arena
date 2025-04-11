@@ -318,16 +318,17 @@
 
     public function generalplayerdashboard()
     {
-        $events = $this->pagesModel->getEvents();
+       // $events = $this->pagesModel->getEvents();
         $tournaments = $this->pagesModel->getUpcomingTournaments();
         $topCoaches = $this->pagesModel->getTopCoaches();
         
         // Get player session stats
         $playerId = $_SESSION['user_id'];
         $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
+        $playerEvents = $this->pagesModel->getEventsByPlayerId($playerId);
         
         $data = [
-            'events2' => $events,
+            'events2' => $playerEvents,
             'tournaments' => $tournaments,
             'coaches' => $topCoaches,
             'sessionStats' => $sessionStats
@@ -340,7 +341,28 @@
     public function academyplayerdashboard()
     {
         // Load the academystore.php file as a view
-        require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/home.php';
+       //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/home.php';
+       
+       //$events = $this->pagesModel->getEvents();
+       $tournaments = $this->pagesModel->getUpcomingTournaments();
+       $topCoaches = $this->pagesModel->getTopCoaches();
+    
+       
+       // Get player session stats
+       $playerId = $_SESSION['user_id'];
+       $playerEvents = $this->pagesModel->getEventsByPlayerId($playerId);
+       $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
+       $academySessionTypes = $this->pagesModel->getAcademySessionTypes($playerId);
+       
+       $data = [
+           'events2' => $playerEvents,
+           'tournaments' => $tournaments,
+           'coaches' => $topCoaches,
+           'sessionStats' => $sessionStats,
+           'academySessionTypes' => $academySessionTypes
+       ];
+   
+       $this->view('academy-player/home/home', $data);
 
     }
 
