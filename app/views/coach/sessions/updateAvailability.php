@@ -126,7 +126,7 @@
                                 </div>
                                 
                                 <div class="button-container">
-                                    <button type="button" class="clear-all">Clear All</button>
+                                    <button type="button" class="clear-all-day">Clear All</button>
                                     <!-- <button type="button" class="add-slots">Add Selected Slots</button> -->
                                 </div>
                             </div>
@@ -184,7 +184,6 @@
                             </div>
                             
                             <div class="button-container">
-                                <button type="button" class="clear-all">Clear All</button>
                                 <button type="button" class="add-recurring-slots">Add Recurring Slots</button>
                             </div>
                         </div>
@@ -209,16 +208,14 @@
         </div>
     </div>
 
-<!-- Add this before the closing </body> tag in updateAvailability.php -->
-<script>
-    // Convert PHP availability data to JavaScript with consistent property names (point #3)
-    const coachAvailability = <?php echo json_encode(array_map(function($item) {
+    <script>
+    // Convert PHP availability data to JavaScript with consistent property names
+    let coachAvailability = <?php echo json_encode(array_map(function($item) {
         // Ensure consistent property names
         return [
             'coachId' => $item->coachId ?? $item['coachId'] ?? null,
             'date' => $item->date ?? $item['date'] ?? null,
             'startTime' => $item->startTime ?? $item['startTime'] ?? $item->start_time ?? $item['start_time'] ?? null,
-            // Add other fields as needed
         ];
     }, $data['availability'] ?? [])); ?>;
     
@@ -236,7 +233,6 @@
     // Add debugging to check what's coming from the database
     console.log('Coach availability data:', coachAvailability);
     console.log('Booked sessions data:', bookedSessions);
-    
 </script>
 <script src="/GPA-FrontEnd/public/js/coach/sessions/updateAvailability.js?v=<?php echo time(); ?>"></script>
 </body>

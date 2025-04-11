@@ -25,46 +25,86 @@
         }
 
                 
-        public function update() {
+        public function sync() {
             // Get JSON data from request
-            $data = json_decode(file_get_contents('php://input'), true);
+            $rawData = file_get_contents('php://input');
+            $data = json_decode($rawData, true);
             
-            if (!isset($data['availability']) || !isset($data['availability']['add']) || !isset($data['availability']['delete'])) {
-                echo json_encode(['success' => false, 'message' => 'Invalid data format']);
+            if ($data === null) {
+                // Log the raw data for debugging
+                error_log("Invalid JSON received: " . $rawData);
+                echo json_encode(['success' => false, 'message' => 'Invalid JSON data received']);
+                return;
+            }
+            
+            // Validate request structure
+            if (!isset($data['add']) || !isset($data['delete'])) {
+                echo json_encode(['success' => false, 'message' => 'Invalid data format: missing add or delete']);
                 return;
             }
             
             $coachId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
-            
             if (!$coachId) {
                 echo json_encode(['success' => false, 'message' => 'User not logged in']);
                 return;
             }
             
+            // Track success/failure counts
+            $addSuccess = 0;
+            $addFail = 0;
+            $deleteSuccess = 0;
+            $deleteFail = 0;
+            
             // Process slots to add
-            $addSuccess = true;
-            foreach ($data['availability']['add'] as $slot) {
+            foreach ($data['add'] as $slot) {
                 $slot['coachId'] = $coachId; // Ensure coachId is set correctly
                 
-                if (!$this->coachAvailabilityModel->addAvailability($slot)) {
-                    $addSuccess = false;
+                if ($this->coachAvailabilityModel->addAvailability($slot)) {
+                    $addSuccess++;
+                } else {
+                    $addFail++;
                 }
             }
             
             // Process slots to delete
-            $deleteSuccess = true;
-            foreach ($data['availability']['delete'] as $slot) {
+            foreach ($data['delete'] as $slot) {
                 $slot['coachId'] = $coachId; // Ensure coachId is set correctly
                 
-                if (!$this->coachAvailabilityModel->removeAvailability($slot)) {
-                    $deleteSuccess = false;
+                if ($this->coachAvailabilityModel->removeAvailability($slot)) {
+                    $deleteSuccess++;
+                } else {
+                    $deleteFail++;
                 }
             }
             
-            if ($addSuccess && $deleteSuccess) {
-                echo json_encode(['success' => true, 'message' => 'Availability updated successfully']);
+            // Prepare response message
+            $message = "";
+            if ($addSuccess > 0) {
+                $message .= "Added $addSuccess slot(s). ";
+            }
+            if ($deleteSuccess > 0) {
+                $message .= "Removed $deleteSuccess slot(s). ";
+            }
+            if ($addFail > 0 || $deleteFail > 0) {
+                $message .= "Failed: $addFail add(s), $deleteFail delete(s).";
+            }
+            
+            if ($addSuccess > 0 || $deleteSuccess > 0) {
+                echo json_encode([
+                    'success' => true, 
+                    'message' => trim($message),
+                    'stats' => [
+                        'added' => $addSuccess,
+                        'deleted' => $deleteSuccess,
+                        'addFailed' => $addFail,
+                        'deleteFailed' => $deleteFail
+                    ]
+                ]);
             } else {
-                echo json_encode(['success' => false, 'message' => 'Some changes could not be saved']);
+                echo json_encode([
+                    'success' => false, 
+                    'message' => 'No changes were successfully applied.'
+                ]);
             }
         }
         

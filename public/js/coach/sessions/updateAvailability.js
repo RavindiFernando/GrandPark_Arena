@@ -1,17 +1,14 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Toggle between tabs
     const toggleOptions = document.querySelectorAll('.toggle-option');
     const tabContents = document.querySelectorAll('.tab-content');
     
     toggleOptions.forEach(option => {
         option.addEventListener('click', function() {
             const tabId = this.getAttribute('data-tab');
-            
-            // Update active toggle
+
             toggleOptions.forEach(opt => opt.classList.remove('toggle-active'));
             this.classList.add('toggle-active');
-            
-            // Show active tab content
+
             tabContents.forEach(tab => {
                 if (tab.id === tabId) {
                     tab.classList.add('active');
@@ -22,7 +19,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Calendar functionality
     const calendarGrid = document.getElementById('calendar-grid');
     const prevMonthBtn = document.getElementById('prev-month');
     const nextMonthBtn = document.getElementById('next-month');
@@ -31,13 +27,42 @@ document.addEventListener('DOMContentLoaded', function() {
     const currentDateDisplay = document.querySelector('.current-date');
     const currentMonthYearDisplay = document.querySelector('.current-monthyear');
     
-    // Current date for reference
     const today = new Date();
     let currentMonth = today.getMonth();
     let currentYear = today.getFullYear();
     let selectedDate = null;
     
-    // Initialize calendar
+    function showCustomAlert(message, callback) {
+
+        const overlay = document.createElement('div');
+        overlay.className = 'custom-alert-overlay';
+
+        const alertBox = document.createElement('div');
+        alertBox.className = 'custom-alert-box';
+    
+        const messageElement = document.createElement('div');
+        messageElement.className = 'custom-alert-message';
+        messageElement.textContent = message;
+
+        const okButton = document.createElement('button');
+        okButton.className = 'custom-alert-button';
+        okButton.textContent = 'OK';
+        okButton.addEventListener('click', function() {
+            document.body.removeChild(overlay);
+            if (typeof callback === 'function') {
+                callback();
+            }
+        });
+        
+        alertBox.appendChild(messageElement);
+        alertBox.appendChild(okButton);
+        overlay.appendChild(alertBox);
+        
+        document.body.appendChild(overlay);
+
+        okButton.focus();
+    }
+
     function initCalendar() {
         // Update header
         currentMonthDisplay.textContent = `${getMonthName(currentMonth)} ${currentYear}`;
@@ -65,7 +90,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Function to render the entire calendar
     function renderCalendar() {
         // Update header
         currentMonthDisplay.textContent = `${getMonthName(currentMonth)} ${currentYear}`;
@@ -129,186 +153,229 @@ document.addEventListener('DOMContentLoaded', function() {
         return date.toLocaleDateString('en-US', options);
     }
 
+    // Function to sort slots by date and time
+    function sortSlotsByDateTime(slots) {
+        return slots.sort((a, b) => {
+            // First, compare dates
+            const dateA = new Date(a.dataset.date);
+            const dateB = new Date(b.dataset.date);
+            
+            if (dateA.getTime() !== dateB.getTime()) {
+                return dateA - dateB; // Sort by date ascending
+            }
+            
+            // If dates are the same, compare times
+            const timeA = a.dataset.startTime;
+            const timeB = b.dataset.startTime;
+            
+            // Convert time to comparable format (hours * 60 + minutes)
+            const [hoursA, minutesA] = timeA.split(':').map(Number);
+            const [hoursB, minutesB] = timeB.split(':').map(Number);
+            
+            const totalMinutesA = hoursA * 60 + minutesA;
+            const totalMinutesB = hoursB * 60 + minutesB;
+            
+            return totalMinutesA - totalMinutesB; // Sort by time ascending
+        });
+    }
+
+    // Function to reorder the slots in the UI
+    function reorderAllAvailableSlots() {
+        const slotsList = document.querySelector('.slots-list');
+        const allSlots = Array.from(slotsList.querySelectorAll('.slot-item'));
+        
+        if (allSlots.length <= 1) return; // No need to sort if there's only one or no slots
+        
+        // Sort the slots
+        const sortedSlots = sortSlotsByDateTime(allSlots);
+        
+        // Clear the current slots list
+        slotsList.innerHTML = '';
+        
+        // Add the slots back in sorted order
+        sortedSlots.forEach(slot => {
+            slotsList.appendChild(slot);
+        });
+    }
 
     document.querySelectorAll('#time-slots').forEach(container => {
-        container.addEventListener('click', function(e) {
-            if (e.target.classList.contains('time-slot-button')) {
-                const slot = e.target;
-                const timeText = slot.textContent.trim().split(/[<\n]/)[0].trim();
-                
-                if (!selectedDate) {
-                    alert('Please select a date first');
-                    return;
-                }
-                
-                // Format the date for database and display
-                const formattedDateDb = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
-                const formattedDateDisplay = selectedDate.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
-                const startTime = timeText.split(' - ')[0].trim();
-                
-                // Find if this slot already exists in the all available slots list
-                const slotsList = document.querySelector('.slots-list');
-                const existingSlots = Array.from(slotsList.querySelectorAll('.slot-item'));
-                const existingSlot = existingSlots.find(item => {
-                    const existingDate = item.querySelector('.slot-date').textContent;
-                    const existingTime = item.querySelector('.slot-time').textContent;
-                    return existingDate === formattedDateDisplay && existingTime.startsWith(startTime);
-                });
-                
-                if (slot.classList.contains('available')) {
-                    // Changing from available to unavailable
-                    slot.classList.remove('available');
-                    slot.classList.add('unavailable');
-                    slot.innerHTML = `${timeText}<i class="fas fa-times-circle"></i>`;
+            container.addEventListener('click', function(e) {
+                if (e.target.classList.contains('time-slot-button')) {
+                    const slot = e.target;
+                    const timeText = slot.textContent.trim().split(/[<\n]/)[0].trim();
                     
-                    // Remove from all available slots if it exists
-                    if (existingSlot) {
-                        existingSlot.remove();
-                        
-                        // Show empty message if no slots remain
-                        if (document.querySelector('.slots-list').children.length === 0) {
-                            document.querySelector('.slots-empty-message').style.display = 'block';
-                        }
+                    if (!selectedDate) {
+                        showCustomAlert('Please select a date first');
+                        return;
                     }
-                } else {
-                    // Changing from unavailable to available
-                    slot.classList.remove('unavailable');
-                    slot.classList.add('available');
-                    slot.innerHTML = `${timeText}<i class="fas fa-check-circle"></i>`;
                     
-                    // Add to all available slots if it doesn't exist
-                    if (!existingSlot) {
-                        // Hide empty message if visible
-                        const emptyMessage = document.querySelector('.slots-empty-message');
-                        if (emptyMessage) {
-                            emptyMessage.style.display = 'none';
-                        }
+                    // Format the date for database and display
+                    const formattedDateDb = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+                    const formattedDateDisplay = selectedDate.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+                    const startTime = timeText.split(' - ')[0].trim();
+                    
+                    // Find if this slot already exists in the all available slots list
+                    const slotsList = document.querySelector('.slots-list');
+                    const existingSlots = Array.from(slotsList.querySelectorAll('.slot-item'));
+                    const existingSlot = existingSlots.find(item => {
+                        const existingDate = item.querySelector('.slot-date').textContent;
+                        const existingTime = item.querySelector('.slot-time').textContent;
+                        return existingDate === formattedDateDisplay && existingTime.startsWith(startTime);
+                    });
+                    
+                    if (slot.classList.contains('available')) {
+                        // Changing from available to unavailable
+                        slot.classList.remove('available');
+                        slot.classList.add('unavailable');
+                        slot.innerHTML = `${timeText}<i class="fas fa-times-circle"></i>`;
                         
-                        // Create slot item
-                        const slotItem = document.createElement('div');
-                        slotItem.className = 'slot-item';
-                        slotItem.dataset.date = formattedDateDb;
-                        slotItem.dataset.startTime = startTime;
-                        slotItem.innerHTML = `
-                            <span class="slot-date">${formattedDateDisplay}</span>
-                            <span class="slot-time">${timeText}</span>
-                            <i class="fas fa-times remove-slot"></i>
-                        `;
-                        
-                        // Add remove functionality that syncs with time slots
-                        slotItem.querySelector('.remove-slot').addEventListener('click', function() {
-                            // Find and update the corresponding time slot if the current date is selected
-                            if (selectedDate && 
-                                selectedDate.getFullYear() === parseInt(formattedDateDb.split('-')[0]) &&
-                                selectedDate.getMonth() + 1 === parseInt(formattedDateDb.split('-')[1]) &&
-                                selectedDate.getDate() === parseInt(formattedDateDb.split('-')[2])) {
-                                
-                                // Find the matching time slot and update it
-                                const timeSlots = document.querySelectorAll('#time-slots .time-slot-button');
-                                timeSlots.forEach(timeSlot => {
-                                    const slotTimeText = timeSlot.textContent.trim().split(/[<\n]/)[0].trim();
-                                    const slotStartTime = slotTimeText.split(' - ')[0].trim();
-                                    
-                                    if (slotStartTime === startTime) {
-                                        timeSlot.classList.remove('available');
-                                        timeSlot.classList.add('unavailable');
-                                        timeSlot.innerHTML = `${slotTimeText}<i class="fas fa-times-circle"></i>`;
-                                    }
-                                });
-                            }
-                            
-                            // Remove the slot item
-                            slotItem.remove();
+                        // Remove from all available slots if it exists
+                        if (existingSlot) {
+                            existingSlot.remove();
                             
                             // Show empty message if no slots remain
                             if (document.querySelector('.slots-list').children.length === 0) {
                                 document.querySelector('.slots-empty-message').style.display = 'block';
                             }
-                        });
+                        }
+                    } else {
+                        // Changing from unavailable to available
+                        slot.classList.remove('unavailable');
+                        slot.classList.add('available');
+                        slot.innerHTML = `${timeText}<i class="fas fa-check-circle"></i>`;
                         
-                        slotsList.appendChild(slotItem);
+                        // Add to all available slots if it doesn't exist
+                        if (!existingSlot) {
+                            // Hide empty message if visible
+                            const emptyMessage = document.querySelector('.slots-empty-message');
+                            if (emptyMessage) {
+                                emptyMessage.style.display = 'none';
+                            }
+                            
+                            // Create slot item
+                            const slotItem = document.createElement('div');
+                            slotItem.className = 'slot-item';
+                            slotItem.dataset.date = formattedDateDb;
+                            slotItem.dataset.startTime = startTime;
+                            slotItem.innerHTML = `
+                                <span class="slot-date">${formattedDateDisplay}</span>
+                                <span class="slot-time">${timeText}</span>
+                                <i class="fas fa-times remove-slot"></i>
+                            `;
+                            
+                            // Add remove functionality that syncs with time slots
+                            slotItem.querySelector('.remove-slot').addEventListener('click', function() {
+                                // Find and update the corresponding time slot if the current date is selected
+                                if (selectedDate && 
+                                    selectedDate.getFullYear() === parseInt(formattedDateDb.split('-')[0]) &&
+                                    selectedDate.getMonth() + 1 === parseInt(formattedDateDb.split('-')[1]) &&
+                                    selectedDate.getDate() === parseInt(formattedDateDb.split('-')[2])) {
+                                    
+                                    // Find the matching time slot and update it
+                                    const timeSlots = document.querySelectorAll('#time-slots .time-slot-button');
+                                    timeSlots.forEach(timeSlot => {
+                                        const slotTimeText = timeSlot.textContent.trim().split(/[<\n]/)[0].trim();
+                                        const slotStartTime = slotTimeText.split(' - ')[0].trim();
+                                        
+                                        if (slotStartTime === startTime) {
+                                            timeSlot.classList.remove('available');
+                                            timeSlot.classList.add('unavailable');
+                                            timeSlot.innerHTML = `${slotTimeText}<i class="fas fa-times-circle"></i>`;
+                                        }
+                                    });
+                                }
+                                
+                                // Remove the slot item
+                                slotItem.remove();
+                                
+                                // Show empty message if no slots remain
+                                if (document.querySelector('.slots-list').children.length === 0) {
+                                    document.querySelector('.slots-empty-message').style.display = 'block';
+                                }
+                            });
+                            
+                            slotsList.appendChild(slotItem);
+                            reorderAllAvailableSlots();
+                        }
                     }
                 }
-            }
-        });
+            });
     });
     
     // Modify the fetchTimeSlots function to handle booked slots
-function fetchTimeSlots(date) {
-    console.log(`Fetching time slots for ${formatDate(date)}`);
-    
-    // Format the selected date to match database format (YYYY-MM-DD)
-    const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-    const formattedDateDisplay = date.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
-    
-    // Get all currently available slots from the "All Available Slots" section
-    const allAvailableSlots = Array.from(document.querySelectorAll('.slots-list .slot-item'));
-    
-    // Find initial availability slots for this date from the backend data
-    const initialAvailableSlotsForDay = coachAvailability.filter(slot => {
-        return slot.date === formattedDate;
-    });
-    
-    // Find booked slots for this date
-    const bookedSlotsForDay = bookedSessions.filter(slot => {
-        return slot.date === formattedDate;
-    });
-    
-    console.log('Initial available slots for selected day:', initialAvailableSlotsForDay);
-    console.log('Booked slots for selected day:', bookedSlotsForDay);
-    
-    // Reset all slots first
-    const timeSlots = document.querySelectorAll('#time-slots .time-slot-button');
-    timeSlots.forEach(slot => {
-        // Extract time range (e.g., "8:00 - 9:00")
-        const timeRangeText = slot.textContent.trim().split(/[<\n]/)[0].trim();
-        const startTime = timeRangeText.split(' - ')[0].trim();
+    function fetchTimeSlots(date) {
+        console.log(`Fetching time slots for ${formatDate(date)}`);
         
-        // Check if this time slot is booked
-        const isBooked = bookedSlotsForDay.some(bookedSlot => {
-            const bookedStartTime = bookedSlot.startTime.split(':').slice(0, 2).join(':');
-            return bookedStartTime === startTime || bookedStartTime.includes(startTime);
+        // Format the selected date to match database format (YYYY-MM-DD)
+        const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        const formattedDateDisplay = date.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+        
+        // Get all currently available slots from the "All Available Slots" section
+        const allAvailableSlots = Array.from(document.querySelectorAll('.slots-list .slot-item'));
+        
+        // Find initial availability slots for this date from the backend data
+        const initialAvailableSlotsForDay = coachAvailability.filter(slot => {
+            return slot.date === formattedDate;
         });
         
-        // If booked, mark as booked and continue to next slot
-        if (isBooked) {
-            slot.classList.remove('available', 'unavailable');
-            slot.classList.add('booked');
-            slot.innerHTML = `${timeRangeText}<i class="fas fa-calendar-check"></i>`;
-            // Make it non-clickable by removing the click event
-            slot.style.pointerEvents = 'none';
-            return;
-        }
-        
-        // If not booked, check if it's available
-        const isInBackendData = initialAvailableSlotsForDay.some(dbSlot => {
-            const dbStartTime = dbSlot.startTime.split(':').slice(0, 2).join(':');
-            return dbStartTime === startTime || dbStartTime.includes(startTime);
+        // Find booked slots for this date
+        const bookedSlotsForDay = bookedSessions.filter(slot => {
+            return slot.date === formattedDate;
         });
         
-        // Check if this time slot exists in the current "All Available Slots" section
-        const isInAllAvailableSlots = allAvailableSlots.some(availableSlot => {
-            const slotDate = availableSlot.querySelector('.slot-date').textContent;
-            const slotTime = availableSlot.querySelector('.slot-time').textContent;
-            return slotDate === formattedDateDisplay && slotTime.startsWith(startTime);
+        console.log('Initial available slots for selected day:', initialAvailableSlotsForDay);
+        console.log('Booked slots for selected day:', bookedSlotsForDay);
+        
+        // Reset all slots first
+        const timeSlots = document.querySelectorAll('#time-slots .time-slot-button');
+        timeSlots.forEach(slot => {
+            // Extract time range (e.g., "8:00 - 9:00")
+            const timeRangeText = slot.textContent.trim().split(/[<\n]/)[0].trim();
+            const startTime = timeRangeText.split(' - ')[0].trim();
+            
+            // Check if this time slot is booked
+            const isBooked = bookedSlotsForDay.some(bookedSlot => {
+                const bookedStartTime = bookedSlot.startTime.split(':').slice(0, 2).join(':');
+                return bookedStartTime === startTime || bookedStartTime.includes(startTime);
+            });
+            
+            // If booked, mark as booked and continue to next slot
+            if (isBooked) {
+                slot.classList.remove('available', 'unavailable');
+                slot.classList.add('booked');
+                slot.innerHTML = `${timeRangeText}<i class="fas fa-calendar-check"></i>`;
+                // Make it non-clickable by removing the click event
+                slot.style.pointerEvents = 'none';
+                return;
+            }
+            
+            // If not booked, check if it's available
+            const isInBackendData = initialAvailableSlotsForDay.some(dbSlot => {
+                const dbStartTime = dbSlot.startTime.split(':').slice(0, 2).join(':');
+                return dbStartTime === startTime || dbStartTime.includes(startTime);
+            });
+            
+            // Check if this time slot exists in the current "All Available Slots" section
+            const isInAllAvailableSlots = allAvailableSlots.some(availableSlot => {
+                const slotDate = availableSlot.querySelector('.slot-date').textContent;
+                const slotTime = availableSlot.querySelector('.slot-time').textContent;
+                return slotDate === formattedDateDisplay && slotTime.startsWith(startTime);
+            });
+            
+            // Update slot appearance (only if not booked)
+            slot.classList.remove('available', 'unavailable', 'booked');
+            slot.style.pointerEvents = 'auto'; // Re-enable clicks for non-booked slots
+            
+            if (isInBackendData || isInAllAvailableSlots) {
+                slot.classList.add('available');
+                slot.innerHTML = `${timeRangeText}<i class="fas fa-check-circle"></i>`;
+            } else {
+                slot.classList.add('unavailable');
+                slot.innerHTML = `${timeRangeText}<i class="fas fa-times-circle"></i>`;
+            }
         });
-        
-        // Update slot appearance (only if not booked)
-        slot.classList.remove('available', 'unavailable', 'booked');
-        slot.style.pointerEvents = 'auto'; // Re-enable clicks for non-booked slots
-        
-        if (isInBackendData || isInAllAvailableSlots) {
-            slot.classList.add('available');
-            slot.innerHTML = `${timeRangeText}<i class="fas fa-check-circle"></i>`;
-        } else {
-            slot.classList.add('unavailable');
-            slot.innerHTML = `${timeRangeText}<i class="fas fa-times-circle"></i>`;
-        }
-    });
-}
-
-// Add a new function to populate booked sessions
-
+        reorderAllAvailableSlots();
+    }
 
 // Function to populate all available slots from the database
 function populateAllAvailableSlots() {
@@ -392,6 +459,7 @@ function populateAllAvailableSlots() {
         
         slotsList.appendChild(slotItem);
     });
+    reorderAllAvailableSlots();
 }
 
     // Month navigation
@@ -439,7 +507,7 @@ document.querySelector('.add-recurring-slots')?.addEventListener('click', functi
     
     // Validate date range
     if (!startDateInput.value || !endDateInput.value) {
-        alert('Please select both start and end dates for the recurring pattern');
+        showCustomAlert('Please select both start and end dates for the recurring pattern');
         return;
     }
     
@@ -448,7 +516,7 @@ document.querySelector('.add-recurring-slots')?.addEventListener('click', functi
     
     // Validate date order
     if (startDate > endDate) {
-        alert('Start date must be before end date');
+        showCustomAlert('Start date must be before end date');
         return;
     }
     
@@ -458,12 +526,12 @@ document.querySelector('.add-recurring-slots')?.addEventListener('click', functi
     
     // Validate selections
     if (selectedDays.length === 0) {
-        alert('Please select at least one day of the week');
+        showCustomAlert('Please select at least one day of the week');
         return;
     }
     
     if (selectedTimes.length === 0) {
-        alert('Please select at least one time slot');
+        showCustomAlert('Please select at least one time slot');
         return;
     }
     
@@ -563,39 +631,67 @@ document.querySelector('.add-recurring-slots')?.addEventListener('click', functi
     
     if (addedCount <= 0) {
         /* alert(`Added ${addedCount} recurring slots successfully!`); */
-        alert('No new slots were selected. They may already exist in your availability.');
+        showCustomAlert('No new slots were selected. They may already exist in your availability.');
     }
+    reorderAllAvailableSlots();
 });
     
-    // Clear all time slots
-    document.querySelectorAll('.clear-all').forEach(button => {
-        button.addEventListener('click', function() {
-            const container = this.closest('form');
-            const timeSlots = container.querySelectorAll('.time-slot-button');
-            
-            timeSlots.forEach(slot => {
-                slot.classList.remove('available');
-                slot.classList.add('unavailable');
-                
-                // Update icon if present
-                if (slot.querySelector('i')) {
-                    slot.innerHTML = `${slot.textContent.split('<')[0]}<i class="fas fa-times-circle"></i>`;
-                }
-            });
-        });
+    // Clear all time slots for the selected day
+document.querySelector('.clear-all-day').addEventListener('click', function() {
+    if (!selectedDate) {
+        showCustomAlert('Please select a date first');
+        return;
+    }
+    
+    // Format the date for comparison
+    const formattedDateDb = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+    const formattedDateDisplay = selectedDate.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+    
+    // Get all available (green) time slots for the selected day
+    const availableSlots = document.querySelectorAll('#time-slots .time-slot-button.available');
+    
+    // Change all available slots to unavailable (red)
+    availableSlots.forEach(slot => {
+        const timeText = slot.textContent.trim().split(/[<\n]/)[0].trim();
+        slot.classList.remove('available');
+        slot.classList.add('unavailable');
+        slot.innerHTML = `${timeText}<i class="fas fa-times-circle"></i>`;
     });
     
-    // Save availability function
+    // Remove corresponding slots from the "All Available Slots" section
+    const slotsList = document.querySelector('.slots-list');
+    const allSlots = Array.from(slotsList.querySelectorAll('.slot-item:not(.booked)'));
+    
+    // Find and remove slots for the selected date
+    let removedCount = 0;
+    allSlots.forEach(slotItem => {
+        const slotDate = slotItem.querySelector('.slot-date').textContent;
+        
+        // Check if this slot belongs to the selected date
+        if (slotDate === formattedDateDisplay) {
+            slotItem.remove();
+            removedCount++;
+        }
+    });
+    
+    // Show empty message if no slots remain
+    if (document.querySelector('.slots-list').children.length === 0) {
+        document.querySelector('.slots-empty-message').style.display = 'block';
+    }
+    
+    // Show feedback to the user
+    if (removedCount > 0) {
+        console.log(`Removed ${removedCount} slots for ${formattedDateDisplay}`);
+    }
+    reorderAllAvailableSlots();
+});
+
+// Save availability function
 document.querySelector('.save-availability').addEventListener('click', function(e) {
     e.preventDefault();
     
     // Get all current slots from the UI (exclude booked sessions)
     const slotItems = Array.from(document.querySelectorAll('.slot-item:not(.booked)'));
-    
-    if (slotItems.length === 0 && coachAvailability.length === 0) {
-        alert('No changes to save');
-        return;
-    }
     
     // Collect all slot data from the UI
     const currentSlots = slotItems.map(item => {
@@ -634,39 +730,55 @@ document.querySelector('.save-availability').addEventListener('click', function(
     console.log('Slots to add to DB:', slotsToAdd);
     console.log('Slots to delete from DB:', slotsToDelete);
     
-    // Prepare data for AJAX request
+    // Prepare data for sync request
     const requestData = {
-        availability: {
-            add: slotsToAdd,
-            delete: slotsToDelete
-        }
+        add: slotsToAdd,
+        delete: slotsToDelete
     };
     
-    // Send AJAX request to server
-    fetch('/GPA-FrontEnd/CoachAvailability/update', {
+    // If no changes to make, show success message and exit
+    if (slotsToAdd.length === 0 && slotsToDelete.length === 0) {
+        showCustomAlert('No changes to save.');
+        return;
+    }
+    
+    // Send AJAX request to sync endpoint
+    fetch('/GPA-FrontEnd/CoachAvailability/sync', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestData)
     })
-    .then(response => response.json())
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}: ${response.statusText}`);
+        }
+        return response.json();
+    })
     .then(data => {
         if (data.success) {
-            alert('Availability saved successfully!');
-            // Update the coachAvailability variable to reflect current state
-            coachAvailability = currentSlots.map(slot => ({
-                coachId: slot.coachId,
-                date: slot.date,
-                startTime: slot.startTime
-            }));
+            showCustomAlert(data.message || 'Availability updated successfully!');
+            
+            // Update the coachAvailability array contents without reassigning the variable
+            // Clear the existing array
+            coachAvailability.length = 0;
+            
+            // Add the new items
+            currentSlots.forEach(slot => {
+                coachAvailability.push({
+                    coachId: slot.coachId,
+                    date: slot.date,
+                    startTime: slot.startTime
+                });
+            });
         } else {
-            alert('Error saving availability: ' + (data.message || 'Unknown error'));
+            showCustomAlert('Error: ' + (data.message || 'Unknown error'));
         }
     })
     .catch(error => {
-        console.error('Error saving availability:', error);
-        alert('Error saving availability. Please try again.');
+        console.error('Error syncing availability:', error);
+        showCustomAlert('Error saving availability. Please try again: ' + error.message);
     });
 });
     
@@ -687,5 +799,5 @@ document.querySelector('.save-availability').addEventListener('click', function(
     // Call the function after initializing the calendar
     initCalendar();
     populateAllAvailableSlots();
-    populateBookedSessions();
+    reorderAllAvailableSlots();
 });
