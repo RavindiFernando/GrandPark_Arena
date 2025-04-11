@@ -11,25 +11,27 @@
             $this->netBookingModel = $this->model('M_NetBooking');
         }
 
-        public function getBookedSlots() {
-            header('Content-Type: application/json');
-        
-            if (!isset($_GET['venue'])) {
-                http_response_code(400);
-                echo json_encode(['error' => 'Venue parameter is required']);
-                return;
-            }
-        
-            try {
-                $venue = $_GET['venue'];
-                $bookedSlots = $this->netBookingModel->getBookedSlots($venue);
-                echo json_encode($bookedSlots);
-            } catch (Exception $e) {
-                http_response_code(500);
-                echo json_encode(['error' => 'Internal Server Error', 'message' => $e->getMessage()]);
-            }
-        }
+        /* public function index(){
+
+            $upcomingPrivateSessions = $this->netBookingModel->getUpcomingPrivateSessions();
+            $data = ['upcomingPrivateSessions' => $upcomingPrivateSessions];
+
+            // Load the view
+            $this->view('general-player/sessions/netBooking', $data);
+        } */
     
+        public function getBookedSlots() {
+            // Get the venue parameter
+            $venue = isset($_GET['venue']) ? $_GET['venue'] : '';
+            
+            // Get booked slots filtered by venue
+            $bookedSlots = $this->netBookingModel->getBookedSlotsByVenue($venue);
+            
+            // Return as JSON
+            header('Content-Type: application/json');
+            echo json_encode($bookedSlots);
+        }
+
         public function create() {
             $data = json_decode(file_get_contents('php://input'), true);
     
@@ -41,7 +43,7 @@
             foreach ($data['bookings'] as &$booking) {
                 $booking['playerId'] = $_SESSION['user_id'];
                 $booking['status'] = 'Confirmed'; // Mark the booking as confirmed
-        $booking['amountPaid'] = $data['amountPaid'];
+            $booking['amountPaid'] = $data['amountPaid'];
             }
     
             try {

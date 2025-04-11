@@ -794,8 +794,6 @@ document.querySelector('.save-availability').addEventListener('click', function(
         });
     });
     
-    
-    
     // Call the function after initializing the calendar
     initCalendar();
     populateAllAvailableSlots();

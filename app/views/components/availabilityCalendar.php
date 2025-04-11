@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +9,6 @@
 <body>
     <div class="calendar-container">
         <div class="calendar-top">
-            <!-- <i class="fa fa-calendar-check" aria-hidden="true"></i> -->
              <p class="current-date">27 Tuesday</p><span> , </span><p class="current-monthyear">January 2024</p> 
         </div>
         <div class="calendar-header">
@@ -42,4 +41,4 @@
         });
     </script>
 </body>
-</html>
+</html> -->
