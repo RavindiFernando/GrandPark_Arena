@@ -1,12 +1,11 @@
-
-
 .calendar-container {
-    background-color: #1e1e1e; /* Darker background for the calendar */
+    background-color: #171717; /* Darker background for the calendar */
     border-radius: 10px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    width: 400px; /* Fixed width for the calendar */
+    width: fit-content; /* Fixed width for the calendar */
     overflow: visible; /* Ensure box shadow is visible */
     animation: fadeIn 0.5s ease; /* Fade-in animation */
+    border-bottom: 1.5px solid #bb1010;
 }
 
 @keyframes fadeIn {
@@ -22,22 +21,31 @@
 
 .calendar-top {
     display: flex;
-    flex-direction: column;
-    padding: 25px;
-    background-color: #484848; /* Darker background for contrast */
-    color: white;
+    flex-direction: row;
+    align-items: center;
+    padding: 30px;
+    font-size: 19px;
     font-weight: bold;
+    background: linear-gradient(180deg, #3e3e3e, #1e1e1e); /* Gradient background for contrast */
+    color: white;
     text-align: left; /* Left align text */
     box-shadow: 0 4px 10px rgba(164, 164, 164, 0.3); /* Add shadow */
     border-radius: 10px;
-    border-bottom: 2px solid #bb1010;
+    border-bottom-left-radius: 0; /* Rounded corners only at the top */
+    border-bottom-right-radius: 0; /* Rounded corners only at the top */
+    border-bottom: 1.5px solid #bb1010;
 }
 
-.current-date {
-    font-size: 28px; /* Slightly larger font size */
+.current-date ,.current-monthyear {
     margin: 0;
     margin-bottom: 5px;
     animation: slideIn 1s ease; /* Slide-in animation */
+    display: inline-block; 
+}
+.calendar-top span {
+    margin: 0 6px; /* Increased right margin for better spacing after comma */
+    animation: slideIn 1s ease;
+    display: inline-block;
 }
 
 @keyframes slideIn {
@@ -51,12 +59,7 @@
     }
 }
 
-.current-monthyear {
-    font-size: 22px; /* Slightly larger font size */
-    font-weight: normal;
-    margin: 0;
-    animation: slideIn 0.8s ease;
-}
+
 
 .calendar-header {
     display: flex;
@@ -115,6 +118,7 @@
     grid-template-columns: repeat(7, 1fr);
     gap: 8px;
     padding: 10px 18px;
+    margin: 0;
 }
 
 .calendar-day {
@@ -122,17 +126,18 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-left: 10px;
     font-size: 16px;
     font-weight: 600;
-    width: 35px; /* Increased width for better touch targets */
-    height: 35px; /* Increased height for better touch targets */
+    width: 100%; /* Use percentage instead of fixed width */
+    max-width: 50px; /* Add max-width to maintain size */
+    height: 50px;
+    margin: 0 auto; /* Center horizontally within grid cell */
     cursor: pointer;
-    border-radius: 40%; /* Circular shape */
-    background-color: #505050; /* Default background color */
-    color: white; /* White text for better contrast */
-    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s; /* Added box-shadow transition */
-    animation: popIn 0.3s ease; /* Pop-in animation for each day */
+    border-radius: 15%;
+    background-color: #363636;
+    color: white;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    animation: popIn 0.3s ease;
 }
 
 @keyframes popIn {
@@ -158,13 +163,13 @@
 }
 
 .calendar-day.selected {
-    background-color: #bb1010; /* Highlight color for selected day */
+    background-color: #720000; /* Highlight color for selected day */
     color: white;
 }
 
 .calendar-day.past-date {
     color: #7b7b7b; /* Gray for past dates */
-    background-color: #303030;
+    background-color: #252525;
     cursor: not-allowed;
     pointer-events: none; /* Disable interaction */
 }
@@ -203,10 +208,50 @@
     text-decoration: line-through;
 }
 
-
-
-
 .time-slot:active {
     background-color: #bb1010; /* Highlight color for selected day */
     color: white;
+}
+
+/* Media queries for responsiveness */
+@media screen and (max-width: 450px) {
+    .calendar-container {
+        width: 100%;
+    }
+    
+    .calendar-top {
+        padding: 15px;
+        font-size: 16px;
+    }
+    
+    .calendar-weekdays div {
+        font-size: 12px;
+    }
+    
+    .calendar-day {
+        font-size: 14px;
+        width: 30px;
+        height: 30px;
+    }
+    
+    .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .time-slots {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-day {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+    }
+    
+    .calendar-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

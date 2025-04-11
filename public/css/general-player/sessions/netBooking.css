@@ -25,11 +25,12 @@ label {
     color: #9b9b9b;
     font-size: 18px;
 }
-.venue-select-container {
+.venue-select-group {
     margin-left: 200px;
     margin-top: 50px;
     padding-bottom: 30px;
     width: 300px;
+    background-color: transparent;
     
 }
 

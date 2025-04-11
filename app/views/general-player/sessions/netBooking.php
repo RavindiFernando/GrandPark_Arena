@@ -44,7 +44,7 @@
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
-    <div class="venue-select-container">
+
         <div class="venue-select-group">
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
@@ -56,7 +56,7 @@
                     <option value="Net D"style="font-size: 15px;">Net D</option>
                 </select>
     </div>
-    </div>
+
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->

@@ -258,7 +258,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/Gpa-frontend/pages/updateAvailability">
+                        <a href="/Gpa-frontend/coachAvailability">
                             <i class="fas fa-chart-line"></i>
                             <span class="navbar-text">Update Availability</span>
                         </a>
