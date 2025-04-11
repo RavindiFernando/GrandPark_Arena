@@ -46,7 +46,7 @@
 }
 
 /* Ensure consistent widths */
-.wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3 {
+ .span01,.wspan02, .wspan1, .wspan2, .span3 ,.wspan01{
     flex: 1;
     text-align: center;
 }
@@ -277,6 +277,38 @@ input[type="date"]::-ms-reveal {
     cursor: pointer;
 }
 
+.clear-all {
+    cursor: pointer;
+    
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.clear-all:hover {
+    background-color: #555;
+}
+
+.clear-all:active, .clear-all.active {
+    transform: scale(0.95);
+    background-color: #666;
+}
+
+/* Add these CSS rules to adjust the ID and Name column headers */
+.wspan01 {
+    text-align: center;
+    margin-left: -3%;
+}
+
+.wspan02 {
+    text-align: center;
+    margin-left: 0%;
+}
+
+
    </style> 
 
 <script>
@@ -494,7 +526,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                         <span class="wspan02">Name</span>
                         <span class="span01">Email</span>
                         
-                        <span class="wspan01">Type</span>
+                        <span class="span3">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
                         <span class="span3"></span>
@@ -538,7 +570,8 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>"><?php echo htmlspecialchars($booking->date); ?></span>
 
-                <span class="k"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+                <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
+
 
                 <!--<div class="action-buttons">
                     <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
@@ -604,7 +637,8 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                 <span class="k5" data-date="<?php echo htmlspecialchars($booking->date); ?>">
     <?php echo htmlspecialchars($booking->date); ?>
 </span>
-                <span class="k6"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+<span class="k6"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
+
                 <span class="k5"><?php echo htmlspecialchars($booking->payment); ?></span>
 
 
@@ -676,7 +710,8 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                     <span data-date="<?php echo htmlspecialchars($booking->date); ?>">
     <?php echo htmlspecialchars($booking->date); ?>
 </span>
-                   <span><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+<span><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
+
                   <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
                 </div>
             <?php endif; ?>
@@ -719,6 +754,46 @@ document.querySelector('.clear-all').addEventListener('click', () => {
             </div>
         </div>
     </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listener for the clear all button
+    const clearAllButton = document.querySelector('.clear-all');
+    
+    if (clearAllButton) {
+        clearAllButton.addEventListener('click', function() {
+            console.log("Clear All button clicked");
+            
+            // Reset the date input
+            const dateInput = document.getElementById('category');
+            dateInput.value = '';
+            
+            // Get all booking tables
+            const sections = document.querySelectorAll('.booking-table');
+            
+            sections.forEach(section => {
+                if (section.style.display !== 'none') {
+                    // Remove any existing "no bookings" message
+                    const existingMessage = section.querySelector('p');
+                    if (existingMessage && existingMessage.textContent.includes('No bookings found')) {
+                        existingMessage.remove();
+                    }
+                    
+                    // Show all rows again - both table-row1 and table-row2
+                    const rows = section.querySelectorAll('.table-row1, .table-row2');
+                    rows.forEach(row => {
+                        row.style.display = 'flex';
+                    });
+                }
+            });
+        });
+    } else {
+        console.error("Clear All button not found in the DOM");
+    }
+});
+</script>
+
+
 
     <script src="/GPA-FrontEnd/public/js/manager/events/page1/page1.js"></script>
    

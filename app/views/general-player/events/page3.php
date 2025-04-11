@@ -329,6 +329,26 @@
     max-height: 60px; /* Limit the height of the textarea */
 }
 
+.clear-all {
+    cursor: pointer;
+    
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.clear-all:hover {
+    background-color: #555;
+}
+
+.clear-all:active, .clear-all.active {
+    transform: scale(0.95);
+    background-color: #666;
+}
+
     
     </style>
 
@@ -452,7 +472,7 @@ function filterByDate() {
                         <div class="table-row2">
                             
                             <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-                            <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                            <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
@@ -509,7 +529,7 @@ function filterByDate() {
                         <div class="table-row2">
                             
                             <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-                            <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                            <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
@@ -542,7 +562,7 @@ function filterByDate() {
                <!-- Completed Section -->
 <!-- Completed Section -->
 <div class="tournament-table" id="completed-section2" style="display:none;">
-    <div class="table-row1">
+    <div class="table-row6">
         <div class="table-cell head3">Name</div>
         <div class="table-cell head4">Date</div>
         <div class="table-cell head5">Time</div>
@@ -564,7 +584,7 @@ function filterByDate() {
                 <div class="table-row2">
                     <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-                    <div class="table-cell head1 time"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></div>
+                    <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
 
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
 
@@ -736,6 +756,45 @@ function filterByDate() {
     --> 
 
     </div>
+    
+    <script>
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listener for the clear all button
+    const clearAllButton = document.querySelector('.clear-all');
+    
+    if (clearAllButton) {
+        clearAllButton.addEventListener('click', function() {
+            console.log("Clear All button clicked");
+            
+            // Reset the date input
+            const dateInput = document.getElementById('category');
+            dateInput.value = '';
+            
+            // Get all tournament tables
+            const sections = document.querySelectorAll('.tournament-table');
+            
+            sections.forEach(section => {
+                if (section.style.display !== 'none') {
+                    // Remove any existing "no bookings" message
+                    const existingMessage = section.querySelector('.no-bookings-message');
+                    if (existingMessage) {
+                        existingMessage.remove();
+                    }
+                    
+                    // Show all rows again
+                    const rows = section.querySelectorAll('.table-row2');
+                    rows.forEach(row => {
+                        row.style.display = 'flex';
+                    });
+                }
+            });
+        });
+    } else {
+        console.error("Clear All button not found in the DOM");
+    }
+});
+</script>
 
 
 
