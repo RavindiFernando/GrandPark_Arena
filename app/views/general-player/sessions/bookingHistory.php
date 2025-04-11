@@ -141,20 +141,23 @@
                             </button>
                             <div id="confirmation2" class="popup">
                             <div id="content">
-                                <h3>Cancel Session</h3>
+                                <h3 style="color: white;"><i class="fas fa-times" style="margin-right: 8px; background-color:rgb(164, 11, 0); color: white; border-radius: 50%; padding: 6px; font-size: 16px; width: 15px; height: 15px;" ></i>Are you sure you want to cancel this session?</h3>
                                 
                                 <label for="cancellationReason">Cancellation Reason:</label>
-                                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                <textarea id="cancellationReason" maxlength="75" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                <span class="char-note">* Max 75 characters</span>
                                 
                                 <p><strong>Refund Amount:</strong> <span id="refundAmount">Rs.0.00</span></p>
                                 <div class="refund-details">
-                                    <ul>A full refund is available if cancelled more than 48 hours before the session, otherwise, 60% refund applies.</ul>
-                                    <ul>You can collect your refund from the Grand Park Arena office during working hours.</ul>
+                                <ul>
+                                    <li>A full refund is available if cancelled more than 48 hours before the session; otherwise, 60% refund applies.</li>
+                                    <li>Refunds can be collected at the Grand Park Arena office during working hours.</li>
+                                </ul>
                                 </div>
-                                <p>Are you sure you want to cancel this session?</p>
                                 <div class="buttons">
-                                    <button id="confirmYes2" class="confirm-button yes-button" data-id="">Yes</button>
-                                    <button id="confirmNo2" class="confirm-button no-button">No</button>
+                                <button id="confirmNo2" class="confirm-button no-button">Go Back</button>
+                                    <button id="confirmYes2" class="confirm-button yes-button" data-id="">Cancel Session</button>
+                                    
                                 </div>
                             </div>
                         </div>

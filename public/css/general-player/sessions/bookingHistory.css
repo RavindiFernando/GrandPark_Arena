@@ -57,8 +57,7 @@ body {
     border: 1.2px solid #c7c7c7d1;
     border-radius: 4px;
     font-size: 14px;
-    color: #dedddd99;
-    background-color: #fff;
+    color: #cfcfcfdc;
     width: 150px;
     background-color: transparent; 
     border-radius: 5px; 
@@ -149,8 +148,8 @@ button.clear-all {
 
 .cancel-button,
 .pay-button {
-    width: 25px;
-    height: 25px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -162,36 +161,30 @@ button.clear-all {
 }
 
 /* Cancel button specific styling */
-.cancel-button {
-    background-color: #bb0d00;
-    color: white;
-}
-
-.cancel-button:hover {
-    background-color: #d32f2f;
-    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
-    transform: translateY(-2px);
-}
-
-/* Complete button specific styling */
+.cancel-button,
 .pay-button {
-    background-color: #1803d3;
-    color: white;
+    background-color: #b3b3b3;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
+.cancel-button:hover,
 .pay-button:hover {
-    background-color: #032477;
-    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+    background-color: #cccccc;
+    box-shadow: 0 4px 8px rgba(219, 219, 219, 0.3);
     transform: translateY(-2px);
 }
 
-/* Icon sizing */
+
 .cancel-button i,
 .pay-button i {
-    font-size: 13px;
+    font-size: 15px;
 }
 
-/* Tooltip styling */
 .cancel-button::after,
 .pay-button::after,
 .payment-details-toggle::after,
@@ -213,7 +206,6 @@ button.clear-all {
     z-index: 10;
 }
 
-/* Tooltip arrow */
 .cancel-button::before,
 .pay-button::before,
 .payment-details-toggle::before,
@@ -232,7 +224,6 @@ button.clear-all {
     z-index: 10;
 }
 
-/* Show tooltip on hover */
 .cancel-button:hover::after,
 .cancel-button:hover::before,
 .payment-details-toggle:hover::after ,
@@ -245,7 +236,6 @@ button.clear-all {
     visibility: visible;
 }
 
-/* Active state */
 .cancel-button:active,
 .pay-button:active,
 .payment-details-toggle:active ,
@@ -254,7 +244,6 @@ button.clear-all {
     box-shadow: none;
 }
 
-/* Focus state for accessibility */
 .cancel-button:focus,
 .pay-button:focus,
 .payment-details-toggle:focus,
@@ -263,14 +252,11 @@ button.clear-all {
     box-shadow: 0 0 0 3px rgba(46, 47, 48, 0.3);
 }
 
-
-/* Style the payment status text */
 .payment-status,
 .refund-status {
     margin-right: 5px;
 }
 
-/* Style the info button */
 .payment-details-toggle,
 .refund-details-toggle {
     background: none;
@@ -302,7 +288,7 @@ button.clear-all {
     background-color: #cfcccc;
     transform: translateY(-2px);
 }
-/* Add overlay to close dropdown when clicking outside */
+
 .dropdown-overlay {
     position: fixed;
     top: 0;
@@ -316,7 +302,7 @@ button.clear-all {
 .dropdown-overlay.active {
     display: block;
 }
-/* Dropdown container */
+
 .payment-details-dropdown,
 .refund-details-dropdown,
 .session-details-dropdown {
@@ -343,7 +329,7 @@ button.clear-all {
     justify-content: center;
     padding-right: 10px;
 }
-/* Show the dropdown when active */
+
 .payment-details-dropdown.active ,
 .refund-details-dropdown.active,
 .session-details-dropdown.active {
@@ -351,7 +337,6 @@ button.clear-all {
     animation: fadeIn 0.2s ease;
 }
 
-/* Content inside the dropdown */
 .payment-details-content,
 .refund-details-content,
 .session-details-content
@@ -359,7 +344,6 @@ button.clear-all {
     padding: 12px;
 }
 
-/* Individual payment detail rows */
 .payment-detail,
 .refund-detail,
 .session-detail {
@@ -370,7 +354,6 @@ button.clear-all {
     color: #fff;
 }
 
-/* Add overlay to close dropdown when clicking outside */
 .dropdown-overlay {
     position: fixed;
     top: 0;
@@ -385,7 +368,6 @@ button.clear-all {
     display: block;
 }
 
-/* Style the session details button */
 .session-button {
     background-color: #000000;
     color: rgb(228, 227, 227);
@@ -417,39 +399,71 @@ button.clear-all {
 
 /* Modal styling */
 .popup {
-    display: none; /* Hidden by default */
-    position: fixed;
-    z-index: 2000; /* Higher than other elements */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.525);
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .popup p {
-    font-size: 16px;
-    font-weight: 600;
-    color: #b2b2b2;
-    line-height: 1.5;
-    margin: 20px;
-    text-align: center;
+    display: none;
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  /* -webkit-backdrop-filter: blur(3px); */
   }
   
   .popup #content {
-    color: #b2b2b2;
-    background-color: #2d2d2d;
-    padding: 20px;
-    border: 1px solid #888;
-    border-radius: 10px;
-    max-width: 400px;
+    background-color: #2e2e2e;
+    padding: 40px;
+    border: 1.5px solid #444;
+    border-radius: 12px;
+    max-width: 450px;
     width: 90%;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
   }
   
+  .popup h3 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+  }
+  
+  /* Icon in heading */
+  .popup h3 i {
+    margin-right: 12px;
+    background-color: rgb(164, 11, 0);
+    color: white;
+    border-radius: 50%;
+    padding: 6px;
+    font-size: 14px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  
+  /* Label styling */
+  .popup label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b2b2b2;
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .popup p {
+    font-size: 16px;
+    color: #b2b2b2;
+    margin: 20px 0 10px;
+  }
+
   .buttons {
     display: flex;
     justify-content: center;
@@ -459,8 +473,8 @@ button.clear-all {
   
   /* Yes Button */
   .yes-button, .no-button, #modalOkButton {
-    background-color: #ababab;
-    color: #015e20; /* Default text color for Yes */
+    background-color: #000000;
+    color: #dfdfdf; /* Default text color for Yes */
     min-width: 60px; /* Changed from max-width to min-width */
     padding: 8px 15px; /* Slightly larger padding */
     margin-top: 5px;
@@ -469,13 +483,10 @@ button.clear-all {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 1px 1px 1px #000000;
+    box-shadow: 0 1px 1px rgb(82, 82, 82);
     transition: background-color 0.3s, box-shadow 0.3s;
   }
   
-  .no-button {
-    color: #ce0505; /* Default text color for No */
-  }
   
   #modalOkButton {
     color: #505050; /* Dark gray text color for Ok */
@@ -483,34 +494,80 @@ button.clear-all {
   
   /* Hover State (Consistent for Yes, No, Ok) */
   .yes-button:hover, .no-button:hover, #modalOkButton:hover {
-    background-color: #bdbdbd;
-    box-shadow: 0 4px 6px rgb(134, 134, 134);
+    background-color: #1a1a1a;
+    box-shadow: 0 2px 3px rgb(134, 134, 134);
   }
   
   /* Active State (Consistent for Yes, No, Ok) */
   .yes-button:active, .no-button:active, #modalOkButton:active {
-    background-color: #707070;
+    background-color: #302f2f;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
   
   #cancellationReason {
-    width: 90%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #444343;
-    background-color: #525252;
-    font-size: 14px;
-    margin-bottom: 20px;
-    resize: vertical;
-    box-sizing: border-box;
-  }
-  
-  /* Textarea Placeholder Style */
-  #cancellationReason::placeholder {
-    color: #888;
-    font-style: italic;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444343;
+  background-color: #333;
+  color: #f9f9f9;
+  font-size: 14px;
+  margin-bottom: 8px;
+  resize: vertical;
+  box-sizing: border-box;
+  min-height: 80px;
+}
+
+#cancellationReason:focus {
+  border-color: #666;
+  outline: none;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+#cancellationReason::placeholder {
+  color: #888;
+  font-style: italic;
+}
+
+#refundAmount {
+    color: #ddd;
+    font-weight: bold;
+    margin-left: 20px;
   }
 
+  .refund-details {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 12px 10px;
+    margin: 15px 0;
+    border-left: 2px solid #555;
+  }
+  
+  .refund-details ul {
+    margin: 0;
+    padding: 0 0 0 20px;
+    color: #999;
+    font-size: 13px;
+  }
+  
+  .refund-details li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  
+  .refund-details li:last-child {
+    margin-bottom: 0;
+  }
+
+    /* Character limit note */
+.char-note {
+    display: block;
+    text-align: right;
+    color: #888;
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 15px;
+  }
   #messageModal {
     position: fixed;
     top: 0;
@@ -605,3 +662,6 @@ button.clear-all {
     opacity: 1;
     visibility: visible;
 }
+
+
+  

@@ -10,8 +10,7 @@
     <div class="calendar-container">
         <div class="calendar-top">
             <!-- <i class="fa fa-calendar-check" aria-hidden="true"></i> -->
-            <p class="current-date">27 Tuesday</p>
-            <h2 class="current-monthyear">January 2024</h2>
+             <p class="current-date">27 Tuesday</p><span> , </span><p class="current-monthyear">January 2024</p> 
         </div>
         <div class="calendar-header">
         <button id="prev-month" aria-label="Previous Month">&lt;</button>

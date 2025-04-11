@@ -22,11 +22,15 @@ function renderCalendar() {
     
     // Update the current date and month/year display
     if (selectedDate) {
-        currentDateElement.textContent = selectedDate.toLocaleString('default', { day: 'numeric', weekday: 'long' });
-        currentMonthYearElement.textContent = selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+        currentDateElement.textContent = selectedDate.toLocaleString('default', {  weekday: 'long' });
+        const day = selectedDate.getDate();
+        const suffix = (day % 10 === 1 && day !== 11) ? 'st' :
+                   (day % 10 === 2 && day !== 12) ? 'nd' :
+                   (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
+        currentMonthYearElement.textContent = `${day}${suffix} ${selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
     } else {
-        currentDateElement.textContent = today.toLocaleString('default', { day: 'numeric', weekday: 'long' });
-        currentMonthYearElement.textContent = today.toLocaleString('default', { month: 'long' , year: 'numeric' });
+        currentDateElement.textContent = today.toLocaleString('default', {  weekday: 'long' });
+        currentMonthYearElement.textContent = `${today.getDate()}${(today.getDate() % 10 === 1 && today.getDate() !== 11) ? 'st' : (today.getDate() % 10 === 2 && today.getDate() !== 12) ? 'nd' : (today.getDate() % 10 === 3 && today.getDate() !== 13) ? 'rd' : 'th'} ${today.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
     } 
 
     const firstDay = new Date(year, month, 1).getDay();
@@ -67,8 +71,13 @@ function renderCalendar() {
 
 function selectDate(date) {
     selectedDate = date;
-    currentDateElement.textContent = selectedDate.toLocaleString('default', { day: 'numeric', weekday: 'long' });
-    currentMonthYearElement.textContent = selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+    currentDateElement.textContent = selectedDate.toLocaleString('default', { weekday: 'long' });
+    const day = selectedDate.getDate();
+    const suffix = (day % 10 === 1 && day !== 11) ? 'st' :
+                   (day % 10 === 2 && day !== 12) ? 'nd' :
+                   (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
+    currentMonthYearElement.textContent = `${day}${suffix} ${selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
+    
     updateCalendarState();
 }
 

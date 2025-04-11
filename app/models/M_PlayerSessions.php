@@ -34,7 +34,7 @@ class M_PlayerSessions
             $this->db->query('SELECT ps.privateSessionId, ps.date, ps.startTime, ps.type, ps.venue, ps.status,ps.totalAmount, ps.amountPaid, c.name, ps.coachId
                                         FROM privateSession ps
                                         LEFT JOIN coach c ON ps.coachId = c.coachId
-                                        WHERE  ps.status != "Completed" AND ps.status != "Cancelled" 
+                                        WHERE ps.status != "Completed" AND ps.status != "Cancelled" 
                                         AND ps.playerId = :playerId                          
                                         ORDER BY ps.date, ps.startTime;
                                         ');
