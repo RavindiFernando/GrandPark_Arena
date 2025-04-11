@@ -276,6 +276,22 @@ align-items: center;
 
 }
 
+.table-row6 {
+    display: flex;
+    justify-content: space-between;
+    background-color: #222222;
+    padding: 25.5px;
+    padding-left: 50px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    font-weight: bold;
+    
+   
+    
+}
+
 .table-cell {
     flex: 1;
 text-align: center; 

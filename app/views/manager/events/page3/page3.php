@@ -23,7 +23,10 @@
         .table-header {
     display: flex;
     justify-content: space-between;
-    padding: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 8px;
+    padding-right: 1px;
    
     background-color: #2d2d2d;
     color: white;
@@ -274,6 +277,35 @@
     filter: invert(1);
 }
 
+.clear-all {
+    cursor: pointer;
+    
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.clear-all:hover {
+    background-color: #555;
+}
+
+.clear-all:active, .clear-all.active {
+    transform: scale(0.95);
+    background-color: #666;
+}
+
+
+.table-row2 .k {
+    white-space: nowrap;
+    
+    text-overflow: ellipsis;
+}
+
+/* Update this CSS rule in the style section */
+
 
 
    </style> 
@@ -432,7 +464,7 @@ function filterByDate() {
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
-                        <span class="span3">Amount</span>
+                        <span class="span4">Amount</span>
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
@@ -468,14 +500,14 @@ function filterByDate() {
         <?php if ($booking->status === 'confirmed'  && $booking->pay_status === 'pending'): ?>
             <div class="table-row2">
                 <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
-                <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
     <?php echo htmlspecialchars($booking->date); ?>
 </span>
-                <span class="k"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+                <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
 
                 <!--<div class="action-buttons">
                     <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
@@ -532,7 +564,44 @@ function filterByDate() {
         </div>
     </div>
 
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listener for the clear all button
+    const clearAllButton = document.querySelector('.clear-all');
     
+    if (clearAllButton) {
+        clearAllButton.addEventListener('click', function() {
+            console.log("Clear All button clicked");
+            
+            // Reset the date input
+            const dateInput = document.getElementById('category');
+            dateInput.value = '';
+            
+            // Get all booking tables
+            const sections = document.querySelectorAll('.booking-table');
+            
+            sections.forEach(section => {
+                if (section.style.display !== 'none') {
+                    // Remove any existing "no bookings" message
+                    const existingMessage = section.querySelector('p');
+                    if (existingMessage && existingMessage.textContent.includes('No bookings found')) {
+                        existingMessage.remove();
+                    }
+                    
+                    // Show all rows again - both table-row1 and table-row2
+                    const rows = section.querySelectorAll('.table-row1, .table-row2');
+                    rows.forEach(row => {
+                        row.style.display = 'flex';
+                    });
+                }
+            });
+        });
+    } else {
+        console.error("Clear All button not found in the DOM");
+    }
+});
+</script>
+
    
 </body>
 </html>

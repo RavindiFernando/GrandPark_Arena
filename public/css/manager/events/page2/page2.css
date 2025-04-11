@@ -445,3 +445,28 @@ body {
     height: 8vh;
 
 }
+
+
+
+.table-row2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2d2d2d;
+    margin-bottom: 10px;
+    min-height: 10vh; /* Changed from fixed height to min-height */
+    height: auto; /* Allow height to grow as needed */
+    border-radius: 5px;
+    padding: 10px; /* Increased padding */
+    color: white;
+}
+
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding: 5px 10px; /* Added padding around text */
+    word-wrap: break-word; /* Allow words to break */
+    overflow-wrap: break-word;
+    white-space: normal; /* Allow text to wrap */
+    min-width: 0; /* Ensure flex items can shrink below content size */
+}

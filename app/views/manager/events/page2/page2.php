@@ -274,6 +274,67 @@
     filter: invert(1);
 }
 
+.clear-all {
+    cursor: pointer;
+    
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.clear-all:hover {
+    background-color: #555;
+}
+
+.clear-all:active, .clear-all.active {
+    transform: scale(0.95);
+    background-color: #666;
+}
+
+    /* Update the table row styling */
+    .table-row2 {
+        display: flex;
+        flex: 1; 
+        justify-content: space-between;
+        align-items: center;
+        background-color: #2d2d2d;
+        margin-bottom: 10px;
+        min-height: 10vh; /* Changed from height to min-height */
+        height: auto; /* Allow height to grow */
+        color: white;
+        border-radius: 5px;
+        padding: 10px; /* Increased padding */
+    }
+    
+    /* Update the span styling to allow wrapping */
+    .table-row2 span {
+        flex: 1;
+        text-align: center;
+        padding: 5px 10px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal; /* Allow text to wrap */
+        min-width: 0; /* Ensure flex items can shrink */
+    }
+    
+    /* Also update the table header for consistency */
+    .table-header span {
+        flex: 1;
+        text-align: center;
+        padding: 5px 10px;
+        word-wrap: break-word;
+        white-space: normal;
+        min-width: 0;
+    }
+
+
+
+
+
+
 
 
    </style> 
@@ -483,7 +544,7 @@ function filterByDate() {
     <?php echo htmlspecialchars($booking->date); ?>
 </span>
 
-                <span class="k"><?php echo htmlspecialchars($booking->time_from) . " - " . htmlspecialchars($booking->time_to); ?></span>
+                <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
 
                 <!--<div class="action-buttons">
                     <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
@@ -541,6 +602,44 @@ function filterByDate() {
     </div>
 
     
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listener for the clear all button
+    const clearAllButton = document.querySelector('.clear-all');
+    
+    if (clearAllButton) {
+        clearAllButton.addEventListener('click', function() {
+            console.log("Clear All button clicked");
+            
+            // Reset the date input
+            const dateInput = document.getElementById('category');
+            dateInput.value = '';
+            
+            // Get all booking tables
+            const sections = document.querySelectorAll('.booking-table');
+            
+            sections.forEach(section => {
+                if (section.style.display !== 'none') {
+                    // Remove any existing "no bookings" message
+                    const existingMessage = section.querySelector('p');
+                    if (existingMessage && existingMessage.textContent.includes('No bookings found')) {
+                        existingMessage.remove();
+                    }
+                    
+                    // Show all rows again - both table-row1 and table-row2
+                    const rows = section.querySelectorAll('.table-row1, .table-row2');
+                    rows.forEach(row => {
+                        row.style.display = 'flex';
+                    });
+                }
+            });
+        });
+    } else {
+        console.error("Clear All button not found in the DOM");
+    }
+});
+</script>
+
    
 </body>
 </html>
