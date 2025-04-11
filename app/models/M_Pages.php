@@ -185,7 +185,7 @@ public function getPlayerSessionStats($playerId) {
                     WHERE playerId = :playerId 
                     AND MONTH(date) = :month 
                     AND YEAR(date) = :year
-                    AND status = 'confirmed'
+                    AND status = 'Confirmed'
                     GROUP BY week_number
                     ORDER BY week_number");
   $this->db->bind(':playerId', $playerId);
@@ -200,7 +200,7 @@ public function getPlayerSessionStats($playerId) {
                       COUNT(*) as session_count
                     FROM privatesession 
                     WHERE playerId = :playerId 
-                    AND status = 'confirmed'
+                    AND status = 'Confirmed'
                     AND date <= CURRENT_DATE()
                     GROUP BY YEAR(date), MONTH(date)
                     ORDER BY YEAR(date) DESC, MONTH(date) DESC
@@ -213,6 +213,48 @@ public function getPlayerSessionStats($playerId) {
       'weekly_data' => $weeklyData,
       'monthly_progress' => $monthlyProgress
   ];
+}
+
+
+public function getEventsByPlayerId($playerId) {
+  $currentDate = date('Y-m-d');
+  
+  // Get total confirmed and paid events for this player
+  $this->db->query('SELECT COUNT(*) as total_events 
+                   FROM `event` 
+                   WHERE userId = :playerId 
+                   AND date >= :currentDate 
+                   AND status = "confirmed" 
+                   AND pay_status = "paid"');
+  $this->db->bind(':playerId', $playerId);
+  $this->db->bind(':currentDate', $currentDate);
+  $totalEvents = $this->db->single()->total_events;
+  
+  // Get upcoming confirmed events for this player (regardless of payment status)
+  $this->db->query('SELECT COUNT(*) as upcoming_events 
+                   FROM `event` 
+                   WHERE userId = :playerId 
+                   AND date >= :currentDate 
+                   AND status = "confirmed" AND pay_status = "pending"');
+  $this->db->bind(':playerId', $playerId);
+  $this->db->bind(':currentDate', $currentDate);
+  $upcomingEvents = $this->db->single()->upcoming_events;
+  
+  return ['total' => $totalEvents, 'upcoming' => $upcomingEvents];
+}
+
+
+public function getAcademySessionTypes($playerId) {
+  $this->db->query("SELECT 
+                      type as sessionType,
+                      COUNT(*) as session_count
+                    FROM privatesession 
+                    WHERE playerId = :playerId 
+                    AND MONTH(date) = MONTH(CURRENT_DATE())
+                    AND YEAR(date) = YEAR(CURRENT_DATE())
+                    GROUP BY type");
+  $this->db->bind(':playerId', $playerId);
+  return $this->db->resultSet();
 }
 
 
