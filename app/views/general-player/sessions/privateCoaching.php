@@ -25,18 +25,7 @@
 
         const userId = <?php echo isset($_SESSION['user_id']) ? json_encode($_SESSION['user_id']) : 'null'; ?>;
     </script>
-    <!-- <div id="banner-section"></div>
-    <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
-    <script>
-        const sessionBannerItems = [
-            { text: "Private Coaching", src: "/GPA-FrontEnd/public/images/privateCoaching.jpg", type: "image" },
-            { text: "Private Coaching", src: "/GPA-FrontEnd/public/images/privateCoaching1.jpg", type: "image" },
-            { text: "Private Coaching", src: "/GPA-FrontEnd/public/images/privateCoaching2.jpg", type: "image" }
-        ];
 
-        const bannerElement = createBanner(sessionBannerItems, false);
-        document.getElementById('banner-section').appendChild(bannerElement);
-    </script> -->
     <header class="header-background">
         <img src="/GPA-FrontEnd/public/images/privateCoaching1.jpg" alt="Background Image">
         <div class="header-text">

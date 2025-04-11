@@ -33,7 +33,6 @@ const allTimeSlots = [
 ];
 
 function showCustomAlert(message, callback) {
-
     const overlay = document.createElement('div');
     overlay.className = 'custom-alert-overlay';
 
@@ -62,17 +61,6 @@ function showCustomAlert(message, callback) {
 
     okButton.focus();
 }
-
-// Debug functions
-/* function debugBookingData() {
-    console.group('Booking System Debug Info');
-    console.log('Selected Date:', selectedDate);
-    console.log('Selected Bookings Array:', selectedBookings);
-    console.log('Venue:', document.getElementById('venue-select').value);
-    console.log('Payment Amount:', document.getElementById('amount-pay-input').value);
-    console.log('User ID:', document.querySelector('meta[name="user-id"]')?.content);
-    console.groupEnd();
-} */
 
 // API functions
 async function fetchBookedSlots(venue) {
@@ -111,6 +99,22 @@ async function fetchNetBookingData() {
         console.error('Error fetching net booking data:', error);
         return [];
     }
+}
+
+// Helper function to check if a date is within the 30-day booking window
+function isDateWithinBookingWindow(date) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    const thirtyDaysFromNow = new Date(today);
+    thirtyDaysFromNow.setDate(today.getDate() + 30);
+    
+    // Convert to timestamps for more reliable comparison
+    const dateTimestamp = date.getTime();
+    const todayTimestamp = today.getTime();
+    const futureTimestamp = thirtyDaysFromNow.getTime();
+    
+    return dateTimestamp >= todayTimestamp && dateTimestamp <= futureTimestamp;
 }
 
 // Calendar rendering functions
@@ -152,20 +156,35 @@ function renderCalendar() {
         dayElement.classList.add('calendar-day');
         dayElement.textContent = day;
 
+        // Create a date object for this day
         const currentDay = new Date(year, month, day);
         currentDay.setHours(0, 0, 0, 0);
+        
+        // Debug output - log the date being evaluated
+        console.log(`Evaluating date: ${currentDay.toISOString().split('T')[0]}, Within window: ${isDateWithinBookingWindow(currentDay)}`);
 
-        // Check if the date is before today
-        if (currentDay < today) {
+        // Check if the date is outside the valid booking window (today + 30 days)
+        if (!isDateWithinBookingWindow(currentDay)) {
             dayElement.classList.add('past-date');
+            dayElement.classList.add('disabled');
+            
+            // Add a title to explain why the date is disabled
+            if (currentDay < today) {
+                dayElement.title = 'Past date - not available for booking';
+            } else {
+                dayElement.title = 'Date beyond 30-day booking window';
+            }
         } else {
             dayElement.addEventListener('click', () => selectDate(currentDay));
         }        
         calendarGrid.appendChild(dayElement);
     }
     
-    // Select the current date at the beginning
+    // Select the current date at the beginning if no date is selected
     if (!selectedDate) {
+        selectDate(today);
+    } else if (!isDateWithinBookingWindow(selectedDate)) {
+        // If the previously selected date is no longer valid, select today
         selectDate(today);
     }
 
@@ -174,6 +193,12 @@ function renderCalendar() {
 
 // Select date and fetch booked slots
 function selectDate(date) {
+    // Ensure the date is within the booking window
+    if (!isDateWithinBookingWindow(date)) {
+        showCustomAlert('You can only book slots within the next 30 days.');
+        return;
+    }
+    
     selectedDate = date;
     currentDateElement.textContent = selectedDate.toLocaleString('default', { weekday: 'long' });
     const day = selectedDate.getDate();
@@ -279,9 +304,14 @@ async function updateCalendarState() {
                 });
             });
 
-            const isPastDate = date < new Date(new Date().setHours(0, 0, 0, 0));
-            dayElement.classList.toggle('disabled', isPastDate || availableSlots.length === 0);
-            dayElement.classList.toggle('past-date', isPastDate);
+            // Check both if it's outside the booking window and if all slots are booked
+            const isOutsideBookingWindow = !isDateWithinBookingWindow(date);
+            dayElement.classList.toggle('disabled', isOutsideBookingWindow || availableSlots.length === 0);
+            
+            // Apply past-date class to dates outside booking window
+            dayElement.classList.toggle('past-date', isOutsideBookingWindow);
+            
+            // Highlight selected date
             dayElement.classList.toggle('selected', selectedDate && 
                 date.toDateString() === selectedDate.toDateString());
         }
@@ -317,6 +347,7 @@ async function renderTimeSlots(bookedSlots) {
 
             if (isSelected) {
                 slotButton.classList.add('selected-slot');
+                slotButton.disabled = true; // Make selected slots non-clickable
             }
 
             if (!isAvailable || isPast) {
@@ -336,7 +367,7 @@ async function renderTimeSlots(bookedSlots) {
                     
                     slotButton.title = `${bookingType.charAt(0).toUpperCase() + bookingType.slice(1)} Session`;
                 }
-            } else {
+            } else if (!isSelected) { // Only add click handlers if not selected
                 slotButton.addEventListener('click', () => handleSlotSelection(slot));
             }
 
@@ -360,6 +391,11 @@ function addBookedSlotsIndicators() {
         if (day) {
             const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
             const dateString = formatDate(date);
+            
+            // Skip days that are outside the booking window
+            if (!isDateWithinBookingWindow(date)) {
+                return;
+            }
             
             // Remove any previous booking indicators
             dayElement.classList.remove('fully-booked', 'partially-booked');
@@ -403,6 +439,12 @@ function handleSlotSelection(slot) {
         return;
     }
 
+    // Double-check the date is still within the booking window
+    if (!isDateWithinBookingWindow(selectedDate)) {
+        showCustomAlert('You can only book slots within the next 30 days.');
+        return;
+    }
+
     const venue = document.getElementById('venue-select').value;
     if (!venue) {
         console.error('No venue selected');
@@ -439,11 +481,14 @@ function handleSlotSelection(slot) {
     selectedBookings.push(selectedBooking);
     console.log('Updated selectedBookings array:', selectedBookings);
     
-    // Highlight the selected time slot in red
+    // Highlight the selected time slot in red and make it non-clickable
     const slotButtons = document.querySelectorAll('.time-slot');
     slotButtons.forEach(button => {
         if (button.textContent === slot) {
             button.classList.add('selected-slot');
+            button.disabled = true; // Make the button non-clickable
+            // Remove the click event listener to prevent any accidental clicks
+            button.replaceWith(button.cloneNode(true));
         }
     });
     
@@ -493,14 +538,17 @@ function removeBooking(index) {
     const removedBooking = selectedBookings[index];
     selectedBookings.splice(index, 1);
     
-    // Remove the red highlight from the corresponding time slot
-    if (removedBooking) {
-        const slotButtons = document.querySelectorAll('.time-slot');
-        slotButtons.forEach(button => {
-            if (button.textContent === removedBooking.timeSlot) {
-                button.classList.remove('selected-slot');
-            }
-        });
+    // Re-render the time slots to restore clickability of the removed slot
+    if (removedBooking && selectedDate && 
+        formatDate(selectedDate) === removedBooking.date) {
+        // If we're currently viewing the date that had the removed booking,
+        // fetch the booked slots and re-render the time slots
+        const venue = document.getElementById('venue-select').value;
+        if (venue === removedBooking.venue) {
+            fetchBookedSlots(venue).then(bookedSlots => {
+                renderTimeSlots(bookedSlots);
+            });
+        }
     }
     
     updateBookingDetails();
@@ -567,7 +615,8 @@ function handleContinueClick() {
 
 // Handle payment submission
 function handlePayNow() {
-    debugBookingData(); // Log debug info
+    // Uncommenting debug function if needed
+    // debugBookingData();
 
     if (!selectedBookings || selectedBookings.length === 0) {
         console.error('No bookings selected');
@@ -717,17 +766,105 @@ async function initializeNetBooking() {
             handlePayNow();
         });
         
-        // Navigate to the previous or next month
-        prevMonthButton.addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() - 1);
-            renderCalendar();
-        });
-        nextMonthButton.addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() + 1);
-            renderCalendar();
-        });
+
+prevMonthButton.onclick = function() {
+    const targetMonth = currentDate.getMonth() - 1;
+    const targetYear = currentDate.getFullYear() + (targetMonth < 0 ? -1 : 0);
+    const normalizedTargetMonth = targetMonth < 0 ? 11 : targetMonth;
+
+    currentDate = new Date(targetYear, normalizedTargetMonth, 1);
+
+    const hadSelectedDate = !!selectedDate;
+    
+    const oldSelectedDate = selectedDate;
+    selectedDate = null;
+    
+    const originalRenderCalendar = renderCalendar;
+    renderCalendar = function() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const today = new Date();
         
-        // Render the initial calendar (will be empty until venue is selected)
+        today.setHours(0, 0, 0, 0);
+        
+        currentMonthElement.textContent = new Date(year, month, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
+        
+        if (oldSelectedDate) {
+            currentDateElement.textContent = oldSelectedDate.toLocaleString('default', {  weekday: 'long' });
+            const day = oldSelectedDate.getDate();
+            const suffix = (day % 10 === 1 && day !== 11) ? 'st' :
+                       (day % 10 === 2 && day !== 12) ? 'nd' :
+                       (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
+            currentMonthYearElement.textContent = `${day}${suffix} ${oldSelectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
+        } else {
+            currentDateElement.textContent = today.toLocaleString('default', {  weekday: 'long' });
+            currentMonthYearElement.textContent = `${today.getDate()}${(today.getDate() % 10 === 1 && today.getDate() !== 11) ? 'st' : (today.getDate() % 10 === 2 && today.getDate() !== 12) ? 'nd' : (today.getDate() % 10 === 3 && today.getDate() !== 13) ? 'rd' : 'th'} ${today.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
+        }
+        
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        calendarGrid.innerHTML = '';
+        
+        for (let i = 0; i < firstDay; i++) {
+            calendarGrid.appendChild(document.createElement('div'));
+        }
+        
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayElement = document.createElement('div');
+            dayElement.classList.add('calendar-day');
+            dayElement.textContent = day;
+    
+            const currentDay = new Date(year, month, day);
+            currentDay.setHours(0, 0, 0, 0);
+            
+            if (!isDateWithinBookingWindow(currentDay)) {
+                dayElement.classList.add('past-date');
+                dayElement.classList.add('disabled');
+                
+                if (currentDay < today) {
+                    dayElement.title = 'Past date - not available for booking';
+                } else {
+                    dayElement.title = 'Date beyond 30-day booking window';
+                }
+            } else {
+                dayElement.addEventListener('click', () => selectDate(currentDay));
+            }        
+            calendarGrid.appendChild(dayElement);
+        }
+        
+        updateCalendarState();
+    };
+    
+    renderCalendar();
+    
+    renderCalendar = originalRenderCalendar;
+    selectedDate = oldSelectedDate;
+    
+    console.log("Month after complete navigation:", currentDate.toLocaleString('default', { month: 'long', year: 'numeric' }));
+};
+
+nextMonthButton.onclick = function() {
+    const targetMonth = currentDate.getMonth() + 1;
+    const targetYear = currentDate.getFullYear() + (targetMonth > 11 ? 1 : 0);
+    const normalizedTargetMonth = targetMonth > 11 ? 0 : targetMonth;
+    
+    currentDate = new Date(targetYear, normalizedTargetMonth, 1);
+    
+    const hadSelectedDate = !!selectedDate;
+    const oldSelectedDate = selectedDate;
+    selectedDate = null;
+    
+
+    const originalRenderCalendar = renderCalendar;
+
+    renderCalendar();
+    
+    renderCalendar = originalRenderCalendar;
+    selectedDate = oldSelectedDate;
+    
+    console.log("Month after complete navigation:", currentDate.toLocaleString('default', { month: 'long', year: 'numeric' }));
+};
         renderCalendar();
         
     } catch (error) {

@@ -142,7 +142,6 @@
         console.log('Booked sessions data:', bookedSessions);
     </script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
-    <!-- <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script> -->
     <!-- <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script> -->
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> <!-- Net Booking specific logic -->
     
