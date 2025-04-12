@@ -1,5 +1,6 @@
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
+    require_once APPROOT.'/helpers/flash_helper.php';
     authCheck(['Admin'])
 ?>
 <!DOCTYPE html>
