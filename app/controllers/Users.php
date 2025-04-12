@@ -1,4 +1,5 @@
 <?php
+ require_once APPROOT.'/helpers/flash_helper.php';
     class Users extends Controller {
         private $userModel;
         private $managerModel;

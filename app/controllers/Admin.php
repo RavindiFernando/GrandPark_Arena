@@ -1,4 +1,5 @@
 <?php
+ require_once APPROOT.'/helpers/flash_helper.php';
 class Admin extends Controller {
     private $academyRequestModel;
     private $userModel;

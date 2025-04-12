@@ -68,35 +68,48 @@ class M_Cart {
         return $this->db->execute();
     }
     
-    public function createOrder($data) {
-        $this->db->query('INSERT INTO orders (userId, total_amount, status) 
-                          VALUES (:userId, :total_amount, :status)');
-        
-        $this->db->bind(':userId', $data['userId']);
-        $this->db->bind(':total_amount', $data['total_amount']);
-        $this->db->bind(':status', $data['status']);
-        
-        return $this->db->execute();
-    }
     
     public function getLastInsertedOrderId() {
         $this->db->query('SELECT orderId FROM orders ORDER BY orderId DESC LIMIT 1');
         return $this->db->single()->orderId;
     }
     
-    public function createOrderItem($data) {
-        $this->db->query('INSERT INTO order_items (orderId, id, quantity, price) 
-                          VALUES (:orderId, :id, :quantity, :price)');
-        
-        $this->db->bind(':orderId', $data['orderId']);
-        $this->db->bind(':id', $data['id']);
-        $this->db->bind(':quantity', $data['quantity']);
-        $this->db->bind(':price', $data['price']);
-        
-        return $this->db->execute();
+    public function createOrder($data) {
+        try {
+            $this->db->query('INSERT INTO orders (userId, total_amount, status) 
+                              VALUES (:userId, :total_amount, :status)');
+            
+            $this->db->bind(':userId', $data['userId']);
+            $this->db->bind(':total_amount', $data['total_amount']);
+            $this->db->bind(':status', $data['status']);
+            
+            $result = $this->db->execute();
+            error_log('Order creation result: ' . ($result ? 'success' : 'failure'));
+            return $result;
+        } catch (Exception $e) {
+            error_log('Error creating order: ' . $e->getMessage());
+            return false;
+        }
     }
     
-    
+    public function createOrderItem($data) {
+        try {
+            $this->db->query('INSERT INTO order_items (orderId, id, quantity, price) 
+                              VALUES (:orderId, :id, :quantity, :price)');
+            
+            $this->db->bind(':orderId', $data['orderId']);
+            $this->db->bind(':id', $data['id']);
+            $this->db->bind(':quantity', $data['quantity']);
+            $this->db->bind(':price', $data['price']);
+            
+            $result = $this->db->execute();
+            error_log('Order item creation result: ' . ($result ? 'success' : 'failure'));
+            return $result;
+        } catch (Exception $e) {
+            error_log('Error creating order item: ' . $e->getMessage());
+            return false;
+        }
+    }
     
     
     

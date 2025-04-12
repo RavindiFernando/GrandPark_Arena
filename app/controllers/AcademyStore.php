@@ -43,29 +43,69 @@ class AcademyStore extends Controller {
             }
         }
     }
-
     public function quickCheckout() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $userId = $_SESSION['user_id'];
             $productId = $_POST['productId'];
             $quantity = isset($_POST['quantity']) ? intval($_POST['quantity']) : 1;
+            $isQuickOrder = isset($_POST['quickOrder']) && $_POST['quickOrder'] === 'true';
             
-            // Check if user already has an active cart
-            $cartId = $this->cartModel->getActiveCart($userId);
-            
-            if (!$cartId) {
-                // Let the trigger handle cartId generation
-                $this->cartModel->createCart(null, $userId);
-                $cartId = $this->cartModel->getActiveCart($userId);
-            }
-            
-            // Get product details
-            $product = $this->inventoryModel->getItemById($productId);
-            
-            if ($this->cartModel->addCartItem(null, $cartId, $productId, $quantity, $product->price)) {
-                echo json_encode(['success' => true, 'cartId' => $cartId]);
-            } else {
-                echo json_encode(['success' => false, 'message' => 'Failed to add item to cart']);
+            try {
+                // For quick orders, create a separate cart to avoid mixing with regular cart
+                if ($isQuickOrder) {
+                    // Create a new cart specifically for this quick order
+                    $this->cartModel->createCart(null, $userId);
+                    $cartId = $this->cartModel->getActiveCart($userId);
+                } else {
+                    // Check if user already has an active cart
+                    $cartId = $this->cartModel->getActiveCart($userId);
+                    
+                    if (!$cartId) {
+                        // Let the trigger handle cartId generation
+                        $this->cartModel->createCart(null, $userId);
+                        $cartId = $this->cartModel->getActiveCart($userId);
+                    }
+                }
+                
+                // Get product details
+                $product = $this->inventoryModel->getItemById($productId);
+                
+                if (!$product) {
+                    throw new Exception("Product not found");
+                }
+                
+                // Add item to cart
+                $success = $this->cartModel->addCartItem(null, $cartId, $productId, $quantity, $product->price);
+                
+                if ($success) {
+                    // Get the cart item ID for the item we just added
+                    $cartItems = $this->cartModel->getCartItems($cartId);
+                    $cartItemId = null;
+                    
+                    foreach ($cartItems as $item) {
+                        if ($item->productId == $productId) {
+                            $cartItemId = $item->cartItemId;
+                            break;
+                        }
+                    }
+                    
+                    // Store in session that this is a quick order
+                    if ($isQuickOrder) {
+                        $_SESSION['quick_order'] = true;
+                        $_SESSION['selected_cart_items'] = [$cartItemId];
+                    }
+                    
+                    echo json_encode([
+                        'success' => true, 
+                        'cartId' => $cartId,
+                        'cartItemId' => $cartItemId
+                    ]);
+                } else {
+                    echo json_encode(['success' => false, 'message' => 'Failed to add item to cart']);
+                }
+            } catch (Exception $e) {
+                error_log("Error in quickCheckout: " . $e->getMessage());
+                echo json_encode(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()]);
             }
         }
     }
