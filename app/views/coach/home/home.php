@@ -103,11 +103,45 @@ var ctx1 = document.getElementById('sessionChart').getContext('2d');
 var sessionChart = new Chart(ctx1, {
     type: 'bar',
     data: {
-        labels: ['Private', 'Academy'],
+        labels: [
+            <?php 
+            if (!empty($data['monthlyTypes'])) {
+                $labels = array_map(function($type) { 
+                    return "'" . $type->type . "'"; 
+                }, $data['monthlyTypes']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'No Data'";
+            }
+            ?>
+        ],
         datasets: [{
             label: 'Sessions per Month',
-            data: [sessionData.counts[0], 7], // Private data from backend, Academy hardcoded
-            backgroundColor: ['rgba(54, 162, 235, 0.7)', 'rgba(255, 99, 132, 0.7)'],
+            data: [
+                <?php 
+                if (!empty($data['monthlyTypes'])) {
+                    $counts = array_map(function($type) { 
+                        return $type->session_count; 
+                    }, $data['monthlyTypes']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "0";
+                }
+                ?>
+            ],
+            backgroundColor: [
+                'rgba(54, 162, 235, 0.7)', 
+                'rgba(255, 99, 132, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)'
+            ],
+            borderColor: [
+                'rgba(54, 162, 235, 1)', 
+                'rgba(255, 99, 132, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)'
+            ],
+            borderWidth: 1
         }]
     },
     options: {
@@ -123,31 +157,113 @@ var sessionChart = new Chart(ctx1, {
 });
 
 
-        var ctx2 = document.getElementById('progressChart').getContext('2d');
-        var progressChart = new Chart(ctx2, {
-            type: 'line',
-            data: {
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                datasets: [{
-                    label: 'Sessions Progress',
-                    data: [3, 4, 5, 3],
-                    borderColor: 'rgba(153, 102, 255, 1)',
-                    fill: false
-                }]
-            },
-        });
+
+var ctx2 = document.getElementById('progressChart').getContext('2d');
+var progressChart = new Chart(ctx2, {
+    type: 'line',
+    data: {
+        labels: [
+            <?php
+            // Create an array of week labels
+            $weekLabels = [];
+            $weekData = [];
+            
+            // Initialize with zeros for all weeks
+            for ($i = 1; $i <= 5; $i++) {
+                $weekLabels[] = "'Week $i'";
+                $weekData[$i] = 0;
+            }
+            
+            // Fill in actual data
+            if (!empty($data['sessionProgress'])) {
+                foreach ($data['sessionProgress'] as $week) {
+                    if ($week->week_number >= 1 && $week->week_number <= 5) {
+                        $weekData[$week->week_number] = $week->session_count;
+                    }
+                }
+            }
+            
+            echo implode(', ', $weekLabels);
+            ?>
+        ],
+        datasets: [{
+            label: 'Sessions Progress',
+            data: [
+                <?php echo implode(', ', $weekData); ?>
+            ],
+            borderColor: 'rgba(153, 102, 255, 1)',
+            fill: false
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+
 
         var ctx3 = document.getElementById('clientComparisonChart').getContext('2d');
-        var clientChart = new Chart(ctx3, {
-            type: 'doughnut',
-            data: {
-                labels: ['Client A', 'Client B', 'Client C'],
-                datasets: [{
-                    data: [50, 30, 20],
-                    backgroundColor: ['rgba(75, 192, 192, 0.7)', 'rgba(255, 206, 86, 0.7)', 'rgba(255, 99, 132, 0.7)'],
-                }]
+var clientChart = new Chart(ctx3, {
+    type: 'doughnut',
+    data: {
+        labels: [
+            <?php 
+            if (!empty($data['topClients'])) {
+                $labels = array_map(function($client) { 
+                    return "'" . $client->firstName . " " . $client->lastName . "'"; 
+                }, $data['topClients']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'No Clients'";
+            }
+            ?>
+        ],
+        datasets: [{
+            data: [
+                <?php 
+                if (!empty($data['topClients'])) {
+                    $counts = array_map(function($client) { 
+                        return $client->session_count; 
+                    }, $data['topClients']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "1";
+                }
+                ?>
+            ],
+            backgroundColor: ['rgba(75, 192, 192, 0.7)', 'rgba(255, 206, 86, 0.7)', 'rgba(255, 99, 132, 0.7)'],
+            borderColor: ['rgba(75, 192, 192, 1)', 'rgba(255, 206, 86, 1)', 'rgba(255, 99, 132, 1)'],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top',
             },
-        });
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        var label = context.label || '';
+                        var value = context.raw || 0;
+                        var total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        var percentage = Math.round((value / total) * 100);
+                        return label + ': ' + value + ' sessions (' + percentage + '%)';
+                    }
+                }
+            }
+        }
+    }
+});
+
     </script>
 </body>
 </html>

@@ -71,13 +71,18 @@
             <div class="box overview-box">
     <h3>New Registrations</h3>
     <?php if (!empty($data['registrations'])): ?>
-        <p class="count"><?php echo htmlspecialchars($data['registrations']['current']); ?></p>
-        <p>Last Month: <span><?php echo htmlspecialchars($data['registrations']['last']); ?></span></p>
+        <p class="count"><?php echo htmlspecialchars($data['registrations']['current']['total']); ?></p>
+        <p>Academy Players: <span><?php echo htmlspecialchars($data['registrations']['current']['academy']); ?></span></p>
+        <p>General Players: <span><?php echo htmlspecialchars($data['registrations']['current']['general']); ?></span></p>
+        <p>Last Month: <span><?php echo htmlspecialchars($data['registrations']['last']['total']); ?></span></p>
     <?php else: ?>
         <p class="count">0</p>
+        <p>Academy Players: <span>0</span></p>
+        <p>General Players: <span>0</span></p>
         <p>Last Month: <span>0</span></p>
     <?php endif; ?>
 </div>
+
 
 
             <!-- Detailed Sections 
@@ -156,19 +161,56 @@
         }
     });
 
-        const growthCtx = document.getElementById('growthChart').getContext('2d');
-        const growthChart = new Chart(growthCtx, {
-            type: 'line',
-            data: {
-                labels: ['July', 'August', 'September', 'October', 'November'],
-                datasets: [{
-                    label: 'New Players',
-                    data: [15, 20, 12, 18, 25],
-                    borderColor: '#9B0000',
-                    fill: false
-                }]
+    const growthCtx = document.getElementById('growthChart').getContext('2d');
+const growthChart = new Chart(growthCtx, {
+    type: 'line',
+    data: {
+        labels: [
+            <?php 
+            if (!empty($data['playerGrowth'])) {
+                $labels = array_map(function($item) { 
+                    return "'" . $item->month_name . "'"; 
+                }, $data['playerGrowth']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'No Data'";
             }
-        });
+            ?>
+        ],
+        datasets: [{
+            label: 'New Players',
+            data: [
+                <?php 
+                if (!empty($data['playerGrowth'])) {
+                    $counts = array_map(function($item) { 
+                        return $item->new_players; 
+                    }, $data['playerGrowth']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "0";
+                }
+                ?>
+            ],
+            borderColor: '#9B0000',
+            fill: false
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Number of New Players'
+                }
+            }
+        }
+    }
+});
+
+ 
+
 
         // Calculate days left for events
         function calculateDaysLeft(dateString) {
