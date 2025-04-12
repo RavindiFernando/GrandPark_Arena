@@ -128,7 +128,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/Gpa-frontend/Users/addManager">
+                        <a href="/Gpa-frontend/Admin/addManagers">
                             <i class="fas fa-user-plus"></i>
                             <span class="navbar-text">Manager Creation</span>
                         </a>

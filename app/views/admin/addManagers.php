@@ -1,6 +1,6 @@
 <?php
-    require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Admin'])
+require_once APPROOT . '/helpers/auth_check.php';
+authCheck(['Admin'])
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -8,90 +8,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Manager</title>
+    <title>Add Manager | GPA Admin</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/buttons.css">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #000;
+            background-color: #121212;
             color: white;
-            padding: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 1px auto 0;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .page-title p {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .managers-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 50%;
+        }
+
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 50%;
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .manager-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .manager-card {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .manager-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .manager-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 1px solid #333;
+        }
+
+        .manager-info {
+            padding: 15px;
+        }
+
+        .manager-info h4 {
+            margin: 0 0 5px;
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .manager-info p {
+            margin: 0;
+            color: #aaa;
+            font-size: 14px;
         }
 
         .form-container {
-            max-width: 600px;
-            margin: auto;
-            padding: 30px;
-            background-color: #1c1c1c;
+            background-color: #1e1e1e;
             border-radius: 10px;
-        }
-
-        .form-container h2 {
-            text-align: center;
-            margin-bottom: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ddd;
         }
 
-        .form-group input,
-        .form-group textarea {
-            width: 95%;
-            padding: 10px;
-            border-radius: 5px;
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c2c2c;
             border: 1px solid #444;
-            background-color: #333;
-            color: white;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .form-group input[type="file"] {
-            padding: 5px;
+        .form-control:focus {
+            border-color: #666;
+            box-shadow: 0 0 0 2px rgba(100, 100, 100, 0.25);
+            outline: none;
+        }
+
+        .form-invalid {
+            color: #ff5252;
+            font-size: 14px;
+            margin-top: 5px;
         }
 
         .form-buttons {
             display: flex;
-            justify-content: center;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
         }
 
-        .form-buttons button {
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3e9142;
+        }
+
+        .btn-secondary {
             background-color: #555;
             color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 10px;
-            transition: 0.3s;
         }
 
-        .form-buttons button:hover {
-            background-color: #777;
-        }
-
-        .error {
-            color: red;
-            text-align: center;
-        }
-
-        .success {
-            color: green;
-            text-align: center;
-        }
-
-        .form-invalid {
-            color: #FF0000; /* Red color for error messages */
-            font-size: 0.875rem; /* Slightly smaller font size */
-            margin-top: 0px; /* Space between the input field and error message */
-            margin-bottom: 15px; /* Bottom margin to separate from the next form field */
-            display: block; /* Ensure error message is on its own line */
+        .btn-secondary:hover {
+            background-color: #444;
         }
 
         .modal {
@@ -102,164 +200,211 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         .modal-content {
-            background-color: #757474;
+            background-color: #2c2c2c;
             margin: 15% auto;
-            padding: 20px;
-            justify-content: center;
-            border-radius: 8px;
-            width: 80%;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
             max-width: 500px;
-            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h4 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .modal-content p {
+            color: #ddd;
+            font-size: 16px;
+            text-align: center;
+            margin: 20px 0;
         }
 
         .modal-footer {
             text-align: center;
-            margin-top: 20px;
         }
 
         .modal-close {
             background-color: #4CAF50;
             color: white;
-            padding: 10px 20px;
+            padding: 10px 25px;
             border: none;
-            border-radius: 5px;
+            border-radius: 6px;
+            font-size: 16px;
             cursor: pointer;
+            transition: background-color 0.3s ease;
         }
 
-        .manager-list {
-            max-width: 800px;
-            margin: 30px auto;
+        .modal-close:hover {
+            background-color: #3e9142;
         }
 
-        .manager-list h3 {
-            text-align: center;
-            margin-bottom: 20px;
+        /* Custom scrollbar for the manager grid */
+        .manager-grid::-webkit-scrollbar {
+            width: 8px;
         }
 
-        .manager-cards {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
-
-        .manager-card {
-            background-color: #1c1c1c;
-            padding: 20px;
+        .manager-grid::-webkit-scrollbar-track {
+            background: #1e1e1e;
             border-radius: 10px;
-            width: 200px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
         }
 
-        .manager-card img {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            margin-bottom: 10px;
-            border: 2px solid #555;
+        .manager-grid::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 10px;
         }
 
-        .manager-card h4 {
-            margin: 10px 0;
+        .manager-grid::-webkit-scrollbar-thumb:hover {
+            background: #555;
         }
 
-        .manager-card p {
-            font-size: 0.9em;
-            color: #ccc;
+        @media (max-width: 992px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .managers-section,
+            .form-section {
+                max-width: 100%;
+            }
+
+            .manager-grid {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
-<div class="navbar" style="position: fixed; top: 0; width: 100%; z-index: 100;"></div>
-    <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--     <script>
-        localStorage.setItem('userRole', 'admin');
-    </script> -->
-</div>
-<div class="manager-list">
-    <h3>Current Managers</h3>
-    <div class="manager-cards">
-        <!-- Manager 1 -->
-        <div class="manager-card">
-            <img src="/GPA-FrontEnd/public/images/manager1.png" alt="Manager 1 Photo">
-            <h4>John Fernando</h4>
-            <p>john@example.com</p>
-        </div>
-
-        <!-- Manager 2 -->
-        <div class="manager-card">
-            <img src="/GPA-FrontEnd/public/images/manager2.jpg" alt="Manager 2 Photo">
-            <h4>Kavindu Perera</h4>
-            <p>kavindu@example.com</p>
-        </div>
-
-        <!-- Manager 3 -->
-        <div class="manager-card">
-            <img src="/GPA-FrontEnd/public/images/manager3.jpg" alt="Manager 3 Photo">
-            <h4>Malin Ekanayake</h4>
-            <p>malin.brown@example.com</p>
-        </div>
-    </div>
-</div>
-<br/>
-<div class="form-container">
-        <h2>Add a New Manager</h2>
-
-        <?php if (!empty($error)): ?>
-            <p class="error"><?php echo $error; ?></p>
-        <?php endif; ?>
-
-        <?php if (!empty($success)): ?>
-            <p class="success"><?php echo $success; ?></p>
-        <?php endif; ?>
-
-        <form  method="POST" action="/GPA-FrontEnd/users/addManager" enctype="multipart/form-data">
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" required>
-            </div>
-            <span class = "form-invalid"><?php echo isset($data['name_err']) ?  $data ['name_err']: '';?> </span>
-
-            <div class="form-group">
-                <label for="contactNumber">Contact Number</label>
-                <input type="contactNumber" id="contactNumber" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required>
-            </div>
-            <span class = "form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data ['contactNumber_err']: '';?> </span>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" required>
-            </div>
-            <span class = "form-invalid"><?php echo isset($data['email_err']) ?  $data ['email_err']: '';?> </span>
-
-
-            <div class="form-group">
-                <label for="password">password</label>
-                <input type="password" id="password" name="password" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required>
-            </div>
-            <span class = "form-invalid"><?php echo isset($data['password_err']) ?  $data ['password_err']: '';?> </span>
-
-            <div class="form-group">
-                <label for="password">Confirm password</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" value="<?php echo isset($data['confirmPassword']) ? htmlspecialchars($data['confirmPassword']) : ''; ?>" required>
-            </div>
-            <span class = "form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data ['confirmPassword_err']: '';?> </span>
-
-            <div class="form-buttons">
-                <button type="submit">Add Manager</button>
-            </div>
-        </form>
+    <div class="navbar">
+        <?php include APPROOT . '/views/components/navbar.php'; ?>
     </div>
 
+    <div class="page-container">
+        <div class="page-title">
+            <h1>Manager Administration</h1>
+            <p>Add and manage staff with administrative access to the GPA system</p>
+        </div>
 
- <!-- Modal Structure -->
- <div id="feedbackModal" class="modal">
+        <div class="content-wrapper">
+            <!-- In the managers section of the view -->
+            <div class="managers-section">
+                <div class="section-header">
+                    <h2>Current Managers</h2>
+                </div>
+                <div class="manager-grid">
+                    <?php if (!empty($data['managers'])) : ?>
+                        <?php foreach ($data['managers'] as $manager) : ?>
+                            <div class="manager-card">
+                                <img src="/GPA-FrontEnd/public/<?php echo !empty($manager->profileImage) ? $manager->profileImage : 'uploads/managers/default.png'; ?>"
+                                    alt="Manager Photo" class="manager-image">
+                                <div class="manager-info">
+                                    <h4><?php echo htmlspecialchars($manager->name); ?></h4>
+                                    <p><?php echo htmlspecialchars($manager->email); ?></p>
+                                    <p><i class="fas fa-phone-alt"></i> <?php echo htmlspecialchars($manager->contactNumber); ?></p>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else : ?>
+                        <p class="text-center">No managers found</p>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <div class="form-section">
+            <div class="section-header">
+                <h2>Add New Manager</h2>
+            </div>
+            <div class="form-container">
+                <form method="POST" action="/GPA-FrontEnd/Admin/addManagers" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-control" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" placeholder="Enter manager's full name">
+                        <span class="form-invalid"><?php echo isset($data['name_err']) ? $data['name_err'] : ''; ?></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number</label>
+                        <input type="text" id="contactNumber" name="contactNumber" class="form-control" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" placeholder="Enter contact number">
+                        <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ? $data['contactNumber_err'] : ''; ?></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" placeholder="Enter email address">
+                        <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Create a strong password">
+                        <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm password">
+                        <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileImage">Profile Image (Optional)</label>
+                        <input type="file" id="profileImage" name="image" class="form-control" accept="image/*">
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='/GPA-FrontEnd/Pages/admindashboard'">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Manager</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        </div>
+
+        
+    </div>
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="feedbackModal" class="modal">
         <div class="modal-content">
             <h4 id="modalTitle"></h4>
             <p id="modalMessage"></p>
@@ -282,7 +427,7 @@
             document.getElementById('feedbackModal').style.display = 'none';
             // Redirect if it was a success message
             if (document.getElementById('modalTitle').textContent === 'Success') {
-                window.location.href = '<?php echo URLROOT; ?>/users/addManager';
+                window.location.href = '<?php echo URLROOT; ?>/Admin/addManagers';
             }
         }
 
@@ -302,6 +447,66 @@
                 );
             });
         <?php endif; ?>
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            let valid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const contactNumber = document.getElementById('contactNumber');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+
+            // Clear previous error messages
+            document.querySelectorAll('.form-invalid').forEach(el => el.textContent = '');
+
+            // Validate name
+            if (name.value.trim() === '') {
+                document.querySelector('[for="name"] + input + .form-invalid').textContent = 'Name is required';
+                valid = false;
+            }
+
+            // Validate email
+            if (email.value.trim() === '') {
+                document.querySelector('[for="email"] + input + .form-invalid').textContent = 'Email is required';
+                valid = false;
+            } else if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+                document.querySelector('[for="email"] + input + .form-invalid').textContent = 'Please enter a valid email address';
+                valid = false;
+            }
+
+            // Validate contact number
+            if (contactNumber.value.trim() === '') {
+                document.querySelector('[for="contactNumber"] + input + .form-invalid').textContent = 'Contact number is required';
+                valid = false;
+            } else if (!/^[0-9+\s-]{10,15}$/.test(contactNumber.value.trim())) {
+                document.querySelector('[for="contactNumber"] + input + .form-invalid').textContent = 'Please enter a valid contact number';
+                valid = false;
+            }
+
+            // Validate password
+            if (password.value.trim() === '') {
+                document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password is required';
+                valid = false;
+            } else if (password.value.length < 6) {
+                document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password must be at least 6 characters';
+                valid = false;
+            }
+
+            // Validate confirm password
+            if (confirmPassword.value.trim() === '') {
+                document.querySelector('[for="confirmPassword"] + input + .form-invalid').textContent = 'Please confirm your password';
+                valid = false;
+            } else if (password.value !== confirmPassword.value) {
+                document.querySelector('[for="confirmPassword"] + input + .form-invalid').textContent = 'Passwords do not match';
+                valid = false;
+            }
+
+            // Prevent form submission if validation fails
+            if (!valid) {
+                e.preventDefault();
+            }
+        });
     </script>
 </body>
 
