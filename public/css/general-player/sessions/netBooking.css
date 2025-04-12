@@ -74,49 +74,166 @@ label {
     color: #b6b6b6;
 }
 
-/* Booking Details */
+/* Enhanced Booking Details Section */
 .booking-details-section {
     color: white;
     margin-left: 0px;
     padding: 20px;
     width: 550px;
-    background-color: transparent;
-    max-height: calc(100vh - 200px); /* Set max height based on the calendar's height */
-    overflow-y: auto; /* Enable scrolling if content exceeds max height */
-    transition: height 0.3s ease-in-out; /* Smooth height transition */
+    background-color: rgba(25, 25, 25, 0.6);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    transition: all 0.3s ease;
 }
 
-/* Booking item styling */
-.booking-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    border-bottom: 1px solid #ccc;
-}
-
-.booking-detail {
-    display: flex;
-    gap: 20px;
-    color: #e3e1e1;
-    font-size: 15px;
-    margin-top: 25px;
-}
-
-.booking-item span {
+.booking-details-section h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 12px;
+    color: #e6e6e6;
     font-weight: 600;
-    gap: 20px;
+}
+
+.booking-details-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #8b0000, #420000);
+    border-radius: 2px;
+}
+
+/* Booking list styling */
+#booking-details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#booking-details-list li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+}
+
+#booking-details-list li:last-child {
+    border-bottom: none;
+}
+
+/* Booking item layout */
+.booking-detail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px 14px;
+    color: #c9c9c9;
+    font-size: 15px;
+    padding: 10px;
+    background-color: rgba(40, 40, 40, 0.5);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.booking-detail:hover {
+    background-color: rgba(50, 50, 50, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+.booking-detail-item {
+    padding: 6px 12px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 8px;
+    background-color: rgba(30, 30, 30, 0.7);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.booking-detail-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.booking-detail-item:hover {
+    background-color: rgba(40, 40, 40, 0.8);
+}
+
+.booking-detail-item i {
+    color: #ededed;
+    width: 20px;
+    text-align: center;
+}
+
+.booking-detail-item span {
+    color: #d0d0d0;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+/* Price styling within booking item */
+.booking-detail .price {
+    color: #e0e0e0;
+    font-weight: 600;
+    font-size: 16px;
+    grid-column: 3;
+    justify-self: end;
 }
 
 .remove-booking {
-    color: #f2f2f2;
+    color: #a5a5a5;
     cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
-    margin-left: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    background-color: rgba(139, 0, 0, 0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 
 .remove-booking:hover {
-    text-decoration: underline;
+    background-color: rgba(139, 0, 0, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.remove-booking i {
+    font-size: 12px;
+}
+
+/* Total price section */
+.total-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.total-price span:first-child {
+    font-size: 18px;
+    font-weight: 500;
+    color: #d0d0d0;
+}
+
+#total-price-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Header Background */
@@ -143,29 +260,24 @@ label {
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     animation: moveDown 5s infinite alternate ease-in-out; /* Smooth vertical animation */
 }
-/* Total Price Section */
-.total-price {
-    margin-top: 40px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 16px;
-    font-weight: bold;
-}
+
 
 /* Continue Button */
 /* Adjust button styles for better UX */
 #continue-button {
-    margin-top: 30px;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    background-color: #525252;
-    color: white;
+    margin-top: 25px;
+    width: 25%;
     padding: 10px;
+    font-size: 16px;
     font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #5b5a5a, #3a3a3a);
+    color: white;
     border: none;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
 }
 
 #continue-button:disabled {

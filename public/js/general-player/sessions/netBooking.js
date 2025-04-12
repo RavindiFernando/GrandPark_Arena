@@ -510,11 +510,22 @@ function updateBookingDetails() {
             bookingItem.classList.add('booking-item');
             bookingItem.innerHTML = `
                 <div class="booking-detail">
-                    <i class="fas fa-calendar-day icon"></i><span>${booking.date}</span> - 
-                    <i class="fas fa-clock icon"></i><span>${booking.timeSlot}</span> 
-                    <i class="fas fa-location-dot icon"></i><span>${booking.venue}</span>
-                    <span> Rs. ${booking.price}</span>
-                    <a href="#" class="remove-booking" data-index="${index}">Remove</a>
+                    <div class="booking-detail-item">
+                        <i class="fas fa-calendar-day icon"></i>
+                        <span>${booking.date}</span>
+                    </div>
+                    <div class="booking-detail-item">
+                        <i class="fas fa-clock icon"></i>
+                        <span>${booking.timeSlot}</span>
+                    </div>
+                    <div class="booking-detail-item">
+                        <i class="fas fa-map-marker-alt icon"></i>
+                        <span>${booking.venue}</span>
+                    </div>
+                    <div class="price">Rs. ${booking.price.toFixed(2)}</div>
+                    <a href="#" class="remove-booking" data-index="${index}">
+                        <i class="fas fa-times-circle"></i> Remove
+                    </a>
                 </div>
             `;
             bookingDetailsList.appendChild(bookingItem);

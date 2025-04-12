@@ -1,6 +1,4 @@
 // Calendar and Booking System
-
-// DOM Elements
 const venueSelect = document.getElementById('venue-select');
 const calendarGrid = document.getElementById('calendar-grid');
 const timeSlots = document.getElementById('time-slots');
@@ -10,7 +8,6 @@ const nextMonthButton = document.getElementById('next-month');
 const currentDateElement = document.querySelector('.current-date');
 const currentMonthYearElement = document.querySelector('.current-monthyear');
 
-// Time slot configurations
 const allTimeSlots = [
     "08:00 - 09:00",
     "09:00 - 10:00",
@@ -28,7 +25,6 @@ const allTimeSlots = [
     "21:00 - 22:00"
 ];
 
-// State variables
 let currentDate = new Date();
 let selectedDate = null;
 let bookingData = [];
@@ -64,7 +60,19 @@ function showCustomAlert(message, callback) {
     okButton.focus();
 }
 
-// Initialize booking system
+// Utility function to normalize time strings (remove seconds if present)
+function normalizeTime(timeString) {
+    if (!timeString) return '';
+    
+    // If the time includes seconds (HH:MM:SS format)
+    if (timeString.split(':').length > 2) {
+        const parts = timeString.split(':');
+        return `${parts[0]}:${parts[1]}`;
+    }
+    
+    return timeString;
+}
+
 async function initializePrivateCoaching() {
     bookingData = await fetchPrivateCoachingData();
     renderCalendar();
@@ -76,7 +84,6 @@ async function initializePrivateCoaching() {
 }
 
 
-// Add function to fetch coach availability
 async function fetchCoachAvailability(coachId, date) {
     try {
         // Skip if no coach selected
@@ -89,7 +96,8 @@ async function fetchCoachAvailability(coachId, date) {
         
         console.log(`Fetching availability for coach ${coachId} on ${formattedDate}`);
         
-        const response = await fetch(`/GPA-FrontEnd/coach/getAvailability?coachId=${coachId}&date=${formattedDate}`);
+        // Using PrivateCoaching controller instead of Coach controller
+        const response = await fetch(`/GPA-FrontEnd/privateCoaching/getCoachAvailability?coachId=${coachId}&date=${formattedDate}`);
         if (!response.ok) throw new Error('Failed to fetch coach availability');
         
         const data = await response.json();
@@ -100,6 +108,7 @@ async function fetchCoachAvailability(coachId, date) {
         return [];
     }
 }
+
 
 // Fetch booking data from server
 async function fetchPrivateCoachingData() {
@@ -246,8 +255,6 @@ async function isSlotAvailable(date, timeSlot, bookedSlots, venue) {
     const slotStartMins = getMinutes(slotStart);
     const slotEndMins = getMinutes(slotEnd);
 
-    // Check if the slot overlaps with any booked slots
-    // Now filtering by venue as well
     const isOverlapping = bookedSlots.some(booking => {
         // Only consider bookings for the selected venue
         if (booking.venue !== venue) {
@@ -319,8 +326,8 @@ async function updateCalendarState() {
             const fromDate = formatDate(firstDay);
             const toDate = formatDate(lastDay);
             
-            // Fetch availability for the entire month
-            const response = await fetch(`/GPA-FrontEnd/coach/getMonthlyAvailability?coachId=${coachId}&fromDate=${fromDate}&toDate=${toDate}`);
+            // Using PrivateCoaching controller instead of Coach controller
+            const response = await fetch(`/GPA-FrontEnd/privateCoaching/getMonthlyAvailability?coachId=${coachId}&fromDate=${fromDate}&toDate=${toDate}`);
             if (response.ok) {
                 monthAvailability = await response.json();
                 console.log('Monthly availability:', monthAvailability);
@@ -384,7 +391,10 @@ async function updateCalendarState() {
         }
     });
 
-    renderTimeSlots(bookedSlots);
+    // If a date is selected, update time slots
+    if (selectedDate) {
+        renderTimeSlots(bookedSlots);
+    }
 }
 
 function addBookedSlotsIndicators() {
@@ -392,7 +402,7 @@ function addBookedSlotsIndicators() {
     updateCalendarState();
 }
 
-// Update renderTimeSlots to check coach availability
+// Final fixed renderTimeSlots function with exact time comparison
 async function renderTimeSlots(bookedSlots) {
     timeSlots.innerHTML = '';
 
@@ -408,38 +418,52 @@ async function renderTimeSlots(bookedSlots) {
     
     console.log('Rendering time slots for date:', dateString, 'venue:', venue, 'coach:', coachId);
 
-    // Fetch coach availability if a coach is selected
-    let coachAvailability = [];
+    // Get available time slots for the coach if selected
+    let availableStartTimes = [];
     if (coachId && coachId !== "0" && coachId !== "") {
-        coachAvailability = await fetchCoachAvailability(coachId, dateString);
+        try {
+            const response = await fetch(`/GPA-FrontEnd/privateCoaching/getCoachAvailability?coachId=${coachId}&date=${dateString}`);
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Coach availability data:', data);
+                
+                // Extract just the start times for easier comparison, and normalize them
+                availableStartTimes = data.map(slot => {
+                    // Some databases might return times with seconds, so we'll normalize by removing seconds
+                    const timeParts = slot.startTime.split(':');
+                    return `${timeParts[0]}:${timeParts[1]}`;
+                });
+                console.log('Available start times (normalized):', availableStartTimes);
+            } else {
+                console.error('Failed to fetch coach availability:', response.status);
+            }
+        } catch (error) {
+            console.error('Error fetching coach availability:', error);
+        }
     }
 
-    // Create a time slot button for each time slot
+    // Create a time slot button for each time slot in the allTimeSlots array
     allTimeSlots.forEach(slot => {
         const slotButton = document.createElement('button');
         slotButton.classList.add('time-slot');
         slotButton.textContent = slot;
-
+        
+        // Extract and normalize the start time from the slot (format: "HH:MM - HH:MM")
+        const slotStart = slot.split(' - ')[0];
+        
+        console.log(`Processing slot: ${slot}, start time: ${slotStart}`);
+        
         // Check if this slot is in the past
         const isPast = isDateTimePast(selectedDate, slot);
         
-        // Find if this slot is already booked
-        const isBooked = bookedSlots.some(booking => {
-            // Handle different booking data formats
-            let bookingStart, bookingEnd;
-            
-            if (booking.startTime && booking.endTime) {
-                bookingStart = booking.startTime;
-                bookingEnd = booking.endTime;
-            } else if (booking.timeSlots) {
-                const [start, end] = booking.timeSlots.split(' - ');
-                bookingStart = start;
-                bookingEnd = end;
-            } else {
-                return false;
+        // Check if this venue is already booked for this slot
+        const isVenueBooked = bookedSlots.some(booking => {
+            // Normalize booking start time if it has seconds
+            let bookingStart = booking.startTime;
+            if (bookingStart && bookingStart.split(':').length > 2) {
+                const parts = bookingStart.split(':');
+                bookingStart = `${parts[0]}:${parts[1]}`;
             }
-            
-            const [slotStart, slotEnd] = slot.split(' - ');
             
             return booking.date === dateString && 
                    booking.venue === venue &&
@@ -447,13 +471,14 @@ async function renderTimeSlots(bookedSlots) {
         });
         
         // Check if this slot is available for the selected coach
-        const isAvailableForCoach = !coachId || coachId === "0" || coachId === "" || 
-            coachAvailability.some(availability => {
-                const [slotStart] = slot.split(' - ');
-                return availability.date === dateString && 
-                       availability.startTime === slotStart &&
-                       availability.coachId === coachId;
-            });
+        // If no coach is selected, all slots are available
+        // If a coach is selected, check if this slot's start time matches any available start time
+        let isAvailableForCoach = true;
+        
+        if (coachId && coachId !== "0" && coachId !== "") {
+            isAvailableForCoach = availableStartTimes.includes(slotStart);
+            console.log(`Slot ${slotStart} available for coach: ${isAvailableForCoach}`);
+        }
         
         // Check if this slot is already in our selected bookings
         const isSelected = selectedBookings.some(booking => 
@@ -466,15 +491,16 @@ async function renderTimeSlots(bookedSlots) {
         if (isSelected) {
             slotButton.classList.add('selected-slot');
             slotButton.disabled = true;
+            slotButton.title = 'You have selected this time slot';
         } else if (isPast) {
             slotButton.classList.add('disabled', 'past-slot');
             slotButton.disabled = true;
             slotButton.title = 'This time slot is in the past';
-        } else if (isBooked) {
+        } else if (isVenueBooked) {
             slotButton.classList.add('disabled', 'booked-slot');
             slotButton.disabled = true;
-            slotButton.title = 'This time slot is already booked';
-        } else if (!isAvailableForCoach && coachId && coachId !== "0" && coachId !== "") {
+            slotButton.title = 'This venue is already booked for this time slot';
+        } else if (!isAvailableForCoach) {
             slotButton.classList.add('disabled', 'unavailable-slot');
             slotButton.disabled = true;
             slotButton.title = 'Coach is not available during this time slot';
@@ -496,7 +522,6 @@ function updateBookingPrice() {
     return chargePerHour;
 }
 
-// Update handleSlotSelection to ensure coach is selected and slot is available
 function handleSlotSelection(slot) {
     const coachSelect = document.getElementById('coach-select');
     const coachId = coachSelect.value;
@@ -523,64 +548,82 @@ function handleSlotSelection(slot) {
     const selectedCoach = coachSelect.options[coachSelect.selectedIndex].text;
     const chargePerHour = updateBookingPrice();
 
-    // Check availability once more before adding the booking
-    fetchCoachAvailability(coachId, selectedDateFormatted).then(availability => {
-        const [slotStart] = slot.split(' - ');
-        const isAvailable = availability.some(a => 
-            a.date === selectedDateFormatted && 
-            a.startTime === slotStart && 
-            a.coachId === coachId
-        );
-        
-        if (!isAvailable) {
-            showCustomAlert('This coach is not available for the selected time slot.');
-            return;
-        }
-        
-        const selectedBooking = {
-            date: selectedDateFormatted,
-            timeSlot: slot,
-            venue: venueSelect.value,
-            coach: selectedCoach,
-            coachId: coachId,
-            price: chargePerHour
-        };
+    // Extract the start time from the slot (format: "HH:MM - HH:MM")
+    const slotStart = slot.split(' - ')[0];
+    console.log(`Selected slot: ${slot}, start time: ${slotStart}`);
     
-        // Check for duplicates
-        const isDuplicate = selectedBookings.some(booking => 
-            booking.date === selectedBooking.date && 
-            booking.timeSlot === selectedBooking.timeSlot && 
-            booking.venue === selectedBooking.venue
-        );
+    // Check if the slot is already selected
+    const isDuplicate = selectedBookings.some(booking => 
+        booking.date === selectedDateFormatted && 
+        booking.timeSlot === slot && 
+        booking.venue === venueSelect.value
+    );
+
+    if (isDuplicate) {
+        showCustomAlert('This time slot is already selected.');
+        return;
+    }
     
-        if (isDuplicate) {
-            showCustomAlert('This time slot is already selected.');
-            return;
-        }
-    
-        // Add the booking to our selections
-        selectedBookings.push(selectedBooking);
-        
-        // Highlight the selected time slot and make it non-clickable
-        const slotButtons = document.querySelectorAll('.time-slot');
-        slotButtons.forEach(button => {
-            if (button.textContent === slot) {
-                button.classList.add('selected-slot');
-                button.disabled = true;
-                // Remove the click event listener to prevent any accidental clicks
-                button.replaceWith(button.cloneNode(true));
+    // Since the slot was clickable, it should be available
+    // If we're seeing issues, let's just double-check with the server
+    fetch(`/GPA-FrontEnd/privateCoaching/getCoachAvailability?coachId=${coachId}&date=${selectedDateFormatted}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log('Availability data for final check:', data);
+            
+            // Simple check - does the slot start time match any available start time?
+            const isAvailable = data.some(item => {
+                // Normalize the time from the server
+                const availStartTime = normalizeTime(item.startTime);
+                const matches = availStartTime === slotStart;
+                
+                console.log(`Comparing ${slotStart} with ${availStartTime}: ${matches ? 'MATCH' : 'no match'}`);
+                return matches;
+            });
+            
+            if (!isAvailable) {
+                console.log(`Slot ${slotStart} is not available despite being clickable. UI/server mismatch.`);
+                showCustomAlert('This coach is not available for the selected time slot.');
+                return;
             }
+            
+            // If we get here, the slot is available - add the booking
+            const selectedBooking = {
+                date: selectedDateFormatted,
+                timeSlot: slot,
+                venue: venueSelect.value,
+                coach: selectedCoach,
+                coachId: coachId,
+                price: chargePerHour
+            };
+            
+            console.log('Adding booking:', selectedBooking);
+            selectedBookings.push(selectedBooking);
+            
+            // Highlight the selected time slot and make it non-clickable
+            const slotButtons = document.querySelectorAll('.time-slot');
+            slotButtons.forEach(button => {
+                if (button.textContent === slot) {
+                    button.classList.add('selected-slot');
+                    button.disabled = true;
+                    // Remove the click event listener to prevent any accidental clicks
+                    button.replaceWith(button.cloneNode(true));
+                }
+            });
+            
+            updateBookingDetails();
+        })
+        .catch(error => {
+            console.error('Error checking availability:', error);
+            showCustomAlert('Error verifying availability. Please try again.');
         });
-        
-        updateBookingDetails();
-    });
 }
 
-// Update coach select event listener to refresh time slots based on availability
+// Complete updated coach select event listener
 document.getElementById('coach-select').addEventListener('change', async (event) => {
     const coachId = event.target.value;
     
-    // Display coach details if a function exists
+    // Display coach details
     if (typeof displayCoachDetails === 'function') {
         displayCoachDetails(coachId);
     }
@@ -588,29 +631,16 @@ document.getElementById('coach-select').addEventListener('change', async (event)
     // Update price if needed
     updateBookingPrice();
     
-    // Clear existing selections when changing coach
-    if (selectedBookings.length > 0) {
-        const shouldClear = confirm("Changing coach will clear your current selections. Continue?");
-        if (shouldClear) {
-            selectedBookings = [];
-            updateBookingDetails();
-        } else {
-            // Revert to previous selection
-            const previousCoachId = selectedBookings[0]?.coachId;
-            if (previousCoachId) {
-                event.target.value = previousCoachId;
-                return;
-            }
-        }
-    }
     
-    // Refresh time slots based on new coach selection
+    // First update the calendar state to reflect the new coach's availability
+    await updateCalendarState();
+    
+    // Then, if a date is already selected, refresh the time slots for that date
     if (selectedDate) {
-        fetchPrivateCoachingData().then(bookedSlots => {
-            renderTimeSlots(bookedSlots);
-        });
+        const bookedSlots = await fetchPrivateCoachingData();
+        await renderTimeSlots(bookedSlots);
     }
-})
+});
 
 function updateBookingDetails() {
     const bookingDetailsList = document.getElementById('booking-details-list');
@@ -626,12 +656,26 @@ function updateBookingDetails() {
             bookingItem.classList.add('booking-item');
             bookingItem.innerHTML = `
                 <div class="booking-detail">
-                    <i class="fas fa-calendar-day icon"></i><span>${booking.date}</span> - 
-                    <i class="fas fa-clock icon"></i><span>${booking.timeSlot}</span> 
-                    <i class="fas fa-location-dot icon"></i><span>${booking.venue}</span>
-                    <i class="fas fa-user icon"></i><span>${booking.coach}</span>
-                    <span> Rs. ${booking.price}</span>
-                    <a href="#" class="remove-booking" data-index="${index}">Remove</a>
+                    <div class="booking-detail-item">
+                        <i class="fas fa-calendar-day icon"></i>
+                        <span>${booking.date}</span>
+                    </div>
+                    <div class="booking-detail-item">
+                        <i class="fas fa-clock icon"></i>
+                        <span>${booking.timeSlot}</span>
+                    </div>
+                    <div class="booking-detail-item">
+                        <i class="fas fa-map-marker-alt icon"></i>
+                        <span>${booking.venue}</span>
+                    </div>
+                    <div class="booking-detail-item">
+                        <i class="fas fa-user icon"></i>
+                        <span>${booking.coach}</span>
+                    </div>
+                    <div class="price">Rs. ${booking.price.toFixed(2)}</div>
+                    <a href="#" class="remove-booking" data-index="${index}">
+                        <i class="fas fa-times-circle"></i> Remove
+                    </a>
                 </div>
             `;
             bookingDetailsList.appendChild(bookingItem);
@@ -694,18 +738,12 @@ venueSelect.addEventListener('change', () => {
     // No need to call addBookedSlotsIndicators() as it's now included in updateCalendarState
 });
 
-document.getElementById('coach-select').addEventListener('change', (event) => {
-    const coachId = event.target.value;
-    displayCoachDetails(coachId);
-    updateBookingPrice();
-});
-
-// Handle the 'Request Sent' button click
 document.getElementById('request-button').addEventListener('click', () => {
     if (selectedBookings.length === 0) {
         showCustomAlert('Please select at least one booking to continue.');
         return;
     }
+    
     const requestModal = document.getElementById('requestModal');
     const requestBookingDetails = document.getElementById('request-booking-details');
     requestBookingDetails.innerHTML = ''; // Clear any previous details
@@ -715,13 +753,11 @@ document.getElementById('request-button').addEventListener('click', () => {
         const bookingItem = document.createElement('div');
         bookingItem.classList.add('booking-detail-item');
         bookingItem.innerHTML = `
-            <div>
-                <i class="fas fa-calendar-day icon"></i><span>${booking.date}</span> -
-                <i class="fas fa-clock icon"></i><span>${booking.timeSlot}</span> 
-                <i class="fas fa-location-dot icon"></i><span>${booking.venue}</span>
-                <i class="fas fa-user icon"></i><span>${booking.coach}</span>
-                <span> Rs. ${booking.price}</span>
-            </div>
+            <i class="fas fa-calendar-day"></i><span>${booking.date}</span>
+            <i class="fas fa-clock"></i><span>${booking.timeSlot}</span>
+            <i class="fas fa-map-marker-alt"></i><span>${booking.venue}</span>
+            <i class="fas fa-user"></i><span>${booking.coach}</span>
+            <span style="margin-left: auto; font-weight: 600;">Rs. ${booking.price}</span>
         `;
         requestBookingDetails.appendChild(bookingItem);
     });
@@ -729,7 +765,6 @@ document.getElementById('request-button').addEventListener('click', () => {
     // Show the confirmation modal
     requestModal.style.display = 'flex';
 });
-
 // Handle the 'Yes' button in the confirmation modal
 document.getElementById('confirmYes').addEventListener('click', () => {
     const requestModal = document.getElementById('requestModal');
