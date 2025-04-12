@@ -29,8 +29,8 @@ class M_Coaches {
                 $lastInsertedCoachId = $lastInsertedRow->coachId;
     
                 // Insert into Users table with the last inserted coachId
-                $this->db->query('INSERT INTO Users (userId, email, password, userType) 
-                                 VALUES(:userId, :email, :password, :userType)');
+                $this->db->query('INSERT INTO Users (userId, email, password, userType,registration_date) 
+                                 VALUES(:userId, :email, :password, :userType, NOW())');
                 $this->db->bind(':userId', $lastInsertedCoachId);
                 $this->db->bind(':email', $data['email']);
                 $this->db->bind(':password', $data['password']);
