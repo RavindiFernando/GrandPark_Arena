@@ -114,7 +114,7 @@
     </div>
     <div id="requestModal" style="display: none;" >
         <div id="request-content">
-            <p>Are you sure you want to send request(s)?</p>
+            <p>Are you sure you want to book the following session(s)?</p>
             <div id="request-booking-details" class="booking-details"></div> <!-- Add this container -->
                 <div class="buttons">
                     <button id="confirmYes" class="confirm-button yes-button">Yes</button>

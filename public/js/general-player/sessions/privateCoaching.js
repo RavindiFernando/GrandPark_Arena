@@ -226,14 +226,15 @@ function selectDate(date) {
                    (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
     currentMonthYearElement.textContent = `${day}${suffix} ${selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
     
-    // Get booked slots for the current venue when a date is selected
-    const venue = venueSelect.value;
-    if (venue) {
-        fetchPrivateCoachingData().then(bookedSlots => {
-            renderTimeSlots(bookedSlots);
-        });
-    }
+    // REMOVED: Don't call renderTimeSlots here
+    // const venue = venueSelect.value;
+    // if (venue) {
+    //     fetchPrivateCoachingData().then(bookedSlots => {
+    //         renderTimeSlots(bookedSlots);
+    //     });
+    // }
     
+    // Only call updateCalendarState which will handle rendering time slots
     updateCalendarState();
 }
 
@@ -619,7 +620,6 @@ function handleSlotSelection(slot) {
         });
 }
 
-// Complete updated coach select event listener
 document.getElementById('coach-select').addEventListener('change', async (event) => {
     const coachId = event.target.value;
     
@@ -627,19 +627,15 @@ document.getElementById('coach-select').addEventListener('change', async (event)
     if (typeof displayCoachDetails === 'function') {
         displayCoachDetails(coachId);
     }
-    
-    // Update price if needed
+
     updateBookingPrice();
-    
-    
-    // First update the calendar state to reflect the new coach's availability
+
     await updateCalendarState();
-    
-    // Then, if a date is already selected, refresh the time slots for that date
-    if (selectedDate) {
+
+    /* if (selectedDate) {
         const bookedSlots = await fetchPrivateCoachingData();
         await renderTimeSlots(bookedSlots);
-    }
+    } */
 });
 
 function updateBookingDetails() {
