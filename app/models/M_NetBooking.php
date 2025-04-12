@@ -6,42 +6,56 @@ class M_NetBooking {
         $this->db = new Database();
     }
     
-    public function getBookedSlots($venue) {
-        $query = "
-            (SELECT 
-                date,
-                TIME_FORMAT(startTime, '%H:%i') as startTime,
-                TIME_FORMAT(ADDTIME(startTime, 
-                    CASE 
-                        WHEN sessionDuration = '2 hours' THEN '02:00:00'
-                        ELSE '01:00:00'
-                    END
-                ), '%H:%i') as endTime,
-                'academy' as sessionType,
-                venue
-            FROM academySession 
-            WHERE venue = :venue
-                AND date >= CURDATE()
-                AND status NOT IN ('Cancelled', 'Rejected'))
-            UNION ALL
-            (SELECT 
-                date,
-                TIME_FORMAT(startTime, '%H:%i') as startTime,
-                TIME_FORMAT(ADDTIME(startTime, '01:00:00'), '%H:%i') as endTime,
-                'private' as sessionType,
-                venue
-            FROM privateSession 
-            WHERE venue = :venue
-                AND date >= CURDATE()
-                AND status NOT IN ('Cancelled', 'Rejected'))
-            ORDER BY date, startTime
-        ";
-    
+    /* public function getUpcomingPrivateSessions()
+    {
+        $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime,  ps.status  
+                                    FROM privateSession ps
+                                    WHERE ps.status NOT IN ( "Completed", "Cancelled")
+                                    ORDER BY ps.date, ps.startTime;
+                                    ');
+
+
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: ");
+        }
+    } */
+
+    public function getBookedSlotsByVenue($venue) {
+        // Base query to get all active sessions
+        $query = 'SELECT 
+                    privateSessionId,
+                    date, 
+                    startTime,
+                    ADDTIME(startTime, "01:00:00") as endTime,
+                    venue,
+                    type as sessionType,
+                    status
+                  FROM privateSession 
+                  WHERE status NOT IN ("Completed", "Cancelled")';
+        
+        // Add venue filter if venue is provided
+        if (!empty($venue)) {
+            $query .= ' AND venue = :venue';
+        }
+        
+        $query .= ' ORDER BY date, startTime';
+        
         $this->db->query($query);
-        $this->db->bind(':venue', $venue);
-        return $this->db->resultSet();
+        
+        // Bind venue parameter if venue is provided
+        if (!empty($venue)) {
+            $this->db->bind(':venue', $venue);
+        }
+        
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            return [];
+        }
     }
-    
+   
     public function addPrivateSession($booking) {
         $this->db->query('INSERT INTO privateSession (
             coachId, playerId, date, startTime, venue, status, type, totalAmount, amountPaid

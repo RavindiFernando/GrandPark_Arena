@@ -57,10 +57,34 @@
                 </select>
     </div>
 
-    <!-- Container for calendar and booking details -->
-    <div class="booking-container">
-        <!-- Include the calendar component -->
-        <?php include APPROOT . '/views/components/calendar.php'; ?>
+        <!-- Container for calendar and booking details -->
+        <div class="booking-container">
+            <!-- Include the calendar component -->
+            <div class="calendar-container">
+            <div class="calendar-top">
+                <!-- <i class="fa fa-calendar-check" aria-hidden="true"></i> -->
+                <p class="current-date">27 Tuesday</p><span> , </span><p class="current-monthyear">January 2024</p> 
+            </div>
+            <div class="calendar-header">
+            <button id="prev-month" aria-label="Previous Month">&lt;</button>
+                <p id="current-month" aria-live="polite">July 2024</p>
+                <button id="next-month" aria-label="Next Month">&gt;</button>
+            </div>
+            <div class="calendar-body">
+                <div class="calendar-weekdays" role="rowgroup">
+                    <div role="columnheader">Sun</div>
+                    <div role="columnheader">Mon</div>
+                    <div role="columnheader">Tue</div>
+                    <div role="columnheader">Wed</div>
+                    <div role="columnheader">Thu</div>
+                    <div role="columnheader">Fri</div>
+                    <div role="columnheader">Sat</div>
+                    
+                </div>
+                <div class="calendar-grid" id="calendar-grid" role="grid"></div>
+            </div>
+            <div class="time-slots" id="time-slots" role="group"></div>
+        </div>
 
         <!-- Booking Details -->
         <div class="booking-details-section">
@@ -100,10 +124,25 @@
 
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNetBooking(); // Initialize net booking logic
+        });
 
+        // Add the upcoming sessions (booked slots) data
+        const bookedSessions = <?php echo json_encode(array_map(function($item) {
+            // Ensure consistent property names
+            return [
+                'privateSessionId' => $item->privateSessionId ?? $item['privateSessionId'] ?? null,
+                'date' => $item->date ?? $item['date'] ?? null,
+                'startTime' => $item->startTime ?? $item['startTime'] ?? $item->start_time ?? $item['start_time'] ?? null,
+            ];
+        }, $data['upcomingPrivateSessions'] ?? [])); ?>;
+
+        console.log('Booked sessions data:', bookedSessions);
+    </script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
-    <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
-    <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
+    <!-- <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script> -->
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> <!-- Net Booking specific logic -->
     
 
