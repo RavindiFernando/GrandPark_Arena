@@ -22,7 +22,18 @@
             $this->view('general-player/sessions/privateCoaching', $data);
         }
 
-                
+        public function getBookedSlots() {
+            // Get the venue parameter
+            $venue = isset($_GET['venue']) ? $_GET['venue'] : '';
+            
+            // Get booked slots filtered by venue
+            $bookedSlots = $this->privateCoachingModel->getBookedSlotsByVenue($venue);
+            
+            // Return as JSON
+            header('Content-Type: application/json');
+            echo json_encode($bookedSlots);
+        }
+
         public function create(){
             $data = json_decode(file_get_contents('php://input'), true);
 

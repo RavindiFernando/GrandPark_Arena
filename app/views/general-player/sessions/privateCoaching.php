@@ -38,8 +38,8 @@
                 <div class="venue-select-group">
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
-                <option value="" disabled selected>- Select -</option>
-                    <option value="Net A - Machine">Net A (With Bowling Machine)</option>
+                <option value="" disabled selected style="font-size: 15px;">- Select -</option>
+                    <option value="Net A - Machine" style="font-size: 15px;">Net A (With Bowling Machine)</option>
                     <option value="Net A">Net A</option>
                     <option value="Net B">Net B</option>
                     <option value="Net C">Net C</option>
@@ -75,7 +75,31 @@
     <!-- Container for calendar and booking details -->
     <div class="booking-container">
         <!-- Include the calendar component -->
-        <?php include APPROOT . '/views/components/calendar.php'; ?>
+        <div class="calendar-container">
+        <div class="calendar-top">
+            <!-- <i class="fa fa-calendar-check" aria-hidden="true"></i> -->
+             <p class="current-date">27 Tuesday</p><span> , </span><p class="current-monthyear">January 2024</p> 
+        </div>
+        <div class="calendar-header">
+        <button id="prev-month" aria-label="Previous Month">&lt;</button>
+            <p id="current-month" aria-live="polite">July 2024</p>
+            <button id="next-month" aria-label="Next Month">&gt;</button>
+        </div>
+        <div class="calendar-body">
+            <div class="calendar-weekdays" role="rowgroup">
+                <div role="columnheader">Sun</div>
+                <div role="columnheader">Mon</div>
+                <div role="columnheader">Tue</div>
+                <div role="columnheader">Wed</div>
+                <div role="columnheader">Thu</div>
+                <div role="columnheader">Fri</div>
+                <div role="columnheader">Sat</div>
+                
+            </div>
+            <div class="calendar-grid" id="calendar-grid" role="grid"></div>
+        </div>
+        <div class="time-slots" id="time-slots" role="group"></div>
+    </div>
 
         <!-- Booking Details -->
         <div class="booking-details-section">
@@ -85,7 +109,7 @@
                 <span>Total Price:</span>
                 <span id="total-price-value">Rs. 0.00</span>
             </div>
-            <button id="request-button">Send Request</>
+            <button id="request-button">Continue</>
         </div>
     </div>
     <div id="requestModal" style="display: none;" >
@@ -145,9 +169,14 @@
 });
 
 </script>
-
+    <script>
+        // Ensure the JavaScript is executed after the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNetBooking(); // Initialize net booking logic
+        });
+    </script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
-    <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script>
+    <!-- <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script> -->
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/privateCoaching.js?v=<?php echo time(); ?>"></script>
 </body>

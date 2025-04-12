@@ -615,9 +615,6 @@ function handleContinueClick() {
 
 // Handle payment submission
 function handlePayNow() {
-    // Uncommenting debug function if needed
-    // debugBookingData();
-
     if (!selectedBookings || selectedBookings.length === 0) {
         console.error('No bookings selected');
         showCustomAlert('Please select at least one time slot before proceeding.');
@@ -636,6 +633,9 @@ function handlePayNow() {
 
     try {
         console.log('Creating booking details for selected bookings:', selectedBookings);
+        
+        // Calculate per-booking amount paid (distribute payment across bookings)
+        const perBookingAmountPaid = amountToPay / selectedBookings.length;
         
         const bookingDetails = selectedBookings.map(booking => {
             // Log each booking as we process it
@@ -658,11 +658,12 @@ function handlePayNow() {
                 coachId: "-",
                 date: booking.date,
                 startTime: startTime,
+                endTime: endTime, // Add the end time to ensure complete booking data
                 venue: booking.venue,
-                status: amountToPay >= totalAmount ? "Fully Paid" : "Partially Paid",
+                status: "Upcoming",
                 type: "Net Booking",
                 totalAmount: booking.price,
-                amountPaid: amountToPay
+                amountPaid: perBookingAmountPaid // Distribute payment equally among bookings
             };
 
             console.log('Created booking detail:', bookingDetail);

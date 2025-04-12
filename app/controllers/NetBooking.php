@@ -42,7 +42,7 @@
     
             foreach ($data['bookings'] as &$booking) {
                 $booking['playerId'] = $_SESSION['user_id'];
-                $booking['status'] = 'Confirmed'; // Mark the booking as confirmed
+                $booking['status'] = 'Upcoming'; // Mark the booking as confirmed
             $booking['amountPaid'] = $data['amountPaid'];
             }
     
