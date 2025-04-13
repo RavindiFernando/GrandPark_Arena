@@ -1,111 +1,132 @@
+/* Navbar */
 .navbar {
     width: 100%;
-    margin-bottom: 20px;
     position: fixed;
     top: 0;
-    background-color: #000; /* Ensure the navbar has a background color */
-    z-index: 1000; /* Ensure the navbar is above other content */
+    background-color: #1a1a1a; /* Softer black */
+    z-index: 1000;
+    border-bottom: 1px solid red;
 }
 
+/* Main container */
 .tournament-container {
-    width: 80%;
-    margin: 40px auto;
-    padding: 20px;
-    background-color: #9e9d9d;
+    width: 85%;
+    margin: 70px auto;
+    padding: 30px;
+    background-color: #1e1e1e; /* Dark but not full black */
     border-radius: 15px;
+    color: #fff;
 }
 
+/* Tab Header */
 .tab-header {
     display: flex;
-    margin-bottom: 20px;
     justify-content: flex-start;
+    margin-bottom: 20px;
 }
 
 .tab-button {
-    flex: 1;
-    padding: 10px;
+    padding: 10px 20px;
+    background-color: #2c2c2c;
     border: none;
-    background-color: #878383;
     border-radius: 10px 10px 0 0;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
     color: white;
     cursor: pointer;
     margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.tab-button:hover {
+    background-color: #383838;
 }
 
 .tab-button.active {
-    background-color: black;
+    background-color: rgb(188, 7, 7);
+    color: #fff;
 }
 
-.header {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 20px;
-}
-
-#category {
-    padding: 10px;
-    font-size: 16px;
-    border-radius: 5px;
-    background-color: #fff;
-    margin-right: 15px;
-    border: 1px solid #ccc;
-    width: 200px;
-}
-
+/* Tournament Table */
 .tournament-table {
     width: 100%;
 }
 
+/* Table Rows */
 .table-row {
     display: flex;
     justify-content: space-between;
-    background-color: white;
+    background-color: #2a2a2a;
     padding: 15px;
-    border-radius: 5px;
+    border-radius: 8px;
     margin-bottom: 10px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
 }
 
+.table-row:hover {
+    background-color: #333;
+}
+
+/* Table Cells */
 .table-cell {
     flex: 1;
     text-align: center;
     font-size: 16px;
-    color: #333;
-}
-
-.table-cell.head {
-    font-weight: bold;
-    color: #333;
-}
-
-.head-row {
-    background-color: transparent;
-    color: #333;
-    font-size: 18px;
-    margin-bottom: 15px;
+    color: #f2f2f2;
+    padding: 0 10px;
 }
 
 .name {
     flex: 2;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.update-button,
+.delete-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s ease;
 }
 
 .update-button {
     background-color: #4CAF50;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 16px;
-    display: inline-block; /* Ensure it behaves like a button */
-    text-decoration: none;
 }
 
 .update-button:hover {
-    background-color: #45a049;
+    background-color: #43a047;
 }
 
+.delete-button {
+    background-color: #e53935;
+}
 
+.delete-button:hover {
+    background-color: #c62828;
+}
 
+/* No tournaments message */
+.no-tournaments {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    font-style: italic;
+    font-size: 16px;
+}
