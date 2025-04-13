@@ -226,15 +226,6 @@ function selectDate(date) {
                    (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
     currentMonthYearElement.textContent = `${day}${suffix} ${selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
     
-    // REMOVED: Don't call renderTimeSlots here
-    // const venue = venueSelect.value;
-    // if (venue) {
-    //     fetchPrivateCoachingData().then(bookedSlots => {
-    //         renderTimeSlots(bookedSlots);
-    //     });
-    // }
-    
-    // Only call updateCalendarState which will handle rendering time slots
     updateCalendarState();
 }
 
@@ -762,9 +753,9 @@ document.getElementById('request-button').addEventListener('click', () => {
     requestModal.style.display = 'flex';
 });
 
+// Add this code before your fetch call in the confirmYes event handler
 document.getElementById('confirmYes').addEventListener('click', () => {
     const requestModal = document.getElementById('requestModal');
-
     requestModal.style.display = 'none';
 
     const bookingDetails = selectedBookings.map(booking => {
@@ -783,6 +774,14 @@ document.getElementById('confirmYes').addEventListener('click', () => {
         };
     });
 
+    // DEBUGGING: Log the details of all bookings being sent
+    console.log('------- BOOKING DETAILS BEING SENT TO SERVER -------');
+    console.log('Total bookings:', bookingDetails.length);
+    bookingDetails.forEach((booking, index) => {
+        console.log(`Booking ${index + 1}:`, JSON.stringify(booking, null, 2));
+    });
+    console.log('----------------------------------------------------');
+
     // Send data to the server to create Stripe checkout session
     fetch('/GPA-FrontEnd/sessionPayment/createCheckoutSession', {
         method: 'POST',
@@ -791,17 +790,23 @@ document.getElementById('confirmYes').addEventListener('click', () => {
         },
         body: JSON.stringify({ bookings: bookingDetails })
     })
-    .then(response => response.json())
+    .then(response => {
+        console.log('Response status:', response.status);
+        return response.json();
+    })
     .then(data => {
+        console.log('Server response:', data);
         if (data.success) {
-            // Redirect to Stripe checkout
+            // Log before redirect
+            console.log('Redirecting to Stripe:', data.url);
             window.location.href = data.url;
         } else {
+            console.error('Payment processing failed:', data.message);
             showCustomAlert('Failed to process payment: ' + (data.message || 'Unknown error'));
         }
     })
     .catch(error => {
-        console.error('Error:', error);
+        console.error('Fetch error:', error);
         showCustomAlert('An error occurred while processing payment. Please try again later.');
     });
 });

@@ -131,26 +131,22 @@ class M_PrivateCoaching
             return [];
         }
     }
-    public function addPrivateSession($booking, $transactionId = null) {
-        error_log('Starting addPrivateSession with data: ' . print_r($booking, true));
-        error_log('Transaction ID: ' . ($transactionId ? $transactionId : 'null'));
-        
-        // Generate a unique reference code for this specific booking
+    public function addPrivateSession($booking, $transactionId = null)
+    {
+        // Generate a unique reference code
         $bookingRef = 'REF-' . uniqid() . '-' . rand(1000, 9999);
         
-        // Start a transaction to ensure both operations succeed or fail together
-        $this->db->beginTransaction();
-        error_log('Database transaction started');
-        
         try {
-            // 1. First insert the private session with a unique reference code
+            // Start a transaction
+            $this->db->beginTransaction();
+            
+            // 1. Insert the private session
             $query = 'INSERT INTO privateSession (coachId, playerId, date, startTime, venue, status, type, totalAmount, amountPaid, referenceCode) 
                      VALUES (:coachId, :playerId, :date, :startTime, :venue, :status, :type, :totalAmount, :amountPaid, :referenceCode)';
             
-            error_log('Preparing query: ' . $query);
             $this->db->query($query);
-        
-            // Bind the parameters
+            
+            // Bind parameters
             $this->db->bind(':coachId', $booking['coachId']);
             $this->db->bind(':playerId', $booking['playerId']);
             $this->db->bind(':date', $booking['date']);
@@ -162,45 +158,46 @@ class M_PrivateCoaching
             $this->db->bind(':amountPaid', $booking['amountPaid']);
             $this->db->bind(':referenceCode', $bookingRef);
             
-            error_log('Parameters bound: coachId=' . $booking['coachId'] . 
-                      ', playerId=' . $booking['playerId'] . 
-                      ', date=' . $booking['date'] . 
-                      ', startTime=' . $booking['startTime'] . 
-                      ', referenceCode=' . $bookingRef);
-        
             $result = $this->db->execute();
             if (!$result) {
-                error_log('Failed to execute private session insert');
                 throw new Exception("Failed to insert private session");
-            } else {
-                error_log('Private session insert executed successfully');
             }
-        
-            // Get the ID using the unique reference code we just created
+            
+            // 2. Get the generated session ID
             $this->db->query('SELECT privateSessionId FROM privateSession WHERE referenceCode = :referenceCode');
             $this->db->bind(':referenceCode', $bookingRef);
-            
             $this->db->execute();
             $result = $this->db->single();
             
             if (!$result || !isset($result->privateSessionId)) {
-                error_log('Failed to retrieve newly created session ID');
-                throw new Exception("Failed to retrieve newly created session ID");
+                throw new Exception("Failed to retrieve session ID");
             }
             
             $privateSessionId = $result->privateSessionId;
-            error_log('Retrieved privateSessionId: ' . $privateSessionId . ' using referenceCode: ' . $bookingRef);
-        
-            // If a transaction ID is provided, also create a payment record
+            
+            // 3. If a transaction ID is provided, create a payment record with manual ID
             if ($transactionId && $privateSessionId) {
-                error_log('Adding payment record for session ID: ' . $privateSessionId);
+                // Get highest payment ID
+                $this->db->query('SELECT MAX(CAST(SUBSTRING(paymentId, 4) AS UNSIGNED)) as maxId FROM sessionPayment');
+                $this->db->execute();
+                $maxResult = $this->db->single();
                 
-                $paymentQuery = 'INSERT INTO sessionPayment (privateSessionId, playerId, amount, paymentDate, paymentStatus, transactionId) 
-                            VALUES (:privateSessionId, :playerId, :amount, :paymentDate, :paymentStatus, :transactionId)';
-                            
-                error_log('Preparing payment query: ' . $paymentQuery);
+                // Generate next payment ID
+                $nextId = 1;
+                if ($maxResult && isset($maxResult->maxId) && $maxResult->maxId > 0) {
+                    $nextId = $maxResult->maxId + 1;
+                }
+                
+                // Format with leading zeros
+                $paymentId = 'PAY' . str_pad($nextId, 6, '0', STR_PAD_LEFT);
+                
+                // Insert payment with explicit ID
+                $paymentQuery = 'INSERT INTO sessionPayment (paymentId, privateSessionId, playerId, amount, paymentDate, paymentStatus, transactionId) 
+                            VALUES (:paymentId, :privateSessionId, :playerId, :amount, :paymentDate, :paymentStatus, :transactionId)';
+                
                 $this->db->query($paymentQuery);
                 
+                $this->db->bind(':paymentId', $paymentId);
                 $this->db->bind(':privateSessionId', $privateSessionId);
                 $this->db->bind(':playerId', $booking['playerId']);
                 $this->db->bind(':amount', $booking['totalAmount']);
@@ -210,25 +207,19 @@ class M_PrivateCoaching
                 
                 $paymentResult = $this->db->execute();
                 if (!$paymentResult) {
-                    error_log('Failed to execute payment record insert');
                     throw new Exception("Failed to insert payment record");
-                } else {
-                    error_log('Payment record insert executed successfully');
                 }
             }
             
-            // If we've made it this far, commit the transaction
-            error_log('Committing transaction');
+            // Commit the transaction
             $this->db->commit();
             
-            error_log('Session created successfully with ID: ' . $privateSessionId);
             return $privateSessionId;
         } catch (Exception $e) {
-            // Something went wrong, rollback the transaction
-            error_log('Exception caught in addPrivateSession: ' . $e->getMessage());
-            error_log('Rolling back transaction');
-            $this->db->rollback();
-            error_log('Transaction rolled back');
+            // Something went wrong, rollback
+            if ($this->db->inTransaction()) {
+                $this->db->rollback();
+            }
             return false;
         }
     }

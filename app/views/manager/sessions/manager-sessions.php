@@ -298,21 +298,23 @@
                                 <div class="refund-details-content">
                                     <div class="refund-detail">
                                         <span>Amount Paid:</span>
-                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
-                                    </div>
-                                    <div class="refund-detail">
-                                        <span>Total Amount:</span>
                                         <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
                                     </div>
+                                    <?php if ($session->refundStatus == "To be Collected" || $session->refundStatus == "Collected"): ?>
+                                    <!-- <div class="refund-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div> -->
                                     <div class="refund-detail">
                                         <span>Refund Amount:</span>
                                         <span>Rs.<?= number_format($session->refundAmount , 2) ?></span>
                                     </div>
+                                    <?php endif; ?>
                                     <?php if ($session->refundStatus == "To be Collected"): ?>
                                             <button class="mark-collected-button" data-session-id="<?= $session->privateSessionId ?>">
                                                 Mark as Collected
                                             </button>
-                                        <?php else: ?>
+                                        <?php elseif($session->refundStatus == "Collected"): ?>
                                             <div class="refund-detail">
                                                 <span>Refund Collected At:</span>
                                                 <span><?= htmlspecialchars($session->refundCollectedAt) ?></span>

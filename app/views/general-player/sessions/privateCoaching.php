@@ -39,8 +39,8 @@
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
                 <option value="" disabled selected style="font-size: 15px;">- Select -</option>
-                    <option value="Net A - Machine" style="font-size: 15px;">Net A (With Bowling Machine)</option>
-                    <option value="Net A">Net A</option>
+<!--                     <option value="Net A - Machine" style="font-size: 15px;">Net A (With Bowling Machine)</option>
+ -->                    <option value="Net A">Net A</option>
                     <option value="Net B">Net B</option>
                     <option value="Net C">Net C</option>
                     <option value="Net D">Net D</option>
@@ -109,7 +109,7 @@
                 <span>Total Price:</span>
                 <span id="total-price-value">Rs. 0.00</span>
             </div>
-            <button id="request-button">Continue</>
+            <button id="request-button">Continue</button>
         </div>
     </div>
     <div id="requestModal" style="display: none;" >

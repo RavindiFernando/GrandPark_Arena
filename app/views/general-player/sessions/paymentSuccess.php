@@ -75,9 +75,10 @@
     <div class="success-container">
         <i class="fas fa-check-circle success-icon"></i>
         <h2 class="success-title">Payment Successful!</h2>
-        <p>Your private coaching session(s) have been successfully booked.</p>
+        <p>Your session(s) have been successfully booked.</p>
         
         <div class="success-details">
+            
             <p>
                 <span class="label">Transaction ID:</span>
                 <span><?php echo $data['transaction_id']; ?></span>
