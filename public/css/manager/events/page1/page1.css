@@ -98,7 +98,10 @@ body {
     margin: 0 5px;
     color: white;
     cursor: pointer;
+    position: relative; /* Add this */
+    right: -20px; /* Move buttons 20px to the right */
 }
+
 
 .accept-button {
     background-color: #606060;
@@ -366,7 +369,7 @@ body {
 
 /* Modal content box */
 #modal-content2 {
-    background-color: #f4f4f4;
+    background-color: #2e2e2e;
     padding: 20px;
     border: 1px solid #888;
     width: 90%; /* Adjust size to fit the page width */
