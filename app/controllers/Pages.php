@@ -101,7 +101,6 @@
 
     }
 
-    
 
     public function paymentCheckOut() {
         if (isset($_GET['items'])) {
