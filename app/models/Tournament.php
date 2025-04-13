@@ -49,4 +49,10 @@ class Tournament {
     
         return $this->db->execute();
     }
+    
+    public function deleteTournament($id) {
+        $this->db->query('DELETE FROM tournament WHERE tournamentID = :id');
+        $this->db->bind(':id', $id);
+        return $this->db->execute();
+    }
 }
