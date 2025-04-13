@@ -32,6 +32,9 @@ const allTimeSlots = [
     "21:00 - 22:00"
 ];
 
+// Constants
+const NET_BOOKING_PRICE = 3000; // Rs. 3000 per slot
+
 function showCustomAlert(message, callback) {
     const overlay = document.createElement('div');
     overlay.className = 'custom-alert-overlay';
@@ -65,6 +68,11 @@ function showCustomAlert(message, callback) {
 // API functions
 async function fetchBookedSlots(venue) {
     try {
+        if (!venue) {
+            console.log('No venue selected, returning empty booking data');
+            return [];
+        }
+        
         const response = await fetch(`/GPA-FrontEnd/netBooking/getBookedSlots?venue=${venue}`);
         if (!response.ok) throw new Error('Failed to fetch booked slots');
         
@@ -81,24 +89,7 @@ async function fetchBookedSlots(venue) {
 }
 
 async function fetchNetBookingData() {
-    try {
-        const venue = document.getElementById('venue-select').value;
-        if (!venue) {
-            console.log('No venue selected, returning empty booking data');
-            return [];
-        }
-        
-        const response = await fetch(`/GPA-FrontEnd/netBooking/getBookedSlots?venue=${venue}`);
-        if (!response.ok) throw new Error('Failed to fetch net booking data');
-        
-        const data = await response.json();
-        console.log('Fetched booking data for venue:', venue, data);
-        
-        return data;
-    } catch (error) {
-        console.error('Error fetching net booking data:', error);
-        return [];
-    }
+    return fetchBookedSlots(venueSelect.value);
 }
 
 // Helper function to check if a date is within the 30-day booking window
@@ -159,9 +150,6 @@ function renderCalendar() {
         // Create a date object for this day
         const currentDay = new Date(year, month, day);
         currentDay.setHours(0, 0, 0, 0);
-        
-        // Debug output - log the date being evaluated
-        console.log(`Evaluating date: ${currentDay.toISOString().split('T')[0]}, Within window: ${isDateWithinBookingWindow(currentDay)}`);
 
         // Check if the date is outside the valid booking window (today + 30 days)
         if (!isDateWithinBookingWindow(currentDay)) {
@@ -208,7 +196,7 @@ function selectDate(date) {
     currentMonthYearElement.textContent = `${day}${suffix} ${selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
     
     // Get booked slots for the current venue when a date is selected
-    const venue = document.getElementById('venue-select').value;
+    const venue = venueSelect.value;
     if (venue) {
         fetchBookedSlots(venue).then(bookedSlots => {
             renderTimeSlots(bookedSlots);
@@ -278,11 +266,11 @@ function isDateTimePast(date, timeSlot) {
 
 // Update calendar state based on venue and date selection
 async function updateCalendarState() {
-    const venue = document.getElementById('venue-select').value;
+    const venue = venueSelect.value;
     const bookedSlots = await fetchBookedSlots(venue);
     const dayElements = document.querySelectorAll('.calendar-day');
 
-    dayElements.forEach(dayElement => {
+    dayElements.forEach(async dayElement => {
         const day = parseInt(dayElement.textContent);
         if (day) {
             const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
@@ -293,23 +281,31 @@ async function updateCalendarState() {
                 session.date === dateString && session.venue === venue
             );
 
-            let availableSlots = [...allTimeSlots];
-            dateSessions.forEach(session => {
-                availableSlots = availableSlots.filter(slot => {
-                    const [slotStart, slotEnd] = slot.split(' - ');
-                    // Convert times to comparable format
-                    const formatTime = (time) => time.split(':').slice(0, 2).join(':');
-                    return !(formatTime(session.startTime) <= formatTime(slotStart) && 
-                            formatTime(session.endTime) >= formatTime(slotEnd));
-                });
-            });
+            // Count available slots for this day
+            let availableSlotCount = 0;
+            for (const slot of allTimeSlots) {
+                if (await isSlotAvailable(dateString, slot, bookedSlots, venue) && 
+                    !isDateTimePast(date, slot)) {
+                    availableSlotCount++;
+                }
+            }
 
             // Check both if it's outside the booking window and if all slots are booked
             const isOutsideBookingWindow = !isDateWithinBookingWindow(date);
-            dayElement.classList.toggle('disabled', isOutsideBookingWindow || availableSlots.length === 0);
+            const isFullyBooked = availableSlotCount === 0;
             
-            // Apply past-date class to dates outside booking window
+            // Apply appropriate classes
+            dayElement.classList.toggle('disabled', isOutsideBookingWindow || isFullyBooked);
             dayElement.classList.toggle('past-date', isOutsideBookingWindow);
+            
+            // Mark days as fully or partially booked
+            dayElement.classList.remove('fully-booked', 'partially-booked');
+            if (isFullyBooked && !isOutsideBookingWindow) {
+                dayElement.classList.add('fully-booked');
+                dayElement.title = 'All slots are booked';
+            } else if (dateSessions.length > 0 && !isOutsideBookingWindow) {
+                dayElement.classList.add('partially-booked');
+            }
             
             // Highlight selected date
             dayElement.classList.toggle('selected', selectedDate && 
@@ -317,116 +313,74 @@ async function updateCalendarState() {
         }
     });
 
-    renderTimeSlots(bookedSlots);
+    // If a date is selected, render time slots
+    if (selectedDate) {
+        renderTimeSlots(bookedSlots);
+    }
 }
 
 // Render time slots for the selected day
 async function renderTimeSlots(bookedSlots) {
-    const timeSlots = document.getElementById('time-slots');
     timeSlots.innerHTML = '';
 
-    if (selectedDate) {
-        const venue = document.getElementById('venue-select').value;
-        const dateString = formatDate(selectedDate);
-
-        for (const slot of allTimeSlots) {
-            const slotButton = document.createElement('button');
-            slotButton.classList.add('time-slot');
-            slotButton.textContent = slot;
-
-            // Pass the venue to isSlotAvailable
-            const isAvailable = await isSlotAvailable(dateString, slot, bookedSlots, venue);
-            const isPast = isDateTimePast(selectedDate, slot);
-
-            // Check if this slot is already in selectedBookings
-            const isSelected = selectedBookings.some(booking => 
-                booking.date === dateString && 
-                booking.timeSlot === slot && 
-                booking.venue === venue
-            );
-
-            if (isSelected) {
-                slotButton.classList.add('selected-slot');
-                slotButton.disabled = true; // Make selected slots non-clickable
-            }
-
-            if (!isAvailable || isPast) {
-                slotButton.classList.add('disabled');
-                slotButton.disabled = true;
-                if (isPast) {
-                    slotButton.classList.add('past-slot');
-                } else {
-                    slotButton.classList.add('booked-slot');
-                    // Add tooltip to show what type of session has booked this slot
-                    const bookingType = bookedSlots.find(booking => {
-                        const [slotStart] = slot.split(' - ');
-                        return booking.date === dateString && 
-                               booking.startTime === slotStart && 
-                               booking.venue === venue;  // Add venue check
-                    })?.sessionType || 'Booked';
-                    
-                    slotButton.title = `${bookingType.charAt(0).toUpperCase() + bookingType.slice(1)} Session`;
-                }
-            } else if (!isSelected) { // Only add click handlers if not selected
-                slotButton.addEventListener('click', () => handleSlotSelection(slot));
-            }
-
-            timeSlots.appendChild(slotButton);
-        }
-    }
-}
-
-// Add indicators for booked slots on the calendar
-function addBookedSlotsIndicators() {
-    const dayElements = document.querySelectorAll('.calendar-day');
-    const venue = document.getElementById('venue-select').value;
-    
-    if (!venue) {
-        console.log('No venue selected, skipping booked slot indicators');
+    if (!selectedDate) {
+        console.log('No date selected, cannot render time slots');
         return;
     }
 
-    dayElements.forEach(async dayElement => {
-        const day = parseInt(dayElement.textContent);
-        if (day) {
-            const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
-            const dateString = formatDate(date);
-            
-            // Skip days that are outside the booking window
-            if (!isDateWithinBookingWindow(date)) {
-                return;
-            }
-            
-            // Remove any previous booking indicators
-            dayElement.classList.remove('fully-booked', 'partially-booked');
-            
-            // Get all booked slots for this date and venue
-            const dateSessions = bookingData.filter(session => 
-                session.venue === venue && session.date === dateString
-            );
+    const venue = venueSelect.value;
+    if (!venue) {
+        console.log('No venue selected, cannot render time slots');
+        return;
+    }
 
-            if (dateSessions.length === 0) {
-                return; // No bookings for this date and venue
-            }
+    const dateString = formatDate(selectedDate);
 
-            // Count how many unique hours are booked
-            const bookedHours = new Set();
-            dateSessions.forEach(session => {
-                const startHour = parseInt(session.startTime);
-                const endHour = parseInt(session.endTime);
-                for (let hour = startHour; hour < endHour; hour++) {
-                    bookedHours.add(hour);
-                }
-            });
+    for (const slot of allTimeSlots) {
+        const slotButton = document.createElement('button');
+        slotButton.classList.add('time-slot');
+        slotButton.textContent = slot;
 
-            // If all time slots are booked, add fully-booked class
-            if (bookedHours.size >= allTimeSlots.length) {
-                dayElement.classList.add('fully-booked');
-            } else if (bookedHours.size > 0) {
-                dayElement.classList.add('partially-booked');
-            }
+        // Pass the venue to isSlotAvailable
+        const isAvailable = await isSlotAvailable(dateString, slot, bookedSlots, venue);
+        const isPast = isDateTimePast(selectedDate, slot);
+
+        // Check if this slot is already in selectedBookings
+        const isSelected = selectedBookings.some(booking => 
+            booking.date === dateString && 
+            booking.timeSlot === slot && 
+            booking.venue === venue
+        );
+
+        if (isSelected) {
+            slotButton.classList.add('selected-slot');
+            slotButton.disabled = true; // Make selected slots non-clickable
         }
-    });
+
+        if (!isAvailable || isPast) {
+            slotButton.classList.add('disabled');
+            slotButton.disabled = true;
+            if (isPast) {
+                slotButton.classList.add('past-slot');
+                slotButton.title = 'This time slot is in the past';
+            } else {
+                slotButton.classList.add('booked-slot');
+                // Add tooltip to show what type of session has booked this slot
+                const bookingType = bookedSlots.find(booking => {
+                    const [slotStart] = slot.split(' - ');
+                    return booking.date === dateString && 
+                           booking.startTime === slotStart && 
+                           booking.venue === venue;  // Add venue check
+                })?.sessionType || 'Booked';
+                
+                slotButton.title = `${bookingType.charAt(0).toUpperCase() + bookingType.slice(1)} Session`;
+            }
+        } else if (!isSelected) { // Only add click handlers if not selected
+            slotButton.addEventListener('click', () => handleSlotSelection(slot));
+        }
+
+        timeSlots.appendChild(slotButton);
+    }
 }
 
 // Handle time slot selection
@@ -445,7 +399,7 @@ function handleSlotSelection(slot) {
         return;
     }
 
-    const venue = document.getElementById('venue-select').value;
+    const venue = venueSelect.value;
     if (!venue) {
         console.error('No venue selected');
         showCustomAlert('Please select a venue first');
@@ -459,7 +413,7 @@ function handleSlotSelection(slot) {
         date: selectedDateFormatted,
         timeSlot: slot,
         venue: venue,
-        price: 3000
+        price: NET_BOOKING_PRICE
     };
 
     console.log('New booking to be added:', selectedBooking);
@@ -499,11 +453,11 @@ function handleSlotSelection(slot) {
 function updateBookingDetails() {
     const bookingDetailsList = document.getElementById('booking-details-list');
     bookingDetailsList.innerHTML = '';
-    const continueButton = document.getElementById('continue-button');
+    const requestButton = document.getElementById('request-button');
 
     if (selectedBookings.length === 0) {
         bookingDetailsList.innerHTML = '<li>No sessions booked</li>';
-        continueButton.disabled = true;
+        requestButton.disabled = true;
     } else {
         selectedBookings.forEach((booking, index) => {
             const bookingItem = document.createElement('li');
@@ -538,7 +492,7 @@ function updateBookingDetails() {
                 removeBooking(index);
             });
         });
-        continueButton.disabled = false;
+        requestButton.disabled = false;
     }
 
     updateTotalPrice();
@@ -554,7 +508,7 @@ function removeBooking(index) {
         formatDate(selectedDate) === removedBooking.date) {
         // If we're currently viewing the date that had the removed booking,
         // fetch the booked slots and re-render the time slots
-        const venue = document.getElementById('venue-select').value;
+        const venue = venueSelect.value;
         if (venue === removedBooking.venue) {
             fetchBookedSlots(venue).then(bookedSlots => {
                 renderTimeSlots(bookedSlots);
@@ -571,196 +525,151 @@ function updateTotalPrice() {
     const totalPrice = selectedBookings.reduce((total, booking) => total + booking.price, 0);
     totalPriceElement.textContent = `Rs. ${totalPrice.toFixed(2)}`;
 
-    const continueButton = document.getElementById('continue-button');
-    continueButton.disabled = selectedBookings.length === 0;
+    const requestButton = document.getElementById('request-button');
+    requestButton.disabled = selectedBookings.length === 0;
 }
 
-// Payment validation
-function validatePaymentAmount() {
-    const amountInput = document.getElementById('amount-pay-input');
-    const totalAmount = parseFloat(document.getElementById('total-amount').textContent.replace('Rs. ', ''));
-    const dueAmount = totalAmount * 0.4; // 40% minimum payment requirement
-    const enteredAmount = parseFloat(amountInput.value);
-    const errorMessage = document.getElementById('amount-error');
-    const payButton = document.getElementById('pay-now-button');
-
-    // Validate the entered amount
-    const isValid = !isNaN(enteredAmount) && 
-                   enteredAmount >= dueAmount && 
-                   enteredAmount <= totalAmount;
-
-    // Update UI elements
-    errorMessage.style.visibility = isValid ? 'hidden' : 'visible';
-    payButton.disabled = !isValid;
-
-    // Optionally add visual feedback on the input
-    amountInput.classList.toggle('invalid-amount', !isValid);
-    
-    return isValid;
-}
-
-// Handle continue button click
-function handleContinueClick() {
+// Event Listeners
+document.getElementById('request-button').addEventListener('click', () => {
     if (selectedBookings.length === 0) {
         showCustomAlert('Please select at least one booking to continue.');
         return;
     }
+    
+    const requestModal = document.getElementById('requestModal');
+    const requestBookingDetails = document.getElementById('request-booking-details');
+    requestBookingDetails.innerHTML = ''; // Clear any previous details
 
-    // Calculate total amount and due amount
-    const totalAmountValue = selectedBookings.reduce((total, booking) => total + booking.price, 0);
-    const amountDueNow = totalAmountValue * 0.4;
+    // Populate the booking details
+    selectedBookings.forEach(booking => {
+        const bookingItem = document.createElement('div');
+        bookingItem.classList.add('booking-detail-item');
+        bookingItem.innerHTML = `
+            <i class="fas fa-calendar-day"></i><span>${booking.date}</span>
+            <i class="fas fa-clock"></i><span>${booking.timeSlot}</span>
+            <i class="fas fa-map-marker-alt"></i><span>${booking.venue}</span>
+            <span style="margin-left: auto; font-weight: 600;">Rs. ${booking.price}</span>
+        `;
+        requestBookingDetails.appendChild(bookingItem);
+    });
 
-    // Update the display fields for total amount and due amount
-    document.getElementById('total-amount').textContent = `Rs. ${totalAmountValue.toFixed(2)}`;
-    document.getElementById('due-now-amount').textContent = `Rs. ${amountDueNow.toFixed(2)}`;
-    document.getElementById('amount-pay-input').value = amountDueNow.toFixed(2);
+    // Show the confirmation modal
+    requestModal.style.display = 'flex';
+});
 
-    // Display the payment section and scroll into view
-    const paymentModal = document.getElementById('payment-modal');
-    paymentModal.style.display = 'flex';  // Show the payment modal
+// Handle the 'Yes' button in the confirmation modal
+document.getElementById('confirmYes').addEventListener('click', () => {
+    const requestModal = document.getElementById('requestModal');
+    requestModal.style.display = 'none';
 
-    validatePaymentAmount();
-    // Optional: Scroll to the payment modal for better UX
-    paymentModal.scrollIntoView({ behavior: 'smooth' });
-}
+    const bookingDetails = selectedBookings.map(booking => {
+        const [startTime, endTime] = booking.timeSlot.split(' - ');
+        return {
+            playerId: userId,
+            date: booking.date,
+            startTime: startTime,
+            endTime: endTime,
+            venue: booking.venue,
+            status: "Upcoming", 
+            type: "Net Booking", 
+            totalAmount: booking.price,
+            amountPaid: booking.price
+        };
+    });
 
-// Handle payment submission
-function handlePayNow() {
-    if (!selectedBookings || selectedBookings.length === 0) {
-        console.error('No bookings selected');
-        showCustomAlert('Please select at least one time slot before proceeding.');
-        return;
+    // DEBUGGING: Log the details of all bookings being sent
+    console.log('------- BOOKING DETAILS BEING SENT TO SERVER -------');
+    console.log('Total bookings:', bookingDetails.length);
+    bookingDetails.forEach((booking, index) => {
+        console.log(`Booking ${index + 1}:`, JSON.stringify(booking, null, 2));
+    });
+    console.log('----------------------------------------------------');
+
+    // Send data to the server to create Stripe checkout session
+    fetch('/GPA-FrontEnd/netPayment/createCheckoutSession', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ bookings: bookingDetails })
+    })
+    .then(response => {
+        console.log('Response status:', response.status);
+        return response.json();
+    })
+    .then(data => {
+        console.log('Server response:', data);
+        if (data.success) {
+            // Log before redirect
+            console.log('Redirecting to Stripe:', data.url);
+            window.location.href = data.url;
+        } else {
+            console.error('Payment processing failed:', data.message);
+            showCustomAlert('Failed to process payment: ' + (data.message || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        showCustomAlert('An error occurred while processing payment. Please try again later.');
+    });
+});
+
+// Handle the 'No' button in the confirmation modal
+document.getElementById('confirmNo').addEventListener('click', () => {
+    const requestModal = document.getElementById('requestModal');
+    requestModal.style.display = 'none'; // Hide the confirmation modal
+});
+
+// Month navigation
+prevMonthButton.addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+});
+
+nextMonthButton.addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+});
+
+// Venue selection change
+venueSelect.addEventListener('change', async () => {
+    const venue = venueSelect.value;
+    
+    // Fetch booking data for the selected venue
+    bookingData = await fetchNetBookingData();
+    
+    // Update calendar and time slots
+    renderCalendar();
+    
+    // If a date is already selected, update the time slots for the new venue
+    if (selectedDate) {
+        const bookedSlots = await fetchBookedSlots(venue);
+        renderTimeSlots(bookedSlots);
     }
+});
 
-    const isValid = validatePaymentAmount();
-    if (!isValid) {
-        console.error('Payment validation failed');
-        showCustomAlert('Please enter a valid payment amount.');
-        return;
-    }
-
-    const amountToPay = parseFloat(document.getElementById('amount-pay-input').value);
-    const totalAmount = parseFloat(document.getElementById('total-amount').textContent.replace('Rs. ', ''));
-
-    try {
-        console.log('Creating booking details for selected bookings:', selectedBookings);
-        
-        // Calculate per-booking amount paid (distribute payment across bookings)
-        const perBookingAmountPaid = amountToPay / selectedBookings.length;
-        
-        const bookingDetails = selectedBookings.map(booking => {
-            // Log each booking as we process it
-            console.log('Processing booking:', booking);
-
-            if (!booking.date) throw new Error('Booking date is missing');
-            if (!booking.timeSlot) throw new Error('Time slot is missing');
-            if (!booking.venue) throw new Error('Venue is missing');
-            if (!booking.price) throw new Error('Price is missing');
-
-            const [startTime, endTime] = booking.timeSlot.split(' - ');
-            const userId = document.querySelector('meta[name="user-id"]')?.content;
-
-            if (!userId) {
-                throw new Error('User ID not found - please ensure you are logged in');
-            }
-
-            const bookingDetail = {
-                playerId: userId,
-                coachId: "-",
-                date: booking.date,
-                startTime: startTime,
-                endTime: endTime, // Add the end time to ensure complete booking data
-                venue: booking.venue,
-                status: "Upcoming",
-                type: "Net Booking",
-                totalAmount: booking.price,
-                amountPaid: perBookingAmountPaid // Distribute payment equally among bookings
-            };
-
-            console.log('Created booking detail:', bookingDetail);
-            return bookingDetail;
-        });
-
-        console.log('Final booking details to be sent:', bookingDetails);
-
-        // Send data to the server
-        fetch('/GPA-FrontEnd/netBooking/create', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ 
-                bookings: bookingDetails, 
-                amountPaid: amountToPay 
-            })
-        })
-        .then(async response => {
-            const responseText = await response.text();
-            console.log('Server response:', responseText);
-            
-            try {
-                const data = JSON.parse(responseText);
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                return data;
-            } catch (e) {
-                throw new Error(`Failed to parse server response: ${responseText}`);
-            }
-        })
-        .then(data => {
-            console.log('Successful response:', data);
-            if (data.success) {
-                sessionStorage.setItem('bookingReference', data.bookingReference);
-                window.location.href = '/GPA-FrontEnd/pages/netBookingConfirmation';
-            } else {
-                throw new Error(data.message || 'Unknown error occurred');
-            }
-        })
-        .catch(error => {
-            console.error('Fetch error:', error);
-            showCustomAlert(`Failed to process booking: ${error.message}`);
-        });
-    } catch (error) {
-        console.error('Error preparing booking details:', error);
-        showCustomAlert(`Booking creation failed: ${error.message}`);
-    }
-}
-
-// Helper function to add user ID meta tag
-function addUserIdMeta() {
-    const meta = document.createElement('meta');
-    meta.name = 'user-id';
-    meta.content = '<?php echo $_SESSION["user_id"]; ?>';
-    document.head.appendChild(meta);
-}
-
+// Initialize the net booking system
 // Initialize the net booking system
 async function initializeNetBooking() {
     try {
-        // Initially disable the continue button
-        const continueButton = document.getElementById('continue-button');
-        continueButton.disabled = true;
+        // Initially disable the request button
+        const requestButton = document.getElementById('request-button');
+        if (requestButton) {
+            requestButton.disabled = true;
+        }
         
-        // Add event listener for venue selection change
-        const venueSelect = document.getElementById('venue-select');
+        // Initialize calendar
+        renderCalendar();
+        
+        // Add event listeners to venue select
         venueSelect.addEventListener('change', async () => {
-            // If a date is already selected, we need to update the time slots for the new venue
             const venue = venueSelect.value;
-            
-            // Reset selected bookings when venue changes
-            selectedBookings = [];
-            updateBookingDetails();
-            
-            // Don't reset the selected date when venue changes
-            // Only clear time slots if no date is selected
-            const timeSlots = document.getElementById('time-slots');
-            timeSlots.innerHTML = '';
             
             // Fetch booking data for the selected venue
             bookingData = await fetchNetBookingData();
             
             // Update calendar and time slots
             renderCalendar();
-            addBookedSlotsIndicators();
             
             // If a date is already selected, update the time slots for the new venue
             if (selectedDate) {
@@ -769,123 +678,13 @@ async function initializeNetBooking() {
             }
         });
         
-        // Set up event listeners
-        document.getElementById('amount-pay-input').addEventListener('input', validatePaymentAmount);
-        document.getElementById('amount-pay-input').addEventListener('blur', validatePaymentAmount);
-        document.getElementById('continue-button').addEventListener('click', handleContinueClick);
-        document.getElementById('pay-now-button').addEventListener('click', (e) => {
-            e.preventDefault(); // Prevent default form submission
-            handlePayNow();
-        });
-        
-
-prevMonthButton.onclick = function() {
-    const targetMonth = currentDate.getMonth() - 1;
-    const targetYear = currentDate.getFullYear() + (targetMonth < 0 ? -1 : 0);
-    const normalizedTargetMonth = targetMonth < 0 ? 11 : targetMonth;
-
-    currentDate = new Date(targetYear, normalizedTargetMonth, 1);
-
-    const hadSelectedDate = !!selectedDate;
-    
-    const oldSelectedDate = selectedDate;
-    selectedDate = null;
-    
-    const originalRenderCalendar = renderCalendar;
-    renderCalendar = function() {
-        const year = currentDate.getFullYear();
-        const month = currentDate.getMonth();
-        const today = new Date();
-        
-        today.setHours(0, 0, 0, 0);
-        
-        currentMonthElement.textContent = new Date(year, month, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
-        
-        if (oldSelectedDate) {
-            currentDateElement.textContent = oldSelectedDate.toLocaleString('default', {  weekday: 'long' });
-            const day = oldSelectedDate.getDate();
-            const suffix = (day % 10 === 1 && day !== 11) ? 'st' :
-                       (day % 10 === 2 && day !== 12) ? 'nd' :
-                       (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
-            currentMonthYearElement.textContent = `${day}${suffix} ${oldSelectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
-        } else {
-            currentDateElement.textContent = today.toLocaleString('default', {  weekday: 'long' });
-            currentMonthYearElement.textContent = `${today.getDate()}${(today.getDate() % 10 === 1 && today.getDate() !== 11) ? 'st' : (today.getDate() % 10 === 2 && today.getDate() !== 12) ? 'nd' : (today.getDate() % 10 === 3 && today.getDate() !== 13) ? 'rd' : 'th'} ${today.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
-        }
-        
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        
-        calendarGrid.innerHTML = '';
-        
-        for (let i = 0; i < firstDay; i++) {
-            calendarGrid.appendChild(document.createElement('div'));
-        }
-        
-        for (let day = 1; day <= daysInMonth; day++) {
-            const dayElement = document.createElement('div');
-            dayElement.classList.add('calendar-day');
-            dayElement.textContent = day;
-    
-            const currentDay = new Date(year, month, day);
-            currentDay.setHours(0, 0, 0, 0);
-            
-            if (!isDateWithinBookingWindow(currentDay)) {
-                dayElement.classList.add('past-date');
-                dayElement.classList.add('disabled');
-                
-                if (currentDay < today) {
-                    dayElement.title = 'Past date - not available for booking';
-                } else {
-                    dayElement.title = 'Date beyond 30-day booking window';
-                }
-            } else {
-                dayElement.addEventListener('click', () => selectDate(currentDay));
-            }        
-            calendarGrid.appendChild(dayElement);
-        }
-        
-        updateCalendarState();
-    };
-    
-    renderCalendar();
-    
-    renderCalendar = originalRenderCalendar;
-    selectedDate = oldSelectedDate;
-    
-    console.log("Month after complete navigation:", currentDate.toLocaleString('default', { month: 'long', year: 'numeric' }));
-};
-
-nextMonthButton.onclick = function() {
-    const targetMonth = currentDate.getMonth() + 1;
-    const targetYear = currentDate.getFullYear() + (targetMonth > 11 ? 1 : 0);
-    const normalizedTargetMonth = targetMonth > 11 ? 0 : targetMonth;
-    
-    currentDate = new Date(targetYear, normalizedTargetMonth, 1);
-    
-    const hadSelectedDate = !!selectedDate;
-    const oldSelectedDate = selectedDate;
-    selectedDate = null;
-    
-
-    const originalRenderCalendar = renderCalendar;
-
-    renderCalendar();
-    
-    renderCalendar = originalRenderCalendar;
-    selectedDate = oldSelectedDate;
-    
-    console.log("Month after complete navigation:", currentDate.toLocaleString('default', { month: 'long', year: 'numeric' }));
-};
-        renderCalendar();
-        
     } catch (error) {
         console.error('Error initializing net booking:', error);
     }
 }
 
-// Run initialization when the document is fully loaded
-document.addEventListener('DOMContentLoaded', () => {
-    addUserIdMeta();
+// Make sure the function is called when the document is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Initializing net booking...');
     initializeNetBooking();
 });

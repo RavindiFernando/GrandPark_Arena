@@ -79,6 +79,15 @@ class Database
       return $this->dbh->beginTransaction();
    }
 
+   public function inTransaction() {
+      return $this->dbh->inTransaction();
+  }
+
+  public function getError() {
+   $errorInfo = $this->dbh->errorInfo();
+   return isset($errorInfo[2]) ? $errorInfo[2] : 'Unknown error';
+}
+
    public function commit()
    {
       return $this->dbh->commit();

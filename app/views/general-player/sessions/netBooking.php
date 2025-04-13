@@ -1,4 +1,4 @@
-<?php
+<button?php
     require_once APPROOT.'/helpers/auth_check.php';
     authCheck(['General-Player','Academy-Player'])
 ?>
@@ -49,8 +49,8 @@
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
                 <option value="" disabled selected style="font-size: 15px;">- Select -</option>
-                    <option value="Net A - Machine"style="font-size: 15px;">Net A (With Bowling Machine)</option>
-                    <option value="Net A"style="font-size: 15px;">Net A</option>
+<!--                     <option value="Net A - Machine"style="font-size: 15px;">Net A (With Bowling Machine)</option>
+ -->                    <option value="Net A"style="font-size: 15px;">Net A</option>
                     <option value="Net B" style="font-size: 15px;">Net B</option>
                     <option value="Net C"style="font-size: 15px;">Net C</option>
                     <option value="Net D"style="font-size: 15px;">Net D</option>
@@ -94,11 +94,11 @@
                 <span>Total Price:</span>
                 <span id="total-price-value">Rs. 0.00</span>
             </div>
-            <button id="continue-button" >Continue</>
+            <button id="request-button" >Continue</button>
         </div>
     </div>
     
-    <div id="payment-modal">
+    <!-- <div id="payment-modal">
         <div id="payment-content">
             <div class="payment-row">
                 <span class="payment-label">Total Amount:</span>
@@ -123,10 +123,23 @@
                 </div>
 
         </div>
-    </div>
+    </div> -->
+    <div id="requestModal" style="display: none;" >
+        <div id="request-content">
+            <p>Are you sure you want to book the following session(s)?</p>
+            <div id="request-booking-details" class="booking-details"></div> <!-- Add this container -->
+                <div class="buttons">
+                    <button id="confirmYes" class="confirm-button yes-button">Yes</button>
+                    <button id="confirmNo" class="confirm-button no-button">No</button>
+                </div>
+        </div>
+    </div> 
     <script>
+        const userId = <?php echo isset($_SESSION['user_id']) ? json_encode($_SESSION['user_id']) : 'null'; ?>;
+    
         document.addEventListener('DOMContentLoaded', function() {
-            initializeNetBooking(); // Initialize net booking logic
+            console.log('DOM fully loaded, initializing net booking...');
+            initializeNetBooking();
         });
 
         // Add the upcoming sessions (booked slots) data
@@ -135,7 +148,8 @@
             return [
                 'privateSessionId' => $item->privateSessionId ?? $item['privateSessionId'] ?? null,
                 'date' => $item->date ?? $item['date'] ?? null,
-                'startTime' => $item->startTime ?? $item['startTime'] ?? $item->start_time ?? $item['start_time'] ?? null,
+                'startTime' => $item->start_time ?? $item['start_time'] ?? null,
+                'venue' => $item->venue ?? null,
             ];
         }, $data['upcomingPrivateSessions'] ?? [])); ?>;
 

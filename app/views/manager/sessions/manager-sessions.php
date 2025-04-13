@@ -27,7 +27,10 @@
         </div>
             <div class="filter-section">
             <div class="filter-date">
-                <input type="date" id="start-date" name="start-date" placeholder="Select Date">
+            <label for="start-date">Start Date:</label>
+            <input type="date" id="start-date" name="start-date" placeholder="Select Date">
+            <label for="end-date">End Date:</label>
+            <input type="date" id="end-date" name="end-date" placeholder="Select Date">
             </div>
             <div class="filter-player">
                 <input type="text" id="player-search" name="player-search" placeholder="Search by Player Name">
@@ -37,7 +40,7 @@
             </div>
             <div class="filter-type">
                 <select id="session-type-filter">
-                    <option value="" disabled selected>Search by Session Type</option>
+                    <option value="" disabled selected>Search by Type</option>
                     <option value="Private Coaching">Private Coaching</option>
                     <option value="Net Booking">Net Booking</option>
                     <!-- Add more options here -->
@@ -60,8 +63,8 @@
             </div>
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
-                    <div class="table-row" >
-                        <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                        <div class="table-cell type" >
                             <?php if ($session->type == 'Private Coaching'): ?>
                                 <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                             <?php else: ?>
@@ -87,7 +90,8 @@
                                 -
                             <?php endif; ?>
                         </div>
-                        <div class="table-cell payment">
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
+                        <!-- <div class="table-cell payment">
                             <div class="payment-status">
                                 <?php
                                     if ($session->amountPaid < $session->totalAmount) {
@@ -106,7 +110,7 @@
                                 
                             </button>
                             
-                            <!-- Payment details dropdown (hidden by default) -->
+                            
                             <div class="payment-details-dropdown">
                                 <div class="payment-details-content">
                                     <div class="payment-detail">
@@ -130,7 +134,7 @@
                                 </div>
                                 
                             </div>
-                            <!-- Popup Modal for Payment -->
+                            
                             <div id="confirmation3" class="popup">
                                     <div id="content">
                                         <p>Are you sure you want to mark this session as fully paid?</p>
@@ -140,14 +144,14 @@
                                         </div>
                                     </div>
                                     </div>
-                        </div>
+                        </div> -->
                         <div class="table-cell ">
                         <div class="button-container">
-                        <?php if ($session->amountPaid == $session->totalAmount): ?>
+
                             <button class="complete-button" data-title="Mark as Completed" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-check"></i>
                             </button>
-                            <?php endif; ?>
+
                             <!-- Popup Modal for Accept/Complete -->
                             <div id="confirmation" class="popup">
                                     <div id="content">
@@ -208,8 +212,8 @@
             </div>
             <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
-                    <div class="table-row">
-                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-cell type" >
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -257,8 +261,8 @@
             </div>
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
-                    <div class="table-row">
-                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-cell type" >
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -294,21 +298,23 @@
                                 <div class="refund-details-content">
                                     <div class="refund-detail">
                                         <span>Amount Paid:</span>
-                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
-                                    </div>
-                                    <div class="refund-detail">
-                                        <span>Total Amount:</span>
                                         <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
                                     </div>
+                                    <?php if ($session->refundStatus == "To be Collected" || $session->refundStatus == "Collected"): ?>
+                                    <!-- <div class="refund-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div> -->
                                     <div class="refund-detail">
                                         <span>Refund Amount:</span>
                                         <span>Rs.<?= number_format($session->refundAmount , 2) ?></span>
                                     </div>
+                                    <?php endif; ?>
                                     <?php if ($session->refundStatus == "To be Collected"): ?>
                                             <button class="mark-collected-button" data-session-id="<?= $session->privateSessionId ?>">
                                                 Mark as Collected
                                             </button>
-                                        <?php else: ?>
+                                        <?php elseif($session->refundStatus == "Collected"): ?>
                                             <div class="refund-detail">
                                                 <span>Refund Collected At:</span>
                                                 <span><?= htmlspecialchars($session->refundCollectedAt) ?></span>

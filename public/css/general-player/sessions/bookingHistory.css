@@ -10,7 +10,6 @@ body {
     max-width: 1200px;
     margin: 20px auto;
     background-color: transparent;
-    /* border: 2px solid #494949; */
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -46,10 +45,16 @@ body {
 .filter-section {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 30px;
     margin-bottom: 20px;
 }
-
+.filter-date label {
+    color: #adadad;
+    font-size: 13px;
+    font-weight: 400;
+    margin-right: 0px;
+    margin-left: 20px;
+}
 .filter-date input,
 .filter-coach input,
 .filter-type select {
@@ -160,7 +165,6 @@ button.clear-all {
     position: relative;
 }
 
-/* Cancel button specific styling */
 .cancel-button,
 .pay-button {
     background-color: #b3b3b3;
@@ -634,7 +638,7 @@ button.clear-all {
 }
 
 .table-cell:first-child {
-    flex: 0.3; /* Make it smaller than other cells */
+    flex: 0.8; /* Make it smaller than other cells */
     min-width: 40px; /* Ensure it doesn't get too small */
     margin-left: 20px;
     position: relative;

@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     const startDateInput = document.getElementById('start-date');
+    const endDateInput = document.getElementById('end-date');
     const playerSearchInput = document.getElementById('player-search');
-    const coachSearchInput = document.getElementById('coach-search');
     const clearFiltersButton = document.getElementById('clear-filters');
 
     // Tab elements
@@ -40,6 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         closeAllDropdowns();
         closeAllModals();
+        filterData(); // Call filterData to apply filters when switching tabs
     }
 
     Object.entries(tabs).forEach(([key, tab]) => {
@@ -48,15 +49,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function filterData() {
         const startDate = startDateInput?.value;
+        const endDate = endDateInput?.value;
         const playerSearch = playerSearchInput?.value.toLowerCase().trim();
-        const coachSearch = coachSearchInput?.value.toLowerCase().trim();
 
         const currentTab = Object.values(tabs).find(tab => tab.section.style.display !== 'none') || tabs.upcoming;
         currentTab.section.querySelectorAll('.table-row:not(:first-child)').forEach(row => {
             const dateCell = row.querySelector('.table-cell.date');
             const playerCell = row.querySelector('.table-cell.player');
 
-            const dateMatch = dateCell ? dateCell.textContent.trim() === startDate || !startDate : true;
+            const rowDate = dateCell.textContent.trim(); // assuming format: YYYY-MM-DD
+            const rowDateObj = new Date(rowDate);
+            const startDateObj = startDate ? new Date(startDate) : null;
+            const endDateObj = endDate ? new Date(endDate) : null;
+
+            const dateMatch = (!startDateObj || rowDateObj >= startDateObj) && (!endDateObj || rowDateObj <= endDateObj);
             const playerMatch = playerCell ? playerCell.textContent.toLowerCase().includes(playerSearch) : true;
 
             row.style.display = (dateMatch && playerMatch) ? '' : 'none';
@@ -64,14 +70,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     startDateInput?.addEventListener('change', filterData);
+    endDateInput?.addEventListener('change', filterData);
     playerSearchInput?.addEventListener('input', filterData);
-    clearFiltersButton?.addEventListener('click', () => {
-        startDateInput.value = '';
-        playerSearchInput.value = '';
-        coachSearchInput.value = '';
 
-        filterData();
-    });
+    clearFiltersButton?.addEventListener('click', clearAllFilters);
+
+    function clearAllFilters() {
+        if (startDateInput) startDateInput.value = '';
+        if (endDateInput) endDateInput.value = '';
+        if (playerSearchInput) playerSearchInput.value = '';
+    
+        filterData(); // Re-apply filters to show all data
+    }
 
     const overlay = document.createElement('div');
     overlay.className = 'dropdown-overlay';

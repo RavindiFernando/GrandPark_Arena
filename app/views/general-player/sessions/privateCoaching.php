@@ -39,8 +39,8 @@
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
                 <option value="" disabled selected style="font-size: 15px;">- Select -</option>
-                    <option value="Net A - Machine" style="font-size: 15px;">Net A (With Bowling Machine)</option>
-                    <option value="Net A">Net A</option>
+<!--                     <option value="Net A - Machine" style="font-size: 15px;">Net A (With Bowling Machine)</option>
+ -->                    <option value="Net A">Net A</option>
                     <option value="Net B">Net B</option>
                     <option value="Net C">Net C</option>
                     <option value="Net D">Net D</option>
@@ -109,7 +109,7 @@
                 <span>Total Price:</span>
                 <span id="total-price-value">Rs. 0.00</span>
             </div>
-            <button id="request-button">Continue</>
+            <button id="request-button">Continue</button>
         </div>
     </div>
     <div id="requestModal" style="display: none;" >
@@ -122,7 +122,7 @@
                 </div>
         </div>
     </div>        
-        <!-- General Popup Modal -->
+        <!--  General Popup Modal 
         <div id="messageModal" class="popup" style="display: none;">
             <div id="content">
                 <p>Request sent!</p>
@@ -130,8 +130,7 @@
                     We will notify you once the coach confirms availability.</p>
                     <button id="modalOkButton" class="modalOkButton">OK</button>
             </div>
-        </div>
-<!-- In your .php file or within a <script> tag inside your HTML -->
+        </div> -->
 <script>
     document.addEventListener('DOMContentLoaded', () => {
     const coachSelect = document.getElementById('coach-select');
@@ -172,11 +171,10 @@
     <script>
         // Ensure the JavaScript is executed after the DOM is fully loaded
         document.addEventListener('DOMContentLoaded', function() {
-            initializeNetBooking(); // Initialize net booking logic
+            initializePrivateCoaching(); 
         });
     </script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
-    <!-- <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script> -->
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/privateCoaching.js?v=<?php echo time(); ?>"></script>
 </body>

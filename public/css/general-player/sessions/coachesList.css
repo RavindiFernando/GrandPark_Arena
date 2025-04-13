@@ -57,7 +57,7 @@ body {
 .add-coach-btn {
     display: inline-block;
     padding: 12px 24px;
-    background-color:rgb(152, 12, 2);
+    background-color:rgba(62, 62, 62, 0.826);
     color: white;
     border-radius: 5px;
     text-decoration: none;
@@ -70,7 +70,7 @@ body {
 }
 
 .add-coach-btn:hover {
-    background-color:rgb(179, 6, 6);
+    background-color:rgb(62, 62, 62);
 }
 
 .add-coach-btn i {

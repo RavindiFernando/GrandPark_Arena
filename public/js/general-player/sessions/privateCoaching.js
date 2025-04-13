@@ -226,15 +226,6 @@ function selectDate(date) {
                    (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
     currentMonthYearElement.textContent = `${day}${suffix} ${selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
     
-    // REMOVED: Don't call renderTimeSlots here
-    // const venue = venueSelect.value;
-    // if (venue) {
-    //     fetchPrivateCoachingData().then(bookedSlots => {
-    //         renderTimeSlots(bookedSlots);
-    //     });
-    // }
-    
-    // Only call updateCalendarState which will handle rendering time slots
     updateCalendarState();
 }
 
@@ -761,15 +752,12 @@ document.getElementById('request-button').addEventListener('click', () => {
     // Show the confirmation modal
     requestModal.style.display = 'flex';
 });
-// Handle the 'Yes' button in the confirmation modal
+
+// Add this code before your fetch call in the confirmYes event handler
 document.getElementById('confirmYes').addEventListener('click', () => {
     const requestModal = document.getElementById('requestModal');
-    const messageModal = document.getElementById('messageModal');
-
-    // Hide the confirmation modal
     requestModal.style.display = 'none';
 
-    // Extract times from time slots for the API
     const bookingDetails = selectedBookings.map(booking => {
         const [startTime, endTime] = booking.timeSlot.split(' - ');
         return {
@@ -782,29 +770,44 @@ document.getElementById('confirmYes').addEventListener('click', () => {
             status: "Upcoming", 
             type: "Private Coaching", 
             totalAmount: booking.price,
-            amountPaid: 0
+            amountPaid: booking.price
         };
     });
 
-    // Send data to the server using Fetch API
-    fetch('/GPA-FrontEnd/privateCoaching/create', {
+    // DEBUGGING: Log the details of all bookings being sent
+    console.log('------- BOOKING DETAILS BEING SENT TO SERVER -------');
+    console.log('Total bookings:', bookingDetails.length);
+    bookingDetails.forEach((booking, index) => {
+        console.log(`Booking ${index + 1}:`, JSON.stringify(booking, null, 2));
+    });
+    console.log('----------------------------------------------------');
+
+    // Send data to the server to create Stripe checkout session
+    fetch('/GPA-FrontEnd/sessionPayment/createCheckoutSession', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({ bookings: bookingDetails })
     })
-    .then(response => response.json())
+    .then(response => {
+        console.log('Response status:', response.status);
+        return response.json();
+    })
     .then(data => {
+        console.log('Server response:', data);
         if (data.success) {
-            messageModal.style.display = 'flex';
+            // Log before redirect
+            console.log('Redirecting to Stripe:', data.url);
+            window.location.href = data.url;
         } else {
-            showCustomAlert('Failed to book session: ' + (data.message || 'Unknown error'));
+            console.error('Payment processing failed:', data.message);
+            showCustomAlert('Failed to process payment: ' + (data.message || 'Unknown error'));
         }
     })
     .catch(error => {
-        console.error('Error:', error);
-        showCustomAlert('An error occurred while booking the session. Please try again later.');
+        console.error('Fetch error:', error);
+        showCustomAlert('An error occurred while processing payment. Please try again later.');
     });
 });
 

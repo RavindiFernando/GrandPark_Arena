@@ -26,13 +26,15 @@
             margin-top: 100px;
             margin: auto;
             padding: 30px;
-            background-color: #1c1c1c;
+            background-color: transparent;
             border-radius: 10px;
         }
 
         .form-container h2 {
             text-align: center;
             margin-bottom: 20px;
+            border-bottom: 2px solid rgb(144, 0, 0);
+            padding-bottom: 10px;
         }
 
         .form-group {
@@ -57,7 +59,7 @@
         }
 
         .modal-content {
-            background-color: #757474;
+            background-color:rgb(68, 68, 68);
             margin: 15% auto;
             padding: 20px;
             justify-content: center;
@@ -87,7 +89,7 @@
             padding: 10px;
             border-radius: 5px;
             border: 1px solid #444;
-            background-color: #333;
+            background-color:rgb(39, 39, 39);
             color: white;
         }
 
@@ -102,6 +104,8 @@
 
         .form-buttons button {
             background-color: #555;
+            font-weight: 600;
+            font-size: 16px;
             color: white;
             padding: 10px 20px;
             border: none;

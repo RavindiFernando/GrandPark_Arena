@@ -88,8 +88,8 @@
             echo json_encode($availableSlots);
         }
 
-        public function create(){
-            $data = json_decode(file_get_contents('php://input'), true);
+        /* public function create(){ */
+            /* $data = json_decode(file_get_contents('php://input'), true); */
 
             /* if (!isset($_SESSION['userId']) || $_SESSION['userId'] !== $data['userId']) {
                 http_response_code(401);
@@ -98,8 +98,8 @@
                 /* exit(); 
             } */
 
-            foreach ($data['bookings'] as &$booking) {
-                $booking['playerId'] = $_SESSION['user_id'];
+            /* foreach ($data['bookings'] as &$booking) {
+                $booking['playerId'] = $_SESSION['user_id']
             }
             if (isset($data['bookings']) && is_array($data['bookings'])) {
                 foreach ($data['bookings'] as $booking) {
@@ -108,7 +108,7 @@
                 echo json_encode(['success' => true, 'message' => "Booking(s) added successfully"]);
             } else {
                 echo json_encode(['success' => false, 'message' => 'Failed to add any bookings']);
-            }
-        }
+            } */
+        
         
     }
