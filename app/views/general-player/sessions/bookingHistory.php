@@ -31,7 +31,10 @@
         
         <div class="filter-section">
         <div class="filter-date">
+            <label for="start-date">Start Date:</label>
             <input type="date" id="start-date" name="start-date" placeholder="Select Date">
+            <label for="end-date">End Date:</label>
+            <input type="date" id="end-date" name="end-date" placeholder="Select Date">
         </div>
         <div class="filter-coach">
             <input type="text" id="coach-search" name="coach-search" placeholder="Search by Coach Name">
@@ -69,8 +72,8 @@
             </div>
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
-                    <div class="table-row">
-                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row"  data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-cell type">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -95,8 +98,8 @@
                                 -
                             <?php endif; ?>
                         </div>
-                        <div class="table-cell payment">
-                            <div class="payment-status">
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
+                            <!-- <div class="payment-status">
                                 <?php
                                     if ($session->amountPaid < $session->totalAmount) {
                                         echo 'Partially';
@@ -109,7 +112,6 @@
                                 <i class="fas fa-info-circle"></i>
                             </button>
                             
-                            <!-- Payment details dropdown (hidden by default) -->
                             <div class="payment-details-dropdown">
                                 <div class="payment-details-content">
                                     <div class="payment-detail">
@@ -126,15 +128,15 @@
                                     </div>
                                     
                                 </div>
-                            </div>
-                            </div>
+                            </div> -->
+                            <!-- </div> -->
                             <div class="table-cell ">
                             <div class="button-container">
-                            <?php if ($session->amountPaid < $session->totalAmount): ?>
+                            <!-- <?php if ($session->amountPaid < $session->totalAmount): ?>
                                 <button class="pay-button" data-title="Pay Now" data-session-id="<?= $session->privateSessionId ?>">
                                     <i class="fas fa-credit-card"></i>
                                 </button>
-                            <?php endif; ?>
+                            <?php endif; ?> -->
 
                             <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>" data-start-time="<?= $session->startTime ?>" data-date="<?= $session->date ?>" data-amount-paid="<?= $session->amountPaid ?>">
                                 <i class="fas fa-times"></i>
@@ -184,8 +186,8 @@
             </div>
         <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
-                    <div class="table-row">
-                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-cell type" >
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -224,8 +226,8 @@
             </div>
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
-                    <div class="table-row">
-                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-cell type" >
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>

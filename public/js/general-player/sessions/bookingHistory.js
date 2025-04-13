@@ -1,8 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
     const startDateInput = document.getElementById('start-date');
-    const playerSearchInput = document.getElementById('player-search');
+    const endDateInput = document.getElementById('end-date');
     const coachSearchInput = document.getElementById('coach-search');
     const clearFiltersButton = document.getElementById('clear-filters');
+    const typeFilter = document.getElementById('type-filter');
 
     // Tab elements
     const tabs = {
@@ -40,38 +41,87 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         closeAllDropdowns();
         closeAllModals();
+        updateFilterVisibility(activeTab);
+        filterData();
     }
 
     Object.entries(tabs).forEach(([key, tab]) => {
         tab.button?.addEventListener('click', () => switchTab(tab));
     });
 
+    function updateFilterVisibility(activeTab) {
+        const filterDateLabels = document.querySelectorAll('.filter-date label');
+        const filterCoach = document.querySelector('.filter-coach');
+        
+        if (activeTab === tabs.cancelled) {
+            // For cancelled tab, change date filter labels and hide coach search
+            if (filterDateLabels[0]) filterDateLabels[0].textContent = "Cancelled From:";
+            if (filterDateLabels[1]) filterDateLabels[1].textContent = "Cancelled To:";
+            if (filterCoach) filterCoach.style.display = 'none';
+        } else {
+            // For other tabs, reset to default labels and show coach search
+            if (filterDateLabels[0]) filterDateLabels[0].textContent = "Start Date:";
+            if (filterDateLabels[1]) filterDateLabels[1].textContent = "End Date:";
+            if (filterCoach) filterCoach.style.display = 'block';
+        }
+    }
+    Object.entries(tabs).forEach(([key, tab]) => {
+        tab.button?.addEventListener('click', () => switchTab(tab));
+    });
+
     function filterData() {
         const startDate = startDateInput?.value;
-        const playerSearch = playerSearchInput?.value.toLowerCase().trim();
+        const endDate = endDateInput?.value;
         const coachSearch = coachSearchInput?.value.toLowerCase().trim();
+        const typeFilterValue = typeFilter?.value;
 
         const currentTab = Object.values(tabs).find(tab => tab.section.style.display !== 'none') || tabs.upcoming;
         currentTab.section.querySelectorAll('.table-row:not(:first-child)').forEach(row => {
-            const dateCell = row.querySelector('.table-cell.date');
-            const playerCell = row.querySelector('.table-cell.player');
+            let dateCell;
+            const coachCell = row.querySelector('.table-cell.coach');
+            
+            // Different date field based on the active tab
+            if (currentTab === tabs.cancelled) {
+                dateCell = row.querySelector('.table-cell.cancelledAt');
+            } else {
+                dateCell = row.querySelector('.table-cell.date');
+            }
 
-            const dateMatch = dateCell ? dateCell.textContent.trim() === startDate || !startDate : true;
-            const playerMatch = playerCell ? playerCell.textContent.toLowerCase().includes(playerSearch) : true;
+            if (!dateCell) return;
+            
+            const rowDate = dateCell.textContent.trim(); // assuming format: YYYY-MM-DD
+            const rowDateObj = new Date(rowDate);
+            const startDateObj = startDate ? new Date(startDate) : null;
+            const endDateObj = endDate ? new Date(endDate) : null;
 
-            row.style.display = (dateMatch && playerMatch) ? '' : 'none';
+            const dateMatch =
+            (!startDateObj || rowDateObj >= startDateObj) &&
+            (!endDateObj || rowDateObj <= endDateObj);
+            
+            // Apply coach filter only if not on cancelled tab
+            const coachMatch = currentTab === tabs.cancelled ? true : 
+                (coachSearch ? coachCell?.textContent.toLowerCase().includes(coachSearch) : true);
+                
+            const typeMatch = typeFilterValue ? row.dataset.type === typeFilterValue : true;
+            row.style.display = (dateMatch && coachMatch && typeMatch) ? '' : 'none';
         });
     }
 
     startDateInput?.addEventListener('change', filterData);
-    playerSearchInput?.addEventListener('input', filterData);
-    clearFiltersButton?.addEventListener('click', () => {
-        startDateInput.value = '';
-        playerSearchInput.value = '';
-        coachSearchInput.value = '';
+    endDateInput?.addEventListener('change', filterData);
+    coachSearchInput?.addEventListener('input', filterData);
+    typeFilter?.addEventListener('change', filterData);
 
-        filterData();
-    });
+    clearFiltersButton?.addEventListener('click', clearAllFilters);
+
+    function clearAllFilters() {
+        if (startDateInput) startDateInput.value = '';
+        if (endDateInput) endDateInput.value = '';
+        if (coachSearchInput) coachSearchInput.value = '';
+        if (typeFilter) typeFilter.value = '';
+    
+        filterData(); // Re-apply filters to show all data
+    }
 
     const overlay = document.createElement('div');
     overlay.className = 'dropdown-overlay';

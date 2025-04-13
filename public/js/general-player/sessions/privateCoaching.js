@@ -761,15 +761,12 @@ document.getElementById('request-button').addEventListener('click', () => {
     // Show the confirmation modal
     requestModal.style.display = 'flex';
 });
-// Handle the 'Yes' button in the confirmation modal
+
 document.getElementById('confirmYes').addEventListener('click', () => {
     const requestModal = document.getElementById('requestModal');
-    const messageModal = document.getElementById('messageModal');
 
-    // Hide the confirmation modal
     requestModal.style.display = 'none';
 
-    // Extract times from time slots for the API
     const bookingDetails = selectedBookings.map(booking => {
         const [startTime, endTime] = booking.timeSlot.split(' - ');
         return {
@@ -782,12 +779,12 @@ document.getElementById('confirmYes').addEventListener('click', () => {
             status: "Upcoming", 
             type: "Private Coaching", 
             totalAmount: booking.price,
-            amountPaid: 0
+            amountPaid: booking.price
         };
     });
 
-    // Send data to the server using Fetch API
-    fetch('/GPA-FrontEnd/privateCoaching/create', {
+    // Send data to the server to create Stripe checkout session
+    fetch('/GPA-FrontEnd/sessionPayment/createCheckoutSession', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -797,14 +794,15 @@ document.getElementById('confirmYes').addEventListener('click', () => {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            messageModal.style.display = 'flex';
+            // Redirect to Stripe checkout
+            window.location.href = data.url;
         } else {
-            showCustomAlert('Failed to book session: ' + (data.message || 'Unknown error'));
+            showCustomAlert('Failed to process payment: ' + (data.message || 'Unknown error'));
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        showCustomAlert('An error occurred while booking the session. Please try again later.');
+        showCustomAlert('An error occurred while processing payment. Please try again later.');
     });
 });
 

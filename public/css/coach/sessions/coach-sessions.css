@@ -9,7 +9,7 @@ body {
 .booking-container {
     max-width: 1200px;
     margin: 20px auto;
-    background-color: #9e9d9d;
+    background-color: transparent;
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -18,18 +18,18 @@ body {
 .tab-header {
     display: flex;
     margin-bottom: 20px;
-    border-bottom: 2px solid #ddd;
+    border-bottom: 2px solid #494949;
 }
 
 .tab-button {
     flex: 1;
     max-width: 200px;
     padding: 8px;
-    margin-right: 10px;
+    margin-right: 7px;
     border: none;
     border-radius: 10px 10px 0 0;
-    background-color: #565656;
-    color: white;
+    background-color: #2b2b2b;
+    color: rgb(200, 200, 200);
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
@@ -38,28 +38,42 @@ body {
 
 .tab-button.active {
     background-color: #090909;
-    outline: 2px solid #ce0202;
+    color: #d4d3d3;
+    outline: 1.2px solid #ce0202;
 }
 
 .filter-section {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 30px;
     margin-bottom: 20px;
+}
+
+.filter-date label {
+    color: #adadad;
+    font-size: 13px;
+    font-weight: 400;
+    margin-right: 0px;
+    margin-left: 20px;
 }
 
 .filter-date input,
 .filter-player input {
     padding: 6px;
-    border: 1px solid #ccc;
+    border: 1.2px solid #c7c7c7d1;
     border-radius: 4px;
+    font-size: 14px;
+    color: #cfcfcfdc;
+    width: 150px;
+    background-color: transparent; 
+    border-radius: 5px; 
 }
 
 
 button.clear-all {
     background: none;
     border: none;
-    color: #282828;
+    color: #c7c7c7;
     font-size: 13px;
     text-decoration: underline;
     cursor: pointer;
@@ -69,27 +83,29 @@ button.clear-all {
 .table-row {
     display: flex;
     justify-content: space-between;
-    background-color: white;
-    padding: 15px;
+    background-color: #222222;
+    padding: 13px;
     border-radius: 5px;
     margin-bottom: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     flex-wrap: wrap;
+    align-items: center;
 }
 
 .table-cell {
     flex: 1;
     text-align: center;
-    font-size: 16px;
-    color: #333;
-    padding: 5px 0;
-    display: flex;
-    align-items: center; /* Ensures vertical alignment */
+    display: flex; /* Add this line */
+    align-items: center; /* This will now work properly */
     justify-content: center;
+    font-size: 16px;
+    color: #ffffff;
+    padding: 5px 0;
 }
 
 .table-cell.head {
     font-weight: bold;
+    color: #c1c0c0;
 }
 
 .table-cell.actions {
@@ -97,6 +113,7 @@ button.clear-all {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 0;
 }
 
 .name {
@@ -111,48 +128,26 @@ button.clear-all {
 }
 
 /* Base styles shared by both buttons */
-.cancel-button,
-.complete-button {
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: none;
-    position: relative;
-}
-
-/* Cancel button specific styling */
 .cancel-button {
-    background-color: #f44336;
-    color: white;
+    background-color: #b3b3b3;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .cancel-button:hover {
-    background-color: #d32f2f;
-    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+    background-color: #cccccc;
+    box-shadow: 0 4px 8px rgba(219, 219, 219, 0.3);
     transform: translateY(-2px);
 }
 
-/* Complete button specific styling */
-.complete-button {
-    background-color: #4CAF50;
-    color: white;
-}
 
-.complete-button:hover {
-    background-color: #45a049;
-    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
-    transform: translateY(-2px);
-}
-
-/* Icon sizing */
 .cancel-button i,
 .complete-button i {
-    font-size: 13px;
+    font-size: 15px;
 }
 
 /* Tooltip styling */
@@ -196,27 +191,19 @@ button.clear-all {
 
 /* Show tooltip on hover */
 .cancel-button:hover::after,
-.cancel-button:hover::before,
-.payment-details-toggle:hover::after ,
-.payment-details-toggle:hover::before ,
-.complete-button:hover::after,
-.complete-button:hover::before {
+.cancel-button:hover::before {
     opacity: 1;
     visibility: visible;
 }
 
 /* Active state */
-.cancel-button:active,
-.complete-button:active,
-.payment-details-toggle:active {
+.cancel-button:active{
     transform: translateY(0);
     box-shadow: none;
 }
 
 /* Focus state for accessibility */
-.cancel-button:focus,
-.complete-button:focus,
-.payment-details-toggle:focus  {
+.cancel-button:focus {
     outline: none;
     box-shadow: 0 0 0 3px rgba(46, 47, 48, 0.3);
 }
@@ -230,67 +217,9 @@ button.clear-all {
 }
 
 /* Style the payment status text */
-.payment-status {
+.payment {
     margin-right: 5px;
 }
-
-/* Style the info button */
-.payment-details-toggle {
-    background: none;
-    font-size: 18px;
-    width: 30px;
-    height: 30px;
-    border: none;
-    color: #555;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 50%;
-    margin-right: -20px;
-    transition: all 0.2s ease;
-
-}
-
-.payment-details-toggle:hover {
-    color: #545455;
-    background-color: rgba(0, 0, 0, 0.05);
-    transform: translateY(-2px);
-}
-
-/* Dropdown container */
-.payment-details-dropdown {
-    position: absolute;
-    top: calc(100% + 5px);
-    right: 0;
-    width: 220px;
-    background: white;
-    border-radius: 6px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    z-index: 100;
-    display: none;
-    overflow: hidden;
-    padding: 8px;
-}
-
-/* Show the dropdown when active */
-.payment-details-dropdown.active {
-    display: block;
-    animation: fadeIn 0.2s ease;
-}
-
-/* Content inside the dropdown */
-.payment-details-content {
-    padding: 12px;
-}
-
-/* Individual payment detail rows */
-.payment-detail {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: #333;
-}
-
 
 
 /* Animation for dropdown */
@@ -305,20 +234,7 @@ button.clear-all {
     }
 }
 
-/* Add overlay to close dropdown when clicking outside */
-.dropdown-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 90;
-    display: none;
-}
 
-.dropdown-overlay.active {
-    display: block;
-}
 
 .popup {
     display: none;
@@ -332,24 +248,33 @@ button.clear-all {
     justify-content: center;
     align-items: center;
 }
-
+/* Label styling */
+.popup label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b2b2b2;
+    font-weight: 500;
+    font-size: 15px;
+  }
 .popup p {
     font-size: 16px;
     font-weight: 600;
-    color: #333;
+    color: #c5c5c5;
     line-height: 1.5;
     margin: 20px;
     text-align: center;
 }
 
 #content {
-    background-color: #eeeeee;
-    padding: 20px;
-    border: 1px solid #888;
-    border-radius: 10px;
+    background-color: #272727;
+    color: #fff;
+    padding: 30px;
+    border: 1.5px solid #444;
+    border-radius: 12px;
     max-width: 400px;
-    width: 90%;
     text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+
 }
 
 .buttons {
@@ -361,23 +286,21 @@ button.clear-all {
 
 /* Yes Button */
 .yes-button, .no-button, .modalOkButton {
-    background-color: #d5d5d5;
-    color: #03862f; /* Default text color for Yes */
-    max-width: 60px;
-    padding: 5px 8px;
-    margin-top: -0px;
+    background-color: #4a4a4a;
+    color: #dfdfdf; /* Default text color for Yes */
+    min-width: 60px; /* Changed from max-width to min-width */
+    padding: 8px 15px; /* Slightly larger padding */
+    margin-top: 5px;
     border: 1px solid transparent;
     border-radius: 10px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 1px 1px 1px #000000;
+    box-shadow: 0 1px 1px rgb(82, 82, 82);
     transition: background-color 0.3s, box-shadow 0.3s;
 }
 
-.no-button {
-    color: #ce0505; /* Default text color for No */
-}
+
 
 .modalOkButton {
     color: #505050; /* Dark gray text color for Ok */
@@ -385,55 +308,42 @@ button.clear-all {
 
 /* Hover State (Consistent for Yes, No, Ok) */
 .yes-button:hover, .no-button:hover, .modalOkButton:hover {
-    background-color: #bdbdbd;
-    box-shadow: 0 4px 6px rgb(134, 134, 134);
+    background-color: #2f2f2f;
+    box-shadow: 0 2px 3px rgb(134, 134, 134);
 }
 
 /* Active State (Consistent for Yes, No, Ok) */
 .yes-button:active, .no-button:active, .modalOkButton:active {
-    background-color: #707070;
+    background-color: #302f2f;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 #cancellationReason {
     width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-    margin-bottom: 20px;
-    resize: vertical;
-    box-sizing: border-box;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444343;
+  background-color: #4b4b4b;
+  color: #f9f9f9;
+  font-size: 14px;
+  margin-bottom: 8px;
+  resize: vertical;
+  box-sizing: border-box;
+  min-height: 80px;
 }
 
-/* Textarea Placeholder Style */
-#cancellationReason::placeholder {
+#cancellationReason:focus {
+    border-color: #666;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+  }
+  
+  #cancellationReason::placeholder {
     color: #888;
     font-style: italic;
-}
-@media (max-width: 768px) {
-    .tab-header {
-        flex-direction: column;
-    }
+  }
 
-    .tab-button {
-        margin-right: 0;
-        margin-bottom: 10px;
-    }
 
-    .filter-section {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    #date-filter,
-    #type-filter {
-        width: 100%;
-        margin-bottom: 10px;
-    }
-
-    
-}
 
 .table-cell.reason {
     max-width: 200px; /* Adjust this value as needed */
@@ -472,3 +382,26 @@ button.clear-all {
     text-align: left;
 }
 
+@media (max-width: 768px) {
+    .tab-header {
+        flex-direction: column;
+    }
+
+    .tab-button {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #date-filter,
+    #type-filter {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    
+}

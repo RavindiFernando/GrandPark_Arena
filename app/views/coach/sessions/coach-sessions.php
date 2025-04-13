@@ -29,8 +29,11 @@
         </div>
         <div class="filter-section">
         <div class="filter-date">
+            <label for="start-date">Start Date:</label>
             <input type="date" id="start-date" name="start-date" placeholder="Select Date">
-        </div>
+            <label for="end-date">End Date:</label>
+            <input type="date" id="end-date" name="end-date" placeholder="Select Date">
+            </div>
         <div class="filter-player">
             <input type="text" id="player-search" name="player-search" placeholder="Search by Player Name">
         </div>
@@ -55,7 +58,7 @@
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Venue</div>
                 <div class="table-cell head">Player</div>
-                <div class="table-cell head">Payment Status</div>
+                <div class="table-cell head">Payment</div>
                 <div class="table-cell head"></div>
             </div>
             <?php if (!empty($data['upcomingSessions'])): ?>
@@ -72,7 +75,8 @@
                         </div>                        
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
-                        <div class="table-cell payment">
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
+                        <!-- <div class="table-cell payment">
                             <div class="payment-status">
                                 <?php
                                     if ($session->amountPaid < $session->totalAmount) {
@@ -86,7 +90,7 @@
                                 <i class="fas fa-info-circle"></i>
                             </button>
                             
-                            <!-- Payment details dropdown (hidden by default) -->
+                            
                             <div class="payment-details-dropdown">
                                 <div class="payment-details-content">
                                     <div class="payment-detail">
@@ -103,7 +107,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                         <div class="table-cell">
                         <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-times"></i>
@@ -155,7 +159,7 @@
                         </div>
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
-                        <div class="table-cell payment"><?= htmlspecialchars($session->amountPaid) ?></div>
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>

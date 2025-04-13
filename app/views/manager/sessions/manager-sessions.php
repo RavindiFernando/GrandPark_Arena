@@ -27,7 +27,10 @@
         </div>
             <div class="filter-section">
             <div class="filter-date">
-                <input type="date" id="start-date" name="start-date" placeholder="Select Date">
+            <label for="start-date">Start Date:</label>
+            <input type="date" id="start-date" name="start-date" placeholder="Select Date">
+            <label for="end-date">End Date:</label>
+            <input type="date" id="end-date" name="end-date" placeholder="Select Date">
             </div>
             <div class="filter-player">
                 <input type="text" id="player-search" name="player-search" placeholder="Search by Player Name">
@@ -60,8 +63,8 @@
             </div>
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
-                    <div class="table-row" >
-                        <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                        <div class="table-cell type" >
                             <?php if ($session->type == 'Private Coaching'): ?>
                                 <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                             <?php else: ?>
@@ -208,8 +211,8 @@
             </div>
             <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
-                    <div class="table-row">
-                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-cell type" >
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -257,8 +260,8 @@
             </div>
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
-                    <div class="table-row">
-                    <div class="table-cell" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
+                    <div class="table-cell type" >
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>

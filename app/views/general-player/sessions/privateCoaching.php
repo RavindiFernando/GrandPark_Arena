@@ -122,7 +122,7 @@
                 </div>
         </div>
     </div>        
-        <!-- General Popup Modal -->
+        <!--  General Popup Modal 
         <div id="messageModal" class="popup" style="display: none;">
             <div id="content">
                 <p>Request sent!</p>
@@ -130,8 +130,7 @@
                     We will notify you once the coach confirms availability.</p>
                     <button id="modalOkButton" class="modalOkButton">OK</button>
             </div>
-        </div>
-<!-- In your .php file or within a <script> tag inside your HTML -->
+        </div> -->
 <script>
     document.addEventListener('DOMContentLoaded', () => {
     const coachSelect = document.getElementById('coach-select');
@@ -172,11 +171,10 @@
     <script>
         // Ensure the JavaScript is executed after the DOM is fully loaded
         document.addEventListener('DOMContentLoaded', function() {
-            initializeNetBooking(); // Initialize net booking logic
+            initializePrivateCoaching(); 
         });
     </script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
-    <!-- <script src="/GPA-FrontEnd/public/js/components/calendar.js?v=<?php echo time(); ?>"></script> -->
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/sessions/privateCoaching.js?v=<?php echo time(); ?>"></script>
 </body>
