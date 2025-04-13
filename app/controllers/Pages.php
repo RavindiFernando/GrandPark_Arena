@@ -500,6 +500,11 @@
         require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
     }
 
+    public function manageUsers() {
+        // Load the view
+        require_once APPROOT . '/views/admin/manageUsers.php';
+    }
+
     public function payEvent() {
         // Load the view
         require_once APPROOT . '/views/general-player/event_payment.php';
