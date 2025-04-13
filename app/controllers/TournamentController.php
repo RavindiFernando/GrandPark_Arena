@@ -73,4 +73,34 @@ class TournamentController extends Controller {
         }
         $this->edit($id); // Re-render form if update fails
     }
+    
+    // Delete tournament
+    public function delete($id) {
+        // Check if this is a POST request (for confirmation form)
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            // If confirmed, delete the tournament
+            if ($this->tournamentModel->deleteTournament($id)) {
+                // Set flash message for success
+                flash('tournament_message', 'Tournament deleted successfully');
+            } else {
+                // Set flash message for error
+                flash('tournament_message', 'Something went wrong, tournament could not be deleted', 'alert alert-danger');
+            }
+            redirect('tournaments/upcoming');
+            return;
+        }
+        
+        // If not a POST request, show confirmation page
+        $tournament = $this->tournamentModel->getTournamentById($id);
+        
+        if (!$tournament) {
+            redirect('tournaments/upcoming');
+        }
+        
+        $data = [
+            'tournament' => $tournament
+        ];
+        
+        $this->view('manager/tournaments/deleteTournament', $data);
+    }
 }
