@@ -74,4 +74,32 @@ class M_Manager {
         return $this->db->resultSet();
     }
     
+    public function deleteManager($id) {
+        // Start a transaction to ensure both deletes succeed or fail together
+        $this->db->beginTransaction();
+        
+        try {
+            // First delete from users table
+            $this->db->query('DELETE FROM users WHERE userId = :id');
+            $this->db->bind(':id', $id);
+            $this->db->execute();
+            
+            // Then delete from managers table
+            $this->db->query('DELETE FROM manager WHERE managerId = :id');
+            $this->db->bind(':id', $id);
+            $this->db->execute();
+            
+            // If we got here, both deletes succeeded, so commit the transaction
+            $this->db->commit();
+            return true;
+            
+        } catch (Exception $e) {
+            // Something went wrong, rollback the transaction
+            $this->db->rollBack();
+            // You might want to log the error here
+            error_log('Error deleting manager: ' . $e->getMessage());
+            return false;
+        }
+    }
+    
 }

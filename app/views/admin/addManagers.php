@@ -309,6 +309,110 @@ authCheck(['Admin'])
                 padding: 20px;
             }
         }
+
+        .manager-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.delete-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+/* Delete confirmation modal */
+.delete-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.3s ease;
+}
+
+.delete-modal-content {
+    background-color: #2c2c2c;
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.3s ease;
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.delete-confirm-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.delete-cancel-btn {
+    background-color: #555;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Flash message styles */
+.flash-success {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeOut 5s forwards;
+}
+
+.flash-error {
+    background-color: #f44336;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeOut 5s forwards;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+#msg-flash {
+    margin-bottom: 20px;
+}
+
     </style>
 </head>
 
@@ -322,6 +426,7 @@ authCheck(['Admin'])
             <h1>Manager Administration</h1>
             <p>Add and manage staff with administrative access to the GPA system</p>
         </div>
+        <?php flash('admin_message'); ?>
 
         <div class="content-wrapper">
             <!-- In the managers section of the view -->
@@ -339,6 +444,11 @@ authCheck(['Admin'])
                                     <h4><?php echo htmlspecialchars($manager->name); ?></h4>
                                     <p><?php echo htmlspecialchars($manager->email); ?></p>
                                     <p><i class="fas fa-phone-alt"></i> <?php echo htmlspecialchars($manager->contactNumber); ?></p>
+                                    <div class="manager-actions">
+                                        <button type="button" class="delete-btn" onclick="confirmDelete('<?php echo $manager->managerId; ?>', '<?php echo htmlspecialchars($manager->name); ?>')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -349,57 +459,57 @@ authCheck(['Admin'])
             </div>
 
             <div class="form-section">
-            <div class="section-header">
-                <h2>Add New Manager</h2>
+                <div class="section-header">
+                    <h2>Add New Manager</h2>
+                </div>
+                <div class="form-container">
+                    <form method="POST" action="/GPA-FrontEnd/Admin/addManagers" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-control" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" placeholder="Enter manager's full name">
+                            <span class="form-invalid"><?php echo isset($data['name_err']) ? $data['name_err'] : ''; ?></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number</label>
+                            <input type="text" id="contactNumber" name="contactNumber" class="form-control" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" placeholder="Enter contact number">
+                            <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ? $data['contactNumber_err'] : ''; ?></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" placeholder="Enter email address">
+                            <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" placeholder="Create a strong password">
+                            <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm password">
+                            <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileImage">Profile Image (Optional)</label>
+                            <input type="file" id="profileImage" name="image" class="form-control" accept="image/*">
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="button" class="btn btn-secondary" onclick="window.location.href='/GPA-FrontEnd/Pages/admindashboard'">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Add Manager</button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="form-container">
-                <form method="POST" action="/GPA-FrontEnd/Admin/addManagers" enctype="multipart/form-data">
-                    <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" class="form-control" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" placeholder="Enter manager's full name">
-                        <span class="form-invalid"><?php echo isset($data['name_err']) ? $data['name_err'] : ''; ?></span>
-                    </div>
 
-                    <div class="form-group">
-                        <label for="contactNumber">Contact Number</label>
-                        <input type="text" id="contactNumber" name="contactNumber" class="form-control" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" placeholder="Enter contact number">
-                        <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ? $data['contactNumber_err'] : ''; ?></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" class="form-control" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" placeholder="Enter email address">
-                        <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" class="form-control" placeholder="Create a strong password">
-                        <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="confirmPassword">Confirm Password</label>
-                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm password">
-                        <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="profileImage">Profile Image (Optional)</label>
-                        <input type="file" id="profileImage" name="image" class="form-control" accept="image/*">
-                    </div>
-
-                    <div class="form-buttons">
-                        <button type="button" class="btn btn-secondary" onclick="window.location.href='/GPA-FrontEnd/Pages/admindashboard'">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Add Manager</button>
-                    </div>
-                </form>
-            </div>
         </div>
 
-        </div>
 
-        
     </div>
     </div>
 
@@ -413,6 +523,21 @@ authCheck(['Admin'])
             </div>
         </div>
     </div>
+
+    <!-- Delete Confirmation Modal -->
+<div id="deleteConfirmModal" class="delete-modal">
+    <div class="delete-modal-content">
+        <h4>Confirm Deletion</h4>
+        <p id="deleteConfirmMessage">Are you sure you want to delete this manager?</p>
+        <div class="delete-modal-actions">
+            <button class="delete-cancel-btn" onclick="closeDeleteModal()">Cancel</button>
+            <form id="deleteManagerForm" method="POST" action="">
+                <button type="submit" class="delete-confirm-btn">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+
 
     <script>
         // Function to show modal
@@ -447,6 +572,33 @@ authCheck(['Admin'])
                 );
             });
         <?php endif; ?>
+
+        // Delete confirmation functions
+        function confirmDelete(managerId, managerName) {
+    document.getElementById('deleteConfirmMessage').textContent = `Are you sure you want to delete ${managerName}?`;
+    // Update this to match your URL pattern
+    document.getElementById('deleteManagerForm').action = `/GPA-FrontEnd/users/deleteManager/${managerId}`;
+    document.getElementById('deleteConfirmModal').style.display = 'block';
+}
+
+function closeDeleteModal() {
+    document.getElementById('deleteConfirmModal').style.display = 'none';
+}
+
+// Close delete modal when clicking outside
+window.onclick = function(event) {
+    const deleteModal = document.getElementById('deleteConfirmModal');
+    const feedbackModal = document.getElementById('feedbackModal');
+    
+    if (event.target == deleteModal) {
+        closeDeleteModal();
+    }
+    
+    if (event.target == feedbackModal) {
+        closeModal();
+    }
+}
+
 
         // Form validation
         document.querySelector('form').addEventListener('submit', function(e) {

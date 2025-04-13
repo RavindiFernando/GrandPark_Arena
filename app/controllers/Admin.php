@@ -322,19 +322,20 @@ public function addManagers() {
         }
     }
  */
+    
     // Delete Manager
-    public function deleteManager($id) {
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            if ($this->managerModel->deleteManager($id)) {
-                flash('admin_message', 'Manager deleted successfully', 'flash-success');
-            } else {
-                flash('admin_message', 'Something went wrong', 'flash-error');
-            }
-            redirect('admin/viewManagers');
+public function deleteManager($id) {
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        if ($this->managerModel->deleteManager($id)) {
+            flash('admin_message', 'Manager deleted successfully', 'flash-success');
         } else {
-            redirect('admin/viewManagers');
+            flash('admin_message', 'Something went wrong', 'flash-error');
         }
+        redirect('admin/addManagers');
+    } else {
+        redirect('admin/addManagers');
     }
+}
 
     // System Reports
     public function reports() {
