@@ -40,7 +40,7 @@
             </div>
             <div class="filter-type">
                 <select id="session-type-filter">
-                    <option value="" disabled selected>Search by Session Type</option>
+                    <option value="" disabled selected>Search by Type</option>
                     <option value="Private Coaching">Private Coaching</option>
                     <option value="Net Booking">Net Booking</option>
                     <!-- Add more options here -->
@@ -90,7 +90,8 @@
                                 -
                             <?php endif; ?>
                         </div>
-                        <div class="table-cell payment">
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
+                        <!-- <div class="table-cell payment">
                             <div class="payment-status">
                                 <?php
                                     if ($session->amountPaid < $session->totalAmount) {
@@ -109,7 +110,7 @@
                                 
                             </button>
                             
-                            <!-- Payment details dropdown (hidden by default) -->
+                            
                             <div class="payment-details-dropdown">
                                 <div class="payment-details-content">
                                     <div class="payment-detail">
@@ -133,7 +134,7 @@
                                 </div>
                                 
                             </div>
-                            <!-- Popup Modal for Payment -->
+                            
                             <div id="confirmation3" class="popup">
                                     <div id="content">
                                         <p>Are you sure you want to mark this session as fully paid?</p>
@@ -143,14 +144,14 @@
                                         </div>
                                     </div>
                                     </div>
-                        </div>
+                        </div> -->
                         <div class="table-cell ">
                         <div class="button-container">
-                        <?php if ($session->amountPaid == $session->totalAmount): ?>
+
                             <button class="complete-button" data-title="Mark as Completed" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-check"></i>
                             </button>
-                            <?php endif; ?>
+
                             <!-- Popup Modal for Accept/Complete -->
                             <div id="confirmation" class="popup">
                                     <div id="content">

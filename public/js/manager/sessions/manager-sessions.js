@@ -42,9 +42,25 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         closeAllDropdowns();
         closeAllModals();
+        updateFilterVisibility(activeTab);
         filterData();
     }
-
+    function updateFilterVisibility(activeTab) {
+        const filterDateLabels = document.querySelectorAll('.filter-date label');
+        const filterCoach = document.querySelector('.filter-coach');
+        
+        if (activeTab === tabs.cancelled) {
+            // For cancelled tab, change date filter labels and hide coach search
+            if (filterDateLabels[0]) filterDateLabels[0].textContent = "Cancelled From:";
+            if (filterDateLabels[1]) filterDateLabels[1].textContent = "Cancelled To:";
+            if (filterCoach) filterCoach.style.display = 'none';
+        } else {
+            // For other tabs, reset to default labels and show coach search
+            if (filterDateLabels[0]) filterDateLabels[0].textContent = "Start Date:";
+            if (filterDateLabels[1]) filterDateLabels[1].textContent = "End Date:";
+            if (filterCoach) filterCoach.style.display = 'block';
+        }
+    }
     Object.entries(tabs).forEach(([key, tab]) => {
         tab.button?.addEventListener('click', () => switchTab(tab));
     });
@@ -58,18 +74,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const currentTab = Object.values(tabs).find(tab => tab.section.style.display !== 'none') || tabs.upcoming;
         currentTab.section.querySelectorAll('.table-row:not(:first-child)').forEach(row => {
-            const dateCell = row.querySelector('.table-cell.date');
+            let dateCell;            
             const playerCell = row.querySelector('.table-cell.player');
             const coachCell = row.querySelector('.table-cell.coach');
+
+            // Different date field based on the active tab
+            if (currentTab === tabs.cancelled) {
+                dateCell = row.querySelector('.table-cell.cancelledAt');
+            } else {
+                dateCell = row.querySelector('.table-cell.date');
+            }
+
+            if (!dateCell) return;
 
             const rowDate = dateCell.textContent.trim(); // assuming format: YYYY-MM-DD
             const rowDateObj = new Date(rowDate);
             const startDateObj = startDate ? new Date(startDate) : null;
             const endDateObj = endDate ? new Date(endDate) : null;
 
+            // Apply coach filter only if not on cancelled tab
+            const coachMatch = currentTab === tabs.cancelled ? true : 
+                (coachSearch ? coachCell?.textContent.toLowerCase().includes(coachSearch) : true);
+
             const dateMatch = (!startDateObj || rowDateObj >= startDateObj) && (!endDateObj || rowDateObj <= endDateObj);
             const playerMatch = playerSearch ? playerCell.textContent.toLowerCase().includes(playerSearch) : true;
-            const coachMatch = coachSearch ? coachCell.textContent.toLowerCase().includes(coachSearch) : true;
             const typeMatch = typeFilterValue ? row.dataset.type === typeFilterValue : true;
             row.style.display = (dateMatch && playerMatch && coachMatch && typeMatch) ? '' : 'none';
         });

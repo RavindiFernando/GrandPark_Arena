@@ -165,7 +165,6 @@ button.clear-all {
     position: relative;
 }
 
-/* Cancel button specific styling */
 .cancel-button,
 .pay-button {
     background-color: #b3b3b3;
