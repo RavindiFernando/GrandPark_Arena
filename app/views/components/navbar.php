@@ -188,6 +188,7 @@
                 `;
             } else if (userRole === 'General-Player') {
                 navbarActions.innerHTML = `
+                    <a href="/Gpa-frontend/pages/generalplayerdashboard"><i class="fas fa-th-large"></i></a>
                     <a href="<?php echo URLROOT; ?>/players/profile"><i class="fas fa-user"></i></a>
                     <a href="/Gpa-frontend/pages/notifications"><i class="fas fa-bell"></i></a>
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
