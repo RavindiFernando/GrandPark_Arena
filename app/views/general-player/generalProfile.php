@@ -184,8 +184,9 @@ select:disabled {
 
 <div class="profile-container">
 <div class="profile-left">
-    <img id="profile-image" src="<?php echo isset($data['player']->image) ? '/GPA-FrontEnd/' . $data['player']->image : '/GPA-FrontEnd/public/images/academy/pathirana.png'; ?>" alt="Player Image">
-    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+
+    <img id="profile-image" src="<?php echo isset($data['player']->image) ? '/GPA-FrontEnd/' . $data['player']->image : '/GPA-FrontEnd/public/images/empty.png'; ?>" alt="Player Image">  
+      <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <h2><?php echo isset($data['player']) ? htmlspecialchars($data['player']->firstName . ' ' . $data['player']->lastName) : 'Name Not Available'; ?></h2>
         <p><?php echo isset($data['player']) ? htmlspecialchars($data['player']->playerId) : 'ID Not Available'; ?><br>
            <?php echo isset($data['player']) ? htmlspecialchars($data['player']->age) : '0'; ?> yrs</p>
