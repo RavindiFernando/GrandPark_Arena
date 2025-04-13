@@ -121,9 +121,9 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/Gpa-frontend/Pages/galleryAdmin">
-                            <i class="fas fa-camera"></i>
-                            <span class="navbar-text">Manage Gallery</span>
+                        <a href="/Gpa-frontend/Pages/manageUsers">
+                            <i class="fas fa-users-gear"></i>
+                            <span class="navbar-text">Manage Users</span>
                         </a>
                     </li>
                     <li>
