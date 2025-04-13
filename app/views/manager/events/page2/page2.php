@@ -71,7 +71,7 @@
 
 /* Modal content box */
 #modal-content {
-    background-color: #f4f4f4;
+    background-color: #2e2e2e;
     padding: 20px;
     border: 1px solid #888;
     width: 90%; /* Adjust size to fit the page width */
