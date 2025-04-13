@@ -200,16 +200,15 @@
             
             // Add each tournament and its teams to the data array
             foreach($tournaments as $tournament) {
-                $data["tournaments"][$tournament->tournamentName] = [
-                    "Team A",
-                    "Team B",
-                    "Team C",
-                    "Team D",
-                    "Team E",
-                    "Team F",
-                    "Team G",
-                    "Team H"
-                ];
+                // Get teams for this tournament from the database
+                $teams = $tournamentModel->getTeamsByTournament($tournament->tournamentId);
+                $teamNames = [];
+                
+                foreach($teams as $team) {
+                    $teamNames[] = $team->teamName;
+                }
+                
+                $data["tournaments"][$tournament->tournamentName] = $teamNames;
             }
             echo json_encode($data);
         ?>;

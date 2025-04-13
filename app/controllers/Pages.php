@@ -253,15 +253,20 @@
             require_once APPROOT . '/views/manager/tournaments/createTournament.php';
         }
 
-        public function updateTournament() {
-            // Load the view
-            require_once APPROOT . '/views/manager/tournaments/updateTournament.php';
+        public function editTournament() {
+            // Load the view for editing a tournament
+            require_once APPROOT . '/views/manager/tournaments/editTournament.php';
         }
 
-        public function upcomingTournaments() {
-            // Load the view
-            require_once APPROOT . '/views/manager/tournaments/upcomingTournaments.php';
-        }
+        // public function updateTournament() {
+        //     // Load the view
+        //     require_once APPROOT . '/views/manager/tournaments/updateTournament.php';
+        // }
+
+        // public function upcomingTournaments() {
+        //     // Load the view
+        //     require_once APPROOT . '/views/manager/tournaments/upcomingTournaments.php';
+        // }
 
         public function addTeams() {
             // Load the view
@@ -452,6 +457,7 @@
         ];
         $this->view('academy-player/academy/academyschedule', $data);
     }
+
     
    
 

@@ -276,7 +276,11 @@
     <div class="card">
     <div class="card-content">
         <div class="stat">
-            <h2>Total Players</h2>
+            <h2>Academy Players</h2>
+            <p>120</p>
+        </div>
+        <div class="stat">
+            <h2>General Players</h2>
             <p>120</p>
         </div>
         <div class="stat">
