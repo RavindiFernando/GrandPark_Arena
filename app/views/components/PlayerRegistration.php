@@ -50,6 +50,31 @@
 .academy-notice strong {
     color: #ff9800;
 }
+
+select[name="ageCategory"] {
+    background-color: #000000;
+    color: #000;
+}
+
+/* This ensures the dropdown options also have the same styling */
+select[name="ageCategory"] option {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Maintain contrast on hover */
+select[name="ageCategory"] option:hover,
+select[name="ageCategory"] option:focus,
+select[name="ageCategory"] option:active {
+    background-color: #333333 !important;
+    color: #ffffff !important;
+}
+
+/* For some browsers that use a different hover mechanism */
+select[name="ageCategory"] option:checked {
+    background-color: #333333 !important;
+    color: #ffffff !important;
+}
 </style>
 
 <script>
@@ -86,7 +111,7 @@
 <body>
     <div class="lg-container">
         <div class="left-c">
-            <div class="header">Grand Park Arena</div>
+            <div class="header">GPA PLAYER REGISTRATION</div>
             <div class="lg-link">
                 <span class="lg-i active" id="lgi">General Player</span>
                 <span class="lg-i" id="sgi">Academy Player</span>
@@ -216,10 +241,11 @@
                     <div class="input-icon">
                         <select class="input-i" name="ageCategory" required>
                             <option value="" disabled selected>Select Age Category</option>
-                            <option value="Under 10">Under 10</option>
+                            <option value="Under 10">Under 9</option>
                             <option value="Under 13">Under 13</option>
-                            <option value="Under 15">Under 15</option>
-                            <option value="Under 18">Under 18</option>
+                            <option value="Under 15">Under 17</option>
+                            <option value="Under 18">Under 21</option>
+                            <option value="Under 18">Open Category(Above 21)</option>
                         </select>
                         <i class="fas fa-child"></i>
                     </div>
