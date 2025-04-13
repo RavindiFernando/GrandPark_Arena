@@ -162,133 +162,153 @@
     <script>
         // Example for chart data initialization using Chart.js
         var ctx = document.getElementById('overviewChart').getContext('2d');
-        var overviewChart = new Chart(ctx, {
-            type: 'bar', // Change to bar chart
-            data: {
-                labels: ['Under 10', 'Under 13', 'Under 15', 'Under18'], // Categories of players
-                datasets: [{
-                    label: 'Number of Players',
-                    data: [50, 40, 35, 75], // Example data: replace with actual numbers
-                    backgroundColor: [
-                        'rgba(255, 99, 132, 0.7)', // Junior - soft red
-                        'rgba(75, 192, 192, 0.7)', // Senior - mint green
-                        'rgba(255, 159, 64, 0.7)', // General - orange
-                        'rgba(153, 102, 255, 0.7)' // Academy - lavender
-                    ],
-                    borderColor: [
-                        'rgba(255, 99, 132, 1)', // Junior - red border
-                        'rgba(75, 192, 192, 1)', // Senior - green border
-                        'rgba(255, 159, 64, 1)', // General - orange border
-                        'rgba(153, 102, 255, 1)' // Academy - purple border
-                    ],
-
-                    borderWidth: 1,
-                    barThickness: 50, // Specify the bar thickness (in pixels)
-                    maxBarThickness: 50 // Ensure bars don’t exceed this width
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top'
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${context.raw} players`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Age Category'
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Number of Players'
-                        }
-                    }
+var overviewChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [
+            <?php 
+            if (!empty($data['playersByAgeCategory'])) {
+                $labels = array_map(function($item) { 
+                    return "'" . $item->ageCategory . "'"; 
+                }, $data['playersByAgeCategory']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'Under 10', 'Under 13', 'Under 15', 'Under 18'";
+            }
+            ?>
+        ],
+        datasets: [{
+            label: 'Number of Players',
+            data: [
+                <?php 
+                if (!empty($data['playersByAgeCategory'])) {
+                    $counts = array_map(function($item) { 
+                        return $item->player_count; 
+                    }, $data['playersByAgeCategory']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "0, 0, 0, 0";
                 }
+                ?>
+            ],
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.7)',
+                'rgba(75, 192, 192, 0.7)',
+                'rgba(255, 159, 64, 0.7)',
+                'rgba(153, 102, 255, 0.7)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(153, 102, 255, 1)'
+            ],
+            borderWidth: 1,
+            barThickness: 50,
+            maxBarThickness: 50
+        }]
+    },
+    options: {
+        // Keep existing options
+    }
+});
+
+
+
+var ctx2 = document.getElementById('lastMonthChart').getContext('2d');
+var lastMonthChart = new Chart(ctx2, {
+    type: 'bar',
+    data: {
+        labels: [
+            <?php 
+            if (!empty($data['monthlyNewPlayers'])) {
+                $labels = array_map(function($item) { 
+                    return "'" . $item->month_name . "'"; 
+                }, $data['monthlyNewPlayers']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'No Data'";
             }
-        });
-
-
-        var ctx2 = document.getElementById('lastMonthChart').getContext('2d');
-        var lastMonthChart = new Chart(ctx2, {
-            type: 'bar',
-            data: {
-                labels: ['July', 'August', 'September', 'October', 'November'], // Past months
-                datasets: [{
-                        label: 'Academy Players',
-                        data: [15, 20, 12, 18, 25], // Example data for Academy Players
-                        backgroundColor: 'rgba(54, 162, 235, 0.7)', // Blue color for Academy Players
-                        borderColor: 'rgba(54, 162, 235, 1)',
-                        borderWidth: 1
-                    },
-                    {
-                        label: 'General Players',
-                        data: [10, 15, 8, 12, 20], // Example data for General Players
-                        backgroundColor: 'rgba(255, 99, 132, 0.7)', // Red color for General Players
-                        borderColor: 'rgba(255, 99, 132, 1)',
-                        borderWidth: 1
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top' // Position of the legend
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${context.raw} players`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Months'
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Number of Players'
-                        }
-                    }
+            ?>
+        ],
+        datasets: [{
+            label: 'Academy Players',
+            data: [
+                <?php 
+                if (!empty($data['monthlyNewPlayers'])) {
+                    $counts = array_map(function($item) { 
+                        return $item->academy_players; 
+                    }, $data['monthlyNewPlayers']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "0";
                 }
-            }
-        });
+                ?>
+            ],
+            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        },
+        {
+            label: 'General Players',
+            data: [
+                <?php 
+                if (!empty($data['monthlyNewPlayers'])) {
+                    $counts = array_map(function($item) { 
+                        return $item->general_players; 
+                    }, $data['monthlyNewPlayers']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "0";
+                }
+                ?>
+            ],
+            backgroundColor: 'rgba(255, 99, 132, 0.7)',
+            borderColor: 'rgba(255, 99, 132, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        // Keep existing options
+    }
+});
 
 
-        var ctx3 = document.getElementById('statsChart').getContext('2d');
-        var statsChart = new Chart(ctx3, {
-            type: 'line',
-            data: {
-                labels: ['2020', '2021', '2022', '2023'],
-                datasets: [{
-                    label: 'No.of.players each year',
-                    data: [25, 45, 35, 60],
-                    borderColor: '#9B0000',
-                    fill: false
-                }]
+var ctx3 = document.getElementById('statsChart').getContext('2d');
+var statsChart = new Chart(ctx3, {
+    type: 'line',
+    data: {
+        labels: [
+            <?php 
+            if (!empty($data['yearlyPlayerGrowth'])) {
+                $labels = array_map(function($item) { 
+                    return "'" . $item->year . "'"; 
+                }, $data['yearlyPlayerGrowth']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'No Data'";
             }
-        });
+            ?>
+        ],
+        datasets: [{
+            label: 'No.of.players each year',
+            data: [
+                <?php 
+                if (!empty($data['yearlyPlayerGrowth'])) {
+                    $counts = array_map(function($item) { 
+                        return $item->player_count; 
+                    }, $data['yearlyPlayerGrowth']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "0";
+                }
+                ?>
+            ],
+            borderColor: '#9B0000',
+            fill: false
+        }]
+    }
+});
 
         // Pie chart for total players distribution
         

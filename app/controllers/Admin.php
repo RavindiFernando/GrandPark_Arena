@@ -1,4 +1,5 @@
 <?php
+ require_once APPROOT.'/helpers/flash_helper.php';
 class Admin extends Controller {
     private $academyRequestModel;
     private $userModel;
@@ -101,138 +102,132 @@ class Admin extends Controller {
     
 
     // Add Manager Page
-    public function addManagers() {
-        // Check if form is submitted
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Process form
-            $data = [
-                'firstName' => trim($_POST['firstName']),
-                'lastName' => trim($_POST['lastName']),
-                'dateOfBirth' => trim($_POST['dateOfBirth']),
-                'gender' => trim($_POST['gender']),
-                'contactNumber' => trim($_POST['contactNumber']),
-                'email' => trim($_POST['email']),
-                'password' => trim($_POST['password']),
-                'confirmPassword' => trim($_POST['confirmPassword']),
-                'firstName_err' => '',
-                'lastName_err' => '',
-                'dateOfBirth_err' => '',
-                'gender_err' => '',
-                'contactNumber_err' => '',
-                'email_err' => '',
-                'password_err' => '',
-                'confirmPassword_err' => ''
-            ];
-
-            // Validate inputs
-            if (empty($data['firstName'])) {
-                $data['firstName_err'] = 'Please enter first name';
-            }
-
-            if (empty($data['lastName'])) {
-                $data['lastName_err'] = 'Please enter last name';
-            }
-
-            if (empty($data['dateOfBirth'])) {
-                $data['dateOfBirth_err'] = 'Please enter date of birth';
-            }
-
-            if (empty($data['gender'])) {
-                $data['gender_err'] = 'Please select gender';
-            }
-
-            if (empty($data['contactNumber'])) {
-                $data['contactNumber_err'] = 'Please enter contact number';
-            } elseif (!preg_match('/^[0-9]{10}$/', $data['contactNumber'])) {
-                $data['contactNumber_err'] = 'Contact number must be 10 digits';
-            }
-
-            if (empty($data['email'])) {
-                $data['email_err'] = 'Please enter email';
-            } else {
-                // Check if email is already registered
-                if ($this->userModel->findUserByEmail($data['email'])) {
-                    $data['email_err'] = 'This email is already registered';
-                }
-            }
-
-            if (empty($data['password'])) {
-                $data['password_err'] = 'Please enter a password';
-            } elseif (strlen($data['password']) < 8) {
-                $data['password_err'] = 'Password must be at least 8 characters long';
-            } elseif (!preg_match('/[A-Z]/', $data['password'])) {
-                $data['password_err'] = 'Password must contain at least one uppercase letter';
-            } elseif (!preg_match('/[a-z]/', $data['password'])) {
-                $data['password_err'] = 'Password must contain at least one lowercase letter';
-            } elseif (!preg_match('/\d/', $data['password'])) {
-                $data['password_err'] = 'Password must contain at least one number';
-            }
-
-            if (empty($data['confirmPassword'])) {
-                $data['confirmPassword_err'] = 'Please confirm password';
-            } elseif ($data['password'] != $data['confirmPassword']) {
-                $data['confirmPassword_err'] = 'Passwords do not match';
-            }
-
-            // Make sure errors are empty
-            if (empty($data['firstName_err']) && empty($data['lastName_err']) && 
-                empty($data['dateOfBirth_err']) && empty($data['gender_err']) && 
-                empty($data['contactNumber_err']) && empty($data['email_err']) && 
-                empty($data['password_err']) && empty($data['confirmPassword_err'])) {
-                
-                // Hash Password
-                $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
-
-                if ($this->managerModel->addManager($data)) {
-                    $data['feedback'] = [
-                        'title' => 'Success',
-                        'message' => 'Manager added successfully.'
-                    ];
-                } else {
-                    $data['feedback'] = [
-                        'title' => 'Error',
-                        'message' => 'Something went wrong. Please try again.'
-                    ];
-                }
-            }
-        } else {
-            // Init data
-            $data = [
-                'firstName' => '',
-                'lastName' => '',
-                'dateOfBirth' => '',
-                'gender' => '',
-                'contactNumber' => '',
-                'email' => '',
-                'password' => '',
-                'confirmPassword' => '',
-                'firstName_err' => '',
-                'lastName_err' => '',
-                'dateOfBirth_err' => '',
-                'gender_err' => '',
-                'contactNumber_err' => '',
-                'email_err' => '',
-                'password_err' => '',
-                'confirmPassword_err' => ''
-            ];
-        }
-
-        $this->view('admin/addManagers', $data);
-    }
-
-    // View All Managers
-    public function viewManagers() {
-        $managers = $this->managerModel->getAllManagers();
-
+// Add Manager Page
+public function addManagers() {
+    // Get all managers to display in the view
+    $managers = $this->managerModel->getAllManagers();
+    
+    // Check if form is submitted
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        // Process form
         $data = [
-            'title' => 'View Managers',
-            'managers' => $managers
+            'name' => trim($_POST['name']),
+            'contactNumber' => trim($_POST['contactNumber']),
+            'email' => trim($_POST['email']),
+            'password' => trim($_POST['password']),
+            'confirmPassword' => trim($_POST['confirmPassword']),
+            'name_err' => '',
+            'contactNumber_err' => '',
+            'email_err' => '',
+            'password_err' => '',
+            'confirmPassword_err' => '',
+            'managers' => $managers // Add managers to data array
         ];
 
-        $this->view('admin/viewManagers', $data);
+        // Validate inputs
+        if (empty($data['name'])) {
+            $data['name_err'] = 'Please enter name';
+        }
+
+        if (empty($data['contactNumber'])) {
+            $data['contactNumber_err'] = 'Please enter contact number';
+        } elseif (!preg_match('/^[0-9]{10}$/', $data['contactNumber'])) {
+            $data['contactNumber_err'] = 'Contact number must be 10 digits';
+        }
+
+        if (empty($data['email'])) {
+            $data['email_err'] = 'Please enter email';
+        } else {
+            // Check if email is already registered
+            if ($this->userModel->findUserByEmail($data['email'])) {
+                $data['email_err'] = 'This email is already registered';
+            }
+        }
+
+        if (empty($data['password'])) {
+            $data['password_err'] = 'Please enter a password';
+        } elseif (strlen($data['password']) < 8) {
+            $data['password_err'] = 'Password must be at least 8 characters long';
+        } elseif (!preg_match('/[A-Z]/', $data['password'])) {
+            $data['password_err'] = 'Password must contain at least one uppercase letter';
+        } elseif (!preg_match('/[a-z]/', $data['password'])) {
+            $data['password_err'] = 'Password must contain at least one lowercase letter';
+        } elseif (!preg_match('/\d/', $data['password'])) {
+            $data['password_err'] = 'Password must contain at least one number';
+        }
+
+        if (empty($data['confirmPassword'])) {
+            $data['confirmPassword_err'] = 'Please confirm password';
+        } elseif ($data['password'] != $data['confirmPassword']) {
+            $data['confirmPassword_err'] = 'Passwords do not match';
+        }
+
+        // Handle profile image upload if provided
+        if (!empty($_FILES['image']['name'])) {
+            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/public/uploads/managers/';
+            if (!file_exists($uploadDir)) {
+                mkdir($uploadDir, 0777, true);
+            }
+            
+            $fileName = uniqid() . '_' . $_FILES['image']['name'];
+            $uploadPath = $uploadDir . $fileName;
+            
+            if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
+                $data['profileImage'] = 'uploads/managers/' . $fileName;
+            } else {
+                // If upload fails, set default image
+                $data['profileImage'] = 'uploads/managers/default.png';
+            }
+        } else {
+            // Set default profile image
+            $data['profileImage'] = 'uploads/managers/default.png';
+        }
+
+        // Make sure errors are empty
+        if (empty($data['name_err']) && empty($data['contactNumber_err']) && 
+            empty($data['email_err']) && empty($data['password_err']) && 
+            empty($data['confirmPassword_err'])) {
+            
+            // Hash Password
+            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+
+            if ($this->managerModel->addManager($data)) {
+                // Refresh the managers list after adding a new one
+                $data['managers'] = $this->managerModel->getAllManagers();
+                $data['feedback'] = [
+                    'title' => 'Success',
+                    'message' => 'Manager added successfully.'
+                ];
+            } else {
+                $data['feedback'] = [
+                    'title' => 'Error',
+                    'message' => 'Something went wrong. Please try again.'
+                ];
+            }
+        }
+    } else {
+        // Init data
+        $data = [
+            'name' => '',
+            'contactNumber' => '',
+            'email' => '',
+            'password' => '',
+            'confirmPassword' => '',
+            'profileImage' => '',
+            'name_err' => '',
+            'contactNumber_err' => '',
+            'email_err' => '',
+            'password_err' => '',
+            'confirmPassword_err' => '',
+            'managers' => $managers // Add managers to data array
+        ];
     }
 
-    // Edit Manager
+    $this->view('admin/addManagers', $data);
+}
+
+
+    /* // Edit Manager
     public function editManager($id) {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             // Process form
@@ -326,20 +321,21 @@ class Admin extends Controller {
             $this->view('admin/editManager', $data);
         }
     }
-
+ */
+    
     // Delete Manager
-    public function deleteManager($id) {
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            if ($this->managerModel->deleteManager($id)) {
-                flash('admin_message', 'Manager deleted successfully', 'flash-success');
-            } else {
-                flash('admin_message', 'Something went wrong', 'flash-error');
-            }
-            redirect('admin/viewManagers');
+public function deleteManager($id) {
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        if ($this->managerModel->deleteManager($id)) {
+            flash('admin_message', 'Manager deleted successfully', 'flash-success');
         } else {
-            redirect('admin/viewManagers');
+            flash('admin_message', 'Something went wrong', 'flash-error');
         }
+        redirect('admin/addManagers');
+    } else {
+        redirect('admin/addManagers');
     }
+}
 
     // System Reports
     public function reports() {

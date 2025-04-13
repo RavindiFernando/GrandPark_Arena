@@ -276,16 +276,31 @@
     <div class="card">
     <div class="card-content">
         <div class="stat">
-            <h2>Total Players</h2>
-            <p>120</p>
+            <h2>Academy Players</h2>
+            <p><?php 
+                require_once APPROOT . '/models/M_Pages.php';
+                $pagesModel = new M_Pages();
+                $playerCounts = $pagesModel->getPlayerCounts();
+                echo $playerCounts['academy'];
+            ?></p>
+        </div>
+        <div class="stat">
+            <h2>General Players</h2>
+            <p><?php echo $playerCounts['general']; ?></p>
         </div>
         <div class="stat">
             <h2>Total Coaches</h2>
-            <p>15</p>
+            <p><?php 
+                $coaches = $pagesModel->getCoaches();
+                echo $coaches[0]->total_count ?? 0;
+            ?></p>
         </div>
         <div class="stat">
-            <h2>Tournaments Conducted</h2>
-            <p>8</p>
+            <h2>Upcoming Tournaments</h2>
+            <p><?php 
+                $tournaments = $pagesModel->getUpcomingTournaments();
+                echo count($tournaments);
+            ?></p>
         </div>
     </div>
 </div>

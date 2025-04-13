@@ -208,8 +208,8 @@ public function registerApprovedPlayer($request) {
                               VALUES (:userId, :email, :password, :userType, :playerId)');
             $this->db->bind(':playerId', $playerId);
         } else {
-            $this->db->query('INSERT INTO users (userId, email, password, userType) 
-                              VALUES (:userId, :email, :password, :userType)');
+            $this->db->query('INSERT INTO users (userId, email, password, userType, registration_date) 
+                              VALUES (:userId, :email, :password, :userType, NOW())');
         }
         
         $this->db->bind(':userId', $playerId); // Use the same ID

@@ -26,7 +26,7 @@ session_start();
 }
  */
 // Check if user is logged in
-/* function isLoggedIn(){
+ function isLoggedIn(){
     if(isset($_SESSION['user_id'])){
         return true;
     } else {
@@ -44,4 +44,4 @@ function hasRole($role){
     return isset($_SESSION['user_role']) && $_SESSION['user_role'] === $role;
 }
 
- */
+ 

@@ -20,12 +20,39 @@ class Tournament {
     }
 
     public function getUpcomingTournaments() {
-        $this->db->query('SELECT * FROM tournament  ORDER BY startDate ASC');
+        $this->db->query('SELECT * FROM tournament ORDER BY startDate ASC');
         return $this->db->resultSet();
     }
 
     public function getCurrentTournaments() {
-        $this->db->query('SELECT * FROM tournament WHERE  endDate >= CURDATE() ORDER BY startDate ASC');
+        $this->db->query('SELECT * FROM tournament WHERE endDate >= CURDATE() ORDER BY startDate ASC');
         return $this->db->resultSet();
+    }
+
+    public function getTournamentById($id) {
+        $this->db->query('SELECT * FROM tournament WHERE tournamentID = :id');
+        $this->db->bind(':id', $id);
+        return $this->db->single();
+    }
+    
+    public function updateTournament($data) {
+        $this->db->query('UPDATE tournament SET tournamentName = :tournamentName, category = :category, 
+                          noOfTeams = :noOfTeams, startDate = :startDate, endDate = :endDate 
+                          WHERE tournamentID = :id');
+        
+        $this->db->bind(':tournamentName', $data['tournamentName']);
+        $this->db->bind(':category', $data['category']);
+        $this->db->bind(':noOfTeams', $data['noOfTeams']);
+        $this->db->bind(':startDate', $data['startDate']);
+        $this->db->bind(':endDate', $data['endDate']);
+        $this->db->bind(':id', $data['id']);
+    
+        return $this->db->execute();
+    }
+    
+    public function deleteTournament($id) {
+        $this->db->query('DELETE FROM tournament WHERE tournamentID = :id');
+        $this->db->bind(':id', $id);
+        return $this->db->execute();
     }
 }

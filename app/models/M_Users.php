@@ -7,7 +7,7 @@
 
    //Register the user
     public function register($data) {
-        $this->db->query('INSERT INTO Users ( userId,email,password,userType) VALUES(:userId, :email, :password, :userType)') ;
+        $this->db->query('INSERT INTO Users ( userId,email,password,userType,registration_date) VALUES(:userId, :email, :password, :userType,NOW())') ;
         $this->db->bind(':userId', $data['userId']);
         $this->db->bind(':email', $data['email']);
         $this->db->bind(':password', $data['password']);
@@ -23,14 +23,14 @@
 
 
     public function registerAcademyPlayer($data) {
-        $this->db->query('INSERT INTO Users (email, password, userType) VALUES(:email, :password, :userType)');
+        $this->db->query('INSERT INTO Users (email, password, userType, registration_date) VALUES(:email, :password, :userType, NOW())');
         
         $this->db->bind(':email', $data['email']);
         $this->db->bind(':password', $data['password']);
         $this->db->bind(':userType', 'Academy-Player');
     
         if($this->db->execute()) {
-            $userId = $this->db->lastId();
+            $userId = $this->db->lastInsertId();
             
             // Now insert into academy_players table
             $this->db->query('INSERT INTO academy_players (userId, firstName, lastName, dateOfBirth, gender, contactNumber, parentName, medicalIssues, ageCategory) 

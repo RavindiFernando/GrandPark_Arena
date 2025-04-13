@@ -41,8 +41,8 @@ class M_AcademyPlayer {
             $this->db->execute();
     
             // Insert into Users table
-            $this->db->query('INSERT INTO Users (userId, email, password, userType) 
-                             VALUES (:userId, :email, :password, :userType)');
+            $this->db->query('INSERT INTO Users (userId, email, password, userType,registration_date) 
+                             VALUES (:userId, :email, :password, :userType, NOW())');
             
             $this->db->bind(':userId', $lastInsertedPlayerId);
             $this->db->bind(':email', $data['email']);

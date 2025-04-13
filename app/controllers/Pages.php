@@ -104,6 +104,10 @@
     
 
     public function paymentCheckOut() {
+        if (isset($_GET['items'])) {
+            $_SESSION['selected_cart_items'] = explode(',', $_GET['items']);
+        }
+        
         $total = isset($_GET['total']) ? $_GET['total'] : null;
         $_SESSION['cart_total'] = $total;
         
@@ -254,15 +258,20 @@
             require_once APPROOT . '/views/manager/tournaments/createTournament.php';
         }
 
-        public function updateTournament() {
-            // Load the view
-            require_once APPROOT . '/views/manager/tournaments/updateTournament.php';
+        public function editTournament() {
+            // Load the view for editing a tournament
+            require_once APPROOT . '/views/manager/tournaments/editTournament.php';
         }
 
-        public function upcomingTournaments() {
-            // Load the view
-            require_once APPROOT . '/views/manager/tournaments/upcomingTournaments.php';
-        }
+        // public function updateTournament() {
+        //     // Load the view
+        //     require_once APPROOT . '/views/manager/tournaments/updateTournament.php';
+        // }
+
+        // public function upcomingTournaments() {
+        //     // Load the view
+        //     require_once APPROOT . '/views/manager/tournaments/upcomingTournaments.php';
+        // }
 
         public function addTeams() {
             // Load the view
@@ -282,39 +291,48 @@
             $playerCounts = $this->pagesModel->getPlayerCounts();
             $tournaments = $this->pagesModel->getUpcomingTournaments();
             $topCoaches = $this->pagesModel->getTopCoaches();
+            $playersByAgeCategory = $this->pagesModel->getPlayersByAgeCategory(); // Add this
+            $monthlyNewPlayers = $this->pagesModel->getMonthlyNewPlayers(); // Add this
+            $yearlyPlayerGrowth = $this->pagesModel->getYearlyPlayerGrowth(); // Add this
             
             $data = [
                 'events' => $events,
                 'players' => $playerCounts,
                 'tournaments' => $tournaments,
-                'coaches' => $topCoaches
+                'coaches' => $topCoaches,
+                'playersByAgeCategory' => $playersByAgeCategory, // Add this
+                'monthlyNewPlayers' => $monthlyNewPlayers, // Add this
+                'yearlyPlayerGrowth' => $yearlyPlayerGrowth // Add this
             ];
             
             $this->view('manager/home/home', $data);
         }
         
         
+        
            
-    public function admindashboard()
-    {
-        // Load the academystore.php file as a view
-        //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/admin/home/home.php';
-        $events = $this->pagesModel->getUpcomingEvents();
-        $playerCounts = $this->pagesModel->getPlayerCounts();
-        $tournaments = $this->pagesModel->getUpcomingTournaments();
-        $Coaches = $this->pagesModel->getCoaches();
-        
-        $data = [
-            'events' => $events,
-            'players' => $playerCounts,
-            'tournaments' => $tournaments,
-            'coaches' => $Coaches
+        public function admindashboard()
+        {
+            $events = $this->pagesModel->getUpcomingEvents();
+            $playerCounts = $this->pagesModel->getPlayerCounts();
+            $tournaments = $this->pagesModel->getUpcomingTournaments();
+            $Coaches = $this->pagesModel->getCoaches();
+            $playerGrowth = $this->pagesModel->getMonthlyPlayerGrowth();
+            $registrations = $this->pagesModel->getNewRegistrations(); // Add this line
             
-        ];
+            $data = [
+                'events' => $events,
+                'players' => $playerCounts,
+                'tournaments' => $tournaments,
+                'coaches' => $Coaches,
+                'playerGrowth' => $playerGrowth,
+                'registrations' => $registrations // Add this line
+            ];
+            
+            $this->view('admin/home/home', $data);
+        }
         
-        $this->view('admin/home/home', $data);
-
-    }
+        
 
     public function generalplayerdashboard()
     {
@@ -378,15 +396,22 @@
         $sessionStats = $this->pagesModel->getCoachSessionStats($coachId);
         $upcomingSessions = $this->pagesModel->getUpcomingSessions($coachId);
         $monthlyTypes = $this->pagesModel->getMonthlySessionTypes($coachId);
+        $topClients = $this->pagesModel->getTopClientsByCoach($coachId);
+        $sessionProgress = $this->pagesModel->getCoachSessionProgress($coachId); // Add this line
         
         $data = [
             'sessionStats' => $sessionStats,
             'upcomingSessions' => $upcomingSessions,
-            'monthlyTypes' => $monthlyTypes
+            'monthlyTypes' => $monthlyTypes,
+            'topClients' => $topClients,
+            'sessionProgress' => $sessionProgress // Add this line
         ];
         
         $this->view('coach/home/home', $data);
     }
+    
+    
+    
     
     
     
@@ -488,6 +513,7 @@
         ];
         $this->view('academy-player/academy/academyschedule', $data);
     }
+
     
    
 

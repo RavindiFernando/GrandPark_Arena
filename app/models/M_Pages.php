@@ -153,14 +153,27 @@ public function getMonthlySessionTypes($coachId) {
                     WHERE coachId = :coachId 
                     AND MONTH(date) = MONTH(CURRENT_DATE())
                     AND YEAR(date) = YEAR(CURRENT_DATE())
-                    AND status = 'confirmed'
+                    AND status = 'Confirmed'
                     GROUP BY type");
   $this->db->bind(':coachId', $coachId);
   return $this->db->resultSet();
 }
 
-
-
+/*
+public function getMonthlySessionTypes($coachId) {
+  $this->db->query("SELECT 
+                      type,
+                      COUNT(*) as session_count
+                    FROM privatesession 
+                    WHERE coachId = :coachId 
+                    AND MONTH(date) = MONTH(CURRENT_DATE())
+                    AND YEAR(date) = YEAR(CURRENT_DATE())
+                    AND status = 'Confirmed'
+                    GROUP BY type");
+  $this->db->bind(':coachId', $coachId);
+  return $this->db->resultSet();
+}
+*/
 
 public function getPlayerSessionStats($playerId) {
   // Get current month and year
@@ -257,6 +270,142 @@ public function getAcademySessionTypes($playerId) {
   return $this->db->resultSet();
 }
 
+
+public function getMonthlyPlayerGrowth() {
+  // Get data for the last 5 months
+  $this->db->query("SELECT 
+                    DATE_FORMAT(registration_date, '%Y-%m') as month,
+                    DATE_FORMAT(registration_date, '%M') as month_name,
+                    COUNT(*) as new_players
+                  FROM Users
+                  WHERE registration_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                  GROUP BY DATE_FORMAT(registration_date, '%Y-%m'), DATE_FORMAT(registration_date, '%M')
+                  ORDER BY DATE_FORMAT(registration_date, '%Y-%m') ASC");
+  
+  return $this->db->resultSet();
+}
+
+
+public function getNewRegistrations() {
+  // Current month registrations
+  $this->db->query("SELECT 
+                      COUNT(*) as current_month_total,
+                      SUM(CASE WHEN userType = 'Academy-Player' THEN 1 ELSE 0 END) as current_month_academy,
+                      SUM(CASE WHEN userType = 'General-Player' THEN 1 ELSE 0 END) as current_month_general
+                    FROM Users
+                    WHERE MONTH(registration_date) = MONTH(CURRENT_DATE())
+                    AND YEAR(registration_date) = YEAR(CURRENT_DATE())");
+  $currentMonth = $this->db->single();
+  
+  // Last month registrations
+  $this->db->query("SELECT 
+                      COUNT(*) as last_month_total,
+                      SUM(CASE WHEN userType = 'Academy-Player' THEN 1 ELSE 0 END) as last_month_academy,
+                      SUM(CASE WHEN userType = 'General-Player' THEN 1 ELSE 0 END) as last_month_general
+                    FROM Users
+                    WHERE MONTH(registration_date) = MONTH(DATE_SUB(CURRENT_DATE(), INTERVAL 1 MONTH))
+                    AND YEAR(registration_date) = YEAR(DATE_SUB(CURRENT_DATE(), INTERVAL 1 MONTH))");
+  $lastMonth = $this->db->single();
+  
+  return [
+      'current' => [
+          'total' => $currentMonth->current_month_total ?? 0,
+          'academy' => $currentMonth->current_month_academy ?? 0,
+          'general' => $currentMonth->current_month_general ?? 0
+      ],
+      'last' => [
+          'total' => $lastMonth->last_month_total ?? 0,
+          'academy' => $lastMonth->last_month_academy ?? 0,
+          'general' => $lastMonth->last_month_general ?? 0
+      ]
+  ];
+}
+
+
+// For the age category distribution chart
+public function getPlayersByAgeCategory() {
+  $this->db->query("SELECT 
+                      ageCategory, 
+                      COUNT(*) as player_count
+                    FROM academyplayer
+                    GROUP BY ageCategory
+                    ORDER BY 
+                      CASE 
+                          WHEN ageCategory = 'Under 10' THEN 1
+                          WHEN ageCategory = 'Under 13' THEN 2
+                          WHEN ageCategory = 'Under 15' THEN 3
+                          WHEN ageCategory = 'Under 18' THEN 4
+                          ELSE 5
+                      END");
+  return $this->db->resultSet();
+}
+
+// For the monthly new players chart
+public function getMonthlyNewPlayers() {
+  // Get data for the last 5 months
+  $this->db->query("SELECT 
+                      DATE_FORMAT(registration_date, '%Y-%m') as month,
+                      DATE_FORMAT(registration_date, '%M') as month_name,
+                      SUM(CASE WHEN userType = 'Academy-Player' THEN 1 ELSE 0 END) as academy_players,
+                      SUM(CASE WHEN userType = 'General-Player' THEN 1 ELSE 0 END) as general_players
+                    FROM Users
+                    WHERE registration_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                    GROUP BY DATE_FORMAT(registration_date, '%Y-%m'), DATE_FORMAT(registration_date, '%M')
+                    ORDER BY DATE_FORMAT(registration_date, '%Y-%m') ASC");
+  
+  return $this->db->resultSet();
+}
+
+// For the yearly player growth chart
+public function getYearlyPlayerGrowth() {
+  $this->db->query("SELECT 
+                      YEAR(registration_date) as year,
+                      COUNT(*) as player_count
+                    FROM Users
+                    WHERE userType IN ('Academy-Player', 'General-Player')
+                    GROUP BY YEAR(registration_date)
+                    ORDER BY YEAR(registration_date) ASC
+                    LIMIT 4");
+  
+  return $this->db->resultSet();
+}
+
+
+public function getTopClientsByCoach($coachId) {
+  $this->db->query("SELECT 
+                      p.firstName, 
+                      p.lastName, 
+                      COUNT(*) as session_count
+                    FROM privatesession ps
+                    JOIN player p ON ps.playerId = p.playerId
+                    WHERE ps.coachId = :coachId
+                    AND ps.status = 'Confirmed'
+                    GROUP BY ps.playerId, p.firstName, p.lastName
+                    ORDER BY session_count DESC
+                    LIMIT 3");
+  $this->db->bind(':coachId', $coachId);
+  return $this->db->resultSet();
+}
+
+
+
+
+// For the Session Progress chart - new method
+public function getCoachSessionProgress($coachId) {
+  // Get weekly session counts for the current month
+  $this->db->query("SELECT 
+                      WEEK(date, 1) - WEEK(DATE_SUB(date, INTERVAL DAYOFMONTH(date)-1 DAY), 1) + 1 as week_number,
+                      COUNT(*) as session_count
+                    FROM privatesession 
+                    WHERE coachId = :coachId 
+                    AND MONTH(date) = MONTH(CURRENT_DATE())
+                    AND YEAR(date) = YEAR(CURRENT_DATE())
+                    AND status = 'Confirmed'
+                    GROUP BY week_number
+                    ORDER BY week_number");
+  $this->db->bind(':coachId', $coachId);
+  return $this->db->resultSet();
+}
 
 
   }
