@@ -114,4 +114,27 @@ class AcademyFee extends Controller {
             }
         }
     }
+
+    public function getPaidMonths() {
+        header('Content-Type: application/json');
+        
+        try {
+            if (!isset($_SESSION['user_id'])) {
+                echo json_encode(['error' => 'User not logged in']);
+                return;
+            }
+            
+            $playerId = $_SESSION['user_id'];
+            $year = isset($_GET['year']) ? $_GET['year'] : date('Y');
+            
+            $paidMonths = $this->academyPaymentModel->getPaidMonths($playerId, $year);
+            
+            echo json_encode([
+                'paidMonths' => $paidMonths
+            ]);
+        } catch (Exception $e) {
+            echo json_encode(['error' => 'Server error: ' . $e->getMessage()]);
+        }
+    }
+    
 }

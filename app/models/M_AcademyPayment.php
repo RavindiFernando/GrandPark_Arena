@@ -45,11 +45,11 @@ class M_AcademyPayment {
     public function getFeeAmountByCategory($ageCategory) {
         // Define fee amounts for each age category based on your actual database values
         $feeStructure = [
-            'Under 13' => 1000,
-            'Under 15' => 1200,
-            'Under 17' => 1500,
-            'Under 19' => 1800,
-            'Senior' => 2000
+            'Under 9' => 2000,
+            'Under 13' => 2500,
+            'Under 17' => 2800,
+            'Under 21' => 3000,
+            'Open Category(Above 21)' => 3500
         ];
         
         if (!isset($feeStructure[$ageCategory])) {
@@ -59,5 +59,23 @@ class M_AcademyPayment {
         return $feeStructure[$ageCategory];
     }
     
+    public function getPaidMonths($playerId, $year) {
+        $this->db->query('SELECT payment_month FROM academy_payments 
+                         WHERE playerId = :player_id 
+                         AND YEAR(payment_date) = :year 
+                         AND payment_status = "Completed"');
+        
+        $this->db->bind(':player_id', $playerId);
+        $this->db->bind(':year', $year);
+        
+        $results = $this->db->resultSet();
+        
+        $paidMonths = [];
+        foreach ($results as $row) {
+            $paidMonths[] = strtolower($row->payment_month);
+        }
+        
+        return $paidMonths;
+    }
     
 }
