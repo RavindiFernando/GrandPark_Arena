@@ -121,7 +121,7 @@
                     </li>
                     <li>
                         <a href="/Gpa-frontend/Pages/manageUsers">
-                            <i class="fas fa-users-gear"></i>
+                            <i class="fas fa-address-book"></i>
                             <span class="navbar-text">Manage Users</span>
                         </a>
                     </li>

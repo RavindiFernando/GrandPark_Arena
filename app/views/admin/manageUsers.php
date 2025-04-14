@@ -148,7 +148,7 @@
                             echo "<td>" . htmlspecialchars($row['userType']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['registration_date']) . "</td>";
                             echo "<td>";
-                            echo "<button class='btn btn-primary me-1' onclick='editUser(\"" . htmlspecialchars($row['userid']) . "\")'>Edit</button>";
+                            // echo "<button class='btn btn-primary me-1' onclick='editUser(\"" . htmlspecialchars($row['userid']) . "\")'>Edit</button>";
                             echo "<button class='btn btn-danger' onclick='deleteUser(\"" . htmlspecialchars($row['userid']) . "\")'>Delete</button>";
                             echo "</td>";
                             echo "</tr>";
