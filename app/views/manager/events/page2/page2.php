@@ -584,7 +584,7 @@ function filterByDate() {
               
                     <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'refunded'): ?>
+        <?php if ($booking->status === 'cancel'): ?>
             <div class="table-row2">
                 
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>

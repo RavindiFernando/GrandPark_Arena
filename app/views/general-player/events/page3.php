@@ -539,7 +539,7 @@ function filterByDate() {
                             <div class="button-container">
                             <button class="button-primary1" id='<?php echo $booking->eventId; ?>' onclick="showPopup(event)">Payment</button>
 <!-- First, modify the showPopup1 function to pass status and pay_status -->
-<?php if ($booking->status !== 'refunded'): ?>
+<?php if ($booking->status !== 'cancel'): ?>
     <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
 <?php else: ?>
     <button class="cancel-button" id="openPopup" style="visibility: hidden;" ></button>
