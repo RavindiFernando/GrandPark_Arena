@@ -294,7 +294,7 @@
     background-color: #666;
 }
 
-    /* Update the table row styling */
+    /* Update the table row styling 
     .table-row2 {
         display: flex;
         flex: 1; 
@@ -302,23 +302,39 @@
         align-items: center;
         background-color: #2d2d2d;
         margin-bottom: 10px;
-        min-height: 10vh; /* Changed from height to min-height */
-        height: auto; /* Allow height to grow */
+        min-height: 10vh; 
+        height: auto;
         color: white;
         border-radius: 5px;
-        padding: 10px; /* Increased padding */
+        padding: 10px; 
     }
     
-    /* Update the span styling to allow wrapping */
+    
     .table-row2 span {
         flex: 1;
         text-align: center;
         padding: 5px 10px;
         word-wrap: break-word;
         overflow-wrap: break-word;
-        white-space: normal; /* Allow text to wrap */
-        min-width: 0; /* Ensure flex items can shrink */
-    }
+        white-space: normal; 
+        min-width: 0; 
+    }*/
+
+    .table-row2{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2d2d2d;
+    margin-bottom: 10px;
+    color:white;
+    padding: 13px;
+    border-radius: 5px;
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+}
     
     /* Also update the table header for consistency */
     .table-header span {

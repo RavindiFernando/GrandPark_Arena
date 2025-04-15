@@ -160,7 +160,7 @@
     overflow-y: auto; /* Add scrolling if content exceeds viewport */
     max-height: 80vh
 }
-
+/*
 .table-row2 {
     display: flex;
     flex: 1; 
@@ -175,10 +175,27 @@
 
     
 }
+
 .table-row2 span {
     flex: 1;
     text-align: center;
     padding-right: 5%;
+}  */
+
+.table-row2{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2d2d2d;
+    margin-bottom: 10px;
+    color:white;
+    padding: 15px;
+    border-radius: 5px;
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
 }
 .table-row {
     display: flex;
@@ -563,7 +580,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                     <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'pending'): ?>
-            <div class="table-row2">
+            <div class="table-row2"><!--div class="table-row2"-->
                 <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
