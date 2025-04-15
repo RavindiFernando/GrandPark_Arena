@@ -1,56 +1,109 @@
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #000;
-    color: #000;
+    background: black;
+    color: #fff;
 }
 
 header.dashboard-header {
     text-align: center;
+    color: white;
     padding: 20px;
-    background: #333;
-    color: #fff;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 .dashboard-container {
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 20px auto;
+    margin-bottom: 70px;
     padding: 20px;
 }
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    grid-template-areas:
+        "dashboard stats last-month"
+        "coaches players events"
+        "tournaments reports .";
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+    row-gap: 70px;
 }
 
-/* Box Styles */
 .box {
-    background: #d3d3d3;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    background: #1a1a1a;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
     padding: 20px;
-    text-align: center;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    min-height: 120px;
+    height: 100%;
+    isolation: isolate;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.box::before {
+    content: "";
+    width: 180%;
+    height: 180%;
+    position: absolute;
+    left: -40%;
+    top: -40%;
+    background-image: conic-gradient(
+        transparent 0%,
+        var(--glow, #c01d3e 10%),
+        var(--glow, #c01d3e 20%),
+        transparent 30%
+    );
+    z-index: -2;
+    transition: inherit;
+    transform: rotateZ(90deg);
+}
+
+.box::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background-color: #1a1a1aa7;
+    backdrop-filter: blur(5rem);
+    border-radius: 14px;
+    z-index: -1;
 }
 
 .box h3 {
     font-size: 20px;
-    margin-bottom: 10px;
-    color: #000;
+    margin-bottom: 15px;
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 2px solid #c01d3e;
+    padding-bottom: 10px;
 }
 
 .box p {
     font-size: 16px;
-    color: #555;
+    color: #ccc;
 }
 
 .box .count {
     font-size: 32px;
     font-weight: bold;
-    color: #333;
+    color: #fff;
 }
 
 .list {
@@ -70,29 +123,74 @@ header.dashboard-header {
     height: 50px;
     border-radius: 50%;
     object-fit: cover;
+    border: 2px solid #c01d3e;
 }
 
 .coach-name {
     font-weight: bold;
     font-size: 16px;
+    color: #fff;
 }
 
 .btn {
-    background: #9B0000;
-    color: #000;
+    background: #c01d3e;
+    color: #fff;
     padding: 10px 20px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 .btn:hover {
-    background: #9B0000;
+    background: #9b0000;
 }
 
-/* Responsive Design */
+/* Grid area assignments */
+.box-dashboard { grid-area: dashboard; }
+.box-stats { grid-area: stats; }
+.box-last-month { grid-area: last-month; }
+.box-coaches { grid-area: coaches; }
+.box-players { grid-area: players; }
+.box-events { grid-area: events; }
+.box-tournaments { grid-area: tournaments; }
+.box-reports { grid-area: reports; }
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-areas:
+            "dashboard stats"
+            "last-month coaches"
+            "players events"
+            "tournaments reports";
+        grid-template-columns: 1fr 1fr;
+        row-gap: 30px;
+    }
+}
+
 @media (max-width: 768px) {
     .dashboard-grid {
+        grid-template-areas:
+            "dashboard"
+            "stats"
+            "last-month"
+            "coaches"
+            "players"
+            "events"
+            "tournaments"
+            "reports";
         grid-template-columns: 1fr;
+        row-gap: 25px;
+    }
+    
+    .box {
+        min-height: auto;
+    }
+    
+    header.dashboard-header {
+        font-size: 24px;
     }
 }

@@ -1,3 +1,7 @@
+.body {
+    background: #000; 
+}
+
 /* Navbar */
 .navbar {
     width: 100%;
@@ -15,6 +19,7 @@
     align-items: flex-start;
     margin-top: 50px; /* Adjust for fixed navbar */
     padding: 20px;
+    background-color: #000;
 }
 
 /* Box Container */
