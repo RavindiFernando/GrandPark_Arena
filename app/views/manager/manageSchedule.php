@@ -23,30 +23,33 @@
             <p>View bookings and block unavailable time slots across all venues.</p>
             
             <!-- Venue Selector -->
-            <div class="venue-selector">
-                <label for="venue-select">Filter by Venue:</label>
-                <select id="venue-select">
-                    <option value="all">All Nets</option>
-                    <option value="Net A">Net A</option>
-                    <option value="Net B">Net B</option>
-                    <option value="Net C">Net C</option>
-                    <option value="Net D">Net D</option>
-                </select>
-            </div>
-            
-            <!-- Legend for slot types -->
-            <div class="slot-legend">
-                <div class="legend-item">
-                    <div class="legend-color legend-booked"></div>
-                    <span>Booked Session</span>
+            <div class="venue-legend-container" >
+                <!-- Venue Selector -->
+                <div class="venue-selector">
+                    <label for="venue-select">Filter by Venue:</label>
+                    <select id="venue-select">
+                        <option value="all">All Nets</option>
+                        <option value="Net A">Net A</option>
+                        <option value="Net B">Net B</option>
+                        <option value="Net C">Net C</option>
+                        <option value="Net D">Net D</option>
+                    </select>
                 </div>
-                <div class="legend-item">
-                    <div class="legend-color legend-blocked"></div>
-                    <span>Blocked Slot</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color legend-available"></div>
-                    <span>Available</span>
+                
+                <!-- Legend for slot types -->
+                <div class="slot-legend" style="display: flex; gap: 15px;">
+                    <div class="legend-item">
+                        <div class="legend-color legend-booked"></div>
+                        <span>Booked Session</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-blocked"></div>
+                        <span>Blocked Slot</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-available"></div>
+                        <span>Available</span>
+                    </div>
                 </div>
             </div>
             
@@ -95,7 +98,7 @@
                                 </div>
                                 
                                 <div class="button-container">
-                                    <button type="button" class="block-slot-btn">Block Selected Slots</button>
+                                    <button type="button" class="block-slot-btn">Continue</button>
                                 </div>
                             </div>
                         </div>
@@ -127,11 +130,12 @@
             <form id="reason-form" class="reason-form">
                 <div>
                     <label for="block-reason">Reason for blocking:</label>
-                    <textarea id="block-reason" placeholder="Enter a reason for blocking this time slot"></textarea>
+                    <textarea id="block-reason" placeholder="Enter a reason for blocking this time slot" maxlength="50"></textarea>
+                    <small class="word-limit" style="color: #888; font-style: italic; font-size: smaller;">Maximum 50 characters</small>
                 </div>
                 <div class="reason-form-buttons">
                     <button type="button" class="reason-cancel">Cancel</button>
-                    <button type="submit" class="reason-submit">Block Slot</button>
+                    <button type="submit" class="reason-submit">Add to Blocked Slots</button>
                 </div>
             </form>
         </div>
