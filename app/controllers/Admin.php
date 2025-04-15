@@ -342,13 +342,24 @@ public function deleteManager($id) {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if ($this->userModel->deleteUser($userId)) {
                 flash('admin_message', 'User deleted successfully', 'flash-success');
+                redirect('admin/deleteConfirmation');
             } else {
                 flash('admin_message', 'Failed to delete user', 'flash-error');
+                redirect('admin/manageUsers');
             }
-            redirect('admin/manageUsers');
         } else {
             redirect('admin/manageUsers');
         }
+    }
+
+    // Delete confirmation page
+    public function deleteConfirmation() {
+        $data = [
+            'title' => 'Delete Confirmation',
+            'message' => 'User has been successfully deleted.'
+        ];
+        
+        $this->view('admin/deleteConfirmation', $data);
     }
 
     // System Reports
