@@ -18,12 +18,11 @@
             margin: 0;
             padding: 0;
             background-color: #000;
-            color: #000;
+            color: white;
         }
 
         header {
             text-align: center;
-            background-color: #333;
             color: white;
             padding: 20px;
             font-size: 24px;
@@ -48,14 +47,14 @@
 
         /* Individual Box Styles */
         .box {
-            background: #d3d3d3;
+            background:rgb(17, 17, 17);
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             padding: 20px;
             text-align: center;
             font-size: 18px;
             font-weight: bold;
-            color: #000;
+            color: #fff;
             min-height: 90px;
         }
 
