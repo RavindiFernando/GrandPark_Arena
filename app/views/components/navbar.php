@@ -125,12 +125,7 @@
                             <span class="navbar-text">Player Requests</span>
                         </a>
                     </li>
-                    <li>
-                        <a href="/Gpa-frontend/Pages/galleryAdmin">
-                            <i class="fas fa-camera"></i>
-                            <span class="navbar-text">Manage Gallery</span>
-                        </a>
-                    </li>
+                    
                     <li>
                         <a href="/Gpa-frontend/Admin/addManagers">
                             <i class="fas fa-user-plus"></i>
@@ -241,7 +236,7 @@
                     <a href="/GPA-FrontEnd"><i class="fas fa-home"></i> Home</a>
                     <a href="/GPA-FrontEnd/pages/aboutus"><i class="fas fa-info-circle"></i> About Us</a>
                     <a href="/GPA-FrontEnd/pages/contactus"><i class="fas fa-phone"></i> Contact Us</a>
-                    <a href="/GPA-FrontEnd/pages/gallery"><i class="fas fa-images"></i> Gallery</a>`;
+                    `;
 
                 sideNavbar.style.display = 'none';
 
