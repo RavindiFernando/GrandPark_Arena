@@ -103,6 +103,12 @@
                             <span class="navbar-text">Reports</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="/GPA-frontEnd/ManageSchedule">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span class="navbar-text">Manage Schedule</span>
+                        </a>
+                    </li>
                 `;
             } else if (userRole === 'Admin') {
                 navbarActions.innerHTML = `
