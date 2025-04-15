@@ -278,6 +278,46 @@
         document.addEventListener('DOMContentLoaded', function() {
             setNavbar(userRole); // Set navbar based on the role
         });
+
+        document.addEventListener('DOMContentLoaded', function() {
+    // Get the current page URL
+    const currentPage = window.location.pathname;
+    
+    // Select all navigation links
+    const navLinks = document.querySelectorAll('.navbar__links a');
+    
+    // Loop through each link and check if its href matches the current page
+    navLinks.forEach(link => {
+        const linkPath = new URL(link.href).pathname;
+        
+        // If the link path matches the current page or
+        // if we're on the homepage and the link is to the homepage
+        if (linkPath === currentPage || 
+            (currentPage === '/' && linkPath.endsWith('index.html'))) {
+            link.classList.add('active');
+        }
+    });
+    
+    // Do the same for sidebar links
+    const sidebarLinks = document.querySelectorAll('.side-navbar a');
+    sidebarLinks.forEach(link => {
+        const linkPath = new URL(link.href).pathname;
+        if (linkPath === currentPage || 
+            (currentPage === '/' && linkPath.endsWith('index.html'))) {
+            link.classList.add('active');
+        }
+    });
+    
+    // Now also check for action icons in the navbar__actions section
+    const actionLinks = document.querySelectorAll('.navbar__actions a');
+    actionLinks.forEach(link => {
+        const linkPath = new URL(link.href).pathname;
+        if (linkPath === currentPage || 
+            (currentPage === '/' && linkPath.endsWith('index.html'))) {
+            link.classList.add('active');
+        }
+    });
+});
     </script>
 
 </body>

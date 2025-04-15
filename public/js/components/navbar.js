@@ -1,3 +1,4 @@
+/* 
 // Function to load the navbar and set the user role
 function loadNavbar() {
     // Get user role from localStorage
@@ -25,7 +26,7 @@ function setNavbar(userRole) {
     navbarActions.innerHTML = '';
     navbarSecondaryLinks.innerHTML = '';
 
-    /*i add this (kavindu) */
+
     if (userRole === 'manager'){
         navbarLinks.innerHTML = `
         <li><a href="/sessions">SESSIONS</a></li>
@@ -179,3 +180,4 @@ function DropDown1(event) {
 
 // Call the function to load the navbar when the document is ready
 document.addEventListener('DOMContentLoaded', loadNavbar);
+ */
