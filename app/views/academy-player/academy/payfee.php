@@ -23,6 +23,12 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
                 <label for="player-id">Player ID</label>
                 <input type="text" id="player-id" value="<?php echo $_SESSION['user_id']; ?>" readonly>
             </div>
+            
+            <div class="form-group">
+                <label for="age-category">Age Category</label>
+                <input type="text" id="age-category" readonly>
+            </div>
+            
             <div class="form-group">
                 <label for="payment-year">Select Year</label>
                 <select id="payment-year" name="year" required>
@@ -71,77 +77,157 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
                 <input type="number" 
                        id="amount" 
                        name="amount" 
-                       min="1000" 
-                       value="1000"
-                       required 
-                       oninvalid="this.setCustomValidity('Minimum payment amount is Rs. 1000')"
-                       oninput="this.setCustomValidity('')">
-                <small class="form-text">Minimum payment amount: Rs. 1000</small>
+                       readonly>
+                <small class="form-text">Fee amount is set based on your age category</small>
             </div>
 
             <button type="submit" class="pay-btn">Proceed to Payment</button>
         </form>
     </div>
 
-    <script>
-        const URLROOT = '<?php echo URLROOT; ?>';
-        const stripe = Stripe('pk_test_51Qk0xIK6OliV3Y3adYgSucbO8sc7at5ROFs8ByAqH4vOYVRZQrkvHlF5QFYpir1AXxxqx3Kf89EYxCRUjp9bYTck00vc4EMoNC');
+    <!-- Add this to the script section -->
+<script>
+    const URLROOT = '<?php echo URLROOT; ?>';
+    const stripe = Stripe('pk_test_51Qk0xIK6OliV3Y3adYgSucbO8sc7at5ROFs8ByAqH4vOYVRZQrkvHlF5QFYpir1AXxxqx3Kf89EYxCRUjp9bYTck00vc4EMoNC');
+    
+    // Track paid months
+    let paidMonths = [];
+    
+    // Function to fetch and update paid months
+    async function updatePaidMonths() {
+        const year = document.getElementById('payment-year').value;
+        try {
+            const response = await fetch(`${URLROOT}/academyfee/getPaidMonths?year=${year}`);
+            
+            if (!response.ok) {
+                console.error('Server returned status:', response.status);
+                return;
+            }
+            
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('API Error:', data.error);
+                return;
+            }
+            
+            paidMonths = data.paidMonths;
+            updateMonthOptions();
+        } catch (error) {
+            console.error('Error fetching paid months:', error);
+        }
+    }
+    
+    // Function to update month options based on paid months
+    function updateMonthOptions() {
+        const monthSelect = document.getElementById('payment-month');
+        const selectedYear = document.getElementById('payment-year').value;
+        const currentYear = new Date().getFullYear();
+        const currentMonth = new Date().getMonth(); // 0-based index
+        
+        // Get all month options
+        const monthOptions = monthSelect.options;
+        
+        // Start from index 1 to skip the "Choose month" option
+        for (let i = 1; i < monthOptions.length; i++) {
+            const monthValue = monthOptions[i].value;
+            
+            // Disable if month is already paid
+            const isPaid = paidMonths.includes(monthValue);
+            
+            // Disable future months in current year
+            const isFutureMonth = (selectedYear == currentYear && i - 1 > currentMonth);
+            
+            monthOptions[i].disabled = isPaid || isFutureMonth;
+            
+            // Add visual indication for paid months
+            if (isPaid) {
+                monthOptions[i].text = monthOptions[i].text + ' (Paid)';
+            } else {
+                // Reset text if not paid (in case of year change)
+                monthOptions[i].text = monthOptions[i].text.replace(' (Paid)', '');
+            }
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', async function() {
+        try {
+            const response = await fetch(`${window.location.origin}/gpa-frontend/academyfee/getFeeAmount`);
+            
+            if (!response.ok) {
+                console.error('Server returned status:', response.status);
+                alert('Failed to load fee information. Please try again later or contact administration.');
+                return;
+            }
+            
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('API Error:', data.error);
+                alert(data.error);
+                // Disable the submit button since we can't proceed without a valid fee
+                document.querySelector('.pay-btn').disabled = true;
+                return;
+            }
+            
+            document.getElementById('amount').value = data.amount;
+            document.getElementById('age-category').value = data.age_category;
+            
+            // Fetch paid months for initial load
+            await updatePaidMonths();
+        } catch (error) {
+            console.error('Error fetching fee amount:', error);
+            alert('Failed to load fee information. Please try again later or contact administration.');
+            // Disable the submit button
+            document.querySelector('.pay-btn').disabled = true;
+        }
+    });
 
-        document.getElementById('paymentForm').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const amount = parseFloat(document.getElementById('amount').value);
-            if (amount < 1000) {
-                alert('Minimum payment amount is Rs. 1000');
+    document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const paymentData = {
+            payment_month: document.getElementById('payment-month').value,
+            amount: parseFloat(document.getElementById('amount').value)
+        };
+
+        try {
+            const response = await fetch(`${URLROOT}/academyfee/createCheckoutSession`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(paymentData)
+            });
+
+            const session = await response.json();
+            
+            if (session.error) {
+                alert(session.error);
                 return;
             }
 
-            const paymentData = {
-                payment_month: document.getElementById('payment-month').value,
-                amount: parseFloat(document.getElementById('amount').value)
-            };
-
-            try {
-                const response = await fetch(`${URLROOT}/academyfee/createCheckoutSession`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(paymentData)
+            if (session.id) {
+                const result = await stripe.redirectToCheckout({
+                    sessionId: session.id
                 });
 
-                const session = await response.json();
-
-                if (session.id) {
-                    const result = await stripe.redirectToCheckout({
-                        sessionId: session.id
-                    });
-
-                    if (result.error) {
-                        alert(result.error.message);
-                    }
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Payment processing failed');
-            }
-        });
-
-        document.getElementById('payment-year').addEventListener('change', function () {
-            const selectedYear = this.value;
-            const currentYear = new Date().getFullYear();
-            const currentMonth = new Date().getMonth() + 1;
-            const monthSelect = document.getElementById('payment-month');
-            const monthOptions = monthSelect.options;
-
-            for (let i = 0; i < monthOptions.length; i++) {
-                if (selectedYear == currentYear) {
-                    monthOptions[i].disabled = (i > currentMonth);
-                } else {
-                    monthOptions[i].disabled = false;
+                if (result.error) {
+                    alert(result.error.message);
                 }
             }
-        });
-    </script>
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Payment processing failed');
+        }
+    });
+
+    document.getElementById('payment-year').addEventListener('change', function () {
+        // Update paid months when year changes
+        updatePaidMonths();
+    });
+</script>
+
 </body>
 
 </html>

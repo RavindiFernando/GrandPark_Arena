@@ -74,7 +74,7 @@
 
 /* Modal content box */
 #modal-content {
-    background-color: #f4f4f4;
+    background-color: #2e2e2e;
     padding: 20px;
     border: 1px solid #888;
     width: 90%; /* Adjust size to fit the page width */
@@ -456,7 +456,7 @@ function filterByDate() {
                 <div class="booking-table">
                     <div class="table-header">
                     
-                        <span class="wspan01">ID</span>
+                        
                         
                         <span class="wspan02">Name</span>
                         <span class="span01">Email</span>
@@ -499,7 +499,7 @@ function filterByDate() {
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'confirmed'  && $booking->pay_status === 'pending'): ?>
             <div class="table-row2">
-                <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
+                
                 <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 

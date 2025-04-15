@@ -125,7 +125,12 @@
                             <span class="navbar-text">Player Requests</span>
                         </a>
                     </li>
-                    
+                    <li>
+                        <a href="/Gpa-frontend/Pages/manageUsers">
+                            <i class="fas fa-address-book"></i>
+                            <span class="navbar-text">Manage Users</span>
+                        </a>
+                    </li>
                     <li>
                         <a href="/Gpa-frontend/Admin/addManagers">
                             <i class="fas fa-user-plus"></i>

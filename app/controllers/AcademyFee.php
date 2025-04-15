@@ -8,11 +8,55 @@ class AcademyFee extends Controller {
         $this->academyPaymentModel = $this->model('M_AcademyPayment');
     }
 
+    public function getFeeAmount() {
+        header('Content-Type: application/json');
+        
+        try {
+            if (!isset($_SESSION['user_id'])) {
+                echo json_encode(['error' => 'User not logged in']);
+                return;
+            }
+            
+            $playerId = $_SESSION['user_id'];
+            $ageCategory = $this->academyPaymentModel->getPlayerAgeCategory($playerId);
+            
+            if (!$ageCategory) {
+                echo json_encode(['error' => 'Age category not found for your player profile. Please contact administration.']);
+                return;
+            }
+            
+            $feeAmount = $this->academyPaymentModel->getFeeAmountByCategory($ageCategory);
+            
+            if ($feeAmount === null) {
+                echo json_encode(['error' => 'Fee amount not defined for your age category: ' . $ageCategory . '. Please contact administration.']);
+                return;
+            }
+            
+            echo json_encode([
+                'amount' => $feeAmount,
+                'age_category' => $ageCategory
+            ]);
+        } catch (Exception $e) {
+            echo json_encode(['error' => 'Server error: ' . $e->getMessage()]);
+        }
+    }
+    
+    
     public function createCheckoutSession() {
         header('Content-Type: application/json');
         
         $jsonData = file_get_contents('php://input');
         $postData = json_decode($jsonData, true);
+
+        // Verify the amount matches the player's category fee
+        $playerId = $_SESSION['user_id'];
+        $ageCategory = $this->academyPaymentModel->getPlayerAgeCategory($playerId);
+        $correctFeeAmount = $this->academyPaymentModel->getFeeAmountByCategory($ageCategory);
+        
+        if ($postData['amount'] != $correctFeeAmount) {
+            echo json_encode(['error' => 'Invalid payment amount']);
+            return;
+        }
 
         \Stripe\Stripe::setApiKey('sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg');
 
@@ -45,6 +89,7 @@ class AcademyFee extends Controller {
     }
 
     public function paymentSuccess() {
+        // Existing code remains the same
         if (!isset($_GET['session_id'])) {
             redirect('pages/payfee');
             return;
@@ -69,4 +114,27 @@ class AcademyFee extends Controller {
             }
         }
     }
+
+    public function getPaidMonths() {
+        header('Content-Type: application/json');
+        
+        try {
+            if (!isset($_SESSION['user_id'])) {
+                echo json_encode(['error' => 'User not logged in']);
+                return;
+            }
+            
+            $playerId = $_SESSION['user_id'];
+            $year = isset($_GET['year']) ? $_GET['year'] : date('Y');
+            
+            $paidMonths = $this->academyPaymentModel->getPaidMonths($playerId, $year);
+            
+            echo json_encode([
+                'paidMonths' => $paidMonths
+            ]);
+        } catch (Exception $e) {
+            echo json_encode(['error' => 'Server error: ' . $e->getMessage()]);
+        }
+    }
+    
 }

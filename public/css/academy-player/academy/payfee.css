@@ -7,10 +7,6 @@ body {
     min-height: 135vh;
     display: flex;
     flex-direction: column;
-    background-image: url('/GPA-FrontEnd/public/image/General_Player-removebg-preview.png');
-    background-position: 155% center; /* Position at the extreme right, vertically centered */
-    background-repeat: no-repeat; /* Prevents the image from repeating */
-    background-size: 70% auto; /* Make the image width 50% of the viewport width */
 }
 
 

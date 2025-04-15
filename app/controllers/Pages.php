@@ -101,7 +101,6 @@
 
     }
 
-    
 
     public function paymentCheckOut() {
         if (isset($_GET['items'])) {
@@ -498,6 +497,11 @@
     public function approveAcademyPlayers() {
         // Load the view
         require_once APPROOT . '/views/admin/approveAcademyPlayers.php';
+    }
+
+    public function manageUsers() {
+        // Load the view
+        require_once APPROOT . '/views/admin/manageUsers.php';
     }
 
     public function payEvent() {

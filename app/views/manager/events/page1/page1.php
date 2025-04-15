@@ -37,6 +37,7 @@
     flex: 1;
     text-align: center;
     padding: 0 10px;
+    
 }
 .table-row2 span {
     flex: 1;
@@ -46,7 +47,21 @@
 }
 
 /* Ensure consistent widths */
- .span01,.wspan02, .wspan1, .wspan2, .span3 ,.wspan01{
+/* Adjust only the header to match the row2 alignment */
+.table-header span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+    width: auto;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Remove any individual margin adjustments for header spans */
+.wspan01, .wspan02, .span01, .span3, .wspan1, .wspan2 {
+    margin-left: 0;
+    margin-right: 0;
     flex: 1;
     text-align: center;
 }
@@ -68,7 +83,7 @@
 
 /* Modal content box */
 #modal-content {
-    background-color: #f4f4f4;
+    background-color: #2e2e2e;
     padding: 20px;
     border: 1px solid #888;
     width: 90%; /* Adjust size to fit the page width */
@@ -142,8 +157,9 @@
 }
 .input-group1 {
     display: flex;
-    
+    margin-left: 2.4px;
     height: 8vh;
+    padding-left: 0.2px;;
 
 }
 .booking-table {
@@ -159,7 +175,7 @@
     overflow-y: auto; /* Add scrolling if content exceeds viewport */
     max-height: 80vh
 }
-
+/*
 .table-row2 {
     display: flex;
     flex: 1; 
@@ -174,10 +190,27 @@
 
     
 }
+
 .table-row2 span {
     flex: 1;
     text-align: center;
     padding-right: 5%;
+}  */
+
+.table-row2{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2d2d2d;
+    margin-bottom: 10px;
+    color:white;
+    padding: 15px;
+    border-radius: 5px;
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
 }
 .table-row {
     display: flex;
@@ -521,14 +554,16 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                 <div class="booking-table">
                     <div class="table-header">
                     
-                        <span class="wspan01">ID</span>
+                        
                         
                         <span class="wspan02">Name</span>
+                        <span class="wspan02">contact</span>
                         <span class="span01">Email</span>
                         
                         <span class="span3">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
+                        <span class="wspan02">payment</span>
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
@@ -562,15 +597,17 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                     <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'pending'): ?>
-            <div class="table-row2">
-                <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
+            <div class="table-row2"><!--div class="table-row2"-->
+                
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->contact); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>"><?php echo htmlspecialchars($booking->date); ?></span>
 
                 <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->payment); ?></span>
 
 
                 <!--<div class="action-buttons">
@@ -605,7 +642,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
             <!-- Previous Bookings content -->
             <div class="booking-table">
                 <div class="table-header1">
-                    <span class="span001">Id</span>
+                    
                     <span class="span02">Name</span>
                     <span class="span03">Contact</span>
                     <span class="span04">Email</span>
@@ -629,7 +666,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'confirmed' && $booking->pay_status === 'pending'): ?>
             <div class="table-row1">
-                <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
+                
                 <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k5"><?php echo htmlspecialchars($booking->contact); ?></span>
                 <span class="k4"><?php echo htmlspecialchars($booking->email); ?></span>
@@ -657,7 +694,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
     <div id="decline-content" class="tab-content">
         <div class="booking-table">
             <div class="table-header">
-            <span class="vspan1">Event ID</span>
+            
                 <span class="vspan1">Name</span>
                 <span class="vspan2">Contact No</span>
                 <span class="vspan3">Email</span>
@@ -701,7 +738,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
             <?php if ($booking->pay_status === 'paid'): ?>
                 <?php $hasPaidBooking = true; // Set the flag when a 'paid' booking is found ?>
                 <div class="table-row1">
-                    <span><?php echo htmlspecialchars($booking->eventId); ?></span>
+                    
                     <span><?php echo htmlspecialchars($booking->name); ?></span>
             
                     <span><?php echo htmlspecialchars($booking->contact); ?></span>

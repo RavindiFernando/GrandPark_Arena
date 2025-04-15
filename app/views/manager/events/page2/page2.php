@@ -71,7 +71,7 @@
 
 /* Modal content box */
 #modal-content {
-    background-color: #f4f4f4;
+    background-color: #2e2e2e;
     padding: 20px;
     border: 1px solid #888;
     width: 90%; /* Adjust size to fit the page width */
@@ -294,7 +294,7 @@
     background-color: #666;
 }
 
-    /* Update the table row styling */
+    /* Update the table row styling 
     .table-row2 {
         display: flex;
         flex: 1; 
@@ -302,23 +302,39 @@
         align-items: center;
         background-color: #2d2d2d;
         margin-bottom: 10px;
-        min-height: 10vh; /* Changed from height to min-height */
-        height: auto; /* Allow height to grow */
+        min-height: 10vh; 
+        height: auto;
         color: white;
         border-radius: 5px;
-        padding: 10px; /* Increased padding */
+        padding: 10px; 
     }
     
-    /* Update the span styling to allow wrapping */
+    
     .table-row2 span {
         flex: 1;
         text-align: center;
         padding: 5px 10px;
         word-wrap: break-word;
         overflow-wrap: break-word;
-        white-space: normal; /* Allow text to wrap */
-        min-width: 0; /* Ensure flex items can shrink */
-    }
+        white-space: normal; 
+        min-width: 0; 
+    }*/
+
+    .table-row2{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2d2d2d;
+    margin-bottom: 10px;
+    color:white;
+    padding: 15px;
+    border-radius: 5px;
+}
+.table-row2 span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+}
     
     /* Also update the table header for consistency */
     .table-header span {
@@ -330,7 +346,15 @@
         min-width: 0;
     }
 
-
+    .table-header span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+    width: auto;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+}
 
 
 
@@ -492,7 +516,7 @@ function filterByDate() {
                 <div class="booking-table">
                     <div class="table-header">
                     
-                        <span class="wspan01">ID</span>
+                        
                         
                         <span class="wspan02">Name</span>
                         <span class="span01">Email</span>
@@ -501,7 +525,7 @@ function filterByDate() {
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
                         <span class="span3">Amount</span>
-                        <span class="span3">Action</span>
+                        <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
                     <!--
@@ -535,7 +559,7 @@ function filterByDate() {
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'refunded'): ?>
             <div class="table-row2">
-                <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
+                
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 
