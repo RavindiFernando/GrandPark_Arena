@@ -464,7 +464,7 @@ function filterByDate() {
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
-                        <span class="span4">Amount</span>
+                        <span class="span4">Amount To Pay</span>
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>

@@ -557,13 +557,13 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                         
                         
                         <span class="wspan02">Name</span>
-                        <span class="wspan02">contact</span>
+                        <span class="wspan02">Contact</span>
                         <span class="span01">Email</span>
                         
                         <span class="span3">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
-                        <span class="wspan02">payment</span>
+                        <span class="wspan02">Amount</span>
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
