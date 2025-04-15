@@ -94,4 +94,27 @@
         }
     }
     
+    // Delete a user by ID
+    public function deleteUser($userId) {
+        // Start a transaction to ensure all related deletes succeed or fail together
+        $this->db->beginTransaction();
+        
+        try {
+            // First delete from users table
+            $this->db->query('DELETE FROM users WHERE userId = :userId');
+            $this->db->bind(':userId', $userId);
+            $this->db->execute();
+            
+            // If we got here, the delete succeeded, so commit the transaction
+            $this->db->commit();
+            return true;
+            
+        } catch (Exception $e) {
+            // Something went wrong, rollback the transaction
+            $this->db->rollBack();
+            // Log the error
+            error_log('Error deleting user: ' . $e->getMessage());
+            return false;
+        }
+    }
 }

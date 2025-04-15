@@ -337,6 +337,20 @@ public function deleteManager($id) {
     }
 }
 
+    // Delete a user
+    public function deleteUser($userId) {
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            if ($this->userModel->deleteUser($userId)) {
+                flash('admin_message', 'User deleted successfully', 'flash-success');
+            } else {
+                flash('admin_message', 'Failed to delete user', 'flash-error');
+            }
+            redirect('admin/manageUsers');
+        } else {
+            redirect('admin/manageUsers');
+        }
+    }
+
     // System Reports
     public function reports() {
         $data = [

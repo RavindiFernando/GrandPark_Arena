@@ -172,8 +172,14 @@
 
         function deleteUser(userid) {
             if (confirm('Are you sure you want to delete this user?')) {
-                // TODO: Implement delete functionality
-                console.log('Delete user:', userid);
+                // Create a form to submit the POST request
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `/GPA-FrontEnd/admin/deleteUser/${userid}`;
+                
+                // Add the form to the document and submit it
+                document.body.appendChild(form);
+                form.submit();
             }
         }
     </script>
