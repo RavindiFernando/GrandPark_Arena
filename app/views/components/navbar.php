@@ -103,6 +103,12 @@
                             <span class="navbar-text">Reports</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="/GPA-frontEnd/ManageSchedule">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span class="navbar-text">Manage Schedule</span>
+                        </a>
+                    </li>
                 `;
             } else if (userRole === 'Admin') {
                 navbarActions.innerHTML = `
@@ -235,7 +241,7 @@
                     <a href="/GPA-FrontEnd"><i class="fas fa-home"></i> Home</a>
                     <a href="/GPA-FrontEnd/pages/aboutus"><i class="fas fa-info-circle"></i> About Us</a>
                     <a href="/GPA-FrontEnd/pages/contactus"><i class="fas fa-phone"></i> Contact Us</a>
-                    <a href="/GPA-FrontEnd/pages/gallery"><i class="fas fa-images"></i> Gallery</a>`;
+                    `;
 
                 sideNavbar.style.display = 'none';
 
