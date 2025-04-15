@@ -206,7 +206,7 @@ class M_Event
         $this->db->query("UPDATE event SET status = :status, cancel_date = :cancel_date, cancel_reason = :cancel_reason 
                           WHERE eventId = :eventId AND pay_status = 'paid'");
         
-        $this->db->bind(':status', 'refunded');
+        $this->db->bind(':status', 'cancel');
         $this->db->bind(':cancel_date', $currentDate);
         $this->db->bind(':cancel_reason', $cancelReason);
         $this->db->bind(':eventId', $eventId);
@@ -219,12 +219,20 @@ class M_Event
 
     // add to payment process
     public function updatePaymentStatus($eventId, $status) {
-        $query = "UPDATE event SET pay_status = :status WHERE eventId = :eventId";
+        // Get current date in Y-m-d format
+        $currentDate = date('Y-m-d');
+        
+        // Update the query to include paid_date
+        $query = "UPDATE event SET pay_status = :status, paid_date = :paid_date WHERE eventId = :eventId";
+        
         $this->db->query($query);
         $this->db->bind(':status', $status);
+        $this->db->bind(':paid_date', $currentDate);
         $this->db->bind(':eventId', $eventId);
+        
         return $this->db->execute();
     }
+    
     
     public function getEventById($eventId) {
         $query = "SELECT * FROM event WHERE eventId = :eventId";

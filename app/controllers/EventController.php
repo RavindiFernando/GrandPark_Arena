@@ -151,8 +151,8 @@ public function bookEvent()
                 $endTime = strtotime($data['time_to']);
                 $duration = ($endTime - $startTime) / 3600; // Duration in hours
                 
-                $hourlyRateBefore18 = 2000;
-                $hourlyRateAfter18 = 3000;
+                $hourlyRateBefore18 = 1000;
+                $hourlyRateAfter18 = 2000;
 
                 $cutoffTime = strtotime('18:00');
                 $price = 0;
