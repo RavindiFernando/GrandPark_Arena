@@ -43,6 +43,7 @@
                 "coaches coaches";
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
+            row-gap: 70px;
         }
 
         /* Individual Box Styles */
