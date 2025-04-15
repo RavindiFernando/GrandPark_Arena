@@ -279,7 +279,7 @@
             setNavbar(userRole); // Set navbar based on the role
         });
 
-        document.addEventListener('DOMContentLoaded', function() {
+        /* document.addEventListener('DOMContentLoaded', function() {
     // Get the current page URL
     const currentPage = window.location.pathname;
     
@@ -317,7 +317,7 @@
             link.classList.add('active');
         }
     });
-});
+}); */
     </script>
 
 </body>

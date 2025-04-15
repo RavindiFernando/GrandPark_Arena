@@ -33,6 +33,13 @@ h2 {
   margin-bottom: 25px;
 }
 
+.venue-legend-container{
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  margin-bottom: 0px;
+}
+
 /* Venue Selector */
 .venue-selector {
   display: flex;
@@ -126,6 +133,8 @@ h2 {
   animation: fadeIn 0.5s ease;
   overflow: hidden;
   border-bottom: 1.5px solid #bb1010;
+  padding-bottom: 20px;
+  height: 100%;
 }
 
 /* Fix for the calendar top date alignment */
@@ -133,7 +142,7 @@ h2 {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  padding-top: 15px;
+  padding-top: 35px;
   padding-left: 30px;
   margin-top: 0px;  /* Added some padding for better appearance */
   font-size: 19px;
@@ -168,7 +177,7 @@ h2 {
   align-items: center;
   background-color: #1d1d1d;
   padding: 0px 30px;
-  height: 50px;
+  height: 60px;
 }
 
 .calendar-header p {
@@ -315,6 +324,9 @@ h2 {
   transition: all 0.3s ease;
   text-align: left;
   position: relative;
+  width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .time-slot-button:hover {
@@ -402,8 +414,11 @@ h2 {
   padding: 12px 15px;
   border-radius: 6px;
   border-left: 4px solid #9c0e0e;
-  min-width: 200px;
+  width: 200px;
+  min-height: auto;
   position: relative;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .slot-item .slot-date {
@@ -428,6 +443,9 @@ h2 {
   font-size: 0.85em;
   color: #999;
   margin-top: 5px;
+  width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .slot-item .remove-slot {
@@ -463,13 +481,13 @@ button {
 }
 
 .block-slot-btn {
-  background-color: #3d1515;
+  background-color: #000000;
   color: #f0f0f0;
   border-left: 3px solid #9c0e0e;
 }
 
 .block-slot-btn:hover {
-  background-color: #4d2222;
+  background-color: #171717;
   transform: translateY(-2px);
 }
 
@@ -540,10 +558,11 @@ button {
   width: 100%;
   padding: 12px;
   border: 1px solid #444;
+  margin-top: 20px;
   border-radius: 6px;
   background-color: #333;
   color: #fff;
-  min-height: 100px;
+  min-height: 20px;
   resize: vertical;
   font-family: inherit;
 }
@@ -572,13 +591,13 @@ button {
 }
 
 .reason-submit {
-  background-color: #9c0e0e;
+  background-color: #444;
   color: white;
   padding: 10px 20px;
 }
 
 .reason-submit:hover {
-  background-color: #b01111;
+  background-color: #3a3a3a;
   transform: translateY(-2px);
 }
 
@@ -614,7 +633,7 @@ button {
 }
 
 .custom-alert-button {
-  background-color: #9c0e0e;
+  background-color: #353535;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -625,7 +644,7 @@ button {
 }
 
 .custom-alert-button:hover {
-  background-color: #b01111;
+  background-color: #383838;
   transform: translateY(-2px);
 }
 
