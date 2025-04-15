@@ -327,7 +327,7 @@
     background-color: #2d2d2d;
     margin-bottom: 10px;
     color:white;
-    padding: 13px;
+    padding: 15px;
     border-radius: 5px;
 }
 .table-row2 span {
@@ -346,7 +346,15 @@
         min-width: 0;
     }
 
-
+    .table-header span {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+    width: auto;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+}
 
 
 
@@ -508,7 +516,7 @@ function filterByDate() {
                 <div class="booking-table">
                     <div class="table-header">
                     
-                        <span class="wspan01">ID</span>
+                        
                         
                         <span class="wspan02">Name</span>
                         <span class="span01">Email</span>
@@ -517,7 +525,7 @@ function filterByDate() {
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
                         <span class="span3">Amount</span>
-                        <span class="span3">Action</span>
+                        <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
                     <!--
@@ -551,7 +559,7 @@ function filterByDate() {
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'refunded'): ?>
             <div class="table-row2">
-                <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
+                
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
                 
