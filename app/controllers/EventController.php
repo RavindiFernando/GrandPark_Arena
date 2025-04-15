@@ -336,7 +336,11 @@ public function bookEvent()
             $data = json_decode(file_get_contents("php://input"));
             
             if (isset($data->eventId)) {
-                $result = $this->eventModel->updateStatusToRefunded($data->eventId);
+                // Get the cancellation reason if provided
+                $cancelReason = isset($data->cancelReason) ? $data->cancelReason : '';
+                
+                // Pass the cancellation reason to the model method
+                $result = $this->eventModel->updateStatusToRefunded($data->eventId, $cancelReason);
                 
                 if ($result) {
                     echo json_encode(['success' => true]);
@@ -346,6 +350,7 @@ public function bookEvent()
             }
         }
     }
+    
     
     public function event_payment() {
         $eventId = isset($_GET['eventId']) ? $_GET['eventId'] : null;

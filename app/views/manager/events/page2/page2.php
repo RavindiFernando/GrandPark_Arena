@@ -356,6 +356,34 @@
     margin-right: 0;
 }
 
+.button-container.accept-button {
+    position: relative;
+}
+
+.button-container.accept-button::after {
+    content: attr(data-reason);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #555;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    max-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 10;
+    text-align: center;
+    font-size: 14px;
+}
+
+.button-container.accept-button:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
 
 
 
@@ -520,7 +548,6 @@ function filterByDate() {
                         
                         <span class="wspan02">Name</span>
                         <span class="span01">Email</span>
-                        
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
@@ -577,7 +604,16 @@ function filterByDate() {
                 </div>-->
                 <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
                 <div class="input-group1"><!--in the previous time ,div class="input-group" -->
-              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >refund</div>
+              <!-- Replace this line in your foreach loop -->
+             <!-- In your foreach loop -->
+<div class="button-container accept-button" 
+     data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
+     data-reason="<?php echo !empty($booking->cancel_reason) ? htmlspecialchars($booking->cancel_reason) : 'No reason provided'; ?>">
+    refund
+</div>
+
+              
+
                     <br>
                     
                 </div>

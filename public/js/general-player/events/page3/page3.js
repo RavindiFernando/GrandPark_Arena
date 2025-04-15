@@ -198,12 +198,21 @@ document.addEventListener("DOMContentLoaded", function() {
             updatePaymentButtons();
         });
     
-        function showPopup1(event, eventId) {
+        function showPopup1(event, eventId, status, payStatus) {
             console.log("eventId is:", eventId);
             const popup = document.getElementById("popupOverlay");
             popup.style.display = "flex";
         
             const row = event.target.closest('.table-row2');
+                // Get the cancellation reason div
+    const cancellationReasonDiv = document.querySelector('.cancellation-reason');
+    
+    // Show or hide the cancellation reason field based on status and pay_status
+    if (status === 'confirmed' && payStatus === 'paid') {
+        cancellationReasonDiv.style.display = 'block';
+    } else {
+        cancellationReasonDiv.style.display = 'none';
+    }
         
             if (row) {
                 const date = row.querySelector('.head1.date').textContent;
@@ -239,51 +248,58 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         }
         
-        function updateToRefunded(eventId) {
-            fetch('http://localhost/GPA-FrontEnd/EventController/updateToRefunded', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ eventId: eventId })
-            })
-            .then(response => {
-                return response.text().then(text => {
-                    try {
-                        // If we have multiple JSON objects, just take the first one
-                        if (text.includes('}{')) {
-                            text = text.substring(0, text.indexOf('}')+1);
-                        }
-                        return JSON.parse(text);
-                    } catch (e) {
-                        // If we can't parse the JSON, but we know it contains "success":true
-                        if (text.includes('"success":true')) {
-                            return { success: true };
-                        }
-                        throw e;
-                    }
-                });
-            })
-            .then(data => {
-                if (data.success) {
-                    // Set success message in session and reload
-                    fetch('http://localhost/GPA-FrontEnd/EventController/setDeleteMessage', {
-                        method: 'POST'
-                    })
-                    .then(() => {
-                        // Just reload the page - no immediate alert
-                        window.location.reload();
-                        localStorage.setItem('activeTab', 'upcoming');
-                    })
-                    .catch(error => {
-                        console.error("Error setting delete message:", error);
-                        window.location.reload();
-                    });
+        // Update the updateToRefunded function to include the cancellation reason
+function updateToRefunded(eventId) {
+    // Get the cancellation reason from the textarea
+    const cancelReason = document.getElementById('cancelReason').value.trim();
+    
+    fetch('http://localhost/GPA-FrontEnd/EventController/updateToRefunded', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            eventId: eventId,
+            cancelReason: cancelReason // Add the cancellation reason to the request
+        })
+    })
+    .then(response => {
+        return response.text().then(text => {
+            try {
+                // If we have multiple JSON objects, just take the first one
+                if (text.includes('}{')) {
+                    text = text.substring(0, text.indexOf('}')+1);
                 }
+                return JSON.parse(text);
+            } catch (e) {
+                // If we can't parse the JSON, but we know it contains "success":true
+                if (text.includes('"success":true')) {
+                    return { success: true };
+                }
+                throw e;
+            }
+        });
+    })
+    .then(data => {
+        if (data.success) {
+            // Set success message in session and reload
+            fetch('http://localhost/GPA-FrontEnd/EventController/setDeleteMessage', {
+                method: 'POST'
+            })
+            .then(() => {
+                // Just reload the page - no immediate alert
+                window.location.reload();
+                localStorage.setItem('activeTab', 'upcoming');
             })
             .catch(error => {
-                console.error("Error:", error);
+                console.error("Error setting delete message:", error);
+                window.location.reload();
             });
         }
-        
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+}
+
         
         
         
