@@ -153,7 +153,7 @@ class M_Event
             return false;
         }
     }
-    
+   /* 
     public function checkAvailableSlot($date, $time_from, $time_to) {
         // First, check if there are any confirmed bookings for the entire day
         $sqlCheckConfirmed = "SELECT * FROM event WHERE date = :date AND (status = 'confirmed' OR pay_status = 'confirmed')";
@@ -187,7 +187,30 @@ class M_Event
     
         // If no confirmed bookings for the entire day, and no overlap in the requested time slot, allow booking
         return true;
+    }*/
+
+    public function checkAvailableSlot($date, $time_from, $time_to) {
+        // Check for overlapping time slots with confirmed bookings
+        $sqlCheckOverlap = "SELECT * FROM event 
+                            WHERE date = :date 
+                            AND (time_from < :time_to AND time_to > :time_from) 
+                            AND status = 'confirmed'"; // Only check against confirmed bookings
+        
+        $this->db->query($sqlCheckOverlap);
+        $this->db->bind(':date', $date);
+        $this->db->bind(':time_from', $time_from);
+        $this->db->bind(':time_to', $time_to);
+        $this->db->execute();
+        
+        // If there are overlapping confirmed bookings, deny the new booking
+        if ($this->db->rowCount() > 0) {
+            return false; // Time slot is already booked
+        }
+        
+        // If no overlap with confirmed bookings, allow booking
+        return true;
     }
+    
     
     //for the calander
     public function getConfirmedSlots() {
@@ -249,6 +272,16 @@ class M_Event
         return $this->db->execute();
     }
     
+    // Add this new method to get booking details for a specific date
+public function getBookingDetailsByDate($date) {
+    $query = "SELECT event_type, time_from, time_to FROM event 
+              WHERE date = :date AND status = 'confirmed'";
+    $this->db->query($query);
+    $this->db->bind(':date', $date);
+    $this->db->execute();
+    return $this->db->resultSet();
+}
+
     
     }
 
