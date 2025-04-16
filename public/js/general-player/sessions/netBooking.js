@@ -678,22 +678,29 @@ function setupEventListeners() {
         });
     }
 
+    
     if (prevMonthButton) {
-        prevMonthButton.addEventListener('click', () => {
-            // Create a new date object based on the current date to avoid unexpected changes
-            const newDate = new Date(currentDate);
-            newDate.setMonth(newDate.getMonth() - 1);
-            currentDate = newDate;
+        // Clone and replace the button to remove all previous event listeners
+        const newPrevButton = prevMonthButton.cloneNode(true);
+        prevMonthButton.parentNode.replaceChild(newPrevButton, prevMonthButton);
+        
+        // Add the event listener to the new button
+        newPrevButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            console.log(`Navigating to previous month: ${currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`);
             renderCalendar();
         });
     }
     
     if (nextMonthButton) {
-        nextMonthButton.addEventListener('click', () => {
-            // Create a new date object based on the current date to avoid unexpected changes
-            const newDate = new Date(currentDate);
-            newDate.setMonth(newDate.getMonth() + 1);
-            currentDate = newDate;
+        // Clone and replace the button to remove all previous event listeners
+        const newNextButton = nextMonthButton.cloneNode(true);
+        nextMonthButton.parentNode.replaceChild(newNextButton, nextMonthButton);
+        
+        // Add the event listener to the new button
+        newNextButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            console.log(`Navigating to next month: ${currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`);
             renderCalendar();
         });
     }
