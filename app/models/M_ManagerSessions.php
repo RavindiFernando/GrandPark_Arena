@@ -13,10 +13,11 @@ class M_ManagerSessions
         // Add a method for getting upcoming sessions
     public function getUpcomingManagerSessions()
     {
-        $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid
+        $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid, sp.paymentDate, sp.transactionId
                                     FROM privateSession ps
                                     JOIN player p ON ps.playerId = p.playerId
                                     LEFT JOIN coach c ON ps.coachId = c.coachId
+                                    LEFT JOIN sessionPayment sp ON ps.privateSessionId = sp.privateSessionId
                                     WHERE ps.status NOT IN ("Completed", "Cancelled")
                                     ORDER BY ps.date, ps.startTime;
                                     ');
@@ -32,10 +33,11 @@ class M_ManagerSessions
     // Add a method for getting completed sessions
     public function getCompletedManagerSessions()
     {
-        $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid
+        $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid, sp.paymentDate, sp.transactionId
                                 FROM privateSession ps
                                 JOIN player p ON ps.playerId = p.playerId
                                 LEFT JOIN coach c ON ps.coachId = c.coachId
+                                LEFT JOIN sessionPayment sp ON ps.privateSessionId = sp.privateSessionId
                                 WHERE ps.status = "Completed"
                                 ORDER BY ps.date, ps.startTime;
                                 ');
@@ -52,11 +54,12 @@ class M_ManagerSessions
     {
         $this->db->query('SELECT ps.privateSessionId, ps.date, ps.startTime, ps.venue, ps.status, 
                             p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid,
-                            sc.reason, sc.cancelledBy, sc.cancelledAt, sc.refundAmount, sc.refundStatus, sc.refundCollectedAt
+                            sc.reason, sc.cancelledBy, sc.cancelledAt, sc.refundAmount, sc.refundStatus, sc.refundCollectedAt, sp.paymentDate, sp.transactionId
                      FROM privateSession ps
                      JOIN player p ON ps.playerId = p.playerId
                      LEFT JOIN coach c ON ps.coachId = c.coachId
                      LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId
+                    LEFT JOIN sessionPayment sp ON ps.privateSessionId = sp.privateSessionId
                      WHERE ps.status = "Cancelled"
                      ORDER BY ps.date, ps.startTime');
 

@@ -309,7 +309,7 @@ button.clear-all {
     position: absolute;
     top: calc(100% + 5px);
     right: 0;
-    width: 220px;
+    width: 380px;
     background: rgb(56, 56, 56);
     
     border-radius: 6px;
