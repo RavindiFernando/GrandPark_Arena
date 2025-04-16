@@ -188,6 +188,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
 
         const paymentData = {
             payment_month: document.getElementById('payment-month').value,
+            payment_year: document.getElementById('payment-year').value,
             amount: parseFloat(document.getElementById('amount').value)
         };
 

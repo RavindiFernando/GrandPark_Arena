@@ -1,10 +1,12 @@
-<?php 
-class Core {
+<?php
+class Core
+{
     protected $currentController = 'Pages';
     protected $currentMethod = 'index';
     protected $params = [];
 
-    public function __construct() {
+    public function __construct()
+    {
         $url = $this->getUrl();
 
 
@@ -29,9 +31,14 @@ class Core {
         call_user_func_array([$this->currentController, $this->currentMethod], $this->params);
     }
 
-    public function getUrl() {
+    public function getUrl()
+    {
         if (isset($_GET['url'])) {
             return explode('/', rtrim($_GET['url'], '/'));
         }
     }
 }
+
+//It captures the URL,
+//Extracts the controller name, method name, and parameters,
+//Then it loads and runs the correct controller method with the appropriate parameters.

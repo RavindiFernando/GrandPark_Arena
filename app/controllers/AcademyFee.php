@@ -68,16 +68,17 @@ class AcademyFee extends Controller {
                         'currency' => 'lkr',
                         'unit_amount' => $postData['amount'] * 100,
                         'product_data' => [
-                            'name' => 'Academy Fee - ' . $postData['payment_month'],
+                            'name' => 'Academy Fee - ' . $postData['payment_month'] . ' ' . $postData['payment_year'],
                         ],
                     ],
                     'quantity' => 1,
                 ]],
                 'mode' => 'payment',
                 'metadata' => [
-                    'payment_month' => $postData['payment_month'],
-                    'amount' => $postData['amount']
-                ],
+                   'payment_month' => $postData['payment_month'],
+                'payment_year' => $postData['payment_year'],
+                'amount' => $postData['amount']
+            ],
                 'success_url' => URLROOT . '/academyfee/paymentSuccess?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url' => URLROOT . '/pages/payfee',
             ]);
@@ -102,6 +103,7 @@ class AcademyFee extends Controller {
             $paymentData = [
                 'player_id' => $_SESSION['user_id'],
                 'payment_month' => $session->metadata->payment_month,
+                'payment_year' => $session->metadata->payment_year,
                 'amount' => $session->metadata->amount,
                 'payment_date' => date('Y-m-d H:i:s'),
                 'payment_method' => 'Stripe',
