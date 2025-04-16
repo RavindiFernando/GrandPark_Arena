@@ -131,6 +131,17 @@ class M_PrivateCoaching
             return [];
         }
     }
+
+    public function getBlockedSlots()
+    {
+        $this->db->query('SELECT * FROM blockedSlots WHERE venue != "Outdoor"');
+
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed.");
+        }
+    }
     public function addPrivateSession($booking, $transactionId = null)
     {
         // Generate a unique reference code

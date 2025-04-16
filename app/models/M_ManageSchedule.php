@@ -24,6 +24,22 @@ class M_ManageSchedule
     {
         $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime,  ps.venue 
                                     FROM privateSession ps
+                                    WHERE ps.status NOT IN ("Completed", "Cancelled")
+                                    ');
+
+
+        if ($this->db->execute()) {
+            return $this->db->resultSet();
+        } else {
+            die("Database query failed: ");
+        }
+    }  
+
+    public function getEvents()
+    {
+        $this->db->query('SELECT e.eventId,e.date, e.time_from, e.time_to
+                                    FROM event e
+                                    WHERE e.status IN ("Confirmed", "Paid")
                                     ');
 
 
