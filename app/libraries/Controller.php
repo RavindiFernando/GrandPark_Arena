@@ -10,7 +10,7 @@
         }
 
         // To load the view
-        public function view($view, $data = []) {
+        public function view($view, $data = []) { //pass optional $data (an array)
             if(file_exists('../app/views/'.$view.'.php')) {
                 require_once '../app/views/'.$view.'.php';
             }

@@ -6,18 +6,26 @@ class M_AcademyPayment {
         $this->db = new Database;
     }
 
-    public function addPayment($data) {
-        $this->db->query('INSERT INTO academy_payments (player_id, payment_month, amount, payment_date, payment_method, transaction_id, payment_status) 
-                          VALUES (:player_id, :payment_month, :amount, :payment_date, :payment_method, :transaction_id, :payment_status)');
-        
-        $this->db->bind(':player_id', $data['player_id']);
-        $this->db->bind(':payment_month', $data['payment_month']);
-        $this->db->bind(':amount', $data['amount']);
-        $this->db->bind(':payment_date', $data['payment_date']);
-        $this->db->bind(':payment_method', $data['payment_method']);
-        $this->db->bind(':transaction_id', $data['transaction_id']);
-        $this->db->bind(':payment_status', $data['payment_status']);
+    private function generatePaymentId() {
+        return 'PAY' . date('Ymd') . rand(1000, 9999);
+    }
 
+    public function addPayment($paymentData) {
+        $paymentId = $this->generatePaymentId();
+        
+        $this->db->query('INSERT INTO academy_payments (paymentId, playerId, payment_month,payment_year, amount, payment_date, payment_method, transaction_id, payment_status) 
+                         VALUES (:payment_id, :player_id, :payment_month,:payment_year, :amount, :payment_date, :payment_method, :transaction_id, :payment_status)');
+    
+        $this->db->bind(':payment_id', $paymentId);
+        $this->db->bind(':player_id', $paymentData['player_id']);
+        $this->db->bind(':payment_month', $paymentData['payment_month']);
+        $this->db->bind(':payment_year', $paymentData['payment_year']);
+        $this->db->bind(':amount', $paymentData['amount']);
+        $this->db->bind(':payment_date', $paymentData['payment_date']);
+        $this->db->bind(':payment_method', $paymentData['payment_method']);
+        $this->db->bind(':transaction_id', $paymentData['transaction_id']);
+        $this->db->bind(':payment_status', 'Completed');
+    
         return $this->db->execute();
     }
 
@@ -62,7 +70,7 @@ class M_AcademyPayment {
     public function getPaidMonths($playerId, $year) {
         $this->db->query('SELECT payment_month FROM academy_payments 
                          WHERE playerId = :player_id 
-                         AND YEAR(payment_date) = :year 
+                         AND payment_year = :year 
                          AND payment_status = "Completed"');
         
         $this->db->bind(':player_id', $playerId);
