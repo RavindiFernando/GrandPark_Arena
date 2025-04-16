@@ -21,22 +21,7 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <!-- <script>
-        localStorage.setItem('userRole', 'general-player'); 
-    </script> -->
-
-    <!-- <div id="banner-section"></div>
-    <script src="/GPA-FrontEnd/public/js/components/banner.js"></script>
-    <script>
-        const sessionBannerItems = [
-            { text: "Cricket Net Booking", src: "/GPA-FrontEnd/public/images/netBooking1.jpeg", type: "image" },
-            { text: "Cricket Net Booking", src: "/GPA-FrontEnd/public/images/cricketNet.jpg", type: "image" },
-            { text: "Cricket Net Booking", src: "/GPA-FrontEnd/public/videos/video1.mp4", type: "video" }
-        ];
-
-        const bannerElement = createBanner(sessionBannerItems, false);
-        document.getElementById('banner-section').appendChild(bannerElement);
-    </script> -->
+    
     <header class="header-background">
         <img src="/GPA-FrontEnd/public/images/netBooking.jpeg" alt="Background Image">
         <div class="header-text">
@@ -46,16 +31,16 @@
     </header>
 
         <div class="venue-select-group">
-                <label for="venue-select">Net:</label>
-                <select id="venue-select">
-                <option value="" disabled selected style="font-size: 15px;">- Select -</option>
-<!--                     <option value="Net A - Machine"style="font-size: 15px;">Net A (With Bowling Machine)</option>
- -->                    <option value="Net A"style="font-size: 15px;">Net A</option>
-                    <option value="Net B" style="font-size: 15px;">Net B</option>
-                    <option value="Net C"style="font-size: 15px;">Net C</option>
-                    <option value="Net D"style="font-size: 15px;">Net D</option>
-                </select>
-    </div>
+            <label for="venue-select">Net:</label>
+            <select id="venue-select">
+            <option value="" disabled selected style="font-size: 15px;">- Select -</option>
+                <!--<option value="Net A - Machine"style="font-size: 15px;">Net A (With Bowling Machine)</option>-->                    
+                <option value="Net A"style="font-size: 15px;">Net A</option>
+                <option value="Net B" style="font-size: 15px;">Net B</option>
+                <option value="Net C"style="font-size: 15px;">Net C</option>
+                <option value="Net D"style="font-size: 15px;">Net D</option>
+            </select>
+        </div>
 
         <!-- Container for calendar and booking details -->
         <div class="booking-container">

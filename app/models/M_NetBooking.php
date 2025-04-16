@@ -23,26 +23,46 @@ class M_NetBooking {
     } */
 
     public function getBookedSlotsByVenue($venue) {
-        // Base query to get all active sessions
-        $query = 'SELECT 
-                    privateSessionId,
-                    date, 
-                    startTime,
-                    ADDTIME(startTime, "01:00:00") as endTime,
-                    venue,
-                    type as sessionType,
-                    status
-                  FROM privateSession 
-                  WHERE status NOT IN ("Completed", "Cancelled")';
+        // Get active private sessions first
+        $this->db->query('
+            SELECT 
+                privateSessionId,
+                date, 
+                startTime,
+                ADDTIME(startTime, "01:00:00") as endTime,
+                venue,
+                type as sessionType,
+                status
+            FROM privateSession 
+            WHERE status NOT IN ("Completed", "Cancelled")
+            ' . (!empty($venue) ? ' AND venue = :venue' : '') . '
+        ');
         
-        // Add venue filter if venue is provided
+        // Bind venue parameter if venue is provided
         if (!empty($venue)) {
-            $query .= ' AND venue = :venue';
+            $this->db->bind(':venue', $venue);
         }
         
-        $query .= ' ORDER BY date, startTime';
+        if (!$this->db->execute()) {
+            return [];
+        }
         
-        $this->db->query($query);
+        $bookedSlots = $this->db->resultSet();
+        
+        // Now get blocked slots from blocked_slots table
+        $this->db->query('
+            SELECT 
+                NULL as privateSessionId,
+                date, 
+                startTime,
+                ADDTIME(startTime, "01:00:00") as endTime,
+                venue,
+                "Blocked" as sessionType,
+                "Blocked" as status,
+                reason
+            FROM blockedSlots
+            ' . (!empty($venue) ? ' WHERE venue = :venue' : '') . '
+        ');
         
         // Bind venue parameter if venue is provided
         if (!empty($venue)) {
@@ -50,10 +70,13 @@ class M_NetBooking {
         }
         
         if ($this->db->execute()) {
-            return $this->db->resultSet();
-        } else {
-            return [];
+            $blockedSlots = $this->db->resultSet();
+            // Merge booked slots with blocked slots
+            return array_merge($bookedSlots, $blockedSlots);
         }
+        
+        // If query fails, just return the booked slots
+        return $bookedSlots;
     }
    
     public function addNetBooking($booking, $transactionId = null) {

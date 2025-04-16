@@ -15,8 +15,7 @@
             $coaches = $this->privateCoachingModel->getCoachDetails();
             /* $privateCoaching = $this->privateCoachingModel->getPrivateCoaching(); */
             // Pass data to the view
-            $data = [/* 'privateCoaching' => $privateCoaching, */
-                     'coaches' => $coaches];
+            $data = ['coaches' => $coaches];
 
             // Load the view
             $this->view('general-player/sessions/privateCoaching', $data);
@@ -34,6 +33,18 @@
             echo json_encode($bookedSlots);
         }
 
+        public function getBlockedSlots() {
+            // Get the venue parameter
+            $venue = isset($_GET['venue']) ? $_GET['venue'] : '';
+            
+            // Get blocked slots filtered by venue
+            $blockedSlots = $this->privateCoachingModel->getBlockedSlots($venue);
+            
+            // Return as JSON
+            header('Content-Type: application/json');
+            echo json_encode($blockedSlots);
+        }
+    
         public function getCoachAvailability() {
             // Get parameters
             $coachId = isset($_GET['coachId']) ? $_GET['coachId'] : '';
