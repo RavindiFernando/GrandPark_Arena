@@ -82,8 +82,8 @@ class NetPayment extends Controller {
             if ($session->payment_status === 'paid') {
                 // Check if pending bookings exist in session
                 if (!isset($_SESSION['pending_net_bookings']) || empty($_SESSION['pending_net_bookings'])) {
-                    flash('payment_message', 'Your booking session has expired. Please try booking again.', 'alert alert-danger');
-                    redirect('netBooking');
+/*                     flash('payment_message', 'Your booking session has expired. Please try booking again.', 'alert alert-danger');
+ */                    redirect('netBooking');
                     return;
                 }
                 

@@ -678,17 +678,22 @@ function setupEventListeners() {
         });
     }
 
-    // Month navigation
     if (prevMonthButton) {
         prevMonthButton.addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() - 1);
+            // Create a new date object based on the current date to avoid unexpected changes
+            const newDate = new Date(currentDate);
+            newDate.setMonth(newDate.getMonth() - 1);
+            currentDate = newDate;
             renderCalendar();
         });
     }
-
+    
     if (nextMonthButton) {
         nextMonthButton.addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() + 1);
+            // Create a new date object based on the current date to avoid unexpected changes
+            const newDate = new Date(currentDate);
+            newDate.setMonth(newDate.getMonth() + 1);
+            currentDate = newDate;
             renderCalendar();
         });
     }

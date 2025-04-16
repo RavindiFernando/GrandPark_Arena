@@ -11,14 +11,14 @@
             $this->netBookingModel = $this->model('M_NetBooking');
         }
 
-        /* public function index(){
-
-            $upcomingPrivateSessions = $this->netBookingModel->getUpcomingPrivateSessions();
+        public function index(){
+            // Get upcoming sessions to display on the calendar
+            $upcomingPrivateSessions = $this->netBookingModel->getBookedSlotsByVenue('');
             $data = ['upcomingPrivateSessions' => $upcomingPrivateSessions];
-
+    
             // Load the view
             $this->view('general-player/sessions/netBooking', $data);
-        } */
+        }
     
         public function getBookedSlots() {
             // Get the venue parameter
@@ -49,7 +49,7 @@
             try {
                 $success = true;
                 foreach ($data['bookings'] as $booking) {
-                    if (!$this->netBookingModel->addPrivateSession($booking)) {
+                    if (!$this->netBookingModel->addNetBooking($booking)) {
                         $success = false;
                         break;
                     }
