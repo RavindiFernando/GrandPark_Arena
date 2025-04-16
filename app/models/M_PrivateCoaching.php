@@ -41,6 +41,69 @@ class M_PrivateCoaching
             $this->db->bind(':venue', $venue);
         }
         
+        $bookedSlots = [];
+        if ($this->db->execute()) {
+            $bookedSlots = $this->db->resultSet();
+        }
+        
+        // Get blocked slots
+        $blockedSlotsQuery = 'SELECT 
+                                date, 
+                                startTime,
+                                venue
+                              FROM blockedSlots 
+                              WHERE venue != "Outdoor"';
+                              
+        // Add venue filter if venue is provided
+        if (!empty($venue)) {
+            $blockedSlotsQuery .= ' AND venue = :venue';
+        }
+        
+        $this->db->query($blockedSlotsQuery);
+        
+        // Bind venue parameter if venue is provided
+        if (!empty($venue)) {
+            $this->db->bind(':venue', $venue);
+        }
+        
+        $blockedSlots = [];
+        if ($this->db->execute()) {
+            $blockedSlots = $this->db->resultSet();
+            
+            // Convert blocked slots to the same format as booked slots
+            foreach ($blockedSlots as $slot) {
+                $bookedSlot = (object)[
+                    'privateSessionId' => null,
+                    'date' => $slot->date,
+                    'startTime' => $slot->startTime,
+                    'endTime' => date('H:i:s', strtotime($slot->startTime) + 3600), // Add 1 hour
+                    'venue' => $slot->venue,
+                    'sessionType' => 'Blocked',
+                    'status' => 'Blocked'
+                ];
+                
+                $bookedSlots[] = $bookedSlot;
+            }
+        }
+        
+        return $bookedSlots;
+    }
+
+
+    public function getBlockedSlots($venue = null)
+    {
+        $query = 'SELECT * FROM blockedSlots WHERE venue != "Outdoor"';
+        
+        if (!empty($venue)) {
+            $query .= ' AND venue = :venue';
+        }
+        
+        $this->db->query($query);
+        
+        if (!empty($venue)) {
+            $this->db->bind(':venue', $venue);
+        }
+
         if ($this->db->execute()) {
             return $this->db->resultSet();
         } else {
@@ -132,16 +195,6 @@ class M_PrivateCoaching
         }
     }
 
-    public function getBlockedSlots()
-    {
-        $this->db->query('SELECT * FROM blockedSlots WHERE venue != "Outdoor"');
-
-        if ($this->db->execute()) {
-            return $this->db->resultSet();
-        } else {
-            die("Database query failed.");
-        }
-    }
     public function addPrivateSession($booking, $transactionId = null)
     {
         // Generate a unique reference code
