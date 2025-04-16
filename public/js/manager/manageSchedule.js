@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const reasonModal = document.getElementById('reason-modal');
     const reasonForm = document.getElementById('reason-form');
     const reasonCancel = document.querySelector('.reason-cancel');
+    const selectAllBtn = document.getElementById('select-all-btn');
     
     const today = new Date();
     let currentMonth = today.getMonth();
@@ -50,6 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
         okButton.focus();
     }
 
+    
     function initCalendar() {
         // Update header
         currentMonthDisplay.textContent = `${getMonthName(currentMonth)} ${currentYear}`;
@@ -196,7 +198,28 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Fetch time slots for a specific date and venue
+        // Make sure the Outdoor venue is included in venue filtering
+    document.addEventListener('DOMContentLoaded', function() {
+        // Ensure "Outdoor" is included in venue select if not already there
+        const venueSelect = document.getElementById('venue-select');
+        let hasOutdoorOption = false;
+        
+        // Check if Outdoor option already exists
+        for (let i = 0; i < venueSelect.options.length; i++) {
+            if (venueSelect.options[i].value === 'Outdoor') {
+                hasOutdoorOption = true;
+                break;
+            }
+        }
+        
+        // Add Outdoor option if it doesn't exist
+        if (!hasOutdoorOption) {
+            const outdoorOption = document.createElement('option');
+            outdoorOption.value = 'Outdoor';
+            outdoorOption.textContent = 'Outdoor';
+            venueSelect.appendChild(outdoorOption);
+        }
+    });
     function fetchTimeSlots(date) {
         if (!date) return;
         
@@ -214,22 +237,43 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // For each venue or the selected venue
             const venues = selectedVenue === 'all' ? 
-                ['Net A', 'Net B', 'Net C', 'Net D'] : 
+                ['Net A', 'Net B', 'Net C', 'Net D', 'Outdoor'] : 
                 [selectedVenue];
             
             venues.forEach(venue => {
-                // Check if this slot is booked
-                const isBooked = bookedSessions.some(session => 
+                // Check if this SPECIFIC venue and time slot is booked as a regular session
+                const isSessionBooked = bookedSessions.some(session => 
                     session.date === formattedDate && 
                     session.startTime.startsWith(startTime) && 
-                    (selectedVenue === 'all' || session.venue === venue)
+                    session.venue === venue
                 );
                 
-                // Check if this slot is blocked
+                // For events (only in Outdoor venue), check if this time slot falls within any event's time range
+                const isEventBooked = venue === 'Outdoor' && bookedEvents.some(event => {
+                    if (event.date !== formattedDate) return false;
+                    
+                    // Parse event start and end times
+                    const eventStartParts = event.startTime.split(':').map(Number);
+                    const eventEndParts = event.endTime.split(':').map(Number);
+                    const eventStartMinutes = eventStartParts[0] * 60 + (eventStartParts[1] || 0);
+                    const eventEndMinutes = eventEndParts[0] * 60 + (eventEndParts[1] || 0);
+                    
+                    // Parse current slot time
+                    const slotStartMinutes = hour * 60;
+                    const slotEndMinutes = (hour + 1) * 60;
+                    
+                    // Check if the slot overlaps with the event time
+                    return (slotStartMinutes < eventEndMinutes) && (slotEndMinutes > eventStartMinutes);
+                });
+                
+                // Combined booking check
+                const isBooked = isSessionBooked || isEventBooked;
+                
+                // Check if this SPECIFIC venue and time slot is blocked
                 const isBlocked = blockedSlots.some(slot => 
                     slot.date === formattedDate && 
                     slot.startTime.startsWith(startTime) && 
-                    (selectedVenue === 'all' || slot.venue === venue)
+                    slot.venue === venue // Check exact venue match regardless of filter
                 );
                 
                 // Get reason if blocked
@@ -238,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     const blockedSlot = blockedSlots.find(slot => 
                         slot.date === formattedDate && 
                         slot.startTime.startsWith(startTime) && 
-                        (selectedVenue === 'all' || slot.venue === venue)
+                        slot.venue === venue // Find the specific venue's reason
                     );
                     blockReason = blockedSlot ? blockedSlot.reason || '' : '';
                 }
@@ -267,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         ${timeText}
                         <span class="slot-venue">${venue}</span>
                         <i class="fas fa-ban"></i>
-                        ${blockReason ? `<span class="slot-reason">Reason: ${blockReason}</span>` : ''}
+                        ${blockReason ? `<span class="slot-reason" title="${blockReason}">Reason: ${blockReason.length > 20 ? blockReason.substring(0, 20) + '...' : blockReason}</span>` : ''}
                     `;
                     slotButton.title = blockReason ? `Blocked: ${blockReason}` : 'Blocked slot';
                 } else {
@@ -313,6 +357,31 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    selectAllBtn.addEventListener('click', function() {
+        // Toggle button active state
+        this.classList.toggle('active');
+        
+        // Get all available time slots (not booked, not blocked)
+        const availableSlots = document.querySelectorAll('.time-slot-button.available:not(.selected)');
+        const selectedSlots = document.querySelectorAll('.time-slot-button.available.selected');
+        
+        if (availableSlots.length > 0) {
+            // If there are unselected available slots, select them all
+            availableSlots.forEach(slot => {
+                // Trigger a click on the slot to use existing click handler logic
+                slot.click();
+            });
+            this.textContent = 'Deselect All';
+        } else if (selectedSlots.length > 0) {
+            // If all available slots are already selected, deselect them
+            selectedSlots.forEach(slot => {
+                // Trigger a click on the slot to use existing click handler logic
+                slot.click();
+            });
+            this.textContent = 'Select All Available';
+        }
+    });
+    
     // Function to populate all blocked slots from the database
     function populateAllBlockedSlots() {
         console.log('Populating all blocked slots:', blockedSlots);

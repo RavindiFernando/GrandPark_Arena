@@ -26,6 +26,7 @@ h2 {
   padding-top: 0px;
   margin-bottom: 30px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
 }
 
 .availability-container p {
@@ -293,11 +294,15 @@ h2 {
 
 /* Venue display */
 .venue-display {
-  background-color: #1d1d1d;
+  background-color: #1a1a1a;
   padding: 10px 15px;
   border-radius: 6px;
-  margin: 15px 0;
+  margin: 0px;
+  margin-top: -10px;
   border-left: 4px solid #bb1010;
+  align-items: center;
+  display: flex;
+  height: 30px;
 }
 
 .time-slots {
@@ -414,7 +419,7 @@ h2 {
   padding: 12px 15px;
   border-radius: 6px;
   border-left: 4px solid #9c0e0e;
-  width: 200px;
+  width: 185px;
   min-height: auto;
   position: relative;
   overflow: hidden;
@@ -484,11 +489,42 @@ button {
   background-color: #000000;
   color: #f0f0f0;
   border-left: 3px solid #9c0e0e;
+  margin-top: -50px;
+  height: 35px;
+  align-items: center;
+  display: flex;
 }
 
 .block-slot-btn:hover {
   background-color: #171717;
   transform: translateY(-2px);
+}
+
+.select-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 15px;
+}
+
+.select-all-btn {
+  background-color: transparent;
+  color: rgb(183, 182, 182);
+  border: 1px solid rgb(147, 147, 147);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.select-all-btn:hover {
+  background-color: #3a3a3a;
+}
+
+.select-all-btn.active {
+  background-color: transparent;
+  color: rgb(183, 182, 182);
+  border-color: rgb(147, 147, 147);
 }
 
 .save-availability {
@@ -648,6 +684,73 @@ button {
   transform: translateY(-2px);
 }
 
+/* Update slot reason styling in time slots */
+.slot-reason {
+  font-style: italic;
+  font-size: 0.85em;
+  color: #999;
+  margin-top: 5px;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* Only show one line */
+  word-break: break-word;
+  transition: all 0.3s ease;
+}
+
+/* Show full text on hover for time slots */
+.time-slot-button:hover .slot-reason {
+  white-space: normal; /* Show all lines on hover */
+  background-color: #333;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: #ddd;
+  position: relative;
+  z-index: 10;
+}
+
+/* Update slot item in the blocked slots list */
+.slot-item .slot-reason {
+  font-style: italic;
+  font-size: 0.85em;
+  color: #999;
+  margin-top: 5px;
+  width: 90%; /* Leave room for the delete icon */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* Only show one line */
+  transition: all 0.3s ease;
+}
+
+/* Show full text on hover for blocked slots */
+.slot-item:hover .slot-reason {
+  white-space: normal; /* Show all lines on hover */
+  background-color: #333;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: #ddd;
+  position: relative;
+  z-index: 10;
+}
+
+/* Tooltip styling alternative for very long texts */
+.slot-reason[title] {
+  cursor: help;
+}
+
+/* Add a subtle indicator that there's more text */
+.slot-reason::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(to right, transparent, #333);
+  pointer-events: none;
+}
 /* Responsive Styles */
 @media (max-width: 900px) {
   .availability-layout {

@@ -33,6 +33,7 @@
                         <option value="Net B">Net B</option>
                         <option value="Net C">Net C</option>
                         <option value="Net D">Net D</option>
+                        <option value="Outdoor">Outdoor</option>
                     </select>
                 </div>
                 
@@ -96,7 +97,9 @@
                                 <div class="time-slots" id="time-slots">
                                     <!-- Time slots will be populated based on selected date and venue -->
                                 </div>
-                                
+                                <div class="select-actions" style="margin-bottom: 15px;">
+                                    <button type="button" id="select-all-btn" class="select-all-btn">Select All</button>
+                                </div>
                                 <div class="button-container">
                                     <button type="button" class="block-slot-btn">Continue</button>
                                 </div>
@@ -162,9 +165,21 @@
         ];
     }, $data['sessions'] ?? [])); ?>;
     
+    // Add the events data - treat them as bookings at "Outdoor" venue
+const bookedEvents = <?php echo json_encode(array_map(function($item) {
+    return [
+        'eventId' => $item->eventId ?? $item['eventId'] ?? null,
+        'date' => $item->date ?? $item['date'] ?? null,
+        'startTime' => $item->time_from ?? $item['time_from'] ?? null,
+        'endTime' => $item->time_to ?? $item['time_to'] ?? null,
+        'venue' => 'Outdoor' // Events are always at outdoor venue
+    ];
+}, $data['events'] ?? [])); ?>;
+
     // Add debugging to check what's coming from the database
     console.log('Blocked slots data:', blockedSlots);
     console.log('Booked sessions data:', bookedSessions);
+    console.log('Booked events data:', bookedEvents);
 </script>
 <script src="/GPA-FrontEnd/public/js/manager/manageSchedule.js?v=<?php echo time(); ?>"></script>
 </body>
