@@ -377,9 +377,8 @@ acceptButtons.forEach(button => {
                 document.body.appendChild(successMessage);
 
                 setTimeout(() => {
-                    successMessage.style.opacity = '0';
-                    setTimeout(() => successMessage.remove(), 500);
-                }, 3000);
+                        window.location.reload();
+                    }, 1000);
 
                 // Remove all rows with the same date
                 const allRows = document.querySelectorAll('.table-row2');

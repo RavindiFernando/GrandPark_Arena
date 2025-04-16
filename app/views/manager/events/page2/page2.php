@@ -584,7 +584,7 @@ function filterByDate() {
               
                     <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'refunded'): ?>
+        <?php if ($booking->status === 'cancel'): ?>
             <div class="table-row2">
                 
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
@@ -609,7 +609,7 @@ function filterByDate() {
 <div class="button-container accept-button" 
      data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
      data-reason="<?php echo !empty($booking->cancel_reason) ? htmlspecialchars($booking->cancel_reason) : 'No reason provided'; ?>">
-    refund
+    Refund
 </div>
 
               

@@ -67,14 +67,7 @@
 
 /* calander css*/
 
-.confirmed-date {
-    background-color: rgba(255, 0, 0, 0.2) !important;
-    pointer-events: none !important;
-    color: #999 !important;
-    cursor: not-allowed !important;
-    transition: all 0.3s ease-in-out;
-    opacity: 0.7;
-}
+
 
 .alert-success {
     position: fixed;
@@ -240,6 +233,185 @@
         background-color: #000000 !important;
         color: white !important;
     }
+
+        /* Add this to your existing styles */
+    
+        .calendar-grid .calendar-day {
+        font-size: 16px; /* Larger font size */
+        width: 40px; /* Larger width */
+        height: 35px; /* Larger height */
+        line-height: 40px; /* Match height for vertical centering */
+    }
+
+
+    .venue-select-container {
+        text-align: center;
+        margin: 30px 0;
+        padding-left: 10%;
+    }
+    
+    /* Style the venue select element */
+    #venue-select {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #2e2e2e; /* Dark gray background as requested */
+        color: white; /* White text as requested */
+        font-weight: bold;
+        border-radius: 5px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        
+        
+    }
+    #main-footer {
+        bottom: 0;
+        width: 100%;
+    }
+
+
+        /* Rate Information Styling */
+        .rate-information {
+        display: flex;
+        justify-content: center;
+        margin: 20px auto;
+        max-width: 600px;
+    }
+    
+    .rate-card {
+        background-color: #2e2e2e;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    
+    .rate-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .rate-header {
+        background-color: #222;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #444;
+    }
+    
+    .rate-header i {
+        margin-right: 10px;
+        color: #f8f8f8;
+    }
+    
+    .rate-header h3 {
+        margin: 0;
+        font-size: 18px;
+        display: inline-block;
+    }
+    
+    .rate-details {
+        padding: 15px;
+    }
+    
+    .rate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #444;
+    }
+    
+    .rate-item:last-child {
+        border-bottom: none;
+    }
+    
+    .time-range {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .time {
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+    }
+    
+    .day-label {
+        font-size: 12px;
+        color: #aaa;
+        margin-top: 4px;
+    }
+    
+    .price {
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+    }
+    
+    .per-hour {
+        font-size: 12px;
+        color: #aaa;
+        font-weight: normal;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .rate-information {
+            padding: 0 15px;
+        }
+        
+        .time {
+            font-size: 14px;
+        }
+        
+        .price {
+            font-size: 16px;
+        }
+    }
+
+        /* Rate Information Styling */
+        .rate-information {
+        display: flex;
+        justify-content: center;
+        margin: -10px auto 20px; /* Negative top margin to move it closer to calendar */
+        max-width: 600px;
+        margin-top: -15%;
+        margin-left: 65%;
+    }
+    
+    /* Rest of the CSS remains the same */
+    .rate-card {
+        background-color: #2e2e2e;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+        /* ... existing styles ... */
+    
+/* Add this to your existing styles section */
+.booking-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 10px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(0, 0, 0, 0.8);
+}
+
+/* When tooltip is below the date, flip the arrow */
+.booking-tooltip.below::after {
+    bottom: auto;
+    top: -5px;
+    border-top: none;
+    border-bottom: 5px solid rgba(0, 0, 0, 0.8);
+}
+
+
 </style>
 
 
@@ -250,10 +422,10 @@
         localStorage.setItem('userRole', 'general-player'); 
     </script>
 -->
-    
-    <div class="venue-select-container">
+
+<div class="venue-select-container">
         <div id="venue-select">
-        Outdoor Ground
+        OUTDOOR GROUND BOOKING
 </div>
     </div>
     <div class="calendar">
@@ -274,6 +446,9 @@
         </div>
     </div>
     </div>
+
+
+    
 
     
     
@@ -322,6 +497,8 @@
                             <option value="18:00">18.00</option>
                             <option value="19:00">19.00</option>
                             <option value="20:00">20.00</option>
+                            <option value="21:00">21.00</option>
+                            <option value="22:00">22.00</option>
                         </select>
                         <select id="time-to" name="time_to" required>
                             <option value="" disabled selected>To</option> 
@@ -338,6 +515,8 @@
                             <option value="18:00">18.00</option>
                             <option value="19:00">19.00</option>
                             <option value="20:00">20.00</option>
+                            <option value="21:00">21.00</option>
+                            <option value="22:00">22.00</option>
                         </select>
                     </div>
                     <div class="error-message">
@@ -373,7 +552,31 @@
 
         </div>
     </div>
-    
+
+    <div class="rate-information">
+    <div class="rate-card">
+        <div class="rate-header">
+            <i class="fas fa-clock"></i>
+            <h3>Hourly Rates</h3>
+        </div>
+        <div class="rate-details">
+            <div class="rate-item">
+                <div class="time-range">
+                    <span class="time">8:00 AM - 6:00 PM</span>
+                    <span class="day-label">Day Rate</span>
+                </div>
+                <div class="price">Rs. 1,000<span class="per-hour">/hour</span></div>
+            </div>
+            <div class="rate-item">
+                <div class="time-range">
+                    <span class="time">6:00 PM - 10:00 PM</span>
+                    <span class="day-label">Evening Rate</span>
+                </div>
+                <div class="price">Rs. 2,000<span class="per-hour">/hour</span></div>
+            </div>
+        </div>
+    </div>
+</div>
 
      
 

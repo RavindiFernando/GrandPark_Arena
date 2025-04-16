@@ -47,7 +47,16 @@ class M_Event2
         $this->db->bind(':eventId', $eventId);
         $this->db->execute();
     }
-    
+    /*
+    public function UpdateEventById($eventId){
+        $currentDate = date('Y-m-d'); // Get only current date without time
+        $query = "UPDATE `event` SET `status` = 'confirmed', `confirmed_date` = :confirmed_date WHERE `eventId` = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':confirmed_date', $currentDate);
+        return $this->db->execute();
+    }*/
+
     public function UpdateEventById($eventId){
         $currentDate = date('Y-m-d'); // Get only current date without time
         $query = "UPDATE `event` SET `status` = 'confirmed', `confirmed_date` = :confirmed_date WHERE `eventId` = :eventId";
@@ -56,6 +65,35 @@ class M_Event2
         $this->db->bind(':confirmed_date', $currentDate);
         return $this->db->execute();
     }
+    
+    public function deleteOverlappingEvents($eventId) {
+        // First get the details of the accepted event
+        $this->db->query("SELECT `date`, `time_from`, `time_to` FROM `event` WHERE `eventId` = :eventId");
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+        $acceptedEvent = $this->db->single();
+        
+        if (!$acceptedEvent) {
+            return false;
+        }
+        
+        // Delete all pending events with time overlaps
+        $this->db->query("DELETE FROM `event` 
+                         WHERE `eventId` != :eventId 
+                         AND `date` = :date 
+                         AND `status` = 'pending'
+                         AND (
+                             (`time_from` < :time_to AND `time_to` > :time_from)
+                         )");
+        
+        $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':date', $acceptedEvent->date);
+        $this->db->bind(':time_from', $acceptedEvent->time_from);
+        $this->db->bind(':time_to', $acceptedEvent->time_to);
+        
+        return $this->db->execute();
+    }
+    
     
     public function UpdateEventById3($eventId){
         // First get the date from the specified event
@@ -80,7 +118,7 @@ class M_Event2
     public function getConfirmedBookings()
     {
         $currentDate = date('Y-m-d');
-        $this->db->query('SELECT * FROM `event` WHERE status = "refunded" AND date >= :currentDate');
+        $this->db->query('SELECT * FROM `event` WHERE status = "cancel" AND date >= :currentDate');
         $this->db->bind(':currentDate', $currentDate);
         
         if ($this->db->execute()) {

@@ -516,7 +516,7 @@ function filterByDate() {
                 </div>-->
                 <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
                 <div class="input-group1"><!--in the previous time ,div class="input-group" -->
-              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >paid</div>
+              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Paid</div>
                     <br>
                     
                 </div>

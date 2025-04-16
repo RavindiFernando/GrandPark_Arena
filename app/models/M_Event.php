@@ -153,7 +153,7 @@ class M_Event
             return false;
         }
     }
-    
+   /* 
     public function checkAvailableSlot($date, $time_from, $time_to) {
         // First, check if there are any confirmed bookings for the entire day
         $sqlCheckConfirmed = "SELECT * FROM event WHERE date = :date AND (status = 'confirmed' OR pay_status = 'confirmed')";
@@ -187,7 +187,30 @@ class M_Event
     
         // If no confirmed bookings for the entire day, and no overlap in the requested time slot, allow booking
         return true;
+    }*/
+
+    public function checkAvailableSlot($date, $time_from, $time_to) {
+        // Check for overlapping time slots with confirmed bookings
+        $sqlCheckOverlap = "SELECT * FROM event 
+                            WHERE date = :date 
+                            AND (time_from < :time_to AND time_to > :time_from) 
+                            AND status = 'confirmed'"; // Only check against confirmed bookings
+        
+        $this->db->query($sqlCheckOverlap);
+        $this->db->bind(':date', $date);
+        $this->db->bind(':time_from', $time_from);
+        $this->db->bind(':time_to', $time_to);
+        $this->db->execute();
+        
+        // If there are overlapping confirmed bookings, deny the new booking
+        if ($this->db->rowCount() > 0) {
+            return false; // Time slot is already booked
+        }
+        
+        // If no overlap with confirmed bookings, allow booking
+        return true;
     }
+    
     
     //for the calander
     public function getConfirmedSlots() {
@@ -206,7 +229,7 @@ class M_Event
         $this->db->query("UPDATE event SET status = :status, cancel_date = :cancel_date, cancel_reason = :cancel_reason 
                           WHERE eventId = :eventId AND pay_status = 'paid'");
         
-        $this->db->bind(':status', 'refunded');
+        $this->db->bind(':status', 'cancel');
         $this->db->bind(':cancel_date', $currentDate);
         $this->db->bind(':cancel_reason', $cancelReason);
         $this->db->bind(':eventId', $eventId);
@@ -219,12 +242,20 @@ class M_Event
 
     // add to payment process
     public function updatePaymentStatus($eventId, $status) {
-        $query = "UPDATE event SET pay_status = :status WHERE eventId = :eventId";
+        // Get current date in Y-m-d format
+        $currentDate = date('Y-m-d');
+        
+        // Update the query to include paid_date
+        $query = "UPDATE event SET pay_status = :status, paid_date = :paid_date WHERE eventId = :eventId";
+        
         $this->db->query($query);
         $this->db->bind(':status', $status);
+        $this->db->bind(':paid_date', $currentDate);
         $this->db->bind(':eventId', $eventId);
+        
         return $this->db->execute();
     }
+    
     
     public function getEventById($eventId) {
         $query = "SELECT * FROM event WHERE eventId = :eventId";
@@ -241,6 +272,16 @@ class M_Event
         return $this->db->execute();
     }
     
+    // Add this new method to get booking details for a specific date
+public function getBookingDetailsByDate($date) {
+    $query = "SELECT event_type, time_from, time_to FROM event 
+              WHERE date = :date AND status = 'confirmed'";
+    $this->db->query($query);
+    $this->db->bind(':date', $date);
+    $this->db->execute();
+    return $this->db->resultSet();
+}
+
     
     }
 

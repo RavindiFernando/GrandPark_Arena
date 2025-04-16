@@ -151,8 +151,8 @@ public function bookEvent()
                 $endTime = strtotime($data['time_to']);
                 $duration = ($endTime - $startTime) / 3600; // Duration in hours
                 
-                $hourlyRateBefore18 = 2000;
-                $hourlyRateAfter18 = 3000;
+                $hourlyRateBefore18 = 1000;
+                $hourlyRateAfter18 = 2000;
 
                 $cutoffTime = strtotime('18:00');
                 $price = 0;
@@ -184,7 +184,7 @@ public function bookEvent()
                     return;
                 }
             } else {
-                $data['timeslot_err'] = 'selected date is already booked. Please choose another date.';
+                $data['timeslot_err'] = 'selected timeslot is already booked. Please choose another date.';
                 $this->view('general-player/events/page2', $data);
                 return;
             }
@@ -372,6 +372,37 @@ public function bookEvent()
     }
     
 
+  // Add this new method to fetch booking details for a specific date
+public function getBookingDetailsByDate() {
+    header('Content-Type: application/json');
     
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $data = json_decode(file_get_contents("php://input"));
+        
+        if (isset($data->date)) {
+            $bookingDetails = $this->eventModel->getBookingDetailsByDate($data->date);
+            
+            if ($bookingDetails) {
+                echo json_encode([
+                    'success' => true,
+                    'bookings' => $bookingDetails
+                ]);
+            } else {
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'No bookings found for this date'
+                ]);
+            }
+        } else {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Date parameter is required'
+            ]);
+        }
+        exit;
+    }
+}
+
+
     
 }
