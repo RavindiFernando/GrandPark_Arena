@@ -67,14 +67,7 @@
 
 /* calander css*/
 
-.confirmed-date {
-    background-color: rgba(255, 0, 0, 0.2) !important;
-    pointer-events: none !important;
-    color: #999 !important;
-    cursor: not-allowed !important;
-    transition: all 0.3s ease-in-out;
-    opacity: 0.7;
-}
+
 
 .alert-success {
     position: fixed;
@@ -246,7 +239,7 @@
         .calendar-grid .calendar-day {
         font-size: 16px; /* Larger font size */
         width: 40px; /* Larger width */
-        height: 40px; /* Larger height */
+        height: 35px; /* Larger height */
         line-height: 40px; /* Match height for vertical centering */
     }
 
@@ -394,6 +387,30 @@
         overflow: hidden;
         transition: transform 0.3s ease;
     }
+
+        /* ... existing styles ... */
+    
+/* Add this to your existing styles section */
+.booking-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 10px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(0, 0, 0, 0.8);
+}
+
+/* When tooltip is below the date, flip the arrow */
+.booking-tooltip.below::after {
+    bottom: auto;
+    top: -5px;
+    border-top: none;
+    border-bottom: 5px solid rgba(0, 0, 0, 0.8);
+}
+
 
 </style>
 

@@ -158,7 +158,7 @@
                 <input type="text" id="contact-number" value="<?php echo htmlspecialchars($data['coach']->contactNo); ?>" readonly>
                 <p></p>
                 <label for="email">E-mail</label>
-                <input type="email" id="email" value="<?php echo htmlspecialchars($data['coach']->email); ?>" readonly disabled>
+                <input type="email" id="email" value="<?php echo htmlspecialchars($data['coach']->email); ?>" readonly >
             </div>
 
             <div class="profile-buttons">
@@ -176,14 +176,17 @@
         const imageUpload = document.getElementById('image-upload');
 
         editBtn.addEventListener('click', () => {
-            inputs.forEach(input => {
-                input.removeAttribute('readonly');
-                input.style.backgroundColor = '#222';
-            });
-            updateBtn.style.display = 'block'; 
-            updateBtn.disabled = false;
-
-            profileImage.style.cursor = 'pointer';
+    inputs.forEach(input => {
+        input.removeAttribute('readonly');
+        input.style.backgroundColor = '#222';
+    });
+    
+    // Show update button and hide edit button
+    updateBtn.style.display = 'block'; 
+    updateBtn.disabled = false;
+    editBtn.style.display = 'none'; // Hide the edit button
+    
+    profileImage.style.cursor = 'pointer';
     profileImage.addEventListener('click', () => imageUpload.click());
 
     imageUpload.addEventListener('change', (e) => {
@@ -195,7 +198,7 @@
             reader.readAsDataURL(e.target.files[0]);
         }
     });
-        });
+});
 
         updateBtn.addEventListener('click', async () => {
     const formData = new FormData();
