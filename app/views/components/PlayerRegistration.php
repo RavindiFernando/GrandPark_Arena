@@ -51,30 +51,7 @@
     color: #ff9800;
 }
 
-select[name="ageCategory"] {
-    background-color: #000000;
-    color: #000;
-}
 
-/* This ensures the dropdown options also have the same styling */
-select[name="ageCategory"] option {
-    background-color: #000000;
-    color: #ffffff;
-}
-
-/* Maintain contrast on hover */
-select[name="ageCategory"] option:hover,
-select[name="ageCategory"] option:focus,
-select[name="ageCategory"] option:active {
-    background-color: #333333 !important;
-    color: #ffffff !important;
-}
-
-/* For some browsers that use a different hover mechanism */
-select[name="ageCategory"] option:checked {
-    background-color: #333333 !important;
-    color: #ffffff !important;
-}
 </style>
 
 <script>
@@ -236,18 +213,6 @@ select[name="ageCategory"] option:checked {
                     <div class="input-icon">
                         <input class="input-i" type="text" name="medicalIssues" placeholder="Medical Issue (if any)">
                         <i class="fas fa-notes-medical"></i>
-                    </div>
-
-                    <div class="input-icon">
-                        <select class="input-i" name="ageCategory" required>
-                            <option value="" disabled selected>Select Age Category</option>
-                            <option value="Under 10">Under 9</option>
-                            <option value="Under 13">Under 13</option>
-                            <option value="Under 15">Under 17</option>
-                            <option value="Under 18">Under 21</option>
-                            <option value="Under 18">Open Category(Above 21)</option>
-                        </select>
-                        <i class="fas fa-child"></i>
                     </div>
 
                     <div class="input-icon">
