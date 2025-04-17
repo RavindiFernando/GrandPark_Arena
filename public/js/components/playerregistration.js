@@ -75,16 +75,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         
         let category = '';
-        if (age < 9) {
-            category = 'Under 9';
+        if (age < 10) {
+            category = 'Under 10';
         } else if (age < 13) {
             category = 'Under 13';
+        } else if (age < 15) {
+            category = 'Under 15';    
         } else if (age < 17) {
             category = 'Under 17';
-        } else if (age < 21) {
-            category = 'Under 21';
+        } else if (age < 19) {
+            category = 'Under 19';
         } else {
-            category = 'Open Category(Above 21)';
+            category = 'Open Category(Above 19)';
         }
         
         if (ageCategoryInput) ageCategoryInput.value = category;

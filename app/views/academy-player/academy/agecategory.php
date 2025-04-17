@@ -131,59 +131,80 @@ h5 {
                 </thead>
                 <tbody>
                     <tr class="category-row">
-                        <td class="category-name">Under 9 (U9)</td>
-                        <td>6 to 9 years</td>
+                        <td class="category-name">Under 10 (U10)</td>
+                        <td>6 to 10 years</td>
                         <td>
                             <ul>
-                                <li>Beginner level</li>
-                                <li>Focus on basic skills</li>
-                                <li>Fun drills</li>
-                                <li>Introduction to cricket</li>
+                                <li>Introduction to cricket fundamentals through interactive games</li>
+                                <li>Basic batting stance and grip techniques with soft cricket balls</li>
+                                <li>Simple fielding drills focusing on hand-eye coordination</li>
+                                <li>Mini-cricket matches with modified rules for beginners</li>
+                                <li>Weekly sessions with specialized coaches</li>
                             </ul>
                         </td>
                     </tr>
                     <tr class="category-row">
                         <td class="category-name">Under 13 (U13)</td>
-                        <td>10 to 13 years</td>
+                        <td>11 to 13 years</td>
                         <td>
                             <ul>
-                                <li>Skill development</li>
-                                <li>Introduction to competitive matches</li>
-                                <li>Fundamental techniques</li>
-                                <li>Game awareness</li>
+                                <li>Structured batting techniques with focus on defensive and attacking shots</li>
+                                <li>Introduction to different bowling styles (pace and spin)</li>
+                                <li>Fielding drills including catching, throwing, and basic positioning</li>
+                                <li>Participation in GPA's junior league matches and friendly tournaments</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="category-row">
+                        <td class="category-name">Under 15 (U15)</td>
+                        <td>13 to 15 years</td>
+                        <td>
+                            <ul>
+                                <li>Advanced batting against various bowling types using bowling machines</li>
+                                <li>Specialized bowling clinics with focus on line, length, and variations</li>
+                                <li>Dedicated wicket-keeping sessions for interested players</li>
+                                <li>Quarterly performance assessments with personalized improvement plans</li>
                             </ul>
                         </td>
                     </tr>
                     <tr class="category-row">
                         <td class="category-name">Under 17 (U17)</td>
-                        <td>14 to 17 years</td>
+                        <td>15 to 17 years</td>
                         <td>
                             <ul>
-                                <li>Advanced coaching</li>
-                                <li>Regular matches and tournaments</li>
-                                <li>Strength and endurance training</li>
+                                <li>High-intensity net sessions with professional coaches</li>
+                                <li>Advanced bowling workshops focusing on swing, seam, and spin variations</li>
+                                <li>Specialized batting against different bowling styles and match scenarios</li>
+                                <li>Comprehensive strength and conditioning programs</li>
+                                <li>Mental skills training and match temperament development</li>
+                                <li>Participation in regional tournaments and exposure matches</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr class="category-row">
+                        <td class="category-name">Under 19 (U19)</td>
+                        <td>17 to 19 years</td>
+                        <td>
+                            <ul>
+                                <li>Elite performance training with professional coaches and former players</li>
+                                <li>Position-specific specialized training sessions</li>
+                                <li>Comprehensive match strategy and game plan development</li>
+                                <li>Competitive league matches with scouting opportunities for higher levels</li>
                             </ul>
                         </td>
                     </tr>
                     <tr class="category-row">
-                        <td class="category-name">Under 21 (U21)</td>
-                        <td>18 to 21 years</td>
+                        <td class="category-name">Open Category (Above 19)</td>
+                        <td>19+ and above</td>
                         <td>
                             <ul>
-                                <li>High-performance training</li>
-                                <li>Competitive league matches</li>
-                                <li>Tactical and strategic coaching</li>
-                            </ul>
-                        </td>
-                    </tr>
-                    <tr class="category-row">
-                        <td class="category-name">Open Category(Above 21)</td>
-                        <td>21+ and above</td>
-                        <td>
-                            <ul>
-                                <li>Adult league players</li>
-                                <li>Corporate teams and club-level players</li>
-                                <li>Competitive or recreational cricket</li>
+                                <li>Flexible training schedules for working professionals</li>
+                                <li>Advanced skill refinement and match practice sessions</li>
+                                <li>Corporate cricket team training packages</li>
+                                <li>Weekend league competitions and tournament opportunities</li>
+                                <li>Access to GPA's premium facilities including indoor nets and gym</li>
+                                <li>Optional one-on-one coaching with specialized coaches</li>
                             </ul>
                         </td>
                     </tr>

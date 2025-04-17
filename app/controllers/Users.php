@@ -696,16 +696,18 @@
             $today = new DateTime('today');
             $age = $birthDate->diff($today)->y;
             
-            if ($age < 9) {
-                return 'Under 9';
+            if ($age < 10) {
+                return 'Under 10';
             } elseif ($age < 13) {
                 return 'Under 13';
+            } elseif ($age < 15) {
+                return 'Under 15';
             } elseif ($age < 17) {
                 return 'Under 17';
-            } elseif ($age < 21) {
-                return 'Under 21';
+            } elseif ($age < 19) {
+                return 'Under 19';
             } else {
-                return 'Open Category(Above 21)';
+                return 'Open Category(Above 19)';
             }
         }
         

@@ -53,11 +53,12 @@ class M_AcademyPayment {
     public function getFeeAmountByCategory($ageCategory) {
         // Define fee amounts for each age category based on your actual database values
         $feeStructure = [
-            'Under 9' => 2000,
+            'Under 10' => 2000,
             'Under 13' => 2500,
-            'Under 17' => 2800,
-            'Under 21' => 3000,
-            'Open Category(Above 21)' => 3500
+            'Under 15' => 2800,
+            'Under 17' => 3000,
+            'Under 19' => 3200,
+            'Open Category(Above 19)' => 3500
         ];
         
         if (!isset($feeStructure[$ageCategory])) {
