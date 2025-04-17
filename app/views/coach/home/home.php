@@ -9,261 +9,489 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coach Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/coach/home/home.css?v=<?php echo time(); ?>">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Chart.js -->
+    <style>
+        /* Dark Theme Dashboard - Black, Dark Grey, and Red */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ff1e56;
+            border-radius: 0 0 12px 12px;
+            z-index: 10;
+            transition: all 0.3s ease-in-out;
+
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: center;     /* Center vertically */
+            text-align: center;      /* Center text inside if it's multiline */
+        }
+
+        header:hover {
+            box-shadow: 0 6px 30px rgba(255, 30, 86, 0.3);
+            transform: translateY(-2px);
+        }
+
+        header h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #f0f0f0;
+        }
+
+        .dashboard {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-areas:
+                "session-stats upcoming-sessions session-summary"
+                "progress-chart booking-comparison booking-comparison";
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* Box styling */
+        .box {
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-color: #ff1744;
+        }
+
+        .box h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f0f0f0;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Dashboard cards */
+        .box-session-stats {
+            grid-area: session-stats;
+        }
+
+        .box-upcoming-sessions {
+            grid-area: upcoming-sessions;
+        }
+
+        .box-session-summary {
+            grid-area: session-summary;
+        }
+
+        .box-progress-chart {
+            grid-area: progress-chart;
+        }
+
+        .box-booking-comparison {
+            grid-area: booking-comparison;
+            grid-column: span 1;
+        }
+
+        /* Chart styling */
+        canvas {
+            max-width: 100%;
+            height: 180px !important;
+        }
+
+        /* Session stats styling */
+        .box-session-stats p {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: #252525;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .box-session-stats p:hover {
+            background: #2c2c2c;
+            transform: translateX(5px);
+        }
+
+        .box-session-stats span {
+            font-weight: 600;
+            color: #ff1744;
+            font-size: 18px;
+        }
+
+        /* Upcoming sessions styling */
+        .box-upcoming-sessions ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .box-upcoming-sessions li {
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #252525;
+            border-radius: 8px;
+            border-left: 3px solid #ff1744;
+            transition: all 0.2s ease;
+        }
+
+        .box-upcoming-sessions li:hover {
+            background: #2c2c2c;
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #252525;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-areas:
+                    "session-stats upcoming-sessions"
+                    "session-summary progress-chart"
+                    "booking-comparison booking-comparison";
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .box-booking-comparison {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-areas:
+                    "session-stats"
+                    "upcoming-sessions"
+                    "session-summary"
+                    "progress-chart"
+                    "booking-comparison";
+                grid-template-columns: 1fr;
+            }
+            
+            .box-booking-comparison {
+                grid-column: span 1;
+            }
+        }
+    </style>
 </head>
 <body>
 <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--     <script>
-        localStorage.setItem('userRole', 'coach');
-    </script> -->
-    <div class="dashboard">
-        <header>
-            <h3>Welcome to the Coach's Portal!</h3>
-        </header>
-        <br/>
-        <div class="dashboard-grid">
-            <!-- Session Statistics Box -->
-            <div class="box box-session-stats">
-    <h4>Session Statistics</h4>
-    <p>Sessions This Month: <span id="monthlySessions"><?php echo $data['sessionStats']->monthly_sessions; ?></span></p>
-    <p>Total Sessions: <span id="totalSessions"><?php echo $data['sessionStats']->total_sessions; ?></span></p>
-</div>
 
+<div class="dashboard">
+    <br/>
+    <header>
+        <h3>Welcome to the Coach's Portal!</h3>
+    </header>
 
-            <!-- Upcoming Sessions Box -->
-            <div class="box box-upcoming-sessions">
-    <h4>Upcoming Sessions</h4>
-    <ul id="upcomingSessions">
-        <?php if (!empty($data['upcomingSessions'])): ?>
-            <?php foreach($data['upcomingSessions'] as $session): ?>
-                <li>
-                    <?php echo date('F j, Y', strtotime($session->date)) . ' - ' . 
-                              date('g:i A', strtotime($session->startTime)) . ' - ' . 
-                              $session->type . ' with ' . 
-                              $session->firstName . ' ' . $session->lastName; ?>
-                </li>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <li>No upcoming sessions</li>
-        <?php endif; ?>
-    </ul>
-</div>
+    <div class="dashboard-grid">
+        <!-- Session Statistics Box -->
+        <div class="box box-session-stats">
+            <h4>Session Statistics</h4>
+            <p>Sessions This Month: <span id="monthlySessions"><?php echo $data['sessionStats']->monthly_sessions; ?></span></p>
+            <p>Total Sessions: <span id="totalSessions"><?php echo $data['sessionStats']->total_sessions; ?></span></p>
+        </div>
 
-            <!-- Session Types Comparison Box -->
-            <div class="box box-session-summary">
-                <h4>Monthly Session Comparison</h4>
-                <canvas id="sessionChart"></canvas>
-            </div> 
+        <!-- Upcoming Sessions Box -->
+        <div class="box box-upcoming-sessions">
+            <h4>Upcoming Sessions</h4>
+            <ul id="upcomingSessions">
+                <?php if (!empty($data['upcomingSessions'])): ?>
+                    <?php foreach($data['upcomingSessions'] as $session): ?>
+                        <li>
+                            <?php echo date('F j, Y', strtotime($session->date)) . ' - ' . 
+                                  date('g:i A', strtotime($session->startTime)) . ' - ' . 
+                                  $session->type . ' with ' . 
+                                  $session->firstName . ' ' . $session->lastName; ?>
+                        </li>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <li>No upcoming sessions</li>
+                <?php endif; ?>
+            </ul>
+        </div>
 
-            <!-- Net Booking Progress Box -->
-            <div class="box box-progress-chart">
-                <h4>Session Progress</h4>
-                <canvas id="progressChart"></canvas>
-            </div>
+        <!-- Session Types Comparison Box -->
+        <div class="box box-session-summary">
+            <h4>Monthly Session Comparison</h4>
+            <canvas id="sessionChart"></canvas>
+        </div> 
 
-            <!-- Booking Comparison Box -->
-            <div class="box box-booking-comparison">
-                <h4>Top Clients</h4>
-                <canvas id="clientComparisonChart"></canvas>
-            </div>
+        <!-- Net Booking Progress Box -->
+        <div class="box box-progress-chart">
+            <h4>Session Progress</h4>
+            <canvas id="progressChart"></canvas>
+        </div>
+
+        <!-- Booking Comparison Box -->
+        <div class="box box-booking-comparison">
+            <h4>Top Clients</h4>
+            <canvas id="clientComparisonChart"></canvas>
         </div>
     </div>
+</div>
 
-    <script>
-        // Example Chart.js scripts for each box
-        /*
-        var ctx1 = document.getElementById('sessionChart').getContext('2d');
-        var sessionChart = new Chart(ctx1, {
-            type: 'bar',
-            data: {
-                labels: ['Private', 'Academy'],
-                datasets: [{
-                    label: 'Sessions per Month',
-                    data: [8, 7],
-                    backgroundColor: ['rgba(54, 162, 235, 0.7)', 'rgba(255, 99, 132, 0.7)'],
-                }]
-            },
-        });*/
+<script>
+    // Set Chart.js defaults for dark theme
+    Chart.defaults.color = '#b0b0b0';
+    Chart.defaults.borderColor = '#333';
 
-        var sessionData = <?php 
-    $labels = [];
-    $counts = [];
-    foreach($data['monthlyTypes'] as $type) {
-        $labels[] = $type->type;
-        $counts[] = $type->session_count;
-    }
-    echo json_encode([
-        'labels' => $labels,
-        'counts' => $counts
-    ]);
-?>;
+    var sessionData = <?php 
+        $labels = [];
+        $counts = [];
+        foreach($data['monthlyTypes'] as $type) {
+            $labels[] = $type->type;
+            $counts[] = $type->session_count;
+        }
+        echo json_encode([
+            'labels' => $labels,
+            'counts' => $counts
+        ]);
+    ?>;
 
-var ctx1 = document.getElementById('sessionChart').getContext('2d');
-var sessionChart = new Chart(ctx1, {
-    type: 'bar',
-    data: {
-        labels: [
-            <?php 
-            if (!empty($data['monthlyTypes'])) {
-                $labels = array_map(function($type) { 
-                    return "'" . $type->type . "'"; 
-                }, $data['monthlyTypes']);
-                echo implode(', ', $labels);
-            } else {
-                echo "'No Data'";
-            }
-            ?>
-        ],
-        datasets: [{
-            label: 'Sessions per Month',
-            data: [
+    var ctx1 = document.getElementById('sessionChart').getContext('2d');
+    var sessionChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: [
                 <?php 
                 if (!empty($data['monthlyTypes'])) {
-                    $counts = array_map(function($type) { 
-                        return $type->session_count; 
+                    $labels = array_map(function($type) { 
+                        return "'" . $type->type . "'"; 
                     }, $data['monthlyTypes']);
-                    echo implode(', ', $counts);
+                    echo implode(', ', $labels);
                 } else {
-                    echo "0";
+                    echo "'No Data'";
                 }
                 ?>
             ],
-            backgroundColor: [
-                'rgba(54, 162, 235, 0.7)', 
-                'rgba(255, 99, 132, 0.7)',
-                'rgba(255, 206, 86, 0.7)',
-                'rgba(75, 192, 192, 0.7)'
-            ],
-            borderColor: [
-                'rgba(54, 162, 235, 1)', 
-                'rgba(255, 99, 132, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)'
-            ],
-            borderWidth: 1
-        }]
-    },
-    options: {
-        scales: {
-            y: {
-                beginAtZero: true,
-                ticks: {
-                    stepSize: 1
-                }
-            }
-        }
-    }
-});
-
-
-
-var ctx2 = document.getElementById('progressChart').getContext('2d');
-var progressChart = new Chart(ctx2, {
-    type: 'line',
-    data: {
-        labels: [
-            <?php
-            // Create an array of week labels
-            $weekLabels = [];
-            $weekData = [];
-            
-            // Initialize with zeros for all weeks
-            for ($i = 1; $i <= 5; $i++) {
-                $weekLabels[] = "'Week $i'";
-                $weekData[$i] = 0;
-            }
-            
-            // Fill in actual data
-            if (!empty($data['sessionProgress'])) {
-                foreach ($data['sessionProgress'] as $week) {
-                    if ($week->week_number >= 1 && $week->week_number <= 5) {
-                        $weekData[$week->week_number] = $week->session_count;
+            datasets: [{
+                label: 'Sessions per Month',
+                data: [
+                    <?php 
+                    if (!empty($data['monthlyTypes'])) {
+                        $counts = array_map(function($type) { 
+                            return $type->session_count; 
+                        }, $data['monthlyTypes']);
+                        echo implode(', ', $counts);
+                    } else {
+                        echo "0";
+                    }
+                    ?>
+                ],
+                backgroundColor: [
+                    'rgba(255, 23, 68, 0.7)', 
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(255, 23, 68, 1)', 
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
                     }
                 }
-            }
-            
-            echo implode(', ', $weekLabels);
-            ?>
-        ],
-        datasets: [{
-            label: 'Sessions Progress',
-            data: [
-                <?php echo implode(', ', $weekData); ?>
-            ],
-            borderColor: 'rgba(153, 102, 255, 1)',
-            fill: false
-        }]
-    },
-    options: {
-        responsive: true,
-        scales: {
-            y: {
-                beginAtZero: true,
-                ticks: {
-                    stepSize: 1
+            },
+            plugins: {
+                legend: {
+                    display: false
                 }
             }
         }
-    }
-});
+    });
 
-
-        var ctx3 = document.getElementById('clientComparisonChart').getContext('2d');
-var clientChart = new Chart(ctx3, {
-    type: 'doughnut',
-    data: {
-        labels: [
-            <?php 
-            if (!empty($data['topClients'])) {
-                $labels = array_map(function($client) { 
-                    return "'" . $client->firstName . " " . $client->lastName . "'"; 
-                }, $data['topClients']);
-                echo implode(', ', $labels);
-            } else {
-                echo "'No Clients'";
+    var ctx2 = document.getElementById('progressChart').getContext('2d');
+    var progressChart = new Chart(ctx2, {
+        type: 'line',
+        data: {
+            labels: [
+                <?php
+                // Create an array of week labels
+                $weekLabels = [];
+                $weekData = [];
+                
+                // Initialize with zeros for all weeks
+                for ($i = 1; $i <= 5; $i++) {
+                    $weekLabels[] = "'Week $i'";
+                    $weekData[$i] = 0;
+                }
+                
+                // Fill in actual data
+                if (!empty($data['sessionProgress'])) {
+                    foreach ($data['sessionProgress'] as $week) {
+                        if ($week->week_number >= 1 && $week->week_number <= 5) {
+                            $weekData[$week->week_number] = $week->session_count;
+                        }
+                    }
+                }
+                
+                echo implode(', ', $weekLabels);
+                ?>
+            ],
+            datasets: [{
+                label: 'Sessions Progress',
+                data: [
+                    <?php echo implode(', ', $weekData); ?>
+                ],
+                borderColor: '#ff1744',
+                backgroundColor: 'rgba(255, 23, 68, 0.1)',
+                fill: true,
+                tension: 0.3,
+                pointBackgroundColor: '#ff1744',
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
             }
-            ?>
-        ],
-        datasets: [{
-            data: [
+        }
+    });
+
+    var ctx3 = document.getElementById('clientComparisonChart').getContext('2d');
+    var clientChart = new Chart(ctx3, {
+        type: 'doughnut',
+        data: {
+            labels: [
                 <?php 
                 if (!empty($data['topClients'])) {
-                    $counts = array_map(function($client) { 
-                        return $client->session_count; 
+                    $labels = array_map(function($client) { 
+                        return "'" . $client->firstName . " " . $client->lastName . "'"; 
                     }, $data['topClients']);
-                    echo implode(', ', $counts);
+                    echo implode(', ', $labels);
                 } else {
-                    echo "1";
+                    echo "'No Clients'";
                 }
                 ?>
             ],
-            backgroundColor: ['rgba(75, 192, 192, 0.7)', 'rgba(255, 206, 86, 0.7)', 'rgba(255, 99, 132, 0.7)'],
-            borderColor: ['rgba(75, 192, 192, 1)', 'rgba(255, 206, 86, 1)', 'rgba(255, 99, 132, 1)'],
-            borderWidth: 1
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'top',
-            },
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        var label = context.label || '';
-                        var value = context.raw || 0;
-                        var total = context.dataset.data.reduce((a, b) => a + b, 0);
-                        var percentage = Math.round((value / total) * 100);
-                        return label + ': ' + value + ' sessions (' + percentage + '%)';
+            datasets: [{
+                data: [
+                    <?php 
+                    if (!empty($data['topClients'])) {
+                        $counts = array_map(function($client) { 
+                            return $client->session_count; 
+                        }, $data['topClients']);
+                        echo implode(', ', $counts);
+                    } else {
+                        echo "1";
+                    }
+                    ?>
+                ],
+                backgroundColor: ['rgba(255, 23, 68, 0.7)', 'rgba(54, 162, 235, 0.7)', 'rgba(255, 206, 86, 0.7)'],
+                borderColor: ['rgba(255, 23, 68, 1)', 'rgba(54, 162, 235, 1)', 'rgba(255, 206, 86, 1)'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        boxWidth: 12,
+                        font: {
+                            size: 11
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            var label = context.label || '';
+                            var value = context.raw || 0;
+                            var total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            var percentage = Math.round((value / total) * 100);
+                            return label + ': ' + value + ' sessions (' + percentage + '%)';
+                        }
                     }
                 }
             }
         }
-    }
-});
-
-    </script>
+    });
+</script>
 </body>
 </html>
