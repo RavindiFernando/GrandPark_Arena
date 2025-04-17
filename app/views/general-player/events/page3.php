@@ -551,8 +551,8 @@ function filterByDate() {
 
     
         <!-- Display button that shows refund popup -->
-        <button class="button-alt" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>')">
-        Display
+        <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>')">
+        Collect
     </button>
 <?php endif; ?>
 
@@ -870,10 +870,10 @@ function showRefundPopup(event, payment, bookingDate) {
     // If current date is less than 3 days from booking date, show 60% refund
     if (daysDiff <= 3 && daysDiff > 0) {
         const refundAmount = Math.floor(payment * 0.6);
-        refundText = `To collect: ${refundAmount}/${payment}`;
+        refundText = `Come to  collect Refund amount: ${refundAmount}`;
     } else {
         // Otherwise show full amount
-        refundText = `To collect: ${payment}/${payment}`;
+        refundText = `Come To collect Refund amount: ${payment}`;
     }
     
     // Update the refund amount in the popup
