@@ -551,7 +551,7 @@ function filterByDate() {
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
-                        <span class="span3">Amount</span>
+                        <span class="span3">Refund</span>
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
@@ -582,52 +582,53 @@ function filterByDate() {
                     </div>
 -->
               
-                    <?php if (!empty($data['bookings'])): ?>    
+<?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>
         <?php if ($booking->status === 'cancel'): ?>
             <div class="table-row2">
-                
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
-                
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
-    <?php echo htmlspecialchars($booking->date); ?>
-</span>
-
+                    <?php echo htmlspecialchars($booking->date); ?>
+                </span>
                 <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
 
-                <!--<div class="action-buttons">
-                    <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
-                    <br>
-                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> 
-                </div>-->
-                <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
-                <div class="input-group1"><!--in the previous time ,div class="input-group" -->
-              <!-- Replace this line in your foreach loop -->
-             <!-- In your foreach loop -->
-<div class="button-container accept-button" 
-     data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
-     data-reason="<?php echo !empty($booking->cancel_reason) ? htmlspecialchars($booking->cancel_reason) : 'No reason provided'; ?>">
-    Refund
-</div>
+                <!-- Calculate amount based on date difference -->
+                <?php 
+                // Get current date and booking date
+                $currentDate = new DateTime(date('Y-m-d'));
+                $bookingDate = new DateTime($booking->date);
+                
+                // Calculate days difference
+                $daysDiff = $currentDate->diff($bookingDate)->days;
+                $isBeforeBooking = $currentDate < $bookingDate;
+                
+                // If current date is less than 3 days from booking date, show 60% of payment
+                if ($isBeforeBooking && $daysDiff <= 3) {
+                    $refundAmount = intval($booking->payment * 0.6);
+                    echo "<span>Rs. {$refundAmount}</span>";
+                } else {
+                    // Otherwise show full amount
+                    echo "<span>Rs. " . htmlspecialchars($booking->payment) . "</span>";
+                }
+                ?>
 
-              
-
+                <div class="input-group1">
+                    <div class="button-container accept-button" 
+                         data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
+                         data-reason="<?php echo !empty($booking->cancel_reason) ? htmlspecialchars($booking->cancel_reason) : 'No reason provided'; ?>">
+                        Refund
+                    </div>
                     <br>
-                    
                 </div>
-                <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
-               <!-- <div class="output1"></div>
-                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
-               
             </div>
         <?php endif; ?>
     <?php endforeach; ?>
-
 <?php else: ?>
     <p>No pending bookings found.</p>
 <?php endif; ?>
+
 
                 
                     </div>

@@ -534,7 +534,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
 
     <div class="tabs">
         <button class="tab active" id="request-tab" onclick="showContent('request')">Pending Booking</button>
-        <button class="tab" id="previous-tab" onclick="showContent('previous')">Confirmed Bookings</button>
+        <button class="tab" id="previous-tab" onclick="showContent('previous')">Accept Bookings</button>
         <button class="tab" id="decline-tab" onclick="showContent('decline')">Paid Booking</button>
         
     </div>
