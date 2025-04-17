@@ -1,6 +1,6 @@
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['Academy-Player'])
+    authCheck(['Academy-Player', 'General-Player']) // Accept both player types
 ?>
 
 <!DOCTYPE html>
@@ -8,104 +8,455 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academy Player Dashboard</title>
+    <title>Player Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/academy-player/academy/home.css?v=<?php echo time(); ?>">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Dark Theme Dashboard */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9B0000;
+            border-radius: 0 0 12px 12px;
+            z-index: 10;
+            transition: all 0.3s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        header:hover {
+            box-shadow: 0 6px 30px rgba(155, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        header h3 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            color: #f0f0f0;
+        }
+
+        .dashboard {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-areas:
+                "events sessions tournaments"
+                "progress net-booking academy-sessions"
+                "coaches coaches coaches";
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* Box styling */
+        .box {
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-color: #9B0000;
+        }
+
+        .box h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f0f0f0;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Dashboard cards */
+        .box-events { grid-area: events; }
+        .box-tournaments { grid-area: tournaments; }
+        .box-sessions { grid-area: sessions; }
+        .box-progress { grid-area: progress; }
+        .box-net-booking { grid-area: net-booking; }
+        .box-academy-sessions { grid-area: academy-sessions; }
+        .box-coaches { 
+            grid-area: coaches;
+            grid-column: span 3;
+        }
+
+        /* Chart styling */
+        canvas {
+            max-width: 100%;
+            height: 190px !important;
+        }
+
+        /* Number highlights */
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #9B0000;
+            margin: 5px 0;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #b0b0b0;
+            margin-bottom: 5px;
+        }
+
+        .metric-container {
+            margin-bottom: 20px;
+        }
+
+        /* Tournament styling */
+        .tournament-list {
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .tournament {
+            background: #252525;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #9B0000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 12px;
+            transition: transform 0.2s;
+        }
+
+        .tournament:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .tournament p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #d0d0d0;
+        }
+
+        .tournament p strong {
+            color: #f0f0f0;
+            display: block;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        /* Badge styling */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-blue {
+            background-color: rgba(41, 121, 255, 0.2);
+            color: #2979ff;
+        }
+
+        .badge-green {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+
+        .badge-orange {
+            background-color: rgba(255, 109, 0, 0.2);
+            color: #ff6d00;
+        }
+
+        .badge-red {
+            background-color: rgba(155, 0, 0, 0.2);
+            color: #9B0000;
+        }
+
+        /* Coaches styling */
+        .box-coaches ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .coach-info {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #252525;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #333;
+        }
+
+        .coach-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-color: #9B0000;
+        }
+
+        .coach-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .coach-details {
+            flex: 1;
+        }
+
+        .coach-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f0f0f0;
+            margin-bottom: 5px;
+        }
+
+        .sessions-booked {
+            font-size: 14px;
+            color: #9B0000;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        .sessions-booked:before {
+            content: "$";
+            margin-right: 2px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #252525;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-areas:
+                    "events sessions"
+                    "progress net-booking"
+                    "tournaments academy-sessions"
+                    "coaches coaches";
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .box-coaches {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-areas:
+                    "events"
+                    "sessions"
+                    "progress"
+                    "net-booking"
+                    "tournaments"
+                    "academy-sessions"
+                    "coaches";
+                grid-template-columns: 1fr;
+            }
+            
+            .box-coaches {
+                grid-column: span 1;
+            }
+        }
+    </style>
 </head>
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--     <script>
-        localStorage.setItem('userRole', 'academy-player');
-    </script> -->
-
+    
     <div class="dashboard">
-        <header>
-            <h3>Welcome to the Academy Player Portal!</h3>
-        </header>
         <br/>
+        <header>
+            <h3>
+                <?php if(in_array($_SESSION['user_role'], ['Academy-Player'])): ?>
+                    Academy Player Dashboard
+                <?php else: ?>
+                    Player Dashboard
+                <?php endif; ?>
+            </h3>
+        </header>
+        
         <div class="dashboard-grid">
             <!-- Events Box -->
             <div class="box box-events">
-    <h4>Events</h4>
-    <?php if (isset($data['events2'])): ?>
-        <p>Events Booked: <?php echo $data['events2']['total']; ?></p>
-        <p>Upcoming Events: <?php echo $data['events2']['upcoming']; ?></p>
-    <?php else: ?>
-        <p>Events Booked: 0</p>
-        <p>Upcoming Events: 0</p>
-    <?php endif; ?>
-</div>
-
-            <!-- Tournaments Box -->
-            <div class="box box-tournaments">
-    <h4>Upcoming Tournaments</h4>
-    <div class="tournament-list">
-        <?php foreach ($data['tournaments'] as $tournament): ?>
-            <div class="tournament">
-                <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
-                <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
-                <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
-                <br>
+                <h4>Events</h4>
+                <div class="metric-container">
+                    <div class="metric-label">Events Booked</div>
+                    <div class="metric-value">
+                        <?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?>
+                    </div>
+                </div>
+                <div class="metric-container">
+                    <div class="metric-label">Upcoming Events</div>
+                    <div class="metric-value">
+                        <?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?>
+                    </div>
+                    <span class="badge badge-red">This Month</span>
+                </div>
             </div>
-        <?php endforeach; ?>
-    </div>
-</div>
-
+            
             <!-- Sessions Box -->
             <div class="box box-sessions">
-                <h4>Session Summary- <?php echo date('F Y'); ?></h4>
+                <h4>Session Summary - <?php echo date('F Y'); ?></h4>
                 <canvas id="sessionsChart"></canvas>
             </div>
-
+            
+            <!-- Tournaments Box -->
+            <div class="box box-tournaments">
+                <h4>Upcoming Tournaments</h4>
+                <div class="tournament-list">
+                    <?php foreach ($data['tournaments'] as $tournament): ?>
+                        <div class="tournament">
+                            <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                            <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                            <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            
             <!-- Progress Box -->
             <div class="box box-progress">
-    <h4>Session Progress - <?php echo date('F Y'); ?></h4>
-    <p>Total Sessions Completed: 
-        <?php 
-            if (isset($data['sessionStats']) && isset($data['sessionStats']['total_completed'])) {
-                echo htmlspecialchars($data['sessionStats']['total_completed']);
-            } else {
-                echo '0';
-            }
-        ?>
-    </p>
-    <canvas id="progressChart"></canvas>
-</div>
-
-
+                <h4>Session Progress - <?php echo date('F Y'); ?></h4>
+                <div class="metric-container">
+                    <div class="metric-label">Total Sessions Completed</div>
+                    <div class="metric-value">
+                        <?php 
+                            if (isset($data['sessionStats']) && isset($data['sessionStats']['total_completed'])) {
+                                echo htmlspecialchars($data['sessionStats']['total_completed']);
+                            } else {
+                                echo '0';
+                            }
+                        ?>
+                    </div>
+                </div>
+                <canvas id="progressChart"></canvas>
+            </div>
+            
             <!-- Net Booking Summary Box -->
             <div class="box box-net-booking">
                 <h4>Net Booking Summary - <?php echo date('F Y'); ?></h4>
                 <canvas id="netBookingChart"></canvas>
             </div>
-
+            
             <!-- Academy Sessions Box -->
             <div class="box box-academy-sessions">
                 <h4>Academy Sessions</h4>
                 <canvas id="academySessionsChart"></canvas>
             </div>
+            
+            <!-- Top Coaches Box -->
+            <div class="box box-coaches">
+                <h4>Top Coaches</h4>
+                <ul>
+                    <?php if(isset($data['coaches']) && !empty($data['coaches'])): ?>
+                        <?php foreach($data['coaches'] as $coach): ?>
+                            <li class="coach-info">
+                                <img src="/GPA-FrontEnd/<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
+                                <div class="coach-details">
+                                    <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                                    <span class="sessions-booked"><?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</span>
+                                </div>
+                            </li>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p>No coaches available</p>
+                    <?php endif; ?>
+                </ul>
+            </div>
         </div>
     </div>
 
     <script>
-    // Session Summary Chart - Weekly data
+    // Set Chart.js defaults for dark theme
+    Chart.defaults.color = '#b0b0b0';
+    Chart.defaults.borderColor = '#333';
+    
+    // Function to calculate days left
+    function calculateDaysLeft(dateString) {
+        const tournamentDate = new Date(dateString);
+        const today = new Date();
+        const timeDifference = tournamentDate - today;
+        const daysLeft = Math.ceil(timeDifference / (1000 * 3600 * 24));
+        return daysLeft;
+    }
+
+    // Update the days left for each tournament with badge styling
+    document.querySelectorAll('.days-left').forEach(element => {
+        const tournamentDate = element.getAttribute('data-date');
+        const daysLeft = calculateDaysLeft(tournamentDate);
+        element.textContent = daysLeft > 0 ? daysLeft : 'Started';
+        
+        // Add badge styling based on urgency
+        if (daysLeft <= 7) {
+            element.className = 'days-left badge badge-red';
+        } else if (daysLeft <= 30) {
+            element.className = 'days-left badge badge-orange';
+        } else {
+            element.className = 'days-left badge badge-blue';
+        }
+    });
+    
+    // Sessions Summary Chart - Weekly data
     var ctx1 = document.getElementById('sessionsChart').getContext('2d');
     
     <?php if (isset($data['sessionStats']['weekly_data']) && !empty($data['sessionStats']['weekly_data'])): ?>
         var weekLabels = [];
         var coachingData = [];
-        var netBookingData = [];
         
         <?php foreach ($data['sessionStats']['weekly_data'] as $week): ?>
             weekLabels.push('Week <?php echo $week->week_number; ?>');
             coachingData.push(<?php echo $week->coaching_sessions; ?>);
-            netBookingData.push(<?php echo $week->net_bookings; ?>);
         <?php endforeach; ?>
     <?php else: ?>
         var weekLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
         var coachingData = [0, 0, 0, 0];
-        var netBookingData = [0, 0, 0, 0];
     <?php endif; ?>
     
     new Chart(ctx1, {
@@ -115,15 +466,37 @@
             datasets: [{
                 label: 'Private Coaching Sessions',
                 data: coachingData,
-                backgroundColor: 'rgba(75, 192, 192, 0.7)',
-                borderColor: 'rgba(75, 192, 192, 1)',
-                borderWidth: 1
+                backgroundColor: 'rgba(155, 0, 0, 0.7)',
+                borderColor: 'rgba(155, 0, 0, 1)',
+                borderWidth: 1,
+                borderRadius: 5
             }]
         },
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true }
+                y: { 
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        font: {
+                            size: 11
+                        }
+                    }
+                }
             }
         }
     });
@@ -135,7 +508,7 @@
         var monthLabels = [];
         var progressData = [];
         
-        <?php foreach ($data['sessionStats']['monthly_progress'] as $progress): ?>
+        <?php foreach (array_reverse($data['sessionStats']['monthly_progress']) as $progress): ?>
             monthLabels.push('<?php echo date("M", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
             progressData.push(<?php echo $progress->session_count; ?>);
         <?php endforeach; ?>
@@ -152,19 +525,50 @@
                 label: 'Sessions Progress',
                 data: progressData,
                 borderColor: '#9B0000',
-                fill: false
+                backgroundColor: 'rgba(155, 0, 0, 0.1)',
+                fill: true,
+                tension: 0.3,
+                pointBackgroundColor: '#9B0000',
+                pointRadius: 4,
+                pointHoverRadius: 6
             }]
         },
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true }
+                y: { 
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
             }
         }
     });
 
     // Net Booking Summary Chart
     var ctx3 = document.getElementById('netBookingChart').getContext('2d');
+    
+    <?php if (isset($data['sessionStats']['weekly_data']) && !empty($data['sessionStats']['weekly_data'])): ?>
+        var netBookingData = [];
+        
+        <?php foreach ($data['sessionStats']['weekly_data'] as $week): ?>
+            netBookingData.push(<?php echo $week->net_bookings; ?>);
+        <?php endforeach; ?>
+    <?php else: ?>
+        var netBookingData = [0, 0, 0, 0];
+    <?php endif; ?>
+    
     new Chart(ctx3, {
         type: 'bar',
         data: {
@@ -172,92 +576,96 @@
             datasets: [{
                 label: 'Net Bookings',
                 data: netBookingData,
-                backgroundColor: 'rgba(255, 159, 64, 0.7)',
-                borderColor: 'rgba(255, 159, 64, 1)',
-                borderWidth: 1
+                backgroundColor: 'rgba(180, 180, 180, 0.5)',
+                borderColor: 'rgba(180, 180, 180, 0.8)',
+                borderWidth: 1,
+                borderRadius: 5
             }]
         },
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true }
+                y: { 
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
             }
         }
     });
 
-    // Academy Sessions Pie Chart - This would need additional data from backend
-// Academy Sessions Pie Chart
-var ctx4 = document.getElementById('academySessionsChart').getContext('2d');
+    // Academy Sessions Pie Chart
+    var ctx4 = document.getElementById('academySessionsChart').getContext('2d');
 
-<?php if (isset($data['academySessionTypes']) && !empty($data['academySessionTypes'])): ?>
-    var sessionLabels = [];
-    var sessionData = [];
-    var backgroundColors = ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'];
-    
-    <?php 
-    $i = 0;
-    foreach ($data['academySessionTypes'] as $type): 
-    ?>
-        sessionLabels.push('<?php echo htmlspecialchars($type->sessionType); ?>');
-        sessionData.push(<?php echo $type->session_count; ?>);
-    <?php 
-    $i++;
-    endforeach; 
-    ?>
-<?php else: ?>
-    var sessionLabels = ['Technical', 'Tactical', 'Fitness'];
-    var sessionData = [0, 0, 0];
-    var backgroundColors = ['#FF6384', '#36A2EB', '#FFCE56'];
-<?php endif; ?>
+    <?php if (isset($data['academySessionTypes']) && !empty($data['academySessionTypes'])): ?>
+        var sessionLabels = [];
+        var sessionData = [];
+        var backgroundColors = ['#9B0000', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'];
+        
+        <?php 
+        $i = 0;
+        foreach ($data['academySessionTypes'] as $type): 
+        ?>
+            sessionLabels.push('<?php echo htmlspecialchars($type->sessionType); ?>');
+            sessionData.push(<?php echo $type->session_count; ?>);
+        <?php 
+        $i++;
+        endforeach; 
+        ?>
+    <?php else: ?>
+        var sessionLabels = ['Technical', 'Tactical', 'Fitness'];
+        var sessionData = [0, 0, 0];
+        var backgroundColors = ['#9B0000', '#36A2EB', '#FFCE56'];
+    <?php endif; ?>
 
-new Chart(ctx4, {
-    type: 'pie',
-    data: {
-        labels: sessionLabels,
-        datasets: [{
-            data: sessionData,
-            backgroundColor: backgroundColors,
-            borderWidth: 1
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'top'
-            },
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        var label = context.label || '';
-                        var value = context.raw || 0;
-                        var total = context.dataset.data.reduce((a, b) => a + b, 0);
-                        var percentage = Math.round((value / total) * 100);
-                        return label + ': ' + value + ' (' + percentage + '%)';
+    new Chart(ctx4, {
+        type: 'pie',
+        data: {
+            labels: sessionLabels,
+            datasets: [{
+                data: sessionData,
+                backgroundColor: backgroundColors,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: {
+                        boxWidth: 12,
+                        font: {
+                            size: 11
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            var label = context.label || '';
+                            var value = context.raw || 0;
+                            var total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            var percentage = Math.round((value / total) * 100);
+                            return label + ': ' + value + ' (' + percentage + '%)';
+                        }
                     }
                 }
             }
         }
-    }
-});
-
-    // Function to calculate days left
-    function calculateDaysLeft(dateString) {
-        const tournamentDate = new Date(dateString);
-        const today = new Date();
-        const timeDifference = tournamentDate - today;
-        const daysLeft = Math.ceil(timeDifference / (1000 * 3600 * 24)); // Convert milliseconds to days
-        return daysLeft;
-    }
-
-    // Update the days left for each tournament
-    document.querySelectorAll('.days-left').forEach(element => {
-        const tournamentDate = element.getAttribute('data-date');
-        const daysLeft = calculateDaysLeft(tournamentDate);
-        element.textContent = daysLeft > 0 ? daysLeft : 'Event Started';
     });
-</script>
-
+    </script>
 </body>
 <?php include APPROOT . '/views/components/footer.php'; ?>
 </html>
