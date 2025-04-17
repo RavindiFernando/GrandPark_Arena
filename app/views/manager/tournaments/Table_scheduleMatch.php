@@ -28,6 +28,15 @@
     </div>
 
     <div class="tournament-table" id="upcoming-section">
+        <!-- Table header with column titles -->
+        <div class="table-header">
+            <div class="table-cell">Date</div>
+            <div class="table-cell name">Tournament Name</div>
+            <div class="table-cell">Category</div>
+            <div class="table-cell">No of Teams</div>
+            <div class="table-cell">Actions</div>
+        </div>
+        
         <?php if(!empty($data['tournaments'])): ?>
             <?php foreach($data['tournaments'] as $tournament): ?>
                 <div class="table-row">

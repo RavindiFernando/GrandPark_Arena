@@ -52,6 +52,21 @@
     width: 100%;
 }
 
+/* Table Header */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(28, 26, 26);
+    padding: 15px;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 10px;
+    font-weight: bold;
+    /* text-transform: uppercase; */
+    letter-spacing: 1px;
+    font-size: 14px;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.2);
+}
+
 /* Table Rows */
 .table-row {
     display: flex;
