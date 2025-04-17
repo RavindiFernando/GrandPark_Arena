@@ -101,6 +101,12 @@ class M_Inventory
         return $this->db->resultSet();
     }
     
-
+    public function updateQuantity($productId, $quantityToReduce) {
+        $this->db->query('UPDATE inventory SET quantity = quantity - :quantityToReduce WHERE id = :id AND quantity >= :quantityToReduce');
+        $this->db->bind(':id', $productId);
+        $this->db->bind(':quantityToReduce', $quantityToReduce);
+        return $this->db->execute();
+    }
+    
     
 }

@@ -320,13 +320,14 @@ h1 {
 }
 
 .modal-content {
-    background-color: white;
+    color: white;
     margin: 15% auto;
     padding: 20px;
     width: 80%;
     max-width: 500px;
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background-color: #000;
 }
 
 .modal {
@@ -341,7 +342,7 @@ h1 {
 }
 
 .modal-content {
-    background-color: #fff;
+    color: #fff;
     position: absolute;
     top: 20%;
     left: 50%;
@@ -365,6 +366,7 @@ h1 {
 .modal-buttons {
     margin-top: 20px;
     text-align: right;
+   
 }
 
 .modal-buttons button {
@@ -373,6 +375,7 @@ h1 {
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    border: 1px solid #fff;
 }
 
 #confirmCheckout {
