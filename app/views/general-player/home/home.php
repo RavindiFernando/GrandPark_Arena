@@ -406,7 +406,7 @@
 
     <div class="dashboard-grid">
         <!-- Overall Rating -->
-        <div class="box">
+        <!-- <div class="box">
             <h4>Overall Rating</h4>
             <div class="progress-circle">
                 <svg class="progress-ring" width="120" height="120">
@@ -416,7 +416,7 @@
                 <div class="progress-text"><?php echo isset($data['sessionStats']['completion_rate']) ? $data['sessionStats']['completion_rate'] : 80; ?>%</div>
             </div>
             <div class="progress-subtitle">Completion Rate</div>
-        </div>
+        </div> -->
 
         <!-- Sessions & Net Bookings Summary -->
         <div class="box box-sessions-net">
@@ -425,7 +425,7 @@
         </div>
 
         <!-- Player Sentiment -->
-        <div class="box">
+        <!-- <div class="box">
             <h4>Player Sentiment</h4>
             <div class="summary-stats">
                 <div class="stat-item">
@@ -438,7 +438,7 @@
                 </div>
             </div>
             <p style="text-align: center; margin-top: 15px; color: #ff1744; font-weight: 600;">Great Progress!</p>
-        </div>
+        </div> -->
 
         <!-- Session Progress -->
         <div class="box box-progress">
