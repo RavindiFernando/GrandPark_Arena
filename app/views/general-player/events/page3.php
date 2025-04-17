@@ -542,8 +542,20 @@ function filterByDate() {
 <?php if ($booking->status !== 'cancel'): ?>
     <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
 <?php else: ?>
-    <button class="cancel-button" id="openPopup" style="visibility: hidden;" ></button>
+    
+    <?php
+    // Extract only the numeric part of the payment value
+    $paymentNumeric = preg_replace('/[^0-9.]/', '', $booking->payment);
+    $bookingDate = $booking->date;
+    ?>
+
+    
+        <!-- Display button that shows refund popup -->
+        <button class="button-alt" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>')">
+        Display
+    </button>
 <?php endif; ?>
+
 
                             </div>
                         </div>
@@ -797,6 +809,87 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+
+
+
+
+<!-- Add this new popup HTML at the bottom of the page, before the closing </body> tag -->
+<div id="refundPopup" class="popup-overlay" style="display: none;">
+    <div class="popup-message">
+        <div class="container">
+            <div class="request-sent">
+                <div class="success-message">
+                    <span class="icon">&#8505;</span>
+                    <span class="text">Refund Information</span>
+                </div>
+                <p class="info-text">Your refund details are below:</p>
+            </div>
+        
+            <div class="event-details">
+                <div class="detail-item">
+                    <span class="icon"><img src="/GPA-FrontEnd/public/images/price.png"></span>
+                    <span class="refund-amount"></span>
+                </div>
+            </div>
+        
+            <div class="button-container">
+                <button class="close-btn" onclick="closeRefundPopup()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this JavaScript to handle the refund popup -->
+<script>
+// Function to show the refund popup
+function showRefundPopup(event, payment, bookingDate) {
+    event.preventDefault();
+    
+    // Parse the payment as a number
+    payment = parseFloat(payment);
+    
+    // Check if payment is valid
+    if (isNaN(payment)) {
+        console.error("Invalid payment value:", payment);
+        document.querySelector('#refundPopup .refund-amount').textContent = 
+            "Error: Invalid payment amount";
+        document.getElementById('refundPopup').style.display = 'flex';
+        return;
+    }
+    
+    // Get current date and booking date
+    const currentDate = new Date();
+    const bookingDateObj = new Date(bookingDate);
+    
+    // Calculate days difference
+    const timeDiff = bookingDateObj.getTime() - currentDate.getTime();
+    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+    
+    let refundText;
+    
+    // If current date is less than 3 days from booking date, show 60% refund
+    if (daysDiff <= 3 && daysDiff > 0) {
+        const refundAmount = Math.floor(payment * 0.6);
+        refundText = `To collect: ${refundAmount}/${payment}`;
+    } else {
+        // Otherwise show full amount
+        refundText = `To collect: ${payment}/${payment}`;
+    }
+    
+    // Update the refund amount in the popup
+    document.querySelector('#refundPopup .refund-amount').textContent = refundText;
+    
+    // Show the popup
+    document.getElementById('refundPopup').style.display = 'flex';
+}
+
+// Function to close the refund popup
+function closeRefundPopup() {
+    document.getElementById('refundPopup').style.display = 'none';
+}
+</script>
+
+
 
 
 

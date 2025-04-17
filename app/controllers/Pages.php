@@ -528,6 +528,12 @@ class Pages extends Controller
         require_once APPROOT . '/views/admin/manageUsers.php';
     }
 
+    public function manageUsersManager()
+    {
+        // Load the view
+        require_once APPROOT . '/views/manager/manageUsers(manager).php';
+    }
+
     public function payEvent()
     {
         // Load the view

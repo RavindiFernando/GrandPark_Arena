@@ -60,9 +60,7 @@ class M_Manager {
         }
     }
 
-    public function lastInsertId() {
-        return $this->db->lastInsertId(); // Optional, might not be needed since you're manually fetching the playerId
-    }
+    
 
     public function getAllManagers() {
         $this->db->query('SELECT m.*, u.email 

@@ -137,6 +137,13 @@ class AcademyStore extends Controller {
         exit;
     }
     
+
+    // Add this to the AcademyStore controller class
+public function updateInventoryAfterQuickOrder($productId, $quantity) {
+    $inventoryModel = $this->model('M_Inventory');
+    return $inventoryModel->updateQuantity($productId, $quantity);
+}
+
     
 }
     

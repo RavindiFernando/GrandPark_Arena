@@ -47,7 +47,7 @@
                 <img src="image/img1.png">
                 <div class="content">
                     <div class="title">Discover the finest cricket training facilities at GPA!</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Experience world-class cricket training at GPA, featuring top-notch facilities designed to elevate your skills and performance.
                     </div>
@@ -62,7 +62,7 @@
                 <img src="image/img2.png">
                 <div class="content">
                     <div class="title">Personalized coaching.</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         "Experience tailored guidance with personalized coaching designed to unlock your potential, achieve goals, and inspire lasting growth and success."
                     </div>
@@ -76,7 +76,7 @@
                 <img src="image/img3.png">
                 <div class="content">
                     <div class="title">top-notch practice nets.</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Experience top-notch practice nets designed for unmatched performance, catering to cricket enthusiasts of all skill levels and ages!
                     </div>
@@ -90,7 +90,7 @@
                 <img src="image/img4.png">
                 <div class="content">
                     <div class="title">Experience world-class training</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Elevate your skills with unparalleled training, designed to inspire growth, boost confidence, and unlock your full potential.
                     </div>
@@ -233,8 +233,8 @@
             <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
             <p>Hire our top professional coaches for private coaching sessions.</p>
             <div class="button">
-                <a href="/Gpa-frontend/users">
-                    Book Now
+                <a href="/Gpa-frontend/coaches">
+                    View Coaches
                 </a>
             </div>
         </div>
@@ -265,7 +265,7 @@
                 <p>"Keep your plans on track and never miss an important moment."</p>
                 <p>Check your session schedule now to stay ahead and organized!</p>
                 <div class="button">
-                    <a href="<?php echo URLROOT; ?>/pages/academyschedule">
+                    <a href="<?php echo URLROOT; ?>/pages/agecategory">
                         View Schedule
                     </a>
             </div>
@@ -329,7 +329,7 @@
                 <h2>Register Teams for upcoming tournaments </h2>
                 <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
                 <div class="button">
-                    <a href="/GPA-FrontEnd/pages/upcomingTournament">View More</a>
+                    <a href="/Gpa-frontend/users">View More</a>
                 </div>
             </div>
 
@@ -347,7 +347,7 @@
                     <h2>Past tournaments & Matches</h2>
                     <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
                     <div class="button">
-                        <a href="<?php echo URLROOT; ?>/GPA-FrontEnd/pages/pastTournamentsAndMatchesGuest">
+                        <a href="<?php echo URLROOT; ?>/GPA-FrontEnd/pages/pastTournamentsAndMatches">
                             View More
                         </a>
                 </div>
