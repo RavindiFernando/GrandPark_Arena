@@ -47,7 +47,7 @@
                 <img src="image/img1.png">
                 <div class="content">
                     <div class="title">Discover the finest cricket training facilities at GPA!</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Experience world-class cricket training at GPA, featuring top-notch facilities designed to elevate your skills and performance.
                     </div>
@@ -62,7 +62,7 @@
                 <img src="image/img2.png">
                 <div class="content">
                     <div class="title">Personalized coaching.</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         "Experience tailored guidance with personalized coaching designed to unlock your potential, achieve goals, and inspire lasting growth and success."
                     </div>
@@ -76,7 +76,7 @@
                 <img src="image/img3.png">
                 <div class="content">
                     <div class="title">top-notch practice nets.</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Experience top-notch practice nets designed for unmatched performance, catering to cricket enthusiasts of all skill levels and ages!
                     </div>
@@ -90,7 +90,7 @@
                 <img src="image/img4.png">
                 <div class="content">
                     <div class="title">Experience world-class training</div>
-                    <div class="topic">-GPA-</div>
+                    <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Elevate your skills with unparalleled training, designed to inspire growth, boost confidence, and unlock your full potential.
                     </div>
