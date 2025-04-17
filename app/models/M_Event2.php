@@ -78,14 +78,14 @@ class M_Event2
         }
         
         // Delete all pending events with time overlaps
-        $this->db->query("DELETE FROM `event` 
-                         WHERE `eventId` != :eventId 
-                         AND `date` = :date 
-                         AND `status` = 'pending'
-                         AND (
-                             (`time_from` < :time_to AND `time_to` > :time_from)
-                         )");
-        
+        $this->db->query("UPDATE `event` SET `status` = 'declined' 
+        WHERE `eventId` != :eventId
+        AND `date` = :date
+        AND `status` = 'pending'
+        AND (
+            (`time_from` < :time_to AND `time_to` > :time_from)
+        )");
+
         $this->db->bind(':eventId', $eventId);
         $this->db->bind(':date', $acceptedEvent->date);
         $this->db->bind(':time_from', $acceptedEvent->time_from);
