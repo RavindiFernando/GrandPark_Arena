@@ -246,11 +246,12 @@ class M_Report
             // Get registrations by age category (calculate from dateOfBirth)
             $this->db->query("SELECT 
 CASE 
-    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 9 THEN 'Under 9'
+    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 10 THEN 'Under 10'
     WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 13 THEN 'Under 13'
+    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 15 THEN 'Under 15'
     WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 17 THEN 'Under 17'
-    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 21 THEN 'Under 21'
-    ELSE 'Open Category (Above 21)'
+    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 19 THEN 'Under 19'
+    ELSE 'Open Category (Above 19)'
 END as ageCategory,
 COUNT(*) as count
 FROM player p
