@@ -22,12 +22,27 @@
         }
 
         header {
-            background-color: #1e1e1e;
-            padding: 15px 25px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-            margin-bottom: 20px;
-            border-bottom: 1px solid #2a2a2a;
+            background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ff1e56;
+            border-radius: 0 0 12px 12px;
+            z-index: 10;
+            transition: all 0.3s ease-in-out;
+
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: center;     /* Center vertically */
+            text-align: center;      /* Center text inside if it's multiline */
         }
+
+        header:hover {
+            box-shadow: 0 6px 30px rgba(255, 30, 86, 0.3);
+            transform: translateY(-2px);
+        }
+
+
 
         header h3 {
             margin: 0;
@@ -384,6 +399,7 @@
 <?php include APPROOT . '/views/components/navbar.php'; ?>
 
 <div class="dashboard">
+    <br/>
     <header>
         <h3>Player Dashboard</h3>
     </header>
