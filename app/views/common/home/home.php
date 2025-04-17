@@ -233,8 +233,8 @@
             <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
             <p>Hire our top professional coaches for private coaching sessions.</p>
             <div class="button">
-                <a href="/Gpa-frontend/users">
-                    Book Now
+                <a href="/Gpa-frontend/coaches">
+                    View Coaches
                 </a>
             </div>
         </div>
@@ -265,7 +265,7 @@
                 <p>"Keep your plans on track and never miss an important moment."</p>
                 <p>Check your session schedule now to stay ahead and organized!</p>
                 <div class="button">
-                    <a href="<?php echo URLROOT; ?>/pages/academyschedule">
+                    <a href="<?php echo URLROOT; ?>/pages/agecategory">
                         View Schedule
                     </a>
             </div>
@@ -329,7 +329,7 @@
                 <h2>Register Teams for upcoming tournaments </h2>
                 <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
                 <div class="button">
-                    <a href="/GPA-FrontEnd/pages/upcomingTournament">View More</a>
+                    <a href="/Gpa-frontend/users">View More</a>
                 </div>
             </div>
 
@@ -347,7 +347,7 @@
                     <h2>Past tournaments & Matches</h2>
                     <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
                     <div class="button">
-                        <a href="<?php echo URLROOT; ?>/GPA-FrontEnd/pages/pastTournamentsAndMatchesGuest">
+                        <a href="<?php echo URLROOT; ?>/GPA-FrontEnd/pages/pastTournamentsAndMatches">
                             View More
                         </a>
                 </div>
