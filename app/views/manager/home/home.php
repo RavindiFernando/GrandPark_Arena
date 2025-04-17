@@ -367,7 +367,7 @@
                         <?php foreach ($data['coaches'] as $coach): ?>
                             <li>
                                 <div class="coach-info">
-                                    <img src="/GPA-FrontEnd/<?php echo htmlspecialchars($coach->image); ?>" 
+                                    <img src="<?php echo htmlspecialchars($coach->image); ?>" 
                                          alt="<?php echo htmlspecialchars($coach->name); ?>" 
                                          class="coach-image"
                                          onerror="this.src='/GPA-FrontEnd/public/images/default-coach.png'">

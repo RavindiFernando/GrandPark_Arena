@@ -90,8 +90,8 @@
                                 -
                             <?php endif; ?>
                         </div>
-                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
-                        <!-- <div class="table-cell payment">
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?>
+                         <!-- <div class="table-cell payment">
                             <div class="payment-status">
                                 <?php
                                     if ($session->amountPaid < $session->totalAmount) {
@@ -100,18 +100,32 @@
                                         echo 'Fully';
                                     }
                                 ?>
-                            </div>
+                            </div> -->
                             <button class="payment-details-toggle" data-title="Payment Details">
-                                <?php if ($session->amountPaid == $session->totalAmount): ?>
-                                    <i class="fas fa-info-circle"></i>
-                                <?php else: ?>
+
+                                    <!-- <i class="fas fa-info-circle"></i> -->
+
                                     <i class="fas fa-circle-chevron-down"></i>
-                                <?php endif; ?>
+
                                 
                             </button>
-                            
-                            
                             <div class="payment-details-dropdown">
+                                <div class="payment-details-content">
+                                    <div class="payment-detail">
+                                        <span>Payment Date: </span>
+                                        <span><?= isset($session->paymentDate) ? htmlspecialchars($session->paymentDate) : 'N/A' ?></span>
+                                    </div>
+                                    <div class="payment-detail">
+                                        <span>Transaction ID:</span>
+                                        <span><?= isset($session->transactionId) ? htmlspecialchars($session->transactionId) : 'N/A' ?></span>
+                                    </div>
+                                    
+                                    
+                                </div>
+                                
+                            </div>
+                            
+                            <!-- <div class="payment-details-dropdown">
                                 <div class="payment-details-content">
                                     <div class="payment-detail">
                                         <span>Amount Paid:</span>
@@ -133,9 +147,9 @@
                                     
                                 </div>
                                 
-                            </div>
+                            </div> -->
                             
-                            <div id="confirmation3" class="popup">
+                            <!-- <div id="confirmation3" class="popup">
                                     <div id="content">
                                         <p>Are you sure you want to mark this session as fully paid?</p>
                                         <div class="buttons">
@@ -143,8 +157,8 @@
                                         <button id="confirmNo3" class="confirm-button no-button">No</button>
                                         </div>
                                     </div>
-                                    </div>
-                        </div> -->
+                                    </div> -->
+                        </div> 
                         <div class="table-cell ">
                         <div class="button-container">
 
@@ -238,7 +252,23 @@
                                 -
                             <?php endif; ?>
                         </div>
-                        <div class="table-cell payment"><?= htmlspecialchars($session->amountPaid) ?></div>
+                        <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?>
+                            <button class="payment-details-toggle" data-title="Payment Details">
+                                    <i class="fas fa-circle-chevron-down"></i>
+                            </button>
+                            <div class="payment-details-dropdown">
+                                <div class="payment-details-content">
+                                    <div class="payment-detail">
+                                        <span>Payment Date: </span>
+                                        <span><?= isset($session->paymentDate) ? htmlspecialchars($session->paymentDate) : 'N/A' ?></span>
+                                    </div>
+                                    <div class="payment-detail">
+                                        <span>Transaction ID:</span>
+                                        <span><?= isset($session->transactionId) ? htmlspecialchars($session->transactionId) : 'N/A' ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
@@ -299,6 +329,14 @@
                                     <div class="refund-detail">
                                         <span>Amount Paid:</span>
                                         <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div>
+                                    <div class="refund-detail">
+                                        <span>Payment Date: </span>
+                                        <span><?= isset($session->paymentDate) ? htmlspecialchars($session->paymentDate) : 'N/A' ?></span>
+                                    </div>
+                                    <div class="refund-detail">
+                                        <span>Transaction ID:</span>
+                                        <span><?= isset($session->transactionId) ? htmlspecialchars($session->transactionId) : 'N/A' ?></span>
                                     </div>
                                     <?php if ($session->refundStatus == "To be Collected" || $session->refundStatus == "Collected"): ?>
                                     <!-- <div class="refund-detail">

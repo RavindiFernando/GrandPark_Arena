@@ -133,7 +133,7 @@
     
     <div class="profile-container">
     <div class="profile-left">
-    <img id="profile-image" src="<?php echo isset($data['coach']->image) && !empty($data['coach']->image) ? '/GPA-FrontEnd/' . $data['coach']->image : '/GPA-FrontEnd/public/images/empty.png'; ?>" alt="Coaching Image">
+    <img id="profile-image" src="<?php echo isset($data['coach']->image) && !empty($data['coach']->image) ? /* '/GPA-FrontEnd/' .  */$data['coach']->image : '/GPA-FrontEnd/public/images/empty.png'; ?>" alt="Coaching Image">
     <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <p><?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->coachId) : 'ID Not Available'; ?><br>
            <?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->name) : '0'; ?> </p>

@@ -1,0 +1,367 @@
+/* Professional Dashboard Styles */
+:root {
+    --primary-color: #a70000;
+    --accent-color: #e53935;
+    --dark-bg: #121212;
+    --card-bg: #1e1e1e;
+    --card-header: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-tertiary: #808080;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+.welcome-container {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border-left: 4px solid var(--primary-color);
+}
+
+header h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header i {
+    color: var(--primary-color);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-areas:
+        "events tournaments"
+        "sessions-net progress"
+        "coaches coaches";
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* Box Styling */
+.box {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--border-color);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.box:hover {
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: var(--card-header);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.box h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.box h4 i {
+    color: var(--primary-color);
+}
+
+.date-indicator {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    font-weight: 400;
+}
+
+/* Chart Containers */
+.chart-container {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 220px; /* Fixed height for charts */
+}
+
+/* Stats & Events Styling */
+.events-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    gap: 20px;
+}
+
+.event-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.stat-highlight {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 10px 15px 0;
+}
+
+/* Tournaments Styling */
+.tournament-list {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+.tournament {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+}
+
+.tournament-name {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.tournament-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+.tournament-date, .tournament-countdown {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.days-left {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* Coaches Styling */
+.box-coaches {
+    grid-area: coaches;
+}
+
+.coaches-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.coach-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.coach-card:hover {
+    transform: translateY(-3px);
+}
+
+.coach-info {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+}
+
+.coach-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.coach-details {
+    flex: 1;
+}
+
+.coach-name {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.coach-rate {
+    color: var(--text-tertiary);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.coach-rate i {
+    color: #4caf50;
+}
+
+/* Box specific assignments */
+.box-sessions-net {
+    grid-area: sessions-net;
+}
+
+.box-progress {
+    grid-area: progress;
+}
+
+.box-events {
+    grid-area: events;
+}
+
+.box-tournaments {
+    grid-area: tournaments;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* No data states */
+.no-coaches {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        gap: 20px;
+    }
+    
+    .coaches-list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-areas:
+            "events"
+            "tournaments"
+            "sessions-net"
+            "progress"
+            "coaches";
+        grid-template-columns: 1fr;
+    }
+    
+    header h3 {
+        font-size: 20px;
+    }
+    
+    .event-stat {
+        padding: 10px;
+    }
+    
+    .stat-number {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard {
+        padding: 15px;
+    }
+    
+    .welcome-container {
+        padding: 15px;
+    }
+    
+    .box-header {
+        padding: 15px;
+    }
+    
+    .tournament-details {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .coaches-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .coach-image {
+        width: 50px;
+        height: 50px;
+    }
+}
