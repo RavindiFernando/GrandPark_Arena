@@ -53,6 +53,14 @@
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
+
+                    <li>
+                        <a href="/Gpa-frontend/Pages/manageUsersManager">
+                            <i class="fas fa-address-book"></i>
+                            <span class="navbar-text">Manage Users</span>
+                        </a>
+                    </li>
+
                     <li>
                         <a>
                             <i class="fas fa-graduation-cap"></i>
