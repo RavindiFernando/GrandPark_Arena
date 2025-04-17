@@ -45,7 +45,7 @@ class Coaching extends Controller {
                 $targetPath = $uploadDir . $fileName;
                 
                 if (move_uploaded_file($_FILES['image']['tmp_name'], $targetPath)) {
-                    $data->image = 'public/images/coaches/' . $fileName;
+                    $data->image = '/GPA-FrontEnd/public/images/coaches/' . $fileName;
                 }
             }
     
@@ -57,7 +57,7 @@ class Coaching extends Controller {
             }
         }
     }
-    
+
 
 
     
