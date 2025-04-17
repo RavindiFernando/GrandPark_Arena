@@ -1,6 +1,6 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
-
+require_once APPROOT . '/controllers/SMSNotification.php';
 class SessionPayment extends Controller {
 
     private $privateCoachingModel;
@@ -81,13 +81,17 @@ class SessionPayment extends Controller {
             if ($session->payment_status === 'paid') {
                 // Check if pending bookings exist in session
                 if (!isset($_SESSION['pending_bookings']) || empty($_SESSION['pending_bookings'])) {
-                    flash('payment_message', 'Your booking session has expired. Please try booking again.', 'alert alert-danger');
+                    /* flash('payment_message', 'Your booking session has expired. Please try booking again.', 'alert alert-danger'); */
                     redirect('privateCoaching');
                     return;
                 }
                 
                 $bookings = $_SESSION['pending_bookings'];
                 $transactionId = $session->payment_intent;
+
+                // Load required models
+                $playerModel = $this->model('M_Player');
+                $smsNotification = new SMSNotification();
                 
                 $successCount = 0;
                 $failedBookings = [];
@@ -125,6 +129,18 @@ class SessionPayment extends Controller {
                         
                         if ($sessionId) {
                             $successCount++;
+
+                            // Send SMS notification if session was created successfully
+                            $player = $playerModel->getPlayerById($booking['playerId']);
+                            
+                            if ($player && isset($player->contactNumber)) {
+                                // Send confirmation SMS
+                                $smsResult = $smsNotification->sendBookingConfirmation(
+                                    $sessionId,
+                                    $player->contactNumber,
+                                    $booking
+                                );
+                            }
                         } else {
                             $failedBookings[] = [
                                 'booking' => $booking,

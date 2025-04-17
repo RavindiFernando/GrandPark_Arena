@@ -70,6 +70,13 @@ class M_Player {
         }
     }
 
+    public function getPlayerById($playerId) {
+        $this->db->query('SELECT * FROM player WHERE playerId = :playerId');
+        $this->db->bind(':playerId', $playerId);
+        
+        return $this->db->single();
+    }
+    
     public function lastInsertId() {
         return $this->db->lastInsertId(); // Optional, might not be needed since you're manually fetching the playerId
     }

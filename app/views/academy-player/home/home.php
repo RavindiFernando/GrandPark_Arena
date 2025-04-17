@@ -398,7 +398,7 @@
                     <?php if(isset($data['coaches']) && !empty($data['coaches'])): ?>
                         <?php foreach($data['coaches'] as $coach): ?>
                             <li class="coach-info">
-                                <img src="/GPA-FrontEnd/<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
+                                <img src="<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
                                 <div class="coach-details">
                                     <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
                                     <span class="sessions-booked"><?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</span>
