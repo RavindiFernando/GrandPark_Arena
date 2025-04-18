@@ -195,7 +195,7 @@
                         </a>
                         <ul>
                             <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
-                            <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→ Booking History</span></a></li>
+                            <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→View Bookings </span></a></li>
                         </ul>
                     </li>
                 `;
@@ -237,7 +237,7 @@
                         </a>
                         <ul>
                             <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
-                            <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→ Booking History</span></a></li>
+                            <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→View Bookings</span></a></li>
                         </ul>
                     </li>
                 `;

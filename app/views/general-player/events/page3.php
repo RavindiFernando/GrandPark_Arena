@@ -456,7 +456,7 @@ function filterByDate() {
                 <div class="table-cell head7">Type</div>
                 
                 <div class="table-cell head9">Status</div>
-                <div class="table-cell head10">Pay Status</div>
+                <!--<div class="table-cell head10">Pay Status</div>-->
                 <div class="table-cell head1">Payment</div>
                 <div class="table-cell head"></div>
             </div>
@@ -476,10 +476,10 @@ function filterByDate() {
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
                             <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
-                            <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
+
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
-                                <button class="button-primary1" onclick="showPopup(event)">Payment</button>
+                               
                                 <?php if ($booking->status !== 'declined'): ?>
                             <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
                         <?php else: ?>
@@ -576,7 +576,7 @@ function filterByDate() {
 <!-- Completed Section -->
 <div class="tournament-table" id="completed-section2" style="display:none;">
     <div class="table-row6">
-        <div class="table-cell head3">Name</div>
+        <!--<div class="table-cell head3">Name</div>-->
         <div class="table-cell head4">Date</div>
         <div class="table-cell head5">Time</div>
        <!-- <div class="table-cell head">Email</div>-->
@@ -595,7 +595,7 @@ function filterByDate() {
                 $hasCompletedBookings = true;
     ?>
                 <div class="table-row2">
-                    <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                    
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                     <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
 
