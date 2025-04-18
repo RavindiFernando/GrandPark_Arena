@@ -741,10 +741,9 @@ public function forgotPassword() {
         if(empty($data['email_err'])) {
             // Generate token
             $token = bin2hex(random_bytes(32));
-            $expires = date('Y-m-d H:i:s', time() + 3600); // Token expires in 1 hour
             
             // Store token in database
-            if($this->userModel->storeResetToken($data['email'], $token, $expires)) {
+            if($this->userModel->storeResetToken($data['email'], $token, null)) {
                 // Send email with reset link
                 if($this->sendResetEmail($data['email'], $token)) {
                     /* flash('password_message', 'Password reset link has been sent to your email'); */
