@@ -53,6 +53,8 @@
 
 
 
+
+
 </style>
 </head>
 <body>
@@ -74,7 +76,7 @@
         <div class="right-section">
             <form method="POST" action="">
             <h2>Welcome to Grand Park Arena</h2>
-<p>Please enter your credentials to access your account</p>
+            <p>Please enter your credentials to access your account</p>
 
                 <div class="input-icon">
                     <input type="email" name="email" value="<?php echo isset($data['email']) ? $data['email'] : ''; ?>" placeholder="Enter email">
@@ -88,18 +90,19 @@
                 </div>
 
                 <div class="error-message">
-    <?php if (isset($data['email_err']) && !empty($data['email_err'])): ?>
-        <p><span class="asterisk">*</span> <?php echo $data['email_err']; ?></p>
-    <?php endif; ?>
-    <?php if (isset($data['password_err']) && !empty($data['password_err'])): ?>
-        <p><span class="asterisk">*</span> <?php echo $data['password_err']; ?></p>
-    <?php endif; ?>
-</div>
+            <?php if (isset($data['email_err']) && !empty($data['email_err'])): ?>
+                <p><span class="asterisk">*</span> <?php echo $data['email_err']; ?></p>
+            <?php endif; ?>
+            <?php if (isset($data['password_err']) && !empty($data['password_err'])): ?>
+                <p><span class="asterisk">*</span> <?php echo $data['password_err']; ?></p>
+            <?php endif; ?>
+        </div>
 
                 
                 <button type="submit" name="login">Log In</button>
                 
                 <p class="register">Don't have an account? <a href="playerRegistration.php">Register</a></p>
+                <p class="forgotPassword"> Forgot Password? <a href="/GPA-FrontEnd/users/forgotPassword">Reset Password</a></p>
             </form>
         </div>
     </div>

@@ -117,4 +117,60 @@
             return false;
         }
     }
+
+    public function storeResetToken($email, $token, $expires) {
+        // First, check if a token already exists for this user
+        $this->db->query('SELECT * FROM password_resets WHERE email = :email');
+        $this->db->bind(':email', $email);
+        $row = $this->db->single();
+        
+        if($this->db->rowCount() > 0) {
+            // Update existing token
+            $this->db->query('UPDATE password_resets SET token = :token, expires = :expires, created_at = NOW() WHERE email = :email');
+        } else {
+            // Create new token record
+            $this->db->query('INSERT INTO password_resets (email, token, expires, created_at) VALUES (:email, :token, :expires, NOW())');
+        }
+        
+        $this->db->bind(':email', $email);
+        $this->db->bind(':token', $token);
+        $this->db->bind(':expires', $expires);
+        
+        return $this->db->execute();
+    }
+    
+    // Check if reset token is valid
+    public function checkResetToken($token) {
+        $this->db->query('SELECT * FROM password_resets WHERE token = :token AND expires > NOW()');
+        $this->db->bind(':token', $token);
+        $row = $this->db->single();
+        
+        return $this->db->rowCount() > 0;
+    }
+    
+    // Get email associated with token
+    public function getEmailFromToken($token) {
+        $this->db->query('SELECT email FROM password_resets WHERE token = :token AND expires > NOW()');
+        $this->db->bind(':token', $token);
+        $row = $this->db->single();
+        
+        return $row ? $row->email : false;
+    }
+    
+    // Update user's password
+    public function updatePassword($email, $password) {
+        $this->db->query('UPDATE Users SET password = :password WHERE email = :email');
+        $this->db->bind(':email', $email);
+        $this->db->bind(':password', $password);
+        
+        return $this->db->execute();
+    }
+    
+    // Invalidate token after password reset
+    public function invalidateToken($token) {
+        $this->db->query('DELETE FROM password_resets WHERE token = :token');
+        $this->db->bind(':token', $token);
+        
+        return $this->db->execute();
+    }
 }

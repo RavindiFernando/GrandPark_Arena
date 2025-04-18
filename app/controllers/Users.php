@@ -1,5 +1,6 @@
 <?php
  require_once APPROOT.'/helpers/flash_helper.php';
+ require_once APPROOT .'/config/emailConfig.php';
     class Users extends Controller {
         private $userModel;
         private $managerModel;
@@ -749,7 +750,198 @@ public function registerAcademyPlayer($data) {
     }
 }
 
+public function forgotPassword() {
+    // Check for POST request
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        // Process form
+        $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+        
+        // Init data
+        $data = [
+            'email' => trim($_POST['email']),
+            'email_err' => ''
+        ];
+        
+        // Validate Email
+        if(empty($data['email'])) {
+            $data['email_err'] = 'Please enter email';
+        } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            $data['email_err'] = 'Please enter a valid email format';
+        } elseif(!$this->userModel->findUserByEmail($data['email'])) {
+            $data['email_err'] = 'No user found with that email';
+        }
+        
+        // Make sure errors are empty
+        if(empty($data['email_err'])) {
+            // Generate token
+            $token = bin2hex(random_bytes(32));
+            $expires = date('Y-m-d H:i:s', time() + 3600); // Token expires in 1 hour
+            
+            // Store token in database
+            if($this->userModel->storeResetToken($data['email'], $token, $expires)) {
+                // Send email with reset link
+                if($this->sendResetEmail($data['email'], $token)) {
+                    /* flash('password_message', 'Password reset link has been sent to your email'); */
+                    redirect('users/login');
+                } else {
+                    $data['email_err'] = 'Error sending email. Please try again.';
+                    $this->view('components/forgotPassword', $data);
+                }
+            } else {
+                $data['email_err'] = 'Something went wrong. Please try again.';
+                $this->view('components/forgotPassword', $data);
+            }
+        } else {
+            // Load view with errors
+            $this->view('components/forgotPassword', $data);
+        }
+    } else {
+        // Init data
+        $data = [
+            'email' => '',
+            'email_err' => ''
+        ];
+        
+        // Load view
+        $this->view('components/forgotPassword', $data);
+    }
+}
 
+public function resetPassword($token = null) {
+    // Check if token is valid
+    if($token === null || !$this->userModel->checkResetToken($token)) {
+        flash('password_message', 'Invalid or expired password reset token', 'alert alert-danger');
+        redirect('users/login');
+    }
+    
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        // Process form
+        $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+        
+        // Init data
+        $data = [
+            'token' => $token,
+            'password' => trim($_POST['password']),
+            'confirmPassword' => trim($_POST['confirmPassword']),
+            'password_err' => '',
+            'confirmPassword_err' => ''
+        ];
+        
+        // Validate Password
+        if(empty($data['password'])) {
+            $data['password_err'] = 'Please enter a password';
+        } elseif(strlen($data['password']) < 8) {
+            $data['password_err'] = 'Password must be at least 8 characters long';
+        } elseif(!preg_match('/[A-Z]/', $data['password'])) {
+            $data['password_err'] = 'Password must contain at least one uppercase letter';
+        } elseif(!preg_match('/[a-z]/', $data['password'])) {
+            $data['password_err'] = 'Password must contain at least one lowercase letter';
+        } elseif(!preg_match('/\d/', $data['password'])) {
+            $data['password_err'] = 'Password must contain at least one number';
+        } elseif(!preg_match('/[\W_]/', $data['password'])) {
+            $data['password_err'] = 'Password must contain at least one special character';
+        }
+        
+        // Validate Confirm Password
+        if(empty($data['confirmPassword'])) {
+            $data['confirmPassword_err'] = 'Please confirm password';
+        } elseif($data['password'] != $data['confirmPassword']) {
+            $data['confirmPassword_err'] = 'Passwords do not match';
+        }
+        
+        // Make sure errors are empty
+        if(empty($data['password_err']) && empty($data['confirmPassword_err'])) {
+            // Get user email from token
+            $userEmail = $this->userModel->getEmailFromToken($token);
+            
+            // Hash Password
+            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+            
+            // Update password
+            if($this->userModel->updatePassword($userEmail, $data['password'])) {
+                // Invalidate token
+                $this->userModel->invalidateToken($token);
+                
+                flash('password_message', 'Your password has been reset successfully');
+                redirect('users/login');
+            } else {
+                $data['password_err'] = 'Something went wrong. Please try again.';
+                $this->view('components/resetPassword', $data);
+            }
+        } else {
+            // Load view with errors
+            $this->view('components/resetPassword', $data);
+        }
+    } else {
+        // Init data
+        $data = [
+            'token' => $token,
+            'password' => '',
+            'confirmPassword' => '',
+            'password_err' => '',
+            'confirmPassword_err' => ''
+        ];
+        
+        // Load view
+        $this->view('components/resetPassword', $data);
+    }
+}
+
+private function sendResetEmail($email, $token) {
+    // Load PHPMailer
+    require APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
+    require APPROOT . '/libraries/PHPMailer/src/SMTP.php';
+    require APPROOT . '/libraries/PHPMailer/src/Exception.php';
+    
+    $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+    
+    try {
+        $mail->SMTPDebug = 2;
+        // Server settings
+        $mail->isSMTP();
+        $mail->Host = SMTP_HOST;  // This will use the value from your emailConfig.php
+        $mail->SMTPAuth = true;
+        $mail->Username = SMTP_USERNAME;  // This will use the value from your emailConfig.php
+        $mail->Password = SMTP_PASSWORD;  // This will use the value from your emailConfig.php
+        $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port = SMTP_PORT;  // This will use the value from your emailConfig.php
+
+        // Disable SSL certificate verification (for development only)
+        $mail->SMTPOptions = array(
+            'ssl' => array(
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+                'allow_self_signed' => true
+            )
+        );
+
+        // Recipients
+        $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);  // Using values from emailConfig.php
+        $mail->addAddress($email);
+        
+        // Content
+        $mail->isHTML(true);
+        $mail->Subject = 'Password Reset Request';
+        
+        $resetLink = URLROOT . '/users/resetPassword/' . $token;
+        
+        $mail->Body = '
+            <h2>Password Reset Request</h2>
+            <p>You have requested to reset your password.</p>
+            <p>Please click the link below to reset your password:</p>
+            <p><a href="' . $resetLink . '">Reset Password</a></p>
+            <p>This link will expire in 1 hour.</p>
+            <p>If you did not request this, please ignore this email.</p>
+        ';
+        
+        $mail->send();
+        return true;
+    } catch (Exception $e) {
+        error_log("Mailer Error: " . $mail->ErrorInfo);
+        echo "Mailer Error: " . $mail->ErrorInfo;
+        return false;
+    }
+}
     }
 
 ?>

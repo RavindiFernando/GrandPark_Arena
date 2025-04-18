@@ -119,19 +119,19 @@ button:hover {
 }
 
 
-.register {
+.register, .forgotPassword {
     font-size: 14px;
     color: #000000;
     margin-top: 15px;
     margin-left: 10px;
 }
 
-.register a {
+.register a, .forgotPassword a {
     color: #fff;
     text-decoration: underline;
     font-weight: bold;
 }
 
-.register a:hover {
+.register a:hover , .forgotPassword a:hover {
     text-decoration: underline;
 }
