@@ -17,89 +17,8 @@ authCheck(['Manager'])
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
-</head>
-
-<body>
-    <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <div class="reports-page">
-        <header>
-            <h3>Generate Reports</h3>
-            <p>Select and generate reports to monitor and analyze operations effectively.</p>
-        </header>
-        <br />
-        <div class="reports-grid">
-            <!-- Academy Reports -->
-            <div class="report-box">
-                <h4>Academy Reports</h4>
-                <ul>
-                    <li>
-                        <span>Monthly Fees Report</span>
-                        <button class="btn-generate" data-report="monthlyFees">Generate</button>
-                    </li>
-                    <li>
-                        <span>Kits & Equipment Purchasing Report</span>
-                        <button class="btn-generate" data-report="kitsPurchasing">Generate</button>
-                    </li>
-                    <li>
-                        <span>New Registration Report</span>
-                        <button class="btn-generate" data-report="newRegistration">Generate</button>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Session-Related Reports -->
-            <div class="report-box">
-                <h4>Session-Related Reports</h4>
-                <ul>
-                    <li>
-                        <span>Private Sessions Report</span>
-                        <button class="btn-generate" data-report="privateSessions">Generate</button>
-                    </li>
-                    <li>
-                        <span>New General Player Registration Report</span>
-                        <button class="btn-generate" data-report="generalPlayerRegistration">Generate</button>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Events Reports -->
-            <div class="report-box">
-                <h4>Events Reports</h4>
-                <ul>
-                    <li>
-                        <span>Event Booking & Income Report</span>
-                        <button class="btn-generate" data-report="eventBooking">Generate</button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Report Modal -->
-        <div id="reportModal" class="modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <div id="reportContent">
-                    <!-- Report content will be loaded here -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Month Selection Modal for Reports -->
-<div id="monthSelectionModal" class="modal">
-    <div class="modal-content" style="max-width: 400px;">
-        <span class="close" id="closeMonthModal">&times;</span>
-        <h3 id="monthSelectionModalTitle">Select Month</h3>
-        <div class="month-selector">
-            <input type="month" id="monthSelector" min="2024-01" max="<?php echo date('Y-m'); ?>" value="<?php echo date('Y-m'); ?>">
-            <button id="generateMonthlyReport" class="btn-action" data-report-type="monthlyFees">Generate Report</button>
-        </div>
-    </div>
-</div>
-
-    </div>
-
     
-<style>
+    <style>
 /* Modal styles */
 .modal {
 display: none;
@@ -446,8 +365,88 @@ overflow-x: auto;
 }
 }
 </style>
-</body>
+</head>
 
+<body>
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
+    <div class="reports-page">
+        <header>
+            <h3>Generate Reports</h3>
+            <p>Select and generate reports to monitor and analyze operations effectively.</p>
+        </header>
+        <br />
+        <div class="reports-grid">
+            <!-- Academy Reports -->
+            <div class="report-box">
+                <h4>Academy Reports</h4>
+                <ul>
+                    <li>
+                        <span>Monthly Fees Report</span>
+                        <button class="btn-generate" data-report="monthlyFees">Generate</button>
+                    </li>
+                    <li>
+                        <span>Kits & Equipment Purchasing Report</span>
+                        <button class="btn-generate" data-report="kitsPurchasing">Generate</button>
+                    </li>
+                    <li>
+                        <span>New Registration Report</span>
+                        <button class="btn-generate" data-report="newRegistration">Generate</button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Session-Related Reports -->
+            <div class="report-box">
+                <h4>Session-Related Reports</h4>
+                <ul>
+                    <li>
+                        <span>Private Sessions Report</span>
+                        <button class="btn-generate" data-report="privateSessions">Generate</button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Events Reports -->
+            <div class="report-box">
+                <h4>Events Reports</h4>
+                <ul>
+                    <li>
+                        <span>Event Booking & Income Report</span>
+                        <button class="btn-generate" data-report="eventBooking">Generate</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Report Modal -->
+        <div id="reportModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="reportContent">
+                    <!-- Report content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Month Selection Modal for Reports -->
+<div id="monthSelectionModal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+        <span class="close" id="closeMonthModal">&times;</span>
+        <h3 id="monthSelectionModalTitle">Select Month</h3>
+        <div class="month-selector">
+            <input type="month" id="monthSelector" min="2024-01" max="<?php echo date('Y-m'); ?>" value="<?php echo date('Y-m'); ?>">
+            <button id="generateMonthlyReport" class="btn-action" data-report-type="monthlyFees">Generate Report</button>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+
+
+</body>
+<script src="/GPA-FrontEnd/public/js/manager/reportGeneration.js"></script>  
 </html>
 
 
