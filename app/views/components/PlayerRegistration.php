@@ -55,35 +55,63 @@
 </style>
 
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // For General Player Form
-        const togglePassword1 = document.getElementById('togglePassword1');
-        const password1 = document.getElementById('password1');
-        const toggleConfirmPassword1 = document.getElementById('toggleConfirmPassword1');
-        const confirmPassword1 = document.getElementById('confirmPassword1');
-
-        // For Academy Player Form
-        const togglePassword2 = document.getElementById('togglePassword2');
-        const password2 = document.getElementById('password2');
-        const toggleConfirmPassword2 = document.getElementById('toggleConfirmPassword2');
-        const confirmPassword2 = document.getElementById('confirmPassword2');
-
-        function togglePasswordVisibility(toggleButton, passwordField) {
-            toggleButton.addEventListener('click', () => {
-                const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
-                passwordField.setAttribute('type', type);
-                toggleButton.classList.toggle('fa-eye-slash');
-            });
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle password visibility for general player form
+    const togglePassword1 = document.getElementById('togglePassword1');
+    const password1 = document.getElementById('password1');
+    
+    const toggleConfirmPassword1 = document.getElementById('toggleConfirmPassword1');
+    const confirmPassword1 = document.getElementById('confirmPassword1');
+    
+    // Toggle password visibility for academy player form
+    const togglePassword2 = document.getElementById('togglePassword2');
+    const password2 = document.getElementById('password2');
+    
+    const toggleConfirmPassword2 = document.getElementById('toggleConfirmPassword2');
+    const confirmPassword2 = document.getElementById('confirmPassword2');
+    
+    // Add event listeners for general player form
+    if(togglePassword1 && password1) {
+        togglePassword1.addEventListener('click', function() {
+            togglePasswordVisibility(password1, togglePassword1);
+        });
+    }
+    
+    if(toggleConfirmPassword1 && confirmPassword1) {
+        toggleConfirmPassword1.addEventListener('click', function() {
+            togglePasswordVisibility(confirmPassword1, toggleConfirmPassword1);
+        });
+    }
+    
+    // Add event listeners for academy player form
+    if(togglePassword2 && password2) {
+        togglePassword2.addEventListener('click', function() {
+            togglePasswordVisibility(password2, togglePassword2);
+        });
+    }
+    
+    if(toggleConfirmPassword2 && confirmPassword2) {
+        toggleConfirmPassword2.addEventListener('click', function() {
+            togglePasswordVisibility(confirmPassword2, toggleConfirmPassword2);
+        });
+    }
+    
+    // Function to toggle password visibility
+    function togglePasswordVisibility(passwordField, toggleIcon) {
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordField.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
         }
+    }
+});
 
-        // Setup toggle functionality for all password fields
-        togglePasswordVisibility(togglePassword1, password1);
-        togglePasswordVisibility(toggleConfirmPassword1, confirmPassword1);
-        togglePasswordVisibility(togglePassword2, password2);
-        togglePasswordVisibility(toggleConfirmPassword2, confirmPassword2);
-    });
+
 </script>
-
 
 <body>
     <div class="lg-container">
@@ -161,114 +189,132 @@
                 </form>
 
                 <!-- Academy Player Form -->
-                <form class="signup-container" id="sign_up" method="POST" action="/GPA-FrontEnd/users/registerAcademyRequest">
-                    <div class="academy-notice">
-                        <strong>Note:</strong> Academy player registrations require admin approval. You will be notified after approval.
-                    </div>
-                    
-                    <div class="input-icon">
-                        <input class="input-i" type="text" name="firstName" required placeholder="First Name">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <span class="form-invalid"><?php echo isset($data['firstName_err']) ? $data['firstName_err'] : ''; ?></span>
+<form class="signup-container" id="sign_up" method="POST" action="/GPA-FrontEnd/users/registerAcademyRequest">
+    <div class="academy-notice">
+        <strong>Note:</strong> Academy player registrations require admin approval. You will be notified after approval.
+    </div>
+    
+    <div class="input-icon">
+        <input class="input-i" type="text" name="firstName" value="<?php echo isset($data['academyData']['firstName']) ? htmlspecialchars($data['academyData']['firstName']) : ''; ?>" required placeholder="First Name">
+        <i class="fas fa-user"></i>
+    </div>
+    <span class="form-invalid"><?php echo isset($data['academyData']['firstName_err']) ? $data['academyData']['firstName_err'] : ''; ?></span>
 
-                    <div class="input-icon">
-                        <input class="input-i" type="text" name="lastName" required placeholder="Last Name">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <span class="form-invalid"><?php echo isset($data['lastName_err']) ? $data['lastName_err'] : ''; ?></span>
+    <div class="input-icon">
+        <input class="input-i" type="text" name="lastName" value="<?php echo isset($data['academyData']['lastName']) ? htmlspecialchars($data['academyData']['lastName']) : ''; ?>" required placeholder="Last Name">
+        <i class="fas fa-user"></i>
+    </div>
+    <span class="form-invalid"><?php echo isset($data['academyData']['lastName_err']) ? $data['academyData']['lastName_err'] : ''; ?></span>
 
-                    <div class="input-icon">
-                        <input class="input-i" type="date" name="dateOfBirth" required>
-                        <i class="fas fa-calendar"></i>
-                    </div>
-                    <span class="form-invalid"><?php echo isset($data['dateOfBirth_err']) ? $data['dateOfBirth_err'] : ''; ?></span>
+    <div class="input-icon">
+        <input class="input-i" type="date" name="dateOfBirth" value="<?php echo isset($data['academyData']['dateOfBirth']) ? htmlspecialchars($data['academyData']['dateOfBirth']) : ''; ?>" required>
+        <i class="fas fa-calendar"></i>
+    </div>
+    <span class="form-invalid"><?php echo isset($data['academyData']['dateOfBirth_err']) ? $data['academyData']['dateOfBirth_err'] : ''; ?></span>
 
-                    <div class="input-icon">
-                        <select class="input-i" name="gender" required>
-                            <option value="" disabled selected>Select Gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                        </select>
-                        <i class="fas fa-venus-mars"></i>
-                    </div>
+    <div class="input-icon">
+        <select class="input-i" name="gender" required>
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Male" <?php echo isset($data['academyData']['gender']) && $data['academyData']['gender'] == 'Male' ? 'selected' : ''; ?>>Male</option>
+            <option value="Female" <?php echo isset($data['academyData']['gender']) && $data['academyData']['gender'] == 'Female' ? 'selected' : ''; ?>>Female</option>
+        </select>
+        <i class="fas fa-venus-mars"></i>
+    </div>
 
-                    <div class="input-icon">
-                        <input class="input-i" type="tel" name="contactNumber" required placeholder="Contact Number">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ? $data['contactNumber_err'] : ''; ?></span>
+    <div class="input-icon">
+        <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['academyData']['contactNumber']) ? htmlspecialchars($data['academyData']['contactNumber']) : ''; ?>" required placeholder="Contact Number">
+        <i class="fas fa-phone"></i>
+    </div>
+    <span class="form-invalid"><?php echo isset($data['academyData']['contactNumber_err']) ? $data['academyData']['contactNumber_err'] : ''; ?></span>
 
-                    <div class="input-icon">
-                        <input class="input-i" type="email" name="email" required placeholder="Enter email">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
+    <div class="input-icon">
+        <input class="input-i" type="email" name="email" value="<?php echo isset($data['academyData']['email']) ? htmlspecialchars($data['academyData']['email']) : ''; ?>" required placeholder="Enter email">
+        <i class="fas fa-envelope"></i>
+    </div>
+    <span class="form-invalid"><?php echo isset($data['academyData']['email_err']) ? $data['academyData']['email_err'] : ''; ?></span>
 
-                    <div class="input-icon">
-                        <input class="input-i" type="text" name="parentName" required placeholder="Parent Name">
-                        <i class="fas fa-user-friends"></i>
-                    </div>
+    <div class="input-icon">
+        <input class="input-i" type="text" name="parentName" value="<?php echo isset($data['academyData']['parentName']) ? htmlspecialchars($data['academyData']['parentName']) : ''; ?>" required placeholder="Parent Name">
+        <i class="fas fa-user-friends"></i>
+    </div>
 
-                    <div class="input-icon">
-                        <input class="input-i" type="text" name="medicalIssues" placeholder="Medical Issue (if any)">
-                        <i class="fas fa-notes-medical"></i>
-                    </div>
+    <div class="input-icon">
+        <input class="input-i" type="text" name="medicalIssues" value="<?php echo isset($data['academyData']['medicalIssues']) ? htmlspecialchars($data['academyData']['medicalIssues']) : ''; ?>" placeholder="Medical Issue (if any)">
+        <i class="fas fa-notes-medical"></i>
+    </div>
 
-                    <div class="input-icon">
-                        <div class="password-container">
-                            <input class="input-i" type="password" name="password" id="password2" required placeholder="Enter password">
-                            <i class="fas fa-lock"></i>
-                            <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
-                        </div>
-                    </div>
-                    <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
+    <div class="input-icon">
+        <div class="password-container">
+            <input class="input-i" type="password" name="password" id="password2" value="<?php echo isset($data['academyData']['password']) ? htmlspecialchars($data['academyData']['password']) : ''; ?>" required placeholder="Enter password">
+            <i class="fas fa-lock"></i>
+            <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
+        </div>
+    </div>
+    <span class="form-invalid"><?php echo isset($data['academyData']['password_err']) ? $data['academyData']['password_err'] : ''; ?></span>
 
-                    <div class="input-icon">
-                        <div class="password-container">
-                            <input class="input-i" type="password" name="confirmPassword" id="confirmPassword2" required placeholder="Confirm password">
-                            <i class="fas fa-lock"></i>
-                            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword2"></i>
-                        </div>
-                    </div>
-                    <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ? $data['confirmPassword_err'] : ''; ?></span>
+    <div class="input-icon">
+        <div class="password-container">
+            <input class="input-i" type="password" name="confirmPassword" id="confirmPassword2" value="<?php echo isset($data['academyData']['confirmPassword']) ? htmlspecialchars($data['academyData']['confirmPassword']) : ''; ?>" required placeholder="Confirm password">
+            <i class="fas fa-lock"></i>
+            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword2"></i>
+        </div>
+    </div>
+    <span class="form-invalid"><?php echo isset($data['academyData']['confirmPassword_err']) ? $data['academyData']['confirmPassword_err'] : ''; ?></span>
 
-                    <div class="form-register">
-                        <center><input class="button" type="submit" value="Submit"></center>
-                    </div>
-                    <span style="color: white;margin-left:160px;">Already have an account? <a href="/GPA-FrontEnd/users/login">Login</a></span>
-                </form>
+    <div class="form-register">
+        <center><input class="button" type="submit" value="Submit"></center>
+    </div>
+    <span style="color: white;margin-left:160px;">Already have an account? <a href="/GPA-FrontEnd/users/login">Login</a></span>
+</form>
+
             </div>
         </div>
         <div class="right-c"></div>
     </div>
-
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const lgi = document.getElementById('lgi');
-            const sgi = document.getElementById('sgi');
-            const loginForm = document.querySelector('.login-container');
-            const signupForm = document.querySelector('.signup-container');
+    document.addEventListener('DOMContentLoaded', () => {
+        const lgi = document.getElementById('lgi');
+        const sgi = document.getElementById('sgi');
+        const loginForm = document.querySelector('.login-container');
+        const signupForm = document.querySelector('.signup-container');
 
-            lgi.addEventListener('click', () => {
-                loginForm.style.transform = 'translateX(0)';
-                loginForm.style.opacity = '1';
-                signupForm.style.transform = 'translateX(100%)';
-                signupForm.style.opacity = '0';
-                lgi.classList.add('active');
-                sgi.classList.remove('active');
-            });
+        // Function to switch to general player tab
+        function switchToGeneralPlayer() {
+            loginForm.style.transform = 'translateX(0)';
+            loginForm.style.opacity = '1';
+            signupForm.style.transform = 'translateX(100%)';
+            signupForm.style.opacity = '0';
+            lgi.classList.add('active');
+            sgi.classList.remove('active');
+        }
 
-            sgi.addEventListener('click', () => {
-                signupForm.style.transform = 'translateX(0)';
-                signupForm.style.opacity = '1';
-                loginForm.style.transform = 'translateX(-100%)';
-                loginForm.style.opacity = '0';
-                sgi.classList.add('active');
-                lgi.classList.remove('active');
-            });
-        });
-    </script>
+        // Function to switch to academy player tab
+        function switchToAcademyPlayer() {
+            signupForm.style.transform = 'translateX(0)';
+            signupForm.style.opacity = '1';
+            loginForm.style.transform = 'translateX(-100%)';
+            loginForm.style.opacity = '0';
+            sgi.classList.add('active');
+            lgi.classList.remove('active');
+        }
+
+        // Add click event listeners
+        lgi.addEventListener('click', switchToGeneralPlayer);
+        sgi.addEventListener('click', switchToAcademyPlayer);
+
+        // Check if we need to activate a specific tab based on server data
+        <?php if(isset($data['activeTab']) && $data['activeTab'] === 'academy'): ?>
+            // Switch to academy tab
+            switchToAcademyPlayer();
+        <?php else: ?>
+            // Default to general player tab
+            switchToGeneralPlayer();
+        <?php endif; ?>
+    });
+</script>
+
+    
+
 </body>
 
 </html>

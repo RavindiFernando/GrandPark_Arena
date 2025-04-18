@@ -1,4 +1,6 @@
-
+<?php
+    require_once APPROOT . '/helpers/flash_helper.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,21 +52,80 @@
             text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
         }
 
-
-
-
-</style>
-</head>
+        .flash-message-container {
+        position: fixed;
+        top: 70px; /* Adjust based on your navbar height */
+        right: 20px;
+        width: 300px; /* Smaller width */
+        max-width: 90%;
+        z-index: 1000;
+    }
+    
+    .alert {
+        padding: 12px 15px;
+        margin: 0;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        position: relative;
+        animation: slideIn 0.5s ease-out forwards;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .alert-success {
+        background-color: #1e3932;
+        color: #ffffff;
+        border-left: 5px solid #4CAF50;
+    }
+    
+    .alert-success::before {
+        content: '✓';
+        font-size: 16px;
+        margin-right: 10px;
+        color: #4CAF50;
+    }
+    
+    @keyframes slideIn {
+        0% {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        100% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    /* Close button for flash message */
+    .close-flash {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #ffffff;
+        font-size: 18px;
+        opacity: 0.7;
+        transition: opacity 0.3s;
+    }
+    
+    .close-flash:hover {
+        opacity: 1;
+    }
+        </style>
+        </head>
 <body>
 
 
 
 <div class="navbar">
 <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!-- <script>
-        localStorage.setItem('userRole', 'coach');
- </script> -->
 </div>     
+<div class="flash-message-container" style="<?php echo !isset($_SESSION['flash_messages']['register_success']) ? 'display: none;' : ''; ?>">
+    <?php flash('register_success'); ?>
+</div>
+
 <div class="container">
         <!-- Left Section with Image -->
 
@@ -119,6 +180,50 @@ document.addEventListener('DOMContentLoaded', function() {
         this.classList.toggle('fa-eye-slash');
     });
 });
+
+// Flash message handling
+document.addEventListener('DOMContentLoaded', function() {
+    const flashMessageContainer = document.querySelector('.flash-message-container');
+    const flashMessage = document.querySelector('.alert');
+    
+    // Only process if a flash message exists
+    if (flashMessage) {
+        // Show the container
+        flashMessageContainer.style.display = 'block';
+        
+        // Add close button to flash message
+        const closeButton = document.createElement('span');
+        closeButton.innerHTML = '&times;';
+        closeButton.className = 'close-flash';
+        flashMessage.appendChild(closeButton);
+        
+        // Auto-dismiss after 5 seconds
+        const autoDismissTimeout = setTimeout(function() {
+            dismissFlashMessage(flashMessage);
+        }, 15000);
+        
+        // Manual dismiss on click
+        closeButton.addEventListener('click', function() {
+            clearTimeout(autoDismissTimeout);
+            dismissFlashMessage(flashMessage);
+        });
+    }
+    
+    function dismissFlashMessage(element) {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(-20px)';
+        element.style.transition = 'opacity 0.5s, transform 0.5s';
+        
+        setTimeout(function() {
+            if (element.parentNode) {
+                element.parentNode.removeChild(element);
+                // Hide the container after removing the message
+                flashMessageContainer.style.display = 'none';
+            }
+        }, 500);
+    }
+});
+
 
     </script>
     <script src="/GPA-FrontEnd/public/js/components/userlogin.js"></script>
