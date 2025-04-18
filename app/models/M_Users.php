@@ -125,16 +125,15 @@
         $row = $this->db->single();
         
         if($this->db->rowCount() > 0) {
-            // Update existing token
-            $this->db->query('UPDATE password_resets SET token = :token, expires = :expires, created_at = NOW() WHERE email = :email');
+            // Update existing token - use MySQL's DATE_ADD function to set expiration
+            $this->db->query('UPDATE password_resets SET token = :token, expires = DATE_ADD(NOW(), INTERVAL 30 MINUTE), created_at = NOW() WHERE email = :email');
         } else {
-            // Create new token record
-            $this->db->query('INSERT INTO password_resets (email, token, expires, created_at) VALUES (:email, :token, :expires, NOW())');
+            // Create new token record - use MySQL's DATE_ADD function to set expiration
+            $this->db->query('INSERT INTO password_resets (email, token, expires, created_at) VALUES (:email, :token, DATE_ADD(NOW(), INTERVAL 30 MINUTE), NOW())');
         }
         
         $this->db->bind(':email', $email);
         $this->db->bind(':token', $token);
-        $this->db->bind(':expires', $expires);
         
         return $this->db->execute();
     }

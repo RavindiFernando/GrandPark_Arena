@@ -61,20 +61,23 @@
         }
 
         button {
-            width: 100%;
-            padding: 12px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-bottom: 15px;
-        }
+    padding: 12px 20px;
+    background-color: #9B0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    width: 80%;
+    transition: all 0.3s ease;
+    margin-right: 32px;
+    font-weight: bold;
+}
 
-        button:hover {
-            background-color: #45a049;
-        }
+button:hover {
+    background-color: #8b0000;
+}
+
         
         a {
             color: #4CAF50;

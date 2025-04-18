@@ -775,13 +775,12 @@ public function forgotPassword() {
         if(empty($data['email_err'])) {
             // Generate token
             $token = bin2hex(random_bytes(32));
-            $expires = date('Y-m-d H:i:s', time() + 3600); // Token expires in 1 hour
             
             // Store token in database
-            if($this->userModel->storeResetToken($data['email'], $token, $expires)) {
+            if($this->userModel->storeResetToken($data['email'], $token, null)) {
                 // Send email with reset link
                 if($this->sendResetEmail($data['email'], $token)) {
-                    /* flash('password_message', 'Password reset link has been sent to your email'); */
+                    flash('password_message', 'Password reset link has been sent to your email. The link will expire in 30 minutes.');
                     redirect('users/login');
                 } else {
                     $data['email_err'] = 'Error sending email. Please try again.';
@@ -862,7 +861,7 @@ public function resetPassword($token = null) {
                 // Invalidate token
                 $this->userModel->invalidateToken($token);
                 
-                flash('password_message', 'Your password has been reset successfully');
+                flash('password_message', 'Your password has been reset successfully. You can now log in with your new password.', 'alert alert-success');
                 redirect('users/login');
             } else {
                 $data['password_err'] = 'Something went wrong. Please try again.';
@@ -930,7 +929,7 @@ private function sendResetEmail($email, $token) {
             <p>You have requested to reset your password.</p>
             <p>Please click the link below to reset your password:</p>
             <p><a href="' . $resetLink . '">Reset Password</a></p>
-            <p>This link will expire in 1 hour.</p>
+            <p>This link will expire in 30 minutes.</p>
             <p>If you did not request this, please ignore this email.</p>
         ';
         
