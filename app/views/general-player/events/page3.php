@@ -355,7 +355,10 @@
     color: #ccc;
 }
 
-    
+
+
+
+
     </style>
 
 <script>
@@ -433,9 +436,10 @@ function filterByDate() {
 
     <div class="tournament-container">
         <div class="tab-header">
-            <button class="tab-button active" id="upcoming-button">Pending</button>
+            <button class="tab-button active" id="upcoming-button">Request</button>
             <button class="tab-button" id="completed-button">Upcoming</button>
             <button class="tab-button" id="complet-button">Completed</button>
+            <button class="tab-button" id="cancelled-button">Cancel Booking</button>
         </div>
         <div class="header">
             <div class="category-filter">
@@ -446,8 +450,8 @@ function filterByDate() {
             </div>
         </div>
         
-        <!-- Pending Section -->
-        <div class="tournament-table" id="upcoming-section">
+ <!-- Pending Section -->
+ <div class="tournament-table" id="upcoming-section">
             <div class="table-row1">
                
                 <div class="table-cell head4">Date</div>
@@ -456,7 +460,7 @@ function filterByDate() {
                 <div class="table-cell head7">Type</div>
                 
                 <div class="table-cell head9">Status</div>
-                <!--<div class="table-cell head10">Pay Status</div>-->
+                <div class="table-cell head10">Reason</div>
                 <div class="table-cell head1">Payment</div>
                 <div class="table-cell head"></div>
             </div>
@@ -476,10 +480,17 @@ function filterByDate() {
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
                             <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
-
+                            <div class="table-cell head2 payment">
+                        <?php 
+                        // Display reason only if status is not pending
+                        if (strtolower($booking->status) !== 'pending'): 
+                            echo htmlspecialchars($booking->cancel_reason ?? 'Not provided');
+                        endif;
+                        ?>
+                    </div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
-                               
+                                <button class="button-primary1" onclick="showPopup(event)">Payment</button>
                                 <?php if ($booking->status !== 'declined'): ?>
                             <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
                         <?php else: ?>
@@ -523,7 +534,7 @@ function filterByDate() {
             $hasUpcomingBookings = false;
             if (!empty($data['bookings'])): 
                 foreach ($data['bookings'] as $booking):
-                    if (strtotime($booking->date) >= strtotime('today') && ($booking->pay_status == 'paid' || $booking->status == 'confirmed')):
+                    if (strtotime($booking->date) >= strtotime('today') && ($booking->pay_status == 'paid' || $booking->status == 'confirmed')&&($booking->status !== 'cancel')):
                         $hasUpcomingBookings = true;
             ?>
                         <div class="table-row2">
@@ -583,8 +594,7 @@ function filterByDate() {
        <!-- <div class="table-cell head">Email</div>-->
         <div class="table-cell head7">Type</div>
         <!--<div class="table-cell head8">Contact no</div>-->
-        <div class="table-cell head9">Status</div>
-        <div class="table-cell head10">Pay Status</div>
+   
         <div class="table-cell head">Payment</div>
     </div>
 
@@ -602,8 +612,6 @@ function filterByDate() {
 
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
 
-                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
-                    <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>
     <?php
@@ -615,6 +623,61 @@ function filterByDate() {
         <p class="no-bookings-message">No bookings found.</p>
     <?php endif; ?>
 </div>
+
+        <!-- Cancelled Bookings Section -->
+<div class="tournament-table" id="cancelled-section" style="display:none;">
+    <div class="table-row1">
+        <div class="table-cell head4">Date</div>
+        <div class="table-cell head5">Time</div>
+        <div class="table-cell head7">Type</div>
+        <div class="table-cell head9">Status</div>
+        <div class="table-cell head10">Reason</div>
+        <div class="table-cell head">Payment</div>
+        <div class="table-cell head"></div>
+    </div>
+
+    <?php 
+    $hasCancelledBookings = false;
+    if (!empty($data['bookings'])): 
+        foreach ($data['bookings'] as $booking):
+            if ($booking->status == 'cancel' ):
+                $hasCancelledBookings = true;
+    ?>
+                <div class="table-row2">
+                    <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+                    <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
+                    <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                    <div class="table-cell head2 reason"><?php echo htmlspecialchars($booking->cancel_reason ?? 'Not provided'); ?></div>
+                    <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
+                    <div class="table-cell head2 payment"><?php if ($booking->status !== 'cancel'): ?>
+    <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+<?php else: ?>
+    
+    <?php
+    // Extract only the numeric part of the payment value
+    $paymentNumeric = preg_replace('/[^0-9.]/', '', $booking->payment);
+    $bookingDate = $booking->date;
+    ?>
+
+    
+        <!-- Display button that shows refund popup -->
+        <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
+    Collect
+</button>
+<?php endif; ?></div>
+                    
+                </div>
+    <?php 
+            endif;
+        endforeach;
+    endif;
+    
+    if (!$hasCancelledBookings): ?>
+        <p class="no-bookings-message">No cancelled bookings found.</p>
+    <?php endif; ?>
+</div>
+
 
     </div>
 

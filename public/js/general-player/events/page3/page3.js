@@ -153,50 +153,70 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     
         // Function to handle section switching (Upcoming/Completed)
-        document.addEventListener('DOMContentLoaded', function () {
-            const upcomingButton = document.getElementById('upcoming-button');
-            const completedButton = document.getElementById('completed-button');
-            const completButton = document.getElementById('complet-button');
-            const upcomingSection = document.getElementById('upcoming-section');
-            const completedSection = document.getElementById('completed-section');
-            const completedSection2 = document.getElementById('completed-section2'); // Add this
-            
+       // Function to handle section switching (Upcoming/Completed/Cancelled)
+document.addEventListener('DOMContentLoaded', function () {
+    const upcomingButton = document.getElementById('upcoming-button');
+    const completedButton = document.getElementById('completed-button');
+    const completButton = document.getElementById('complet-button');
+    const cancelledButton = document.getElementById('cancelled-button'); // Add this line
+    const upcomingSection = document.getElementById('upcoming-section');
+    const completedSection = document.getElementById('completed-section');
+    const completedSection2 = document.getElementById('completed-section2');
+    const cancelledSection = document.getElementById('cancelled-section'); // Add this line
 
+    upcomingButton.addEventListener('click', () => {
+        upcomingSection.style.display = 'block';
+        completedSection.style.display = 'none';
+        completedSection2.style.display = 'none';
+        cancelledSection.style.display = 'none'; // Add this line
+        upcomingButton.classList.add('active');
+        completedButton.classList.remove('active');
+        completButton.classList.remove('active');
+        cancelledButton.classList.remove('active'); // Add this line
+    });
 
-            upcomingButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'block';
-                completedSection.style.display = 'none';
-                completedSection2.style.display = 'none';
-                upcomingButton.classList.add('active');
-                completedButton.classList.remove('active');
-                completButton.classList.remove('active');
-            });
-        
-            completedButton.addEventListener('click', () => {
-                completedSection.style.display = 'block';
-                upcomingSection.style.display = 'none';
-                completedSection2.style.display = 'none';
-                completedButton.classList.add('active');
-                upcomingButton.classList.remove('active');
-                completButton.classList.remove('active');
-            });
-        
-            completButton.addEventListener('click', () => {
-                completedSection2.style.display = 'block';
-                upcomingSection.style.display = 'none';
-                completedSection.style.display = 'none';
-                completButton.classList.add('active');
-                upcomingButton.classList.remove('active');
-                completedButton.classList.remove('active');
-            });
-    
-            // Attach event listener to the "Payment Process" button once
-            const paymentProcessButton = document.querySelector('.paying');
-            paymentProcessButton.addEventListener('click', dis);
-    
-            // Update payment button visibility based on status and payment
-            updatePaymentButtons();
-        });
+    completedButton.addEventListener('click', () => {
+        completedSection.style.display = 'block';
+        upcomingSection.style.display = 'none';
+        completedSection2.style.display = 'none';
+        cancelledSection.style.display = 'none'; // Add this line
+        completedButton.classList.add('active');
+        upcomingButton.classList.remove('active');
+        completButton.classList.remove('active');
+        cancelledButton.classList.remove('active'); // Add this line
+    });
+
+    completButton.addEventListener('click', () => {
+        completedSection2.style.display = 'block';
+        upcomingSection.style.display = 'none';
+        completedSection.style.display = 'none';
+        cancelledSection.style.display = 'none'; // Add this line
+        completButton.classList.add('active');
+        upcomingButton.classList.remove('active');
+        completedButton.classList.remove('active');
+        cancelledButton.classList.remove('active'); // Add this line
+    });
+
+    // Add new event listener for cancelled button
+    cancelledButton.addEventListener('click', () => {
+        cancelledSection.style.display = 'block';
+        upcomingSection.style.display = 'none';
+        completedSection.style.display = 'none';
+        completedSection2.style.display = 'none';
+        cancelledButton.classList.add('active');
+        upcomingButton.classList.remove('active');
+        completedButton.classList.remove('active');
+        completButton.classList.remove('active');
+    });
+
+    // Attach event listener to the "Payment Process" button once
+    const paymentProcessButton = document.querySelector('.paying');
+    paymentProcessButton.addEventListener('click', dis);
+
+    // Update payment button visibility based on status and payment
+    updatePaymentButtons();
+});
+
     
         function showPopup1(event, eventId, status, payStatus) {
             console.log("eventId is:", eventId);
