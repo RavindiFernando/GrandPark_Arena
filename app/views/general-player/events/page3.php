@@ -349,6 +349,12 @@
     background-color: #666;
 }
 
+#refundPopup .large-refund-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ccc;
+}
+
     
     </style>
 
@@ -396,14 +402,7 @@ function filterByDate() {
 }
 
 
-
-
-
-
 </script>
-
-
-
 
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -551,9 +550,9 @@ function filterByDate() {
 
     
         <!-- Display button that shows refund popup -->
-        <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>')">
-        Collect
-    </button>
+        <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
+    Collect
+</button>
 <?php endif; ?>
 
 
@@ -659,15 +658,11 @@ function filterByDate() {
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
                     <button class="paying " >payment process</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
-                    
-
-                   
 
                 </div>
             </div>
         </div>
     </div>
-
 
     <!--second popup message-->
 
@@ -735,39 +730,7 @@ function filterByDate() {
 </div>
 
  <!--background color of popup-overlay  is affect to the black color of the backgrounf of popup message-->
-    
 
-
-<!--3rd popup message-->
-<!--
-<div class="cancelationModal"  >
-    <div class="cancelationContainer">
-        <h2 class="cancelTitle">Confirm Cancellation!</h2>
-        <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
-
-
-
-   
-
-
-
-        <label for="cancelReason" class="reasonLabel">Please let us know why you're cancelling?</label>
-        <textarea id="cancelReason" class="cancelReasonInput" rows="2"></textarea>
-
-        <p class="policyDetails">
-            <small>* Cancellations made at least 2 days in advance will be fully refunded. If cancelled less than 2 days before the session, a 30% fee will apply.</small>
-        </p>
-
-        <div class="cancelButtons">
-            <button class="backButton" onclick="hideModal()">Back</button>
-            
-            <button class="confirmCancelButton" id="12345">Cancel</button>
-        
-        </div>
-    </div>
-</div>
-
-    --> 
 
     </div>
     
@@ -811,8 +774,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 
-
-
 <!-- Add this new popup HTML at the bottom of the page, before the closing </body> tag -->
 <div id="refundPopup" class="popup-overlay" style="display: none;">
     <div class="popup-message">
@@ -841,8 +802,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Add this JavaScript to handle the refund popup -->
 <script>
-// Function to show the refund popup
-function showRefundPopup(event, payment, bookingDate) {
+function showRefundPopup(event, payment, bookingDate, cancelDate) {
     event.preventDefault();
     
     // Parse the payment as a number
@@ -857,24 +817,28 @@ function showRefundPopup(event, payment, bookingDate) {
         return;
     }
     
-    // Get current date and booking date
-    const currentDate = new Date();
+    // Get booking date and cancel date
     const bookingDateObj = new Date(bookingDate);
+    const cancelDateObj = cancelDate ? new Date(cancelDate) : new Date(); // Use current date as fallback
     
-    // Calculate days difference
-    const timeDiff = bookingDateObj.getTime() - currentDate.getTime();
+    // Calculate days difference between booking date and cancellation date
+    const timeDiff = bookingDateObj.getTime() - cancelDateObj.getTime();
     const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
     
     let refundText;
     
-    // If current date is less than 3 days from booking date, show 60% refund
+    // If cancellation date is less than 3 days from booking date, show 60% refund
     if (daysDiff <= 3 && daysDiff > 0) {
         const refundAmount = Math.floor(payment * 0.6);
-        refundText = `Come to  collect Refund amount: ${refundAmount}`;
+        refundText = `Come to collect Refund amount: ${refundAmount}`;
     } else {
         // Otherwise show full amount
-        refundText = `Come To collect Refund amount: ${payment}`;
+        refundText = `Come to collect Refund amount: ${payment}`;
     }
+
+    const refundElement = document.querySelector('#refundPopup .refund-amount');
+refundElement.textContent = refundText;
+refundElement.classList.add('large-refund-text');
     
     // Update the refund amount in the popup
     document.querySelector('#refundPopup .refund-amount').textContent = refundText;
@@ -889,14 +853,9 @@ function closeRefundPopup() {
 }
 </script>
 
-
-
-
-
     <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time();?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js?v=<?php echo time();?>"></script>
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
-
 
 </html>

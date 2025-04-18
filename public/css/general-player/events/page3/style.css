@@ -170,6 +170,31 @@ th, td {
     height: auto; /* Remove fixed height */
 }
 
+#refundPopup .container {
+    width: 100%;
+    background-color: #2e2e2e;  /* Changed from #2c2c2c to #2e2e2e */
+    text-align: center;
+    
+}
+
+
+#refundPopup .button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+#refundPopup .close-btn {
+    background-color:red;
+    color: white;
+    
+}
+
+#refundPopup .info-text {
+    font-size: 15px;
+    color: #ccc;
+
+}
 
 
 
