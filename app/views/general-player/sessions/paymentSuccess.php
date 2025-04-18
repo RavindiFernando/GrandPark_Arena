@@ -93,7 +93,12 @@
             </p>
         </div>
         
-        <p><!-- A confirmation has been sent to your email. --> You can view your booked sessions in your account.</p>
+        <br>
+            <?php if (isset($data['email_sent']) && $data['email_sent']): ?>
+                A confirmation has been sent to your email. </br>
+            <?php endif; ?>
+            You can view your booked sessions in your account.
+        </p>
         
         <a href="<?php echo URLROOT; ?>/playerSessions" class="success-button">View Sessions</a>
     </div>

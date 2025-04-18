@@ -349,7 +349,16 @@
     background-color: #666;
 }
 
-    
+#refundPopup .large-refund-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+
+
+
+
     </style>
 
 <script>
@@ -396,14 +405,7 @@ function filterByDate() {
 }
 
 
-
-
-
-
 </script>
-
-
-
 
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -434,9 +436,10 @@ function filterByDate() {
 
     <div class="tournament-container">
         <div class="tab-header">
-            <button class="tab-button active" id="upcoming-button">Pending</button>
+            <button class="tab-button active" id="upcoming-button">Request</button>
             <button class="tab-button" id="completed-button">Upcoming</button>
             <button class="tab-button" id="complet-button">Completed</button>
+            <button class="tab-button" id="cancelled-button">Cancel Booking</button>
         </div>
         <div class="header">
             <div class="category-filter">
@@ -447,8 +450,8 @@ function filterByDate() {
             </div>
         </div>
         
-        <!-- Pending Section -->
-        <div class="tournament-table" id="upcoming-section">
+ <!-- Pending Section -->
+ <div class="tournament-table" id="upcoming-section">
             <div class="table-row1">
                
                 <div class="table-cell head4">Date</div>
@@ -457,7 +460,7 @@ function filterByDate() {
                 <div class="table-cell head7">Type</div>
                 
                 <div class="table-cell head9">Status</div>
-                <div class="table-cell head10">Pay Status</div>
+                <div class="table-cell head10">Reason</div>
                 <div class="table-cell head1">Payment</div>
                 <div class="table-cell head"></div>
             </div>
@@ -477,7 +480,14 @@ function filterByDate() {
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
                             <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
-                            <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
+                            <div class="table-cell head2 payment">
+                        <?php 
+                        // Display reason only if status is not pending
+                        if (strtolower($booking->status) !== 'pending'): 
+                            echo htmlspecialchars($booking->cancel_reason ?? 'Not provided');
+                        endif;
+                        ?>
+                    </div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
                                 <button class="button-primary1" onclick="showPopup(event)">Payment</button>
@@ -498,6 +508,7 @@ function filterByDate() {
             <?php endif; ?>
         </div>
     
+        
  
 
    
@@ -523,7 +534,7 @@ function filterByDate() {
             $hasUpcomingBookings = false;
             if (!empty($data['bookings'])): 
                 foreach ($data['bookings'] as $booking):
-                    if (strtotime($booking->date) >= strtotime('today') && ($booking->pay_status == 'paid' || $booking->status == 'confirmed')):
+                    if (strtotime($booking->date) >= strtotime('today') && ($booking->pay_status == 'paid' || $booking->status == 'confirmed')&&($booking->status !== 'cancel')):
                         $hasUpcomingBookings = true;
             ?>
                         <div class="table-row2">
@@ -551,9 +562,9 @@ function filterByDate() {
 
     
         <!-- Display button that shows refund popup -->
-        <button class="button-alt" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>')">
-        Display
-    </button>
+        <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
+    Collect
+</button>
 <?php endif; ?>
 
 
@@ -577,14 +588,13 @@ function filterByDate() {
 <!-- Completed Section -->
 <div class="tournament-table" id="completed-section2" style="display:none;">
     <div class="table-row6">
-        <div class="table-cell head3">Name</div>
+        <!--<div class="table-cell head3">Name</div>-->
         <div class="table-cell head4">Date</div>
         <div class="table-cell head5">Time</div>
        <!-- <div class="table-cell head">Email</div>-->
         <div class="table-cell head7">Type</div>
         <!--<div class="table-cell head8">Contact no</div>-->
-        <div class="table-cell head9">Status</div>
-        <div class="table-cell head10">Pay Status</div>
+   
         <div class="table-cell head">Payment</div>
     </div>
 
@@ -596,14 +606,12 @@ function filterByDate() {
                 $hasCompletedBookings = true;
     ?>
                 <div class="table-row2">
-                    <div class="table-cell head1 name"><?php echo htmlspecialchars($booking->name); ?></div>
+                    
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                     <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
 
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
 
-                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
-                    <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>
     <?php
@@ -615,6 +623,61 @@ function filterByDate() {
         <p class="no-bookings-message">No bookings found.</p>
     <?php endif; ?>
 </div>
+
+        <!-- Cancelled Bookings Section -->
+<div class="tournament-table" id="cancelled-section" style="display:none;">
+    <div class="table-row1">
+        <div class="table-cell head4">Date</div>
+        <div class="table-cell head5">Time</div>
+        <div class="table-cell head7">Type</div>
+        <div class="table-cell head9">Status</div>
+        <div class="table-cell head10">Reason</div>
+        <div class="table-cell head">Payment</div>
+        <div class="table-cell head"></div>
+    </div>
+
+    <?php 
+    $hasCancelledBookings = false;
+    if (!empty($data['bookings'])): 
+        foreach ($data['bookings'] as $booking):
+            if ($booking->status == 'cancel' ):
+                $hasCancelledBookings = true;
+    ?>
+                <div class="table-row2">
+                    <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
+                    <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
+                    <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                    <div class="table-cell head2 reason"><?php echo htmlspecialchars($booking->cancel_reason ?? 'Not provided'); ?></div>
+                    <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
+                    <div class="table-cell head2 payment"><?php if ($booking->status !== 'cancel'): ?>
+    <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
+<?php else: ?>
+    
+    <?php
+    // Extract only the numeric part of the payment value
+    $paymentNumeric = preg_replace('/[^0-9.]/', '', $booking->payment);
+    $bookingDate = $booking->date;
+    ?>
+
+    
+        <!-- Display button that shows refund popup -->
+        <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
+    Collect
+</button>
+<?php endif; ?></div>
+                    
+                </div>
+    <?php 
+            endif;
+        endforeach;
+    endif;
+    
+    if (!$hasCancelledBookings): ?>
+        <p class="no-bookings-message">No cancelled bookings found.</p>
+    <?php endif; ?>
+</div>
+
 
     </div>
 
@@ -659,15 +722,11 @@ function filterByDate() {
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
                     <button class="paying " >payment process</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
-                    
-
-                   
 
                 </div>
             </div>
         </div>
     </div>
-
 
     <!--second popup message-->
 
@@ -735,39 +794,7 @@ function filterByDate() {
 </div>
 
  <!--background color of popup-overlay  is affect to the black color of the backgrounf of popup message-->
-    
 
-
-<!--3rd popup message-->
-<!--
-<div class="cancelationModal"  >
-    <div class="cancelationContainer">
-        <h2 class="cancelTitle">Confirm Cancellation!</h2>
-        <p class="cancelSubtitle">Are you sure you want to permanently cancel this session?</p>
-
-
-
-   
-
-
-
-        <label for="cancelReason" class="reasonLabel">Please let us know why you're cancelling?</label>
-        <textarea id="cancelReason" class="cancelReasonInput" rows="2"></textarea>
-
-        <p class="policyDetails">
-            <small>* Cancellations made at least 2 days in advance will be fully refunded. If cancelled less than 2 days before the session, a 30% fee will apply.</small>
-        </p>
-
-        <div class="cancelButtons">
-            <button class="backButton" onclick="hideModal()">Back</button>
-            
-            <button class="confirmCancelButton" id="12345">Cancel</button>
-        
-        </div>
-    </div>
-</div>
-
-    --> 
 
     </div>
     
@@ -811,8 +838,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 
-
-
 <!-- Add this new popup HTML at the bottom of the page, before the closing </body> tag -->
 <div id="refundPopup" class="popup-overlay" style="display: none;">
     <div class="popup-message">
@@ -841,8 +866,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Add this JavaScript to handle the refund popup -->
 <script>
-// Function to show the refund popup
-function showRefundPopup(event, payment, bookingDate) {
+function showRefundPopup(event, payment, bookingDate, cancelDate) {
     event.preventDefault();
     
     // Parse the payment as a number
@@ -857,24 +881,28 @@ function showRefundPopup(event, payment, bookingDate) {
         return;
     }
     
-    // Get current date and booking date
-    const currentDate = new Date();
+    // Get booking date and cancel date
     const bookingDateObj = new Date(bookingDate);
+    const cancelDateObj = cancelDate ? new Date(cancelDate) : new Date(); // Use current date as fallback
     
-    // Calculate days difference
-    const timeDiff = bookingDateObj.getTime() - currentDate.getTime();
+    // Calculate days difference between booking date and cancellation date
+    const timeDiff = bookingDateObj.getTime() - cancelDateObj.getTime();
     const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
     
     let refundText;
     
-    // If current date is less than 3 days from booking date, show 60% refund
+    // If cancellation date is less than 3 days from booking date, show 60% refund
     if (daysDiff <= 3 && daysDiff > 0) {
         const refundAmount = Math.floor(payment * 0.6);
-        refundText = `To collect: ${refundAmount}/${payment}`;
+        refundText = `Come to collect Refund amount: ${refundAmount}`;
     } else {
         // Otherwise show full amount
-        refundText = `To collect: ${payment}/${payment}`;
+        refundText = `Come to collect Refund amount: ${payment}`;
     }
+
+    const refundElement = document.querySelector('#refundPopup .refund-amount');
+refundElement.textContent = refundText;
+refundElement.classList.add('large-refund-text');
     
     // Update the refund amount in the popup
     document.querySelector('#refundPopup .refund-amount').textContent = refundText;
@@ -889,14 +917,9 @@ function closeRefundPopup() {
 }
 </script>
 
-
-
-
-
     <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time();?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js?v=<?php echo time();?>"></script>
     <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
 </body>
-
 
 </html>

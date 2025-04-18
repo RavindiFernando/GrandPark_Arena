@@ -58,4 +58,14 @@ class M_Coaches {
         $this->db->query('SELECT * FROM Coach');
         return $this->db->resultSet();
     }
+
+    public function getCoachById($coachId) {
+        $this->db->query('SELECT c.*, u.email 
+                         FROM coach c 
+                         JOIN users u ON c.coachId = u.userId 
+                         WHERE c.coachId = :coachId');
+        $this->db->bind(':coachId', $coachId);
+        
+        return $this->db->single();
+    }
 }

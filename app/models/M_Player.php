@@ -71,7 +71,10 @@ class M_Player {
     }
 
     public function getPlayerById($playerId) {
-        $this->db->query('SELECT * FROM player WHERE playerId = :playerId');
+        $this->db->query('SELECT p.*, u.email, u.userType 
+                         FROM player p 
+                         JOIN users u ON p.playerId = u.userId 
+                         WHERE p.playerId = :playerId');
         $this->db->bind(':playerId', $playerId);
         
         return $this->db->single();
