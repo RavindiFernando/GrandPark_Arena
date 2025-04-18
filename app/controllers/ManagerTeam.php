@@ -59,7 +59,28 @@ class ManagerTeam extends Controller {
             echo json_encode(['message' => 'Invalid request method']);
         }
     }
-    
+
+    public function getUpcomingTournaments()
+    {
+        // Ensure the request is GET
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            // Get upcoming tournaments from the model
+            $tournaments = $this->teamModel->getUpcomingTournaments();
+            
+            // Set the response header to JSON
+            header('Content-Type: application/json');
+            
+            if ($tournaments) {
+                echo json_encode($tournaments);
+            } else {
+                http_response_code(404);
+                echo json_encode(['message' => 'No upcoming tournaments found']);
+            }
+        } else {
+            http_response_code(405); // Method not allowed
+            echo json_encode(['message' => 'Invalid request method']);
+        }
+    }
 
 }
 
