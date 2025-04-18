@@ -332,8 +332,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-=======
-
 
     </script>
     <script src="/GPA-FrontEnd/public/js/components/userlogin.js"></script>
