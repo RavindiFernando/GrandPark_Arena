@@ -350,9 +350,8 @@ footer {
 
 .close-btn {
     margin-top: 20px;
-    background-color: #333;
-    color: white;
-    padding: 10px 20px;
+
+    padding: 6px 20px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -373,7 +372,7 @@ footer {
 
 
 .button-primary1 {
-background-color: #000000;
+background-color: #565656;
 color: #ffffff;
 padding: 8px 10px;
 margin-top: 20px;
@@ -408,6 +407,10 @@ margin-left: 0;
 }
 
 
+#popup .container {
+    background-color: #2e2e2e;  /* Changed from #2c2c2c to #2e2e2e */
+
+}
 
 
 
@@ -415,12 +418,12 @@ margin-left: 0;
 
 
 .button-primary1:hover {
-background-color: #000000;
+background-color: #565656;
 box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
 }
 
 .button-primary1:active {
-background-color: #000000;
+background-color: #565656;
 box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 .button-primary1.hidden {
@@ -440,7 +443,7 @@ margin-bottom: 10px;
 }
 
 .button-primary1 {
-    background-color: #000000;
+    background-color: #565656;
     color: #ffffff;
     padding: 8px 10px;
     margin-top: 20px;
@@ -457,9 +460,9 @@ margin-bottom: 10px;
 }
 }
 
-.button-alt {
-    background-color: #ffffff;
-    color: #b01a1a;
+.button-alt1 {
+    background-color: #565656;
+    color: white;
     padding: 8px 10px;
     margin-top: 20px;
     border: 1px solid transparent;
@@ -467,22 +470,21 @@ margin-bottom: 10px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 1px 1px 1px #000000;
-    transition: background-color 0.3s, box-shadow 0.3s;
+ 
 }
 .close-btn{
-    background-color: #ffffff;
-    color: #b01a1a;
+    background-color: red;
+    color: white;
 }
 
 .close-btn:hover {
-    background-color: #f8f9fa;
-    box-shadow: 0 2px 2px rgb(255, 255, 255);
+    background-color: red;
+    
 }
 
 .close-btn:active {
-    background-color: #e9ecef;
-    box-shadow: 0 2px 2px rgb(255, 255, 255);
+    background-color: red;
+    
 }
 
 .paying {
@@ -530,17 +532,17 @@ margin-bottom: 10px;
         }
 
         .cancel-button {
-            background-color: #606060;
+            background-color: red;
             color: #ffffff;
         }
         
         .cancel-button:hover {
-            background-color: #515151;
-            box-shadow: 0 4px 6px rgb(134, 134, 134);
+            background-color: red;
+            
         }
         
         .cancel-button:active {
-            background-color: #707070;
+            background-color: red;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 

@@ -93,6 +93,8 @@ class M_Report
     }
 
 
+
+
     public function getKitsEquipmentData($month)
     {
         // Parse the selected month to get month name and year
@@ -183,6 +185,10 @@ class M_Report
         }
     }
 
+
+
+
+
     public function getNewPlayerRegistrationData($month)
     {
         // Parse the selected month to get month name and year
@@ -246,11 +252,12 @@ class M_Report
             // Get registrations by age category (calculate from dateOfBirth)
             $this->db->query("SELECT 
 CASE 
-    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 9 THEN 'Under 9'
+    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 10 THEN 'Under 10'
     WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 13 THEN 'Under 13'
+    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 15 THEN 'Under 15'
     WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 17 THEN 'Under 17'
-    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 21 THEN 'Under 21'
-    ELSE 'Open Category (Above 21)'
+    WHEN TIMESTAMPDIFF(YEAR, p.dateOfBirth, CURDATE()) < 19 THEN 'Under 19'
+    ELSE 'Open Category (Above 19)'
 END as ageCategory,
 COUNT(*) as count
 FROM player p
@@ -336,4 +343,343 @@ GROUP BY ageCategory");
             ];
         }
     }
+
+
+
+    
+
+    public function getPrivateSessionsData($month) {
+        // Parse the selected month to get month name and year
+        $monthDate = strtotime($month . '-01');
+        $monthName = date('F', $monthDate);
+        $year = date('Y', $monthDate);
+        $monthNameDisplay = date('F Y', $monthDate);
+        
+        try {
+            // Debug log
+            error_log("Processing private sessions data for month: " . $monthNameDisplay);
+            
+            // Get total sessions count for the month
+            $this->db->query("SELECT COUNT(*) as totalSessions 
+                              FROM privatesession 
+                              WHERE MONTH(date) = MONTH(:monthDate) 
+                              AND YEAR(date) = YEAR(:monthDate)");
+            $this->db->bind(':monthDate', $month . '-01');
+            $totalSessionsResult = $this->db->single();
+            $totalSessions = $totalSessionsResult ? $totalSessionsResult->totalSessions : 0;
+            
+            // Get total revenue for the month
+            $this->db->query("SELECT SUM(totalAmount) as totalRevenue, 
+                              SUM(amountPaid) as totalPaid,
+                              COUNT(CASE WHEN amountPaid >= totalAmount THEN 1 END) as fullyPaidSessions,
+                              COUNT(CASE WHEN amountPaid < totalAmount AND amountPaid > 0 THEN 1 END) as partiallyPaidSessions,
+                              COUNT(CASE WHEN amountPaid = 0 OR amountPaid IS NULL THEN 1 END) as unpaidSessions
+                              FROM privatesession 
+                              WHERE MONTH(date) = MONTH(:monthDate) 
+                              AND YEAR(date) = YEAR(:monthDate)");
+            $this->db->bind(':monthDate', $month . '-01');
+            $revenueResult = $this->db->single();
+            
+            // Get sessions by venue
+            $this->db->query("SELECT venue, COUNT(*) as sessionCount, 
+                              SUM(totalAmount) as venueRevenue 
+                              FROM privatesession 
+                              WHERE MONTH(date) = MONTH(:monthDate) 
+                              AND YEAR(date) = YEAR(:monthDate) 
+                              GROUP BY venue 
+                              ORDER BY sessionCount DESC");
+            $this->db->bind(':monthDate', $month . '-01');
+            $sessionsByVenue = $this->db->resultSet();
+            
+            // Get sessions by type
+            $this->db->query("SELECT type, COUNT(*) as sessionCount, 
+                              SUM(totalAmount) as typeRevenue 
+                              FROM privatesession 
+                              WHERE MONTH(date) = MONTH(:monthDate) 
+                              AND YEAR(date) = YEAR(:monthDate) 
+                              GROUP BY type 
+                              ORDER BY sessionCount DESC");
+            $this->db->bind(':monthDate', $month . '-01');
+            $sessionsByType = $this->db->resultSet();
+            
+            // Get sessions by day of week
+            $this->db->query("SELECT DAYNAME(date) as dayOfWeek, 
+                              COUNT(*) as sessionCount 
+                              FROM privatesession 
+                              WHERE MONTH(date) = MONTH(:monthDate) 
+                              AND YEAR(date) = YEAR(:monthDate) 
+                              GROUP BY dayOfWeek 
+                              ORDER BY FIELD(dayOfWeek, 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')");
+            $this->db->bind(':monthDate', $month . '-01');
+            $sessionsByDay = $this->db->resultSet();
+            
+            // Get top coaches by session count
+            $this->db->query("SELECT c.name, 
+                              COUNT(ps.privateSessionId) as sessionCount, 
+                              SUM(ps.totalAmount) as totalRevenue 
+                              FROM privatesession ps 
+                              JOIN coach c ON ps.coachId = c.coachId 
+                              WHERE MONTH(ps.date) = MONTH(:monthDate) 
+                              AND YEAR(ps.date) = YEAR(:monthDate) 
+                              GROUP BY ps.coachId 
+                              ORDER BY sessionCount DESC 
+                              LIMIT 5");
+            $this->db->bind(':monthDate', $month . '-01');
+            $topCoaches = $this->db->resultSet();
+            
+            // Get daily session counts for the month
+            $this->db->query("SELECT DAY(date) as day, COUNT(*) as sessionCount 
+                              FROM privatesession 
+                              WHERE MONTH(date) = MONTH(:monthDate) 
+                              AND YEAR(date) = YEAR(:monthDate) 
+                              GROUP BY day 
+                              ORDER BY day");
+            $this->db->bind(':monthDate', $month . '-01');
+            $dailySessions = $this->db->resultSet();
+            
+            $this->db->query("SELECT ps.*, 
+                     p.firstName as playerFirstName, p.lastName as playerLastName, 
+                     c.name as coachName  
+                     FROM privatesession ps
+                     JOIN player p ON ps.playerId = p.playerId
+                     JOIN coach c ON ps.coachId = c.coachId
+                     WHERE MONTH(ps.date) = MONTH(:monthDate) 
+                     AND YEAR(ps.date) = YEAR(:monthDate)");
+            $this->db->bind(':monthDate', $month . '-01');
+            $recentSessions = $this->db->resultSet();
+            
+            // Calculate month-over-month growth
+            $previousMonth = date('Y-m', strtotime($month . '-01 -1 month'));
+            $this->db->query("SELECT COUNT(*) as sessionCount, SUM(totalAmount) as totalRevenue
+                              FROM privatesession 
+                              WHERE MONTH(date) = MONTH(:previousMonth) 
+                              AND YEAR(date) = YEAR(:previousMonth)");
+            $this->db->bind(':previousMonth', $previousMonth . '-01');
+            $previousMonthResult = $this->db->single();
+            
+            $previousMonthSessions = $previousMonthResult ? $previousMonthResult->sessionCount : 0;
+            $previousMonthRevenue = $previousMonthResult ? $previousMonthResult->totalRevenue : 0;
+            
+            $sessionGrowth = $previousMonthSessions > 0 ? 
+                (($totalSessions - $previousMonthSessions) / $previousMonthSessions) * 100 : 0;
+            
+            $revenueGrowth = $previousMonthRevenue > 0 ? 
+                (($revenueResult->totalRevenue - $previousMonthRevenue) / $previousMonthRevenue) * 100 : 0;
+            
+            // Return the data
+            return [
+                'month' => $monthNameDisplay,
+                'totalSessions' => $totalSessions,
+                'totalRevenue' => $revenueResult->totalRevenue,
+                'totalPaid' => $revenueResult->totalPaid,
+                'outstandingAmount' => $revenueResult->totalRevenue - $revenueResult->totalPaid,
+                'paymentStatus' => [
+                    'fullyPaid' => $revenueResult->fullyPaidSessions,
+                    'partiallyPaid' => $revenueResult->partiallyPaidSessions,
+                    'unpaid' => $revenueResult->unpaidSessions
+                ],
+                'sessionsByVenue' => $sessionsByVenue,
+                'sessionsByType' => $sessionsByType,
+                'sessionsByDay' => $sessionsByDay,
+                'topCoaches' => $topCoaches,
+                'dailySessions' => $dailySessions,
+                'recentSessions' => $recentSessions,
+                'growth' => [
+                    'sessions' => [
+                        'current' => $totalSessions,
+                        'previous' => $previousMonthSessions,
+                        'percentage' => round($sessionGrowth, 1)
+                    ],
+                    'revenue' => [
+                        'current' => $revenueResult->totalRevenue,
+                        'previous' => $previousMonthRevenue,
+                        'percentage' => round($revenueGrowth, 1)
+                    ]
+                ]
+            ];
+        } catch (Exception $e) {
+            // Log the error
+            error_log('Error in getPrivateSessionsData: ' . $e->getMessage());
+            throw $e; // Re-throw to be caught by the controller
+        }
+    }
+    
+
+    public function getEventBookingData($month) {
+        // Parse the selected month to get month name and year
+        $monthDate = strtotime($month . '-01');
+        $monthNum = date('m', $monthDate);
+        $year = date('Y', $monthDate);
+        
+        try {
+            // Get total events for the month
+            $this->db->query("SELECT COUNT(*) as totalEvents FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $totalEventsResult = $this->db->single();
+            $totalEvents = $totalEventsResult ? $totalEventsResult->totalEvents : 0;
+            
+            // Get total revenue (confirmed and paid events)
+            $this->db->query("SELECT SUM(payment) as totalRevenue FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              AND status = 'Confirmed' AND pay_status = 'Paid'");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $revenueResult = $this->db->single();
+            $totalRevenue = $revenueResult && $revenueResult->totalRevenue ? $revenueResult->totalRevenue : 0;
+            
+            // Get potential revenue (confirmed but not paid yet)
+            $this->db->query("SELECT SUM(payment) as potentialRevenue FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              AND status = 'Confirmed' AND pay_status = 'Pending'");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $potentialResult = $this->db->single();
+            $potentialRevenue = $potentialResult && $potentialResult->potentialRevenue ? $potentialResult->potentialRevenue : 0;
+            
+            // Get events by status
+            $this->db->query("SELECT status, COUNT(*) as count FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              GROUP BY status");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $statusResults = $this->db->resultSet();
+            
+            $eventsByStatus = [];
+            foreach ($statusResults as $result) {
+                $eventsByStatus[$result->status] = $result->count;
+            }
+            
+            // Get events by payment status
+            $this->db->query("SELECT pay_status, COUNT(*) as count FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              GROUP BY pay_status");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $payStatusResults = $this->db->resultSet();
+            
+            $eventsByPayStatus = [];
+            foreach ($payStatusResults as $result) {
+                $eventsByPayStatus[$result->pay_status] = $result->count;
+            }
+            
+            // Get events by type
+            $this->db->query("SELECT event_type, COUNT(*) as count, SUM(payment) as revenue 
+                              FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              GROUP BY event_type");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $typeResults = $this->db->resultSet();
+            
+            $eventsByType = [];
+            foreach ($typeResults as $result) {
+                $eventsByType[] = [
+                    'type' => $result->event_type,
+                    'count' => $result->count,
+                    'revenue' => $result->revenue
+                ];
+            }
+            
+            // Get daily event bookings
+            $this->db->query("SELECT DAY(date) as day, COUNT(*) as count 
+                              FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              GROUP BY DAY(date)");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $dailyResults = $this->db->resultSet();
+            
+            $dailyBookings = [];
+            foreach ($dailyResults as $result) {
+                $dailyBookings[] = [
+                    'day' => $result->day,
+                    'count' => $result->count
+                ];
+            }
+            
+            // Get recent events (limit to 10)
+            $this->db->query("SELECT * FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              ORDER BY date DESC, time_from DESC 
+                              LIMIT 10");
+            $this->db->bind(':month', $monthNum);
+            $this->db->bind(':year', $year);
+            $recentEvents = $this->db->resultSet();
+            
+            // Get previous month data for comparison
+            $prevMonthDate = strtotime('-1 month', $monthDate);
+            $prevMonth = date('m', $prevMonthDate);
+            $prevYear = date('Y', $prevMonthDate);
+            
+            $this->db->query("SELECT COUNT(*) as count FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year");
+            $this->db->bind(':month', $prevMonth);
+            $this->db->bind(':year', $prevYear);
+            $prevMonthResult = $this->db->single();
+            $prevMonthCount = $prevMonthResult ? $prevMonthResult->count : 0;
+            
+            $this->db->query("SELECT SUM(payment) as revenue FROM event 
+                              WHERE MONTH(date) = :month AND YEAR(date) = :year 
+                              AND status = 'Confirmed' AND pay_status = 'Paid'");
+            $this->db->bind(':month', $prevMonth);
+            $this->db->bind(':year', $prevYear);
+            $prevRevenueResult = $this->db->single();
+            $prevMonthRevenue = $prevRevenueResult && $prevRevenueResult->revenue ? $prevRevenueResult->revenue : 0;
+            
+            // Calculate growth percentages
+            $bookingGrowth = $prevMonthCount > 0 ? 
+                round((($totalEvents - $prevMonthCount) / $prevMonthCount) * 100, 1) : 0;
+            
+            $revenueGrowth = $prevMonthRevenue > 0 ? 
+                round((($totalRevenue - $prevMonthRevenue) / $prevMonthRevenue) * 100, 1) : 0;
+            
+            // Return the data
+            return [
+                'month' => date('F Y', $monthDate),
+                'totalEvents' => $totalEvents,
+                'totalRevenue' => $totalRevenue,
+                'potentialRevenue' => $potentialRevenue,
+                'eventsByStatus' => $eventsByStatus,
+                'eventsByPayStatus' => $eventsByPayStatus,
+                'eventsByType' => $eventsByType,
+                'dailyBookings' => $dailyBookings,
+                'recentEvents' => $recentEvents,
+                'growth' => [
+                    'bookings' => [
+                        'current' => $totalEvents,
+                        'previous' => $prevMonthCount,
+                        'percentage' => $bookingGrowth
+                    ],
+                    'revenue' => [
+                        'current' => $totalRevenue,
+                        'previous' => $prevMonthRevenue,
+                        'percentage' => $revenueGrowth
+                    ]
+                ]
+            ];
+        } catch (Exception $e) {
+            // Log the error
+            error_log('Error in getEventBookingData: ' . $e->getMessage());
+            
+            // Return empty data structure as fallback
+            return [
+                'month' => date('F Y', $monthDate),
+                'totalEvents' => 0,
+                'totalRevenue' => 0,
+                'potentialRevenue' => 0,
+                'eventsByStatus' => [],
+                'eventsByPayStatus' => [],
+                'eventsByType' => [],
+                'dailyBookings' => [],
+                'recentEvents' => [],
+                'growth' => [
+                    'bookings' => ['current' => 0, 'previous' => 0, 'percentage' => 0],
+                    'revenue' => ['current' => 0, 'previous' => 0, 'percentage' => 0]
+                ]
+            ];
+        }
+    }
+    
 }

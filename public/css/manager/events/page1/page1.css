@@ -104,7 +104,7 @@ body {
 
 
 .accept-button {
-    background-color: #606060;
+    background-color: rgb(31, 216, 31);
     color: #ffffff;
     padding: 8px 10px;
     margin-top: 20px;
@@ -119,18 +119,18 @@ body {
 }
 
 .accept-button:hover {
-    background-color: #515151;
-    box-shadow: 0 4px 6px rgb(134, 134, 134);
+    background-color: rgb(31, 216, 31);
+    
 }
 
 .accept-button:active {
-    background-color: #707070;
+    background-color:rgb(31, 216, 31);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .decline-button {
-    background-color: #ffffff;
-    color: #b01a1a;
+    background-color: red;
+    color: white;
     padding: 8px 10px;
     margin-top: 20px;
     border: 1px solid transparent;
@@ -142,13 +142,13 @@ body {
     transition: background-color 0.3s, box-shadow 0.3s;
 }
 .decline-button:hover {
-    background-color: #f8f9fa;
-    box-shadow: 0 2px 2px rgb(255, 255, 255);
+    background-color: red;
+    
 }
 
 .decline-button:active {
-    background-color: #e9ecef;
-    box-shadow: 0 2px 2px rgb(255, 255, 255);
+    background-color: red;
+    
 }
 
 

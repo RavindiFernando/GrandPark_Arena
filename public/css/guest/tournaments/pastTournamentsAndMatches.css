@@ -1,46 +1,188 @@
+/* Base Reset & General Styling */
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #222;
-    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #f5f5f5;
+    line-height: 1.6;
 }
 
+/* Navbar Styling */
 .navbar {
     width: 100%;
-    margin-bottom: 20px;
     position: fixed;
     top: 0;
-    background-color: #000; /* Ensure the navbar has a background color */
-    z-index: 1000; /* Ensure the navbar is above other content */
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
 }
 
+.navbar.scrolled {
+    padding: 10px 0;
+    background-color: rgba(0, 0, 0, 0.95);
+}
 
-.book-btn, .join-btn {
-    padding: 10px 20px;
-    background-color: red;
+/* Banner Section */
+#banner-section {
+    margin-top: 60px; /* Adjust based on navbar height */
+}
+
+/* Promo Containers */
+.promo-container {
+    display: flex;
+    flex-direction: column;
+    margin: 40px 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.promo-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.promo-container-black {
+    background-color: #1a1a1a;
+}
+
+.promo-container-grey {
+    background-color: #2a2a2a;
+}
+
+.image-container {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.promo-container:hover .image-container img {
+    transform: scale(1.05);
+}
+
+.text-container {
+    padding: 25px;
+}
+
+.text-container p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #e0e0e0;
+}
+
+/* Buttons */
+.button-container {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 15px;
+}
+
+.button-data {
+    position: relative;
+    padding: 12px 25px;
+    background-color: #e50914;
     color: white;
     border: none;
+    border-radius: 4px;
     cursor: pointer;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
+    transition: all 0.3s ease;
+    overflow: hidden;
 }
 
-.book-btn:hover, .join-btn:hover {
-    background-color: #ff3333;
+.button-data:hover {
+    background-color: #f40612;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
 }
 
+.button-data:active {
+    transform: translateY(0);
+}
+
+.button-data[data-variant="secondary"] {
+    background-color: transparent;
+    border: 2px solid #e50914;
+    color: #e50914;
+}
+
+.button-data[data-variant="secondary"]:hover {
+    background-color: rgba(229, 9, 20, 0.1);
+}
+
+/* Media Queries for Responsive Design */
 @media (min-width: 768px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
+    .promo-container {
+        flex-direction: row;
+        align-items: stretch;
+        margin: 50px 40px;
+    }
+    
+    .image-container {
+        width: 50%;
+        height: auto;
+    }
+    
+    .text-container {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    /* Alternate image position */
+    .promo-container-grey .image-container {
+        order: 2;
+    }
+    
+    .promo-container-grey .text-container {
+        order: 1;
     }
 }
 
-@media (min-width: 1024px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
+@media (min-width: 1200px) {
+    .promo-container {
+        margin: 60px auto;
+        max-width: 1200px;
     }
+    
+    .text-container p {
+        font-size: 18px;
+    }
+}
+
+/* Animation for content appearance */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.promo-container {
+    animation: fadeIn 0.7s ease-out forwards;
+}
+
+.promo-container:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.promo-container:nth-child(3) {
+    animation-delay: 0.4s;
 }

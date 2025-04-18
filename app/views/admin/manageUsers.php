@@ -110,6 +110,52 @@
         .me-1 {
             margin-right: 8px;
         }
+        
+        /* Search styles from the first file */
+        .search-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 90%;
+            padding: 12px 20px;
+            padding-left: 45px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #ff3a3a;
+            box-shadow: 0 0 0 2px rgba(255, 58, 58, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        /* Empty state styling */
+        .empty-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: #888;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ff3a3a;
+            opacity: 0.5;
+        }
     </style>
 </head>
 <body>
@@ -119,8 +165,15 @@
     
     <div class="container">
         <h2>Manage Users</h2>
+        
+        <!-- Search Bar -->
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="userSearch" placeholder="Search by email, ID or user type..." onkeyup="searchTable()">
+        </div>
+        
         <div class="table-responsive">
-            <table class="table">
+            <table class="table" id="usersTable">
                 <thead>
                     <tr>
                         <th>User ID</th>
@@ -140,16 +193,28 @@
 
                         $stmt = $conn->prepare("SELECT userid, email, userType, registration_date FROM users WHERE userType != 'Admin'");
                         $stmt->execute();
+                        
+                        $rowCount = 0;
 
                         while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                            $rowCount++;
                             echo "<tr>";
                             echo "<td>" . htmlspecialchars($row['userid']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['email']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['userType']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['registration_date']) . "</td>";
                             echo "<td>";
-                            // echo "<button class='btn btn-primary me-1' onclick='editUser(\"" . htmlspecialchars($row['userid']) . "\")'>Edit</button>";
                             echo "<button class='btn btn-danger' onclick='deleteUser(\"" . htmlspecialchars($row['userid']) . "\")'>Delete</button>";
+                            echo "</td>";
+                            echo "</tr>";
+                        }
+                        
+                        // Show empty state if no users found
+                        if ($rowCount === 0) {
+                            echo "<tr>";
+                            echo "<td colspan='5' class='empty-state'>";
+                            echo "<i class='fas fa-users'></i>";
+                            echo "<p>No users found. New users will appear here when they register.</p>";
                             echo "</td>";
                             echo "</tr>";
                         }
@@ -165,9 +230,59 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        function editUser(userid) {
-            // TODO: Implement edit functionality
-            console.log('Edit user:', userid);
+        // Search functionality
+        function searchTable() {
+            const input = document.getElementById('userSearch');
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById('usersTable');
+            const rows = table.getElementsByTagName('tr');
+            let noResults = true;
+            
+            for (let i = 1; i < rows.length; i++) { // Start from 1 to skip the header
+                const row = rows[i];
+                const cells = row.getElementsByTagName('td');
+                let found = false;
+                
+                // Skip the error or empty state rows
+                if (cells.length <= 1) continue;
+                
+                for (let j = 0; j < cells.length - 1; j++) { // Exclude the Actions column
+                    const cell = cells[j];
+                    if (cell) {
+                        const textValue = cell.textContent || cell.innerText;
+                        if (textValue.toUpperCase().indexOf(filter) > -1) {
+                            found = true;
+                            noResults = false;
+                            break;
+                        }
+                    }
+                }
+                
+                if (found) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+            
+            // Show "no results" message if needed
+            const existingNoResults = document.getElementById('no-results-row');
+            if (noResults && filter !== '' && !existingNoResults) {
+                const tbody = table.getElementsByTagName('tbody')[0];
+                const noResultsRow = document.createElement('tr');
+                noResultsRow.id = 'no-results-row';
+                noResultsRow.innerHTML = `
+                    <td colspan="5" class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>No matching users found.</p>
+                    </td>
+                `;
+                tbody.appendChild(noResultsRow);
+            } else if (!noResults && existingNoResults) {
+                existingNoResults.remove();
+            } else if (filter === '' && existingNoResults) {
+                existingNoResults.remove();
+            }
         }
 
         function deleteUser(userid) {

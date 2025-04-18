@@ -597,7 +597,7 @@ function filterByDate() {
                 <!-- Calculate amount based on date difference -->
                 <?php 
                 // Get current date and booking date
-                $currentDate = new DateTime(date('Y-m-d'));
+                $currentDate = new DateTime($booking->cancel_date);
                 $bookingDate = new DateTime($booking->date);
                 
                 // Calculate days difference

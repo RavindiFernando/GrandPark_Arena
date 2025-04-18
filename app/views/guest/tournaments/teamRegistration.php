@@ -15,7 +15,6 @@
             margin: 0;
             padding: 0;
             font-family: 'Poppins', sans-serif;
-            
         }
 
         body {
@@ -39,14 +38,15 @@
         .team-registration-container {
             margin-top: 100px;
             display: flex;
-            background-color: white;
+            background-color: #1a1a1a; /* Dark gray background */
             border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
             padding: 20px;
             width: 80%;
             max-width: 900px;
             justify-content: space-between;
             align-items: flex-start;
+            border: 1px solid #333;
         }
 
         .team-registration-form {
@@ -58,8 +58,9 @@
 
         .team-registration-form h2 {
             text-align: left;
-            color: #333;
+            color: #e0e0e0; /* Light gray text */
             margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
         }
 
         .form-group {
@@ -69,21 +70,36 @@
 
         .form-group label {
             font-size: 14px;
-            color: #333;
+            color: #b0b0b0; /* Light gray text */
             margin-bottom: 5px;
         }
 
         .form-group input,
         .form-group select {
             padding: 10px;
-            border: 1px solid #ccc;
+            background-color: #2a2a2a; /* Darker input fields */
+            border: 1px solid #444;
             border-radius: 5px;
             font-size: 14px;
             width: 90%;
+            color: #e0e0e0; /* Light text */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #555;
+            outline: none;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group input::placeholder,
+        .form-group select::placeholder {
+            color: #666; /* Dark gray placeholder text */
         }
 
         .form-submitbutton {
-            background-color: #000;
+            background-color: #333;
             color: white;
             padding: 10px;
             border: none;
@@ -93,10 +109,13 @@
             margin-top: 10px;
             font-weight: bold;
             width: 90%;
+            transition: background-color 0.3s ease, transform 0.2s ease;
         }
 
         .form-submitbutton:hover {
-            background-color: #333;
+            background-color: #444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
 
         .payment-image {
@@ -106,7 +125,7 @@
             height: 800px;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0px 10px 50px rgba(0, 0, 0, 0.3);
+            box-shadow: 0px 10px 50px rgba(0, 0, 0, 0.5);
             perspective: 1000px;
             transition: transform 0.5s ease;
         }
@@ -140,18 +159,22 @@
         }
 
         .error-message {
-            color: red;
+            color: #ff5555; /* Bright red for errors */
             font-weight: bold;
             margin-top: 10px;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+        }
+
+        /* Option styles */
+        select option {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
         }
     </style>
 </head>
 <body>
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-<!--         <script>
-            localStorage.setItem('userRole', 'general-player'); 
-        </script> -->
     </div>
 
     <div class="team-registration-container">
@@ -206,5 +229,4 @@
         </div>
     </div>
 </body>
-
 </html>

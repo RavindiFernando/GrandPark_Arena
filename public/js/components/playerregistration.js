@@ -49,4 +49,47 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     elements.academyTab.addEventListener("click", () => toggleForm(true));
     elements.generalTab.addEventListener("click", () => toggleForm(false));
+    
+    // Add age category calculation
+    const dobInputs = document.querySelectorAll('input[name="dateOfBirth"]');
+    const ageCategoryInput = document.getElementById('ageCategory');
+    const ageCategoryDisplay = document.getElementById('ageCategoryDisplay');
+    
+    dobInputs.forEach(dobInput => {
+        dobInput.addEventListener('change', function() {
+            calculateAgeCategory(this.value);
+        });
+    });
+    
+    function calculateAgeCategory(dob) {
+        if (!dob) return;
+        
+        const birthDate = new Date(dob);
+        const today = new Date();
+        
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        
+        let category = '';
+        if (age < 10) {
+            category = 'Under 10';
+        } else if (age < 13) {
+            category = 'Under 13';
+        } else if (age < 15) {
+            category = 'Under 15';    
+        } else if (age < 17) {
+            category = 'Under 17';
+        } else if (age < 19) {
+            category = 'Under 19';
+        } else {
+            category = 'Open Category(Above 19)';
+        }
+        
+        if (ageCategoryInput) ageCategoryInput.value = category;
+        if (ageCategoryDisplay) ageCategoryDisplay.value = category;
+    }
 });

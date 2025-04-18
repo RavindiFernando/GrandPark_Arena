@@ -22,7 +22,7 @@
     }
 
 
-    public function registerAcademyPlayer($data) {
+    /* public function registerAcademyPlayer($data) {
         $this->db->query('INSERT INTO Users (email, password, userType, registration_date) VALUES(:email, :password, :userType, NOW())');
         
         $this->db->bind(':email', $data['email']);
@@ -59,7 +59,7 @@
         else{
             return false;
         }
-    }
+    } */
     
     public function findUserByEmail($email) {
         $this->db->query('SELECT * FROM Users WHERE email = :email');
