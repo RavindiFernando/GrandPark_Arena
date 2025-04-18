@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
     require_once APPROOT.'/helpers/auth_check.php';
     authCheck(['General-Player','Academy-Player'])
 ?>
@@ -49,3 +49,4 @@
 </body>
 
 </html>
+ -->
