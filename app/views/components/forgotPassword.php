@@ -44,8 +44,8 @@
 
         button {
             width: 100%;
-            padding: 12px;
-            background-color:rgb(148, 0, 0);
+            padding: 10px;
+            background-color:rgb(146, 2, 2);
             color: white;
             border: none;
             border-radius: 5px;
@@ -64,8 +64,11 @@
             text-decoration: none;
             display: inline-block;
             text-align: center;
-            padding: 12px;
+            padding: 8px;
+            padding-left: 0%;
+            padding-right: 0%;
             border-radius: 5px;
+            font-size: 16px;
             width: 100%;
         }
 
@@ -83,14 +86,7 @@
             flex: 1;
         }
 
-        a {
-            color: #4CAF50;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
+        
     </style>
 </head>
 <body>
@@ -113,7 +109,7 @@
 
             <div class="input-icon">
                 <input type="email" name="email" value="<?php echo isset($data['email']) ? $data['email'] : ''; ?>" placeholder="Enter your email">
-                <i class="fas fa-envelope"></i>
+                <!-- <i class="fas fa-envelope"></i> -->
             </div>
 
             <div class="error-message">
