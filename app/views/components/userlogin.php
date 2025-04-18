@@ -115,10 +115,8 @@
     .close-flash:hover {
         opacity: 1;
     }
-        </style>
-        </head>
-=======
-        /* Flash Message Popup */
+
+    
 .flash-popup {
     display: none;
     position: fixed;
@@ -182,8 +180,8 @@
 }
 
 
-
-
+        </style>
+        </head>
 </style>
 </head>
 
@@ -239,7 +237,7 @@
             </form>
         </div>
     </div>
-    <!-- Flash Message Popup -->
+   
     <div id="flash-popup" class="flash-popup">
         <div class="flash-popup-content">
             <span class="close-popup">&times;</span>
