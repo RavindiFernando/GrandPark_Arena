@@ -93,6 +93,8 @@ class M_Report
     }
 
 
+
+
     public function getKitsEquipmentData($month)
     {
         // Parse the selected month to get month name and year
@@ -182,6 +184,10 @@ class M_Report
             ];
         }
     }
+
+
+
+
 
     public function getNewPlayerRegistrationData($month)
     {
@@ -338,6 +344,9 @@ GROUP BY ageCategory");
         }
     }
 
+
+
+    
 
     public function getPrivateSessionsData($month) {
         // Parse the selected month to get month name and year

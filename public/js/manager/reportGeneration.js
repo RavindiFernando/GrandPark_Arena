@@ -1,4 +1,3 @@
-// Get the modals
         const reportModal = document.getElementById('reportModal');
         const monthSelectionModal = document.getElementById('monthSelectionModal');
         const reportContent = document.getElementById('reportContent');
