@@ -312,7 +312,7 @@
         <div class="content" id="teams-content">
             <div class="filters">
                 <select class="filter" id="tournament-filter">
-                    <option>Tournament name</option>
+                    <option value="">Select Tournament</option>
                 </select>
             </div>
             <div class="team-list" id="pending-teams-list">
@@ -382,6 +382,34 @@
     <!-- JavaScript -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
+        // Fetch and populate tournaments dropdown
+        fetch('http://localhost/GPA-FrontEnd/ManagerTeam/getUpcomingTournaments')
+            .then(response => response.json())
+            .then(tournaments => {
+                const dropdown = document.getElementById('tournament-filter');
+                tournaments.forEach(tournament => {
+                    const option = document.createElement('option');
+                    option.value = tournament.tournamentID;
+                    option.textContent = tournament.tournamentName;
+                    dropdown.appendChild(option);
+                });
+            })
+            .catch(error => console.error('Error fetching tournaments:', error));
+
+        // Filter teams based on selected tournament
+        document.getElementById('tournament-filter').addEventListener('change', function() {
+            const selectedTournamentId = this.value;
+            const teamEntries = document.querySelectorAll('.team-entry');
+            
+            teamEntries.forEach(entry => {
+                if (!selectedTournamentId || entry.querySelector('.tournament-name').textContent === this.options[this.selectedIndex].text) {
+                    entry.style.display = 'flex';
+                } else {
+                    entry.style.display = 'none';
+                }
+            });
+        });
+
         const declineButtons = document.querySelectorAll(".decline-btn");
         const acceptButtons = document.querySelectorAll(".accept-btn");
         const modal = document.getElementById("confirmationModal");

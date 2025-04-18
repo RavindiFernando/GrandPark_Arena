@@ -102,7 +102,15 @@ class M_Team {
             return $this->db->resultSet();
         }
 
-    
+        public function getUpcomingTournaments() {
+            $this->db->query("
+                SELECT tournamentID, tournamentName 
+                FROM tournament 
+                WHERE startDate >= CURDATE() 
+                ORDER BY startDate ASC
+            ");
+            return $this->db->resultSet();
+        }
 
 }
 
