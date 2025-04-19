@@ -26,63 +26,6 @@ body {
     font-weight: bold;
 }
 
-.table-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: white;
-    margin-bottom: 10px;
-    border-bottom: 2px solid #555;
-    padding: 15px;
-    border-radius: 5px;
-}
-
-
-.table-header1 {
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    
-    background-color: #2d2d2d;
-    color: white;
-    height: 8vh;
-    border-radius: 10px;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-
-.table-row1{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #2d2d2d;
-    margin-bottom: 10px;
-    color:white;
-    padding: 15px;
-    border-radius: 5px;
-}
-.table-row1 span {
-    flex: 1;
-    text-align: center;
-    padding: 0 10px;
-}
-
-/* Consistent widths for specific columns */
-.span001, .span02, .span03, .span04, .span05, .span06, .span07 {
-    flex: 1;
-    text-align: center;
-}
-
-
-
-
-.table-row span {
-    flex: 1;
-    text-align: center;
-    padding-right: 10%;
-}
 
 .action-buttons {
     
@@ -153,28 +96,7 @@ body {
     margin-top: 0.5%;
 }
 
-.tab {
-    background-color: #837D7C;
-    border: none;
-    padding: 20px 20px;
-    margin: 0 1px;
-    cursor: pointer;
-    color: white;
-    border-radius: 7px;
-    width: 15%;
-}
 
-.tab.active {
-    background-color: red; /* Change active tab button color to red */
-}
-
-.tab-content {
-    display: none; /* Hide all tab contents by default */
-}
-
-.tab-content.active-content {
-    display: block; /* Show active tab content */
-}
 
 #set-button {
     background-color: rgb(215, 215, 213);
@@ -439,34 +361,8 @@ body {
     box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
 
-.input-group {
-    display: flex;
-    flex-direction: column; /* Stack the input and button vertically */
-    height: 8vh;
-
-}
 
 
 
-.table-row2 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #2d2d2d;
-    margin-bottom: 10px;
-    min-height: 10vh; /* Changed from fixed height to min-height */
-    height: auto; /* Allow height to grow as needed */
-    border-radius: 5px;
-    padding: 10px; /* Increased padding */
-    color: white;
-}
 
-.table-row2 span {
-    flex: 1;
-    text-align: center;
-    padding: 5px 10px; /* Added padding around text */
-    word-wrap: break-word; /* Allow words to break */
-    overflow-wrap: break-word;
-    white-space: normal; /* Allow text to wrap */
-    min-width: 0; /* Ensure flex items can shrink below content size */
-}
+

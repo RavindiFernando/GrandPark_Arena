@@ -17,16 +17,7 @@ h2 {
     color: #333;
 }
 
-.tabs {
-    display: flex;
-    justify-content: space-around; /* Ensure buttons are evenly spaced */
-    margin-top: 30px;
-    height: 7vh;
-    padding-top: 10px;
-    width:30%;
-    margin-left: 150px;
-    
-}
+
 
 .tab {
     flex: 1;

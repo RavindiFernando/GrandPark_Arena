@@ -23,10 +23,7 @@
         .table-header {
     display: flex;
     justify-content: space-between;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    padding-left: 8px;
-    padding-right: 1px;
+    padding:4px;
    
     background-color: #2d2d2d;
     color: white;
@@ -175,7 +172,7 @@
     margin-bottom: 10px;
     height: 10vh;
     border-radius: 5px;
-    padding: 5px 10px;
+    padding: 0px 10px;
     color:white;
 }  
 
@@ -184,16 +181,7 @@
     text-align: center;
     padding-right: 5%;
 }
-.table-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: white;
-    margin-bottom: 10px;
-    border-bottom: 2px solid #555;
-    padding: 15px;
-    border-radius: 5px;
-}
+
 
 
 .tabs {
