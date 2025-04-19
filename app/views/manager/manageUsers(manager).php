@@ -12,32 +12,28 @@
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #0a0a0a;
+            background-color: #000;
             color: #fff;
             margin: 0;
             padding: 0;
-            min-height: 100vh;
         }
 
         .container {
             max-width: 1200px;
             margin: 30px auto;
             padding: 30px;
-            background-color: #151515;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-            border: 1px solid #2a2a2a;
+            background-color: #1c1c1c;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.6);
         }
 
         h2 {
             color: #fff;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             font-weight: 600;
             text-align: center;
             position: relative;
-            padding-bottom: 15px;
-            font-size: 2rem;
-            letter-spacing: 1px;
+            padding-bottom: 10px;
         }
 
         h2:after {
@@ -46,188 +42,75 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 100px;
+            width: 80px;
             height: 3px;
-            background: #ff3a3a;
-            border-radius: 2px;
-        }
-
-        .table-container {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            margin-top: 20px;
-            border: 1px solid #2a2a2a;
+            background-color: #ff3a3a;
         }
 
         .table {
             width: 100%;
-            border-collapse: collapse;
+            background-color: #2d2d2d;
+            border-radius: 10px;
             overflow: hidden;
+            margin-top: 20px;
         }
 
         .table thead th {
-            background-color: #222;
+            background-color: #333;
             color: #fff;
-            padding: 16px 20px;
+            padding: 15px;
             text-align: left;
             font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-            border-bottom: 2px solid #ff3a3a;
+            border: none;
         }
 
         .table tbody tr {
-            transition: all 0.3s ease;
-            border-bottom: 1px solid #2a2a2a;
-            background-color: #1c1c1c;
-        }
-
-        .table tbody tr:nth-child(odd) {
-            background-color: #181818;
-        }
-
-        .table tbody tr:last-child {
-            border-bottom: none;
+            border-bottom: 1px solid #444;
+            transition: background-color 0.3s ease;
         }
 
         .table tbody tr:hover {
-            background-color: #252525;
+            background-color: #383838;
         }
 
         .table td {
-            padding: 16px 20px;
-            color: #e0e0e0;
-            font-weight: 400;
+            padding: 15px;
+            color: #fff;
+            border: none;
         }
 
-        /* User type styling */
-        .user-type {
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
             font-weight: 500;
-            display: inline-block;
-            background-color: #333;
-            border: 1px solid #444;
-        }
-
-        .user-type-admin {
-            background-color: rgba(255, 58, 58, 0.15);
-            color: #ff3a3a;
-            border: 1px solid rgba(255, 58, 58, 0.3);
-        }
-
-        .user-type-user {
-            background-color: #252525;
-            color: #bbb;
-            border: 1px solid #444;
-        }
-
-        .user-type-teacher {
-            background-color: #252525;
-            color: #ccc;
-            border: 1px solid #444;
-        }
-
-        .user-type-student {
-            background-color: #252525;
-            color: #ddd;
-            border: 1px solid #444;
-        }
-
-        /* Stats at the top */
-        .stats-container {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .stat-card {
-            background: #1c1c1c;
-            border-radius: 8px;
-            padding: 20px;
-            flex: 1;
-            min-width: 200px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            border: 1px solid #2a2a2a;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
 
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-            border-color: #ff3a3a;
-        }
-
-        .stat-card:after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: #ff3a3a;
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-        }
-
-        .stat-card:hover:after {
-            transform: scaleX(1);
-        }
-
-        .stat-title {
-            font-size: 0.9rem;
-            color: #888;
-            margin-bottom: 5px;
-        }
-
-        .stat-value {
-            font-size: 1.8rem;
-            font-weight: 600;
+        .btn-primary {
+            background-color: #28a745;
             color: #fff;
         }
+        
+        .btn-primary:hover {
+            background-color: #218838;
+        }
 
-        .stat-icon {
-            float: right;
-            font-size: 2rem;
-            color: #ff3a3a;
-            opacity: 0.2;
-            transition: opacity 0.3s ease;
+        .btn-danger {
+            background-color: #dc3545;
+            color: #fff;
         }
         
-        .stat-card:hover .stat-icon {
-            opacity: 0.4;
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .me-1 {
+            margin-right: 8px;
         }
         
-        /* User ID column style */
-        .user-id {
-            font-family: monospace;
-            background-color: #252525;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            border: 1px solid #333;
-        }
-        
-        /* Date styling */
-        .date-cell {
-            color: #888;
-            font-size: 0.9rem;
-        }
-        
-        /* Email styling */
-        .email-cell {
-            font-weight: 500;
-        }
-        
-        /* Search bar */
         .search-container {
             margin-bottom: 20px;
             position: relative;
@@ -237,8 +120,8 @@
             width: 90%;
             padding: 12px 20px;
             padding-left: 45px;
-            background-color: #1c1c1c;
-            border: 1px solid #333;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
             border-radius: 6px;
             color: #fff;
             font-size: 1rem;
@@ -259,23 +142,64 @@
             color: #888;
         }
         
-        /* Page title accent */
-        .title-accent {
-            color: #ff3a3a;
-        }
-        
-        /* Empty state styling */
         .empty-state {
-            padding: 50px 20px;
+            padding: 40px 20px;
             text-align: center;
             color: #888;
         }
         
         .empty-state i {
             font-size: 3rem;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             color: #ff3a3a;
             opacity: 0.5;
+        }
+
+        .user-details {
+            display: none;
+            background-color: #383838;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff3a3a;
+            font-size: 14px;
+            animation: fadeIn 0.3s ease;
+            color: #fff;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .user-details.show {
+            display: block;
+        }
+        
+        .user-details div {
+            margin-bottom: 8px;
+        }
+
+        .view-info-btn {
+            padding: 8px 16px;
+            background-color: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .view-info-btn:hover {
+            background-color: #555;
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 8px;
         }
     </style>
 </head>
@@ -287,35 +211,12 @@
     <div class="container">
         <h2>Manage Users</h2>
         
-        <!-- <div class="stats-container">
-            <div class="stat-card">
-                <i class="fas fa-users stat-icon"></i>
-                <div class="stat-title">Total Users</div>
-                <div class="stat-value" id="total-users">--</div>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-user-graduate stat-icon"></i>
-                <div class="stat-title">Students</div>
-                <div class="stat-value" id="student-count">--</div>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-chalkboard-teacher stat-icon"></i>
-                <div class="stat-title">Teachers</div>
-                <div class="stat-value" id="teacher-count">--</div>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-calendar-alt stat-icon"></i>
-                <div class="stat-title">New This Month</div>
-                <div class="stat-value" id="new-users">--</div>
-            </div>
-        </div> -->
-        
         <div class="search-container">
             <i class="fas fa-search search-icon"></i>
             <input type="text" class="search-input" id="userSearch" placeholder="Search by email, ID or user type..." onkeyup="searchTable()">
         </div>
         
-        <div class="table-container">
+        <div class="table-responsive">
             <table class="table" id="usersTable">
                 <thead>
                     <tr>
@@ -323,6 +224,7 @@
                         <th>Email</th>
                         <th>User Type</th>
                         <th>Registration Date</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -333,64 +235,113 @@
                         $conn = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASSWORD);
                         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-                        $stmt = $conn->prepare("SELECT userid, email, userType, registration_date FROM users WHERE userType != 'Admin'");
+                        $stmt = $conn->prepare("
+                            SELECT 
+                                u.userid, 
+                                u.email, 
+                                u.userType, 
+                                u.registration_date,
+                                -- General Player fields
+                                COALESCE(p.firstName, '') as playerFirstName,
+                                COALESCE(p.lastName, '') as playerLastName,
+                                COALESCE(p.contactNumber, '') as playerContact,
+                                COALESCE(p.gender, '') as playerGender,
+                                COALESCE(p.dateOfBirth, '') as playerDOB,
+                                COALESCE(p.playerType, '') as playerType,
+                                COALESCE(p.image, '') as playerImage,
+                                -- Academy Player fields
+                                COALESCE(ap.parentName, '') as academyParentName,
+                                COALESCE(ap.medicalIssues, '') as academyMedicalIssues,
+                                COALESCE(ap.ageCategory, '') as academyAgeCategory,
+                                -- Coach fields
+                                COALESCE(c.name, '') as coachName,
+                                COALESCE(c.chargePerHour, '') as coachCharge,
+                                COALESCE(c.specialties, '') as coachSpecialties,
+                                COALESCE(c.credentials, '') as coachCredentials,
+                                COALESCE(c.description, '') as coachDescription,
+                                COALESCE(c.contactNo, '') as coachContact,
+                                COALESCE(c.image, '') as coachImage
+                            FROM users u 
+                            LEFT JOIN player p ON u.userid = p.playerId 
+                            LEFT JOIN academyplayer ap ON u.userid = ap.playerId
+                            LEFT JOIN coach c ON u.userid = c.coachId
+                            WHERE u.userType != 'Admin' AND u.userType != 'Manager'
+                        ");
                         $stmt->execute();
-
-                        $userCounts = [
-                            'total' => 0,
-                            'Student' => 0,
-                            'Teacher' => 0,
-                            'newThisMonth' => 0
-                        ];
                         
-                        $currentMonth = date('Y-m');
                         $rowCount = 0;
 
                         while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                             $rowCount++;
-                            // Update counts
-                            $userCounts['total']++;
-                            
-                            if (isset($userCounts[$row['userType']])) {
-                                $userCounts[$row['userType']]++;
-                            }
-                            
-                            // Check if registered this month
-                            $regDate = substr($row['registration_date'], 0, 7); // Get YYYY-MM part
-                            if ($regDate == $currentMonth) {
-                                $userCounts['newThisMonth']++;
-                            }
-                            
-                            // Determine user type class
-                            $userTypeClass = 'user-type-user';
-                            if ($row['userType'] == 'Student') {
-                                $userTypeClass = 'user-type-student';
-                            } else if ($row['userType'] == 'Teacher') {
-                                $userTypeClass = 'user-type-teacher';
-                            } else if ($row['userType'] == 'Admin') {
-                                $userTypeClass = 'user-type-admin';
-                            }
-
                             echo "<tr>";
-                            echo "<td><span class='user-id'>" . htmlspecialchars($row['userid']) . "</span></td>";
-                            echo "<td class='email-cell'>" . htmlspecialchars($row['email']) . "</td>";
-                            echo "<td><span class='user-type " . $userTypeClass . "'>" . htmlspecialchars($row['userType']) . "</span></td>";
-                            echo "<td class='date-cell'>" . htmlspecialchars($row['registration_date']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['userid']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['email']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['userType']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['registration_date']) . "</td>";
+                            echo "<td class='actions-cell'>";
+                            echo "<button class='view-info-btn' data-id='" . htmlspecialchars($row['userid']) . "'>View Info</button>";
+                            echo "<button class='btn btn-danger' onclick='deleteUser(\"" . htmlspecialchars($row['userid']) . "\")'>Delete</button>";
+                            echo "</td>";
+                            echo "</tr>";
+                            
+                            // Add hidden details section
+                            echo "<tr>";
+                            echo "<td colspan='5'>";
+                            echo "<div class='user-details' id='details-" . htmlspecialchars($row['userid']) . "'>";
+                            
+                            // Display user type specific information
+                            if ($row['playerType'] === 'Academy') {
+                                // Academy Player
+                                echo "<div><strong>Full Name:</strong> " . htmlspecialchars($row['playerFirstName'] . ' ' . $row['playerLastName']) . "</div>";
+                                echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['playerContact']) . "</div>";
+                                echo "<div><strong>Gender:</strong> " . htmlspecialchars($row['playerGender']) . "</div>";
+                                echo "<div><strong>Date of Birth:</strong> " . htmlspecialchars($row['playerDOB']) . "</div>";
+                                echo "<div><strong>Player Type:</strong> " . htmlspecialchars($row['playerType']) . "</div>";
+                                echo "<div><strong>Parent Name:</strong> " . htmlspecialchars($row['academyParentName']) . "</div>";
+                                echo "<div><strong>Age Category:</strong> " . htmlspecialchars($row['academyAgeCategory']) . "</div>";
+                                echo "<div><strong>Medical Issues:</strong> " . htmlspecialchars($row['academyMedicalIssues'] ?: 'None') . "</div>";
+                                if (!empty($row['playerImage'])) {
+                                    echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
+                                }
+                            } else if ($row['playerType'] === 'General') {
+                                // General Player
+                                echo "<div><strong>Full Name:</strong> " . htmlspecialchars($row['playerFirstName'] . ' ' . $row['playerLastName']) . "</div>";
+                                echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['playerContact']) . "</div>";
+                                echo "<div><strong>Gender:</strong> " . htmlspecialchars($row['playerGender']) . "</div>";
+                                echo "<div><strong>Date of Birth:</strong> " . htmlspecialchars($row['playerDOB']) . "</div>";
+                                echo "<div><strong>Player Type:</strong> " . htmlspecialchars($row['playerType']) . "</div>";
+                                if (!empty($row['playerImage'])) {
+                                    echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
+                                }
+                            } else if ($row['userType'] === 'Coach') {
+                                echo "<div><strong>Name:</strong> " . htmlspecialchars($row['coachName']) . "</div>";
+                                echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['coachContact']) . "</div>";
+                                echo "<div><strong>Charge Per Hour:</strong> Rs. " . htmlspecialchars($row['coachCharge']) . "</div>";
+                                echo "<div><strong>Specialties:</strong> " . htmlspecialchars($row['coachSpecialties']) . "</div>";
+                                echo "<div><strong>Credentials:</strong> " . htmlspecialchars($row['coachCredentials']) . "</div>";
+                                echo "<div><strong>Description:</strong> " . htmlspecialchars($row['coachDescription']) . "</div>";
+                                if (!empty($row['coachImage'])) {
+                                    echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['coachImage']) . "</div>";
+                                }
+                            }
+                            
+                            echo "<div><strong>Email:</strong> " . htmlspecialchars($row['email']) . "</div>";
+                            echo "<div><strong>Account Created:</strong> " . htmlspecialchars($row['registration_date']) . "</div>";
+                            echo "</div>";
+                            echo "</td>";
                             echo "</tr>";
                         }
                         
-                        // Show empty state if no users found
                         if ($rowCount === 0) {
                             echo "<tr>";
-                            echo "<td colspan='4' class='empty-state'>";
+                            echo "<td colspan='5' class='empty-state'>";
                             echo "<i class='fas fa-users'></i>";
                             echo "<p>No users found. New users will appear here when they register.</p>";
                             echo "</td>";
                             echo "</tr>";
                         }
-                        
                     } catch(PDOException $e) {
-                        echo "<tr><td colspan='4' style='color: #ff3a3a; padding: 20px;'>Error: " . $e->getMessage() . "</td></tr>";
+                        echo "<tr><td colspan='5' class='text-danger'>Error: " . $e->getMessage() . "</td></tr>";
                     }
                     $conn = null;
                     ?>
@@ -399,19 +350,8 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Update statistics after DOM load
-        document.addEventListener('DOMContentLoaded', function() {
-            // These would normally be populated from the PHP counts
-            const userCounts = <?php echo json_encode($userCounts ?? ['total' => 0, 'Student' => 0, 'Teacher' => 0, 'newThisMonth' => 0]); ?>;
-            
-            document.getElementById('total-users').textContent = userCounts.total;
-            document.getElementById('student-count').textContent = userCounts.Student;
-            document.getElementById('teacher-count').textContent = userCounts.Teacher;
-            document.getElementById('new-users').textContent = userCounts.newThisMonth;
-        });
-        
-        // Search functionality
         function searchTable() {
             const input = document.getElementById('userSearch');
             const filter = input.value.toUpperCase();
@@ -419,15 +359,14 @@
             const rows = table.getElementsByTagName('tr');
             let noResults = true;
             
-            for (let i = 1; i < rows.length; i++) { // Start from 1 to skip the header
+            for (let i = 1; i < rows.length; i++) {
                 const row = rows[i];
                 const cells = row.getElementsByTagName('td');
                 let found = false;
                 
-                // Skip the error or empty state rows
                 if (cells.length <= 1) continue;
                 
-                for (let j = 0; j < cells.length; j++) {
+                for (let j = 0; j < cells.length - 1; j++) {
                     const cell = cells[j];
                     if (cell) {
                         const textValue = cell.textContent || cell.innerText;
@@ -444,6 +383,52 @@
                 } else {
                     row.style.display = 'none';
                 }
+            }
+            
+            const existingNoResults = document.getElementById('no-results-row');
+            if (noResults && filter !== '' && !existingNoResults) {
+                const tbody = table.getElementsByTagName('tbody')[0];
+                const noResultsRow = document.createElement('tr');
+                noResultsRow.id = 'no-results-row';
+                noResultsRow.innerHTML = `
+                    <td colspan="5" class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>No matching users found.</p>
+                    </td>
+                `;
+                tbody.appendChild(noResultsRow);
+            } else if (!noResults && existingNoResults) {
+                existingNoResults.remove();
+            } else if (filter === '' && existingNoResults) {
+                existingNoResults.remove();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const viewInfoButtons = document.querySelectorAll(".view-info-btn");
+            viewInfoButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    const userId = button.getAttribute("data-id");
+                    const detailsDiv = document.getElementById(`details-${userId}`);
+                    
+                    if (detailsDiv.classList.contains("show")) {
+                        detailsDiv.classList.remove("show");
+                        button.textContent = "View Info";
+                    } else {
+                        detailsDiv.classList.add("show");
+                        button.textContent = "Hide Info";
+                    }
+                });
+            });
+        });
+
+        function deleteUser(userid) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `/GPA-FrontEnd/manager/deleteUser/${userid}`;
+                document.body.appendChild(form);
+                form.submit();
             }
         }
     </script>
