@@ -590,9 +590,9 @@ function filterByDate() {
     <div class="table-row6">
         <!--<div class="table-cell head3">Name</div>-->
         <div class="table-cell head4">Date</div>
-        <div class="table-cell head5">Time</div>
+        <div class="table-cell head5">Type</div>
        <!-- <div class="table-cell head">Email</div>-->
-        <div class="table-cell head7">Type</div>
+        <div class="table-cell head7">Time</div>
         <!--<div class="table-cell head8">Contact no</div>-->
    
         <div class="table-cell head">Payment</div>
@@ -608,9 +608,9 @@ function filterByDate() {
                 <div class="table-row2">
                     
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-                    <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
-
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
+
+                    <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
 
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>

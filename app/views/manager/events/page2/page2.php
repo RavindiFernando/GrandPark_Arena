@@ -385,8 +385,49 @@
     visibility: visible;
 }
 
-
-
+/* add this latest version*/
+.table-header {
+        padding: 15px 10px; /* Increased padding */
+        height: 10vh; /* Increased height */
+        font-weight: bold;
+    }
+    
+    .table-header span {
+        flex: 1;
+        text-align: center;
+        padding: 0 15px; /* Increased horizontal padding */
+        font-size: 16px; /* Slightly larger font */
+        font-weight: bold; /* Make it a bit bolder */
+    }
+    
+    /* Increase spacing in table rows */
+    .table-row2 {
+        padding: 20px 15px; /* Increased padding */
+        margin-bottom: 15px; /* More space between rows */
+    }
+    
+    .table-row2 span {
+        flex: 1;
+        text-align: center;
+        padding: 0 15px; /* Increased horizontal padding */
+        
+    }
+    
+    /* Add more vertical space between rows */
+    .booking-table {
+        row-gap: 15px;
+    }
+    
+    /* Ensure consistent spacing in all table elements */
+    .wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3, .k {
+        padding: 0 15px;
+        margin: 8px 0; /* Add vertical margin */
+    }
+    
+    /* Increase spacing for the input group */
+    .input-group1 {
+        padding: 0 15px;
+    }
 
 
    </style> 
@@ -547,11 +588,14 @@ function filterByDate() {
                         
                         
                         <span class="wspan02">Name</span>
-                        <span class="span01">Email</span>
+                        <!--<span class="span01">Email</span>-->
+                        <span class="span3">Payment</span>
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
+                        
                         <span class="span3">Refund</span>
+                        
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
@@ -587,8 +631,27 @@ function filterByDate() {
         <?php if ($booking->status === 'cancel'): ?>
             <div class="table-row2">
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
-                <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
+<!-- Replace the existing email span with this code -->
+<!--<span class="k">
+    <?php 
+        $email = htmlspecialchars($booking->email);
+        $emailParts = explode('@', $email);
+        if (count($emailParts) == 2) {
+            echo $emailParts[0] . '@<br>' . $emailParts[1];
+        } else {
+            echo $email; // Fallback if email doesn't contain @
+        }
+    ?>
+</span>-->
+
+
+
+
+
+
+                <span class="k"><?php echo htmlspecialchars($booking->payment); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
+                
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
                     <?php echo htmlspecialchars($booking->date); ?>
                 </span>
@@ -613,7 +676,7 @@ function filterByDate() {
                     echo "<span>Rs. " . htmlspecialchars($booking->payment) . "</span>";
                 }
                 ?>
-
+                
                 <div class="input-group1">
                     <div class="button-container accept-button" 
                          data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
@@ -640,7 +703,8 @@ function filterByDate() {
     <!-- Popup Modal -->
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
-            <p>Are you sure you want to accept <span id="event-id2"></span>?</p>
+        <p>Are you sure you want to accept for <span style="margin-left: 5px;"><?php echo htmlspecialchars($booking->email); ?></span> <span id="event-id2"></span>?</p>
+
             <div class="modal-buttons">
                 
                 <button id="confirmYes" class="confirm-button yes-button">Yes</button>
@@ -700,6 +764,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+
+
+
 
    
 </body>
