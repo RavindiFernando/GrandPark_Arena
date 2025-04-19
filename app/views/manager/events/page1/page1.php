@@ -413,12 +413,18 @@ declineButtons.forEach(button => {
         const modal = document.getElementById('confirmationModal2');
         modal.style.display = 'flex';
         const row = button.closest('.table-row2');
+        
+        // Clear the reason field when opening the modal
+        document.getElementById('decline-reason').value = '';
 
         const handleYesClick = function() {
+            // Get the decline reason (or use default if empty)
+            const declineReason = document.getElementById('decline-reason').value.trim() || "Not provided";
+            
             fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: `eventId=${eventId}`
+                body: `eventId=${eventId}&reason=${encodeURIComponent(declineReason)}`
             })
             .then(response => response.json())
             .then(data => {
@@ -449,6 +455,7 @@ declineButtons.forEach(button => {
         }, { once: true });
     });
 });
+
 
 });
 
@@ -593,11 +600,15 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                     </div>
 -->
               
-                    <?php if (!empty($data['bookings'])): ?>    
-    <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'pending'): ?>
-            <div class="table-row2"><!--div class="table-row2"-->
-                
+<?php 
+$pendingBookingsExist = false;
+if (!empty($data['bookings'])):
+    foreach ($data['bookings'] as $booking):
+        if ($booking->status === 'pending'):
+            $pendingBookingsExist = true;
+?>
+            <div class="table-row2">
+                <!-- Row content -->
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->contact); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
@@ -608,29 +619,22 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                 <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->payment); ?></span>
 
-
-                <!--<div class="action-buttons">
+                <div class="input-group1">
                     <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
                     <br>
                     <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> 
-                </div>-->
-
-                <div class="input-group1"><!--in the previous time ,div class="input-group" -->
-              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
-                    <br>
-                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> 
                 </div>
-                <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
-               <!-- <div class="output1"></div>
-                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
-               
             </div>
-        <?php endif; ?>
-    <?php endforeach; ?>
+<?php 
+        endif;
+    endforeach;
+endif;
 
-<?php else: ?>
-    <p>No pending bookings found.</p>
+if (!$pendingBookingsExist): 
+?>
+    <p style="color:white; text-align:center; padding:20px;">No pending bookings found.</p>
 <?php endif; ?>
+
 
                 
                     </div>
@@ -638,132 +642,90 @@ document.querySelector('.clear-all').addEventListener('click', () => {
             </form>
         </div>
         <div id="previous-content" class="tab-content">
-            <!-- Previous Bookings content -->
-            <div class="booking-table">
-                <div class="table-header1">
-                    
-                    <span class="span02">Name</span>
-                    <span class="span03">Contact</span>
-                    <span class="span04">Email</span>
-                    <span class="span05">Type</span>
-                    <span class="span06">Date</span>
-                    <span class="span07">Time</span>
-                    <span class="span07">Amount Paid</span>
-                    
-                </div>
-               <!-- <div class="table-row1">
-                    <span class='k11'>1</span>
-                    <span class='k11'>kavindu navod samarasinghe</span>
-                    <span class='k22'>0772972731</span>
-                    <span class='k33'>knavod898@gmail.com</span>
-                    <span class='k44'>Playing Games</span>
-                    <span class='k55'>26/14 (Mon)</span>
-                    <span class='k66'>3:00pm - 4:00pm</span>
-                    <span class='k77'>25000</span>
-                </div>-->
-                <?php if (!empty($data['bookings'])): ?>    
-    <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'confirmed' && $booking->pay_status === 'pending'): ?>
-            <div class="table-row1">
-                
-                <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>
-                <span class="k5"><?php echo htmlspecialchars($booking->contact); ?></span>
-                <span class="k4"><?php echo htmlspecialchars($booking->email); ?></span>
-                <span class="k5"><?php echo htmlspecialchars($booking->event_type); ?></span>
-                <span class="k5" data-date="<?php echo htmlspecialchars($booking->date); ?>">
-    <?php echo htmlspecialchars($booking->date); ?>
-</span>
-<span class="k6"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
-
-                <span class="k5"><?php echo htmlspecialchars($booking->payment); ?></span>
-
-
-
-            </div>
-        <?php endif; ?>
-    <?php endforeach; ?>
-
-<?php else: ?>
-    <p>No pending bookings found.</p>
-<?php endif; ?>
-            </div>
+    <!-- Previous Bookings content -->
+    <div class="booking-table">
+        <div class="table-header1">
+            <span class="span02">Name</span>
+            <span class="span03">Contact</span>
+            <span class="span04">Email</span>
+            <span class="span05">Type</span>
+            <span class="span06">Date</span>
+            <span class="span07">Time</span>
+            <span class="span07">Amount Paid</span>
         </div>
-
-        <!-- Decline Booking Tab Content -->
-    <div id="decline-content" class="tab-content">
-        <div class="booking-table">
-            <div class="table-header">
-            
-                <span class="vspan1">Name</span>
-                <span class="vspan2">Contact No</span>
-                <span class="vspan3">Email</span>
-                <span class="vspan4">Event Type</span>
-                <span class="vspan5">Date</span>
-                <span class="vspan6">Time</span>
-                <span class="span3">Amount Paid</span>
-            </div>
-
-            <!--<div class="table-row1">
-            <span>1</span>
-                <span>James Brown</span>
-                <span>0779876543</span>
-                <span>jamesbrown@example.com</span>
-                <span>Meeting</span>
-                <span>28/07 (Wed)</span>
-                <span>10:00am - 11:00am</span>
-                <span class='k77'>25000</span>
-            </div>
-
-            
-
-            <div class="table-row1">
-            <span>1</span>
-                <span>James Brown</span>
-                <span>0779876543</span>
-                <span>jamesbrown@example.com</span>
-                <span>Meeting</span>
-                <span>28/07 (Wed)</span>
-                <span>10:00am - 11:00am</span>
-                <span class='k77'>25000</span>
-            </div>
--->
-            
-           
-<?php if (!empty($data['bookings'])): ?>    
-        <?php 
-        $hasPaidBooking = false; // Flag to track if any 'paid' booking exists
-        ?>
-        <?php foreach ($data['bookings'] as $booking): ?>
-            <?php if ($booking->pay_status === 'paid'): ?>
-                <?php $hasPaidBooking = true; // Set the flag when a 'paid' booking is found ?>
-                <div class="table-row1">
-                    
-                    <span><?php echo htmlspecialchars($booking->name); ?></span>
-            
-                    <span><?php echo htmlspecialchars($booking->contact); ?></span>
-                    <span><?php echo htmlspecialchars($booking->email); ?></span>
-                    <span><?php echo htmlspecialchars($booking->event_type); ?></span>
-                    <span data-date="<?php echo htmlspecialchars($booking->date); ?>">
-    <?php echo htmlspecialchars($booking->date); ?>
-</span>
-<span><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
-
-                  <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
-                </div>
-            <?php endif; ?>
-        <?php endforeach; ?>
         
-        <?php if (!$hasPaidBooking): ?>
-            <p style="color:black;">No paid bookings found.</p>
+        <?php 
+        $acceptedBookingsExist = false;
+        if (!empty($data['bookings'])):
+            foreach ($data['bookings'] as $booking):
+                if ($booking->status === 'confirmed' && $booking->pay_status === 'pending'):
+                    $acceptedBookingsExist = true;
+        ?>
+                    <div class="table-row1">
+                        <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>
+                        <span class="k5"><?php echo htmlspecialchars($booking->contact); ?></span>
+                        <span class="k4"><?php echo htmlspecialchars($booking->email); ?></span>
+                        <span class="k5"><?php echo htmlspecialchars($booking->event_type); ?></span>
+                        <span class="k5" data-date="<?php echo htmlspecialchars($booking->date); ?>">
+                            <?php echo htmlspecialchars($booking->date); ?>
+                        </span>
+                        <span class="k6"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
+                        <span class="k5"><?php echo htmlspecialchars($booking->payment); ?></span>
+                    </div>
+        <?php 
+                endif;
+            endforeach;
+        endif;
+        
+        if (!$acceptedBookingsExist): 
+        ?>
+            <p style="color:white; text-align:center; padding:20px; margin-top:20px;">No accepted bookings found.</p>
         <?php endif; ?>
-    <?php else: ?>
-        <p style="color:black;">No bookings available.</p>
-    <?php endif; ?>
+    </div>
 </div>
 
-
+<!-- For Paid Booking Tab -->
+<div id="decline-content" class="tab-content">
+    <div class="booking-table">
+        <div class="table-header">
+            <span class="vspan1">Name</span>
+            <span class="vspan2">Contact No</span>
+            <span class="vspan3">Email</span>
+            <span class="vspan4">Event Type</span>
+            <span class="vspan5">Date</span>
+            <span class="vspan6">Time</span>
+            <span class="span3">Amount Paid</span>
         </div>
+        
+        <?php 
+        $paidBookingsExist = false;
+        if (!empty($data['bookings'])):
+            foreach ($data['bookings'] as $booking):
+                if ($booking->pay_status === 'paid'):
+                    $paidBookingsExist = true;
+        ?>
+                    <div class="table-row1">
+                        <span><?php echo htmlspecialchars($booking->name); ?></span>
+                        <span><?php echo htmlspecialchars($booking->contact); ?></span>
+                        <span><?php echo htmlspecialchars($booking->email); ?></span>
+                        <span><?php echo htmlspecialchars($booking->event_type); ?></span>
+                        <span data-date="<?php echo htmlspecialchars($booking->date); ?>">
+                            <?php echo htmlspecialchars($booking->date); ?>
+                        </span>
+                        <span><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
+                        <span><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
+                    </div>
+        <?php 
+                endif;
+            endforeach;
+        endif;
+        
+        if (!$paidBookingsExist): 
+        ?>
+            <p style="color:white; text-align:center; padding:20px; margin-top:20px;">No paid bookings found.</p>
+        <?php endif; ?>
     </div>
+</div>
 
 
     <!-- Popup Modal -->
@@ -784,6 +746,10 @@ document.querySelector('.clear-all').addEventListener('click', () => {
     <div id="confirmationModal2" class="modal2">
         <div id="modal-content2">
             <p>Are you sure you want to decline <span id="event-id"></span>?</p>
+            <div class="reason-input-container" style="margin-top: 15px;">
+            <label for="decline-reason" style="color: white; display: block; margin-bottom: 5px; text-align: left;">Reason for declining:</label>
+            <textarea id="decline-reason" placeholder="Enter reason for declining" style="width: 100%; padding: 8px; border-radius: 5px; background-color: #333; color: white; border: 1px solid #444; min-height: 80px;"></textarea>
+        </div>
             <div class="modal-buttons2">
                 <button id="confirmYes2" class="confirm-button yes-button2">Yes</button>
                 <button id="confirmNo2" class="confirm-button no-button2">No</button>

@@ -93,7 +93,7 @@ class ManagerEvent extends Controller
         $this->view('general-player/events/page3', $data);
 
     }
- 
+ /*
     public function declineEvent() {
         header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -107,7 +107,24 @@ class ManagerEvent extends Controller
         }
         echo json_encode(['success' => false]);
         exit();
+    }*/
+
+    public function declineEvent() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $eventId = $_POST['eventId'] ?? null;
+            $reason = $_POST['reason'] ?? 'Not provided';
+    
+            if ($eventId) {
+                $isDeclined = $this->eventModel->deleteEventById($eventId, $reason);
+                echo json_encode(['success' => true]);
+                exit();
+            }
+        }
+        echo json_encode(['success' => false]);
+        exit();
     }
+    
     
     public function acceptEvent() {
         header('Content-Type: application/json');
