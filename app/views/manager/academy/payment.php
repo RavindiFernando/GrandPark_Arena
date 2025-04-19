@@ -86,33 +86,78 @@
     </table>
 
     <table class="history-table" id="pending-table" style="display: none;">
-        <thead>
-            <tr>
-                <th>Player ID</th>
-                <th>Name</th>
-                <th>Due Date</th>
-                <th>Amount</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php if (!empty($pendingPayments)): ?>
-                <?php foreach ($pendingPayments as $payment): ?>
-                    <tr>
-                        <td><?php echo $payment->playerId; ?></td>
-                        <td><?php echo $payment->firstName . ' ' . $payment->lastName; ?></td>
-                        <td><?php echo date('d/m/Y', strtotime($payment->payment_date)); ?></td>
-                        <td>Rs. <?php echo number_format($payment->amount, 2); ?></td>
-                        <td><?php echo $payment->payment_status; ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            <?php else: ?>
+    <thead>
+        <tr>
+            <th>Player ID</th>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php if (!empty($pendingPayments)): ?>
+            <?php foreach ($pendingPayments as $payment): ?>
                 <tr>
-                    <td colspan="5">No pending payments found for this month</td>
+                    <td><?php echo $payment->playerId; ?></td>
+                    <td><?php echo $payment->firstName . ' ' . $payment->lastName; ?></td>
+                    <td>Rs. <?php echo number_format($payment->amount, 2); ?></td>
+                    <td><?php echo $payment->payment_status; ?></td>
+                    <td>
+                        <button class="mark-paid-btn" 
+                                data-player-id="<?php echo $payment->playerId; ?>"
+                                data-month="<?php echo $payment->payment_month; ?>"
+                                data-year="<?php echo $payment->payment_year; ?>"
+                                data-amount="<?php echo $payment->amount; ?>">
+                            Mark as Paid
+                        </button>
+                    </td>
                 </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <tr>
+                <td colspan="6">No pending payments found for this month</td>
+            </tr>
+        <?php endif; ?>
+    </tbody>
+</table>
+
+<!-- Add a modal for payment details -->
+<div id="payment-modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Record Physical Payment</h2>
+        <form id="physical-payment-form">
+            <input type="hidden" id="player-id" name="player_id">
+            <input type="hidden" id="payment-month" name="payment_month">
+            <input type="hidden" id="payment-year" name="payment_year">
+            <input type="hidden" id="payment-amount" name="amount">
+            
+            <div class="form-group">
+                <label for="payment-date">Payment Date:</label>
+                <input type="date" id="payment-date" name="payment_date" required value="<?php echo date('Y-m-d'); ?>">
+            </div>
+            
+            <div class="form-group">
+                <label for="payment-method">Payment Method:</label>
+                <select id="payment-method" name="payment_method" required>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="transaction-id">Receipt/Reference Number:</label>
+                <input type="text" id="transaction-id" name="transaction_id" required>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">Record Payment</button>
+                <button type="button" class="cancel-btn">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
 
     <?php include APPROOT. '/views/components/footer.php'; ?>
     <script src="/GPA-FrontEnd/public/js/manager/academy/payment.js"></script>

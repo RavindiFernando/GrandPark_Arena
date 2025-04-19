@@ -63,4 +63,51 @@ class Academypayment extends Controller {
             'pendingPayments' => $pendingPayments
         ]);
     }
+    
+    public function recordPhysicalPayment() {
+        // Check if request is POST
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Invalid request method']);
+            return;
+        }
+        
+        // Get form data
+        $playerId = $_POST['player_id'] ?? '';
+        $paymentMonth = $_POST['payment_month'] ?? '';
+        $paymentYear = $_POST['payment_year'] ?? '';
+        $amount = $_POST['amount'] ?? '';
+        $paymentDate = $_POST['payment_date'] ?? date('Y-m-d');
+        $paymentMethod = $_POST['payment_method'] ?? 'Cash';
+        $transactionId = $_POST['transaction_id'] ?? '';
+        
+        // Validate required fields
+        if (empty($playerId) || empty($paymentMonth) || empty($paymentYear) || empty($amount)) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Missing required fields']);
+            return;
+        }
+        
+        // Prepare payment data
+        $paymentData = [
+            'player_id' => $playerId,
+            'payment_month' => $paymentMonth,
+            'payment_year' => $paymentYear,
+            'amount' => $amount,
+            'payment_date' => $paymentDate,
+            'payment_method' => $paymentMethod,
+            'transaction_id' => $transactionId
+        ];
+        
+        // Add payment to database
+        $success = $this->academyPaymentModel->addPayment($paymentData);
+        
+        // Return response
+        header('Content-Type: application/json');
+        if ($success) {
+            echo json_encode(['success' => true, 'message' => 'Payment recorded successfully']);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to record payment']);
+        }
+    }
 }
