@@ -87,4 +87,93 @@ class M_AcademyPayment {
         return $paidMonths;
     }
     
+
+    public function getPaidPaymentsByMonthYear($month, $year) {
+        // SQL query to get paid payments for the specified month and year
+        $this->db->query("SELECT p.*, pp.firstName, pp.lastName 
+                         FROM academy_payments p
+                         JOIN player pp ON p.playerId = pp.playerId
+                         WHERE LOWER(p.payment_month) = LOWER(:month) 
+                         AND p.payment_year = :year
+                         AND p.payment_status = 'Completed'");
+        
+        $this->db->bind(':month', $month);
+        $this->db->bind(':year', $year);
+        
+        return $this->db->resultSet();
+    }
+    
+    public function getPendingPaymentsByMonthYear($month, $year) {
+        // This query finds academy players who haven't made a payment for the specified month and year
+        $this->db->query("SELECT ap.playerId, p.firstName, p.lastName, 
+                                ac.amount, :month as payment_month, :year as payment_year,
+                                CURRENT_DATE() as payment_date, 'Pending' as payment_status
+                         FROM academyplayer ap
+                         JOIN player p ON ap.playerId = p.playerId
+                         JOIN (
+                             SELECT ageCategory, amount FROM (
+                                 SELECT 'Under 10' as ageCategory, 2000 as amount UNION
+                                 SELECT 'Under 13' as ageCategory, 2500 as amount UNION
+                                 SELECT 'Under 15' as ageCategory, 2800 as amount UNION
+                                 SELECT 'Under 17' as ageCategory, 3000 as amount UNION
+                                 SELECT 'Under 19' as ageCategory, 3200 as amount UNION
+                                 SELECT 'Open Category(Above 19)' as ageCategory, 3500 as amount
+                             ) as fee_structure
+                         ) ac ON ap.ageCategory = ac.ageCategory
+                         WHERE ap.playerId NOT IN (
+                             SELECT playerId FROM academy_payments 
+                             WHERE LOWER(payment_month) = LOWER(:month) 
+                             AND payment_year = :year
+                         )");
+        
+        $this->db->bind(':month', $month);
+        $this->db->bind(':year', $year);
+        
+        return $this->db->resultSet();
+    }
+    
+// for academy player pay fee
+public function getPendingPayments($playerId, $currentYear, $currentMonth) {
+    // Get all months up to current month
+    $months = [
+        'january', 'february', 'march', 'april', 'may', 'june',
+        'july', 'august', 'september', 'october', 'november', 'december'
+    ];
+    
+    // Get paid months for current year
+    $paidMonths = $this->getPaidMonths($playerId, $currentYear);
+    
+    $pendingPayments = [];
+    
+    // Check each month up to current month
+    for ($i = 0; $i < $currentMonth; $i++) {
+        $month = $months[$i];
+        if (!in_array($month, $paidMonths)) {
+            $pendingPayments[] = [
+                'month' => ucfirst($month),
+                'year' => $currentYear,
+                'status' => 'Pending'
+            ];
+        }
+    }
+    
+    // Also check for previous year's pending payments (optional)
+    $previousYear = $currentYear - 1;
+    $paidMonthsPrevYear = $this->getPaidMonths($playerId, $previousYear);
+    
+    // Add all 12 months for previous year if they're not paid
+    foreach ($months as $month) {
+        if (!in_array($month, $paidMonthsPrevYear)) {
+            $pendingPayments[] = [
+                'month' => ucfirst($month),
+                'year' => $previousYear,
+                'status' => 'Pending'
+            ];
+        }
+    }
+    
+    return $pendingPayments;
+}
+
+
 }

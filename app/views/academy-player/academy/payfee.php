@@ -83,6 +83,27 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
 
             <button type="submit" class="pay-btn">Proceed to Payment</button>
         </form>
+
+        </div>
+
+<!-- Pending Payments Section -->
+<div class="pending-payments-container">
+    <div class="payment-notice">
+        <div class="notice-icon">⚠️</div>
+        <div class="notice-text">
+            <p><strong>Important Notice:</strong> All monthly fees must be paid before the 25th of each month.</p>
+            <p>Failure to pay on time may result in suspension from academy activities.</p>
+        </div>
+    </div>
+    
+    <h3>Pending Payments</h3>
+    <div id="pending-payments-list">
+        <div class="loading">Loading pending payments...</div>
+    </div>
+</div>
+
+<!-- Add this to the script section -->
+
     </div>
 
     <!-- Add this to the script section -->
@@ -227,6 +248,96 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
         // Update paid months when year changes
         updatePaidMonths();
     });
+
+
+        // Function to fetch pending payments
+        async function fetchPendingPayments() {
+        try {
+            const response = await fetch(`${URLROOT}/academyfee/getPendingPayments`);
+            
+            if (!response.ok) {
+                console.error('Server returned status:', response.status);
+                return;
+            }
+            
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('API Error:', data.error);
+                return;
+            }
+            
+            displayPendingPayments(data.pendingPayments);
+        } catch (error) {
+            console.error('Error fetching pending payments:', error);
+        }
+    }
+    
+    // Function to display pending payments
+    function displayPendingPayments(pendingPayments) {
+        const pendingPaymentsList = document.getElementById('pending-payments-list');
+        
+        if (!pendingPayments || pendingPayments.length === 0) {
+            pendingPaymentsList.innerHTML = '<div class="no-pending-payments">No pending payments. Thank you for staying up to date!</div>';
+            return;
+        }
+        
+        let html = '';
+        
+        pendingPayments.forEach(payment => {
+            html += `
+                <div class="pending-payment-item">
+                    <div class="month-year">${payment.month} ${payment.year}</div>
+                    <button class="pay-now-btn" 
+                            onclick="selectPayment('${payment.month.toLowerCase()}', ${payment.year})">
+                        Pay Now
+                    </button>
+                </div>
+            `;
+        });
+        
+        pendingPaymentsList.innerHTML = html;
+    }
+    
+    // Function to select a payment from the pending list
+    function selectPayment(month, year) {
+        // Set the form values
+        document.getElementById('payment-year').value = year;
+        document.getElementById('payment-month').value = month;
+        
+        // Scroll to the form
+        document.querySelector('.payment-form').scrollIntoView({ behavior: 'smooth' });
+        
+        // Highlight the form
+        document.querySelector('.payment-form').classList.add('highlight');
+        setTimeout(() => {
+            document.querySelector('.payment-form').classList.remove('highlight');
+        }, 2000);
+    }
+    
+    // Add this to your DOMContentLoaded event
+    document.addEventListener('DOMContentLoaded', async function() {
+        // Existing code...
+        
+        // Fetch pending payments
+        await fetchPendingPayments();
+    });
+    
+    // Add this CSS class for the highlight effect
+    const style = document.createElement('style');
+    style.textContent = `
+        .payment-form.highlight {
+            animation: highlight 2s;
+        }
+        
+        @keyframes highlight {
+            0% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(52, 152, 219, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0); }
+        }
+    `;
+    document.head.appendChild(style);
+
 </script>
 
 </body>

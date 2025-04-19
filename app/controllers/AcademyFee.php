@@ -138,5 +138,23 @@ class AcademyFee extends Controller {
             echo json_encode(['error' => 'Server error: ' . $e->getMessage()]);
         }
     }
+
+
+    public function getPendingPayments() {
+        if (!isLoggedIn()) {
+            echo json_encode(['error' => 'User not logged in']);
+            return;
+        }
+        
+        $playerId = $_SESSION['user_id'];
+        $currentYear = date('Y');
+        $currentMonth = date('n');
+        
+        $pendingPayments = $this->academyPaymentModel->getPendingPayments($playerId, $currentYear, $currentMonth);
+        
+        header('Content-Type: application/json');
+        echo json_encode(['pendingPayments' => $pendingPayments]);
+    }
+    
     
 }
