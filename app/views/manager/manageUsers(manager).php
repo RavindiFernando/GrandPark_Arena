@@ -280,7 +280,6 @@
                             echo "<td>" . htmlspecialchars($row['registration_date']) . "</td>";
                             echo "<td class='actions-cell'>";
                             echo "<button class='view-info-btn' data-id='" . htmlspecialchars($row['userid']) . "'>View Info</button>";
-                            echo "<button class='btn btn-danger' onclick='deleteUser(\"" . htmlspecialchars($row['userid']) . "\")'>Delete</button>";
                             echo "</td>";
                             echo "</tr>";
                             
@@ -421,16 +420,6 @@
                 });
             });
         });
-
-        function deleteUser(userid) {
-            if (confirm('Are you sure you want to delete this user?')) {
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = `/GPA-FrontEnd/manager/deleteUser/${userid}`;
-                document.body.appendChild(form);
-                form.submit();
-            }
-        }
     </script>
 </body>
 </html>
