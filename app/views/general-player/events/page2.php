@@ -468,8 +468,8 @@
                     <input type="text" id="name" placeholder="Name" name="name" required>
                 </div>-->
                 <div class="form-group">
-                    <label for="event-type">Type of event</label>
-                    <input type="text" id="event-type" placeholder="Type of event" name="event_type" required>
+                    <label for="event-type">Type of The event</label>
+                    <input type="text" id="event-type" placeholder="Type of The event" name="event_type" required>
                 </div>
                 <div class="form-group">
                     <label for="date">Date</label>
