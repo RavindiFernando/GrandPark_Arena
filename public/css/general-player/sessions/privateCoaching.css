@@ -500,7 +500,7 @@ label {
 }
 
 .yes-button, .no-button, .modalOkButton {
-    padding: 10px 20px;
+    padding: 5px 10px;
     font-size: 15px;
     font-weight: 600;
     border: none;
@@ -511,8 +511,13 @@ label {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.yes-button, .no-button {
-    background: linear-gradient(135deg, #515151, #3b3b3b);
+.no-button{
+    background: #8d0000;
+    color: white;
+}
+
+.yes-button {
+    background: #078d00;
     color: white;
 }
 

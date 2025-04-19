@@ -145,6 +145,12 @@
                             <span class="navbar-text">Manager Creation</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="/Gpa-frontend/venueManagement">
+                            <i class="fas fa-building"></i>
+                            <span class="navbar-text">Venue Management</span>
+                        </a>
+                    </li>
                 `;
             } else if (userRole === 'Academy-Player') {
                 navbarActions.innerHTML = `

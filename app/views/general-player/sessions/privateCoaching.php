@@ -116,6 +116,12 @@
         <div id="request-content">
             <p>Are you sure you want to book the following session(s)?</p>
             <div id="request-booking-details" class="booking-details"></div> <!-- Add this container -->
+            <div class="refund-details">
+                <ul>
+                <li>Note: Cancellations must be made at least 2 days in advance for a full refund. </li>
+                    
+                </ul>
+            </div>
                 <div class="buttons">
                     <button id="confirmYes" class="confirm-button yes-button">Yes</button>
                     <button id="confirmNo" class="confirm-button no-button">No</button>

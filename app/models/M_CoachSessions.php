@@ -115,6 +115,17 @@ class M_CoachSessions
         }
     } */
 
+    public function getSessionById($sessionId) {
+        $this->db->query('SELECT ps.*, p.firstName, p.lastName, p.playerId, u.email , c.name 
+                         FROM privateSession ps
+                         JOIN player p ON ps.playerId = p.playerId
+                         JOIN users u ON p.playerId = u.userId
+                         JOIN coach c ON ps.coachId = c.coachId
+                         WHERE ps.privateSessionId = :sessionId');
+        $this->db->bind(':sessionId', $sessionId);
+        return $this->db->single();
+    }
+
     public function getAmountPaid($sessionId) {
         $this->db->query('SELECT amountPaid FROM privateSession WHERE privateSessionId = :sessionId');
         $this->db->bind(':sessionId', $sessionId);

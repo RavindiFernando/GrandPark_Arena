@@ -496,9 +496,6 @@ button.clear-all {
   }
   
   
-  #modalOkButton {
-    color: #505050; /* Dark gray text color for Ok */
-  }
   
   /* Hover State (Consistent for Yes, No, Ok) */
   .yes-button:hover, .no-button:hover, #modalOkButton:hover {
@@ -600,12 +597,17 @@ button.clear-all {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     max-width: 400px;
     width: 90%;
+    text-align: center;
+    align-items: center;
 }
 
 #modalOkButton {
     margin-top: 15px;
     padding: 8px 20px;
     cursor: pointer;
+    color: #ffffff;
+    color: #505050;
+    min-width: 50px;  
 }
 
 .table-cell.reason {

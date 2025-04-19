@@ -33,7 +33,7 @@ const allTimeSlots = [
 ];
 
 // Constants
-const NET_BOOKING_PRICE = 3000; // Rs. 3000 per slot
+const NET_BOOKING_PRICE = 1500; // Rs. 1500 per slot
 
 function showCustomAlert(message, callback) {
     const overlay = document.createElement('div');

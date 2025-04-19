@@ -131,7 +131,7 @@ class SessionPayment extends Controller {
                         if ($sessionId) {
                             $successCount++;
 
-                            // Send SMS notification if session was created successfully
+                            /* // Send SMS notification if session was created successfully
                             $player = $playerModel->getPlayerById($booking['playerId']);
                             
                             if ($player && isset($player->contactNumber)) {
@@ -141,7 +141,7 @@ class SessionPayment extends Controller {
                                     $player->contactNumber,
                                     $booking
                                 );
-                            }
+                            } */
 
                             // Send confirmation emails to player and coach
                         $this->sendBookingEmails($booking, $sessionId);

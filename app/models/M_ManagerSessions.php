@@ -8,9 +8,6 @@ class M_ManagerSessions
         $this->db = new Database();
     }
 
-    // Add this to your M_ManagerSessions model
-
-        // Add a method for getting upcoming sessions
     public function getUpcomingManagerSessions()
     {
         $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid, sp.paymentDate, sp.transactionId

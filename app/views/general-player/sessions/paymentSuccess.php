@@ -67,6 +67,32 @@
         .success-button:hover {
             background-color:rgb(67, 67, 67);
         }
+        .refund-details {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 12px 10px;
+    margin: 15px 0;
+    border-left: 2px solid #555;
+  }
+  
+  .refund-details ul {
+    margin: 0;
+    padding: 0 0 0 20px;
+    color: #999;
+    font-size: 13px;
+    list-style-position: inside;
+    text-align: left;
+  }
+  
+  .refund-details li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  
+  .refund-details li:last-child {
+    margin-bottom: 0;
+  }
+
     </style>
 </head>
 <body>
@@ -92,7 +118,12 @@
                 <span><?php echo date('F j, Y, g:i a'); ?></span>
             </p>
         </div>
-        
+        <div class="refund-details">
+                <ul>
+                    <li>For cancellations, a full refund is available if cancelled more than 48 hours before the session; otherwise, 60% refund applies.</li>
+                    <li>Refunds can be collected at the Grand Park Arena office during working hours.</li>
+                </ul>
+            </div>
         <br>
             <?php if (isset($data['email_sent']) && $data['email_sent']): ?>
                 A confirmation has been sent to your email. </br>
