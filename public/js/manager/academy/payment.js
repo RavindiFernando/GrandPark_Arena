@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const year = yearSelect.value;
         const month = monthSelect.value;
         
-        fetch('/GPA-FrontEnd/Payments/getPaymentsByMonth', {
+        fetch('/GPA-FrontEnd/Academypayment/getPaymentsByMonth', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -53,9 +53,10 @@ document.addEventListener('DOMContentLoaded', function() {
             body: `month=${month}&year=${year}`
         })
         .then(response => response.json())
-        .then(data => updateTables(data));
+        .then(data => updateTables(data))
+        .catch(error => console.error('Error fetching payments:', error));
     }
-
+    
     function updatePaidTable(paidPayments) {
         const paidTableBody = document.querySelector('#paid-table tbody');
         let html = '';
