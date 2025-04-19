@@ -617,7 +617,7 @@ if (!empty($data['bookings'])):
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>"><?php echo htmlspecialchars($booking->date); ?></span>
 
                 <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
-                <span class="k"><?php echo htmlspecialchars($booking->payment); ?></span>
+                <span class="k"><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
 
                 <div class="input-group1">
                     <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
@@ -670,7 +670,7 @@ if (!$pendingBookingsExist):
                             <?php echo htmlspecialchars($booking->date); ?>
                         </span>
                         <span class="k6"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
-                        <span class="k5"><?php echo htmlspecialchars($booking->payment); ?></span>
+                        <span class="k5"><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
                     </div>
         <?php 
                 endif;
