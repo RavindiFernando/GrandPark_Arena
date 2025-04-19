@@ -82,6 +82,8 @@
     }
 }
 
+
+
 /* Style the date label to be white */
 .category-filter label {
         color: white;
@@ -128,15 +130,10 @@
 
 
         /* Change table headers text color to white */
-        .table-row1 .table-cell {
-        color: white !important;
-    }
+
     
     /* Ensure the table header row has proper contrast */
-    .table-row1 {
-        background-color: #222222 !important; /* Dark background for headers */
-        color: white !important;
-    }
+
     
     /* Make sure the header text is bold and visible */
     .table-row1 .table-cell {
@@ -146,16 +143,25 @@
     /* Ensure consistent styling across all three tables */
     #upcoming-section .table-row1 .table-cell,
     #completed-section .table-row1 .table-cell,
-    #completed-section2 .table-row1 .table-cell {
-        color: white !important;
+    #completed-section2 .table-row1 .table-cell,
+    #cancelled-section .table-row1 .table-cell{
+        color: #c1c0c0 !important;
+    }
+
+    
+    #cancelled-section .table-row2 {
+        padding: 10px 30px;
+    }
+ 
+    #completed-section2 .table-row6 .head4,#completed-section2 .table-row6 .head5,#completed-section2 .table-row6 .head7,#completed-section2 .table-row6 .head8,#completed-section2 .table-row6 .head {
+        color: #c1c0c0 !important;
     }
 
 
-
         /* Style all table rows with dark background and white text */
-        .table-row1, .table-row2 {
+         .table-row2 {
         background-color: #222222 !important; /* Dark background */
-        color: white !important;
+        color: #c1c0c0 !important;
     }
     
     /* Ensure all table cells have white text */
@@ -169,11 +175,7 @@
     }
     
     /* Apply consistent styling across all three tables */
-    #upcoming-section .table-row2 .table-cell,
-    #completed-section .table-row2 .table-cell,
-    #completed-section2 .table-row2 .table-cell {
-        color: white !important;
-    }
+ 
     
     /* Ensure status and payment cells remain readable */
     .table-cell.status, 
@@ -183,11 +185,7 @@
         font-weight: normal;
     }
     
-    /* Add subtle separation between rows */
-    .table-row2 {
-        margin-bottom: 5px;
-        border-bottom: 1px solid #333;
-    }
+
     
     /* Style the "No bookings found" message to be visible on dark background */
     .no-bookings-message {
@@ -203,7 +201,7 @@
     display: flex;
     justify-content: space-between;
     background-color: #222222;
-    padding: 15px 30px; /* Equal left and right padding */
+    padding: 10px 30px; /* Equal left and right padding */
     border-radius: 5px;
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -213,6 +211,7 @@
 /* Make data rows slightly different in color but same padding */
 .table-row2, .table-row3, .table-row4 {
     background-color: #333333;
+    
 }
 
 /* Reset all the individual margin adjustments that cause uneven spacing */
@@ -487,7 +486,12 @@ function filterByDate() {
                         if (strtolower($booking->status) !== 'pending'): 
                             echo htmlspecialchars($booking->cancel_reason ?? 'Not provided');
                         endif;
+
+                        if (strtolower($booking->status) === 'pending'): 
+                            echo htmlspecialchars($booking->cancel_reason ?? '-');
+                        endif;
                         ?>
+                        
                     </div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
@@ -509,10 +513,7 @@ function filterByDate() {
             <?php endif; ?>
         </div>
     
-        
- 
 
-   
        <!--</div>-->
         
 
@@ -584,10 +585,6 @@ function filterByDate() {
                 <p class="no-bookings-message">No bookings found.</p>
             <?php endif; ?>
         </div>
-
- 
-        
-
 
                <!-- Completed Section -->
 <!-- Completed Section -->

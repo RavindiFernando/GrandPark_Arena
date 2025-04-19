@@ -23,7 +23,7 @@
         .table-header {
     display: flex;
     justify-content: space-between;
-    padding: 10px;
+    padding-top: 1px;
    
     background-color: #2d2d2d;
     color: white;
@@ -33,26 +33,8 @@
     margin-bottom: 10px;
    
 }
-.table-header span {
-    flex: 1;
-    text-align: center;
-    padding: 0 10px;
-    width: 100%;
-    display: inline-block;
-}
-.table-row2 span {
-    flex: 1;
-    text-align: center;
-    width: 100%;
-    display: inline-block;
-    padding: 0 10px;
-}
 
-/* Make sure all spans have consistent widths */
-.wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3, .k {
-    width: calc(100% / 8); /* Since there are 8 columns */
-    min-width: 0;
-}
+
 
 
     /* Modal (popup) container */
@@ -164,23 +146,7 @@
     max-height: 80vh
 }
 
-.table-row2 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #2d2d2d;
-    margin-bottom: 10px;
-    height: 10vh;
-    border-radius: 5px;
-    padding: 5px 10px;
-    color:white;
-}  
 
-.table-row2 span {
-    flex: 1;
-    text-align: center;
-    padding-right: 5%;
-}
 .table-row {
     display: flex;
     justify-content: space-between;
@@ -327,7 +293,7 @@
     background-color: #2d2d2d;
     margin-bottom: 10px;
     color:white;
-    padding: 15px;
+    padding: 5px 10px;
     border-radius: 5px;
 }
 .table-row2 span {
@@ -336,25 +302,7 @@
     padding: 0 10px;
 }
     
-    /* Also update the table header for consistency */
-    .table-header span {
-        flex: 1;
-        text-align: center;
-        padding: 5px 10px;
-        word-wrap: break-word;
-        white-space: normal;
-        min-width: 0;
-    }
 
-    .table-header span {
-    flex: 1;
-    text-align: center;
-    padding: 0 10px;
-    width: auto;
-    box-sizing: border-box;
-    margin-left: 0;
-    margin-right: 0;
-}
 
 .button-container.accept-button {
     position: relative;
@@ -387,7 +335,7 @@
 
 /* add this latest version*/
 .table-header {
-        padding: 15px 10px; /* Increased padding */
+        padding: 0px 10px; /* Increased padding */
         height: 10vh; /* Increased height */
         font-weight: bold;
     }
@@ -401,17 +349,7 @@
     }
     
     /* Increase spacing in table rows */
-    .table-row2 {
-        padding: 20px 15px; /* Increased padding */
-        margin-bottom: 15px; /* More space between rows */
-    }
-    
-    .table-row2 span {
-        flex: 1;
-        text-align: center;
-        padding: 0 15px; /* Increased horizontal padding */
-        
-    }
+
     
     /* Add more vertical space between rows */
     .booking-table {
@@ -426,7 +364,7 @@
     
     /* Increase spacing for the input group */
     .input-group1 {
-        padding: 0 15px;
+        padding: 0 10px;
     }
 
 

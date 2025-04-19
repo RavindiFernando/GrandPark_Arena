@@ -119,21 +119,29 @@ body {
 
 .tab-header {
     display: flex;
-    margin-bottom: 20px;
-    width: 40%;
+    margin-bottom: 5px;
+    border-bottom: 2px solid #494949;
 }
 
 .tab-button {
     flex: 1;
-    padding: 4px;
-    background-color: #ccc;
+    max-width: 200px;
+    padding: 8px;
+    margin-right: 7px;
     border: none;
-    font-size: 17px;
+    border-radius: 10px 10px 0 0;
+    background-color: #2b2b2b;
+    color: rgb(200, 200, 200);
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
-    border-radius: 15px 15px 0 0;
-    margin-right: 10px;
-    color: white;
-    background-color: #766f6f;
+    transition: background-color 0.3s ease;
+}
+
+.tab-button.active {
+    background-color: #090909;
+    color: #d4d3d3;
+    outline: 1.2px solid #ce0202;
 }
 .table-cell.head10 {
     margin-right: 22px; /* Increase this value to create more gap */
@@ -207,80 +215,15 @@ body {
     margin-top: 20px;
 }
 
-.table-row {
-    display: flex;
-    justify-content: space-between;
-    background-color: #fff;
-    padding: 15px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    align-items: center;
-    
-   
-    
 
-}
-.table-row1 {
-    display: flex;
-    justify-content: space-between;
-    background-color: #222222;
-    padding: 25.5px;
-    padding-left: 50px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    align-items: center;
-    font-weight: bold;
-    
-   
-    
-}
 
-.table-row2 {
-    display: flex;
-    
-justify-content: space-between;
-background-color: #fff;
-padding: 15px;
-border-radius: 5px;
-margin-bottom: 5px;
-box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-align-items: center;
-
-}
-
-.table-row3 {
-    display: flex;   
-justify-content: space-between;
-background-color: #fff;
-padding: 15px;
-border-radius: 5px;
-margin-bottom: 5px;
-box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-align-items: center;
-font-weight: bold;
-
-}
-.table-row4 {
-    display: flex;
-    
-justify-content: space-between;
-background-color: #fff;
-padding-top: 15px;
-padding-bottom: 15px;
-border-radius: 5px;
-margin-bottom: 5px;
-box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-align-items: center;
-
-}
 
 .table-row6 {
     display: flex;
     justify-content: space-between;
     background-color: #222222;
-    padding: 25.5px;
+    color:#c1c0c0;
+    padding: 10px;
     padding-left: 50px;
     border-radius: 5px;
     margin-bottom: 10px;
@@ -292,13 +235,7 @@ align-items: center;
     
 }
 
-.table-cell {
-    flex: 1;
-text-align: center; 
-font-size: 16px;
-color: #333;
-padding: 10px;
-}
+
 
 
 /* Popup styling */

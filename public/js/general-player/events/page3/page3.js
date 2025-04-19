@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         //button.style.opacity = '0.5'; // Make the button look disabled
                     }*/
 
-                        //newly added  //status === 'Confirmed' && payment === 'Pending'
+                        //newly added  //latest update status === 'Confirmed' && payment === 'Pending'
                         if ( payment === 'Pending') {
                             paymentButton.style.display = 'inline-block'; // Show payment button
                         }

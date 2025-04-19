@@ -23,7 +23,7 @@
         .table-header {
     display: flex;
     justify-content: space-between;
-    padding: 10px;
+    padding: 5px;
    
     background-color: #2d2d2d;
     color: white;
@@ -204,7 +204,7 @@
     background-color: #2d2d2d;
     margin-bottom: 10px;
     color:white;
-    padding: 15px;
+    padding: 8px;
     border-radius: 5px;
 }
 .table-row2 span {
@@ -219,7 +219,7 @@
     background-color: white;
     margin-bottom: 10px;
     border-bottom: 2px solid #555;
-    padding: 15px;
+    padding: 10px;
     border-radius: 5px;
 }
 
@@ -233,30 +233,37 @@
     margin-left: -33%;
     gap: 0px;
     padding-top: 2%;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #494949;
     
 }
+
+
+
+
+
 
 .tab {
-    flex: 0 1 auto;
-    padding: 7px 12px;
-    background-color: #ccc;
+    flex: 1;
+    max-width: 200px;
+    padding: 8px;
+    margin-right: 7px;
     border: none;
-    font-size: 14px;
+    border-radius: 10px 10px 0 0;
+    background-color: #2b2b2b;
+    color: rgb(200, 200, 200);
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
-    border-radius: 15px 15px 0 0;
-    margin-right: 2px;
-    width: 200px; 
-    color: white;
-    background-color: #766f6f;
-    margin-top: 0; /* Remove the top margin */
+    transition: background-color 0.3s ease;
 }
-
 
 .tab.active {
-    background-color: black; /* Change active tab button color to red */
-    border: 2px solid red;
-    
+    background-color: #090909;
+    color: #d4d3d3;
+    outline: 1.2px solid #ce0202;
 }
+
 
 .alert-success {
     position: fixed;
@@ -340,6 +347,8 @@ input[type="date"]::-ms-reveal {
     text-align: center;
     margin-left: 0%;
 }
+
+
 
 
    </style> 
