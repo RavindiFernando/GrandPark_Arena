@@ -456,7 +456,7 @@ function filterByDate() {
                
                 <div class="table-cell head4">Date</div>
                 <div class="table-cell head5">Time</div>
-                
+                <div class="table-cell head8">Contact no</div>
                 <div class="table-cell head7">Type</div>
                 
                 <div class="table-cell head9">Status</div>
@@ -476,7 +476,8 @@ function filterByDate() {
                             
                             <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                             <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
-                            <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
+                            <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->contact); ?></div>
+                            <div class="table-cell head1 venue" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
                             <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
@@ -524,7 +525,7 @@ function filterByDate() {
                 <!--<div class="table-cell head">Email</div>-->
                 <div class="table-cell head7">Type</div>
                 <!--<div class="table-cell head8">Contact no</div>-->
-                <div class="table-cell head9">Status</div>
+                <div class="table-cell head9">Phone No</div>
                 <div class="table-cell head10">Pay Status</div>
                 <div class="table-cell head">Payment</div>
                 <div class="table-cell head"></div>
@@ -544,11 +545,15 @@ function filterByDate() {
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
-                            <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                            <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->contact)); ?></div>
                             <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
+                            <?php if (strtolower($booking->pay_status) === 'pending'): ?>
                             <button class="button-primary1" id='<?php echo $booking->eventId; ?>' onclick="showPopup(event)">Payment</button>
+                        <?php else: ?>
+                            <button class="button-primary1" id='<?php echo $booking->eventId; ?>' onclick="showPopup(event)" style="visibility: hidden;">Payment</button>
+                        <?php endif; ?>
 <!-- First, modify the showPopup1 function to pass status and pay_status -->
 <?php if ($booking->status !== 'cancel'): ?>
     <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
@@ -593,7 +598,7 @@ function filterByDate() {
         <div class="table-cell head5">Type</div>
        <!-- <div class="table-cell head">Email</div>-->
         <div class="table-cell head7">Time</div>
-        <!--<div class="table-cell head8">Contact no</div>-->
+        <div class="table-cell head8">Contact no</div>
    
         <div class="table-cell head">Payment</div>
     </div>
@@ -611,7 +616,7 @@ function filterByDate() {
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
 
                     <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
-
+                    <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>
     <?php
@@ -630,7 +635,7 @@ function filterByDate() {
         <div class="table-cell head4">Date</div>
         <div class="table-cell head5">Time</div>
         <div class="table-cell head7">Type</div>
-        <div class="table-cell head9">Status</div>
+        <div class="table-cell head9">Contact No</div>
         <div class="table-cell head10">Reason</div>
         <div class="table-cell head">Payment</div>
         <div class="table-cell head"></div>
@@ -647,7 +652,7 @@ function filterByDate() {
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                     <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
-                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->contact)); ?></div>
                     <div class="table-cell head2 reason"><?php echo htmlspecialchars($booking->cancel_reason ?? 'Not provided'); ?></div>
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                     <div class="table-cell head2 payment"><?php if ($booking->status !== 'cancel'): ?>
