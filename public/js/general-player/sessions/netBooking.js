@@ -33,7 +33,7 @@ const allTimeSlots = [
 ];
 
 // Constants
-const NET_BOOKING_PRICE = 1500; // Rs. 1500 per slot
+/* const NET_BOOKING_PRICE = 1500; // Rs. 1500 per slot */
 
 function showCustomAlert(message, callback) {
     const overlay = document.createElement('div');
@@ -389,7 +389,7 @@ async function renderTimeSlots(bookedSlots) {
     }
 }
 
-// Handle time slot selection
+// Update the handleSlotSelection function to get the price from the venue select option
 function handleSlotSelection(slot) {
     console.log('Handling slot selection:', slot);
     
@@ -405,11 +405,26 @@ function handleSlotSelection(slot) {
         return;
     }
 
+    const venueSelect = document.getElementById('venue-select');
     const venue = venueSelect.value;
     if (!venue) {
         console.error('No venue selected');
         showCustomAlert('Please select a net first before booking a time slot.');
         return;
+    }
+
+    // Get the selected option element
+    const selectedOption = venueSelect.options[venueSelect.selectedIndex];
+    
+    // Get the price from the data-price attribute, or use default if not available
+    let netPrice = parseFloat(selectedOption.getAttribute('data-price'));
+    
+    // If price is not available or not a valid number, use the default price
+    if (isNaN(netPrice) || netPrice <= 0) {
+        console.log('Using default NET_BOOKING_PRICE as venue price is not available or invalid');
+        netPrice = NET_BOOKING_PRICE;
+    } else {
+        console.log(`Using venue specific price: Rs. ${netPrice}`);
     }
 
     const selectedDateFormatted = formatDate(selectedDate);
@@ -419,7 +434,7 @@ function handleSlotSelection(slot) {
         date: selectedDateFormatted,
         timeSlot: slot,
         venue: venue,
-        price: NET_BOOKING_PRICE
+        price: netPrice
     };
 
     console.log('New booking to be added:', selectedBooking);
@@ -454,7 +469,6 @@ function handleSlotSelection(slot) {
     
     updateBookingDetails();
 }
-
 // Update booking details in the UI
 function updateBookingDetails() {
     console.log('Updating booking details...');
@@ -679,49 +693,87 @@ function setupEventListeners() {
     }
 
     
-    if (prevMonthButton) {
-        // Clone and replace the button to remove all previous event listeners
-        const newPrevButton = prevMonthButton.cloneNode(true);
-        prevMonthButton.parentNode.replaceChild(newPrevButton, prevMonthButton);
-        
-        // Add the event listener to the new button
-        newPrevButton.addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() - 1);
-            console.log(`Navigating to previous month: ${currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`);
-            renderCalendar();
-        });
+    // Month navigation buttons - use a more robust approach to avoid multiple listeners
+if (prevMonthButton) {
+    // Remove all existing click event listeners
+    const prevClone = prevMonthButton.cloneNode(true);
+    if (prevMonthButton.parentNode) {
+        prevMonthButton.parentNode.replaceChild(prevClone, prevMonthButton);
     }
     
-    if (nextMonthButton) {
-        // Clone and replace the button to remove all previous event listeners
-        const newNextButton = nextMonthButton.cloneNode(true);
-        nextMonthButton.parentNode.replaceChild(newNextButton, nextMonthButton);
-        
-        // Add the event listener to the new button
-        newNextButton.addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() + 1);
-            console.log(`Navigating to next month: ${currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`);
-            renderCalendar();
-        });
+    // Add the event listener to the new button
+    prevClone.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        console.log(`Navigating to previous month: ${currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`);
+        renderCalendar();
+    });
+}
+
+if (nextMonthButton) {
+    // Remove all existing click event listeners
+    const nextClone = nextMonthButton.cloneNode(true);
+    if (nextMonthButton.parentNode) {
+        nextMonthButton.parentNode.replaceChild(nextClone, nextMonthButton);
     }
+    
+    // Add the event listener to the new button
+    nextClone.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        console.log(`Navigating to next month: ${currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}`);
+        renderCalendar();
+    });
+}
 
     // Venue selection change
-    if (venueSelect) {
-        venueSelect.addEventListener('change', async () => {
-            const venue = venueSelect.value;
+    // Update the venueSelect change event handler
+if (venueSelect) {
+    venueSelect.addEventListener('change', async () => {
+        const venue = venueSelect.value;
+        
+        // Log the selected venue and its price
+        const selectedOption = venueSelect.options[venueSelect.selectedIndex];
+        const venuePrice = parseFloat(selectedOption.getAttribute('data-price'));
+        
+        if (!isNaN(venuePrice) && venuePrice > 0) {
+            console.log(`Selected venue: ${venue}, Price: Rs. ${venuePrice}`);
+        } else {
+            console.log(`Selected venue: ${venue}, Using default price: Rs. ${NET_BOOKING_PRICE}`);
+        }
+        
+        // Fetch booking data for the selected venue
+        bookingData = await fetchNetBookingData();
+        
+        // Update calendar and time slots
+        renderCalendar();
+        
+        // If a date is already selected, update the time slots
+        if (selectedDate) {
+            renderTimeSlots(venue ? bookingData : []);
+        }
+        
+        // Update any existing bookings for this venue with the correct price
+        if (selectedBookings.length > 0) {
+            let priceUpdated = false;
             
-            // Fetch booking data for the selected venue
-            bookingData = await fetchNetBookingData();
+            // Only update prices for bookings of the newly selected venue
+            selectedBookings.forEach(booking => {
+                if (booking.venue === venue) {
+                    const oldPrice = booking.price;
+                    booking.price = !isNaN(venuePrice) && venuePrice > 0 ? venuePrice : NET_BOOKING_PRICE;
+                    
+                    if (oldPrice !== booking.price) {
+                        priceUpdated = true;
+                    }
+                }
+            });
             
-            // Update calendar and time slots
-            renderCalendar();
-            
-            // If a date is already selected, update the time slots
-            if (selectedDate) {
-                renderTimeSlots(venue ? bookingData : []);
+            // If any prices were updated, refresh the booking details display
+            if (priceUpdated) {
+                updateBookingDetails();
             }
-        });
-    }
+        }
+    });
+}
 }
 
 // Initialize the net booking system

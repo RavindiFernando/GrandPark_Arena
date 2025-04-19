@@ -21,7 +21,11 @@ class M_NetBooking {
             die("Database query failed: ");
         }
     } */
-
+    public function getVenues() {
+        $this->db->query("SELECT * FROM venue WHERE name LIKE :pattern ORDER BY id");
+        $this->db->bind(':pattern', 'Net%');
+        return $this->db->resultSet();
+    }
     public function getBookedSlotsByVenue($venue) {
         // Get active private sessions first
         $this->db->query('

@@ -11,8 +11,9 @@
              $slots = $this->manageScheduleModel->getBlockedSlots();
             $sessions = $this->manageScheduleModel->getSessions(); 
             $events = $this->manageScheduleModel->getEvents();
+            $venues = $this->manageScheduleModel->getVenues();
 
-            $data = [ 'slots' => $slots, 'sessions' => $sessions, 'events' => $events ];
+            $data = [ 'slots' => $slots, 'sessions' => $sessions, 'events' => $events, 'venues' => $venues ];
 
             // Load the view
             $this->view('manager/manageSchedule', $data);

@@ -99,6 +99,7 @@ input {
   border: 1px solid #ccc;
   border-radius: 4px;
   background-color: transparent;
+  color:rgb(233, 232, 232);
 }
 
 input:focus {

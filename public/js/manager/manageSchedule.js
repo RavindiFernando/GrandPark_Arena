@@ -235,10 +235,24 @@ document.addEventListener('DOMContentLoaded', function() {
             const endTime = `${(hour + 1).toString().padStart(2, '0')}:00`;
             const timeText = `${startTime} - ${endTime}`;
             
-            // For each venue or the selected venue
-            const venues = selectedVenue === 'all' ? 
-                ['Net A', 'Net B', 'Net C', 'Net D', 'Outdoor'] : 
-                [selectedVenue];
+            // Get all available venues from the select dropdown instead of hardcoding
+            let venues = [];
+            
+            if (selectedVenue === 'all') {
+                // Get all venues from the dropdown options
+                const venueSelect = document.getElementById('venue-select');
+                venues = Array.from(venueSelect.options)
+                    .filter(option => option.value !== 'all')
+                    .map(option => option.value);
+            } else {
+                // Just use the selected venue
+                venues = [selectedVenue];
+            }
+            
+            // Make sure "Outdoor" is included if it's not already in the venues list
+            if (venues.indexOf('Outdoor') === -1 && selectedVenue === 'all') {
+                venues.push('Outdoor');
+            }
             
             venues.forEach(venue => {
                 // Check if this SPECIFIC venue and time slot is booked as a regular session
@@ -301,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     slotButton.innerHTML = `
                         ${timeText}
                         <span class="slot-venue">${venue}</span>
-                        <i class="fas fa-calendar-check"></i>
+                        
                     `;
                     slotButton.title = `Booked session at ${venue}`;
                     slotButton.disabled = true;
@@ -310,8 +324,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     slotButton.innerHTML = `
                         ${timeText}
                         <span class="slot-venue">${venue}</span>
-                        <i class="fas fa-ban"></i>
-                        ${blockReason ? `<span class="slot-reason" title="${blockReason}">Reason: ${blockReason.length > 20 ? blockReason.substring(0, 20) + '...' : blockReason}</span>` : ''}
+                        
+                        
                     `;
                     slotButton.title = blockReason ? `Blocked: ${blockReason}` : 'Blocked slot';
                 } else {
@@ -391,7 +405,21 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const emptyMessage = document.querySelector('.slots-empty-message');
         
-        if (!blockedSlots || blockedSlots.length === 0) {
+        // Filter out slots before today (consider all slots for today as upcoming)
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // Start of today
+        
+        // Filter blocked slots to include only today and future dates
+        const upcomingBlockedSlots = blockedSlots.filter(slot => {
+            // Create a date object from the slot date and reset time to start of day
+            const slotDate = new Date(slot.date);
+            slotDate.setHours(0, 0, 0, 0);
+            
+            // Include if the slot date is today or in the future
+            return slotDate >= today;
+        });
+        
+        if (!upcomingBlockedSlots || upcomingBlockedSlots.length === 0) {
             emptyMessage.style.display = 'block';
             return;
         }
@@ -399,8 +427,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Hide empty message
         emptyMessage.style.display = 'none';
         
-        // Add each blocked slot to the list
-        blockedSlots.forEach(slot => {
+        // Add each upcoming blocked slot to the list
+        upcomingBlockedSlots.forEach(slot => {
             // Create a date object from the database date
             const slotDate = new Date(slot.date);
             const formattedDate = slotDate.toLocaleDateString('en-US', {
@@ -458,92 +486,113 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Save changes function
-    document.querySelector('.save-availability').addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        // Get all current blocked slots from the UI
-        const slotItems = Array.from(document.querySelectorAll('.slots-list .slot-item'));
-        
-        // Collect all slot data from the UI
-        const currentBlockedSlots = slotItems.map(item => {
-            return {
-                date: item.dataset.date,
-                startTime: item.dataset.startTime,
-                venue: item.dataset.venue,
-                reason: item.dataset.reason || ''
-            };
-        });
-        
-        console.log('Current blocked slots in UI:', currentBlockedSlots);
-        
-        // Determine which slots to add (in UI but not in DB)
-        const slotsToAdd = currentBlockedSlots.filter(uiSlot => {
-            return !blockedSlots.some(dbSlot => 
-                dbSlot.date === uiSlot.date && 
-                dbSlot.startTime.startsWith(uiSlot.startTime) &&
-                dbSlot.venue === uiSlot.venue
-            );
-        });
-        
-        // Determine which slots to delete (in DB but not in UI)
-        const slotsToDelete = blockedSlots.filter(dbSlot => {
-            const dbStartTime = dbSlot.startTime.split(':').slice(0, 2).join(':');
-            return !currentBlockedSlots.some(uiSlot => 
-                dbSlot.date === uiSlot.date && 
-                dbStartTime === uiSlot.startTime &&
-                dbSlot.venue === uiSlot.venue
-            );
-        });
-        
-        console.log('Slots to add to DB:', slotsToAdd);
-        console.log('Slots to delete from DB:', slotsToDelete);
-        
-        // Prepare data for sync request
-        const requestData = {
-            add: slotsToAdd,
-            delete: slotsToDelete
+document.querySelector('.save-availability').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    // Get all current blocked slots from the UI
+    const slotItems = Array.from(document.querySelectorAll('.slots-list .slot-item'));
+    
+    // Collect all slot data from the UI
+    const currentBlockedSlots = slotItems.map(item => {
+        return {
+            date: item.dataset.date,
+            startTime: item.dataset.startTime,
+            venue: item.dataset.venue,
+            reason: item.dataset.reason || ''
         };
-        
-        // If no changes to make, show success message and exit
-        if (slotsToAdd.length === 0 && slotsToDelete.length === 0) {
-            showCustomAlert('No changes to save.');
-            return;
-        }
-        
-        // Send AJAX request to sync endpoint
-        fetch('/GPA-FrontEnd/ManageSchedule/sync', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(requestData)
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Server returned ${response.status}: ${response.statusText}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                showCustomAlert(data.message || 'Blocked slots updated successfully!');
-                
-                // Update the blockedSlots array with current data
-                blockedSlots = currentBlockedSlots;
-                
-                // Refresh the UI
-                if (selectedDate) {
-                    fetchTimeSlots(selectedDate);
-                }
-            } else {
-                showCustomAlert('Error: ' + (data.message || 'Unknown error'));
-            }
-        })
-        .catch(error => {
-            console.error('Error syncing blocked slots:', error);
-            showCustomAlert('Error saving changes. Please try again: ' + error.message);
-        });
     });
+    
+    console.log('Current blocked slots in UI:', currentBlockedSlots);
+    
+    // Get slots from today onwards from the database
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Start of today
+    
+    const upcomingDbSlots = blockedSlots.filter(slot => {
+        // Create a date object from the slot date and reset time to start of day
+        const slotDate = new Date(slot.date);
+        slotDate.setHours(0, 0, 0, 0);
+        
+        // Include if the slot date is today or in the future
+        return slotDate >= today;
+    });
+    
+    // Determine which slots to add (in UI but not in DB)
+    const slotsToAdd = currentBlockedSlots.filter(uiSlot => {
+        return !upcomingDbSlots.some(dbSlot => 
+            dbSlot.date === uiSlot.date && 
+            dbSlot.startTime.startsWith(uiSlot.startTime) &&
+            dbSlot.venue === uiSlot.venue
+        );
+    });
+    
+    // Determine which slots to delete (in DB but not in UI)
+    const slotsToDelete = upcomingDbSlots.filter(dbSlot => {
+        const dbStartTime = dbSlot.startTime.split(':').slice(0, 2).join(':');
+        return !currentBlockedSlots.some(uiSlot => 
+            dbSlot.date === uiSlot.date && 
+            dbStartTime === uiSlot.startTime &&
+            dbSlot.venue === uiSlot.venue
+        );
+    });
+    
+    console.log('Slots to add to DB:', slotsToAdd);
+    console.log('Slots to delete from DB:', slotsToDelete);
+    
+    // Prepare data for sync request
+    const requestData = {
+        add: slotsToAdd,
+        delete: slotsToDelete
+    };
+    
+    // If no changes to make, show success message and exit
+    if (slotsToAdd.length === 0 && slotsToDelete.length === 0) {
+        showCustomAlert('No changes to save.');
+        return;
+    }
+    
+    // Send AJAX request to sync endpoint
+    fetch('/GPA-FrontEnd/ManageSchedule/sync', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}: ${response.statusText}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            showCustomAlert(data.message || 'Blocked slots updated successfully!');
+            
+            // Update the blockedSlots array with current data
+            // but preserve past slots (before today) that weren't in the UI
+            const pastSlots = blockedSlots.filter(slot => {
+                const slotDate = new Date(slot.date);
+                slotDate.setHours(0, 0, 0, 0);
+                return slotDate < today;
+            });
+            
+            // Combine past slots with current UI slots
+            blockedSlots = [...pastSlots, ...currentBlockedSlots];
+            
+            // Refresh the UI
+            if (selectedDate) {
+                fetchTimeSlots(selectedDate);
+            }
+        } else {
+            showCustomAlert('Error: ' + (data.message || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Error syncing blocked slots:', error);
+        showCustomAlert('Error saving changes. Please try again: ' + error.message);
+    });
+});
     
     // Handle venue selection change
     venueSelect.addEventListener('change', function() {

@@ -1,4 +1,4 @@
-<button?php
+<?php
     require_once APPROOT.'/helpers/auth_check.php';
     authCheck(['General-Player','Academy-Player'])
 ?>
@@ -29,18 +29,21 @@
             <!-- <p>The Club Cricket Academy have an unrivalled team of dynamic, experienced coaches with a huge amount of relevant and current coaching experience in the game.</p> -->
         </div>
     </header>
+    <script>
+        console.log('Debug venues data:', <?php echo json_encode($data['venues'] ?? []); ?>);
+    </script>
 
-        <div class="venue-select-group">
-            <label for="venue-select">Net:</label>
-            <select id="venue-select">
-            <option value="" disabled selected style="font-size: 15px;">- Select -</option>
-                <!--<option value="Net A - Machine"style="font-size: 15px;">Net A (With Bowling Machine)</option>-->                    
-                <option value="Net A"style="font-size: 15px;">Net A</option>
-                <option value="Net B" style="font-size: 15px;">Net B</option>
-                <option value="Net C"style="font-size: 15px;">Net C</option>
-                <option value="Net D"style="font-size: 15px;">Net D</option>
-            </select>
-        </div>
+            <div class="venue-select-group">
+                <label for="venue-select">Net:</label>
+                <select id="venue-select">
+                    <option value="" disabled selected style="font-size: 15px;">- Select -</option>
+                    <?php foreach ($data['venues'] as $venue): ?>
+                        <option value="<?php echo $venue->name; ?>" data-price="<?php echo $venue->price; ?>">
+                            <?php echo htmlspecialchars($venue->name); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
         <!-- Container for calendar and booking details -->
         <div class="booking-container">
@@ -145,6 +148,10 @@
         }, $data['upcomingPrivateSessions'] ?? [])); ?>;
 
         console.log('Booked sessions data:', bookedSessions);
+
+        // Add the venues data
+const venuesData = <?php echo json_encode($data['venues'] ?? []); ?>;
+console.log('Venues data:', venuesData);
     </script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
     <!-- <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script> -->

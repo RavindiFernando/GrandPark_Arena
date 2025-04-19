@@ -13,6 +13,12 @@ class M_PrivateCoaching
         $this->db->query('SELECT coachId, name, chargePerHour,specialties,image FROM coach');
         return $this->db->resultSet();
     }
+
+    public function getVenues() {
+        $this->db->query("SELECT * FROM Venue WHERE name LIKE :pattern ORDER BY id");
+        $this->db->bind(':pattern', 'Net%');
+        return $this->db->resultSet();
+    }
     
     public function getBookedSlotsByVenue($venue) {
         // Base query to get all active sessions

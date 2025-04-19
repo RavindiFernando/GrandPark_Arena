@@ -38,18 +38,18 @@
                 <div class="venue-select-group">
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
-                <option value="" disabled selected style="font-size: 15px;">- Select -</option>
-<!--                     <option value="Net A - Machine" style="font-size: 15px;">Net A (With Bowling Machine)</option>
- -->                    <option value="Net A">Net A</option>
-                    <option value="Net B">Net B</option>
-                    <option value="Net C">Net C</option>
-                    <option value="Net D">Net D</option>
+                    <option value="" disabled selected style="font-size: 15px;">- Select -</option>
+                    <?php foreach ($data['venues'] as $venue): ?>
+                        <option value="<?php echo $venue->name; ?>" >
+                            <?php echo htmlspecialchars($venue->name); ?>
+                        </option>
+                    <?php endforeach; ?>
                 </select>
                 </div>
                 <div class="coach-select-group">               
                 <label for="coach-select">Coach:</label>
                 <select id="coach-select">
-                <option value="" disabled selected>- Select -</option>
+                    <option value="" disabled selected>- Select -</option>
                     <?php foreach ($data['coaches'] as $coach): ?>
                         <option value="<?php echo $coach->coachId; ?>" 
                                 data-name="<?php echo htmlspecialchars($coach->name); ?>"

@@ -28,12 +28,14 @@
                 <div class="venue-selector">
                     <label for="venue-select">Filter by Venue:</label>
                     <select id="venue-select">
-                        <option value="all">All Nets</option>
-                        <option value="Net A">Net A</option>
-                        <option value="Net B">Net B</option>
-                        <option value="Net C">Net C</option>
-                        <option value="Net D">Net D</option>
-                        <option value="Outdoor">Outdoor</option>
+                    <option value="all">All </option>
+                        <?php foreach ($data['venues'] as $venue): ?>
+                            <option value="<?php echo $venue->name; ?>" >
+                                <?php echo htmlspecialchars($venue->name); ?>
+                            </option>
+                        <?php endforeach; ?>
+                        
+                        <!-- <option value="Outdoor">Outdoor</option> -->
                     </select>
                 </div>
                 
@@ -91,7 +93,7 @@
                                 
                                 <!-- Venue display for selected date -->
                                 <div id="venue-display" class="venue-display">
-                                    <p><strong>Showing:</strong> <span id="current-venue-display">All Nets</span></p>
+                                    <p><strong>Showing:</strong> <span id="current-venue-display">All </span></p>
                                 </div>
                                 
                                 <div class="time-slots" id="time-slots">

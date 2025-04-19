@@ -13,10 +13,11 @@
 
         public function index(){
             $coaches = $this->privateCoachingModel->getCoachDetails();
+            $venues = $this->privateCoachingModel->getVenues();
             /* $privateCoaching = $this->privateCoachingModel->getPrivateCoaching(); */
             // Pass data to the view
-            $data = ['coaches' => $coaches];
-
+            $data = ['coaches' => $coaches, 'venues' => $venues];
+            
             // Load the view
             $this->view('general-player/sessions/privateCoaching', $data);
         }
