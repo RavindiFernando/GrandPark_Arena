@@ -204,7 +204,13 @@
                             ?>
                         </div>                     
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
-                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
+                        <div class="table-cell coach">
+                            <?php if ($session->type == 'Private Coaching'): ?>
+                                <?= htmlspecialchars($session->name) ?>
+                            <?php else: ?>
+                                -
+                            <?php endif; ?>
+                        </div>
                         <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
                     </div>
                 <?php endforeach; ?>
@@ -262,12 +268,12 @@
                                 <div class="refund-details-content">
                                     <div class="refund-detail">
                                         <span>Amount Paid:</span>
-                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
-                                    </div>
-                                    <div class="refund-detail">
-                                        <span>Total Amount:</span>
                                         <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
                                     </div>
+                                    <!-- <div class="refund-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div> -->
                                     <div class="refund-detail">
                                         <span>Refund Amount:</span>
                                         <span>Rs.<?= number_format($session->refundAmount , 2) ?></span>

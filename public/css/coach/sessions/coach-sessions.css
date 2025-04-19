@@ -129,17 +129,17 @@ button.clear-all {
 
 /* Base styles shared by both buttons */
 .cancel-button {
-    background-color: #b3b3b3;
-    color: #333;
+    background-color: #b60000;
+    color: #e3e3e3;
     border: none;
     border-radius: 4px;
-    font-size: 15px;
+    font-size: 16px;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .cancel-button:hover {
-    background-color: #cccccc;
+    background-color: #c50202;
     box-shadow: 0 4px 8px rgba(219, 219, 219, 0.3);
     transform: translateY(-2px);
 }
@@ -285,11 +285,11 @@ button.clear-all {
 }
 
 /* Yes Button */
-.yes-button, .no-button, .modalOkButton {
-    background-color: #4a4a4a;
-    color: #dfdfdf; /* Default text color for Yes */
-    min-width: 60px; /* Changed from max-width to min-width */
-    padding: 8px 15px; /* Slightly larger padding */
+.yes-button, .no-button, #modalOkButton {
+    background-color: #01a50e; /* Same as Yes button */
+    color: #dfdfdf;
+    min-width: 50px; /* Changed from max-width to min-width */
+    padding: 5px 5px; /* Slightly larger padding */
     margin-top: 5px;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -300,18 +300,24 @@ button.clear-all {
     transition: background-color 0.3s, box-shadow 0.3s;
 }
 
-
+.no-button {
+    background-color: #af0000;
+    color: #dfdfdf;
+}
 
 .modalOkButton {
     color: #505050; /* Dark gray text color for Ok */
 }
 
 /* Hover State (Consistent for Yes, No, Ok) */
-.yes-button:hover, .no-button:hover, .modalOkButton:hover {
-    background-color: #2f2f2f;
+.yes-button:hover, .no-button:hover, #modalOkButton:hover {
+    background-color: #01b610;
     box-shadow: 0 2px 3px rgb(134, 134, 134);
 }
 
+.no-button:hover{
+    background-color: #bd0202;
+}
 /* Active State (Consistent for Yes, No, Ok) */
 .yes-button:active, .no-button:active, .modalOkButton:active {
     background-color: #302f2f;
@@ -335,7 +341,7 @@ button.clear-all {
 #cancellationReason:focus {
     border-color: #666;
     outline: none;
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.107);
   }
   
   #cancellationReason::placeholder {
@@ -383,6 +389,12 @@ button.clear-all {
 }
 
 @media (max-width: 768px) {
+    .booking-container {
+        margin-left: 60px; /* Increased space for sidebar */
+        width: calc(100% - 110px); /* Adjusted width to account for sidebar */
+        padding: 15px; /* Slightly reduced padding */
+    }
+    
     .tab-header {
         flex-direction: column;
     }
@@ -390,18 +402,78 @@ button.clear-all {
     .tab-button {
         margin-right: 0;
         margin-bottom: 10px;
+        max-width: 100%; /* Allow buttons to expand full width */
+        font-size: 14px; /* Slightly smaller font size */
     }
 
     .filter-section {
         flex-direction: column;
         align-items: flex-start;
+        gap: 15px;
     }
 
-    #date-filter,
-    #type-filter {
-        width: 100%;
-        margin-bottom: 10px;
+    .filter-date input,
+    .filter-player input,
+    .filter-coach input,
+    .filter-type select {
+        width: 130px; /* Slightly narrower inputs */
     }
 
+    .table-row {
+        padding: 10px 5px;
+    }
     
+    .table-cell {
+        font-size: 13px; /* Smaller font size */
+        padding: 3px 0;
+    }
+    
+    /* Adjust first cell styling */
+    .table-cell:first-child {
+        margin-left: 5px; /* Reduced margin */
+        min-width: 30px; /* Smaller minimum width */
+    }
+    
+    /* Make the name cell smaller */
+    .table-cell.name {
+        flex: 1.5; /* Reduced from 2 */
+    }
+    
+    /* Adjust button spacing */
+    .button-container {
+        gap: 15px; /* Reduced gap */
+    }
+    
+    /* Make dropdown narrower */
+    .payment-details-dropdown,
+    .refund-details-dropdown,
+    .session-details-dropdown {
+        width: 300px; /* Narrower dropdown */
+    }
+}
+
+/* For very small screens */
+@media (max-width: 480px) {
+    .booking-container {
+        margin-left: 50px; /* Even more space reduction */
+        width: calc(100% - 50px);
+        padding: 10px;
+    }
+    
+    .table-cell {
+        font-size: 12px; /* Even smaller font */
+    }
+    
+    /* Hide less important cells on very small screens */
+    .table-cell.reason {
+        max-width: 150px;
+    }
+    
+    /* Adjust payment/refund dropdowns */
+    .payment-details-dropdown,
+    .refund-details-dropdown,
+    .session-details-dropdown {
+        width: 250px;
+        right: -50px; /* Shift to be more centered */
+    }
 }

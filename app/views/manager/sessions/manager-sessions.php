@@ -320,7 +320,7 @@
                             <?= htmlspecialchars($session->refundStatus) ?>
                             </div>
                             <button class="refund-details-toggle" data-title="Refund Details">
-                                <i class="fas fa-chevron-down"></i>
+                                <i class="fas fa-circle-chevron-down"></i>
                             </button>
 
                             <!-- Refund details dropdown (hidden by default) -->

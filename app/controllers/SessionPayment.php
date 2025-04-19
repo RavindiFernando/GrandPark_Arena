@@ -348,7 +348,6 @@ private function sendPlayerBookingEmail($email, $playerName, $coachName, $sessio
                         "Venue: " . $venue . "\n" .
                         "Amount Paid: Rs. " . number_format($amount, 2) . "\n\n" .
                         "Please arrive 10 minutes before your session starts. Don't forget to bring appropriate cricket gear for your training.\n\n" .
-                        "If you need to cancel or reschedule your session, please contact us at least 24 hours before your scheduled time.\n\n" .
                         "We look forward to seeing you!\n\n" .
                         "Best regards,\nGrand Park Arena Team";
         

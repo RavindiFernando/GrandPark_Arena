@@ -39,7 +39,7 @@ class M_ManagerSessions
                                 LEFT JOIN coach c ON ps.coachId = c.coachId
                                 LEFT JOIN sessionPayment sp ON ps.privateSessionId = sp.privateSessionId
                                 WHERE ps.status = "Completed"
-                                ORDER BY ps.date, ps.startTime;
+                                ORDER BY ps.date DESC, ps.startTime DESC
                                 ');
 
 
@@ -61,7 +61,7 @@ class M_ManagerSessions
                      LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId
                     LEFT JOIN sessionPayment sp ON ps.privateSessionId = sp.privateSessionId
                      WHERE ps.status = "Cancelled"
-                     ORDER BY ps.date, ps.startTime');
+                     ORDER BY ps.date DESC, ps.startTime DESC');
 
 
         if ($this->db->execute()) {

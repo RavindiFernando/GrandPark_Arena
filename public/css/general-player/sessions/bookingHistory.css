@@ -167,8 +167,8 @@ button.clear-all {
 
 .cancel-button,
 .pay-button {
-    background-color: #b3b3b3;
-    color: #333;
+    background-color: #a00000;
+    color: #e3e3e3;
     border: none;
     border-radius: 4px;
     font-size: 15px;
@@ -178,7 +178,7 @@ button.clear-all {
 
 .cancel-button:hover,
 .pay-button:hover {
-    background-color: #cccccc;
+    background-color: #c50202;
     box-shadow: 0 4px 8px rgba(219, 219, 219, 0.3);
     transform: translateY(-2px);
 }
@@ -198,7 +198,7 @@ button.clear-all {
     bottom: -40px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #333;
+    background-color: #545454;
     color: white;
     padding: 6px 10px;
     border-radius: 4px;
@@ -475,12 +475,11 @@ button.clear-all {
     margin-top: 10px;
   }
   
-  /* Yes Button */
   .yes-button, .no-button, #modalOkButton {
-    background-color: #000000;
-    color: #dfdfdf; /* Default text color for Yes */
-    min-width: 60px; /* Changed from max-width to min-width */
-    padding: 8px 15px; /* Slightly larger padding */
+    background-color: #000000; 
+    color: #dfdfdf;
+    min-width: 120px; 
+    padding: 5px 7px;
     margin-top: 5px;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -489,6 +488,11 @@ button.clear-all {
     cursor: pointer;
     box-shadow: 0 1px 1px rgb(82, 82, 82);
     transition: background-color 0.3s, box-shadow 0.3s;
+  }
+  
+.yes-button {
+    background-color: #920101;
+    color: #dfdfdf;
   }
   
   
@@ -500,6 +504,10 @@ button.clear-all {
   .yes-button:hover, .no-button:hover, #modalOkButton:hover {
     background-color: #1a1a1a;
     box-shadow: 0 2px 3px rgb(134, 134, 134);
+  }
+
+  .yes-button:hover{
+    background-color: #9e0303;
   }
   
   /* Active State (Consistent for Yes, No, Ok) */

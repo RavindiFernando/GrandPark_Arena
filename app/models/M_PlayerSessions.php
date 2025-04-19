@@ -56,7 +56,7 @@ class M_PlayerSessions
                                         LEFT JOIN coach c ON ps.coachId = c.coachId
                                         WHERE ps.status = "Completed"
                                         AND ps.playerId = :playerId
-                                        ORDER BY ps.date, ps.startTime');
+                                        ORDER BY ps.date DESC, ps.startTime DESC');
     
             $this->db->bind(':playerId', $playerId);
     
@@ -78,7 +78,7 @@ class M_PlayerSessions
                      LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId
                      WHERE ps.status = "Cancelled"
                      AND ps.playerId = :playerId
-                     ORDER BY ps.date, ps.startTime');
+                     ORDER BY ps.date DESC, ps.startTime DESC');
 
                     $this->db->bind(':playerId', $playerId);
 
