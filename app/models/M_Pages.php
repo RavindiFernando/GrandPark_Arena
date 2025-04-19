@@ -127,7 +127,7 @@ public function getCoachSessionStats($coachId) {
                        AND status = 'confirmed') as monthly_sessions,
                       (SELECT COUNT(*) FROM privatesession 
                        WHERE coachId = :coachId 
-                       AND status = 'Confirmed') as total_sessions");
+                       AND status = 'Completed') as total_sessions");
   $this->db->bind(':coachId', $coachId);
   return $this->db->single();
 }
@@ -138,7 +138,7 @@ public function getUpcomingSessions($coachId) {
                     JOIN player pl ON p.playerId = pl.playerId
                     WHERE p.coachId = :coachId 
                     AND p.date >= CURRENT_DATE()
-                    AND p.status = 'confirmed'
+                    AND p.status = 'Upcoming'
                     ORDER BY p.date ASC, p.startTime ASC
                     LIMIT 3");
   $this->db->bind(':coachId', $coachId);
@@ -153,7 +153,7 @@ public function getMonthlySessionTypes($coachId) {
                     WHERE coachId = :coachId 
                     AND MONTH(date) = MONTH(CURRENT_DATE())
                     AND YEAR(date) = YEAR(CURRENT_DATE())
-                    AND status = 'Confirmed'
+                    AND status = 'Completed'
                     GROUP BY type");
   $this->db->bind(':coachId', $coachId);
   return $this->db->resultSet();
@@ -379,7 +379,7 @@ public function getTopClientsByCoach($coachId) {
                     FROM privatesession ps
                     JOIN player p ON ps.playerId = p.playerId
                     WHERE ps.coachId = :coachId
-                    AND ps.status = 'Confirmed'
+                    AND ps.status = 'Completed'
                     GROUP BY ps.playerId, p.firstName, p.lastName
                     ORDER BY session_count DESC
                     LIMIT 3");
@@ -400,7 +400,7 @@ public function getCoachSessionProgress($coachId) {
                     WHERE coachId = :coachId 
                     AND MONTH(date) = MONTH(CURRENT_DATE())
                     AND YEAR(date) = YEAR(CURRENT_DATE())
-                    AND status = 'Confirmed'
+                    AND status = 'Completed'
                     GROUP BY week_number
                     ORDER BY week_number");
   $this->db->bind(':coachId', $coachId);
