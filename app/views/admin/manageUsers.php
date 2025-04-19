@@ -156,6 +156,54 @@
             color: #ff3a3a;
             opacity: 0.5;
         }
+
+        /* User details section styling */
+        .user-details {
+            display: none;
+            background-color: #383838;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff3a3a;
+            font-size: 14px;
+            animation: fadeIn 0.3s ease;
+            color: #fff;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .user-details.show {
+            display: block;
+        }
+        
+        .user-details div {
+            margin-bottom: 8px;
+        }
+
+        .view-info-btn {
+            padding: 8px 16px;
+            background-color: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .view-info-btn:hover {
+            background-color: #555;
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 8px;
+        }
     </style>
 </head>
 <body>
@@ -191,7 +239,39 @@
                         $conn = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASSWORD);
                         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-                        $stmt = $conn->prepare("SELECT userid, email, userType, registration_date FROM users WHERE userType != 'Admin'");
+                        // Modified query to get details from all relevant tables
+                        $stmt = $conn->prepare("
+                            SELECT 
+                                u.userid, 
+                                u.email, 
+                                u.userType, 
+                                u.registration_date,
+                                -- Player fields
+                                COALESCE(p.firstName, '') as playerFirstName,
+                                COALESCE(p.lastName, '') as playerLastName,
+                                COALESCE(p.contactNumber, '') as playerContact,
+                                COALESCE(p.gender, '') as playerGender,
+                                COALESCE(p.dateOfBirth, '') as playerDOB,
+                                COALESCE(p.playerType, '') as playerType,
+                                COALESCE(p.image, '') as playerImage,
+                                -- Manager fields
+                                COALESCE(m.name, '') as managerName,
+                                COALESCE(m.contactNumber, '') as managerContact,
+                                COALESCE(m.profileImage, '') as managerImage,
+                                -- Coach fields
+                                COALESCE(c.name, '') as coachName,
+                                COALESCE(c.chargePerHour, '') as coachCharge,
+                                COALESCE(c.specialties, '') as coachSpecialties,
+                                COALESCE(c.credentials, '') as coachCredentials,
+                                COALESCE(c.description, '') as coachDescription,
+                                COALESCE(c.contactNo, '') as coachContact,
+                                COALESCE(c.image, '') as coachImage
+                            FROM users u 
+                            LEFT JOIN player p ON u.userid = p.playerId 
+                            LEFT JOIN manager m ON u.userid = m.managerId
+                            LEFT JOIN coach c ON u.userid = c.coachId
+                            WHERE u.userType != 'Admin'
+                        ");
                         $stmt->execute();
                         
                         $rowCount = 0;
@@ -203,13 +283,58 @@
                             echo "<td>" . htmlspecialchars($row['email']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['userType']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['registration_date']) . "</td>";
-                            echo "<td>";
+                            echo "<td class='actions-cell'>";
+                            echo "<button class='view-info-btn' data-id='" . htmlspecialchars($row['userid']) . "'>View Info</button>";
                             echo "<button class='btn btn-danger' onclick='deleteUser(\"" . htmlspecialchars($row['userid']) . "\")'>Delete</button>";
+                            echo "</td>";
+                            echo "</tr>";
+                            
+                            // Add hidden details section
+                            echo "<tr>";
+                            echo "<td colspan='5'>";
+                            echo "<div class='user-details' id='details-" . htmlspecialchars($row['userid']) . "'>";
+                            
+                            // Display user type specific information
+                            switch($row['userType']) {
+                                case 'Player':
+                                    echo "<div><strong>Full Name:</strong> " . htmlspecialchars($row['playerFirstName'] . ' ' . $row['playerLastName']) . "</div>";
+                                    echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['playerContact']) . "</div>";
+                                    echo "<div><strong>Gender:</strong> " . htmlspecialchars($row['playerGender']) . "</div>";
+                                    echo "<div><strong>Date of Birth:</strong> " . htmlspecialchars($row['playerDOB']) . "</div>";
+                                    echo "<div><strong>Player Type:</strong> " . htmlspecialchars($row['playerType']) . "</div>";
+                                    if (!empty($row['playerImage'])) {
+                                        echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
+                                    }
+                                    break;
+                                    
+                                case 'Manager':
+                                    echo "<div><strong>Name:</strong> " . htmlspecialchars($row['managerName']) . "</div>";
+                                    echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['managerContact']) . "</div>";
+                                    if (!empty($row['managerImage'])) {
+                                        echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['managerImage']) . "</div>";
+                                    }
+                                    break;
+                                    
+                                case 'Coach':
+                                    echo "<div><strong>Name:</strong> " . htmlspecialchars($row['coachName']) . "</div>";
+                                    echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['coachContact']) . "</div>";
+                                    echo "<div><strong>Charge Per Hour:</strong> Rs. " . htmlspecialchars($row['coachCharge']) . "</div>";
+                                    echo "<div><strong>Specialties:</strong> " . htmlspecialchars($row['coachSpecialties']) . "</div>";
+                                    echo "<div><strong>Credentials:</strong> " . htmlspecialchars($row['coachCredentials']) . "</div>";
+                                    echo "<div><strong>Description:</strong> " . htmlspecialchars($row['coachDescription']) . "</div>";
+                                    if (!empty($row['coachImage'])) {
+                                        echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['coachImage']) . "</div>";
+                                    }
+                                    break;
+                            }
+                            
+                            echo "<div><strong>Email:</strong> " . htmlspecialchars($row['email']) . "</div>";
+                            echo "<div><strong>Account Created:</strong> " . htmlspecialchars($row['registration_date']) . "</div>";
+                            echo "</div>";
                             echo "</td>";
                             echo "</tr>";
                         }
                         
-                        // Show empty state if no users found
                         if ($rowCount === 0) {
                             echo "<tr>";
                             echo "<td colspan='5' class='empty-state'>";
@@ -285,14 +410,30 @@
             }
         }
 
+        // Add view info button functionality
+        document.addEventListener("DOMContentLoaded", () => {
+            const viewInfoButtons = document.querySelectorAll(".view-info-btn");
+            viewInfoButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    const userId = button.getAttribute("data-id");
+                    const detailsDiv = document.getElementById(`details-${userId}`);
+                    
+                    if (detailsDiv.classList.contains("show")) {
+                        detailsDiv.classList.remove("show");
+                        button.textContent = "View Info";
+                    } else {
+                        detailsDiv.classList.add("show");
+                        button.textContent = "Hide Info";
+                    }
+                });
+            });
+        });
+
         function deleteUser(userid) {
             if (confirm('Are you sure you want to delete this user?')) {
-                // Create a form to submit the POST request
                 const form = document.createElement('form');
                 form.method = 'POST';
                 form.action = `/GPA-FrontEnd/admin/deleteUser/${userid}`;
-                
-                // Add the form to the document and submit it
                 document.body.appendChild(form);
                 form.submit();
             }
