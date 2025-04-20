@@ -412,13 +412,14 @@ class Pages extends Controller
         $monthlyTypes = $this->pagesModel->getMonthlySessionTypes($coachId);
         $topClients = $this->pagesModel->getTopClientsByCoach($coachId);
         $sessionProgress = $this->pagesModel->getCoachSessionProgress($coachId); // Add this line
-
+        $sessionsByMonth = $this->pagesModel->getSessionsByMonth($coachId);
         $data = [
             'sessionStats' => $sessionStats,
             'upcomingSessions' => $upcomingSessions,
             'monthlyTypes' => $monthlyTypes,
             'topClients' => $topClients,
-            'sessionProgress' => $sessionProgress // Add this line
+            'sessionProgress' => $sessionProgress, 
+            'sessionsByMonth' => $sessionsByMonth
         ];
 
         $this->view('coach/home/home', $data);
