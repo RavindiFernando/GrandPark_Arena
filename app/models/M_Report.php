@@ -409,7 +409,6 @@ private function getAllMonthsInRange($startDate, $endDate) {
                     
                     return implode(',', $monthStrings);
                 }
-            
                 public function getKitsEquipmentData($month)
                 {
                     // Parse the selected month to get month name and year
@@ -417,7 +416,7 @@ private function getAllMonthsInRange($startDate, $endDate) {
                     $monthName = date('F', $monthDate);
                     $year = date('Y', $monthDate);
                     $monthNameDisplay = date('F Y', $monthDate);
-            
+                
                     try {
                         // Get inventory items with low stock (quantity <= 5)
                         $this->db->query("SELECT id, name, price, quantity, category, image 
@@ -425,14 +424,14 @@ private function getAllMonthsInRange($startDate, $endDate) {
                                           WHERE quantity <= 5 
                                           ORDER BY quantity ASC");
                         $lowStockItems = $this->db->resultSet();
-            
+                
                         // Get inventory items by category
                         $this->db->query("SELECT category, COUNT(*) as itemCount, 
                                           SUM(quantity) as totalQuantity 
                                           FROM inventory 
                                           GROUP BY category");
                         $inventoryByCategory = $this->db->resultSet();
-            
+                
                         // Get most purchased items for the selected month
                         $this->db->query("SELECT i.id, i.name, i.category, i.price, 
                                           SUM(oi.quantity) as totalQuantitySold, 
@@ -447,7 +446,7 @@ private function getAllMonthsInRange($startDate, $endDate) {
                                           LIMIT 10");
                         $this->db->bind(':monthDate', $month . '-01');
                         $topSellingItems = $this->db->resultSet();
-            
+                
                         // Get total sales for the month
                         $this->db->query("SELECT COUNT(DISTINCT o.orderId) as orderCount, 
                                           SUM(oi.total_price) as totalSales 
@@ -457,7 +456,7 @@ private function getAllMonthsInRange($startDate, $endDate) {
                                           AND YEAR(o.order_date) = YEAR(:monthDate)");
                         $this->db->bind(':monthDate', $month . '-01');
                         $salesSummary = $this->db->single();
-            
+                
                         // Get sales by category
                         $this->db->query("SELECT i.category, 
                                           SUM(oi.quantity) as totalQuantitySold, 
@@ -471,7 +470,7 @@ private function getAllMonthsInRange($startDate, $endDate) {
                                           ORDER BY totalRevenue DESC");
                         $this->db->bind(':monthDate', $month . '-01');
                         $salesByCategory = $this->db->resultSet();
-            
+                
                         // Return the data
                         return [
                             'month' => $monthNameDisplay,
@@ -484,7 +483,7 @@ private function getAllMonthsInRange($startDate, $endDate) {
                     } catch (Exception $e) {
                         // Log the error
                         error_log('Error in getKitsEquipmentData: ' . $e->getMessage());
-            
+                
                         // Return error information instead of mock data
                         return [
                             'month' => $monthNameDisplay,
@@ -502,7 +501,219 @@ private function getAllMonthsInRange($startDate, $endDate) {
                         ];
                     }
                 }
-            
+                
+                public function getKitsEquipmentDataRange($startMonth, $endMonth) {
+                    // Parse the selected months to get month names and years
+                    $startDate = strtotime($startMonth . '-01');
+                    $endDate = strtotime($endMonth . '-01');
+                    $displayRange = date('F Y', $startDate) . ' - ' . date('F Y', $endDate);
+                
+                    try {
+                        // Get inventory items with low stock (quantity <= 5)
+                        $this->db->query("SELECT id, name, price, quantity, category, image 
+                                          FROM inventory 
+                                          WHERE quantity <= 5 
+                                          ORDER BY quantity ASC");
+                        $lowStockItems = $this->db->resultSet();
+                
+                        // Get inventory items by category
+                        $this->db->query("SELECT category, COUNT(*) as itemCount, 
+                                          SUM(quantity) as totalQuantity 
+                                          FROM inventory 
+                                          GROUP BY category");
+                        $inventoryByCategory = $this->db->resultSet();
+                
+                        // Generate all months in the range
+                        $monthsInRange = $this->getAllMonthsInRange($startDate, $endDate);
+                        
+                        // Initialize arrays to store monthly data
+                        $monthlyData = [];
+                        $totalOrders = 0;
+                        $totalSales = 0;
+                        $overallTopSellingItems = [];
+                        $overallSalesByCategory = [];
+                        $highestSalesMonth = null;
+                        $highestSalesAmount = 0;
+                        
+                        // For each month in the range, get sales data
+                        foreach ($monthsInRange as $monthInfo) {
+                            $monthNum = $monthInfo['number'];
+                            $year = $monthInfo['year'];
+                            $monthDisplay = $monthInfo['display'];
+                            $monthKey = $year . '-' . str_pad($monthNum, 2, '0', STR_PAD_LEFT);
+                            $monthDate = $monthKey . '-01';
+                            
+                            // Get total sales for the month
+                            $this->db->query("SELECT COUNT(DISTINCT o.orderId) as orderCount, 
+                                              SUM(oi.total_price) as totalSales 
+                                              FROM order_items oi 
+                                              JOIN orders o ON oi.orderId = o.orderId 
+                                              WHERE MONTH(o.order_date) = MONTH(:monthDate) 
+                                              AND YEAR(o.order_date) = YEAR(:monthDate)");
+                                        $this->db->bind(':monthDate', $monthDate);
+                                        $salesSummary = $this->db->single();
+                                        
+                                        $orderCount = $salesSummary ? $salesSummary->orderCount : 0;
+                                        $monthSales = $salesSummary ? $salesSummary->totalSales : 0;
+                                        
+                                        // Add to totals
+                                        $totalOrders += $orderCount;
+                                        $totalSales += $monthSales;
+                                        
+                                        // Check if this is the highest sales month
+                                        if ($monthSales > $highestSalesAmount) {
+                                            $highestSalesAmount = $monthSales;
+                                            $highestSalesMonth = [
+                                                'display' => $monthDisplay,
+                                                'totalSales' => $monthSales
+                                            ];
+                                        }
+                                        
+                                        // Get most purchased items for the month
+                                        $this->db->query("SELECT i.id, i.name, i.category, i.price, 
+                                                          SUM(oi.quantity) as totalQuantitySold, 
+                                                          SUM(oi.total_price) as totalRevenue 
+                                                          FROM order_items oi 
+                                                          JOIN orders o ON oi.orderId = o.orderId 
+                                                          JOIN inventory i ON oi.id = i.id 
+                                                          WHERE MONTH(o.order_date) = MONTH(:monthDate) 
+                                                          AND YEAR(o.order_date) = YEAR(:monthDate) 
+                                                          GROUP BY i.id 
+                                                          ORDER BY totalQuantitySold DESC 
+                                                          LIMIT 10");
+                                        $this->db->bind(':monthDate', $monthDate);
+                                        $topSellingItems = $this->db->resultSet();
+                                        
+                                        // Get sales by category for the month
+                                        $this->db->query("SELECT i.category, 
+                                                          SUM(oi.quantity) as totalQuantitySold, 
+                                                          SUM(oi.total_price) as totalRevenue 
+                                                          FROM order_items oi 
+                                                          JOIN orders o ON oi.orderId = o.orderId 
+                                                          JOIN inventory i ON oi.id = i.id 
+                                                          WHERE MONTH(o.order_date) = MONTH(:monthDate) 
+                                                          AND YEAR(o.order_date) = YEAR(:monthDate) 
+                                                          GROUP BY i.category 
+                                                          ORDER BY totalRevenue DESC");
+                                        $this->db->bind(':monthDate', $monthDate);
+                                        $salesByCategory = $this->db->resultSet();
+                                        
+                                        // Store all data for this month
+                                        $monthlyData[$monthKey] = [
+                                            'display' => $monthDisplay,
+                                            'orderCount' => $orderCount,
+                                            'totalSales' => $monthSales,
+                                            'topSellingItems' => $topSellingItems,
+                                            'salesByCategory' => $salesByCategory
+                                        ];
+                                        
+                                        // Aggregate data for overall statistics
+                                        // Add top selling items to overall list
+                                        foreach ($topSellingItems as $item) {
+                                            $found = false;
+                                            foreach ($overallTopSellingItems as &$existingItem) {
+                                                if ($existingItem->id == $item->id) {
+                                                    $existingItem->totalQuantitySold += $item->totalQuantitySold;
+                                                    $existingItem->totalRevenue += $item->totalRevenue;
+                                                    $found = true;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            if (!$found) {
+                                                $overallTopSellingItems[] = $item;
+                                            }
+                                        }
+                                        
+                                        // Add category sales to overall list
+                                        foreach ($salesByCategory as $category) {
+                                            $found = false;
+                                            foreach ($overallSalesByCategory as &$existingCategory) {
+                                                if ($existingCategory->category == $category->category) {
+                                                    $existingCategory->totalQuantitySold += $category->totalQuantitySold;
+                                                    $existingCategory->totalRevenue += $category->totalRevenue;
+                                                    $found = true;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            if (!$found) {
+                                                $overallSalesByCategory[] = $category;
+                                            }
+                                        }
+                                    }
+                                    
+                                    // Sort overall top selling items by quantity sold
+                                    usort($overallTopSellingItems, function($a, $b) {
+                                        return $b->totalQuantitySold - $a->totalQuantitySold;
+                                    });
+                                    
+                                    // Limit to top 10
+                                    $overallTopSellingItems = array_slice($overallTopSellingItems, 0, 10);
+                                    
+                                    // Sort overall sales by category by revenue
+                                    usort($overallSalesByCategory, function($a, $b) {
+                                        return $b->totalRevenue - $a->totalRevenue;
+                                    });
+                                    
+                                    // Calculate month count
+                                    $monthCount = count($monthlyData);
+                                    
+                                    // If no highest sales month was found, set a default
+                                    if (!$highestSalesMonth) {
+                                        $highestSalesMonth = [
+                                            'display' => 'None',
+                                            'totalSales' => 0
+                                        ];
+                                    }
+                                    
+                                    // Return the data
+                                    return [
+                                        'startMonth' => date('F Y', $startDate),
+                                        'endMonth' => date('F Y', $endDate),
+                                        'monthCount' => $monthCount,
+                                        'totalOrders' => $totalOrders,
+                                        'totalSales' => $totalSales,
+                                        'lowStockItems' => $lowStockItems,
+                                        'inventoryByCategory' => $inventoryByCategory,
+                                        'monthlyData' => $monthlyData,
+                                        'overallTopSellingItems' => $overallTopSellingItems,
+                                        'overallSalesByCategory' => $overallSalesByCategory,
+                                        'highestSalesMonth' => $highestSalesMonth
+                                    ];
+                                } catch (Exception $e) {
+                                    // Log the error
+                                    error_log('Error in getKitsEquipmentDataRange: ' . $e->getMessage());
+                                    
+                                    // Try to get database error info if available
+                                    if (method_exists($this->db, 'errorInfo')) {
+                                        $errorInfo = $this->db->errorInfo();
+                                        if ($errorInfo) {
+                                            error_log('SQL Error: ' . json_encode($errorInfo));
+                                        }
+                                    }
+                            
+                                    // Return error information
+                                    return [
+                                        'startMonth' => date('F Y', $startDate),
+                                        'endMonth' => date('F Y', $endDate),
+                                        'error' => true,
+                                        'errorMessage' => 'Database error: ' . $e->getMessage(),
+                                        'errorDetails' => 'There appears to be an issue with the database. Please contact the system administrator.',
+                                        'monthCount' => 0,
+                                        'totalOrders' => 0,
+                                        'totalSales' => 0,
+                                        'lowStockItems' => [],
+                                        'inventoryByCategory' => [],
+                                        'monthlyData' => [],
+                                        'overallTopSellingItems' => [],
+                                        'overallSalesByCategory' => [],
+                                        'highestSalesMonth' => ['display' => 'None', 'totalSales' => 0]
+                                    ];
+                                }
+                            }
+                            
+                
 
 
 

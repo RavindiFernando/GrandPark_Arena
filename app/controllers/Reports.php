@@ -6,6 +6,12 @@ class Reports extends Controller {
         $this->reportModel = $this->model('M_Report');
     }
 
+    // Add this index method
+    public function index() {
+        // Redirect to a default page or show a message
+        redirect('Manager/reportGeneration');
+    }
+
     public function getMonthlyFeesData() {
         // Check if it's an AJAX request
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -38,25 +44,90 @@ class Reports extends Controller {
         }
     }
 
-
-
     public function getKitsEquipmentData() {
+        // Add debugging to see if this method is being called
+        error_log('getKitsEquipmentData method called');
+        
         // Check if it's an AJAX request
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Get the month from the request
-            $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');
-            
-            // Get data from the model
-            $data = $this->reportModel->getKitsEquipmentData($month);
-            
-            // Return as JSON
+            try {
+                // Get the month from the request
+                $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');
+                error_log('Month: ' . $month);
+                
+                // Get data from the model
+                $data = $this->reportModel->getKitsEquipmentData($month);
+                
+                // Debug the data
+                error_log('Data: ' . json_encode($data));
+                
+                // Return as JSON
+                header('Content-Type: application/json');
+                echo json_encode($data);
+                exit;
+            } catch (Exception $e) {
+                // Log the error
+                error_log('Error in getKitsEquipmentData: ' . $e->getMessage());
+                
+                // Return error as JSON
+                header('Content-Type: application/json');
+                echo json_encode([
+                    'error' => true,
+                    'errorMessage' => 'Server error: ' . $e->getMessage(),
+                    'errorDetails' => 'Please try again later or contact the system administrator.'
+                ]);
+                exit;
+            }
+        } else {
+            // Not a POST request
             header('Content-Type: application/json');
-            echo json_encode($data);
+            http_response_code(405); // Method Not Allowed
+            echo json_encode(['error' => 'Method not allowed']);
             exit;
         }
     }
 
-    
+    // For date range reports - moved inside the class
+    public function getKitsEquipmentDataRange() {
+        // Check if it's an AJAX request
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            try {
+                // Get the date range from the request
+                $startMonth = isset($_POST['startMonth']) ? $_POST['startMonth'] : date('Y-m', strtotime('-3 months'));
+                $endMonth = isset($_POST['endMonth']) ? $_POST['endMonth'] : date('Y-m');
+                
+                // Log the request for debugging
+                error_log("getKitsEquipmentDataRange called with startMonth: $startMonth, endMonth: $endMonth");
+                
+                // Get data from the model
+                $data = $this->reportModel->getKitsEquipmentDataRange($startMonth, $endMonth);
+                
+                // Return as JSON
+                header('Content-Type: application/json');
+                echo json_encode($data);
+                exit;
+            } catch (Exception $e) {
+                // Log the error
+                error_log('Error in getKitsEquipmentDataRange: ' . $e->getMessage());
+                
+                // Return error as JSON
+                header('Content-Type: application/json');
+                echo json_encode([
+                    'error' => true,
+                    'errorMessage' => 'Server error: ' . $e->getMessage(),
+                    'errorDetails' => 'Please try again later or contact the system administrator.'
+                ]);
+                exit;
+            }
+        } else {
+            // Not a POST request
+            header('Content-Type: application/json');
+            http_response_code(405); // Method Not Allowed
+            echo json_encode(['error' => 'Method not allowed']);
+            exit;
+        }
+    }
+
     public function getNewPlayerRegistrationData() {
         // Check if it's an AJAX request
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -109,7 +180,6 @@ class Reports extends Controller {
         }
     }
     
-
     public function getEventBookingData() {
         // Check if it's an AJAX request
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -125,5 +195,4 @@ class Reports extends Controller {
             exit;
         }
     }
-    
 }
