@@ -7,6 +7,22 @@ import {
 } from "../reportgeneration.js";
 
 export function generateMonthlyFeesReport(dateData) {
+  const style = document.createElement('style');
+    style.textContent = `
+        @media print {
+            .page-break-before { page-break-before: always; }
+            .page-break-after { page-break-after: always; }
+            .no-page-break { page-break-inside: avoid; }
+            .month-section { page-break-before: always; }
+            .month-section:first-child { page-break-before: auto; }
+            .report-table { page-break-before: always; }
+            .chart-container { page-break-inside: avoid; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; }
+            .report-header, .report-summary { page-break-after: avoid; }
+        }
+    `;
+    document.head.appendChild(style);
   // Show loading state
   reportContent.innerHTML = '<div class="loading">Loading report data...</div>';
   reportModal.style.display = "block";
@@ -250,115 +266,84 @@ function generateSingleMonthReport(data) {
 }
 
 function generateRangeReport(data) {
-  const monthlyPlayerCounts = Object.keys(data.monthlyData)
-    .map((monthKey) => {
-      const monthData = data.monthlyData[monthKey];
-      // Calculate total players for this month (paid + unpaid)
-      const totalPlayers = monthData.paidCount + monthData.unpaidCount;
-      return `${monthData.display} - ${totalPlayers}`;
-    })
-    .join(", ");
   // Generate the report HTML for date range
   const reportHTML = `
-        <div id="reportToPrint">
-            <div class="report-header">
-                <img src="/GPA-FrontEnd/public/images/logo.png" alt="Grand Park Arena Logo" class="report-logo">
-                <h2>Monthly Fees Report - ${data.month}</h2>
-                <p class="report-date">Generated on: ${new Date().toLocaleDateString(
-                  "en-US",
-                  {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }
-                )}</p>
-            </div>
-            
-            
-                   <div class="report-summary">
-                <div class="summary-card">
-                    <h3>Total Academy Players</h3>
-                    <div class="monthly-counts,number">
-                        ${Object.keys(data.monthlyData).map(monthKey => {
-                            const monthData = data.monthlyData[monthKey];
-                            // Calculate total players for this month (paid + unpaid)
-                            const totalPlayers = monthData.paidCount + monthData.unpaidCount;
-                            return `<p class="month-count">${monthData.display} - ${totalPlayers}</p>`;
-                        }).join('')}
-                    </div>
-                </div>
-                <div class="summary-card">
-                    <h3>Months Analyzed</h3>
-                    <p class="number">${data.monthCount}</p>
-                </div>
-                <div class="summary-card">
-                    <h3>Total Revenue</h3>
-                    <p class="number">Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</p>
-                    <p class="sub-text">Avg: Rs. ${parseFloat(data.avgRevenue || 0).toLocaleString()}/month</p>
-                </div>
-            </div>
+      <div id="reportToPrint">
+          <div class="report-header">
+              <img src="/GPA-FrontEnd/public/images/logo.png" alt="Grand Park Arena Logo" class="report-logo">
+              <h2>Monthly Fees Report - ${data.month}</h2>
+              <p class="report-date">Generated on: ${new Date().toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit'
+              })}</p>
+          </div>
+          
+          <div class="report-summary">
+              <div class="summary-card">
+                  <h3>Total Players</h3>
+                  <p class="number">${data.totalPlayers}</p>
+                  <div class="monthly-counts">
+                      ${Object.keys(data.monthlyData).map(monthKey => {
+                          const monthData = data.monthlyData[monthKey];
+                          // Calculate total players for this month (paid + unpaid)
+                          const totalPlayers = monthData.paidCount + monthData.unpaidCount;
+                          return `<p class="month-count">${monthData.display} - ${totalPlayers}</p>`;
+                      }).join('')}
+                  </div>
+              </div>
+              <div class="summary-card">
+                  <h3>Months Analyzed</h3>
+                  <p class="number">${data.monthCount}</p>
+              </div>
+              <div class="summary-card">
+                  <h3>Total Revenue</h3>
+                  <p class="number">Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</p>
+                  <p class="sub-text">Avg: Rs. ${parseFloat(data.avgRevenue || 0).toLocaleString()}/month</p>
+              </div>
+          </div>
 
-            </div>
+          <div class="report-charts no-page-break">
+              <div class="chart-container full-width">
+                  <h3>Monthly Payment Trends</h3>
+                  <canvas id="monthlyTrendChart"></canvas>
+              </div>
+          </div>
 
-            </div>
-
-            <div class="report-charts">
-                <div class="chart-container full-width">
-                    <h3>Monthly Payment Trends</h3>
-                    <canvas id="monthlyTrendChart"></canvas>
-                </div>
-            </div>
-
-            <div class="monthly-breakdown">
+                      <div class="monthly-breakdown">
                 <h3>Monthly Breakdown</h3>
                 
-                ${Object.keys(data.monthlyData)
-                  .map((monthKey) => {
+                ${Object.keys(data.monthlyData).map((monthKey, monthIndex) => {
                     const monthData = data.monthlyData[monthKey];
                     return `
-                        <div class="month-section">
+                        <div class="month-section ${monthIndex > 0 ? 'page-break-before' : ''}">
                             <div class="month-header">
                                 <h4>${monthData.display}</h4>
                                 <div class="month-stats">
-                                    <span class="paid">Paid: ${
-                                      monthData.paidCount
-                                    }</span>
-                                    <span class="unpaid">Unpaid: ${
-                                      monthData.unpaidCount
-                                    }</span>
-                                    <span class="revenue">Rs. ${parseFloat(
-                                      monthData.revenue || 0
-                                    ).toLocaleString()}</span>
+                                    <span class="paid">Paid: ${monthData.paidCount}</span>
+                                    <span class="unpaid">Unpaid: ${monthData.unpaidCount}</span>
+                                    <span class="revenue">Rs. ${parseFloat(monthData.revenue || 0).toLocaleString()}</span>
                                 </div>
                             </div>
                             
-                             <div class="month-summary">
-        <h5>Payment Status by Category</h5>
-        <div class="category-summary">
-            ${Object.keys(monthData.paymentsByCategory || {})
-              .map((category) => {
-                const categoryData = monthData.paymentsByCategory[category];
-                const total = categoryData.paid + categoryData.unpaid;
-                const paymentRate =
-                  total > 0 ? Math.round((categoryData.paid / total) * 100) : 0;
-
-                return `<p><strong>${category}:</strong> ${categoryData.paid} paid and ${categoryData.unpaid} unpaid 
-                       (${paymentRate}% payment rate)</p>`;
-              })
-              .join("")}
-            ${
-              Object.keys(monthData.paymentsByCategory || {}).length === 0
-                ? "<p>No category data available for this month.</p>"
-                : ""
-            }
-        </div>
-    </div>
-                            ${
-                              monthData.unpaidPlayers &&
-                              monthData.unpaidPlayers.length > 0
-                                ? `
+                            <div class="month-summary">
+                                <h5>Payment Status by Category</h5>
+                                <div class="category-summary">
+                                    ${Object.keys(monthData.paymentsByCategory || {}).map(category => {
+                                        const categoryData = monthData.paymentsByCategory[category];
+                                        const total = categoryData.paid + categoryData.unpaid;
+                                        const paymentRate = total > 0 ? Math.round((categoryData.paid / total) * 100) : 0;
+                                        
+                                        return `<p><strong>${category}:</strong> ${categoryData.paid} paid and ${categoryData.unpaid} unpaid 
+                                            (${paymentRate}% payment rate)</p>`;
+                                    }).join('')}
+                                    ${Object.keys(monthData.paymentsByCategory || {}).length === 0 ? 
+                                    '<p>No category data available for this month.</p>' : ''}
+                                </div>
+                            </div>
+                            ${monthData.unpaidPlayers && monthData.unpaidPlayers.length > 0 ? `
                             <div class="month-table">
                                 <h5>Unpaid Players (${monthData.display})</h5>
                                 <table>
@@ -372,43 +357,27 @@ function generateRangeReport(data) {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        ${monthData.unpaidPlayers
-                                          .map(
-                                            (player) => `
+                                        ${monthData.unpaidPlayers.map(player => `
                                             <tr>
                                                 <td>${player.playerId}</td>
-                                                <td>${player.firstName} ${
-                                              player.lastName
-                                            }</td>
-                                                <td>${
-                                                  player.ageCategory || "N/A"
-                                                }</td>
-                                                <td>${
-                                                  player.contactNumber || "N/A"
-                                                }</td>
-                                                <td>${
-                                                  player.emergencyContact ||
-                                                  "N/A"
-                                                }</td>
+                                                <td>${player.firstName} ${player.lastName}</td>
+                                                <td>${player.ageCategory || 'N/A'}</td>
+                                                <td>${player.contactNumber || 'N/A'}</td>
+                                                <td>${player.emergencyContact || 'N/A'}</td>
                                             </tr>
-                                        `
-                                          )
-                                          .join("")}
+                                        `).join('')}
                                     </tbody>
                                 </table>
                             </div>
-                            `
-                                : "<p>All players have paid for this month.</p>"
-                            }
+                            ` : '<p>All players have paid for this month.</p>'}
                             
                             <hr class="month-divider">
                         </div>
                     `;
-                  })
-                  .join("")}
+                }).join('')}
             </div>
 
-            <div class="report-table">
+            <div class="report-table page-break-before">
                 <h3>Consistently Unpaid Players</h3>
                 <p>Players who missed payments in multiple months during the selected period.</p>
                 <table>
@@ -422,50 +391,28 @@ function generateRangeReport(data) {
                         </tr>
                     </thead>
                     <tbody>
-                        ${data.overallUnpaidPlayers
-                          .filter((player) => player.missedMonths.length > 1)
-                          .map(
-                            (player) => `
+                        ${data.overallUnpaidPlayers.filter(player => player.missedMonths.length > 1).map(player => `
                             <tr>
                                 <td>${player.playerId}</td>
                                 <td>${player.firstName} ${player.lastName}</td>
-                                <td>${player.ageCategory || "N/A"}</td>
-                                <td>${player.contactNumber || "N/A"}</td>
-                                <td>${player.missedMonths.join(", ")}</td>
+                                <td>${player.ageCategory || 'N/A'}</td>
+                                <td>${player.contactNumber || 'N/A'}</td>
+                                <td>${player.missedMonths.join(', ')}</td>
                             </tr>
-                        `
-                          )
-                          .join("")}
-                        ${
-                          data.overallUnpaidPlayers.filter(
-                            (player) => player.missedMonths.length > 1
-                          ).length === 0
-                            ? '<tr><td colspan="5">No players missed payments in multiple months.</td></tr>'
-                            : ""
-                        }
+                        `).join('')}
+                        ${data.overallUnpaidPlayers.filter(player => player.missedMonths.length > 1).length === 0 ? 
+                            '<tr><td colspan="5">No players missed payments in multiple months.</td></tr>' : ''}
                     </tbody>
                 </table>
             </div>
 
-            <div class="report-conclusion">
+            <div class="report-conclusion no-page-break">
                 <h3>Conclusions</h3>
                 <ul>
-                    <li>Average monthly payment completion rate: <strong>${Math.round(
-                      (data.avgPaidCount / (data.totalPlayers || 1)) * 100
-                    )}%</strong></li>
-                    <li>Total revenue collected: <strong>Rs. ${parseFloat(
-                      data.totalRevenue || 0
-                    ).toLocaleString()}</strong> over ${
-    data.monthCount
-  } months</li>
-                    <li>Average monthly revenue: <strong>Rs. ${parseFloat(
-                      data.avgRevenue || 0
-                    ).toLocaleString()}</strong></li>
-                    <li>Players with multiple missed payments: <strong>${
-                      data.overallUnpaidPlayers.filter(
-                        (player) => player.missedMonths.length > 1
-                      ).length
-                    }</strong></li>
+                    <li>Average monthly payment completion rate: <strong>${Math.round((data.avgPaidCount / (data.totalPlayers || 1)) * 100)}%</strong></li>
+                    <li>Total revenue collected: <strong>Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</strong> over ${data.monthCount} months</li>
+                    <li>Average monthly revenue: <strong>Rs. ${parseFloat(data.avgRevenue || 0).toLocaleString()}</strong></li>
+                    <li>Players with multiple missed payments: <strong>${data.overallUnpaidPlayers.filter(player => player.missedMonths.length > 1).length}</strong></li>
                 </ul>
             </div>
         </div>
@@ -475,93 +422,88 @@ function generateRangeReport(data) {
         </div>
     `;
 
-  reportContent.innerHTML = reportHTML;
+    reportContent.innerHTML = reportHTML;
 
-  // Create the monthly trend chart
-  const monthlyTrendCtx = document
-    .getElementById("monthlyTrendChart")
-    .getContext("2d");
-  const months = Object.keys(data.monthlyData).map(
-    (key) => data.monthlyData[key].display
-  );
-  const paidCounts = Object.keys(data.monthlyData).map(
-    (key) => data.monthlyData[key].paidCount
-  );
-  const unpaidCounts = Object.keys(data.monthlyData).map(
-    (key) => data.monthlyData[key].unpaidCount
-  );
-  const revenues = Object.keys(data.monthlyData).map(
-    (key) => data.monthlyData[key].revenue
-  );
+    // Create the monthly trend chart
+    const monthlyTrendCtx = document.getElementById('monthlyTrendChart').getContext('2d');
+    const months = Object.keys(data.monthlyData).map(key => data.monthlyData[key].display);
+    const paidCounts = Object.keys(data.monthlyData).map(key => data.monthlyData[key].paidCount);
+    const unpaidCounts = Object.keys(data.monthlyData).map(key => data.monthlyData[key].unpaidCount);
+    const revenues = Object.keys(data.monthlyData).map(key => data.monthlyData[key].revenue);
 
-  new Chart(monthlyTrendCtx, {
-    type: "bar",
-    data: {
-      labels: months,
-      datasets: [
-        {
-          label: "Paid Players",
-          data: paidCounts,
-          backgroundColor: "#4CAF50",
-          borderWidth: 1,
-          order: 2,
-          yAxisID: "y",
+    new Chart(monthlyTrendCtx, {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [
+                {
+                    label: 'Paid Players',
+                    data: paidCounts,
+                    backgroundColor: '#4CAF50',
+                    borderWidth: 1,
+                    order: 2,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'Unpaid Players',
+                    data: unpaidCounts,
+                    backgroundColor: '#F44336',
+                    borderWidth: 1,
+                    order: 3,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'Revenue (Rs.)',
+                    data: revenues,
+                    type: 'line',
+                    borderColor: '#2196F3',
+                    backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                    borderWidth: 2,
+                    fill: false,
+                    order: 1,
+                    yAxisID: 'y1'
+                }
+            ]
         },
-        {
-          label: "Unpaid Players",
-          data: unpaidCounts,
-          backgroundColor: "#F44336",
-          borderWidth: 1,
-          order: 3,
-          yAxisID: "y",
-        },
-        {
-          label: "Revenue (Rs.)",
-          data: revenues,
-          type: "line",
-          borderColor: "#2196F3",
-          backgroundColor: "rgba(33, 150, 243, 0.2)",
-          borderWidth: 2,
-          fill: false,
-          order: 1,
-          yAxisID: "y1",
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      scales: {
-        y: {
-          beginAtZero: true,
-          title: {
-            display: true,
-            text: "Number of Players",
-          },
-        },
-        y1: {
-          beginAtZero: true,
-          position: "right",
-          title: {
-            display: true,
-            text: "Revenue (Rs.)",
-          },
-          grid: {
-            drawOnChartArea: false,
-          },
-        },
-      },
-      plugins: {
-        legend: {
-          position: "bottom",
-        },
-      },
-    },
-  });
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Number of Players'
+                    }
+                },
+                y1: {
+                    beginAtZero: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: 'Revenue (Rs.)'
+                    },
+                    grid: {
+                        drawOnChartArea: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            },
+            animation: {
+                duration: 500 // Shorter animation to ensure chart renders quickly
+            }
+        }
+    });
 
-  // Add event listeners for action buttons
-  document.getElementById("printReport").addEventListener("click", printReport);
-  document.getElementById("downloadPDF").addEventListener("click", downloadPDF);
+    // Add event listeners for action buttons
+    document.getElementById('printReport').addEventListener('click', printReport);
+    document.getElementById('downloadPDF').addEventListener('click', downloadPDF);
 }
+
+
 
 // Helper function to determine the category with highest payment rate
 export function getHighestPaymentCategory(categoryData) {
