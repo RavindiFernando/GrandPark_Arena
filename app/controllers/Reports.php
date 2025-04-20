@@ -9,11 +9,27 @@ class Reports extends Controller {
     public function getMonthlyFeesData() {
         // Check if it's an AJAX request
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Get the month from the request
-            $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');
+            // Get the request type (single month or date range)
+            $type = isset($_POST['type']) ? $_POST['type'] : 'single';
+            
+            if ($type === 'range' && isset($_POST['startMonth']) && isset($_POST['endMonth'])) {
+                // Date range request
+                $dateData = [
+                    'type' => 'range',
+                    'startMonth' => $_POST['startMonth'],
+                    'endMonth' => $_POST['endMonth']
+                ];
+            } else {
+                // Single month request (default)
+                $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');
+                $dateData = [
+                    'type' => 'single',
+                    'month' => $month
+                ];
+            }
             
             // Get data from the model
-            $data = $this->reportModel->getMonthlyFeesData($month);
+            $data = $this->reportModel->getMonthlyFeesData($dateData);
             
             // Return as JSON
             header('Content-Type: application/json');
@@ -21,6 +37,7 @@ class Reports extends Controller {
             exit;
         }
     }
+
 
 
     public function getKitsEquipmentData() {

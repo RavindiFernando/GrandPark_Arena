@@ -429,16 +429,43 @@ overflow-x: auto;
         </div>
 
         <!-- Month Selection Modal for Reports -->
+<!-- Month Selection Modal for Reports -->
 <div id="monthSelectionModal" class="modal">
-    <div class="modal-content" style="max-width: 400px;">
+    <div class="modal-content" style="max-width: 500px;">
         <span class="close" id="closeMonthModal">&times;</span>
         <h3 id="monthSelectionModalTitle">Select Month</h3>
-        <div class="month-selector">
-            <input type="month" id="monthSelector" min="2024-01" max="<?php echo date('Y-m'); ?>" value="<?php echo date('Y-m'); ?>">
+        
+        <div class="date-selection-tabs">
+            <button class="tab-button active" data-tab="single-month">Single Month</button>
+            <button class="tab-button" data-tab="date-range">Date Range</button>
+        </div>
+        
+        <div class="tab-content" id="single-month-tab">
+            <div class="month-selector">
+                <label for="monthSelector">Select Month:</label>
+                <input type="month" id="monthSelector" min="2024-01" max="<?php echo date('Y-m'); ?>" value="<?php echo date('Y-m'); ?>">
+            </div>
+        </div>
+        
+        <div class="tab-content" id="date-range-tab" style="display: none;">
+            <div class="month-selector">
+                <div class="date-range-field">
+                    <label for="startMonthSelector">Start Month:</label>
+                    <input type="month" id="startMonthSelector" min="2024-01" max="<?php echo date('Y-m'); ?>" value="<?php echo date('Y-m', strtotime('-3 months')); ?>">
+                </div>
+                <div class="date-range-field">
+                    <label for="endMonthSelector">End Month:</label>
+                    <input type="month" id="endMonthSelector" min="2024-01" max="<?php echo date('Y-m'); ?>" value="<?php echo date('Y-m'); ?>">
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-actions">
             <button id="generateMonthlyReport" class="btn-action" data-report-type="monthlyFees">Generate Report</button>
         </div>
     </div>
 </div>
+
 
     </div>
 
@@ -446,8 +473,8 @@ overflow-x: auto;
 
 
 </body>
-<script src="/GPA-FrontEnd/public/js/manager/reportGeneration.js"></script>  
-</html>
+<script type="module" src="/GPA-FrontEnd/public/js/manager/reportgeneration.js"></script>
 
+</html>
 
 

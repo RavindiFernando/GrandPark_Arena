@@ -8,25 +8,58 @@ class M_Report
         $this->db = new Database;
     }
 
-    public function getMonthlyFeesData($month)
+    public function getMonthlyFeesData($dateData)
+    {
+        if (is_array($dateData) && isset($dateData['type']) && $dateData['type'] === 'range') {
+            return $this->getMonthlyFeesDataRange($dateData['startMonth'], $dateData['endMonth']);
+        } else {
+            $month = is_array($dateData) && isset($dateData['month']) ? $dateData['month'] : $dateData;
+            return $this->getMonthlyFeesDataSingle($month);
+        }
+    }
+
+    private function getMonthlyFeesDataSingle($month)
     {
         // Parse the selected month to get month name and year
         $monthDate = strtotime($month . '-01');
         $monthName = date('F', $monthDate);
         $year = date('Y', $monthDate);
         $monthNameDisplay = date('F Y', $monthDate);
+        
+        // Check if the selected month is in the future
+        $currentDate = time();
+        if ($monthDate > $currentDate) {
+            // Return empty data for future months
+            return [
+                'month' => $monthNameDisplay,
+                'totalPlayers' => 0,
+                'paidCount' => 0,
+                'unpaidCount' => 0,
+                'totalRevenue' => 0,
+                'paymentsByCategory' => [],
+                'unpaidPlayers' => [],
+                'dateType' => 'single',
+                'isFutureDate' => true
+            ];
+        }
 
         try {
             // Get total academy players count
-            $this->db->query("SELECT COUNT(DISTINCT playerId) as totalPlayers FROM academyplayer");
+            $this->db->query("SELECT COUNT(DISTINCT ap.playerId) as totalPlayers 
+                             FROM academyplayer ap 
+                             JOIN player p ON ap.playerId = p.playerId 
+                             JOIN users u ON p.playerId = u.userId 
+                             WHERE u.userType = 'Academy-Player'");
             $totalPlayersResult = $this->db->single();
             $totalPlayers = $totalPlayersResult ? $totalPlayersResult->totalPlayers : 0;
 
             // Get paid players for the month - check both month name and year
-            $this->db->query("SELECT COUNT(DISTINCT playerId) as paidCount, 
-                              SUM(amount) as totalRevenue 
-                              FROM academy_payments 
-                              WHERE payment_month = :month AND payment_year = :year AND payment_status = 'Completed'");
+            $this->db->query("SELECT COUNT(DISTINCT ap.playerId) as paidCount, 
+                              SUM(ap.amount) as totalRevenue 
+                              FROM academy_payments ap 
+                              WHERE ap.payment_month = :month 
+                              AND ap.payment_year = :year 
+                              AND ap.payment_status = 'Completed'");
             $this->db->bind(':month', $monthName);
             $this->db->bind(':year', $year);
             $paidResult = $this->db->single();
@@ -34,17 +67,34 @@ class M_Report
             $totalRevenue = $paidResult ? $paidResult->totalRevenue : 0;
 
             // Calculate unpaid count
-            $unpaidCount = $totalPlayers - $paidCount;
+            $this->db->query("SELECT COUNT(DISTINCT a.playerId) as unpaidCount
+                             FROM academyplayer a
+                             JOIN player p ON a.playerId = p.playerId
+                             JOIN users u ON p.playerId = u.userId
+                             WHERE u.userType = 'Academy-Player'
+                             AND a.playerId NOT IN (
+                                 SELECT DISTINCT playerId FROM academy_payments
+                                 WHERE payment_month = :month
+                                 AND payment_year = :year
+                                 AND payment_status = 'Completed'
+                             )");
+            $this->db->bind(':month', $monthName);
+            $this->db->bind(':year', $year);
+            $unpaidResult = $this->db->single();
+            $unpaidCount = $unpaidResult ? $unpaidResult->unpaidCount : 0;
 
             // Get payment status by category
-            $this->db->query("SELECT ap.ageCategory as category, 
-                              COUNT(CASE WHEN ap2.payment_status = 'Completed' THEN 1 END) as paid,
-                              COUNT(CASE WHEN ap2.payment_status IS NULL OR ap2.payment_status != 'Completed' THEN 1 END) as unpaid
-                              FROM academyplayer ap
-                              LEFT JOIN academy_payments ap2 ON ap.playerId = ap2.playerId 
-                                  AND ap2.payment_month = :month 
-                                  AND ap2.payment_year = :year
-                              GROUP BY ap.ageCategory");
+            $this->db->query("SELECT a.ageCategory as category, 
+                              COUNT(DISTINCT CASE WHEN ap.payment_status = 'Completed' THEN a.playerId END) as paid,
+                              COUNT(DISTINCT CASE WHEN (ap.payment_status IS NULL OR ap.payment_status != 'Completed') THEN a.playerId END) as unpaid
+                              FROM academyplayer a
+                              LEFT JOIN academy_payments ap ON a.playerId = ap.playerId 
+                                  AND ap.payment_month = :month 
+                                  AND ap.payment_year = :year
+                              JOIN player p ON a.playerId = p.playerId
+                              JOIN users u ON p.playerId = u.userId
+                              WHERE u.userType = 'Academy-Player'
+                              GROUP BY a.ageCategory");
             $this->db->bind(':month', $monthName);
             $this->db->bind(':year', $year);
             $categoryResults = $this->db->resultSet();
@@ -57,10 +107,24 @@ class M_Report
                     'unpaid' => (int)$result->unpaid
                 ];
             }
-
-            // Debug information
-            error_log("Month: $monthName, Year: $year");
-            error_log("Total Players: $totalPlayers, Paid: $paidCount, Unpaid: $unpaidCount");
+            
+            // Get unpaid players details
+            $this->db->query("SELECT a.playerId, p.firstName, p.lastName, a.ageCategory, 
+                             p.contactNumber, a.parentName as emergencyContact
+                             FROM academyplayer a
+                             JOIN player p ON a.playerId = p.playerId
+                             JOIN users u ON p.playerId = u.userId
+                             WHERE u.userType = 'Academy-Player'
+                             AND a.playerId NOT IN (
+                                 SELECT DISTINCT playerId FROM academy_payments
+                                 WHERE payment_month = :month
+                                 AND payment_year = :year
+                                 AND payment_status = 'Completed'
+                             )
+                             ORDER BY a.ageCategory, p.firstName");
+            $this->db->bind(':month', $monthName);
+            $this->db->bind(':year', $year);
+            $unpaidPlayers = $this->db->resultSet();
 
             // Return the data
             return [
@@ -69,123 +133,376 @@ class M_Report
                 'paidCount' => $paidCount,
                 'unpaidCount' => $unpaidCount,
                 'totalRevenue' => $totalRevenue,
-                'paymentsByCategory' => $paymentsByCategory
+                'paymentsByCategory' => $paymentsByCategory,
+                'unpaidPlayers' => $unpaidPlayers,
+                'dateType' => 'single',
+                'isFutureDate' => false
             ];
         } catch (Exception $e) {
             // Log the error
             error_log('Error in getMonthlyFeesData: ' . $e->getMessage());
+            
+            // Try to get database error info if available
+            if (method_exists($this->db, 'errorInfo')) {
+                $errorInfo = $this->db->errorInfo();
+                if ($errorInfo) {
+                    error_log('SQL Error: ' . json_encode($errorInfo));
+                }
+            }
 
-            // Return mock data as fallback
+            // Return error information instead of mock data
             return [
                 'month' => $monthNameDisplay,
-                'totalPlayers' => 120,
-                'paidCount' => 85,
-                'unpaidCount' => 35,
-                'totalRevenue' => 425000,
-                'paymentsByCategory' => [
-                    'Under 12' => ['paid' => 25, 'unpaid' => 5],
-                    'Under 15' => ['paid' => 30, 'unpaid' => 10],
-                    'Under 19' => ['paid' => 20, 'unpaid' => 15],
-                    'Senior' => ['paid' => 10, 'unpaid' => 5]
-                ]
+                'totalPlayers' => 0,
+                'paidCount' => 0,
+                'unpaidCount' => 0,
+                'totalRevenue' => 0,
+                'paymentsByCategory' => [],
+                'unpaidPlayers' => [],
+                'dateType' => 'single',
+                'error' => true,
+                'errorMessage' => 'Database error: ' . $e->getMessage(),
+                'errorDetails' => 'There appears to be an issue with the database. Please contact the system administrator.'
             ];
         }
     }
 
+    private function getMonthlyFeesDataRange($startMonth, $endMonth)
+{
+    // Parse the selected months to get month names and years
+    $startDate = strtotime($startMonth . '-01');
+    $endDate = strtotime($endMonth . '-01');
+    $displayRange = date('F Y', $startDate) . ' - ' . date('F Y', $endDate);
 
+    try {
+        // Get total academy players count
+        $this->db->query("SELECT COUNT(DISTINCT ap.playerId) as totalPlayers 
+                         FROM academyplayer ap 
+                         JOIN player p ON ap.playerId = p.playerId 
+                         JOIN users u ON p.playerId = u.userId 
+                         WHERE u.userType = 'Academy-Player'");
+        $totalPlayersResult = $this->db->single();
+        $totalPlayers = $totalPlayersResult ? $totalPlayersResult->totalPlayers : 0;
 
-
-    public function getKitsEquipmentData($month)
-    {
-        // Parse the selected month to get month name and year
-        $monthDate = strtotime($month . '-01');
-        $monthName = date('F', $monthDate);
-        $year = date('Y', $monthDate);
-        $monthNameDisplay = date('F Y', $monthDate);
-
-        try {
-            // Get inventory items with low stock (quantity <= 5)
-            $this->db->query("SELECT id, name, price, quantity, category, image 
-                              FROM inventory 
-                              WHERE quantity <= 5 
-                              ORDER BY quantity ASC");
-            $lowStockItems = $this->db->resultSet();
-
-            // Get inventory items by category
-            $this->db->query("SELECT category, COUNT(*) as itemCount, 
-                              SUM(quantity) as totalQuantity 
-                              FROM inventory 
-                              GROUP BY category");
-            $inventoryByCategory = $this->db->resultSet();
-
-            // Get most purchased items for the selected month
-            $this->db->query("SELECT i.id, i.name, i.category, i.price, 
-                              SUM(oi.quantity) as totalQuantitySold, 
-                              SUM(oi.total_price) as totalRevenue 
-                              FROM order_items oi 
-                              JOIN orders o ON oi.orderId = o.orderId 
-                              JOIN inventory i ON oi.id = i.id 
-                              WHERE MONTH(o.order_date) = MONTH(:monthDate) 
-                              AND YEAR(o.order_date) = YEAR(:monthDate) 
-                              GROUP BY i.id 
-                              ORDER BY totalQuantitySold DESC 
-                              LIMIT 10");
-            $this->db->bind(':monthDate', $month . '-01');
-            $topSellingItems = $this->db->resultSet();
-
-            // Get total sales for the month
-            $this->db->query("SELECT COUNT(DISTINCT o.orderId) as orderCount, 
-                              SUM(oi.total_price) as totalSales 
-                              FROM order_items oi 
-                              JOIN orders o ON oi.orderId = o.orderId 
-                              WHERE MONTH(o.order_date) = MONTH(:monthDate) 
-                              AND YEAR(o.order_date) = YEAR(:monthDate)");
-            $this->db->bind(':monthDate', $month . '-01');
-            $salesSummary = $this->db->single();
-
-            // Get sales by category
-            $this->db->query("SELECT i.category, 
-                              SUM(oi.quantity) as totalQuantitySold, 
-                              SUM(oi.total_price) as totalRevenue 
-                              FROM order_items oi 
-                              JOIN orders o ON oi.orderId = o.orderId 
-                              JOIN inventory i ON oi.id = i.id 
-                              WHERE MONTH(o.order_date) = MONTH(:monthDate) 
-                              AND YEAR(o.order_date) = YEAR(:monthDate) 
-                              GROUP BY i.category 
-                              ORDER BY totalRevenue DESC");
-            $this->db->bind(':monthDate', $month . '-01');
-            $salesByCategory = $this->db->resultSet();
-
-            // Return the data
-            return [
-                'month' => $monthNameDisplay,
-                'lowStockItems' => $lowStockItems,
-                'inventoryByCategory' => $inventoryByCategory,
-                'topSellingItems' => $topSellingItems,
-                'salesSummary' => $salesSummary,
-                'salesByCategory' => $salesByCategory
-            ];
-        } catch (Exception $e) {
-            // Log the error
-            error_log('Error in getKitsEquipmentData: ' . $e->getMessage());
-
-            // Return mock data as fallback
-            return [
-                'month' => $monthNameDisplay,
-                'lowStockItems' => [],
-                'inventoryByCategory' => [],
-                'topSellingItems' => [],
-                'salesSummary' => (object)[
-                    'orderCount' => 0,
-                    'totalSales' => 0
-                ],
-                'salesByCategory' => []
+        // Generate all months in the range
+        $monthsInRange = $this->getAllMonthsInRange($startDate, $endDate);
+        
+        // Initialize arrays to store monthly data
+        $monthlyData = [];
+        $totalPaidCount = 0;
+        $totalRevenue = 0;
+        $overallUnpaidPlayers = [];
+        
+        // For each month in the range, get payment data
+        foreach ($monthsInRange as $monthInfo) {
+            $monthName = $monthInfo['name'];
+            $year = $monthInfo['year'];
+            $monthDisplay = $monthInfo['display'];
+            $monthKey = $year . '-' . str_pad($monthInfo['number'], 2, '0', STR_PAD_LEFT);
+            
+            // Get paid players for this month
+            $this->db->query("SELECT COUNT(DISTINCT ap.playerId) as paidCount, 
+                              SUM(ap.amount) as monthRevenue,
+                              GROUP_CONCAT(DISTINCT ap.playerId) as paidPlayerIds
+                              FROM academy_payments ap 
+                              WHERE ap.payment_month = :month 
+                              AND ap.payment_year = :year 
+                              AND ap.payment_status = 'Completed'");
+            $this->db->bind(':month', $monthName);
+            $this->db->bind(':year', $year);
+            $paidResult = $this->db->single();
+            
+            $paidCount = $paidResult && $paidResult->paidCount ? $paidResult->paidCount : 0;
+            $monthRevenue = $paidResult && $paidResult->monthRevenue ? $paidResult->monthRevenue : 0;
+            $paidPlayerIds = $paidResult && $paidResult->paidPlayerIds ? explode(',', $paidResult->paidPlayerIds) : [];
+            
+            // Add to totals
+            $totalPaidCount += $paidCount;
+            $totalRevenue += $monthRevenue;
+            
+            // Get unpaid players for this month
+            $this->db->query("SELECT a.playerId, p.firstName, p.lastName, a.ageCategory, 
+                             p.contactNumber, a.parentName as emergencyContact
+                             FROM academyplayer a
+                             JOIN player p ON a.playerId = p.playerId
+                             JOIN users u ON p.playerId = u.userId
+                             WHERE u.userType = 'Academy-Player'
+                             AND a.playerId NOT IN (
+                                 SELECT DISTINCT playerId FROM academy_payments
+                                 WHERE payment_month = :month
+                                 AND payment_year = :year
+                                 AND payment_status = 'Completed'
+                             )
+                             ORDER BY a.ageCategory, p.firstName");
+            $this->db->bind(':month', $monthName);
+            $this->db->bind(':year', $year);
+            $unpaidPlayers = $this->db->resultSet();
+            
+            // Calculate unpaid count
+            $unpaidCount = count($unpaidPlayers);
+            
+            // Track overall unpaid players (players who missed at least one payment)
+            foreach ($unpaidPlayers as $player) {
+                if (!isset($overallUnpaidPlayers[$player->playerId])) {
+                    $overallUnpaidPlayers[$player->playerId] = [
+                        'playerId' => $player->playerId,
+                        'firstName' => $player->firstName,
+                        'lastName' => $player->lastName,
+                        'ageCategory' => $player->ageCategory,
+                        'contactNumber' => $player->contactNumber,
+                        'emergencyContact' => $player->emergencyContact,
+                        'missedMonths' => []
+                    ];
+                }
+                $overallUnpaidPlayers[$player->playerId]['missedMonths'][] = $monthDisplay;
+            }
+            
+            // Get payment status by category for this month
+            $this->db->query("SELECT a.ageCategory as category, 
+                              COUNT(DISTINCT CASE WHEN ap.payment_status = 'Completed' THEN a.playerId END) as paid,
+                              COUNT(DISTINCT CASE WHEN (ap.payment_status IS NULL OR ap.payment_status != 'Completed') THEN a.playerId END) as unpaid
+                              FROM academyplayer a
+                              LEFT JOIN academy_payments ap ON a.playerId = ap.playerId 
+                                  AND ap.payment_month = :month 
+                                  AND ap.payment_year = :year
+                              JOIN player p ON a.playerId = p.playerId
+                              JOIN users u ON p.playerId = u.userId
+                              WHERE u.userType = 'Academy-Player'
+                              GROUP BY a.ageCategory");
+            $this->db->bind(':month', $monthName);
+            $this->db->bind(':year', $year);
+            $categoryResults = $this->db->resultSet();
+            
+            $paymentsByCategory = [];
+            foreach ($categoryResults as $result) {
+                $category = $result->category ?: 'Uncategorized';
+                $paymentsByCategory[$category] = [
+                    'paid' => (int)$result->paid,
+                    'unpaid' => (int)$result->unpaid
+                ];
+            }
+            
+            // Store all data for this month
+            $monthlyData[$monthKey] = [
+                'display' => $monthDisplay,
+                'paidCount' => $paidCount,
+                'unpaidCount' => $unpaidCount,
+                'revenue' => $monthRevenue,
+                'paymentsByCategory' => $paymentsByCategory,
+                'unpaidPlayers' => $unpaidPlayers,
+                'paidPlayerIds' => $paidPlayerIds
             ];
         }
+        
+        // Calculate average monthly metrics
+        $monthCount = count($monthlyData);
+        $avgPaidCount = $monthCount > 0 ? $totalPaidCount / $monthCount : 0;
+        $avgRevenue = $monthCount > 0 ? $totalRevenue / $monthCount : 0;
+        
+        // Convert overall unpaid players from associative to indexed array
+        $unpaidPlayersArray = array_values($overallUnpaidPlayers);
+        
+        // Return the data
+        return [
+            'month' => $displayRange,
+            'totalPlayers' => $totalPlayers,
+            'totalPaidCount' => $totalPaidCount,
+            'avgPaidCount' => $avgPaidCount,
+            'totalRevenue' => $totalRevenue,
+            'avgRevenue' => $avgRevenue,
+            'monthlyData' => $monthlyData,
+            'overallUnpaidPlayers' => $unpaidPlayersArray,
+            'dateType' => 'range',
+            'startMonth' => date('F Y', $startDate),
+            'endMonth' => date('F Y', $endDate),
+            'monthCount' => $monthCount
+        ];
+    } catch (Exception $e) {
+        // Log the error
+        error_log('Error in getMonthlyFeesDataRange: ' . $e->getMessage());
+        
+        // Try to get database error info if available
+        if (method_exists($this->db, 'errorInfo')) {
+            $errorInfo = $this->db->errorInfo();
+            if ($errorInfo) {
+                error_log('SQL Error: ' . json_encode($errorInfo));
+            }
+        }
+
+        // Return error information instead of mock data
+        return [
+            'month' => $displayRange,
+            'totalPlayers' => 0,
+            'totalPaidCount' => 0,
+            'avgPaidCount' => 0,
+            'totalRevenue' => 0,
+            'avgRevenue' => 0,
+            'monthlyData' => [],
+            'overallUnpaidPlayers' => [],
+            'dateType' => 'range',
+            'error' => true,
+            'errorMessage' => 'Database error: ' . $e->getMessage(),
+            'errorDetails' => 'There appears to be an issue with the database. Please contact the system administrator.',
+            'startMonth' => date('F Y', $startDate),
+            'endMonth' => date('F Y', $endDate),
+            'monthCount' => 0
+        ];
     }
+}
 
+// Helper function to get all months in a date range
+private function getAllMonthsInRange($startDate, $endDate) {
+    $months = [
+        1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
+        5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
+        9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December'
+    ];
+    
+    $result = [];
+    $currentDate = $startDate;
+    
+    while ($currentDate <= $endDate) {
+        $monthNum = (int)date('n', $currentDate);
+        $year = (int)date('Y', $currentDate);
+        
+        $result[] = [
+            'number' => $monthNum,
+            'name' => $months[$monthNum],
+            'year' => $year,
+            'display' => date('F Y', $currentDate)
+        ];
+        
+        // Move to next month
+        $currentDate = strtotime('+1 month', $currentDate);
+    }
+    
+    return $result;
+}
 
+                
+                // Helper function to get months in a date range as SQL-friendly strings
+                private function getMonthsInRange($startDate, $endDate, $rangeType) {
+                    $months = [
+                        1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
+                        5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
+                        9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December'
+                    ];
+                    
+                    $startMonth = (int)date('n', $startDate);
+                    $endMonth = (int)date('n', $endDate);
+                    $startYear = (int)date('Y', $startDate);
+                    $endYear = (int)date('Y', $endDate);
+                    
+                    $monthStrings = [];
+                    
+                    if ($rangeType === 'start') {
+                        // If same year, get months from start to December
+                        for ($i = $startMonth; $i <= 12; $i++) {
+                            $monthStrings[] = "'" . $months[$i] . "'";
+                        }
+                    } else if ($rangeType === 'end') {
+                        // If end year, get months from January to end month
+                        for ($i = 1; $i <= $endMonth; $i++) {
+                            $monthStrings[] = "'" . $months[$i] . "'";
+                        }
+                    }
+                    
+                    return implode(',', $monthStrings);
+                }
+            
+                public function getKitsEquipmentData($month)
+                {
+                    // Parse the selected month to get month name and year
+                    $monthDate = strtotime($month . '-01');
+                    $monthName = date('F', $monthDate);
+                    $year = date('Y', $monthDate);
+                    $monthNameDisplay = date('F Y', $monthDate);
+            
+                    try {
+                        // Get inventory items with low stock (quantity <= 5)
+                        $this->db->query("SELECT id, name, price, quantity, category, image 
+                                          FROM inventory 
+                                          WHERE quantity <= 5 
+                                          ORDER BY quantity ASC");
+                        $lowStockItems = $this->db->resultSet();
+            
+                        // Get inventory items by category
+                        $this->db->query("SELECT category, COUNT(*) as itemCount, 
+                                          SUM(quantity) as totalQuantity 
+                                          FROM inventory 
+                                          GROUP BY category");
+                        $inventoryByCategory = $this->db->resultSet();
+            
+                        // Get most purchased items for the selected month
+                        $this->db->query("SELECT i.id, i.name, i.category, i.price, 
+                                          SUM(oi.quantity) as totalQuantitySold, 
+                                          SUM(oi.total_price) as totalRevenue 
+                                          FROM order_items oi 
+                                          JOIN orders o ON oi.orderId = o.orderId 
+                                          JOIN inventory i ON oi.id = i.id 
+                                          WHERE MONTH(o.order_date) = MONTH(:monthDate) 
+                                          AND YEAR(o.order_date) = YEAR(:monthDate) 
+                                          GROUP BY i.id 
+                                          ORDER BY totalQuantitySold DESC 
+                                          LIMIT 10");
+                        $this->db->bind(':monthDate', $month . '-01');
+                        $topSellingItems = $this->db->resultSet();
+            
+                        // Get total sales for the month
+                        $this->db->query("SELECT COUNT(DISTINCT o.orderId) as orderCount, 
+                                          SUM(oi.total_price) as totalSales 
+                                          FROM order_items oi 
+                                          JOIN orders o ON oi.orderId = o.orderId 
+                                          WHERE MONTH(o.order_date) = MONTH(:monthDate) 
+                                          AND YEAR(o.order_date) = YEAR(:monthDate)");
+                        $this->db->bind(':monthDate', $month . '-01');
+                        $salesSummary = $this->db->single();
+            
+                        // Get sales by category
+                        $this->db->query("SELECT i.category, 
+                                          SUM(oi.quantity) as totalQuantitySold, 
+                                          SUM(oi.total_price) as totalRevenue 
+                                          FROM order_items oi 
+                                          JOIN orders o ON oi.orderId = o.orderId 
+                                          JOIN inventory i ON oi.id = i.id 
+                                          WHERE MONTH(o.order_date) = MONTH(:monthDate) 
+                                          AND YEAR(o.order_date) = YEAR(:monthDate) 
+                                          GROUP BY i.category 
+                                          ORDER BY totalRevenue DESC");
+                        $this->db->bind(':monthDate', $month . '-01');
+                        $salesByCategory = $this->db->resultSet();
+            
+                        // Return the data
+                        return [
+                            'month' => $monthNameDisplay,
+                            'lowStockItems' => $lowStockItems,
+                            'inventoryByCategory' => $inventoryByCategory,
+                            'topSellingItems' => $topSellingItems,
+                            'salesSummary' => $salesSummary,
+                            'salesByCategory' => $salesByCategory
+                        ];
+                    } catch (Exception $e) {
+                        // Log the error
+                        error_log('Error in getKitsEquipmentData: ' . $e->getMessage());
+            
+                        // Return error information instead of mock data
+                        return [
+                            'month' => $monthNameDisplay,
+                            'error' => true,
+                            'errorMessage' => 'Database error: ' . $e->getMessage(),
+                            'errorDetails' => 'There appears to be an issue with the database. Please contact the system administrator.',
+                            'lowStockItems' => [],
+                            'inventoryByCategory' => [],
+                            'topSellingItems' => [],
+                            'salesSummary' => (object)[
+                                'orderCount' => 0,
+                                'totalSales' => 0
+                            ],
+                            'salesByCategory' => []
+                        ];
+                    }
+                }
+            
 
 
 
