@@ -16,11 +16,21 @@
             color: #fff;
             margin: 0;
             padding: 0;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #1c1c1c;
         }
 
         .container {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 100px auto 30px; /* Added top margin to account for fixed navbar */
             padding: 30px;
             background-color: #1c1c1c;
             border-radius: 10px;
