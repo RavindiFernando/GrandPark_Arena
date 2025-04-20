@@ -26,11 +26,18 @@
     padding: 5px;
    
     background-color: #2d2d2d;
-    color: white;
+    color: #c1c0c0;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
     margin-bottom: 10px;
+   
+}
+
+.table-header1 {
+    
+    color: #c1c0c0;
+    
    
 }
 .table-header span {
@@ -159,8 +166,17 @@
     display: flex;
     margin-left: 2.4px;
     height: 8vh;
-    padding-left: 0.2px;;
+    padding-left: 0.2px;
+    justify-content: center;
+    align-items: center;
+    gap:1px;
+    width: auto;
+    margin-bottom: 15px;
+    
 
+}
+.input-group1 br {
+    display: none;
 }
 .booking-table {
     max-width: 1205px;
@@ -197,15 +213,16 @@
     padding-right: 5%;
 }  */
 
-.table-row2{
+.table-row2 {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: center; /* This ensures all content is vertically centered */
     background-color: #2d2d2d;
     margin-bottom: 10px;
-    color:white;
-    padding: 8px;
+    min-height: 10vh; /* Using min-height instead of fixed height */
     border-radius: 5px;
+    padding: 0px;
+    color: white;
 }
 .table-row2 span {
     flex: 1;

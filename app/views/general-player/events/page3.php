@@ -149,12 +149,18 @@
     }
 
     
+
+    #completed-section2 .table-row2 {
+        padding: 5px 30px; 
+    }
+    
     #cancelled-section .table-row2 {
         padding: 10px 30px;
     }
  
     #completed-section2 .table-row6 .head4,#completed-section2 .table-row6 .head5,#completed-section2 .table-row6 .head7,#completed-section2 .table-row6 .head8,#completed-section2 .table-row6 .head {
         color: #c1c0c0 !important;
+
     }
 
 
@@ -206,6 +212,10 @@
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
+    
+}
+.button-container br {
+    display: none;
 }
 
 /* Make data rows slightly different in color but same padding */
@@ -645,7 +655,7 @@ function filterByDate() {
             if ($booking->status == 'cancel' ):
                 $hasCancelledBookings = true;
     ?>
-                <div class="table-row2">
+                <div class="table-row7">
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                     <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
@@ -720,7 +730,7 @@ function filterByDate() {
                 </div>
         
                 
-                <div class="button-container">
+                <div class="button-container1">
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
                     <button class="paying " >payment process</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
@@ -859,7 +869,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
         
-            <div class="button-container">
+            <div class="button-container1">
                 <button class="close-btn" onclick="closeRefundPopup()">Close</button>
             </div>
         </div>
