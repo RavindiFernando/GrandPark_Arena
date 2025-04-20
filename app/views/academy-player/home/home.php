@@ -445,166 +445,192 @@
     
     // Sessions Summary Chart - Weekly data
     var ctx1 = document.getElementById('sessionsChart').getContext('2d');
+
+<?php if (isset($data['sessionStats']['monthly_data']) && !empty($data['sessionStats']['monthly_data'])): ?>
+    var monthLabels = [];
+    var coachingData = [];
     
-    <?php if (isset($data['sessionStats']['weekly_data']) && !empty($data['sessionStats']['weekly_data'])): ?>
-        var weekLabels = [];
-        var coachingData = [];
-        
-        <?php foreach ($data['sessionStats']['weekly_data'] as $week): ?>
-            weekLabels.push('Week <?php echo $week->week_number; ?>');
-            coachingData.push(<?php echo $week->coaching_sessions; ?>);
-        <?php endforeach; ?>
-    <?php else: ?>
-        var weekLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
-        var coachingData = [0, 0, 0, 0];
-    <?php endif; ?>
-    
-    new Chart(ctx1, {
-        type: 'bar',
-        data: {
-            labels: weekLabels,
-            datasets: [{
-                label: 'Private Coaching Sessions',
-                data: coachingData,
-                backgroundColor: 'rgba(155, 0, 0, 0.7)',
-                borderColor: 'rgba(155, 0, 0, 1)',
-                borderWidth: 1,
-                borderRadius: 5
-            }]
+    <?php foreach ($data['sessionStats']['monthly_data'] as $month): ?>
+        monthLabels.push('<?php echo $month->month_name; ?>');
+        coachingData.push(<?php echo $month->coaching_sessions ?? 0; ?>);
+    <?php endforeach; ?>
+<?php else: ?>
+    var monthLabels = ['Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023'];
+    var coachingData = [3, 5, 4, 7, 6];
+<?php endif; ?>
+
+new Chart(ctx1, {
+    type: 'bar',
+    data: {
+        labels: monthLabels,
+        datasets: [{
+            label: 'Private Coaching Sessions',
+            data: coachingData,
+            backgroundColor: 'rgba(155, 0, 0, 0.7)',
+            borderColor: 'rgba(155, 0, 0, 1)',
+            borderWidth: 1,
+            borderRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { 
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                }
+            }
         },
-        options: {
-            responsive: true,
-            scales: {
-                y: { 
-                    beginAtZero: true,
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 12,
+                    font: {
+                        size: 11
                     }
                 }
             },
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        boxWidth: 12,
-                        font: {
-                            size: 11
-                        }
-                    }
+            title: {
+                display: true,
+                text: 'Last 5 Months',
+                color: '#b0b0b0',
+                font: {
+                    size: 12
                 }
             }
         }
-    });
+    }
+});
+
 
     // Progress Overview Chart - Monthly progress
     var ctx2 = document.getElementById('progressChart').getContext('2d');
+
+<?php if (isset($data['sessionStats']['monthly_progress']) && !empty($data['sessionStats']['monthly_progress'])): ?>
+    var progressMonthLabels = [];
+    var progressData = [];
     
-    <?php if (isset($data['sessionStats']['monthly_progress']) && !empty($data['sessionStats']['monthly_progress'])): ?>
-        var monthLabels = [];
-        var progressData = [];
-        
-        <?php foreach (array_reverse($data['sessionStats']['monthly_progress']) as $progress): ?>
-            monthLabels.push('<?php echo date("M", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
-            progressData.push(<?php echo $progress->session_count; ?>);
-        <?php endforeach; ?>
-    <?php else: ?>
-        var monthLabels = ['Jan', 'Feb', 'Mar', 'Apr'];
-        var progressData = [0, 0, 0, 0];
-    <?php endif; ?>
-    
-    new Chart(ctx2, {
-        type: 'line',
-        data: {
-            labels: monthLabels,
-            datasets: [{
-                label: 'Sessions Progress',
-                data: progressData,
-                borderColor: '#9B0000',
-                backgroundColor: 'rgba(155, 0, 0, 0.1)',
-                fill: true,
-                tension: 0.3,
-                pointBackgroundColor: '#9B0000',
-                pointRadius: 4,
-                pointHoverRadius: 6
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { 
-                    beginAtZero: true,
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    }
+    <?php foreach ($data['sessionStats']['monthly_progress'] as $progress): ?>
+        progressMonthLabels.push('<?php echo date("M Y", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
+        progressData.push(<?php echo $progress->session_count; ?>);
+    <?php endforeach; ?>
+<?php else: ?>
+    var progressMonthLabels = ['Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023'];
+    var progressData = [4, 6, 8, 5, 9];
+<?php endif; ?>
+
+new Chart(ctx2, {
+    type: 'line',
+    data: {
+        labels: progressMonthLabels,
+        datasets: [{
+            label: 'Sessions Progress',
+            data: progressData,
+            borderColor: '#9B0000',
+            backgroundColor: 'rgba(155, 0, 0, 0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: '#9B0000',
+            pointRadius: 4,
+            pointHoverRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { 
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
                 }
             },
-            plugins: {
-                legend: {
+            x: {
+                grid: {
                     display: false
                 }
             }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+            title: {
+                display: true,
+                text: 'Last 5 Months',
+                color: '#b0b0b0',
+                font: {
+                    size: 12
+                }
+            }
         }
-    });
-
+    }
+});
     // Net Booking Summary Chart
     var ctx3 = document.getElementById('netBookingChart').getContext('2d');
+
+<?php if (isset($data['sessionStats']['monthly_data']) && !empty($data['sessionStats']['monthly_data'])): ?>
+    var netBookingLabels = [];
+    var netBookingData = [];
     
-    <?php if (isset($data['sessionStats']['weekly_data']) && !empty($data['sessionStats']['weekly_data'])): ?>
-        var netBookingData = [];
-        
-        <?php foreach ($data['sessionStats']['weekly_data'] as $week): ?>
-            netBookingData.push(<?php echo $week->net_bookings; ?>);
-        <?php endforeach; ?>
-    <?php else: ?>
-        var netBookingData = [0, 0, 0, 0];
-    <?php endif; ?>
-    
-    new Chart(ctx3, {
-        type: 'bar',
-        data: {
-            labels: weekLabels,
-            datasets: [{
-                label: 'Net Bookings',
-                data: netBookingData,
-                backgroundColor: 'rgba(180, 180, 180, 0.5)',
-                borderColor: 'rgba(180, 180, 180, 0.8)',
-                borderWidth: 1,
-                borderRadius: 5
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { 
-                    beginAtZero: true,
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    }
+    <?php foreach ($data['sessionStats']['monthly_data'] as $month): ?>
+        netBookingLabels.push('<?php echo $month->month_name; ?>');
+        netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
+    <?php endforeach; ?>
+<?php else: ?>
+    var netBookingLabels = ['Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023'];
+    var netBookingData = [2, 4, 3, 5, 4];
+<?php endif; ?>
+
+new Chart(ctx3, {
+    type: 'bar',
+    data: {
+        labels: netBookingLabels,
+        datasets: [{
+            label: 'Net Bookings',
+            data: netBookingData,
+            backgroundColor: 'rgba(180, 180, 180, 0.5)',
+            borderColor: 'rgba(180, 180, 180, 0.8)',
+            borderWidth: 1,
+            borderRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { 
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
                 }
             },
-            plugins: {
-                legend: {
+            x: {
+                grid: {
                     display: false
                 }
             }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+            title: {
+                display: true,
+                text: 'Last 5 Months',
+                color: '#b0b0b0',
+                font: {
+                    size: 12
+                }
+            }
         }
-    });
-
+    }
+});
     // Academy Sessions Pie Chart
     var ctx4 = document.getElementById('academySessionsChart').getContext('2d');
 
