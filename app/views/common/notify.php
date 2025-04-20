@@ -15,7 +15,7 @@
 
 .notification-container h2 {
     font-size: 36px;
-    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+    background: white;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
@@ -34,6 +34,7 @@
     gap: 20px;
 }
 
+
 .notification:hover {
     transform: translateY(-5px);
 }
@@ -47,7 +48,7 @@
 
 .notification-content {
     flex: 1;
-    padding: 25px;
+    padding: -10px;
 }
 
 .notification-text {
@@ -56,6 +57,19 @@
     line-height: 1.6;
     margin-bottom: 15px;
 }
+
+.notification-compact {
+    padding: 15px;
+}
+
+.notification-compact .notification-content {
+    padding: 15px;
+}
+
+.notification-compact .notification-text {
+    margin-bottom: 10px;
+}
+
 
 .read-more {
     color: #FF6B6B;
