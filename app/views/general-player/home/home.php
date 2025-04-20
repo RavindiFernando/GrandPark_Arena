@@ -420,7 +420,7 @@
 
         <!-- Sessions & Net Bookings Summary -->
         <div class="box box-sessions-net">
-            <h4>Sessions & Net Bookings</h4>
+            <h4>Private Sessions & Net Bookings</h4>
             <canvas id="combinedChart"></canvas>
         </div>
 
@@ -528,135 +528,152 @@
 
     // Set Chart.js defaults for dark theme
     Chart.defaults.color = '#b0b0b0';
-    Chart.defaults.borderColor = '#333';
-    
-    // Combined Chart for Session Summary and Net Booking Summary
-    var ctxCombined = document.getElementById('combinedChart').getContext('2d');
-    
-    // Process weekly data
-    var weekLabels = [];
-    var coachingData = [];
-    var netBookingData = [];
-    
-    <?php if (!empty($data['sessionStats']['weekly_data'])): ?>
-        <?php foreach($data['sessionStats']['weekly_data'] as $week): ?>
-            weekLabels.push('Week <?php echo $week->week_number; ?>');
-            coachingData.push(<?php echo $week->coaching_sessions; ?>);
-            netBookingData.push(<?php echo $week->net_bookings; ?>);
-        <?php endforeach; ?>
-    <?php else: ?>
-        weekLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
-        coachingData = [3, 5, 4, 7];
-        netBookingData = [2, 3, 5, 6];
-    <?php endif; ?>
-    
-    new Chart(ctxCombined, {
-        type: 'bar',
-        data: {
-            labels: weekLabels,
-            datasets: [
-                {
-                    label: 'Coaching Sessions',
-                    data: coachingData,
-                    backgroundColor: 'rgba(255, 23, 68, 0.7)',
-                    borderColor: 'rgba(255, 23, 68, 1)',
-                    borderWidth: 1,
-                    borderRadius: 5
-                },
-                {
-                    label: 'Net Bookings',
-                    data: netBookingData,
-                    backgroundColor: 'rgba(180, 180, 180, 0.5)',
-                    borderColor: 'rgba(180, 180, 180, 0.8)',
-                    borderWidth: 1,
-                    borderRadius: 5
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        boxWidth: 12,
-                        font: {
-                            size: 11
-                        }
+Chart.defaults.borderColor = '#333';
+
+// Combined Chart for Session Summary and Net Booking Summary
+var ctxCombined = document.getElementById('combinedChart').getContext('2d');
+
+// Process monthly data
+var monthLabels = [];
+var coachingData = [];
+var netBookingData = [];
+
+<?php if (!empty($data['sessionStats']['monthly_data'])): ?>
+    <?php foreach($data['sessionStats']['monthly_data'] as $month): ?>
+        monthLabels.push('<?php echo $month->month_name; ?>');
+        coachingData.push(<?php echo $month->coaching_sessions ?? 0; ?>);
+        netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
+    <?php endforeach; ?>
+<?php else: ?>
+    monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
+    coachingData = [3, 5, 4, 7, 6];
+    netBookingData = [2, 3, 5, 6, 4];
+<?php endif; ?>
+
+new Chart(ctxCombined, {
+    type: 'bar',
+    data: {
+        labels: monthLabels,
+        datasets: [
+            {
+                label: 'Coaching Sessions',
+                data: coachingData,
+                backgroundColor: 'rgba(255, 23, 68, 0.7)',
+                borderColor: 'rgba(255, 23, 68, 1)',
+                borderWidth: 1,
+                borderRadius: 5
+            },
+            {
+                label: 'Net Bookings',
+                data: netBookingData,
+                backgroundColor: 'rgba(180, 180, 180, 0.5)',
+                borderColor: 'rgba(180, 180, 180, 0.8)',
+                borderWidth: 1,
+                borderRadius: 5
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 12,
+                    font: {
+                        size: 11
                     }
                 }
             },
-            scales: {
-                y: { 
-                    beginAtZero: true,
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    }
+            title: {
+                display: true,
+                text: 'Last 5 Months',
+                color: '#b0b0b0',
+                font: {
+                    size: 12
                 }
             }
-        }
-    });
-
-    // Chart for Progress Overview
-    var ctxProgress = document.getElementById('progressChart').getContext('2d');
-    
-    // Process monthly progress data
-    var monthLabels = [];
-    var progressData = [];
-    
-    <?php if (!empty($data['sessionStats']['monthly_progress'])): ?>
-        <?php foreach(array_reverse($data['sessionStats']['monthly_progress']) as $progress): ?>
-            monthLabels.push('<?php echo date("M", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
-            progressData.push(<?php echo $progress->session_count; ?>);
-        <?php endforeach; ?>
-    <?php else: ?>
-        monthLabels = ['Jan', 'Feb', 'Mar', 'Apr'];
-        progressData = [12, 15, 18, 24];
-    <?php endif; ?>
-    
-    new Chart(ctxProgress, {
-        type: 'line',
-        data: {
-            labels: monthLabels,
-            datasets: [{
-                label: 'Sessions',
-                data: progressData,
-                borderColor: '#ff1744',
-                backgroundColor: 'rgba(255, 23, 68, 0.1)',
-                fill: true,
-                tension: 0.3,
-                pointBackgroundColor: '#ff1744',
-                pointRadius: 4,
-                pointHoverRadius: 6
-            }]
         },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
+        scales: {
+            y: { 
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
+                }
+            },
+            x: {
+                grid: {
                     display: false
                 }
+            }
+        }
+    }
+});
+
+    // Chart for Progress Overview
+  // Chart for Progress Overview
+var ctxProgress = document.getElementById('progressChart').getContext('2d');
+
+// Process monthly progress data
+var progressMonthLabels = [];
+var progressData = [];
+
+<?php if (!empty($data['sessionStats']['monthly_progress'])): ?>
+    <?php foreach($data['sessionStats']['monthly_progress'] as $progress): ?>
+        progressMonthLabels.push('<?php echo date("M Y", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
+        progressData.push(<?php echo $progress->session_count; ?>);
+    <?php endforeach; ?>
+<?php else: ?>
+    progressMonthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
+    progressData = [12, 15, 18, 24, 20];
+<?php endif; ?>
+
+new Chart(ctxProgress, {
+    type: 'line',
+    data: {
+        labels: progressMonthLabels,
+        datasets: [{
+            label: 'Sessions',
+            data: progressData,
+            borderColor: '#ff1744',
+            backgroundColor: 'rgba(255, 23, 68, 0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: '#ff1744',
+            pointRadius: 4,
+            pointHoverRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
             },
-            scales: {
-                y: { 
-                    beginAtZero: true,
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    }
+            title: {
+                display: true,
+                text: 'Last 5 Months',
+                color: '#b0b0b0',
+                font: {
+                    size: 12
+                }
+            }
+        },
+        scales: {
+            y: { 
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
+                }
+            },
+            x: {
+                grid: {
+                    display: false
                 }
             }
         }
-    });
+    }
+});
 </script>
 </body>
 <?php include APPROOT . '/views/components/footer.php'; ?>
