@@ -129,8 +129,9 @@
     flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: center; /* This ensures vertical centering */
     width: calc(100% / 8);
+    height: 100%; /* Make it take full height of the parent row */
 }
 .booking-table {
     max-width: 1205px;
@@ -286,15 +287,16 @@
         min-width: 0; 
     }*/
 
-    .table-row2{
+    .table-row2 {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: center; /* This ensures all content is vertically centered */
     background-color: #2d2d2d;
     margin-bottom: 10px;
-    color:white;
-    padding: 5px 10px;
+    min-height: 10vh; /* Using min-height instead of fixed height */
     border-radius: 5px;
+    padding: 0px 10px;
+    color: white;
 }
 .table-row2 span {
     flex: 1;
@@ -306,6 +308,13 @@
 
 .button-container.accept-button {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto; /* Let it size naturally */
+    margin: 0; /* Remove any margin that might affect centering */
+    padding: 8px 10px; /* Keep your existing padding */
+    cursor: pointer;
 }
 
 .button-container.accept-button::after {
@@ -338,6 +347,7 @@
         padding: 0px 10px; /* Increased padding */
         height: 10vh; /* Increased height */
         font-weight: bold;
+        color:#c1c0c0;
     }
     
     .table-header span {
@@ -537,32 +547,7 @@ function filterByDate() {
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
-                    <!--
-                    <div class="table-row">
-                    
-                        <span class='k1'>1</span>
-                        
-                        
-                        <span class='k3'>kavindu samarasinghe</span>
-                        <span class='k4'>Playing Games</span>
-                        <span class='k5'>26/07 (Mon)</span>
-                        <span class='k6'>3:00pm - 4:00pm</span>
 
-                        <div class="action-buttons">
-                            <div class="button-container accept-button">Accept</div>
-                            
-                            <div class="button-container decline-button" >Decline</div>
-                        </div>
-
-                        <div class="input-group">
-                            <input type="number" class="amount-input" id="input1" required>
-                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
-                        </div>
-                        
-                        <div class="output1"></div>
-                        
-                    </div>
--->
               
 <?php if (!empty($data['bookings'])): ?>    
     <?php foreach ($data['bookings'] as $booking): ?>

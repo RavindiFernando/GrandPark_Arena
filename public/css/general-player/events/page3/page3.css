@@ -235,7 +235,20 @@ body {
     
 }
 
-
+.table-row7 {
+    display: flex;
+    justify-content: space-between;
+    background-color: #222222;
+    color:white;
+    
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    
+    
+   
+    
+}
 
 
 /* Popup styling */
@@ -321,20 +334,26 @@ cursor: pointer;
 box-shadow: 1px 1px 1px #000000;
 transition: background-color 0.3s, box-shadow 0.3s;
 margin-left: 0;
+
 }
 
 .button-container {
-    display: flex; /* Use flexbox for horizontal layout */
-    align-items: center; /* Vertically align the items */
-     /* Set the gap between the buttons */
-     gap: 5px; 
+    display: flex;
+    align-items: center; /* Vertically center the buttons */
+    justify-content: center;
+    gap: 5px; /* Maintain spacing between buttons */
+    height: 100%; /* Take full height of parent row */
+    padding: 0; /* Remove any padding that might affect centering */
+    margin-top: -1%;
 }
-
 
 
 #button-container1 {
     padding-right: 30%;
     gap: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     /* Remove margin-left to prevent extra spacing */
 }
 
@@ -401,7 +420,7 @@ margin-bottom: 10px;
     background-color: #565656;
     color: white;
     padding: 8px 10px;
-    margin-top: 20px;
+    margin-top: 5px;
     border: 1px solid transparent;
     border-radius: 10px;
     font-size: 14px;

@@ -26,7 +26,7 @@
     padding:4px;
    
     background-color: #2d2d2d;
-    color: white;
+    color: #c1c0c0;;
     height: 8vh;
     border-radius: 10px;
     align-items: center;
@@ -40,13 +40,14 @@
     width: 100%;
     display: inline-block;
 }
+/*   i remove this in 4/20/2025 for make clear the table row gaps
 .table-row2 span {
     flex: 1;
     text-align: center;
     width: 100%;
     display: inline-block;
     padding: 0 10px;
-}
+}*/
 
 /* Make sure all spans have consistent widths */
 .wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3, .k {
@@ -295,8 +296,19 @@
 .accept-button{
     background-color:rgb(134, 131, 131);
 }
-/* Update this CSS rule in the style section */
 
+.accept-button:hover {
+    background-color:rgb(134, 131, 131);
+}
+/* Update this CSS rule in the style section */
+.button-container.accept-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto; /* Let it size naturally */
+    margin: 0; /* Remove any margin that might affect centering */
+    padding: 8px 10px; /* Keep your existing padding */
+}
 
 
    </style> 
@@ -455,7 +467,7 @@ function filterByDate() {
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
-                        <span class="span4">Pay Amount</span>
+                        <span class="span4">Amount To Pay</span>
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
@@ -507,7 +519,7 @@ function filterByDate() {
                 </div>-->
                 <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
                 <div class="input-group1"><!--in the previous time ,div class="input-group" -->
-              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Paid</div>
+              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Payment</div>
                     <br>
                     
                 </div>

@@ -107,7 +107,7 @@ body {
 .accept-button {
     background-color: rgb(4, 170, 4);
     color: #ffffff;
-    padding: 8px 10px;
+    padding: 8px 8px;
     margin-top: 20px;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -116,7 +116,7 @@ body {
     cursor: pointer;
     box-shadow: 1px 1px 1px #000000;
     transition: background-color 0.3s, box-shadow 0.3s;
-    margin-left: -20%;
+    margin-left: -30%;
 }
 
 .accept-button:hover {
@@ -132,7 +132,7 @@ body {
 .decline-button {
     background-color: red;
     color: white;
-    padding: 8px 10px;
+    padding: 8px 8px;
     margin-top: 20px;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -443,10 +443,4 @@ body {
     box-shadow: 0 2px 2px rgb(255, 255, 255);
 }
 
-.input-group {
-    display: flex;
-    flex-direction: column; /* Stack the input and button vertically */
-    height: 8vh;
-
-}
 
