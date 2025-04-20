@@ -302,7 +302,7 @@ class Pages extends Controller
 
     public function managerdashboard()
     {
-        $events = $this->pagesModel->getUpcomingEvents();
+        $events = $this->pagesModel->getUpcomingEvents2();
         $playerCounts = $this->pagesModel->getPlayerCounts();
         $tournaments = $this->pagesModel->getUpcomingTournaments();
         $topCoaches = $this->pagesModel->getTopCoaches();
@@ -328,10 +328,10 @@ class Pages extends Controller
 
     public function admindashboard()
     {
-        $events = $this->pagesModel->getUpcomingEvents();
+        $events = $this->pagesModel->getUpcomingEvents2();
         $playerCounts = $this->pagesModel->getPlayerCounts();
         $tournaments = $this->pagesModel->getUpcomingTournaments();
-        $Coaches = $this->pagesModel->getCoaches();
+        $Coaches = $this->pagesModel->getCoaches2();
         $playerGrowth = $this->pagesModel->getMonthlyPlayerGrowth();
         $registrations = $this->pagesModel->getNewRegistrations(); // Add this line
 
