@@ -498,7 +498,8 @@ function filterByDate() {
                 existingMessage.remove();
             }
 
-            const rows = section.querySelectorAll('.table-row1, .table-row2');
+            // Get all types of table rows (table-row1, table-row2, table-row7, etc.)
+            const rows = section.querySelectorAll('[class^="table-row"]');
             let hasVisibleRows = false;
             
             rows.forEach(row => {
@@ -518,18 +519,17 @@ function filterByDate() {
             if (!hasVisibleRows) {
                 const message = document.createElement('p');
                 message.className = 'no-bookings-message';
-                message.textContent = 'No bookings found for this date.';
-                message.style.color = 'black';
+                message.textContent = 'No bookings found .';
+                message.style.color = 'white';
                 message.style.textAlign = 'center';
                 message.style.padding = '20px';
                 section.appendChild(message);
             }
         }
     });
-}   
+}
 
-
-// Add this event listener for the clear all button
+// Update the clear all button functionality
 document.querySelector('.clear-all').addEventListener('click', () => {
     document.getElementById('category').value = '';
     
@@ -540,7 +540,8 @@ document.querySelector('.clear-all').addEventListener('click', () => {
             existingMessage.remove();
         }
 
-        const rows = section.querySelectorAll('.table-row1, .table-row2');
+        // Get all types of table rows
+        const rows = section.querySelectorAll('[class^="table-row"]');
         rows.forEach(row => {
             if (section.style.display !== 'none') {
                 row.style.display = 'flex';
@@ -548,6 +549,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
         });
     });
 });
+
 
 
 

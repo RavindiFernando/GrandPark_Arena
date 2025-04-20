@@ -310,6 +310,17 @@
     padding: 8px 10px; /* Keep your existing padding */
 }
 
+.no-bookings-message {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 20vh;
+        text-align: center;
+        font-size: 1rem;
+        color: white;
+        width: 100%;
+        margin: 20px 0;
+    }
 
    </style> 
 
@@ -416,23 +427,69 @@ declineButtons.forEach(button => {
 
 function filterByDate() {
     const selectedDate = document.getElementById('category').value;
-    const allTables = ['table-row2', 'table-row1'];  // Classes for all table rows
+    console.log("Filtering by date:", selectedDate); // Debug log
     
-    allTables.forEach(tableClass => {
-        const rows = document.querySelectorAll(`.${tableClass}`);
+    if (!selectedDate) {
+        // If no date selected, show all rows
+        document.querySelectorAll('.table-row2').forEach(row => {
+            row.style.display = 'flex';
+        });
         
-        rows.forEach(row => {
-            const dateSpan = row.querySelector('[data-date]');
+        // Remove any existing "no bookings" message
+        const existingMessage = document.querySelector('.no-bookings-message');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+        return;
+    }
+    
+    let hasVisibleRows = false;
+    const rows = document.querySelectorAll('.table-row2');
+    
+    rows.forEach(row => {
+        // Find the date span within this row
+        const dateSpan = row.querySelector('[data-date]');
+        
+        if (dateSpan) {
             const rowDate = dateSpan.getAttribute('data-date');
+            console.log("Row date:", rowDate); // Debug log
             
             if (selectedDate === rowDate) {
                 row.style.display = 'flex';
+                hasVisibleRows = true;
             } else {
                 row.style.display = 'none';
             }
-        });
+        } else {
+            console.log("No date span found in row:", row); // Debug log
+        }
     });
+    
+    // Handle the "No bookings found" message
+    const bookingTable = document.querySelector('.booking-table');
+    
+    // Remove any existing message first
+    const existingMessage = bookingTable.querySelector('.no-bookings-message');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+    
+    // If no rows are visible, show the message
+    if (!hasVisibleRows) {
+        console.log("No visible rows, adding message"); // Debug log
+        const message = document.createElement('p');
+        message.className = 'no-bookings-message';
+        message.textContent = 'No bookings found.';
+        message.style.color = 'white'; // Ensure text is visible
+        message.style.textAlign = 'center'; // Center the text
+        message.style.padding = '20px'; // Add some padding
+        message.style.width = '80%'; // Full width
+        
+        // Append to the booking table
+        bookingTable.appendChild(message);
+    }
 }
+
 
 
     </script>
@@ -498,42 +555,37 @@ function filterByDate() {
                     </div>
 -->
               
-                    <?php if (!empty($data['bookings'])): ?>    
-    <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'confirmed'  && $booking->pay_status === 'pending'): ?>
+<?php 
+$hasPendingBookings = false;
+if (!empty($data['bookings'])): 
+    foreach ($data['bookings'] as $booking):
+        if ($booking->status === 'confirmed' && $booking->pay_status === 'pending'):
+            $hasPendingBookings = true;
+?>
             <div class="table-row2">
-                
+                <!-- Your existing row content -->
                 <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
-                
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
-    <?php echo htmlspecialchars($booking->date); ?>
-</span>
+                    <?php echo htmlspecialchars($booking->date); ?>
+                </span>
                 <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
-
-                <!--<div class="action-buttons">
-                    <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Accept</div>
-                    <br>
-                    <div class="button-container decline-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Decline</div> 
-                </div>-->
                 <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
-                <div class="input-group1"><!--in the previous time ,div class="input-group" -->
-              <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Payment</div>
+                <div class="input-group1">
+                    <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Payment</div>
                     <br>
-                    
                 </div>
-                <!--<button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
-               <!-- <div class="output1"></div>
-                <button type="button" class="edit-button" style="display: none;" onclick="editRow(this)">Edit</button>-->
-               
             </div>
-        <?php endif; ?>
-    <?php endforeach; ?>
+<?php 
+        endif;
+    endforeach;
+endif;
 
-<?php else: ?>
-    <p>No pending bookings found.</p>
+if (!$hasPendingBookings): ?>
+    <p class="no-bookings-message">No bookings found.</p>
 <?php endif; ?>
+
 
                 
                     </div>

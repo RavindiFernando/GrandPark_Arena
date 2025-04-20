@@ -386,7 +386,9 @@ function filterByDate() {
                 existingMessage.remove();
             }
 
-            const rows = section.querySelectorAll('.table-row2');
+            // Get both table-row2 and table-row7 rows
+            const rows = section.querySelectorAll('.table-row2, .table-row7');
+            
             let hasVisibleRows = false;
             
             rows.forEach(row => {
@@ -412,6 +414,7 @@ function filterByDate() {
         }
     });
 }
+
 
 
 </script>
@@ -835,8 +838,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         existingMessage.remove();
                     }
                     
-                    // Show all rows again
-                    const rows = section.querySelectorAll('.table-row2');
+                    // Show all rows again - include table-row7 for cancelled bookings
+                    const rows = section.querySelectorAll('.table-row2, .table-row7');
                     rows.forEach(row => {
                         row.style.display = 'flex';
                     });
@@ -847,6 +850,7 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error("Clear All button not found in the DOM");
     }
 });
+
 </script>
 
 
