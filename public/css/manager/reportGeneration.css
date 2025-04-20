@@ -224,8 +224,8 @@ header p {
 }
 
 .summary-card .number {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 400;
     margin: 15px 0 0;
     color: #2c3e50;
 }
@@ -606,27 +606,6 @@ header p {
     font-weight: 500;
 }
 
-.month-charts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.month-charts .chart-container {
-    flex: 1;
-    min-width: 300px;
-    background-color: #f9f9f9;
-    padding: 15px;
-    border-radius: 8px;
-}
-
-.month-charts h5 {
-    margin-top: 0;
-    margin-bottom: 15px;
-    color: #555;
-    font-size: 16px;
-}
 
 .month-table {
     margin-top: 20px;
@@ -779,4 +758,27 @@ header p {
 
 .report-table tr:hover {
     background-color: #f1f1f1;
+}
+
+.month-summary {
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.month-summary h5 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 16px;
+}
+
+.category-summary p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.category-summary strong {
+    color: #333;
 }
