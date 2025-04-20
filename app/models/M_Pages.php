@@ -21,6 +21,18 @@
           die("Database query failed: " . $this->db->error());
       }
   }
+
+  public function getUpcomingEvents2() {
+    $currentDate = date('Y-m-d');
+    $this->db->query('SELECT * FROM `event` WHERE date >= :currentDate AND status = "confirmed" AND pay_status ="paid" ORDER BY date ASC ');
+    $this->db->bind(':currentDate', $currentDate);
+    
+    if ($this->db->execute()) {
+        return $this->db->resultSet();
+    } else {
+        die("Database query failed: " . $this->db->error());
+    }
+}
   
   public function getEvents() {
     $currentDate = date('Y-m-d');
@@ -116,6 +128,21 @@ public function getCoaches() {
   return $this->db->resultSet();
 }
 
+public function getCoaches2() {
+  $this->db->query('
+    SELECT 
+      name, 
+      credentials, 
+      chargePerHour, 
+      image, 
+      (SELECT COUNT(*) FROM coach) as total_count 
+    FROM coach 
+    ORDER BY chargePerHour DESC 
+    LIMIT 6
+  ');
+
+  return $this->db->resultSet();
+}
 
 
 public function getCoachSessionStats($coachId) {
@@ -247,7 +274,7 @@ public function getEventsByPlayerId($playerId) {
   $this->db->query('SELECT COUNT(*) as total_events 
                    FROM `event` 
                    WHERE userId = :playerId 
-                   AND date >= :currentDate 
+                   AND date <= :currentDate 
                    AND status = "confirmed" 
                    AND pay_status = "paid"');
   $this->db->bind(':playerId', $playerId);
@@ -259,7 +286,7 @@ public function getEventsByPlayerId($playerId) {
                    FROM `event` 
                    WHERE userId = :playerId 
                    AND date >= :currentDate 
-                   AND status = "confirmed" AND pay_status = "pending"');
+                   AND status = "confirmed" AND pay_status = "paid"');
   $this->db->bind(':playerId', $playerId);
   $this->db->bind(':currentDate', $currentDate);
   $upcomingEvents = $this->db->single()->upcoming_events;

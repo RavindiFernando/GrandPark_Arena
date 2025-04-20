@@ -324,6 +324,7 @@
         
         <div class="dashboard-grid">
             <!-- Events Box -->
+             <!--
             <div class="box box-events">
                 <h4>Events</h4>
                 <div class="metric-container">
@@ -339,7 +340,22 @@
                     </div>
                     <span class="badge badge-red">This Month</span>
                 </div>
+            </div>-->
+
+            <div class="box box-events">
+            <h4>Events</h4>
+            <div class="metric-container">
+                <div class="metric-label">Upcoming Events</div>
+                <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?></div>
+                
             </div>
+            <div class="metric-container">
+                <div class="metric-label">Completed Events </div>
+                <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
+                <span class="badge badge-red">This Month</span>
+            </div>
+
+        </div>
             
             <!-- Sessions Box -->
             <div class="box box-sessions">

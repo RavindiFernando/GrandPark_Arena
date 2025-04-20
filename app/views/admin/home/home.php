@@ -254,6 +254,27 @@
                 grid-column: span 1;
             }
         }
+
+        /* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 20px;
+}
+
+::-webkit-scrollbar-track {
+    background: #252525;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
     </style>
 </head>
 
@@ -274,26 +295,39 @@
             <div class="box overview-box">
                 <h3>Total Players</h3>
                 <?php if (!empty($data['players'])): ?>
+                    
                     <p class="count"><?php echo htmlspecialchars($data['players']['total']); ?></p>
+                    <br>
+                    <br>
                     <p>Academy Players: <span><?php echo htmlspecialchars($data['players']['academy']); ?></span></p>
+                    <br>
                     <p>General Players: <span><?php echo htmlspecialchars($data['players']['general']); ?></span></p>
                 <?php else: ?>
                     <p class="count">0</p>
                     <p>Academy Players: <span>0</span></p>
+                    <br>
                     <p>General Players: <span>0</span></p>
                 <?php endif; ?>
             </div>
 
             <div class="box overview-box">
-                <h3>Active Coaches</h3>
-                <?php if (!empty($data['coaches'])): ?>
-                    <p class="count"><?php echo htmlspecialchars($data['coaches'][0]->total_count); ?></p>
-                    <p>Top Coach: <span><?php echo htmlspecialchars($data['coaches'][0]->name); ?></span></p>
-                <?php else: ?>
-                    <p class="count">0</p>
-                    <p>No coaches found</p>
-                <?php endif; ?>
-            </div>
+    <h3>Active Coaches</h3>
+    <?php if (!empty($data['coaches'])): ?>
+        <p class="count"><?php echo htmlspecialchars($data['coaches'][0]->total_count); ?></p>
+        <p>Top Coach: <span><?php echo htmlspecialchars($data['coaches'][0]->name); ?></span></p>
+        <p>Other Coaches: </p>
+        <ul style="list-style-type: none; padding-left: 0;">
+            <?php for($i = 1; $i < count($data['coaches']); $i++): ?>
+                <li><span style="color: #ff1744;"><?php echo htmlspecialchars($data['coaches'][$i]->name); ?></span></li>
+                
+            <?php endfor; ?>
+        </ul>
+    <?php else: ?>
+        <p class="count">0</p>
+        <p>No coaches found</p>
+    <?php endif; ?>
+</div>
+
 
             <div class="box overview-box">
                 <h4>Upcoming Events</h4>
