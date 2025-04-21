@@ -84,7 +84,7 @@ generateMonthlyReportBtn.addEventListener('click', () => {
     } else if (reportType === 'kitsPurchasing') {
         generateKitsEquipmentReport(dateData.type === 'single' ? dateData.month : dateData);
     } else if (reportType === 'newRegistration') {
-        generateNewPlayerRegistrationReport(dateData.type === 'single' ? dateData.month : dateData);
+        generateNewPlayerRegistrationReport(dateData);
     } else if (reportType === 'privateSessions') {
         generatePrivateSessionsReport(dateData.type === 'single' ? dateData.month : dateData);
     } else if (reportType === 'generalPlayerRegistration') {
