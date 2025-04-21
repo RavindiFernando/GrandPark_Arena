@@ -168,6 +168,94 @@ select:disabled {
     cursor: not-allowed;
 }
 
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: #2d2d2d;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 80%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: white;
+    text-decoration: none;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: white;
+    box-sizing: border-box;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-buttons button {
+    background-color: #555;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-buttons button:hover {
+    background-color: #777;
+}
+
+#resetPasswordBtn {
+    background-color: #555;
+    margin-right: auto;
+}
+
+#resetPasswordBtn:hover {
+    background-color: #777;
+}
+
     </style>
 </head>
 
@@ -225,12 +313,41 @@ select:disabled {
 
 
 
-            <div class="profile-buttons">
-                <button id="editBtn">Edit</button>
-                <button id="updateBtn" disabled>Update</button>
-            </div>
+        <div class="profile-buttons">
+    <button id="resetPasswordBtn">Reset Password</button>
+    <button id="editBtn">Edit</button>
+    <button id="updateBtn" disabled>Update</button>
+</div>
+
         </div>
     </div>
+
+    <!-- Password Reset Modal -->
+<div id="passwordResetModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Reset Password</h2>
+        <form id="passwordResetForm">
+            <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" required>
+            </div>
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm New Password</label>
+                <input type="password" id="confirmPassword" required>
+            </div>
+            <div class="form-buttons">
+                <button type="submit" id="submitPasswordReset">Submit</button>
+                <button type="button" id="cancelPasswordReset">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 
     <script>
         const editBtn = document.getElementById('editBtn');
@@ -355,6 +472,125 @@ editBtn.addEventListener('click', () => {
     });
 });
 
+
+    </script>
+
+    <script> 
+        // Password Reset Modal
+const resetPasswordBtn = document.getElementById('resetPasswordBtn');
+const passwordResetModal = document.getElementById('passwordResetModal');
+const closeModalBtn = document.querySelector('.close');
+const cancelPasswordResetBtn = document.getElementById('cancelPasswordReset');
+const passwordResetForm = document.getElementById('passwordResetForm');
+
+// Open modal when Reset Password button is clicked
+resetPasswordBtn.addEventListener('click', () => {
+    passwordResetModal.style.display = 'block';
+});
+
+// Close modal when X is clicked
+closeModalBtn.addEventListener('click', () => {
+    passwordResetModal.style.display = 'none';
+    passwordResetForm.reset();
+});
+
+// Close modal when Cancel button is clicked
+cancelPasswordResetBtn.addEventListener('click', () => {
+    passwordResetModal.style.display = 'none';
+    passwordResetForm.reset();
+});
+
+// Close modal when clicking outside of it
+window.addEventListener('click', (event) => {
+    if (event.target === passwordResetModal) {
+        passwordResetModal.style.display = 'none';
+        passwordResetForm.reset();
+    }
+});
+
+// Handle password reset form submission
+passwordResetForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const currentPassword = document.getElementById('currentPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    
+    // Basic validation
+    if (newPassword !== confirmPassword) {
+        const successMessage = document.getElementById('successMessage');
+        successMessage.textContent = "New passwords do not match!";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
+        return;
+    }
+    
+    try {
+        const response = await fetch('/GPA-FrontEnd/academyplayers/resetPassword', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                playerId: "<?php echo $_SESSION['user_id']; ?>",
+                currentPassword: currentPassword,
+                newPassword: newPassword
+            })
+        });
+        
+        // Check if response is OK before trying to parse JSON
+        if (!response.ok) {
+            throw new Error(`Server responded with status: ${response.status}`);
+        }
+        
+        // Get the raw text response for debugging
+        const responseText = await response.text();
+        console.log("Raw response:", responseText);
+        
+        // Try to parse the response as JSON
+        let result;
+        try {
+            result = JSON.parse(responseText);
+        } catch (jsonError) {
+            console.error('JSON Parse Error:', jsonError);
+            console.error('Raw Response:', responseText);
+            throw new Error('Invalid response from server');
+        }
+        
+        const successMessage = document.getElementById('successMessage');
+        
+        if (result.status === 'success') {
+            successMessage.textContent = "Password updated successfully!";
+            successMessage.style.backgroundColor = "#4CAF50";
+            passwordResetModal.style.display = 'none';
+            passwordResetForm.reset();
+        } else {
+            successMessage.textContent = result.message || "Error updating password!";
+            successMessage.style.backgroundColor = "#f44336";
+        }
+        
+        successMessage.style.display = 'block';
+        
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
+        
+    } catch (error) {
+        console.error('Error:', error);
+        const successMessage = document.getElementById('successMessage');
+        successMessage.textContent = "Error updating password: " + error.message;
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
+    }
+});
 
     </script>
 
