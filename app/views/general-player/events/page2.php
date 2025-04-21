@@ -277,26 +277,30 @@
         max-width: 600px;
     }
     
-    .rate-card {
-        background-color: #2e2e2e;
-        border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        width: 100%;
-        overflow: hidden;
-        transition: transform 0.3s ease;
-    }
+/* Modify the rate-card class to ensure it fills the container */
+.rate-card {
+    background-color: #2e2e2e;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    width: 100%; /* This ensures it takes full width of parent */
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    min-width: 400px; /* Add minimum width to ensure it's not too narrow */
+    height: 18vh; /* Reduced from 25vh to 18vh */
+}
+
     
     .rate-card:hover {
         transform: translateY(-5px);
     }
     
     .rate-header {
-        background-color: #222;
-        color: white;
-        padding: 15px;
-        text-align: center;
-        border-bottom: 1px solid #444;
-    }
+    background-color: #222;
+    color: white;
+    padding: 10px; /* Reduced from 15px */
+    text-align: center;
+    border-bottom: 1px solid #444;
+}
     
     .rate-header i {
         margin-right: 10px;
@@ -310,16 +314,16 @@
     }
     
     .rate-details {
-        padding: 15px;
-    }
+    padding: 10px; /* Reduced from 15px */
+}
     
     .rate-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 0;
-        border-bottom: 1px solid #444;
-    }
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0; /* Reduced from 12px */
+    border-bottom: 1px solid #444;
+}
     
     .rate-item:last-child {
         border-bottom: none;
@@ -375,8 +379,8 @@
     display: flex;
     justify-content: center;
     margin: -10px auto 20px; /* Keep existing margin */
-    max-width: 800px; /* Increase from 600px to 800px */
-    margin-top: -16.5%;
+    max-width: 500px; /* Increase from 600px to 800px */
+    margin-top: -15.5%;
     margin-left: 60%;
 }
 
@@ -385,11 +389,11 @@
     background-color: #2e2e2e;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    width: 100%; /* This ensures it takes full width of parent */
+    width: 50%; /* This ensures it takes full width of parent */
     overflow: hidden;
     transition: transform 0.3s ease;
     min-width: 400px; /* Add minimum width to ensure it's not too narrow */
-    height: 25vh;
+    height: 20vh;
 }
 
 /* Add these styles to reduce font sizes in the rate card */
@@ -592,7 +596,7 @@
     <div class="rate-card">
         <div class="rate-header">
             <i class="fas fa-clock"></i>
-            <h3>Hourly Rates</h3>
+            <h3>Hourly Rates For The Outdoor Space</h3>
         </div>
         <div class="rate-details">
             <div class="rate-item">
