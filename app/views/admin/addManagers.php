@@ -22,14 +22,14 @@ authCheck(['Admin'])
         }
 
         .page-container {
-            padding: 30px;
+            padding: 10px;
             max-width: 1200px;
             margin: 1px auto 0;
         }
 
         .page-title {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 10px;
         }
 
         .page-title h1 {
@@ -46,7 +46,7 @@ authCheck(['Admin'])
         .content-wrapper {
             display: flex;
             flex-wrap: wrap;
-            gap: 30px;
+            gap: 10px;
         }
 
         .managers-section {
@@ -577,7 +577,7 @@ authCheck(['Admin'])
         function confirmDelete(managerId, managerName) {
     document.getElementById('deleteConfirmMessage').textContent = `Are you sure you want to delete ${managerName}?`;
     // Update this to match your URL pattern
-    document.getElementById('deleteManagerForm').action = `/GPA-FrontEnd/users/deleteManager/${managerId}`;
+    document.getElementById('deleteManagerForm').action = `/GPA-FrontEnd/Admin/deleteManager/${managerId}`;
     document.getElementById('deleteConfirmModal').style.display = 'block';
 }
 

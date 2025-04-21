@@ -1,4 +1,4 @@
-<!-- model file -->
+
 <?php
 class Schedule {
     private $db;
