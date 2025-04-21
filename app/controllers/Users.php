@@ -214,16 +214,18 @@
                     'password' => trim($_POST['password']),
                     'confirmPassword' => trim($_POST['password_confirm']),
                     'profileImage' => '',
+                    'debugInfo' => '',
                     
                     'name_err' => '',
                     'specialties_err' => '',
-                     'chargePerHour_err' => '',
-                     'credentials_err' => '',
-                     'description_err' => '',
+                    'chargePerHour_err' => '',
+                    'credentials_err' => '',
+                    'description_err' => '',
                     'contactNumber_err' => '',
                     'email_err' => '',
                     'password_err' => '',
-                    'confirmPassword_err' => ''
+                    'confirmPassword_err' => '',
+                    'profileImage_err' => ''
                 ];
         
                 // Validate Name
@@ -246,14 +248,12 @@
         
                 if (empty($data['contactNumber'])) {
                     $data['contactNumber_err'] = 'Please enter contact number';
-                }elseif (strlen($data['contactNumber']) !== 10) {
-                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long'; // Check if it is exactly 10 digits
-
-                }elseif (!ctype_digit($data['contactNumber']) || !is_numeric($data['contactNumber'])) {
-                        $data['contactNumber_err'] = 'The contact number must contain only numbers'; // Check if it contains only numeric characters
-    
+                } elseif (strlen($data['contactNumber']) !== 10) {
+                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long';
+                } elseif (!ctype_digit($data['contactNumber']) || !is_numeric($data['contactNumber'])) {
+                    $data['contactNumber_err'] = 'The contact number must contain only numbers';
                 } elseif ($data['contactNumber'][0] !== '0') {
-                    $data['contactNumber_err'] = 'The contact number must start with 0'; // Check if it starts with 0
+                    $data['contactNumber_err'] = 'The contact number must start with 0';
                 }
         
                 // Validate Email
@@ -267,36 +267,19 @@
                     }
                 }
         
-                /* // Validate Password
-                if (empty($data['password'])) {
-                    $data['password_err'] = 'Please enter password';
-                } elseif(strlen($data['password']) < 6) {
-                    $data['password_err'] = 'Password must be at least 6 characters';
-                } */
-
+                // Validate Password
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter a password';
                 } elseif (strlen($data['password']) < 8) {
-                    // Check if the password is at least 8 characters long
                     $data['password_err'] = 'Password must be at least 8 characters long';
                 } elseif (!preg_match('/[A-Z]/', $data['password'])) {
-                    // Check if the password contains at least one uppercase letter
                     $data['password_err'] = 'Password must contain at least one uppercase letter';
                 } elseif (!preg_match('/[a-z]/', $data['password'])) {
-                    // Check if the password contains at least one lowercase letter
                     $data['password_err'] = 'Password must contain at least one lowercase letter';
                 } elseif (!preg_match('/\d/', $data['password'])) {
-                    // Check if the password contains at least one number
                     $data['password_err'] = 'Password must contain at least one number';
                 } elseif (!preg_match('/[\W_]/', $data['password'])) {
-                    // Check if the password contains at least one special character (symbol)
                     $data['password_err'] = 'Password must contain at least one special character';
-                } elseif (empty($data['confirm'])) {
-                    // Check if confirm password is empty
-                    $data['confirm_err'] = 'Please confirm the password';
-                } elseif ($data['password'] != $data['confirm']) {
-                    // Check if the password and confirm password match
-                    $data['confirm_err'] = 'Passwords do not match';
                 }
         
                 // Validate Confirm Password
@@ -306,27 +289,43 @@
                     $data['confirmPassword_err'] = 'Passwords do not match';
                 }
         
-                // Handle image upload
+                // Handle image upload with better error handling
                 if (!empty($_FILES['image']['name'])) {
-                    $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/public/uploads/coaches/';
+                    $uploadDir = dirname(APPROOT) . '/public/uploads/coaches/';
+                    
+                    // Ensure directory exists
                     if (!file_exists($uploadDir)) {
-                        mkdir($uploadDir, 0777, true);
+                        if (!mkdir($uploadDir, 0777, true)) {
+                            $data['profileImage_err'] = 'Failed to create upload directory';
+                            $data['debugInfo'] .= 'Failed to create directory: ' . $uploadDir . '; ';
+                        }
                     }
                     
-                    $fileName = uniqid() . '_' . $_FILES['image']['name'];
-                    $uploadPath = $uploadDir . $fileName;
-                    
-                    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
-                        $data['profileImage'] = 'uploads/coaches/' . $fileName;
+                    if (empty($data['profileImage_err'])) {
+                        $fileName = uniqid() . '_' . $_FILES['image']['name'];
+                        $uploadPath = $uploadDir . $fileName;
+                        
+                        if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
+                            $data['profileImage'] = 'uploads/coaches/' . $fileName;
+                            $data['debugInfo'] .= 'Image uploaded successfully; ';
+                        } else {
+                            $error = error_get_last();
+                            $errorMsg = isset($error['message']) ? $error['message'] : 'Unknown error';
+                            $data['profileImage_err'] = 'Failed to upload image: ' . $errorMsg;
+                            $data['debugInfo'] .= 'Image upload failed: ' . $errorMsg . '; ';
+                        }
                     }
+                } else {
+                    $data['profileImage_err'] = 'Profile image is required';
                 }
         
                 // Make sure errors are empty
                 if (empty($data['name_err']) && empty($data['contactNumber_err']) && 
-                    empty($data['email_err']) && empty($data['specialties'])&& empty($data['password_err']) && empty($data['credentials_err']) && 
-                    empty($data['confirmPassword_err']) && empty($data['description_err']) && empty($data['chargePerHour_err']) && empty($data['profileImage_err']) ) {
+                    empty($data['email_err']) && empty($data['specialties_err']) && empty($data['password_err']) && 
+                    empty($data['credentials_err']) && empty($data['confirmPassword_err']) && 
+                    empty($data['description_err']) && empty($data['chargePerHour_err']) && 
+                    empty($data['profileImage_err'])) {
         
- 
                     // Hash Password
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
         
@@ -338,11 +337,19 @@
                     } else {
                         $data['feedback'] = [
                             'title' => 'Error',
-                            'message' => 'Something went wrong. Please try again.'
+                            'message' => 'Something went wrong. Please try again. Error: ' . $this->coachesModel->getLastError()
                         ];
+                        $data['debugInfo'] .= 'DB Error: ' . $this->coachesModel->getLastError();
                     }
                     $this->view('manager/sessions/addCoaches', $data);
                 } else {
+                    // Debug info for validation errors
+            $errorFields = array_filter($data, function($key) use ($data) {
+                return strpos($key, '_err') !== false && !empty($data[$key]);
+            }, ARRAY_FILTER_USE_KEY);
+            
+            $data['debugInfo'] .= 'Validation errors: ' . implode(', ', array_keys($errorFields));
+
                     // Load view with errors
                     $this->view('manager/sessions/addCoaches', $data);
                 }
@@ -360,9 +367,13 @@
                     'confirmPassword' => '',
                     'name_err' => '',
                     'contactNumber_err' => '',
+                    'specialties_err' => '',
+                    'chargePerHour_err' => '',
+                    'description_err' => '',
                     'email_err' => '',
                     'password_err' => '',
-                    'confirmPassword_err' => ''
+                    'confirmPassword_err' => '',
+                    'profileImage_err' => ''
                 ];
         
                 // Load view
