@@ -56,4 +56,25 @@ class M_Coaching {
         }
     }
     
+    public function verifyPassword($userId, $password) {
+        $this->db->query("SELECT password FROM Users WHERE userId = :userId");
+        $this->db->bind(':userId', $userId);
+        $row = $this->db->single();
+        
+        if ($row) {
+            return password_verify($password, $row->password);
+        }
+        
+        return false;
+    }
+    
+    public function updatePassword($userId, $hashedPassword) {
+        $this->db->query("UPDATE Users SET password = :password WHERE userId = :userId");
+        $this->db->bind(':password', $hashedPassword);
+        $this->db->bind(':userId', $userId);
+        
+        return $this->db->execute();
+    }
+    
+
 }
