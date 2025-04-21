@@ -156,6 +156,7 @@
                     var_dump($data['password']); // This should display a hashed string
 
                     if ($this->playerModel->registerPlayer($data)) {
+                        flash('register_success', 'Registration successful! You can now log in with your credentials.');
                         // Redirect to login page
                         header('Location: ' . URLROOT . '/users/login');
                         /* redirect('users/login'); */

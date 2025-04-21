@@ -214,13 +214,55 @@ class M_Event
     
     //for the calander
     public function getConfirmedSlots() {
+        // Get confirmed bookings
         $query = "SELECT DISTINCT date FROM event WHERE status = 'confirmed'";
         $this->db->query($query);
+        $confirmedDates = [];
+        
         if($this->db->execute()) {
-            return $this->db->resultSet();
+            $confirmedDates = $this->db->resultSet();
         }
-        return [];
+        
+        // Get dates with blocked slots for Outdoor venue
+        $query = "SELECT DISTINCT date FROM blockedslots WHERE venue = 'Outdoor'";
+        $this->db->query($query);
+        
+        if($this->db->execute()) {
+            $blockedDates = $this->db->resultSet();
+            
+            // Merge blocked dates into confirmed dates
+            foreach ($blockedDates as $blockedDate) {
+                // Check if this date is already in confirmed dates
+                $exists = false;
+                foreach ($confirmedDates as $confirmedDate) {
+                    if ($confirmedDate->date === $blockedDate->date) {
+                        $exists = true;
+                        break;
+                    }
+                }
+                
+                // If not already in the list, add it
+                if (!$exists) {
+                    $confirmedDates[] = $blockedDate;
+                }
+            }
+        }
+        
+        // Get blocked time slots with their time information
+        $query = "SELECT date, startTime FROM blockedslots WHERE venue = 'Outdoor'";
+        $this->db->query($query);
+        $blockedSlots = [];
+        
+        if($this->db->execute()) {
+            $blockedSlots = $this->db->resultSet();
+        }
+        
+        return [
+            'confirmedDates' => $confirmedDates,
+            'blockedSlots' => $blockedSlots
+        ];
     }
+    
     
 
     public function updateStatusToRefunded($eventId, $cancelReason = '') {
@@ -280,6 +322,27 @@ public function getBookingDetailsByDate($date) {
     $this->db->bind(':date', $date);
     $this->db->execute();
     return $this->db->resultSet();
+}
+
+public function checkBlockedSlotOverlap($date, $time_from, $time_to) {
+    // Query to check if there's any overlap with blocked slots
+    $query = "SELECT * FROM blockedslots 
+              WHERE venue = 'Outdoor' 
+              AND date = :date 
+              AND (
+                  (startTime <= :time_from AND DATE_ADD(startTime, INTERVAL 1 HOUR) > :time_from) OR
+                  (startTime < :time_to AND DATE_ADD(startTime, INTERVAL 1 HOUR) >= :time_to) OR
+                  (startTime >= :time_from AND DATE_ADD(startTime, INTERVAL 1 HOUR) <= :time_to)
+              )";
+    
+    $this->db->query($query);
+    $this->db->bind(':date', $date);
+    $this->db->bind(':time_from', $time_from);
+    $this->db->bind(':time_to', $time_to);
+    $this->db->execute();
+    
+    // If there are any overlapping blocked slots, return true (overlap exists)
+    return $this->db->rowCount() > 0;
 }
 
     

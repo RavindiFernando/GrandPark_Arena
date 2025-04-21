@@ -24,8 +24,8 @@
         /* Main container styling */
         .player-approval-container {
             max-width: 1000px;
-            margin: 30px auto;
-            padding: 30px;
+            margin: 10px auto;
+            padding: 10px;
             background-color: #000;
             border-radius: 15px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
@@ -33,7 +33,7 @@
         
         h2 {
             color: #fff;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
             font-weight: 600;
             text-align: center;
             position: relative;
@@ -55,15 +55,15 @@
         .tabs {
             display: flex;
             margin-bottom: 25px;
-            border-bottom: 1px solid #eee;
-            justify-content: center;
+            justify-content: left;
+            width: 55%;
         }
 
         .tab {
             padding: 12px 25px;
-            margin: 0 5px;
-            border: none;
-            background-color: transparent;
+            border: 1px solid #fff;
+            border-radius: 5px 5px 0 0;
+            background-color:rgba(65, 62, 62, 0.92);
             color: #fff;
             cursor: pointer;
             font-weight: 500;
@@ -72,12 +72,10 @@
             position: relative;
         }
 
-        .tab:hover {
-            color:rgb(183, 16, 16);
-        }
-
+       
         .tab.active {
-            color:rgb(183, 16, 16);
+           background-color:rgba(234, 15, 15, 0.92);
+           border-radius: 5px 5px 0 0;
         }
         
         .tab.active:after {
@@ -201,10 +199,11 @@
             border-radius: 8px;
             margin-top: 15px;
             box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid #ff3a3a;
+            border: 2px solid #ff3a3a;
             font-size: 14px;
             animation: fadeIn 0.3s ease;
             color: #fff;
+            margin-left: 10px;
         }
         
         @keyframes fadeIn {
@@ -225,8 +224,8 @@
             text-align: center;
             padding: 30px;
             font-style: italic;
-            color: #888;
-            background-color: #f9f9f9;
+            color: #fff;
+            background-color: #333;
             border-radius: 8px;
             margin: 20px 0;
         }

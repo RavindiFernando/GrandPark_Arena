@@ -326,6 +326,27 @@
                 grid-column: span 1;
             }
         }
+
+        /* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #252525;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
     </style>
 </head>
 
@@ -356,7 +377,7 @@
                         <span class="stat-value"><?php echo isset($data['players']['general']) ? $data['players']['general'] : 0; ?></span>
                     </div>
                 </div>
-                <a href="/GPA-FrontEnd/Manager/viewPlayers" class="view-all-link">Manage Players →</a>
+                <a href="<?php echo URLROOT; ?>pages/Table_scheduleMatch" class="view-all-link">Manage Players →</a>
             </div>
 
             <!-- Top Coaches Box -->
@@ -382,7 +403,7 @@
                         <li>No coach data available</li>
                     <?php endif; ?>
                 </ul>
-                <a href="/GPA-FrontEnd/Manager/viewCoaches" class="view-all-link">View All Coaches →</a>
+                <a href="/Gpa-frontend/coaches" class="view-all-link">View All Coaches →</a>
             </div>
 
             <!-- Upcoming Events Box -->
@@ -401,7 +422,9 @@
                         <p>No upcoming events found</p>
                     <?php endif; ?>
                 </div>
-                <a href="/GPA-FrontEnd/Manager/manageEvents" class="view-all-link">Manage Events →</a>
+                <a href="/GPA-FrontEnd/ManagerEvent" class="view-all-link">View Events →</a>
+                
+                <a href="/GPA-FrontEnd/ManagerEvent/managingvent" class="view-all-link">Manage Request →</a>
             </div>
 
             <!-- Tournaments Box -->
@@ -420,7 +443,7 @@
                         <p>No upcoming tournaments found</p>
                     <?php endif; ?>
                 </div>
-                <a href="/GPA-FrontEnd/Manager/manageTournaments" class="view-all-link">Manage Tournaments →</a>
+                <a href="/Gpa-frontend/pages/Table_scheduleMatch" class="view-all-link">Manage Tournaments →</a>
             </div>
 
             <!-- Stats Box -->

@@ -14,13 +14,23 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Dark Theme Styling */
+        /* Fixed Navbar and Sidebar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #0a0a0a;
+        }
+
+        /* Add padding to body to prevent content from hiding under fixed navbar */
         body {
             font-family: 'Poppins', sans-serif;
             background-color: #0a0a0a;
             color: #fff;
             margin: 0;
-            padding: 0;
+            padding-top: 60px; /* Adjust this value based on your navbar height */
             min-height: 100vh;
         }
 
@@ -300,7 +310,7 @@
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
     </div>
-
+        <br/><br/><br/>
     <!-- Team Approval Container -->
     <div class="team-approval-container">
         <div class="tabs">

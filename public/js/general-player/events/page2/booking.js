@@ -24,59 +24,109 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Show tooltip with booking details
     // Show tooltip with booking details
-async function showBookingDetails(date, element) {
-    const tooltip = createTooltip();
-    tooltip.innerHTML = 'Loading...';
-    tooltip.style.display = 'block';
-    
-    // Position the tooltip closer to the date element
-    const rect = element.getBoundingClientRect();
-    
-    // Position the tooltip directly above the date
-    tooltip.style.left = `${rect.left}px`;
-    tooltip.style.top = `${rect.top - tooltip.offsetHeight - 5}px`;
-    
-    // If tooltip would go off the top of the screen, position it below the date instead
-    if (rect.top - tooltip.offsetHeight < 10) {
-        tooltip.style.top = `${rect.bottom + 5}px`;
-    }
-    
-    try {
-        const response = await fetch('/GPA-FrontEnd/EventController/getBookingDetailsByDate', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ date: date })
-        });
+    async function showBookingDetails(date, element) {
+        const tooltip = createTooltip();
+        tooltip.innerHTML = 'Loading...';
+        tooltip.style.display = 'block';
         
-        const data = await response.json();
+        // Position the tooltip
+        const rect = element.getBoundingClientRect();
+        tooltip.style.left = `${rect.left}px`;
         
-        if (data.success && data.bookings && data.bookings.length > 0) {
-            let tooltipContent = '<strong>Booked Times:</strong><br>';
-            data.bookings.forEach(booking => {
-                tooltipContent += `${booking.event_type}: ${booking.time_from} - ${booking.time_to}<br>`;
+        if (rect.top - tooltip.offsetHeight < 10) {
+            tooltip.style.top = `${rect.bottom + 5}px`;
+            tooltip.classList.add('below');
+        } else {
+            tooltip.style.top = `${rect.top - tooltip.offsetHeight - 5}px`;
+            tooltip.classList.remove('below');
+        }
+        
+        try {
+            // Fetch booking details
+            const response = await fetch('/GPA-FrontEnd/EventController/getBookingDetailsByDate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ date: date })
             });
-            tooltip.innerHTML = tooltipContent;
             
-            // Reposition after content is added (content might change the size)
+            const data = await response.json();
+            
+            let hasContent = false;
+            let tooltipContent = '';
+            
+            // Display confirmed bookings
+            if (data.success && data.bookings && data.bookings.length > 0) {
+                tooltipContent += '<strong>Booked Times:</strong><br>';
+                data.bookings.forEach(booking => {
+                    tooltipContent += `${booking.event_type}: ${booking.time_from.substring(0, 5)} - ${booking.time_to.substring(0, 5)}<br>`;
+                });
+                hasContent = true;
+            }
+            
+            // Check for blocked slots from our global variable
+            if (window.blockedSlotsData && window.blockedSlotsData.length > 0) {
+                // Filter blocked slots for this specific date
+                const blockedSlotsForDate = window.blockedSlotsData.filter(slot => {
+                    const slotDate = slot.date || '';
+                    return slotDate === date;
+                });
+                
+                if (blockedSlotsForDate.length > 0) {
+                    if (hasContent) tooltipContent += '<br>'; // Add separator if we already have bookings
+                    tooltipContent += '<strong>Blocked Times:</strong><br>';
+                    
+                    blockedSlotsForDate.forEach(slot => {
+                        // Format the time range (startTime to startTime + 1 hour)
+                        let startTime = slot.startTime || '';
+                        if (startTime) {
+                            // Make sure we only take the time part
+                            if (startTime.includes(' ')) {
+                                startTime = startTime.split(' ')[1];
+                            }
+                            
+                            // Format to HH:MM
+                            startTime = startTime.substring(0, 5);
+                            
+                            // Calculate end time (1 hour later)
+                            const [hours, minutes] = startTime.split(':');
+                            let endHour = parseInt(hours) + 1;
+                            if (endHour > 23) endHour = 0; // Handle midnight rollover
+                            const endTime = `${endHour.toString().padStart(2, '0')}:${minutes}`;
+                            
+                            tooltipContent += `Blocked: ${startTime} - ${endTime}<br>`;
+                        }
+                    });
+                    
+                    hasContent = true;
+                }
+            }
+            
+            if (hasContent) {
+                tooltip.innerHTML = tooltipContent;
+            } else {
+                tooltip.innerHTML = 'No booking details available';
+            }
+            
+            // Reposition after content is added
             const updatedRect = element.getBoundingClientRect();
             tooltip.style.left = `${updatedRect.left}px`;
             
             if (updatedRect.top - tooltip.offsetHeight < 10) {
                 tooltip.style.top = `${updatedRect.bottom + 5}px`;
+                tooltip.classList.add('below');
             } else {
                 tooltip.style.top = `${updatedRect.top - tooltip.offsetHeight - 5}px`;
+                tooltip.classList.remove('below');
             }
-        } else {
-            tooltip.innerHTML = 'No booking details available';
+        } catch (error) {
+            console.error('Error fetching booking details:', error);
+            tooltip.innerHTML = 'Error loading booking details';
         }
-    } catch (error) {
-        console.error('Error fetching booking details:', error);
-        tooltip.innerHTML = 'Error loading booking details';
     }
-}
-
+    
+    
 
     // Hide tooltip
     function hideBookingDetails() {
@@ -95,8 +145,12 @@ async function showBookingDetails(date, element) {
             });
             
             const data = await response.json();
-            if (data.success && data.confirmedDates) {
+            if (data.success) {
                 confirmedDatesCache = new Set(data.confirmedDates.map(d => d.date));
+                
+                // Store blocked slots in a global variable for later use
+                window.blockedSlotsData = data.blockedSlots || [];
+                console.log('Fetched blocked slots data:', window.blockedSlotsData);
             }
             return confirmedDatesCache;
         } catch (error) {
@@ -104,6 +158,7 @@ async function showBookingDetails(date, element) {
             return new Set();
         }
     }
+    
 
     async function updateCalendarWithConfirmedDates() {
         if (confirmedDatesCache.size === 0) {

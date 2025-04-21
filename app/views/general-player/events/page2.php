@@ -104,6 +104,7 @@
 
 
 
+
     /* Style form inputs and selects with black background */
     .form-group input, 
     .form-group select,
@@ -369,24 +370,59 @@
     }
 
         /* Rate Information Styling */
-        .rate-information {
-        display: flex;
-        justify-content: center;
-        margin: -10px auto 20px; /* Negative top margin to move it closer to calendar */
-        max-width: 600px;
-        margin-top: -15%;
-        margin-left: 65%;
-    }
-    
-    /* Rest of the CSS remains the same */
-    .rate-card {
-        background-color: #2e2e2e;
-        border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        width: 100%;
-        overflow: hidden;
-        transition: transform 0.3s ease;
-    }
+/* Modify the rate-information class to increase width */
+.rate-information {
+    display: flex;
+    justify-content: center;
+    margin: -10px auto 20px; /* Keep existing margin */
+    max-width: 800px; /* Increase from 600px to 800px */
+    margin-top: -16.5%;
+    margin-left: 60%;
+}
+
+/* Modify the rate-card class to ensure it fills the container */
+.rate-card {
+    background-color: #2e2e2e;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    width: 100%; /* This ensures it takes full width of parent */
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    min-width: 400px; /* Add minimum width to ensure it's not too narrow */
+    height: 25vh;
+}
+
+/* Add these styles to reduce font sizes in the rate card */
+.rate-header h3 {
+    margin: 0;
+    font-size: 16px; /* Reduced from 18px */
+    display: inline-block;
+}
+
+.time {
+    font-size: 14px; /* Reduced from 16px */
+    font-weight: bold;
+    color: white;
+}
+
+.day-label {
+    font-size: 11px; /* Reduced from 12px */
+    color: #aaa;
+    margin-top: 3px;
+}
+
+.price {
+    font-size: 16px; /* Reduced from 18px */
+    font-weight: bold;
+    color: white;
+}
+
+.per-hour {
+    font-size: 10px; /* Reduced from 12px */
+    color: #aaa;
+    font-weight: normal;
+}
+
 
         /* ... existing styles ... */
     
@@ -411,7 +447,9 @@
     border-bottom: 5px solid rgba(0, 0, 0, 0.8);
 }
 
-
+.booking-form{
+    margin-top: 20px;
+}
 </style>
 
 
@@ -423,10 +461,7 @@
     </script>
 -->
 
-<div class="venue-select-container">
-        <div id="venue-select">
-        OUTDOOR GROUND BOOKING
-</div>
+
     </div>
     <div class="calendar">
     <div class="booking-container">
@@ -455,7 +490,7 @@
 
     <div class="booking-form-container">
         <div class="booking-form">
-            <h2>Booking Event</h2>
+            <h2>Reserve Outdoor Space</h2>
 
                    
 
@@ -468,8 +503,8 @@
                     <input type="text" id="name" placeholder="Name" name="name" required>
                 </div>-->
                 <div class="form-group">
-                    <label for="event-type">Type of event</label>
-                    <input type="text" id="event-type" placeholder="Type of event" name="event_type" required>
+                    <label for="event-type">Type Of The Event</label>
+                    <input type="text" id="event-type" placeholder="Type of The event" name="event_type" required>
                 </div>
                 <div class="form-group">
                     <label for="date">Date</label>

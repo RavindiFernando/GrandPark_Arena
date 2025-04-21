@@ -40,13 +40,27 @@ class M_Event2
         $this->db->execute();
     }
 
- 
+ /*
     public function deleteEventById($eventId) {
-        $query = "UPDATE `event` SET `status` = 'declined' WHERE `eventId` = :eventId";
+        $currentDate = date('Y-m-d');
+        $query = "UPDATE `event` SET `status` = 'declined', `cancel_date` = :cancel_date WHERE `eventId` = :eventId";
         $this->db->query($query);
         $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':cancel_date', $currentDate);
+        $this->db->execute();
+    }*/
+
+    public function deleteEventById($eventId, $reason = 'Not provided') {
+        $currentDate = date('Y-m-d');
+        $query = "UPDATE `event` SET `status` = 'declined', `cancel_date` = :cancel_date, `cancel_reason` = :reason WHERE `eventId` = :eventId";
+        $this->db->query($query);
+        $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':cancel_date', $currentDate);
+        $this->db->bind(':reason', $reason);
         $this->db->execute();
     }
+    
+
     /*
     public function UpdateEventById($eventId){
         $currentDate = date('Y-m-d'); // Get only current date without time
@@ -78,7 +92,7 @@ class M_Event2
         }
         
         // Delete all pending events with time overlaps
-        $this->db->query("UPDATE `event` SET `status` = 'declined' 
+        $this->db->query("UPDATE `event` SET `status` = 'declined' ,cancel_reason='Not Provided'
         WHERE `eventId` != :eventId
         AND `date` = :date
         AND `status` = 'pending'

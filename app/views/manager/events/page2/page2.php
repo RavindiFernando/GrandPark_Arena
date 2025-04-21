@@ -23,7 +23,7 @@
         .table-header {
     display: flex;
     justify-content: space-between;
-    padding: 10px;
+    padding-top: 1px;
    
     background-color: #2d2d2d;
     color: white;
@@ -33,26 +33,8 @@
     margin-bottom: 10px;
    
 }
-.table-header span {
-    flex: 1;
-    text-align: center;
-    padding: 0 10px;
-    width: 100%;
-    display: inline-block;
-}
-.table-row2 span {
-    flex: 1;
-    text-align: center;
-    width: 100%;
-    display: inline-block;
-    padding: 0 10px;
-}
 
-/* Make sure all spans have consistent widths */
-.wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3, .k {
-    width: calc(100% / 8); /* Since there are 8 columns */
-    min-width: 0;
-}
+
 
 
     /* Modal (popup) container */
@@ -147,8 +129,9 @@
     flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: center; /* This ensures vertical centering */
     width: calc(100% / 8);
+    height: 100%; /* Make it take full height of the parent row */
 }
 .booking-table {
     max-width: 1205px;
@@ -164,23 +147,7 @@
     max-height: 80vh
 }
 
-.table-row2 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #2d2d2d;
-    margin-bottom: 10px;
-    height: 10vh;
-    border-radius: 5px;
-    padding: 5px 10px;
-    color:white;
-}  
 
-.table-row2 span {
-    flex: 1;
-    text-align: center;
-    padding-right: 5%;
-}
 .table-row {
     display: flex;
     justify-content: space-between;
@@ -320,15 +287,16 @@
         min-width: 0; 
     }*/
 
-    .table-row2{
+    .table-row2 {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: center; /* This ensures all content is vertically centered */
     background-color: #2d2d2d;
     margin-bottom: 10px;
-    color:white;
-    padding: 15px;
+    min-height: 10vh; /* Using min-height instead of fixed height */
     border-radius: 5px;
+    padding: 0px 10px;
+    color: white;
 }
 .table-row2 span {
     flex: 1;
@@ -336,28 +304,17 @@
     padding: 0 10px;
 }
     
-    /* Also update the table header for consistency */
-    .table-header span {
-        flex: 1;
-        text-align: center;
-        padding: 5px 10px;
-        word-wrap: break-word;
-        white-space: normal;
-        min-width: 0;
-    }
 
-    .table-header span {
-    flex: 1;
-    text-align: center;
-    padding: 0 10px;
-    width: auto;
-    box-sizing: border-box;
-    margin-left: 0;
-    margin-right: 0;
-}
 
 .button-container.accept-button {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto; /* Let it size naturally */
+    margin: 0; /* Remove any margin that might affect centering */
+    padding: 8px 10px; /* Keep your existing padding */
+    cursor: pointer;
 }
 
 .button-container.accept-button::after {
@@ -385,7 +342,52 @@
     visibility: visible;
 }
 
+/* add this latest version*/
+.table-header {
+        padding: 0px 10px; /* Increased padding */
+        height: 10vh; /* Increased height */
+        font-weight: bold;
+        color:#c1c0c0;
+    }
+    
+    .table-header span {
+        flex: 1;
+        text-align: center;
+        padding: 0 15px; /* Increased horizontal padding */
+        font-size: 16px; /* Slightly larger font */
+        font-weight: bold; /* Make it a bit bolder */
+    }
+    
+    /* Increase spacing in table rows */
 
+    
+    /* Add more vertical space between rows */
+    .booking-table {
+        row-gap: 15px;
+    }
+    
+    /* Ensure consistent spacing in all table elements */
+    .wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3, .k {
+        padding: 0 15px;
+        margin: 8px 0; /* Add vertical margin */
+    }
+    
+    /* Increase spacing for the input group */
+    .input-group1 {
+        padding: 0 10px;
+    }
+
+    .no-bookings-message {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 20vh;
+        text-align: center;
+        font-size: 1rem;
+        color: white;
+        width: 100%;
+        margin: 20px 0;
+    }
 
 
 
@@ -495,23 +497,70 @@ declineButtons.forEach(button => {
 
 function filterByDate() {
     const selectedDate = document.getElementById('category').value;
-    const allTables = ['table-row2', 'table-row1'];  // Classes for all table rows
+    console.log("Filtering by date:", selectedDate); // Debug log
     
-    allTables.forEach(tableClass => {
-        const rows = document.querySelectorAll(`.${tableClass}`);
+    if (!selectedDate) {
+        // If no date selected, show all rows
+        document.querySelectorAll('.table-row2').forEach(row => {
+            row.style.display = 'flex';
+        });
         
-        rows.forEach(row => {
-            const dateSpan = row.querySelector('[data-date]');
+        // Remove any existing "no bookings" message
+        const existingMessage = document.querySelector('.no-bookings-message');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+        return;
+    }
+    
+    let hasVisibleRows = false;
+    const rows = document.querySelectorAll('.table-row2');
+    
+    rows.forEach(row => {
+        // Find the date span within this row
+        const dateSpan = row.querySelector('[data-date]');
+        
+        if (dateSpan) {
             const rowDate = dateSpan.getAttribute('data-date');
+            console.log("Row date:", rowDate); // Debug log
             
             if (selectedDate === rowDate) {
                 row.style.display = 'flex';
+                hasVisibleRows = true;
             } else {
                 row.style.display = 'none';
             }
-        });
+        } else {
+            console.log("No date span found in row:", row); // Debug log
+        }
     });
+    
+    // Handle the "No bookings found" message
+    const bookingTable = document.querySelector('.booking-table');
+    
+    // Remove any existing message first
+    const existingMessage = bookingTable.querySelector('.no-bookings-message');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+    
+    // If no rows are visible, show the message
+    if (!hasVisibleRows) {
+        console.log("No visible rows, adding message"); // Debug log
+        const message = document.createElement('p');
+        message.className = 'no-bookings-message';
+        message.textContent = 'No bookings found.';
+        message.style.color = 'white'; // Ensure text is visible
+        message.style.textAlign = 'center'; // Center the text
+        message.style.padding = '20px'; // Add some padding
+        message.style.width = '80%'; // Full width
+        
+        // Append to the booking table
+        bookingTable.appendChild(message);
+    }
 }
+
+
 
     
 
@@ -547,48 +596,31 @@ function filterByDate() {
                         
                         
                         <span class="wspan02">Name</span>
-                        <span class="span01">Email</span>
+                        <!--<span class="span01">Email</span>-->
+                        <span class="span3">Payment</span>
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
+                        
                         <span class="span3">Refund</span>
+                        
                         <span class="span3"></span>
                         <!--<span class="wspan3">Amount</span>-->
                     </div>
-                    <!--
-                    <div class="table-row">
-                    
-                        <span class='k1'>1</span>
-                        
-                        
-                        <span class='k3'>kavindu samarasinghe</span>
-                        <span class='k4'>Playing Games</span>
-                        <span class='k5'>26/07 (Mon)</span>
-                        <span class='k6'>3:00pm - 4:00pm</span>
 
-                        <div class="action-buttons">
-                            <div class="button-container accept-button">Accept</div>
-                            
-                            <div class="button-container decline-button" >Decline</div>
-                        </div>
-
-                        <div class="input-group">
-                            <input type="number" class="amount-input" id="input1" required>
-                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
-                        </div>
-                        
-                        <div class="output1"></div>
-                        
-                    </div>
--->
               
-<?php if (!empty($data['bookings'])): ?>    
-    <?php foreach ($data['bookings'] as $booking): ?>
-        <?php if ($booking->status === 'cancel'): ?>
+                    <?php if (!empty($data['bookings'])): ?>    
+    <?php 
+    $hasCancelledBookings = false;
+    foreach ($data['bookings'] as $booking): 
+        if ($booking->status === 'cancel'): 
+            $hasCancelledBookings = true;
+    ?>
             <div class="table-row2">
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
-                <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->payment); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
+                
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
                     <?php echo htmlspecialchars($booking->date); ?>
                 </span>
@@ -613,7 +645,7 @@ function filterByDate() {
                     echo "<span>Rs. " . htmlspecialchars($booking->payment) . "</span>";
                 }
                 ?>
-
+                
                 <div class="input-group1">
                     <div class="button-container accept-button" 
                          data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
@@ -625,10 +657,13 @@ function filterByDate() {
             </div>
         <?php endif; ?>
     <?php endforeach; ?>
+    
+    <?php if (!$hasCancelledBookings): ?>
+        <p class="no-bookings-message">No bookings found.</p>
+    <?php endif; ?>
 <?php else: ?>
-    <p>No pending bookings found.</p>
+    <p class="no-bookings-message">No bookings found.</p>
 <?php endif; ?>
-
 
                 
                     </div>
@@ -640,7 +675,8 @@ function filterByDate() {
     <!-- Popup Modal -->
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
-            <p>Are you sure you want to accept <span id="event-id2"></span>?</p>
+        <p>Are you sure you want to accept for <span style="margin-left: 5px;"><?php echo htmlspecialchars($booking->email); ?></span> <span id="event-id2"></span>?</p>
+
             <div class="modal-buttons">
                 
                 <button id="confirmYes" class="confirm-button yes-button">Yes</button>
@@ -700,6 +736,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+
+
+
 
    
 </body>

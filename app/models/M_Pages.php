@@ -21,6 +21,18 @@
           die("Database query failed: " . $this->db->error());
       }
   }
+
+  public function getUpcomingEvents2() {
+    $currentDate = date('Y-m-d');
+    $this->db->query('SELECT * FROM `event` WHERE date >= :currentDate AND status = "confirmed" AND pay_status ="paid" ORDER BY date ASC ');
+    $this->db->bind(':currentDate', $currentDate);
+    
+    if ($this->db->execute()) {
+        return $this->db->resultSet();
+    } else {
+        die("Database query failed: " . $this->db->error());
+    }
+}
   
   public function getEvents() {
     $currentDate = date('Y-m-d');
@@ -116,6 +128,21 @@ public function getCoaches() {
   return $this->db->resultSet();
 }
 
+public function getCoaches2() {
+  $this->db->query('
+    SELECT 
+      name, 
+      credentials, 
+      chargePerHour, 
+      image, 
+      (SELECT COUNT(*) FROM coach) as total_count 
+    FROM coach 
+    ORDER BY chargePerHour DESC 
+    LIMIT 6
+  ');
+
+  return $this->db->resultSet();
+}
 
 
 public function getCoachSessionStats($coachId) {
@@ -124,13 +151,14 @@ public function getCoachSessionStats($coachId) {
                        WHERE coachId = :coachId 
                        AND MONTH(date) = MONTH(CURRENT_DATE())
                        AND YEAR(date) = YEAR(CURRENT_DATE())
-                       AND status = 'confirmed') as monthly_sessions,
+                       AND status = 'Completed') as monthly_sessions,
                       (SELECT COUNT(*) FROM privatesession 
                        WHERE coachId = :coachId 
-                       AND status = 'Confirmed') as total_sessions");
+                       AND status = 'Completed') as total_sessions");
   $this->db->bind(':coachId', $coachId);
   return $this->db->single();
 }
+
 
 public function getUpcomingSessions($coachId) {
   $this->db->query("SELECT p.*, pl.firstName, pl.lastName 
@@ -138,7 +166,7 @@ public function getUpcomingSessions($coachId) {
                     JOIN player pl ON p.playerId = pl.playerId
                     WHERE p.coachId = :coachId 
                     AND p.date >= CURRENT_DATE()
-                    AND p.status = 'confirmed'
+                    AND p.status = 'Upcoming'
                     ORDER BY p.date ASC, p.startTime ASC
                     LIMIT 3");
   $this->db->bind(':coachId', $coachId);
@@ -153,7 +181,7 @@ public function getMonthlySessionTypes($coachId) {
                     WHERE coachId = :coachId 
                     AND MONTH(date) = MONTH(CURRENT_DATE())
                     AND YEAR(date) = YEAR(CURRENT_DATE())
-                    AND status = 'Confirmed'
+                    AND status = 'Completed'
                     GROUP BY type");
   $this->db->bind(':coachId', $coachId);
   return $this->db->resultSet();
@@ -176,15 +204,11 @@ public function getMonthlySessionTypes($coachId) {
 */
 
 public function getPlayerSessionStats($playerId) {
-  // Get current month and year
-  $currentMonth = date('m');
-  $currentYear = date('Y');
-  
   // Get total sessions completed
   $this->db->query("SELECT COUNT(*) as total_completed 
                    FROM privatesession 
                    WHERE playerId = :playerId 
-                   AND status = 'Confirmed' 
+                   AND status = 'Completed' 
                    AND date <= CURRENT_DATE()");
   $this->db->bind(':playerId', $playerId);
   $totalCompleted = $this->db->single()->total_completed;
@@ -196,37 +220,51 @@ public function getPlayerSessionStats($playerId) {
                       COUNT(CASE WHEN type = 'Net Booking' THEN 1 END) as net_bookings
                     FROM privatesession 
                     WHERE playerId = :playerId 
-                    AND MONTH(date) = :month 
-                    AND YEAR(date) = :year
-                    AND status = 'Confirmed'
+                    AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                    AND status = 'Completed'
                     GROUP BY week_number
                     ORDER BY week_number");
   $this->db->bind(':playerId', $playerId);
-  $this->db->bind(':month', $currentMonth);
-  $this->db->bind(':year', $currentYear);
   $weeklyData = $this->db->resultSet();
   
-  // Get monthly progress data for the last 4 months
+  // Get monthly progress data for the last 5 months
   $this->db->query("SELECT 
                       MONTH(date) as month,
                       YEAR(date) as year,
                       COUNT(*) as session_count
                     FROM privatesession 
                     WHERE playerId = :playerId 
-                    AND status = 'Confirmed'
-                    AND date <= CURRENT_DATE()
+                    AND status = 'Completed'
+                    AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
                     GROUP BY YEAR(date), MONTH(date)
-                    ORDER BY YEAR(date) DESC, MONTH(date) DESC
-                    LIMIT 4");
+                    ORDER BY YEAR(date) ASC, MONTH(date) ASC
+                    LIMIT 5");
   $this->db->bind(':playerId', $playerId);
   $monthlyProgress = $this->db->resultSet();
+  
+  // Get monthly data for Sessions & Net Bookings for the last 5 months
+  $this->db->query("SELECT 
+                      DATE_FORMAT(date, '%Y-%m') as month_key,
+                      DATE_FORMAT(date, '%M %Y') as month_name,
+                      COUNT(CASE WHEN type = 'Private Coaching' THEN 1 END) as coaching_sessions,
+                      COUNT(CASE WHEN type = 'Net Booking' THEN 1 END) as net_bookings
+                    FROM privatesession 
+                    WHERE playerId = :playerId 
+                    AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                    AND status = 'Completed'
+                    GROUP BY month_key, month_name
+                    ORDER BY month_key ASC");
+  $this->db->bind(':playerId', $playerId);
+  $monthlyData = $this->db->resultSet();
   
   return [
       'total_completed' => $totalCompleted,
       'weekly_data' => $weeklyData,
-      'monthly_progress' => $monthlyProgress
+      'monthly_progress' => $monthlyProgress,
+      'monthly_data' => $monthlyData
   ];
 }
+
 
 
 public function getEventsByPlayerId($playerId) {
@@ -236,7 +274,7 @@ public function getEventsByPlayerId($playerId) {
   $this->db->query('SELECT COUNT(*) as total_events 
                    FROM `event` 
                    WHERE userId = :playerId 
-                   AND date >= :currentDate 
+                   AND date <= :currentDate 
                    AND status = "confirmed" 
                    AND pay_status = "paid"');
   $this->db->bind(':playerId', $playerId);
@@ -248,7 +286,7 @@ public function getEventsByPlayerId($playerId) {
                    FROM `event` 
                    WHERE userId = :playerId 
                    AND date >= :currentDate 
-                   AND status = "confirmed" AND pay_status = "pending"');
+                   AND status = "confirmed" AND pay_status = "paid"');
   $this->db->bind(':playerId', $playerId);
   $this->db->bind(':currentDate', $currentDate);
   $upcomingEvents = $this->db->single()->upcoming_events;
@@ -379,7 +417,7 @@ public function getTopClientsByCoach($coachId) {
                     FROM privatesession ps
                     JOIN player p ON ps.playerId = p.playerId
                     WHERE ps.coachId = :coachId
-                    AND ps.status = 'Confirmed'
+                    AND ps.status = 'Completed'
                     GROUP BY ps.playerId, p.firstName, p.lastName
                     ORDER BY session_count DESC
                     LIMIT 3");
@@ -391,18 +429,38 @@ public function getTopClientsByCoach($coachId) {
 
 
 // For the Session Progress chart - new method
+// Replace the existing getCoachSessionProgress method with this:
 public function getCoachSessionProgress($coachId) {
-  // Get weekly session counts for the current month
+  // Get monthly session counts for the last 5 months
   $this->db->query("SELECT 
-                      WEEK(date, 1) - WEEK(DATE_SUB(date, INTERVAL DAYOFMONTH(date)-1 DAY), 1) + 1 as week_number,
-                      COUNT(*) as session_count
-                    FROM privatesession 
-                    WHERE coachId = :coachId 
-                    AND MONTH(date) = MONTH(CURRENT_DATE())
-                    AND YEAR(date) = YEAR(CURRENT_DATE())
-                    AND status = 'Confirmed'
-                    GROUP BY week_number
-                    ORDER BY week_number");
+                    DATE_FORMAT(date, '%Y-%m') as month_key,
+                    DATE_FORMAT(date, '%M') as month_name,
+                    COUNT(*) as session_count
+                  FROM privatesession 
+                  WHERE coachId = :coachId 
+                  AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                  AND status = 'Completed'
+                  GROUP BY DATE_FORMAT(date, '%Y-%m'), DATE_FORMAT(date, '%M')
+                  ORDER BY DATE_FORMAT(date, '%Y-%m') ASC
+                  LIMIT 5");
+  $this->db->bind(':coachId', $coachId);
+  return $this->db->resultSet();
+}
+
+
+public function getSessionsByMonth($coachId) {
+  // Get data for the last 5 months
+  $this->db->query("SELECT 
+                    DATE_FORMAT(date, '%Y-%m') as month_key,
+                    DATE_FORMAT(date, '%M') as month_name,
+                    COUNT(*) as session_count
+                  FROM privatesession 
+                  WHERE coachId = :coachId 
+                  AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                  AND status = 'Completed'
+                  GROUP BY DATE_FORMAT(date, '%Y-%m'), DATE_FORMAT(date, '%M')
+                  ORDER BY DATE_FORMAT(date, '%Y-%m') ASC
+                  LIMIT 5");
   $this->db->bind(':coachId', $coachId);
   return $this->db->resultSet();
 }

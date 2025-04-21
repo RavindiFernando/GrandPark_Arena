@@ -82,6 +82,8 @@
     }
 }
 
+
+
 /* Style the date label to be white */
 .category-filter label {
         color: white;
@@ -128,15 +130,10 @@
 
 
         /* Change table headers text color to white */
-        .table-row1 .table-cell {
-        color: white !important;
-    }
+
     
     /* Ensure the table header row has proper contrast */
-    .table-row1 {
-        background-color: #222222 !important; /* Dark background for headers */
-        color: white !important;
-    }
+
     
     /* Make sure the header text is bold and visible */
     .table-row1 .table-cell {
@@ -146,16 +143,31 @@
     /* Ensure consistent styling across all three tables */
     #upcoming-section .table-row1 .table-cell,
     #completed-section .table-row1 .table-cell,
-    #completed-section2 .table-row1 .table-cell {
-        color: white !important;
+    #completed-section2 .table-row1 .table-cell,
+    #cancelled-section .table-row1 .table-cell{
+        color: #c1c0c0 !important;
+    }
+
+    
+
+    #completed-section2 .table-row2 {
+        padding: 5px 30px; 
+    }
+    
+    #cancelled-section .table-row2 {
+        padding: 10px 30px;
+    }
+ 
+    #completed-section2 .table-row6 .head4,#completed-section2 .table-row6 .head5,#completed-section2 .table-row6 .head7,#completed-section2 .table-row6 .head8,#completed-section2 .table-row6 .head {
+        color: #c1c0c0 !important;
+
     }
 
 
-
         /* Style all table rows with dark background and white text */
-        .table-row1, .table-row2 {
+         .table-row2 {
         background-color: #222222 !important; /* Dark background */
-        color: white !important;
+        color: #c1c0c0 !important;
     }
     
     /* Ensure all table cells have white text */
@@ -169,11 +181,7 @@
     }
     
     /* Apply consistent styling across all three tables */
-    #upcoming-section .table-row2 .table-cell,
-    #completed-section .table-row2 .table-cell,
-    #completed-section2 .table-row2 .table-cell {
-        color: white !important;
-    }
+ 
     
     /* Ensure status and payment cells remain readable */
     .table-cell.status, 
@@ -183,11 +191,7 @@
         font-weight: normal;
     }
     
-    /* Add subtle separation between rows */
-    .table-row2 {
-        margin-bottom: 5px;
-        border-bottom: 1px solid #333;
-    }
+
     
     /* Style the "No bookings found" message to be visible on dark background */
     .no-bookings-message {
@@ -203,16 +207,21 @@
     display: flex;
     justify-content: space-between;
     background-color: #222222;
-    padding: 15px 30px; /* Equal left and right padding */
+    padding: 10px 30px; /* Equal left and right padding */
     border-radius: 5px;
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
+    
+}
+.button-container br {
+    display: none;
 }
 
 /* Make data rows slightly different in color but same padding */
 .table-row2, .table-row3, .table-row4 {
     background-color: #333333;
+    
 }
 
 /* Reset all the individual margin adjustments that cause uneven spacing */
@@ -377,7 +386,9 @@ function filterByDate() {
                 existingMessage.remove();
             }
 
-            const rows = section.querySelectorAll('.table-row2');
+            // Get both table-row2 and table-row7 rows
+            const rows = section.querySelectorAll('.table-row2, .table-row7');
+            
             let hasVisibleRows = false;
             
             rows.forEach(row => {
@@ -403,6 +414,7 @@ function filterByDate() {
         }
     });
 }
+
 
 
 </script>
@@ -456,7 +468,7 @@ function filterByDate() {
                
                 <div class="table-cell head4">Date</div>
                 <div class="table-cell head5">Time</div>
-                
+                <div class="table-cell head8">Contact no</div>
                 <div class="table-cell head7">Type</div>
                 
                 <div class="table-cell head9">Status</div>
@@ -476,7 +488,8 @@ function filterByDate() {
                             
                             <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                             <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
-                            <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
+                            <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->contact); ?></div>
+                            <div class="table-cell head1 venue" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
                             <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
@@ -486,7 +499,12 @@ function filterByDate() {
                         if (strtolower($booking->status) !== 'pending'): 
                             echo htmlspecialchars($booking->cancel_reason ?? 'Not provided');
                         endif;
+
+                        if (strtolower($booking->status) === 'pending'): 
+                            echo htmlspecialchars($booking->cancel_reason ?? '-');
+                        endif;
                         ?>
+                        
                     </div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
@@ -508,10 +526,7 @@ function filterByDate() {
             <?php endif; ?>
         </div>
     
-        
- 
 
-   
        <!--</div>-->
         
 
@@ -524,7 +539,7 @@ function filterByDate() {
                 <!--<div class="table-cell head">Email</div>-->
                 <div class="table-cell head7">Type</div>
                 <!--<div class="table-cell head8">Contact no</div>-->
-                <div class="table-cell head9">Status</div>
+                <div class="table-cell head9">Phone No</div>
                 <div class="table-cell head10">Pay Status</div>
                 <div class="table-cell head">Payment</div>
                 <div class="table-cell head"></div>
@@ -544,11 +559,15 @@ function filterByDate() {
                             <div class="table-cell head1 email" style="display: none;"><?php echo htmlspecialchars($booking->email); ?></div>
                             <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                             <div class="table-cell head2 venue" style="display: none;"><?php echo htmlspecialchars($booking->contact); ?></div>
-                            <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                            <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->contact)); ?></div>
                             <div class="table-cell head2 payment"><?php echo ucfirst(htmlspecialchars($booking->pay_status)); ?></div>
                             <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                             <div class="button-container">
+                            <?php if (strtolower($booking->pay_status) === 'pending'): ?>
                             <button class="button-primary1" id='<?php echo $booking->eventId; ?>' onclick="showPopup(event)">Payment</button>
+                        <?php else: ?>
+                            <button class="button-primary1" id='<?php echo $booking->eventId; ?>' onclick="showPopup(event)" style="visibility: hidden;">Payment</button>
+                        <?php endif; ?>
 <!-- First, modify the showPopup1 function to pass status and pay_status -->
 <?php if ($booking->status !== 'cancel'): ?>
     <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
@@ -580,20 +599,16 @@ function filterByDate() {
             <?php endif; ?>
         </div>
 
- 
-        
-
-
                <!-- Completed Section -->
 <!-- Completed Section -->
 <div class="tournament-table" id="completed-section2" style="display:none;">
     <div class="table-row6">
         <!--<div class="table-cell head3">Name</div>-->
         <div class="table-cell head4">Date</div>
-        <div class="table-cell head5">Time</div>
+        <div class="table-cell head5">Type</div>
        <!-- <div class="table-cell head">Email</div>-->
-        <div class="table-cell head7">Type</div>
-        <!--<div class="table-cell head8">Contact no</div>-->
+        <div class="table-cell head7">Time</div>
+        <div class="table-cell head8">Contact no</div>
    
         <div class="table-cell head">Payment</div>
     </div>
@@ -608,10 +623,10 @@ function filterByDate() {
                 <div class="table-row2">
                     
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
-                    <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
-
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
 
+                    <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
+                    <div class="table-cell head2 venue"><?php echo htmlspecialchars($booking->contact); ?></div>
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>
     <?php
@@ -630,7 +645,7 @@ function filterByDate() {
         <div class="table-cell head4">Date</div>
         <div class="table-cell head5">Time</div>
         <div class="table-cell head7">Type</div>
-        <div class="table-cell head9">Status</div>
+        <div class="table-cell head9">Contact No</div>
         <div class="table-cell head10">Reason</div>
         <div class="table-cell head">Payment</div>
         <div class="table-cell head"></div>
@@ -643,11 +658,11 @@ function filterByDate() {
             if ($booking->status == 'cancel' ):
                 $hasCancelledBookings = true;
     ?>
-                <div class="table-row2">
+                <div class="table-row7">
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
                     <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
-                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
+                    <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->contact)); ?></div>
                     <div class="table-cell head2 reason"><?php echo htmlspecialchars($booking->cancel_reason ?? 'Not provided'); ?></div>
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                     <div class="table-cell head2 payment"><?php if ($booking->status !== 'cancel'): ?>
@@ -718,7 +733,7 @@ function filterByDate() {
                 </div>
         
                 
-                <div class="button-container">
+                <div class="button-container1">
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
                     <button class="paying " >payment process</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
@@ -823,8 +838,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         existingMessage.remove();
                     }
                     
-                    // Show all rows again
-                    const rows = section.querySelectorAll('.table-row2');
+                    // Show all rows again - include table-row7 for cancelled bookings
+                    const rows = section.querySelectorAll('.table-row2, .table-row7');
                     rows.forEach(row => {
                         row.style.display = 'flex';
                     });
@@ -835,6 +850,7 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error("Clear All button not found in the DOM");
     }
 });
+
 </script>
 
 
@@ -857,7 +873,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
         
-            <div class="button-container">
+            <div class="button-container1">
                 <button class="close-btn" onclick="closeRefundPopup()">Close</button>
             </div>
         </div>

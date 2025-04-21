@@ -268,7 +268,7 @@
 
         <!-- Booking Comparison Box -->
         <div class="box box-booking-comparison">
-            <h4>Top Clients</h4>
+            <h4>Top Players</h4>
             <canvas id="clientComparisonChart"></canvas>
         </div>
     </div>
@@ -292,145 +292,184 @@
         ]);
     ?>;
 
-    var ctx1 = document.getElementById('sessionChart').getContext('2d');
-    var sessionChart = new Chart(ctx1, {
-        type: 'bar',
-        data: {
-            labels: [
+// Replace the existing sessionChart code with this:
+// Replace the existing sessionChart code with this:
+var ctx1 = document.getElementById('sessionChart').getContext('2d');
+var sessionChart = new Chart(ctx1, {
+    type: 'bar',
+    data: {
+        labels: [
+            <?php 
+            if (!empty($data['sessionsByMonth'])) {
+                $labels = array_map(function($month) { 
+                    return "'" . $month->month_name . "'"; 
+                }, $data['sessionsByMonth']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'No Data'";
+            }
+            ?>
+        ],
+        datasets: [{
+            label: 'Sessions per Month',
+            data: [
                 <?php 
-                if (!empty($data['monthlyTypes'])) {
-                    $labels = array_map(function($type) { 
-                        return "'" . $type->type . "'"; 
-                    }, $data['monthlyTypes']);
-                    echo implode(', ', $labels);
+                if (!empty($data['sessionsByMonth'])) {
+                    $counts = array_map(function($month) { 
+                        return $month->session_count; 
+                    }, $data['sessionsByMonth']);
+                    echo implode(', ', $counts);
                 } else {
-                    echo "'No Data'";
+                    echo "0";
                 }
                 ?>
             ],
-            datasets: [{
-                label: 'Sessions per Month',
-                data: [
-                    <?php 
-                    if (!empty($data['monthlyTypes'])) {
-                        $counts = array_map(function($type) { 
-                            return $type->session_count; 
-                        }, $data['monthlyTypes']);
-                        echo implode(', ', $counts);
-                    } else {
-                        echo "0";
-                    }
-                    ?>
-                ],
-                backgroundColor: [
-                    'rgba(255, 23, 68, 0.7)', 
-                    'rgba(54, 162, 235, 0.7)',
-                    'rgba(255, 206, 86, 0.7)',
-                    'rgba(75, 192, 192, 0.7)'
-                ],
-                borderColor: [
-                    'rgba(255, 23, 68, 1)', 
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)'
-                ],
-                borderWidth: 1,
-                borderRadius: 5
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        stepSize: 1
-                    },
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    }
+            backgroundColor: [
+                'rgba(255, 23, 68, 0.7)', 
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)',
+                'rgba(153, 102, 255, 0.7)'
+            ],
+            borderColor: [
+                'rgba(255, 23, 68, 1)', 
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)'
+            ],
+            borderWidth: 1,
+            borderRadius: 5
+        }]
+    },
+    options: {
+        indexAxis: 'x', // Changed to 'x' to make the chart vertical with months on x-axis
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
                 },
-                x: {
-                    grid: {
-                        display: false
-                    }
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
+                },
+                title: {
+                    display: true,
+                    text: 'Number of Sessions',
+                    color: '#b0b0b0'
                 }
             },
-            plugins: {
-                legend: {
+            x: {
+                grid: {
                     display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Month',
+                    color: '#b0b0b0'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.parsed.y + ' sessions';
+                    }
                 }
             }
         }
-    });
+    }
+});
 
-    var ctx2 = document.getElementById('progressChart').getContext('2d');
-    var progressChart = new Chart(ctx2, {
-        type: 'line',
-        data: {
-            labels: [
-                <?php
-                // Create an array of week labels
-                $weekLabels = [];
-                $weekData = [];
-                
-                // Initialize with zeros for all weeks
-                for ($i = 1; $i <= 5; $i++) {
-                    $weekLabels[] = "'Week $i'";
-                    $weekData[$i] = 0;
-                }
-                
-                // Fill in actual data
+
+
+var ctx2 = document.getElementById('progressChart').getContext('2d');
+var progressChart = new Chart(ctx2, {
+    type: 'line',
+    data: {
+        labels: [
+            <?php
+            if (!empty($data['sessionProgress'])) {
+                $labels = array_map(function($month) { 
+                    return "'" . $month->month_name . "'"; 
+                }, $data['sessionProgress']);
+                echo implode(', ', $labels);
+            } else {
+                echo "'No Data'";
+            }
+            ?>
+        ],
+        datasets: [{
+            label: 'Sessions Progress',
+            data: [
+                <?php 
                 if (!empty($data['sessionProgress'])) {
-                    foreach ($data['sessionProgress'] as $week) {
-                        if ($week->week_number >= 1 && $week->week_number <= 5) {
-                            $weekData[$week->week_number] = $week->session_count;
-                        }
-                    }
+                    $counts = array_map(function($month) { 
+                        return $month->session_count; 
+                    }, $data['sessionProgress']);
+                    echo implode(', ', $counts);
+                } else {
+                    echo "0";
                 }
-                
-                echo implode(', ', $weekLabels);
                 ?>
             ],
-            datasets: [{
-                label: 'Sessions Progress',
-                data: [
-                    <?php echo implode(', ', $weekData); ?>
-                ],
-                borderColor: '#ff1744',
-                backgroundColor: 'rgba(255, 23, 68, 0.1)',
-                fill: true,
-                tension: 0.3,
-                pointBackgroundColor: '#ff1744',
-                pointRadius: 4,
-                pointHoverRadius: 6
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        stepSize: 1
-                    },
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    }
+            borderColor: '#ff1744',
+            backgroundColor: 'rgba(255, 23, 68, 0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: '#ff1744',
+            pointRadius: 4,
+            pointHoverRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
                 },
-                x: {
-                    grid: {
-                        display: false
-                    }
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
+                },
+                title: {
+                    display: true,
+                    text: 'Number of Sessions',
+                    color: '#b0b0b0'
                 }
             },
-            plugins: {
-                legend: {
+            x: {
+                grid: {
                     display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Month',
+                    color: '#b0b0b0'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.parsed.y + ' sessions';
+                    }
                 }
             }
         }
-    });
+    }
+});
+
 
     var ctx3 = document.getElementById('clientComparisonChart').getContext('2d');
     var clientChart = new Chart(ctx3, {

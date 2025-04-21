@@ -86,7 +86,6 @@ public function bookEvent()
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Sanitize and fetch input data
         $data = [
-            
             'event_type' => htmlspecialchars($_POST['event_type']),
             'date' => $_POST['date'],
             'time_from' => $_POST['time_from'],
@@ -109,10 +108,8 @@ public function bookEvent()
         $today = strtotime('today');
         $daysDifference = floor(($selectedDate - $today) / (60 * 60 * 24));
 
-
-
         // Validate inputs
-        if ( !empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
+        if (!empty($data['event_type']) && !empty($data['date']) && !empty($data['time_from']) && !empty($data['time_to']) && !empty($data['contact']) && !empty($data['email'])) {
             
             if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
                 $this->view('general-player/events/page2', $data);
@@ -131,8 +128,6 @@ public function bookEvent()
                 return;
             }
 
-  
-
             if ($data['time_from'] >= $data['time_to']) {
                 $data['time_err'] = 'The (time from) cannot be greater than (time to).';
                 $this->view('general-player/events/page2', $data);
@@ -141,6 +136,13 @@ public function bookEvent()
 
             if ($daysDifference <= 2) {
                 $data['date_err'] = 'Bookings must be made at least 3 days in advance.';
+                $this->view('general-player/events/page2', $data);
+                return;
+            }
+
+            // Check if the requested time slot overlaps with a blocked slot
+            if ($this->eventModel->checkBlockedSlotOverlap($data['date'], $data['time_from'], $data['time_to'])) {
+                $data['timeslot_err'] = 'The selected time slot overlaps with a blocked period. Please choose another time.';
                 $this->view('general-player/events/page2', $data);
                 return;
             }
@@ -157,7 +159,6 @@ public function bookEvent()
                 $cutoffTime = strtotime('18:00');
                 $price = 0;
                 
-
                 // Calculate cost for hours before and after 18:00
                 while ($startTime < $endTime) {
                     if ($startTime < $cutoffTime) {
@@ -184,12 +185,7 @@ public function bookEvent()
                     return;
                 }
             } else {
-                $data['timeslot_err'] = 'selected timeslot is already booked. Please choose another date.';
-                $this->view('general-player/events/page2', $data);
-                return;
-            }
-            if ($daysDifference <= 2) {
-                $data['date_err'] = 'Bookings must be made at least 3 days in advance.';
+                $data['timeslot_err'] = 'Selected timeslot is already booked. Please choose another date.';
                 $this->view('general-player/events/page2', $data);
                 return;
             }
@@ -198,10 +194,8 @@ public function bookEvent()
             $this->view('general-player/events/page2', $data);
         }
     }
-
-
-    
 }
+
 
 
 
@@ -305,13 +299,14 @@ public function bookEvent()
         header('Content-Type: application/json');
         header('Access-Control-Allow-Origin: *'); // For CORS, if required
         header('Access-Control-Allow-Methods: POST');
-    
-        $confirmedDates = $this->eventModel->getConfirmedSlots();
-    
-        if ($confirmedDates) {
+        
+        $result = $this->eventModel->getConfirmedSlots();
+        
+        if ($result) {
             echo json_encode([
                 'success' => true,
-                'confirmedDates' => $confirmedDates
+                'confirmedDates' => $result['confirmedDates'],
+                'blockedSlots' => $result['blockedSlots']
             ]);
         } else {
             echo json_encode([
@@ -321,6 +316,8 @@ public function bookEvent()
         }
         exit;
     }
+    
+    
     
     //for alert
     public function setDeleteMessage() {

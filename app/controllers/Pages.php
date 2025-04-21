@@ -302,7 +302,7 @@ class Pages extends Controller
 
     public function managerdashboard()
     {
-        $events = $this->pagesModel->getUpcomingEvents();
+        $events = $this->pagesModel->getUpcomingEvents2();
         $playerCounts = $this->pagesModel->getPlayerCounts();
         $tournaments = $this->pagesModel->getUpcomingTournaments();
         $topCoaches = $this->pagesModel->getTopCoaches();
@@ -328,10 +328,10 @@ class Pages extends Controller
 
     public function admindashboard()
     {
-        $events = $this->pagesModel->getUpcomingEvents();
+        $events = $this->pagesModel->getUpcomingEvents2();
         $playerCounts = $this->pagesModel->getPlayerCounts();
         $tournaments = $this->pagesModel->getUpcomingTournaments();
-        $Coaches = $this->pagesModel->getCoaches();
+        $Coaches = $this->pagesModel->getCoaches2();
         $playerGrowth = $this->pagesModel->getMonthlyPlayerGrowth();
         $registrations = $this->pagesModel->getNewRegistrations(); // Add this line
 
@@ -412,13 +412,14 @@ class Pages extends Controller
         $monthlyTypes = $this->pagesModel->getMonthlySessionTypes($coachId);
         $topClients = $this->pagesModel->getTopClientsByCoach($coachId);
         $sessionProgress = $this->pagesModel->getCoachSessionProgress($coachId); // Add this line
-
+        $sessionsByMonth = $this->pagesModel->getSessionsByMonth($coachId);
         $data = [
             'sessionStats' => $sessionStats,
             'upcomingSessions' => $upcomingSessions,
             'monthlyTypes' => $monthlyTypes,
             'topClients' => $topClients,
-            'sessionProgress' => $sessionProgress // Add this line
+            'sessionProgress' => $sessionProgress, 
+            'sessionsByMonth' => $sessionsByMonth
         ];
 
         $this->view('coach/home/home', $data);
