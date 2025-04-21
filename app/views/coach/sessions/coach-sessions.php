@@ -117,8 +117,8 @@
                             <div id="content">
                                 <p>Are you sure you want to cancel this session?</p>
                                 <label for="cancellationReason">Cancellation Reason:</label>
-                                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
-                                
+                                <textarea id="cancellationReason" maxlength="75" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                <span class="char-note">* Max 75 characters</span>
 
                                 <div class="buttons">
                                 <button id="confirmYes2" class="confirm-button yes-button" data-id="">Yes</button>
@@ -176,7 +176,7 @@
                 <div class="table-cell head">Time</div>
                 <div class="table-cell head">Player</div>
                 <div class="table-cell head">Cancelled By</div>
-                <div class="table-cell head">Cancelled At</div>
+                <div class="table-cell head">Cancelled On</div>
                 <div class="table-cell head">Reason for Cancellation</div>
             </div>
             <?php if (!empty($data['cancelledSessions'])): ?>

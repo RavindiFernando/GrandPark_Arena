@@ -678,6 +678,33 @@ label {
     opacity: 0.7;
     border-left-color: #303030; /* Override the available indicator */
 }
+
+.refund-details {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 12px 10px;
+    margin: 15px 0;
+    border-left: 2px solid #555;
+  }
+  
+  .refund-details ul {
+    margin: 0;
+    padding: 0 0 0 20px;
+    color: #999;
+    font-size: 13px;
+    list-style-position: inside;
+    text-align: left;
+  }
+  
+  .refund-details li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  
+  .refund-details li:last-child {
+    margin-bottom: 0;
+  }
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .selects-container {

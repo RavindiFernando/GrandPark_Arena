@@ -73,7 +73,7 @@
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
                     <div class="table-row"  data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type">
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -187,7 +187,7 @@
         <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type" >
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -225,7 +225,7 @@
             <div class="table-row">
             <div class="table-cell head"></div>
                 <div class="table-cell head">Cancelled By</div>
-                <div class="table-cell head">Cancelled At</div>
+                <div class="table-cell head">Cancelled On</div>
                 <div class="table-cell head">Reason for Cancellation</div>
                 <div class="table-cell head">Refund</div>
                 <div class="table-cell head"></div>
@@ -233,7 +233,7 @@
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type" >
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>

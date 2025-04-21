@@ -617,23 +617,23 @@ button {
 }
 
 .reason-cancel {
-  background-color: #444;
+  background-color: #161616;
   color: #fff;
   padding: 10px 15px;
 }
 
 .reason-cancel:hover {
-  background-color: #555;
+  background-color: #1e1e1e;
 }
 
 .reason-submit {
-  background-color: #444;
+  background-color: #161616;
   color: white;
   padding: 10px 20px;
 }
 
 .reason-submit:hover {
-  background-color: #3a3a3a;
+  background-color: #1e1e1e;
   transform: translateY(-2px);
 }
 
@@ -792,94 +792,5 @@ button {
   }
 }
 
-/* Add these styles to your manageSchedule.css file */
 
-/* Tab toggle styling */
-.toggle-container {
-  display: flex;
-  margin-bottom: 20px;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid #ddd;
-  width: fit-content;
-}
 
-.toggle-option {
-  padding: 12px 24px;
-  background-color: #f3f4f6;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 500;
-}
-
-.toggle-option:hover {
-  background-color: #e5e7eb;
-}
-
-.toggle-active {
-  background-color: #004d99;
-  color: white;
-}
-
-/* Tab content styling */
-.tab-content {
-  display: none;
-}
-
-.tab-content.active {
-  display: block;
-}
-
-/* Date range container */
-.date-range-container {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.date-field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.date-input {
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-/* Selected state for time slots in recurring pattern */
-.time-slot-button.selected {
-  background-color: #004d99;
-  color: white;
-  border-color: #003366;
-}
-
-/* Reason container */
-.reason-container {
-  margin: 20px 0;
-}
-
-.reason-container label {
-  display: block;
-  margin-bottom: 8px;
-}
-
-.reason-container textarea {
-  width: 100%;
-  min-height: 80px;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  resize: vertical;
-}
-
-/* Recurring time slots container */
-.recurring-time-slots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 8px;
-  margin-bottom: 20px;
-}

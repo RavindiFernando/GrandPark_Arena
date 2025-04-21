@@ -304,7 +304,14 @@ button.clear-all {
     background-color: #af0000;
     color: #dfdfdf;
 }
-
+.char-note {
+    display: block;
+    text-align: right;
+    color: #888;
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 15px;
+  }
 .modalOkButton {
     color: #505050; /* Dark gray text color for Ok */
 }
