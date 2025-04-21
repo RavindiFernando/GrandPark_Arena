@@ -73,7 +73,7 @@
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
                     <div class="table-row"  data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type">
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -187,7 +187,7 @@
         <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type" >
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -204,7 +204,13 @@
                             ?>
                         </div>                     
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
-                        <div class="table-cell coach"><?= htmlspecialchars($session->name) ?></div>
+                        <div class="table-cell coach">
+                            <?php if ($session->type == 'Private Coaching'): ?>
+                                <?= htmlspecialchars($session->name) ?>
+                            <?php else: ?>
+                                -
+                            <?php endif; ?>
+                        </div>
                         <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
                     </div>
                 <?php endforeach; ?>
@@ -219,7 +225,7 @@
             <div class="table-row">
             <div class="table-cell head"></div>
                 <div class="table-cell head">Cancelled By</div>
-                <div class="table-cell head">Cancelled At</div>
+                <div class="table-cell head">Cancelled On</div>
                 <div class="table-cell head">Reason for Cancellation</div>
                 <div class="table-cell head">Refund</div>
                 <div class="table-cell head"></div>
@@ -227,7 +233,7 @@
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type" >
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -262,12 +268,12 @@
                                 <div class="refund-details-content">
                                     <div class="refund-detail">
                                         <span>Amount Paid:</span>
-                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
-                                    </div>
-                                    <div class="refund-detail">
-                                        <span>Total Amount:</span>
                                         <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
                                     </div>
+                                    <!-- <div class="refund-detail">
+                                        <span>Total Amount:</span>
+                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
+                                    </div> -->
                                     <div class="refund-detail">
                                         <span>Refund Amount:</span>
                                         <span>Rs.<?= number_format($session->refundAmount , 2) ?></span>

@@ -12,13 +12,17 @@
         }
 
         public function index(){
-            // Get upcoming sessions to display on the calendar
-            $upcomingPrivateSessions = $this->netBookingModel->getBookedSlotsByVenue('');
-            $data = ['upcomingPrivateSessions' => $upcomingPrivateSessions];
+        // Get the venues data first - this is the key difference
+        $venues = $this->netBookingModel->getVenues();
+        
+        // Create the data array with venues listed first
+        $data = [
+            'venues' => $venues
+        ];
     
-            // Load the view
-            $this->view('general-player/sessions/netBooking', $data);
-        }
+        // Load the view
+        $this->view('general-player/sessions/netBooking', $data);
+    }
     
         public function getBookedSlots() {
             // Get the venue parameter

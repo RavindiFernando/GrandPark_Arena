@@ -319,7 +319,31 @@ label {
     border-radius: 8px;
 }
 
-
+.refund-details {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 12px 10px;
+    margin: 15px 0;
+    border-left: 2px solid #555;
+  }
+  
+  .refund-details ul {
+    margin: 0;
+    padding: 0 0 0 20px;
+    color: #999;
+    font-size: 13px;
+    list-style-position: inside;
+    text-align: left;
+  }
+  
+  .refund-details li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  
+  .refund-details li:last-child {
+    margin-bottom: 0;
+  }
 
 /* Style for the payment modal */
 /* #payment-modal {
@@ -490,7 +514,7 @@ label {
 }
 
 .yes-button, .no-button, .modalOkButton {
-    padding: 10px 20px;
+    padding: 5px 10px;
     font-size: 15px;
     font-weight: 600;
     border: none;
@@ -501,25 +525,29 @@ label {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.yes-button, .no-button {
-    background: linear-gradient(135deg, #515151, #3b3b3b);
+.no-button{
+    background: #8d0000;
     color: white;
 }
 
+.yes-button {
+    background: #078d00;
+    color: white;
+}
 
-.modalOkButton {
+#modalOkButton {
     background: linear-gradient(135deg, #444, #333);
     color: white;
     min-width: 100px;
     padding: 12px 30px;
 }
 
-.yes-button:hover, .no-button:hover, .modalOkButton:hover {
+.yes-button:hover, .no-button:hover, #modalOkButton:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
-.yes-button:active, .no-button:active, .modalOkButton:active {
+.yes-button:active, .no-button:active, #modalOkButton:active {
     transform: translateY(-1px);
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
 }

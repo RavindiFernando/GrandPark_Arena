@@ -10,7 +10,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 30px;
-  max-width: 1200px;
+  max-width: 1250px;
   margin: 0 auto;
 }
 
@@ -22,7 +22,7 @@ h2 {
 .availability-container {
   background-color: #101010;
   border-radius: 8px;
-  padding: 30px;
+  padding: 20px;
   padding-top: 0px;
   margin-bottom: 30px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
@@ -307,7 +307,7 @@ h2 {
 
 .time-slots {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   max-height: 450px;
   overflow-y: auto;
@@ -617,23 +617,23 @@ button {
 }
 
 .reason-cancel {
-  background-color: #444;
+  background-color: #161616;
   color: #fff;
   padding: 10px 15px;
 }
 
 .reason-cancel:hover {
-  background-color: #555;
+  background-color: #1e1e1e;
 }
 
 .reason-submit {
-  background-color: #444;
+  background-color: #161616;
   color: white;
   padding: 10px 20px;
 }
 
 .reason-submit:hover {
-  background-color: #3a3a3a;
+  background-color: #1e1e1e;
   transform: translateY(-2px);
 }
 
@@ -791,3 +791,6 @@ button {
     margin-bottom: 10px;
   }
 }
+
+
+

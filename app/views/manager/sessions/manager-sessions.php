@@ -64,7 +64,7 @@
             <?php if (!empty($data['upcomingSessions'])): ?>
                 <?php foreach ($data['upcomingSessions'] as $session): ?>
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
-                        <div class="table-cell type" >
+                        <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                             <?php if ($session->type == 'Private Coaching'): ?>
                                 <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                             <?php else: ?>
@@ -186,8 +186,8 @@
                             <div id="content">
                                 <p>Are you sure you want to cancel this session?</p>
                                 <label for="cancellationReason">Cancellation Reason:</label>
-                                <textarea id="cancellationReason" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
-                                
+                                <textarea id="cancellationReason" maxlength="75" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
+                                <span class="char-note">* Max 75 characters</span>
                                 <!-- Refund Rate Selection Section -->
                                 <label for="refundRate">Refund Rate:</label>
                                 <select id="refundRate" class="input-box">
@@ -227,7 +227,7 @@
             <?php if (!empty($data['completedSessions'])): ?>
                 <?php foreach ($data['completedSessions'] as $session): ?>
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type" >
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -284,7 +284,7 @@
                 <div class="table-cell head"></div>
                 <div class="table-cell head">Player</div>
                 <div class="table-cell head">Cancelled By</div>
-                <div class="table-cell head">Cancelled At</div>
+                <div class="table-cell head">Cancelled On</div>
                 <div class="table-cell head">Reason for Cancellation</div>
                 <div class="table-cell head">Refund</div>
                 <div class="table-cell head"></div>
@@ -292,7 +292,7 @@
             <?php if (!empty($data['cancelledSessions'])): ?>
                 <?php foreach ($data['cancelledSessions'] as $session): ?>
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
-                    <div class="table-cell type" >
+                    <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
                             <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
                         <?php else: ?>
@@ -320,7 +320,7 @@
                             <?= htmlspecialchars($session->refundStatus) ?>
                             </div>
                             <button class="refund-details-toggle" data-title="Refund Details">
-                                <i class="fas fa-chevron-down"></i>
+                                <i class="fas fa-circle-chevron-down"></i>
                             </button>
 
                             <!-- Refund details dropdown (hidden by default) -->

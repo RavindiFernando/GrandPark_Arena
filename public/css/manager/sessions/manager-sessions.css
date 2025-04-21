@@ -151,8 +151,8 @@ button.clear-all {
     cursor: pointer;
     border: none;
     position: relative;
-    background-color: #b3b3b3;
-    color: #333;
+    background-color: #b60000;
+    color: #e3e3e3;
     border: none;
     border-radius: 4px;
     font-size: 15px;
@@ -160,15 +160,28 @@ button.clear-all {
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-
+.complete-button{
+    background-color: #00ab25;
+}
 
 .cancel-button:hover ,
 .complete-button:hover {
-    background-color: #cccccc;
+    background-color: #c50202;
     box-shadow: 0 2px 4px rgba(219, 219, 219, 0.3);
     transform: translateY(-2px);
 }
 
+.complete-button:hover {
+    background-color: #02c028;
+}
+.char-note {
+    display: block;
+    text-align: right;
+    color: #888;
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 15px;
+  }
 #refundRate{
     background-color: #2b2b2b;
     color: #c7c7c7d1;
@@ -194,7 +207,7 @@ button.clear-all {
     bottom: -40px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #333;
+    background-color: #626262;
     color: white;
     padding: 6px 10px;
     border-radius: 4px;
@@ -280,7 +293,7 @@ button.clear-all {
     width: 30px;
     height: 30px;
     border: none;
-    color: #555;
+    color: #a4a4a4;
     cursor: pointer;
     padding: 4px;
     border-radius: 50%;
@@ -288,16 +301,16 @@ button.clear-all {
     transition: all 0.2s ease;
 
 }
-.refund-details-toggle{
+/* .refund-details-toggle{
     background-color: #8f8c8c;
     color: rgb(52, 51, 51);
     width: 25px;
     height: 25px;
     font-size: 14px;
-}
+} */
 .payment-details-toggle:hover,
 .refund-details-toggle:hover {
-    color: #545455;
+    color: #b5b5b5;
     background-color: rgba(0, 0, 0, 0.05);
     transform: translateY(-2px);
 }
@@ -310,7 +323,7 @@ button.clear-all {
     top: calc(100% + 5px);
     right: 0;
     width: 380px;
-    background: rgb(56, 56, 56);
+    background: rgb(69, 69, 69);
     
     border-radius: 6px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
@@ -352,7 +365,7 @@ button.clear-all {
 .mark-collected-button {
     width: 100%;
     padding: 8px;
-    background-color: #2e302e;
+    background-color: #242424;
     color: white;
     border: none;
     border-radius: 4px;
@@ -363,7 +376,7 @@ button.clear-all {
 
 .mark-paid-button:hover ,
 .mark-collected-button:hover {
-        background-color: #474646;
+        background-color: #303030;
 }
 
 /* Animation for dropdown */
@@ -393,7 +406,6 @@ button.clear-all {
     display: block;
 }
 
-/* Style the session details button */
 .session-button {
     background-color: #000000;
     color: white;
@@ -465,9 +477,9 @@ button.clear-all {
   }
   
 .popup {
-    display: none; /* Hidden by default */
+    display: none;
     position: fixed;
-    z-index: 2000; /* Higher than other elements */
+    z-index: 2000;
     top: 0;
     left: 0;
     width: 100%;
@@ -504,13 +516,12 @@ button.clear-all {
     gap: 30px;
     margin-top: 10px;
   }
-  
-  /* Yes Button */
+
   .yes-button, .no-button, #modalOkButton {
-    background-color: #505050;
-    color: #dfdfdf; /* Default text color for Yes */
-    min-width: 60px; /* Changed from max-width to min-width */
-    padding: 8px 15px; /* Slightly larger padding */
+    background-color: #01a50e; 
+    color: #dfdfdf;
+    min-width: 50px; 
+    padding: 5px 5px;
     margin-top: 5px;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -521,20 +532,26 @@ button.clear-all {
     transition: background-color 0.3s, box-shadow 0.3s;
   }
   
-
+.no-button {
+    background-color: #af0000;
+    color: #dfdfdf;
+  }
   #modalOkButton {
-    color: #505050; /* Dark gray text color for Ok */
+    color: #505050; 
   }
   
-  /* Hover State (Consistent for Yes, No, Ok) */
   .yes-button:hover, .no-button:hover, #modalOkButton:hover {
-    background-color: #676767;
+    background-color: #01b610;
+    
     box-shadow: 0 2px 3px rgb(134, 134, 134);
   }
+
+  .no-button:hover {
+    background-color: #bd0202;
+  }
   
-  /* Active State (Consistent for Yes, No, Ok) */
   .yes-button:active, .no-button:active, #modalOkButton:active {
-    background-color: #707070;
+    background-color: #af0000;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
   
@@ -550,7 +567,6 @@ button.clear-all {
     box-sizing: border-box;
   }
   
-  /* Textarea Placeholder Style */
   #cancellationReason::placeholder {
     color: #888;
     font-style: italic;
@@ -563,8 +579,8 @@ button.clear-all {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    z-index: 9999; /* Ensure it's above everything else */
-    display: none; /* Will be changed to flex by JavaScript */
+    z-index: 9999; 
+    display: none;
     justify-content: center;
     align-items: center;
 }
@@ -586,23 +602,21 @@ button.clear-all {
 }
 
 .table-cell.reason {
-    max-width: 200px; /* Adjust this value as needed */
+    max-width: 200px;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: normal; /* Changed from nowrap to normal */
-    word-wrap: break-word; /* Allows words to break */
-    line-height: 1.3; /* Add some spacing between lines */
-    max-height: 3.9em; /* Limits to about 3 lines (3 × line-height) */
+    white-space: normal; 
+    word-wrap: break-word; 
+    line-height: 1.3; 
+    max-height: 3.9em; 
     position: relative;
 }
 
-/* Add tooltip functionality to display full text on hover */
 .table-cell.reason:hover {
     overflow: visible;
     z-index: 10;
 }
 
-/* Create a hover effect popup for long text */
 .table-cell.reason:hover::after {
     content: attr(data-full-text);
     position: absolute;
@@ -623,8 +637,8 @@ button.clear-all {
 }
 
 .table-cell:first-child {
-    flex: 0.3; /* Make it smaller than other cells */
-    min-width: 40px; /* Ensure it doesn't get too small */
+    flex: 0.3; 
+    min-width: 40px; 
     margin-left: 20px;
     position: relative;
 }

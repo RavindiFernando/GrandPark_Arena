@@ -13,6 +13,12 @@ class M_PrivateCoaching
         $this->db->query('SELECT coachId, name, chargePerHour,specialties,image FROM coach');
         return $this->db->resultSet();
     }
+
+    public function getVenues() {
+        $this->db->query("SELECT * FROM Venue WHERE name LIKE :pattern ORDER BY id");
+        $this->db->bind(':pattern', 'Net%');
+        return $this->db->resultSet();
+    }
     
     public function getBookedSlotsByVenue($venue) {
         // Base query to get all active sessions
@@ -257,7 +263,7 @@ class M_PrivateCoaching
                 
                 // Insert payment with explicit ID
                 $paymentQuery = 'INSERT INTO sessionPayment (paymentId, privateSessionId, playerId, amount, paymentDate, paymentStatus, transactionId) 
-                            VALUES (:paymentId, :privateSessionId, :playerId, :amount, :paymentDate, :paymentStatus, :transactionId)';
+                            VALUES (:paymentId, :privateSessionId, :playerId, :amount, now(), :paymentStatus, :transactionId)';
                 
                 $this->db->query($paymentQuery);
                 
@@ -265,7 +271,6 @@ class M_PrivateCoaching
                 $this->db->bind(':privateSessionId', $privateSessionId);
                 $this->db->bind(':playerId', $booking['playerId']);
                 $this->db->bind(':amount', $booking['totalAmount']);
-                $this->db->bind(':paymentDate', date('Y-m-d H:i:s'));
                 $this->db->bind(':paymentStatus', 'Completed');
                 $this->db->bind(':transactionId', $transactionId);
                 

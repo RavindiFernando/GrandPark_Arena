@@ -21,7 +21,11 @@ class M_NetBooking {
             die("Database query failed: ");
         }
     } */
-
+    public function getVenues() {
+        $this->db->query("SELECT * FROM venue WHERE name LIKE :pattern ORDER BY id");
+        $this->db->bind(':pattern', 'Net%');
+        return $this->db->resultSet();
+    }
     public function getBookedSlotsByVenue($venue) {
         // Get active private sessions first
         $this->db->query('
@@ -144,7 +148,7 @@ class M_NetBooking {
                 $paymentQuery = 'INSERT INTO sessionPayment (
                     paymentId, privateSessionId, playerId, amount, paymentDate, paymentStatus, transactionId
                 ) VALUES (
-                    :paymentId, :privateSessionId, :playerId, :amount, :paymentDate, :paymentStatus, :transactionId
+                    :paymentId, :privateSessionId, :playerId, :amount, now(), :paymentStatus, :transactionId
                 )';
                 
                 $this->db->query($paymentQuery);
@@ -153,7 +157,6 @@ class M_NetBooking {
                 $this->db->bind(':privateSessionId', $privateSessionId);
                 $this->db->bind(':playerId', $booking['playerId']);
                 $this->db->bind(':amount', $booking['totalAmount']);
-                $this->db->bind(':paymentDate', date('Y-m-d H:i:s'));
                 $this->db->bind(':paymentStatus', 'Completed');
                 $this->db->bind(':transactionId', $transactionId);
                 

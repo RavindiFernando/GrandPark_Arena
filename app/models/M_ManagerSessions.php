@@ -8,9 +8,6 @@ class M_ManagerSessions
         $this->db = new Database();
     }
 
-    // Add this to your M_ManagerSessions model
-
-        // Add a method for getting upcoming sessions
     public function getUpcomingManagerSessions()
     {
         $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid, sp.paymentDate, sp.transactionId
@@ -39,7 +36,7 @@ class M_ManagerSessions
                                 LEFT JOIN coach c ON ps.coachId = c.coachId
                                 LEFT JOIN sessionPayment sp ON ps.privateSessionId = sp.privateSessionId
                                 WHERE ps.status = "Completed"
-                                ORDER BY ps.date, ps.startTime;
+                                ORDER BY ps.date DESC, ps.startTime DESC
                                 ');
 
 
@@ -61,7 +58,7 @@ class M_ManagerSessions
                      LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId
                     LEFT JOIN sessionPayment sp ON ps.privateSessionId = sp.privateSessionId
                      WHERE ps.status = "Cancelled"
-                     ORDER BY ps.date, ps.startTime');
+                     ORDER BY ps.date DESC, ps.startTime DESC');
 
 
         if ($this->db->execute()) {
@@ -153,11 +150,10 @@ class M_ManagerSessions
 
                 $insertQuery = "INSERT INTO sessionCancellation 
                                  (privateSessionId, cancelledAt, cancelledBy, reason, refundAmount, refundStatus, refundCollectedAt) 
-                                 VALUES (:privateSessionId, :cancelledAt, :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
+                                 VALUES (:privateSessionId, NOW(), :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
         
                 $this->db->query($insertQuery);
                 $this->db->bind(':privateSessionId', $sessionId);
-                $this->db->bind(':cancelledAt', $cancelledAt);
                 $this->db->bind(':cancelledBy', $user_id);
                 $this->db->bind(':reason', $reason);
                 $this->db->bind(':refundAmount', $refundAmount);

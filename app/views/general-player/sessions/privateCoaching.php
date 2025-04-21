@@ -38,18 +38,18 @@
                 <div class="venue-select-group">
                 <label for="venue-select">Net:</label>
                 <select id="venue-select">
-                <option value="" disabled selected style="font-size: 15px;">- Select -</option>
-<!--                     <option value="Net A - Machine" style="font-size: 15px;">Net A (With Bowling Machine)</option>
- -->                    <option value="Net A">Net A</option>
-                    <option value="Net B">Net B</option>
-                    <option value="Net C">Net C</option>
-                    <option value="Net D">Net D</option>
+                    <option value="" disabled selected style="font-size: 15px;">- Select -</option>
+                    <?php foreach ($data['venues'] as $venue): ?>
+                        <option value="<?php echo $venue->name; ?>" >
+                            <?php echo htmlspecialchars($venue->name); ?>
+                        </option>
+                    <?php endforeach; ?>
                 </select>
                 </div>
                 <div class="coach-select-group">               
                 <label for="coach-select">Coach:</label>
                 <select id="coach-select">
-                <option value="" disabled selected>- Select -</option>
+                    <option value="" disabled selected>- Select -</option>
                     <?php foreach ($data['coaches'] as $coach): ?>
                         <option value="<?php echo $coach->coachId; ?>" 
                                 data-name="<?php echo htmlspecialchars($coach->name); ?>"
@@ -116,6 +116,12 @@
         <div id="request-content">
             <p>Are you sure you want to book the following session(s)?</p>
             <div id="request-booking-details" class="booking-details"></div> <!-- Add this container -->
+            <div class="refund-details">
+                <ul>
+                <li>Note: Cancellations must be made at least 2 days in advance for a full refund. </li>
+                    
+                </ul>
+            </div>
                 <div class="buttons">
                     <button id="confirmYes" class="confirm-button yes-button">Yes</button>
                     <button id="confirmNo" class="confirm-button no-button">No</button>

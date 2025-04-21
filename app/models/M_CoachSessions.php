@@ -55,7 +55,7 @@ class M_CoachSessions
                                     JOIN player p ON ps.playerId = p.playerId
                                     WHERE ps.status = "Completed"
                                     AND ps.coachId = :coachId
-                                    ORDER BY ps.date, ps.startTime');
+                                    ORDER BY ps.date DESC, ps.startTime DESC');
 
         $this->db->bind(':coachId', $coachId);
 
@@ -78,7 +78,7 @@ class M_CoachSessions
                      LEFT JOIN sessionCancellation sc ON ps.privateSessionId = sc.privateSessionId
                      WHERE ps.status = "Cancelled"
                      AND ps.coachId = :coachId
-                     ORDER BY ps.date, ps.startTime');
+                     ORDER BY ps.date DESC, ps.startTime DESC');
         $this->db->bind(':coachId', $coachId);
 
         if ($this->db->execute()) {
@@ -114,6 +114,17 @@ class M_CoachSessions
             die("Database query failed.");
         }
     } */
+
+    public function getSessionById($sessionId) {
+        $this->db->query('SELECT ps.*, p.firstName, p.lastName, p.playerId, u.email , c.name 
+                         FROM privateSession ps
+                         JOIN player p ON ps.playerId = p.playerId
+                         JOIN users u ON p.playerId = u.userId
+                         JOIN coach c ON ps.coachId = c.coachId
+                         WHERE ps.privateSessionId = :sessionId');
+        $this->db->bind(':sessionId', $sessionId);
+        return $this->db->single();
+    }
 
     public function getAmountPaid($sessionId) {
         $this->db->query('SELECT amountPaid FROM privateSession WHERE privateSessionId = :sessionId');

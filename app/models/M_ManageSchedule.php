@@ -50,6 +50,11 @@ class M_ManageSchedule
         }
     }  
 
+    public function getVenues() {
+        $this->db->query("SELECT * FROM venue ORDER BY id");
+        return $this->db->resultSet();
+    }
+
     public function addSlot($slot)
     {
         $this->db->query('INSERT INTO blockedSlots (venue, date, startTime, reason) VALUES (:venue, :date, :startTime, :reason)');
