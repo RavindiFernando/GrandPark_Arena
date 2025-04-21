@@ -207,7 +207,7 @@
 <br/>
 <br/>
 <br/>
-<br/>
+
 
        <!-- <div class="coach-card">
             <img src="/GPA-FrontEnd/public/images/coach1.jpeg" alt="Coach 1">
@@ -231,9 +231,15 @@
             <p>Specialty: Fielding, Batting</p>
             <p>Charge: 2700/hr</p>
         </div>  -->
+        
 <div class="form-container">
     <h2>Add a New Coach</h2>
-
+    <?php if (isset($data['debugInfo']) && !empty($data['debugInfo'])): ?>
+        <div style="background-color: #333; color: #fff; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
+            <h3>Debug Information:</h3>
+            <pre><?php echo htmlspecialchars($data['debugInfo']); ?></pre>
+        </div>
+    <?php endif; ?>
     <?php if (!empty($error)): ?>
             <p class="error"><?php echo $error; ?></p>
         <?php endif; ?>
@@ -268,7 +274,7 @@
         <span class="form-invalid"><?php echo isset($data['credentials_err']) ?  $data['credentials_err'] : ''; ?> </span>
 
         <div class="form-group">
-            <label for="chargePerHour">Charge per Hour</label>
+            <label for="chargePerHour">Charge per Hour (Rs.)</label>
             <input type="number" id="chargePerHour" name="chargePerHour" step="0.01" value="<?php echo isset($data['chargePerHour']) ? htmlspecialchars($data['chargePerHour']) : ''; ?>"required>
         </div>
         <span class="form-invalid"><?php echo isset($data['chargePerHour_err']) ?  $data['chargePerHour_err'] : ''; ?> </span>
@@ -303,7 +309,7 @@
             <label for="password_confirm">Confirm Password</label>
             <input type="password" id="password_confirm" name="password_confirm" required>
         </div>
-        <span class="form-invalid"><?php echo isset($data['password_confirm_err']) ?  $data['password_confirm_err'] : ''; ?> </span>
+        <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="image">Profile Image</label>
@@ -330,6 +336,7 @@
             </div>
         </div>
     </div>
+    
     <script>
         // Function to show modal
         function showModal(title, message) {

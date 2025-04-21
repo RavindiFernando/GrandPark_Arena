@@ -91,10 +91,10 @@
                                 <p class="charging">Rs. <?php echo number_format($coach->chargePerHour, 2); ?></p>
                             </div>
 
-                            <div class="button-container">
+                            <!-- <div class="button-container">
                             <div class="button-data" data-text="Remove" data-variant="primary" data-link="/GPA-FrontEnd/privateCoaching"></div>
                                 <div class="button-data" data-text="Edit" data-variant="primary" data-link="/GPA-FrontEnd/privateCoaching"></div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                 </div>
