@@ -345,6 +345,30 @@ public function checkBlockedSlotOverlap($date, $time_from, $time_to) {
     return $this->db->rowCount() > 0;
 }
 
+public function getHourlyRates() {
+    $rates = [
+        'Normal' => 1000, // Default values in case the query fails
+        'Executive' => 2000
+    ];
+    
+    // Query to get the hourly rates from the database
+    $this->db->query("SELECT rate_name, Price_per_hour FROM EventHourlyRate WHERE rate_name IN ('Normal', 'Executive')");
+    
+    if ($this->db->execute()) {
+        $results = $this->db->resultSet();
+        
+        foreach ($results as $result) {
+            if ($result->rate_name === 'Normal') {
+                $rates['Normal'] = $result->Price_per_hour;
+            } else if ($result->rate_name === 'Executive') {
+                $rates['Executive'] = $result->Price_per_hour;
+            }
+        }
+    }
+    
+    return $rates;
+}
+
     
     }
 

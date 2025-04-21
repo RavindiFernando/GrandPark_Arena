@@ -30,9 +30,24 @@ class EventController extends Controller
      
     }
     //when clicked the request button then handle this function
+    /*
     public function bookingevent(){
         $this->view('general-player/events/page2');
+    }*/
+
+    public function bookingevent(){
+        // Get hourly rates from the database
+        $hourlyRates = $this->eventModel->getHourlyRates();
+        
+        // Pass the rates to the view
+        $data = [
+            'normalRate' => $hourlyRates['Normal'],
+            'executiveRate' => $hourlyRates['Executive']
+        ];
+        
+        $this->view('general-player/events/page2', $data);
     }
+    
     public function gopopup1($eventID){
         $this->view('general-player/events/page5',);
     }
@@ -149,6 +164,7 @@ public function bookEvent()
 
             if ($this->eventModel->checkAvailableSlot($data['date'], $data['time_from'], $data['time_to'])) {
                 // Calculate price based on hourly rate
+                /*
                 $startTime = strtotime($data['time_from']);
                 $endTime = strtotime($data['time_to']);
                 $duration = ($endTime - $startTime) / 3600; // Duration in hours
@@ -156,6 +172,30 @@ public function bookEvent()
                 $hourlyRateBefore18 = 1000;
                 $hourlyRateAfter18 = 2000;
 
+                $cutoffTime = strtotime('18:00');
+                $price = 0;
+                
+                // Calculate cost for hours before and after 18:00
+                while ($startTime < $endTime) {
+                    if ($startTime < $cutoffTime) {
+                        $price += $hourlyRateBefore18;
+                    } else {
+                        $price += $hourlyRateAfter18;
+                    }
+                    $startTime = strtotime('+1 hour', $startTime);
+                }
+
+                $data['price'] = $price;*/
+
+                $hourlyRates = $this->eventModel->getHourlyRates();
+                $hourlyRateBefore18 = $hourlyRates['Normal'];
+                $hourlyRateAfter18 = $hourlyRates['Executive'];
+                
+                // Calculate price based on hourly rate
+                $startTime = strtotime($data['time_from']);
+                $endTime = strtotime($data['time_to']);
+                $duration = ($endTime - $startTime) / 3600; // Duration in hours
+                
                 $cutoffTime = strtotime('18:00');
                 $price = 0;
                 
