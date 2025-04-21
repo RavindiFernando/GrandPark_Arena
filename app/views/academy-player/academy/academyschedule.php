@@ -57,15 +57,23 @@ authCheck(['Academy-Player']);
                         if (isset($data['schedule'])) {
                             foreach ($data['schedule'] as $schedule) {
                                 if ($schedule->day == $day && $schedule->time_slot == $timeslot) {
-                                    // Split the string into separate categories, 8 characters each
-                                    $categories = str_split(str_replace(' ', '', $schedule->age_category), 7);
-                                    $formattedCategories = implode('<br>', $categories);
-                                    $ageCategory .= ($ageCategory ? '<br>' : '') . $formattedCategories;
+                                    // Split the string by commas to get individual categories
+                                    $categories = explode(',', $schedule->age_category);
+                                    $formattedCategories = '';
+                                    
+                                    // Process each category separately
+                                    foreach ($categories as $category) {
+                                        $trimmedCategory = trim($category);
+                                        if (!empty($trimmedCategory)) {
+                                            $formattedCategories .= '<div class="category-item">' . $trimmedCategory . '</div>';
+                                        }
+                                    }
+                                    
+                                    $ageCategory .= $formattedCategories;
                                 }
                             }
                         }
                         echo "<td>" . $ageCategory . "</td>";
-                        
                     }
                     echo "</tr>";
                 }
