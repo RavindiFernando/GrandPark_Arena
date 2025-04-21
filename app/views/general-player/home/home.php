@@ -255,7 +255,7 @@
         }
 
         .sessions-booked:before {
-            content: "$";
+            content: "Rs";
             margin-right: 2px;
         }
 
@@ -468,16 +468,20 @@
 
         <!-- Tournaments Box -->
         <div class="box box-tournaments">
-            <h4>Upcoming Tournaments</h4>
-            <div class="tournament-list">
-                <?php foreach ($data['tournaments'] as $tournament): ?>
-                    <div class="tournament">
-                        <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
-                        <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
-                        <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
-                    </div>
-                <?php endforeach; ?>
-            </div>
+    <h4>Upcoming Tournaments</h4>
+    <div class="tournament-list">
+        <?php if (!empty($data['tournaments'])): ?>
+            <?php foreach ($data['tournaments'] as $tournament): ?>
+                <div class="tournament">
+                    <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                    <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No upcoming tournaments.</p>
+        <?php endif; ?>
+    </div>
         </div>
 
         <!-- Top Coaches Box -->
@@ -547,9 +551,9 @@ var netBookingData = [];
         netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
     <?php endforeach; ?>
 <?php else: ?>
-    monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
-    coachingData = [3, 5, 4, 7, 6];
-    netBookingData = [2, 3, 5, 6, 4];
+    monthLabels = ['No Data'];
+    coachingData = [0];
+    netBookingData = [0];
 <?php endif; ?>
 
 new Chart(ctxCombined, {
@@ -626,8 +630,8 @@ var progressData = [];
         progressData.push(<?php echo $progress->session_count; ?>);
     <?php endforeach; ?>
 <?php else: ?>
-    progressMonthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
-    progressData = [12, 15, 18, 24, 20];
+    progressMonthLabels = ['No data'];
+    progressData = [0];
 <?php endif; ?>
 
 new Chart(ctxProgress, {

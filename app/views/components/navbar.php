@@ -151,6 +151,13 @@
                             <span class="navbar-text">Venue Management</span>
                         </a>
                     </li>
+
+                                        <li>
+                        <a href="/Gpa-frontend/pages/HourlyRateManagement">
+                            <i class="fas fa-building"></i>
+                            <span class="navbar-text">Event Hourly Rate Management</span>
+                        </a>
+                    </li>
                 `;
             } else if (userRole === 'Academy-Player') {
                 navbarActions.innerHTML = `

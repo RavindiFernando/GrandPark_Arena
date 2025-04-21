@@ -248,7 +248,7 @@
         }
 
         .sessions-booked:before {
-            content: "$";
+            content: "Rs";
             margin-right: 2px;
         }
 
@@ -365,17 +365,22 @@
             
             <!-- Tournaments Box -->
             <div class="box box-tournaments">
-                <h4>Upcoming Tournaments</h4>
-                <div class="tournament-list">
-                    <?php foreach ($data['tournaments'] as $tournament): ?>
-                        <div class="tournament">
-                            <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
-                            <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
-                            <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
-                        </div>
-                    <?php endforeach; ?>
+    <h4>Upcoming Tournaments</h4>
+    <div class="tournament-list">
+        <?php if (!empty($data['tournaments'])): ?>
+            <?php foreach ($data['tournaments'] as $tournament): ?>
+                <div class="tournament">
+                    <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                    <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
                 </div>
-            </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No upcoming tournaments.</p>
+        <?php endif; ?>
+    </div>
+</div>
+
             
             <!-- Progress Box -->
             <div class="box box-progress">
@@ -471,8 +476,8 @@
         coachingData.push(<?php echo $month->coaching_sessions ?? 0; ?>);
     <?php endforeach; ?>
 <?php else: ?>
-    var monthLabels = ['Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023'];
-    var coachingData = [3, 5, 4, 7, 6];
+    var monthLabels = ['No Data'];
+    var coachingData = [0];
 <?php endif; ?>
 
 new Chart(ctx1, {
@@ -538,8 +543,8 @@ new Chart(ctx1, {
         progressData.push(<?php echo $progress->session_count; ?>);
     <?php endforeach; ?>
 <?php else: ?>
-    var progressMonthLabels = ['Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023'];
-    var progressData = [4, 6, 8, 5, 9];
+    var progressMonthLabels = ['No Data'];
+    var progressData = [0];
 <?php endif; ?>
 
 new Chart(ctx2, {
@@ -600,8 +605,8 @@ new Chart(ctx2, {
         netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
     <?php endforeach; ?>
 <?php else: ?>
-    var netBookingLabels = ['Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023'];
-    var netBookingData = [2, 4, 3, 5, 4];
+    var netBookingLabels = ['No Data'];
+    var netBookingData = [0];
 <?php endif; ?>
 
 new Chart(ctx3, {

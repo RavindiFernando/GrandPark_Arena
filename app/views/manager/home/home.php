@@ -394,7 +394,7 @@
                                          onerror="this.src='/GPA-FrontEnd/public/images/default-coach.png'">
                                     <div class="coach-details">
                                         <p class="coach-name"><?php echo htmlspecialchars($coach->name); ?></p>
-                                        <p class="charge-rate">$<?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</p>
+                                        <p class="charge-rate">Rs<?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</p>
                                     </div>
                                 </div>
                             </li>

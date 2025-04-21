@@ -600,18 +600,19 @@
                     <span class="time">8:00 AM - 6:00 PM</span>
                     <span class="day-label">Day Rate</span>
                 </div>
-                <div class="price">Rs. 1,000<span class="per-hour">/hour</span></div>
+                <div class="price">Rs. <?= number_format($data['normalRate'] ?? 1000) ?><span class="per-hour">/hour</span></div>
             </div>
             <div class="rate-item">
                 <div class="time-range">
                     <span class="time">6:00 PM - 10:00 PM</span>
                     <span class="day-label">Evening Rate</span>
                 </div>
-                <div class="price">Rs. 2,000<span class="per-hour">/hour</span></div>
+                <div class="price">Rs. <?= number_format($data['executiveRate'] ?? 2000) ?><span class="per-hour">/hour</span></div>
             </div>
         </div>
     </div>
 </div>
+
 
      
 
