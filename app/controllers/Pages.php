@@ -550,4 +550,55 @@ class Pages extends Controller
         ];
         $this->view('academy-player/academy/academyschedule', $data);
     }
+
+    public function HourlyRateManagement()
+    {
+        // Get hourly rates
+        $hourlyRates = $this->pagesModel->getHourlyRates();
+        
+        $data = [
+            'hourlyRates' => $hourlyRates
+        ];
+        
+        $this->view('admin/Event/HourlyRate', $data);
+    }
+    
+    public function updateHourlyRates() {
+        // Check if user is admin
+        if (!isset($_SESSION['user_role']) || $_SESSION['user_role'] !== 'Admin') {
+            echo json_encode(['success' => false, 'message' => 'Unauthorized access']);
+            return;
+        }
+        
+        // Check if it's a POST request
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            echo json_encode(['success' => false, 'message' => 'Invalid request method']);
+            return;
+        }
+        
+        // Get the rates from POST data
+        $normalRate = isset($_POST['normal_rate']) ? filter_var($_POST['normal_rate'], FILTER_VALIDATE_FLOAT) : null;
+        $executiveRate = isset($_POST['executive_rate']) ? filter_var($_POST['executive_rate'], FILTER_VALIDATE_FLOAT) : null;
+        
+        // Validate the rates
+        if ($normalRate === false || $normalRate === null || $executiveRate === false || $executiveRate === null) {
+            echo json_encode(['success' => false, 'message' => 'Invalid rate values']);
+            return;
+        }
+        
+        // Update the rates in the database
+        $result = $this->pagesModel->updateHourlyRates($normalRate, $executiveRate);
+        
+        if ($result) {
+            // Set a session message for success
+            $_SESSION['hourly_rate_message'] = 'Hourly rates updated successfully!';
+            echo json_encode(['success' => true]);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to update rates']);
+        }
+        exit;
+    }
+    
+    
+    
 }

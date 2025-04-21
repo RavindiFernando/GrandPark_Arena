@@ -466,5 +466,25 @@ public function getSessionsByMonth($coachId) {
 }
 
 
+public function getHourlyRates() {
+  $this->db->query('SELECT * FROM EventHourlyRate ');
+  return $this->db->resultSet();
+}
+
+public function updateHourlyRates($normalRate, $executiveRate) {
+  // Update normal rate
+  $this->db->query('UPDATE EventHourlyRate SET price_per_hour = :price WHERE rate_name = "normal"');
+  $this->db->bind(':price', $normalRate);
+  $normalRateUpdated = $this->db->execute();
+  
+  // Update executive rate
+  $this->db->query('UPDATE EventHourlyRate SET price_per_hour = :price WHERE rate_name = "Executive"');
+  $this->db->bind(':price', $executiveRate);
+  $executiveRateUpdated = $this->db->execute();
+  
+  return $normalRateUpdated && $executiveRateUpdated;
+}
+
+
   }
 ?>
