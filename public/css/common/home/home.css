@@ -180,12 +180,13 @@ body {
     transition: all 0.3s ease;
     font-weight: bold;
     letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .button a:hover {
     background-color: transparent; /* Inverts colors on hover */
-    color: black;
-    border: 2px solid black;
+    color: white;
+    border: 2px solid white;
 }
 
 .image, .image-2, .image-3, .image-4, .image-5, .image-6, .image-7 {
@@ -239,8 +240,9 @@ body {
 }
 
 .stat p {
-    font-size: 7em; /* Large font size for emphasis */
+    font-size: 6em; /* Large font size for emphasis */
     font-weight: bold;
+    margin-top: 20px;
     line-height: 1; /* Ensures tight spacing */
 }
 
@@ -248,9 +250,9 @@ body {
 .card::before {
     content: '';
     position: absolute;
-    width: 120%;
-    height: 200%;
-    background-image: linear-gradient(180deg, rgba(255, 0, 43, 0.36), rgba(231, 35, 55, 0.87));
+    width: 100%;
+    height: 150%;
+    background-image: linear-gradient(180deg, rgba(84, 0, 14, 0.786), rgba(136, 1, 14, 0.483));
     animation: rotBGimg 6s linear infinite;
     transition: all 0.2s ease-in-out;
     z-index: 0;
@@ -374,8 +376,8 @@ header a{
     gap: 20px;
 }
 .thumbnail .item{
-    width: 150px;
-    height: 220px;
+    width: 130px;
+    height: 160px;
     flex-shrink: 0;
     position: relative;
 }
@@ -667,5 +669,92 @@ header a{
     }
     to {
         width: 100%;
+    }
+}
+/* Updated styles for carousel text */
+.carousel .list .item .content .title {
+    font-size: 5em;
+    font-weight: bold;
+    line-height: 1.3em;
+    text-transform: none; /* Ensures proper capitalization is maintained */
+}
+
+/* Increased size for description text */
+.carousel .list .item .content .des {
+    font-size: 1.4em; /* Increased from original size */
+    line-height: 1.5;
+    margin-top: 15px;
+    font-weight: 400;
+    max-width: 80%; /* Ensures readability */
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1200px) {
+    .carousel .list .item .content .title {
+        font-size: 3.5em;
+    }
+    
+    .carousel .list .item .content .des {
+        font-size: 1.4em;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .carousel .list .item .content .title {
+        font-size: 2.5em;
+    }
+    
+    .carousel .list .item .content .des {
+        font-size: 1.2em;
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 678px) {
+    .carousel .list .item .content {
+        padding-right: 0;
+    }
+    
+    .carousel .list .item .content .title {
+        font-size: 2em;
+    }
+    
+    .carousel .list .item .content .des {
+        font-size: 1.1em;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .text h2, .text-2 h2, .text-3 h2, .text-4 h2, .text-5 h2, .text-6 h2, .text-7 h2 {
+        font-size: 2em;
+    }
+    
+    .text p, .text-2 p, .text-3 p, .text-4 p, .text-5 p, .text-6 p, .text-7 p {
+        font-size: 1.3em;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .text h2, .text-2 h2, .text-3 h2, .text-4 h2, .text-5 h2, .text-6 h2, .text-7 h2 {
+        font-size: 1.8em;
+    }
+    
+    .text p, .text-2 p, .text-3 p, .text-4 p, .text-5 p, .text-6 p, .text-7 p {
+        font-size: 1.2em;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .text h2, .text-2 h2, .text-3 h2, .text-4 h2, .text-5 h2, .text-6 h2, .text-7 h2 {
+        font-size: 1.6em;
+    }
+    
+    .text p, .text-2 p, .text-3 p, .text-4 p, .text-5 p, .text-6 p, .text-7 p {
+        font-size: 1.1em;
+    }
+    
+    .button a {
+        padding: 10px 25px;
+        font-size: 1em;
     }
 }
