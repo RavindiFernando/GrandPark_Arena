@@ -1,6 +1,6 @@
 <?php
     require_once APPROOT.'/helpers/auth_check.php';
-    authCheck(['General-Player','Academy-Player'])
+    authCheck(['Academy-Player', 'General-Player']) // Accept both player types
 ?>
 
 <!DOCTYPE html>
@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* Dark Theme Dashboard - Black, Dark Grey, and Red */
+        /* Dark Theme Dashboard */
         body {
             font-family: 'Poppins', sans-serif;
             margin: 0;
@@ -26,25 +26,24 @@
             padding: 20px 30px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
             margin-bottom: 25px;
-            border-bottom: 2px solid #ff1e56;
+            border-bottom: 2px solid #9B0000;
             border-radius: 0 0 12px 12px;
             z-index: 10;
             transition: all 0.3s ease-in-out;
-
             display: flex;
-            justify-content: center; /* Center horizontally */
-            align-items: center;     /* Center vertically */
-            text-align: center;      /* Center text inside if it's multiline */
+            justify-content: center;
+            align-items: center;
+            text-align: center;
         }
 
         header:hover {
-            box-shadow: 0 6px 30px rgba(255, 30, 86, 0.3);
+            box-shadow: 0 6px 30px rgba(155, 0, 0, 0.3);
             transform: translateY(-2px);
         }
 
         header h3 {
             margin: 0;
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 600;
             color: #f0f0f0;
         }
@@ -58,9 +57,9 @@
         .dashboard-grid {
             display: grid;
             grid-template-areas:
-                "rating reviews sentiment"
-                "sessions-net progress events"
-                "stats tournaments coaches";
+                "events sessions tournaments"
+                "progress net-booking academy-sessions"
+                "coaches coaches coaches";
             grid-template-columns: 1fr 1fr 1fr;
             gap: 24px;
         }
@@ -74,10 +73,17 @@
             position: relative;
             overflow: hidden;
             border: 1px solid #2a2a2a;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-color: #9B0000;
         }
 
         .box h4 {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 600;
             color: #f0f0f0;
             margin-top: 0;
@@ -87,47 +93,34 @@
         }
 
         /* Dashboard cards */
-        .box-events {
-            grid-area: events;
-        }
-
-        .box-stats {
-            grid-area: stats;
-        }
-
-        .box-tournaments {
-            grid-area: tournaments;
-        }
-
-        .box-sessions-net {
-            grid-area: sessions-net;
-        }
-
-        .box-progress {
-            grid-area: progress;
-        }
-
-        .box-coaches {
+        .box-events { grid-area: events; }
+        .box-tournaments { grid-area: tournaments; }
+        .box-sessions { grid-area: sessions; }
+        .box-progress { grid-area: progress; }
+        .box-net-booking { grid-area: net-booking; }
+        .box-academy-sessions { grid-area: academy-sessions; }
+        .box-coaches { 
             grid-area: coaches;
+            grid-column: span 3;
         }
 
         /* Chart styling */
         canvas {
             max-width: 100%;
-            height: 180px !important;
+            height: 190px !important;
         }
 
         /* Number highlights */
         .metric-value {
             font-size: 32px;
             font-weight: 700;
-            color: #ff1744; /* Red accent */
+            color: #fff;
             margin: 5px 0;
         }
 
         .metric-label {
             font-size: 14px;
-            color: #b0b0b0;
+            color: #fff;
             margin-bottom: 5px;
         }
 
@@ -137,10 +130,7 @@
 
         /* Tournament styling */
         .tournament-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
-            max-height: 300px;
+            max-height: 250px;
             overflow-y: auto;
             padding-right: 5px;
         }
@@ -149,8 +139,15 @@
             background: #252525;
             border-radius: 10px;
             padding: 15px;
-            border-left: 4px solid #ff1744; /* Red accent */
+            border-left: 4px solid #9B0000;
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 12px;
+            transition: transform 0.2s;
+        }
+
+        .tournament:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
 
         .tournament p {
@@ -164,11 +161,6 @@
             display: block;
             font-size: 16px;
             margin-bottom: 8px;
-        }
-
-        .days-left {
-            display: inline-block;
-            font-weight: 600;
         }
 
         /* Badge styling */
@@ -196,8 +188,8 @@
         }
 
         .badge-red {
-            background-color: rgba(255, 23, 68, 0.2);
-            color: #ff1744;
+            background-color: rgba(155, 0, 0, 0.2);
+            color: #fff;
         }
 
         /* Coaches styling */
@@ -206,16 +198,14 @@
             padding: 0;
             margin: 0;
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-            max-height: 250px;
-            overflow-y: auto;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
         }
 
         .coach-info {
             display: flex;
             align-items: center;
-            padding: 10px;
+            padding: 15px;
             border-radius: 10px;
             background-color: #252525;
             transition: transform 0.2s, box-shadow 0.2s;
@@ -225,16 +215,16 @@
         .coach-info:hover {
             transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            border-color: #ff1744; /* Red accent on hover */
+            border-color: #9B0000;
         }
 
         .coach-image {
-            width: 40px;
-            height: 40px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             object-fit: cover;
             margin-right: 15px;
-            border: 2px solid #333;
+            border: 3px solid #333;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
@@ -243,15 +233,15 @@
         }
 
         .coach-name {
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 600;
             color: #f0f0f0;
             margin-bottom: 5px;
         }
 
         .sessions-booked {
-            font-size: 12px;
-            color: #ff1744; /* Red accent */
+            font-size: 14px;
+            color:rgb(230, 190, 190);
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -260,74 +250,6 @@
         .sessions-booked:before {
             content: "Rs";
             margin-right: 2px;
-        }
-
-        /* Stats Summary */
-        .summary-stats {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .stat-item {
-            text-align: center;
-            flex: 1;
-        }
-
-        .stat-value {
-            font-size: 22px;
-            font-weight: 700;
-            color: #ff1744; /* Red accent */
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            font-size: 12px;
-            color: #b0b0b0;
-        }
-
-        /* Progress indicator */
-        .progress-circle {
-            width: 120px;
-            height: 120px;
-            position: relative;
-            margin: 15px auto;
-            text-align: center;
-        }
-
-        .progress-ring {
-            transform: rotate(-90deg);
-        }
-
-        .progress-circle-bg {
-            fill: none;
-            stroke: #333;
-            stroke-width: 10;
-        }
-
-        .progress-circle-value {
-            fill: none;
-            stroke: #ff1744; /* Red accent */
-            stroke-width: 10;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.5s;
-        }
-
-        .progress-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 28px;
-            font-weight: 700;
-            color: #f0f0f0;
-        }
-
-        .progress-subtitle {
-            font-size: 13px;
-            color: #b0b0b0;
-            margin-top: 5px;
-            text-align: center;
         }
 
         /* Scrollbar styling */
@@ -354,10 +276,9 @@
         @media (max-width: 1200px) {
             .dashboard-grid {
                 grid-template-areas:
-                    "rating reviews"
-                    "sentiment sessions-net"
-                    "progress events"
-                    "stats tournaments" 
+                    "events sessions"
+                    "progress net-booking"
+                    "tournaments academy-sessions"
                     "coaches coaches";
                 grid-template-columns: 1fr 1fr;
             }
@@ -370,14 +291,12 @@
         @media (max-width: 768px) {
             .dashboard-grid {
                 grid-template-areas:
-                    "rating"
-                    "reviews"
-                    "sentiment"
-                    "sessions-net"
-                    "progress"
                     "events"
-                    "stats"
+                    "sessions"
+                    "progress"
+                    "net-booking"
                     "tournaments"
+                    "academy-sessions"
                     "coaches";
                 grid-template-columns: 1fr;
             }
@@ -385,48 +304,68 @@
             .box-coaches {
                 grid-column: span 1;
             }
-            
-            .summary-stats {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .stat-item {
-                padding: 10px;
-                background: #252525;
-                border-radius: 10px;
-            }
         }
+
+        .session-item {
+    background: #252525;
+    border-radius: 10px;
+    
+    border-left: 4px solid #9B0000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 12px;
+    transition: transform 0.2s;
+}
+
+.session-item:hover {
+    transform: translateX(3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.session-item .metric-label {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #d0d0d0;
+    margin-left: 8px;
+}
+
     </style>
 </head>
 <body>
-<?php include APPROOT . '/views/components/navbar.php'; ?>
-
-<div class="dashboard">
-    <br/>
-    <header>
-        <h3>Player Dashboard</h3>
-    </header>
-
-    <div class="dashboard-grid">
-        <!-- Sessions & Net Bookings Summary -->
-        <div class="box box-sessions-net">
-            <h4>Private Sessions & Net Bookings</h4>
-            <canvas id="combinedChart"></canvas>
-        </div>
-
-        <!-- Session Progress -->
-        <div class="box box-progress">
-            <h4>Session Progress</h4>
-            <div class="metric-container">
-                <div class="metric-label">Total Sessions Completed</div>
-                <div class="metric-value"><?php echo $data['sessionStats']['total_completed']; ?></div>
-            </div>
-            <canvas id="progressChart"></canvas>
-        </div>
-
-        <!-- Events Box -->
-        <div class="box box-events">
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
+    
+    <div class="dashboard">
+        <br/>
+        <header>
+            <h3>
+                <?php if(in_array($_SESSION['user_role'], ['Academy-Player'])): ?>
+                    Academy Player Dashboard
+                <?php else: ?>
+                    Player Dashboard
+                <?php endif; ?>
+            </h3>
+        </header>
+        
+        <div class="dashboard-grid">
+            <!-- Events Box -->
+             <!--
+            <div class="box box-events">
+                <h4>Events</h4>
+                <div class="metric-container">
+                    <div class="metric-label">Events Booked</div>
+                    <div class="metric-value">
+                        <?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?>
+                    </div>
+                </div>
+                <div class="metric-container">
+                    <div class="metric-label">Upcoming Events</div>
+                    <div class="metric-value">
+                        <?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?>
+                    </div>
+                    <span class="badge badge-red">This Month</span>
+                </div>
+            </div>-->
+<!--yes-->
+            <div class="box box-events">
             <h4>Events</h4>
             <div class="metric-container">
                 <div class="metric-label">Upcoming Events</div>
@@ -438,64 +377,153 @@
                 <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
                 <span class="badge badge-red">This Month</span>
             </div>
-        </div>
 
-        <!-- Performance Stats Box (Reduced Size) -->
-        <div class="box box-stats">
-            <h4>Performance Stats</h4>
-            <div class="metric-container">
-                <div class="metric-label">Current Ranking</div>
-                <div class="metric-value"><?php echo isset($data['playerStats']) ? $data['playerStats']['ranking'] : 0; ?></div>
-            </div>
-            <div class="metric-container">
-                <div class="metric-label">Win Rate </div>
-                <div class="metric-value"><?php echo isset($data['playerStats']) ? $data['playerStats']['win_rate'] : 0; ?>%</div>
-                <span class="badge badge-green">Last 30 Days</span>
-            </div>
         </div>
+            
+            <!-- Sessions Box -->
+<!-- Sessions Box -->
+<div class="box box-sessions">
+    <h4>Upcoming sessions - <?php echo date('F Y'); ?></h4>
+    <?php if (!empty($data['upcomingSessions'])): ?>
+        <?php foreach ($data['upcomingSessions'] as $session): ?>
+            <div class="session-item">
+                <div class="metric-label">Date: <?php echo date('d M Y', strtotime($session->date)); ?></div>
+                <div class="metric-label">Time: <?php echo date('h:i A', strtotime($session->startTime));  ?></div>
+                <div class="metric-label">Coach: <?php echo htmlspecialchars($session->coachName); ?></div>
+                <div class="metric-label">Type: <?php echo htmlspecialchars($session->type); ?></div>
+                <div class="metric-label">Venue: <?php echo htmlspecialchars($session->venue); ?></div>
+                <hr style="border-color: #333; margin: 10px 0;">
+            </div>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <div class="metric-label">No upcoming sessions scheduled.</div>
+    <?php endif; ?>
+</div>
 
-        <!-- Tournaments Box -->
-        <div class="box box-tournaments">
-            <h4>Upcoming Tournaments</h4>
-            <div class="tournament-list">
-                <?php if (!empty($data['tournaments'])): ?>
-                    <?php foreach ($data['tournaments'] as $tournament): ?>
-                        <div class="tournament">
-                            <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
-                            <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
-                            <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
-                        </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p>No upcoming tournaments.</p>
-                <?php endif; ?>
-            </div>
-        </div>
 
-        <!-- Top Coaches Box (Reduced Size) -->
-        <div class="box box-coaches">
-            <h4>Top Coaches</h4>
-            <ul>
-                <?php if(isset($data['coaches']) && !empty($data['coaches'])): ?>
-                    <?php foreach($data['coaches'] as $coach): ?>
-                        <li class="coach-info">
-                            <img src="<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
-                            <div class="coach-details">
-                                <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
-                                <span class="sessions-booked"><?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</span>
-                            </div>
-                        </li>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p>No coaches available</p>
-                <?php endif; ?>
-            </ul>
-        </div>
+            
+            <!-- Tournaments Box -->
+            <div class="box box-tournaments">
+    <h4>Upcoming Tournaments</h4>
+    <div class="tournament-list">
+        <?php if (!empty($data['tournaments'])): ?>
+            <?php foreach ($data['tournaments'] as $tournament): ?>
+                <div class="tournament">
+                    <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                    <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No upcoming tournaments.</p>
+        <?php endif; ?>
     </div>
 </div>
 
-<script>
-    // Calculate days left
+            
+            <!-- Progress Box -->
+            <div class="box box-progress">
+                <h4>Session Progress - <?php echo date('F Y'); ?></h4>
+                <div class="metric-container">
+                    <div class="metric-label">Total Sessions Completed</div>
+                    <div class="metric-value">
+                        <?php 
+                            if (isset($data['sessionStats']) && isset($data['sessionStats']['total_completed'])) {
+                                echo htmlspecialchars($data['sessionStats']['total_completed']);
+                            } else {
+                                echo '0';
+                            }
+                        ?>
+                    </div>
+                </div>
+                <canvas id="progressChart"></canvas>
+            </div>
+            
+            <!-- Net Booking Summary Box -->
+            <div class="box box-net-booking">
+                <h4>Net Booking & Private Coaching Summary - <?php echo date('F Y'); ?></h4>
+                <canvas id="netBookingChart"></canvas>
+            </div>
+            
+            <!-- Academy Sessions Box -->
+            <div class="box box-academy-sessions">
+                <h4>Sessions</h4>
+                <canvas id="academySessionsChart"></canvas>
+            </div>
+            
+            <!-- Top Coaches Box -->
+            <div class="box box-coaches">
+                <h4>Top Coaches</h4>
+                <ul>
+                    <?php if(isset($data['coaches']) && !empty($data['coaches'])): ?>
+                        <?php foreach($data['coaches'] as $coach): ?>
+                            <li class="coach-info">
+                                <img src="<?php echo htmlspecialchars($coach->image); ?>" alt="<?php echo htmlspecialchars($coach->name); ?>" class="coach-image">
+                                <div class="coach-details">
+                                    <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                                    <span class="sessions-booked"><?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</span>
+                                </div>
+                            </li>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p>No coaches available</p>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Set Chart.js defaults for dark theme
+    Chart.defaults.color = '#b0b0b0';
+    Chart.defaults.borderColor = '#333';
+    
+    const neonColors = {
+    sessionsChart: {
+        background: 'rgba(223, 55, 55, 0.68)',
+        border: 'rgb(255, 25, 0)',
+        gradient: {
+            start: 'rgba(0, 255, 255, 0.2)',
+            end: 'rgba(0, 150, 255, 0.7)'
+        }
+    },
+    progressChart: {
+        line: 'rgb(214, 199, 199)',
+        background: 'rgba(223, 55, 55, 0.68)',
+        gradient: {
+            start: 'rgba(255, 0, 255, 0.8)',
+            end: 'rgba(200, 0, 255, 0.4)'
+        }
+    },
+    netBookingChart: {
+        background: 'rgba(195, 0, 255, 0.75)',
+        border: 'rgba(255, 0, 0, 0.75)',
+        gradient: {
+            start: 'rgba(255, 50, 0, 0.8)',
+            end: 'rgba(255, 0, 50, 0.7)'
+        }
+    },
+    academySessionsChart: [
+        '#00FFFF',  // Neon cyan
+        '#FF00FF',  // Neon magenta
+        '#FF0000',  // Neon red
+        '#FFFF00',  // Neon yellow
+        '#FF9900',  // Neon orange
+        '#FF0099'   // Neon pink
+    ],
+    // Add the red-white gradient definition
+    redWhiteGradient: {
+        stops: [
+            { position: 0, color: 'rgba(255, 0, 0, 0.9)' },      // Vibrant red at top
+            { position: 0.5, color: 'rgba(255, 120, 120, 0.8)' }, // Pinkish red in middle
+            { position: 1, color: 'rgba(255, 230, 230, 0.7)' }    // Light pink/white at bottom
+        ]
+    }
+};
+
+
+    
+    // Function to calculate days left
     function calculateDaysLeft(dateString) {
         const tournamentDate = new Date(dateString);
         const today = new Date();
@@ -504,7 +532,7 @@
         return daysLeft;
     }
 
-    // Update days left and add appropriate styling
+    // Update the days left for each tournament with badge styling
     document.querySelectorAll('.days-left').forEach(element => {
         const tournamentDate = element.getAttribute('data-date');
         const daysLeft = calculateDaysLeft(tournamentDate);
@@ -519,13 +547,75 @@
             element.className = 'days-left badge badge-blue';
         }
     });
+    
+    
 
-    // Set Chart.js defaults for dark theme
-    Chart.defaults.color = '#b0b0b0';
-    Chart.defaults.borderColor = '#333';
 
+    // Progress Overview Chart - Monthly progress
+    var ctx2 = document.getElementById('progressChart').getContext('2d');
+
+<?php if (isset($data['sessionStats']['monthly_progress']) && !empty($data['sessionStats']['monthly_progress'])): ?>
+    var progressMonthLabels = [];
+    var progressData = [];
+    
+    <?php foreach ($data['sessionStats']['monthly_progress'] as $progress): ?>
+        progressMonthLabels.push('<?php echo date("M Y", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
+        progressData.push(<?php echo $progress->session_count; ?>);
+    <?php endforeach; ?>
+<?php else: ?>
+    var progressMonthLabels = ['No Data'];
+    var progressData = [0];
+<?php endif; ?>
+
+new Chart(ctx2, {
+    type: 'line',
+    data: {
+        labels: progressMonthLabels,
+        datasets: [{
+            label: 'Sessions Progress',
+            data: progressData,
+            borderColor: neonColors.progressChart.line,
+            backgroundColor: neonColors.progressChart.background,
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: neonColors.progressChart.line,
+            pointRadius: 4,
+            pointHoverRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { 
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+            title: {
+                display: true,
+                text: 'Last 5 Months',
+                color: '#b0b0b0',
+                font: {
+                    size: 12
+                }
+            }
+        }
+    }
+});
+    // Net Booking Summary Chart
     // Combined Chart for Session Summary and Net Booking Summary
-    var ctxCombined = document.getElementById('combinedChart').getContext('2d');
+    var ctxCombined = document.getElementById('netBookingChart').getContext('2d');
 
     // Process monthly data
     var monthLabels = [];
@@ -603,71 +693,68 @@
             }
         }
     });
+    // Academy Sessions Pie Chart
+    var ctx4 = document.getElementById('academySessionsChart').getContext('2d');
 
-    // Chart for Progress Overview
-    var ctxProgress = document.getElementById('progressChart').getContext('2d');
+    <?php if (isset($data['academySessionTypes']) && !empty($data['academySessionTypes'])): ?>
+    var sessionLabels = [];
+    var sessionData = [];
+    var backgroundColors = neonColors.academySessionsChart;
+    
+    <?php 
+    $i = 0;
+    foreach ($data['academySessionTypes'] as $type): 
+    ?>
+        sessionLabels.push('<?php echo htmlspecialchars($type->sessionType); ?>');
+        sessionData.push(<?php echo $type->session_count; ?>);
+    <?php 
+    $i++;
+    endforeach; 
+    ?>
+<?php else: ?>
+    var sessionLabels = ['Technical', 'Tactical', 'Fitness'];
+    var sessionData = [0, 0, 0];
+    var backgroundColors = neonColors.academySessionsChart.slice(0, 3);
+<?php endif; ?>
 
-    // Process monthly progress data
-    var progressMonthLabels = [];
-    var progressData = [];
 
-    <?php if (!empty($data['sessionStats']['monthly_progress'])): ?>
-        <?php foreach($data['sessionStats']['monthly_progress'] as $progress): ?>
-            progressMonthLabels.push('<?php echo date("M Y", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
-            progressData.push(<?php echo $progress->session_count; ?>);
-        <?php endforeach; ?>
-    <?php else: ?>
-        progressMonthLabels = ['No data'];
-        progressData = [0];
-    <?php endif; ?>
-
-    new Chart(ctxProgress, {
-        type: 'line',
+    new Chart(ctx4, {
+        type: 'pie',
         data: {
-            labels: progressMonthLabels,
+            labels: sessionLabels,
             datasets: [{
-                label: 'Sessions',
-                data: progressData,
-                borderColor: '#ff1744',
-                backgroundColor: 'rgba(255, 23, 68, 0.1)',
-                fill: true,
-                tension: 0.3,
-                pointBackgroundColor: '#ff1744',
-                pointRadius: 4,
-                pointHoverRadius: 6
+                data: sessionData,
+                backgroundColor: backgroundColors,
+                borderWidth: 1
             }]
         },
         options: {
             responsive: true,
             plugins: {
                 legend: {
-                    display: false
-                },
-                title: {
-                    display: true,
-                    text: 'Last 5 Months',
-                    color: '#b0b0b0',
-                    font: {
-                        size: 12
-                    }
-                }
-            },
-            scales: {
-                y: { 
-                    beginAtZero: true,
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
+                    position: 'right',
+                    labels: {
+                        boxWidth: 12,
+                        font: {
+                            size: 11
+                        }
                     }
                 },
-                x: {
-                    grid: {
-                        display: false
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            var label = context.label || '';
+                            var value = context.raw || 0;
+                            var total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            var percentage = Math.round((value / total) * 100);
+                            return label + ': ' + value + ' (' + percentage + '%)';
+                        }
                     }
                 }
             }
         }
     });
-</script>
+    </script>
 </body>
 <?php include APPROOT . '/views/components/footer.php'; ?>
 </html>

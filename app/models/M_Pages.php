@@ -221,7 +221,7 @@ public function getPlayerSessionStats($playerId) {
                     FROM privatesession 
                     WHERE playerId = :playerId 
                     AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
-                    AND status = 'Completed'
+                    AND status = 'Upcoming'
                     GROUP BY week_number
                     ORDER BY week_number");
   $this->db->bind(':playerId', $playerId);
@@ -251,7 +251,7 @@ public function getPlayerSessionStats($playerId) {
                     FROM privatesession 
                     WHERE playerId = :playerId 
                     AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
-                    AND status = 'Completed'
+                    AND status = 'Upcoming'
                     GROUP BY month_key, month_name
                     ORDER BY month_key ASC");
   $this->db->bind(':playerId', $playerId);
@@ -502,6 +502,24 @@ public function updateHourlyRates($normalRate, $executiveRate) {
   
   return $normalRateUpdated && $executiveRateUpdated;
 }
+
+
+// Add this new method to retrieve upcoming private sessions
+public function getUpcomingPrivateSessions($playerId) {
+  $this->db->query("SELECT ps.*, c.name as coachName 
+                   FROM privatesession ps
+                   LEFT JOIN coach c ON ps.coachId = c.coachId
+                   WHERE ps.playerId = :playerId 
+                   AND ps.date >= CURDATE()
+                   ORDER BY ps.date ASC, ps.startTime ASC
+                   LIMIT 2");
+  $this->db->bind(':playerId', $playerId);
+  return $this->db->resultSet();
+}
+
+
+
+
 
 
   }
