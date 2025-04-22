@@ -46,7 +46,7 @@
             <div class="item">
                 <img src="image/img1.png">
                 <div class="content">
-                    <div class="title">Discover the finest cricket training facilities at GPA!</div>
+                    <div class="title">Discover Premier Cricket Training Facilities at GPA</div>
                     <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Experience world-class cricket training at GPA, featuring top-notch facilities designed to elevate your skills and performance.
@@ -61,10 +61,10 @@
             <div class="item">
                 <img src="image/img2.png">
                 <div class="content">
-                    <div class="title">Personalized coaching.</div>
+                    <div class="title">Personalized Coaching</div>
                     <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
-                        "Experience tailored guidance with personalized coaching designed to unlock your potential, achieve goals, and inspire lasting growth and success."
+                        Experience tailored guidance with personalized coaching designed to unlock your potential, achieve goals, and inspire lasting growth and success.
                     </div>
                     <!-- <div class="buttons">
                         <button>SEE MORE</button>
@@ -75,7 +75,7 @@
             <div class="item">
                 <img src="image/img3.png">
                 <div class="content">
-                    <div class="title">Top-notch practice nets.</div>
+                    <div class="title">Premium Practice Nets</div>
                     <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Experience top-notch practice nets designed for unmatched performance, catering to cricket enthusiasts of all skill levels and ages!
@@ -89,7 +89,7 @@
             <div class="item">
                 <img src="image/img4.png">
                 <div class="content">
-                    <div class="title">Experience world-class training</div>
+                    <div class="title">Experience World-Class Training</div>
                     <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Elevate your skills with unparalleled training, designed to inspire growth, boost confidence, and unlock your full potential.
@@ -110,7 +110,7 @@
                         <!-- Name Slider -->
                     </div>
                     <div class="description">
-                        Training facilities
+                        Training Facilities
                     </div>
                 </div>
             </div>
@@ -121,7 +121,7 @@
                         <!-- Name Slider -->
                     </div>
                     <div class="description">
-                        Personalized coaching
+                        Personalized Coaching
                     </div>
                 </div>
             </div>
@@ -132,7 +132,7 @@
                         <!-- Name Slider -->
                     </div>
                     <div class="description">
-                        Top-notch practice nets
+                        Premium Practice Nets
                     </div>
                 </div>
             </div>
@@ -143,7 +143,7 @@
                         <!-- Name Slider -->
                     </div>
                     <div class="description">
-                        World-class training
+                        World-Class training
                     </div>
                 </div>
             </div>
@@ -230,8 +230,8 @@
         </div>
             <div class="text">
             <h2>Private Coaching</h2>
-            <p>Looking to improve your bowling, fix your back-lift, or get general advice?</p>
-            <p>Hire our top professional coaches for private coaching sessions.</p>
+            <p>Looking to improve your bowling technique, refine your batting form, or receive professional cricket advice?</p>
+            <p>Engage with our elite professional coaches for personalized, one-on-one coaching sessions.</p>
             <div class="button">
                 <a href="/Gpa-frontend/coaches">
                     View Coaches
@@ -258,12 +258,12 @@
 
         <div class="glass-container-3">
             <div class="image-3">
-                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/sema.jpg" alt="Promo Image">
+                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/home.png" alt="Promo Image">
             </div>
             <div class="text-3">
                 <h2>GPA Academy</h2>
-                <p>"Keep your plans on track and never miss an important moment."</p>
-                <p>Check your session schedule now to stay ahead and organized!</p>
+                <p>Maintain your training schedule and maximize every development opportunity.</p>
+                <p>Check your academy session schedule now to stay ahead and organized!</p>
                 <div class="button">
                     <a href="<?php echo URLROOT; ?>/pages/agecategory">
                         View Schedule
@@ -313,7 +313,7 @@
                 <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/academy/batball.jpg" alt="Promo Image">
             </div>
                 <div class="text-4">
-                <h2>Got that shopping mood kicking in? </h2>
+                <h2>Cricket Equipment Store</h2>
                 <p>Explore our store now and uncover a world of exciting products waiting just for you.</p>
                 <p>Be our academy member to access all our products</p>
                 <div class="button">
@@ -326,8 +326,8 @@
 
             <div class="glass-container-5">
             <div class="text-5">
-                <h2>Register Teams for upcoming tournaments </h2>
-                <p>Register as a team and be a part of our upcoming exciting cricketing tournaments!</p>
+                <h2>Tournament Registration</h2>
+                <p>Register your team for upcoming competitive cricket tournaments and challenge yourself against worthy opponents.</p>
                 <div class="button">
                     <a href="/Gpa-frontend/users">View More</a>
                 </div>
@@ -344,10 +344,10 @@
                     <img id="promo-image-black" src="/GPA-FrontEnd/public/images/tournament/banuka.jpg" alt="Promo Image">
                 </div>
                 <div class="text-6">
-                    <h2>Past tournaments & Matches</h2>
+                    <h2>Past Tournaments & Matches</h2>
                     <p>Explore clicks of some past tournaments held at Grand Park Arena.</p>
                     <div class="button">
-                        <a href="<?php echo URLROOT; ?>/GPA-FrontEnd/pages/pastTournamentsAndMatches">
+                        <a href="/GPA-FrontEnd/pages/pastTournamentsAndMatches">
                             View More
                         </a>
                 </div>
@@ -356,16 +356,16 @@
 
             <div class="glass-container-7">
             <div class="text-7">
+                <h2>Spacious Outdoor Area </h2>
                 <p>Create Unforgettable Moments! </p>
-                <h2>Book our spacious outdoor venue </h2>
-                <p>for thrilling softball matches, vibrant parties, or special celebrations.</p>
+                <p>Reserve our expansive outdoor facility for cricket matches, corporate events, or special celebrations.</p>
                 <div class="button">
                     <a href="/Gpa-frontend/users">Book Now</a>
                 </div>
             </div>
 
             <div class="image-7">
-                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/grand-park-arena.png" alt="Promo Image">
+                <img id="promo-image-grey" src="/GPA-FrontEnd/public/images/outdoor.jpg" alt="Promo Image">
             </div>
         </div>
         </div>
