@@ -124,6 +124,8 @@ button:hover {
   background-color:rgb(98, 98, 98);
 }
 
+
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -171,7 +173,13 @@ tr:hover {
   padding: 16px;
 }
 
-
+.input-note {
+        display: block;
+        font-size: 12px;
+        color: #999;
+        margin-top: 4px;
+        font-style: italic;
+    }
 
 /* Flash messages */
 .alert {
@@ -186,7 +194,62 @@ tr:hover {
   border: 1px solid #c3e6cb;
 }
 
-
+.popup-message {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 1000;
+        padding: 12px 20px;
+        border-radius: 5px;
+        color: white;
+        display: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        max-width: 350px;
+    }
+    
+    .popup-message.success {
+        background-color: rgb(11, 123, 11);
+        border-left: 5px solid rgb(12, 80, 12);
+    }
+    
+    .popup-message.error {
+        background-color: rgb(149, 2, 2);
+        border-left: 5px solid rgb(120, 0, 0);
+    }
+    
+    .popup-message-text {
+        display: inline-block;
+        margin-right: 15px;
+    }
+    
+    .popup-message-close {
+        cursor: pointer;
+        float: right;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    
+    .popup-message-close:hover {
+        color: #ddd;
+    }
+    
+    /* Animation for popup */
+    @keyframes slideIn {
+        from {
+            right: -100px;
+            opacity: 0;
+        }
+        to {
+            right: 20px;
+            opacity: 1;
+        }
+    }
+    
+    .popup-message.show {
+        display: block;
+        animation: slideIn 0.5s forwards;
+    }
 
 @media (max-width: 600px) {
   .form-group, .price-input {
@@ -217,6 +280,7 @@ tr:hover {
                     id="venue-name" 
                     placeholder="Enter venue name"
                 >
+                <small class="input-note">For nets, use format 'Net #' (e.g., Net A)</small>
             </div>
             <div class="form-group price-input">
                 <label for="venue-price">Price per Hour (Rs.)</label>
@@ -227,8 +291,9 @@ tr:hover {
                     min="0"
                     step="0.01"
                 >
+                <small class="input-note">Enter 0 if no fixed price</small>
             </div>
-            <button id="add-venue-btn">Add Venue</button>
+            <button id="add-venue-btn" style="margin-bottom: 24px;">Add Venue</button>
         </div>
     </div>
     
@@ -246,7 +311,10 @@ tr:hover {
             <!-- Venues will be added here dynamically -->
         </tbody>
     </table>
-    
+    <div id="popup-message" class="popup-message">
+      <span class="popup-message-text"></span>
+      <span class="popup-message-close">&times;</span>
+  </div>
     
 </div>
 
@@ -256,7 +324,6 @@ tr:hover {
     const venuePriceInput = document.getElementById('venue-price');
     const addVenueBtn = document.getElementById('add-venue-btn');
     const venuesList = document.getElementById('venues-list');
-    const totalNetElement = document.getElementById('total-net');
     
     // Add event listeners
     addVenueBtn.addEventListener('click', addVenue);
@@ -264,6 +331,26 @@ tr:hover {
     // Load venues from database on page load
     document.addEventListener('DOMContentLoaded', loadVenues);
     
+    function showPopupMessage(message, type = 'success') {
+        const popup = document.getElementById('popup-message');
+        const messageText = popup.querySelector('.popup-message-text');
+        
+        // Set message and type
+        messageText.textContent = message;
+        popup.className = 'popup-message ' + type;
+        popup.classList.add('show');
+        
+        // Auto-hide after 5 seconds
+        setTimeout(() => {
+            popup.classList.remove('show');
+        }, 5000);
+    }
+    
+    // Event listener for close button
+    document.querySelector('.popup-message-close').addEventListener('click', () => {
+        document.getElementById('popup-message').classList.remove('show');
+    });
+
     // Functions
     async function loadVenues() {
         try {
@@ -272,7 +359,6 @@ tr:hover {
             
             if (data.status === 'success') {
                 renderVenues(data.venues);
-                updateTotalNet(data.totalNet);
             } else {
                 console.error('Error loading venues:', data.message);
             }
@@ -285,35 +371,47 @@ tr:hover {
         const name = venueNameInput.value.trim();
         const price = parseFloat(venuePriceInput.value);
         
-        if (name && price > 0) {
-            try {
-                const response = await fetch('<?php echo URLROOT; ?>/VenueManagement/addAjax', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        name: name,
-                        price: price
-                    })
-                });
+        if (!name) {
+            showPopupMessage('Please enter a venue name', 'error');
+            return;
+        }
+        
+        if (isNaN(price) || price < 0) {
+            showPopupMessage('Price must be zero or a positive number', 'error');
+            return;
+        }
+        
+        try {
+            const response = await fetch('<?php echo URLROOT; ?>/VenueManagement/addAjax', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    price: price
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                // Clear form
+                venueNameInput.value = '';
+                venuePriceInput.value = '';
                 
-                const data = await response.json();
+                // Update UI
+                renderVenues(data.venues);
                 
-                if (data.status === 'success') {
-                    // Clear form
-                    venueNameInput.value = '';
-                    venuePriceInput.value = '';
-                    
-                    // Update UI
-                    renderVenues(data.venues);
-                    updateTotalNet(data.totalNet);
-                } else {
-                    console.error('Error adding venue:', data.message);
-                }
-            } catch (error) {
-                console.error('Error in venue submission:', error);
+                // Show success message
+                showPopupMessage('Venue added successfully');
+            } else {
+                // Show error message
+                showPopupMessage(data.message || 'Error adding venue', 'error');
             }
+        } catch (error) {
+            console.error('Error in venue submission:', error);
+            showPopupMessage('Failed to add venue', 'error');
         }
     }
     
@@ -327,14 +425,16 @@ tr:hover {
             
             if (data.status === 'success') {
                 renderVenues(data.venues);
-                updateTotalNet(data.totalNet);
+                showPopupMessage('Venue deleted successfully');
             } else {
-                console.error('Error deleting venue:', data.message);
+                showPopupMessage(data.message || 'Error deleting venue', 'error');
             }
         } catch (error) {
             console.error('Error in delete request:', error);
+            showPopupMessage('Failed to delete venue', 'error');
         }
     }
+
     
     function renderVenues(venues) {
         // Clear current list
@@ -373,9 +473,7 @@ tr:hover {
         });
     }
     
-    function updateTotalNet(total) {
-        totalNetElement.textContent = `$${parseFloat(total).toFixed(2)}`;
-    }
+    
 </script>
 
     

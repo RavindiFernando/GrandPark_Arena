@@ -64,10 +64,5 @@ class M_VenueManagement {
         }
     }
 
-    // Calculate total net
-    public function getTotalNet() {
-        $this->db->query('SELECT SUM(price) as total FROM Venue');
-        $row = $this->db->single();
-        return $row->total ?? 0;
-    }
+
 }

@@ -75,7 +75,7 @@
             <div class="item">
                 <img src="image/img3.png">
                 <div class="content">
-                    <div class="title">top-notch practice nets.</div>
+                    <div class="title">Top-notch practice nets.</div>
                     <!-- <div class="topic">-GPA-</div> -->
                     <div class="des">
                         Experience top-notch practice nets designed for unmatched performance, catering to cricket enthusiasts of all skill levels and ages!
