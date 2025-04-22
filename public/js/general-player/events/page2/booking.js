@@ -200,12 +200,14 @@ document.addEventListener("DOMContentLoaded", function() {
                 dateElement.addEventListener('mouseleave', hideBookingDetails);
                 
                 console.log('Added tooltip to date:', fullDate); // Debug log
-            } else if (diffDays >= 0 && diffDays <= 2) {
+            } else if (diffDays >= 0 && diffDays <= 0) {
                 // Add yellow styling for next 3 days (including today)
+                
                 dateElement.classList.add('restricted-date');
                 dateElement.style.backgroundColor = 'rgba(255, 255, 0, 0.2)';
                 dateElement.style.pointerEvents = 'none';
                 dateElement.style.color = '#999';
+
             } else {
                 // Reset styling for available dates
                 dateElement.classList.remove('confirmed-date', 'restricted-date');

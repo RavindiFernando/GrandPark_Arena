@@ -146,29 +146,30 @@ class Chat_model
 
 
 
-    public function searchAllCoaches($searchTerm)
-    {
-        $this->db->query("SELECT coachId, name 
-                          FROM coach 
-                          WHERE LOWER(name) LIKE LOWER(:searchTerm)");
-        $this->db->bind(':searchTerm', "%$searchTerm%");
-        return $this->db->resultSet();
-    }
-
-    public function searchAllPlayers($searchTerm)
-    {
-        $this->db->query("SELECT p.playerId, p.firstName, p.lastName, p.playerType,
-                          (SELECT COUNT(*) FROM chat_messages 
-                           WHERE sender_id = p.playerId 
-                           AND receiver_id = :currentUserId 
-                           AND is_read = 0) as unreadCount
-                          FROM player p 
+    public function searchAllPlayers($searchTerm) {
+        $this->db->query("SELECT p.playerId, p.firstName, p.lastName, p.playerType
+                          FROM player p
                           JOIN users u ON p.playerId = u.userId
                           WHERE LOWER(CONCAT(p.firstName, ' ', p.lastName)) LIKE LOWER(:searchTerm)
                           AND u.userType IN ('General-Player', 'Academy-Player')
                           ORDER BY p.firstName");
+        
         $this->db->bind(':searchTerm', "%$searchTerm%");
-        $this->db->bind(':currentUserId', $_SESSION['user_id']);
+        
         return $this->db->resultSet();
     }
+    
+    public function searchAllCoaches($searchTerm) {
+        $this->db->query("SELECT c.coachId, c.name
+                          FROM coach c
+                          JOIN users u ON c.coachId = u.userId
+                          WHERE LOWER(c.name) LIKE LOWER(:searchTerm)
+                          AND u.userType = 'Coach'
+                          ORDER BY c.name");
+        
+        $this->db->bind(':searchTerm', "%$searchTerm%");
+        
+        return $this->db->resultSet();
+    }
+    
 }

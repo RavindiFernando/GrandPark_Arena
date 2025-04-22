@@ -114,13 +114,13 @@
         .metric-value {
             font-size: 32px;
             font-weight: 700;
-            color: #9B0000;
+            color: #fff;
             margin: 5px 0;
         }
 
         .metric-label {
             font-size: 14px;
-            color: #b0b0b0;
+            color: #fff;
             margin-bottom: 5px;
         }
 
@@ -189,7 +189,7 @@
 
         .badge-red {
             background-color: rgba(155, 0, 0, 0.2);
-            color: #9B0000;
+            color: #fff;
         }
 
         /* Coaches styling */
@@ -241,7 +241,7 @@
 
         .sessions-booked {
             font-size: 14px;
-            color: #9B0000;
+            color:rgb(230, 190, 190);
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -439,6 +439,51 @@
     Chart.defaults.color = '#b0b0b0';
     Chart.defaults.borderColor = '#333';
     
+    const neonColors = {
+    sessionsChart: {
+        background: 'rgba(223, 55, 55, 0.68)',
+        border: 'rgb(255, 25, 0)',
+        gradient: {
+            start: 'rgba(0, 255, 255, 0.2)',
+            end: 'rgba(0, 150, 255, 0.7)'
+        }
+    },
+    progressChart: {
+        line: 'rgb(214, 199, 199)',
+        background: 'rgba(223, 55, 55, 0.68)',
+        gradient: {
+            start: 'rgba(255, 0, 255, 0.8)',
+            end: 'rgba(200, 0, 255, 0.4)'
+        }
+    },
+    netBookingChart: {
+        background: 'rgba(195, 0, 255, 0.75)',
+        border: 'rgba(255, 0, 0, 0.75)',
+        gradient: {
+            start: 'rgba(255, 50, 0, 0.8)',
+            end: 'rgba(255, 0, 50, 0.7)'
+        }
+    },
+    academySessionsChart: [
+        '#00FFFF',  // Neon cyan
+        '#FF00FF',  // Neon magenta
+        '#FF0000',  // Neon red
+        '#FFFF00',  // Neon yellow
+        '#FF9900',  // Neon orange
+        '#FF0099'   // Neon pink
+    ],
+    // Add the red-white gradient definition
+    redWhiteGradient: {
+        stops: [
+            { position: 0, color: 'rgba(255, 0, 0, 0.9)' },      // Vibrant red at top
+            { position: 0.5, color: 'rgba(255, 120, 120, 0.8)' }, // Pinkish red in middle
+            { position: 1, color: 'rgba(255, 230, 230, 0.7)' }    // Light pink/white at bottom
+        ]
+    }
+};
+
+
+    
     // Function to calculate days left
     function calculateDaysLeft(dateString) {
         const tournamentDate = new Date(dateString);
@@ -487,8 +532,8 @@ new Chart(ctx1, {
         datasets: [{
             label: 'Private Coaching Sessions',
             data: coachingData,
-            backgroundColor: 'rgba(155, 0, 0, 0.7)',
-            borderColor: 'rgba(155, 0, 0, 1)',
+            backgroundColor: neonColors.sessionsChart.background,
+            borderColor: neonColors.sessionsChart.border,
             borderWidth: 1,
             borderRadius: 5
         }]
@@ -554,11 +599,11 @@ new Chart(ctx2, {
         datasets: [{
             label: 'Sessions Progress',
             data: progressData,
-            borderColor: '#9B0000',
-            backgroundColor: 'rgba(155, 0, 0, 0.1)',
+            borderColor: neonColors.progressChart.line,
+            backgroundColor: neonColors.progressChart.background,
             fill: true,
             tension: 0.3,
-            pointBackgroundColor: '#9B0000',
+            pointBackgroundColor: neonColors.progressChart.line,
             pointRadius: 4,
             pointHoverRadius: 6
         }]
@@ -608,7 +653,13 @@ new Chart(ctx2, {
     var netBookingLabels = ['No Data'];
     var netBookingData = [0];
 <?php endif; ?>
+var redWhiteGradient = ctx3.createLinearGradient(0, 0, 0, 400);
+// Apply the color stops from your neonColors object
+neonColors.redWhiteGradient.stops.forEach(stop => {
+    redWhiteGradient.addColorStop(stop.position, stop.color);
+});
 
+// Then use this gradient in your chart
 new Chart(ctx3, {
     type: 'bar',
     data: {
@@ -616,8 +667,8 @@ new Chart(ctx3, {
         datasets: [{
             label: 'Net Bookings',
             data: netBookingData,
-            backgroundColor: 'rgba(180, 180, 180, 0.5)',
-            borderColor: 'rgba(180, 180, 180, 0.8)',
+            backgroundColor: redWhiteGradient, // Use the gradient here
+            borderColor: neonColors.netBookingChart.border,
             borderWidth: 1,
             borderRadius: 5
         }]
@@ -656,25 +707,26 @@ new Chart(ctx3, {
     var ctx4 = document.getElementById('academySessionsChart').getContext('2d');
 
     <?php if (isset($data['academySessionTypes']) && !empty($data['academySessionTypes'])): ?>
-        var sessionLabels = [];
-        var sessionData = [];
-        var backgroundColors = ['#9B0000', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'];
-        
-        <?php 
-        $i = 0;
-        foreach ($data['academySessionTypes'] as $type): 
-        ?>
-            sessionLabels.push('<?php echo htmlspecialchars($type->sessionType); ?>');
-            sessionData.push(<?php echo $type->session_count; ?>);
-        <?php 
-        $i++;
-        endforeach; 
-        ?>
-    <?php else: ?>
-        var sessionLabels = ['Technical', 'Tactical', 'Fitness'];
-        var sessionData = [0, 0, 0];
-        var backgroundColors = ['#9B0000', '#36A2EB', '#FFCE56'];
-    <?php endif; ?>
+    var sessionLabels = [];
+    var sessionData = [];
+    var backgroundColors = neonColors.academySessionsChart;
+    
+    <?php 
+    $i = 0;
+    foreach ($data['academySessionTypes'] as $type): 
+    ?>
+        sessionLabels.push('<?php echo htmlspecialchars($type->sessionType); ?>');
+        sessionData.push(<?php echo $type->session_count; ?>);
+    <?php 
+    $i++;
+    endforeach; 
+    ?>
+<?php else: ?>
+    var sessionLabels = ['Technical', 'Tactical', 'Fitness'];
+    var sessionData = [0, 0, 0];
+    var backgroundColors = neonColors.academySessionsChart.slice(0, 3);
+<?php endif; ?>
+
 
     new Chart(ctx4, {
         type: 'pie',

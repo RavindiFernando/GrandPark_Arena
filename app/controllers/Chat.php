@@ -75,6 +75,27 @@ class Chat extends Controller {
             echo json_encode(['success' => $result]);
         }
     }
+
+    public function search() {
+        if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['term'])) {
+            $searchTerm = $_GET['term'];
+            $chatModel = $this->model('Chat_model');
+            
+            // Check user role and search accordingly
+            if ($_SESSION['user_role'] === 'Coach') {
+                // Coaches search for players
+                $results = $chatModel->searchAllPlayers($searchTerm);
+            } else {
+                // Players search for coaches
+                $results = $chatModel->searchAllCoaches($searchTerm);
+            }
+            
+            header('Content-Type: application/json');
+            echo json_encode($results);
+            exit;
+        }
+    }
+    
     public function searchCoaches() {
         if (isset($_GET['term'])) {
             $coaches = $this->chatModel->searchAllCoaches($_GET['term']);
@@ -82,11 +103,17 @@ class Chat extends Controller {
         }
     }
     public function searchPlayers() {
-        if (isset($_GET['term'])) {
-            $players = $this->chatModel->searchAllPlayers($_GET['term']);
+        if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['term'])) {
+            $searchTerm = $_GET['term'];
+            $chatModel = $this->model('Chat_model');
+            $players = $chatModel->searchAllPlayers($searchTerm);
+            
+            header('Content-Type: application/json');
             echo json_encode($players);
+            exit;
         }
     }
+    
     public function messages() {
     // Ensure only JSON is returned
     header('Content-Type: application/json');

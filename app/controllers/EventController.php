@@ -148,9 +148,15 @@ public function bookEvent()
                 $this->view('general-player/events/page2', $data);
                 return;
             }
+/*
+            if ($daysDifference <= 1) {
+                $data['date_err'] = 'Bookings must be made at least 2 days in advance.';
+                $this->view('general-player/events/page2', $data);
+                return;
+            }*/
 
-            if ($daysDifference <= 2) {
-                $data['date_err'] = 'Bookings must be made at least 3 days in advance.';
+            if ($daysDifference <= 0) {
+                $data['date_err'] = 'Bookings must be made at least 1 days in advance.';
                 $this->view('general-player/events/page2', $data);
                 return;
             }

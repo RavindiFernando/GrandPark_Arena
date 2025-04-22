@@ -5,12 +5,42 @@
     background: #1a1a1a;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+     overflow-y: auto;
 }
 
+
+
+
 .notification-container {
-    max-width: 1200px;
+    max-width: 1500px;
     margin: 80px auto 30px;
-    padding: 30px;
+    padding: 280px;
+    /* Add these properties for scrolling */
+    max-height: calc(100vh - 150px); /* Subtract navbar and margins */
+    overflow-y: auto; /* Enable vertical scrolling */
+    /* Hide scrollbar but maintain functionality */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+    width: 500%;
+}
+
+.notification-container::-webkit-scrollbar {
+    display: none;
+}
+
+.notification-container::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 10px;
+}
+
+.notification-container::-webkit-scrollbar-thumb {
+    background: #FF6B6B;
+    border-radius: 10px;
+}
+
+.notification-container::-webkit-scrollbar-thumb:hover {
+    background: #FF4757;
 }
 
 .notification-container h2 {
@@ -125,6 +155,7 @@
         font-size: 28px;
     }
 }
+
 
 </style>
 
