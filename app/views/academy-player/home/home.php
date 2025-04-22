@@ -57,10 +57,10 @@
         .dashboard-grid {
             display: grid;
             grid-template-areas:
-                "events achievements sessions tournaments"
-                "progress net-booking academy-sessions academy-sessions"
-                "coaches coaches coaches coaches";
-            grid-template-columns: 1fr 1fr 1fr 1fr;
+                "events sessions tournaments"
+                "progress net-booking academy-sessions"
+                "coaches coaches coaches";
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 24px;
         }
 
@@ -94,7 +94,6 @@
 
         /* Dashboard cards */
         .box-events { grid-area: events; }
-        .box-achievements { grid-area: achievements; }
         .box-tournaments { grid-area: tournaments; }
         .box-sessions { grid-area: sessions; }
         .box-progress { grid-area: progress; }
@@ -102,7 +101,7 @@
         .box-academy-sessions { grid-area: academy-sessions; }
         .box-coaches { 
             grid-area: coaches;
-            grid-column: span 4;
+            grid-column: span 3;
         }
 
         /* Chart styling */
@@ -277,10 +276,9 @@
         @media (max-width: 1200px) {
             .dashboard-grid {
                 grid-template-areas:
-                    "events achievements"
-                    "sessions tournaments"
+                    "events sessions"
                     "progress net-booking"
-                    "academy-sessions academy-sessions"
+                    "tournaments academy-sessions"
                     "coaches coaches";
                 grid-template-columns: 1fr 1fr;
             }
@@ -294,7 +292,6 @@
             .dashboard-grid {
                 grid-template-areas:
                     "events"
-                    "achievements"
                     "sessions"
                     "progress"
                     "net-booking"
@@ -308,6 +305,29 @@
                 grid-column: span 1;
             }
         }
+
+        .session-item {
+    background: #252525;
+    border-radius: 10px;
+    
+    border-left: 4px solid #9B0000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 12px;
+    transition: transform 0.2s;
+}
+
+.session-item:hover {
+    transform: translateX(3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.session-item .metric-label {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #d0d0d0;
+    margin-left: 8px;
+}
+
     </style>
 </head>
 <body>
@@ -327,58 +347,79 @@
         
         <div class="dashboard-grid">
             <!-- Events Box -->
+             <!--
             <div class="box box-events">
                 <h4>Events</h4>
                 <div class="metric-container">
+                    <div class="metric-label">Events Booked</div>
+                    <div class="metric-value">
+                        <?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?>
+                    </div>
+                </div>
+                <div class="metric-container">
                     <div class="metric-label">Upcoming Events</div>
-                    <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?></div>
-                    
-                </div>
-                <div class="metric-container">
-                    <div class="metric-label">Completed Events </div>
-                    <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
+                    <div class="metric-value">
+                        <?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?>
+                    </div>
                     <span class="badge badge-red">This Month</span>
                 </div>
+            </div>-->
+<!--yes-->
+            <div class="box box-events">
+            <h4>Events</h4>
+            <div class="metric-container">
+                <div class="metric-label">Upcoming Events</div>
+                <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?></div>
+                
             </div>
-            
-            <!-- NEW Achievements Box (Copy of Events Box) -->
-            <div class="box box-achievements">
-                <h4>Achievements</h4>
-                <div class="metric-container">
-                    <div class="metric-label">Total Achievements</div>
-                    <div class="metric-value"><?php echo isset($data['achievements']) ? $data['achievements']['total'] : 0; ?></div>
-                    
-                </div>
-                <div class="metric-container">
-                    <div class="metric-label">Recent Awards</div>
-                    <div class="metric-value"><?php echo isset($data['achievements']) ? $data['achievements']['recent'] : 0; ?></div>
-                    <span class="badge badge-red">This Month</span>
-                </div>
+            <div class="metric-container">
+                <div class="metric-label">Completed Events </div>
+                <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
+                <span class="badge badge-red">This Month</span>
             </div>
+
+        </div>
             
             <!-- Sessions Box -->
-            <div class="box box-sessions">
-                <h4>Session Summary - <?php echo date('F Y'); ?></h4>
-                <canvas id="sessionsChart"></canvas>
+<!-- Sessions Box -->
+<div class="box box-sessions">
+    <h4>Upcoming sessions - <?php echo date('F Y'); ?></h4>
+    <?php if (!empty($data['upcomingSessions'])): ?>
+        <?php foreach ($data['upcomingSessions'] as $session): ?>
+            <div class="session-item">
+                <div class="metric-label">Date: <?php echo date('d M Y', strtotime($session->date)); ?></div>
+                <div class="metric-label">Time: <?php echo date('h:i A', strtotime($session->startTime));  ?></div>
+                <div class="metric-label">Coach: <?php echo htmlspecialchars($session->coachName); ?></div>
+                <div class="metric-label">Type: <?php echo htmlspecialchars($session->type); ?></div>
+                <div class="metric-label">Venue: <?php echo htmlspecialchars($session->venue); ?></div>
+                <hr style="border-color: #333; margin: 10px 0;">
             </div>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <div class="metric-label">No upcoming sessions scheduled.</div>
+    <?php endif; ?>
+</div>
+
+
             
             <!-- Tournaments Box -->
             <div class="box box-tournaments">
-                <h4>Upcoming Tournaments</h4>
-                <div class="tournament-list">
-                    <?php if (!empty($data['tournaments'])): ?>
-                        <?php foreach ($data['tournaments'] as $tournament): ?>
-                            <div class="tournament">
-                                <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
-                                <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
-                                <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <p>No upcoming tournaments.</p>
-                    <?php endif; ?>
+    <h4>Upcoming Tournaments</h4>
+    <div class="tournament-list">
+        <?php if (!empty($data['tournaments'])): ?>
+            <?php foreach ($data['tournaments'] as $tournament): ?>
+                <div class="tournament">
+                    <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                    <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                    <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
                 </div>
-            </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No upcoming tournaments.</p>
+        <?php endif; ?>
+    </div>
+</div>
+
             
             <!-- Progress Box -->
             <div class="box box-progress">
@@ -400,7 +441,7 @@
             
             <!-- Net Booking Summary Box -->
             <div class="box box-net-booking">
-                <h4>Net Booking Summary - <?php echo date('F Y'); ?></h4>
+                <h4>Net Booking & Private Coaching Summary - <?php echo date('F Y'); ?></h4>
                 <canvas id="netBookingChart"></canvas>
             </div>
             
@@ -507,71 +548,7 @@
         }
     });
     
-    // Sessions Summary Chart - Weekly data
-    var ctx1 = document.getElementById('sessionsChart').getContext('2d');
-
-<?php if (isset($data['sessionStats']['monthly_data']) && !empty($data['sessionStats']['monthly_data'])): ?>
-    var monthLabels = [];
-    var coachingData = [];
     
-    <?php foreach ($data['sessionStats']['monthly_data'] as $month): ?>
-        monthLabels.push('<?php echo $month->month_name; ?>');
-        coachingData.push(<?php echo $month->coaching_sessions ?? 0; ?>);
-    <?php endforeach; ?>
-<?php else: ?>
-    var monthLabels = ['No Data'];
-    var coachingData = [0];
-<?php endif; ?>
-
-new Chart(ctx1, {
-    type: 'bar',
-    data: {
-        labels: monthLabels,
-        datasets: [{
-            label: 'Private Coaching Sessions',
-            data: coachingData,
-            backgroundColor: neonColors.sessionsChart.background,
-            borderColor: neonColors.sessionsChart.border,
-            borderWidth: 1,
-            borderRadius: 5
-        }]
-    },
-    options: {
-        responsive: true,
-        scales: {
-            y: { 
-                beginAtZero: true,
-                grid: {
-                    color: 'rgba(255, 255, 255, 0.05)'
-                }
-            },
-            x: {
-                grid: {
-                    display: false
-                }
-            }
-        },
-        plugins: {
-            legend: {
-                position: 'bottom',
-                labels: {
-                    boxWidth: 12,
-                    font: {
-                        size: 11
-                    }
-                }
-            },
-            title: {
-                display: true,
-                text: 'Last 5 Months',
-                color: '#b0b0b0',
-                font: {
-                    size: 12
-                }
-            }
-        }
-    }
-});
 
 
     // Progress Overview Chart - Monthly progress
@@ -637,70 +614,85 @@ new Chart(ctx2, {
     }
 });
     // Net Booking Summary Chart
-    var ctx3 = document.getElementById('netBookingChart').getContext('2d');
+    // Combined Chart for Session Summary and Net Booking Summary
+    var ctxCombined = document.getElementById('netBookingChart').getContext('2d');
 
-<?php if (isset($data['sessionStats']['monthly_data']) && !empty($data['sessionStats']['monthly_data'])): ?>
-    var netBookingLabels = [];
+    // Process monthly data
+    var monthLabels = [];
+    var coachingData = [];
     var netBookingData = [];
-    
-    <?php foreach ($data['sessionStats']['monthly_data'] as $month): ?>
-        netBookingLabels.push('<?php echo $month->month_name; ?>');
-        netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
-    <?php endforeach; ?>
-<?php else: ?>
-    var netBookingLabels = ['No Data'];
-    var netBookingData = [0];
-<?php endif; ?>
-var redWhiteGradient = ctx3.createLinearGradient(0, 0, 0, 400);
-// Apply the color stops from your neonColors object
-neonColors.redWhiteGradient.stops.forEach(stop => {
-    redWhiteGradient.addColorStop(stop.position, stop.color);
-});
 
-// Then use this gradient in your chart
-new Chart(ctx3, {
-    type: 'bar',
-    data: {
-        labels: netBookingLabels,
-        datasets: [{
-            label: 'Net Bookings',
-            data: netBookingData,
-            backgroundColor: redWhiteGradient, // Use the gradient here
-            borderColor: neonColors.netBookingChart.border,
-            borderWidth: 1,
-            borderRadius: 5
-        }]
-    },
-    options: {
-        responsive: true,
-        scales: {
-            y: { 
-                beginAtZero: true,
-                grid: {
-                    color: 'rgba(255, 255, 255, 0.05)'
+    <?php if (!empty($data['sessionStats']['monthly_data'])): ?>
+        <?php foreach($data['sessionStats']['monthly_data'] as $month): ?>
+            monthLabels.push('<?php echo $month->month_name; ?>');
+            coachingData.push(<?php echo $month->coaching_sessions ?? 0; ?>);
+            netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
+        <?php endforeach; ?>
+    <?php else: ?>
+        monthLabels = ['No Data'];
+        coachingData = [0];
+        netBookingData = [0];
+    <?php endif; ?>
+
+    new Chart(ctxCombined, {
+        type: 'bar',
+        data: {
+            labels: monthLabels,
+            datasets: [
+                {
+                    label: 'Coaching Sessions',
+                    data: coachingData,
+                    backgroundColor: 'rgba(255, 23, 68, 0.7)',
+                    borderColor: 'rgba(255, 23, 68, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5
+                },
+                {
+                    label: 'Net Bookings',
+                    data: netBookingData,
+                    backgroundColor: 'rgba(180, 180, 180, 0.5)',
+                    borderColor: 'rgba(180, 180, 180, 0.8)',
+                    borderWidth: 1,
+                    borderRadius: 5
                 }
-            },
-            x: {
-                grid: {
-                    display: false
-                }
-            }
+            ]
         },
-        plugins: {
-            legend: {
-                display: false
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        font: {
+                            size: 11
+                        }
+                    }
+                },
+                title: {
+                    display: true,
+                    text: 'Last 5 Months',
+                    color: '#b0b0b0',
+                    font: {
+                        size: 12
+                    }
+                }
             },
-            title: {
-                display: true,
-                text: 'Last 5 Months',
-                color: '#b0b0b0',
-                font: {
-                    size: 12
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
                 }
             }
         }
-    }
-});
+    });
     // Academy Sessions Pie Chart
     var ctx4 = document.getElementById('academySessionsChart').getContext('2d');
 

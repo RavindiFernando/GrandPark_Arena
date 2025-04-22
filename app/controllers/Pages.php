@@ -351,52 +351,54 @@ class Pages extends Controller
 
     public function generalplayerdashboard()
     {
-        // $events = $this->pagesModel->getEvents();
         $tournaments = $this->pagesModel->getUpcomingTournaments();
         $topCoaches = $this->pagesModel->getTopCoaches();
-
-        // Get player session stats
-        $playerId = $_SESSION['user_id'];
-        $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
-        $playerEvents = $this->pagesModel->getEventsByPlayerId($playerId);
-
-        $data = [
-            'events2' => $playerEvents,
-            'tournaments' => $tournaments,
-            'coaches' => $topCoaches,
-            'sessionStats' => $sessionStats
-        ];
-
-        $this->view('general-player/home/home', $data);
-    }
-
-
-    public function academyplayerdashboard()
-    {
-        // Load the academystore.php file as a view
-        //require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/app/views/academy-player/academy/home.php';
-
-        //$events = $this->pagesModel->getEvents();
-        $tournaments = $this->pagesModel->getUpcomingTournaments();
-        $topCoaches = $this->pagesModel->getTopCoaches();
-
-
+    
         // Get player session stats
         $playerId = $_SESSION['user_id'];
         $playerEvents = $this->pagesModel->getEventsByPlayerId($playerId);
         $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
         $academySessionTypes = $this->pagesModel->getAcademySessionTypes($playerId);
-
+        $upcomingSessions = $this->pagesModel->getUpcomingPrivateSessions($playerId);
+    
         $data = [
             'events2' => $playerEvents,
             'tournaments' => $tournaments,
             'coaches' => $topCoaches,
             'sessionStats' => $sessionStats,
-            'academySessionTypes' => $academySessionTypes
+            'academySessionTypes' => $academySessionTypes,
+            'upcomingSessions' => $upcomingSessions
         ];
+    
+        $this->view('general-player/home/home', $data);
+    }
+     
 
+
+    public function academyplayerdashboard()
+    {
+        $tournaments = $this->pagesModel->getUpcomingTournaments();
+        $topCoaches = $this->pagesModel->getTopCoaches();
+    
+        // Get player session stats
+        $playerId = $_SESSION['user_id'];
+        $playerEvents = $this->pagesModel->getEventsByPlayerId($playerId);
+        $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
+        $academySessionTypes = $this->pagesModel->getAcademySessionTypes($playerId);
+        $upcomingSessions = $this->pagesModel->getUpcomingPrivateSessions($playerId);
+    
+        $data = [
+            'events2' => $playerEvents,
+            'tournaments' => $tournaments,
+            'coaches' => $topCoaches,
+            'sessionStats' => $sessionStats,
+            'academySessionTypes' => $academySessionTypes,
+            'upcomingSessions' => $upcomingSessions
+        ];
+    
         $this->view('academy-player/home/home', $data);
     }
+    
 
     public function processFeePayment()
     {
