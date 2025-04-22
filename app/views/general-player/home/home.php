@@ -42,8 +42,6 @@
             transform: translateY(-2px);
         }
 
-
-
         header h3 {
             margin: 0;
             font-size: 20px;
@@ -62,7 +60,7 @@
             grid-template-areas:
                 "rating reviews sentiment"
                 "sessions-net progress events"
-                "stats stats tournaments";
+                "stats tournaments coaches";
             grid-template-columns: 1fr 1fr 1fr;
             gap: 24px;
         }
@@ -95,7 +93,6 @@
 
         .box-stats {
             grid-area: stats;
-            grid-column: span 2;
         }
 
         .box-tournaments {
@@ -112,7 +109,6 @@
 
         .box-coaches {
             grid-area: coaches;
-            grid-column: span 2;
         }
 
         /* Chart styling */
@@ -210,14 +206,16 @@
             padding: 0;
             margin: 0;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            max-height: 250px;
+            overflow-y: auto;
         }
 
         .coach-info {
             display: flex;
             align-items: center;
-            padding: 15px;
+            padding: 10px;
             border-radius: 10px;
             background-color: #252525;
             transition: transform 0.2s, box-shadow 0.2s;
@@ -231,12 +229,12 @@
         }
 
         .coach-image {
-            width: 60px;
-            height: 60px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             object-fit: cover;
             margin-right: 15px;
-            border: 3px solid #333;
+            border: 2px solid #333;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
@@ -245,14 +243,14 @@
         }
 
         .coach-name {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 600;
             color: #f0f0f0;
             margin-bottom: 5px;
         }
 
         .sessions-booked {
-            font-size: 14px;
+            font-size: 12px;
             color: #ff1744; /* Red accent */
             font-weight: 500;
             display: flex;
@@ -267,8 +265,8 @@
         /* Stats Summary */
         .summary-stats {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .stat-item {
@@ -277,14 +275,14 @@
         }
 
         .stat-value {
-            font-size: 26px;
+            font-size: 22px;
             font-weight: 700;
             color: #ff1744; /* Red accent */
             margin-bottom: 5px;
         }
 
         .stat-label {
-            font-size: 13px;
+            font-size: 12px;
             color: #b0b0b0;
         }
 
@@ -359,13 +357,12 @@
                     "rating reviews"
                     "sentiment sessions-net"
                     "progress events"
-                    "stats stats"
-                    "tournaments tournaments" 
+                    "stats tournaments" 
                     "coaches coaches";
                 grid-template-columns: 1fr 1fr;
             }
 
-            .box-coaches, .box-stats {
+            .box-coaches {
                 grid-column: span 2;
             }
         }
@@ -385,7 +382,7 @@
                 grid-template-columns: 1fr;
             }
             
-            .box-coaches, .box-stats {
+            .box-coaches {
                 grid-column: span 1;
             }
             
@@ -443,7 +440,7 @@
             </div>
         </div>
 
-        <!-- New Stats Box (Similar to Events) -->
+        <!-- Performance Stats Box (Reduced Size) -->
         <div class="box box-stats">
             <h4>Performance Stats</h4>
             <div class="metric-container">
@@ -454,11 +451,6 @@
                 <div class="metric-label">Win Rate </div>
                 <div class="metric-value"><?php echo isset($data['playerStats']) ? $data['playerStats']['win_rate'] : 0; ?>%</div>
                 <span class="badge badge-green">Last 30 Days</span>
-            </div>
-            <div class="metric-container">
-                <div class="metric-label">Average Score </div>
-                <div class="metric-value"><?php echo isset($data['playerStats']) ? $data['playerStats']['avg_score'] : 0; ?></div>
-                <span class="badge badge-blue">Season</span>
             </div>
         </div>
 
@@ -480,7 +472,7 @@
             </div>
         </div>
 
-        <!-- Top Coaches Box -->
+        <!-- Top Coaches Box (Reduced Size) -->
         <div class="box box-coaches">
             <h4>Top Coaches</h4>
             <ul>
