@@ -36,7 +36,7 @@
             echo json_encode($bookedSlots);
         }
 
-        public function create() {
+        /* public function create() {
             $data = json_decode(file_get_contents('php://input'), true);
     
             if (!isset($data['bookings']) || !is_array($data['bookings'])) {
@@ -71,6 +71,6 @@
             } catch (Exception $e) {
                 echo json_encode(['success' => false, 'message' => $e->getMessage()]);
             }
-        }
+        } */
     }
     

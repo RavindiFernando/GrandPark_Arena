@@ -10,11 +10,9 @@ class VenueManagement extends Controller {
     public function index() {
         try {
             $venues = $this->venueModel->getVenues();
-            $totalNet = $this->venueModel->getTotalNet();
             
             $data = [
-                'venues' => $venues,
-                'totalNet' => $totalNet
+                'venues' => $venues
             ];
             
             $this->view('admin/venueManagement', $data);
@@ -49,7 +47,7 @@ class VenueManagement extends Controller {
             
             // Validate price
             if(empty($data['price'])) {
-                $data['price_err'] = 'Please enter price';
+                $data['price_err'] = 'Please enter price. Enter 0 if it is hourly based.';
             } elseif(!is_numeric($data['price']) || $data['price'] < 0) {
                 $data['price_err'] = 'Price must be a positive number';
             }
@@ -103,12 +101,10 @@ class VenueManagement extends Controller {
         
         try {
             $venues = $this->venueModel->getVenues();
-            $totalNet = $this->venueModel->getTotalNet();
             
             echo json_encode([
                 'status' => 'success',
-                'venues' => $venues,
-                'totalNet' => $totalNet
+                'venues' => $venues
             ]);
         } catch (Exception $e) {
             echo json_encode([
@@ -140,7 +136,7 @@ class VenueManagement extends Controller {
             ];
             
             // Validate
-            if(empty($venueData['name']) || $venueData['price'] <= 0) {
+            if(empty($venueData['name']) || $venueData['price'] < 0) {
                 echo json_encode([
                     'status' => 'error',
                     'message' => 'Invalid venue data'
@@ -150,13 +146,11 @@ class VenueManagement extends Controller {
             
             if($this->venueModel->addVenue($venueData)) {
                 $venues = $this->venueModel->getVenues();
-                $totalNet = $this->venueModel->getTotalNet();
                 
                 echo json_encode([
                     'status' => 'success',
                     'message' => 'Venue added successfully',
-                    'venues' => $venues,
-                    'totalNet' => $totalNet
+                    'venues' => $venues
                 ]);
             } else {
                 echo json_encode([
@@ -179,13 +173,11 @@ class VenueManagement extends Controller {
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
             if($this->venueModel->deleteVenue($id)) {
                 $venues = $this->venueModel->getVenues();
-                $totalNet = $this->venueModel->getTotalNet();
                 
                 echo json_encode([
                     'status' => 'success',
                     'message' => 'Venue deleted successfully',
-                    'venues' => $venues,
-                    'totalNet' => $totalNet
+                    'venues' => $venues
                 ]);
             } else {
                 echo json_encode([
