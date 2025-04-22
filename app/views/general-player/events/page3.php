@@ -363,6 +363,20 @@
     font-weight: bold;
     color: #ccc;
 }
+/* Add this to your existing <style> section */
+#policyMessage {
+    margin: 15px 0;
+    padding: 12px;
+    background-color: rgba(255, 204, 0, 0.1);
+    border-left: 3px solid #ffcc00;
+    color: #ffcc00;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 4px;
+}
+
+
+
 
 
 
@@ -539,7 +553,7 @@ function filterByDate() {
                 <!--<div class="table-cell head">Email</div>-->
                 <div class="table-cell head7">Type</div>
                 <!--<div class="table-cell head8">Contact no</div>-->
-                <div class="table-cell head9">Phone No</div>
+                <div class="table-cell head9">Contact No</div>
                 <div class="table-cell head10">Pay Status</div>
                 <div class="table-cell head">Payment</div>
                 <div class="table-cell head"></div>
@@ -789,6 +803,8 @@ function filterByDate() {
 </div>
   <!-- Add cancellation reason input field here -->
   <div class="cancellation-reason">
+  <strong style='color:red;'>Cancellation Policy:</strong>
+  <p id="policyMessage">If you cancel more than 3 days before the event, you will receive a full refund. Otherwise, you will receive 60% of the booking amount.</p>
     <label for="cancelReason" class="reasonLabel">Please let us know why you're cancelling:</label>
     <textarea id="cancelReason" class="cancelReasonInput" rows="3" placeholder="Enter your reason for cancellation"></textarea>
   </div>
