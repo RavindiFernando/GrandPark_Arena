@@ -451,10 +451,171 @@
     border-bottom: 5px solid rgba(0, 0, 0, 0.8);
 }
 
-.booking-form{
-    margin-top: 20px;
+.booking-form {
+        margin-top: 30px; /* Reduced from 20px */
+        padding: 20px; /* Add compact padding */
+    }
+    
+    .booking-form h2 {
+        margin-top: 0;
+        margin-bottom: 10px; /* Reduced heading margin */
+        font-size: 18px; /* Slightly smaller heading */
+    }
+    
+    /* Make form groups more compact */
+    .form-group {
+        margin-bottom: 10px; /* Reduced from default */
+    }
+    
+    /* Reduce input field heights */
+    .form-group input, 
+    .form-group select,
+    .time-selects select {
+        padding: 6px 10px; /* Reduced padding */
+        font-size: 13px; /* Slightly smaller font */
+        height: 32px; /* Explicitly set height */
+    }
+    
+    /* Reduce space between label and input */
+    .form-group label {
+        margin-bottom: 3px;
+        display: inline-block;
+        font-size: 13px; /* Smaller label text */
+    }
+    
+    /* Make the time selects more compact */
+    .time-selects {
+        display: flex;
+        gap: 5px; /* Reduced gap between selects */
+    }
+    
+    /* Reduce space after time group */
+    .form-group.time-group {
+        margin-bottom: 10px;
+    }
+    
+    /* Reduce space between time label and selects */
+    .form-group.time-group label {
+        margin-bottom: 3px;
+    }
+    
+    /* Make error messages more compact */
+    .error-message {
+        margin-bottom: 5px;
+        padding: 0px;
+        font-size: 13px;
+    }
+    
+    /* Make the submit button smaller */
+    .request1 {
+        padding: 6px 12px;
+        margin-top: 10px; /* Reduced from 20px */
+        font-size: 13px;
+    }
+    
+    /* Remove any extra <br> tags that might be adding space */
+    .form-group br {
+        display: none;
+    }
+
+    /* Add this to your existing <style> section */
+
+/* Regulations Information Styling */
+.regulations-information {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto;
+    max-width: 600px;
+   
 }
-</style>
+
+.regulations-card {
+    background-color: #2e2e2e;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    width: 85%;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    min-width: 400px;
+    margin-left:-100% ;
+    margin-top: -37%;
+    height: 25vh;
+    
+}
+
+.regulations-card:hover {
+    transform: translateY(-5px);
+}
+
+.regulations-header {
+    background-color: #222;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #444;
+}
+
+.regulations-header i {
+    margin-right: 10px;
+    color: #f8f8f8;
+}
+
+.regulations-header h3 {
+    margin: 0;
+    font-size: 18px;
+    display: inline-block;
+}
+
+.regulations-details {
+    padding: 15px;
+}
+
+.regulation-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    
+}
+
+.regulation-item:last-child {
+    border-bottom: none;
+}
+
+.regulation-icon {
+    margin-right: 15px;
+    font-size: 18px;
+    color: #ff4d4d; /* Red color for icons */
+}
+
+.regulation-text {
+    flex: 1;
+}
+
+.regulation-text span {
+    font-size: 12px;
+    line-height: 1.4;
+    color: grey; /* Red color for text */
+}
+
+/* Make the second regulation item's icon yellow */
+.regulation-item:nth-child(2) .regulation-icon {
+    color: #ffcc00; /* Yellow color */
+}
+
+.regulation-item:nth-child(2) .regulation-text span {
+    color: grey; /* Yellow color */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .regulations-information {
+        padding: 0 15px;
+    }
+    
+    .regulation-text span {
+        font-size: 13px;
+    }
+}
 
 
 </style>
@@ -494,7 +655,7 @@
 
     <div class="booking-form-container">
         <div class="booking-form">
-            <h2>Reserve Outdoor Space</h2>
+            <h2>Request for Reserve Outdoor Space</h2>
 
                    
 
@@ -612,6 +773,38 @@
                     <span class="day-label">Evening Rate</span>
                 </div>
                 <div class="price">Rs. <?= number_format($data['executiveRate'] ?? 2000) ?><span class="per-hour">/hour</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Add this after the closing </div> of the booking-form-container -->
+<div class="regulations-information">
+    <div class="regulations-card">
+        <div class="regulations-header">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>Terms & Conditions</h3>
+        </div>
+        <div class="regulations-details">
+            <div class="regulation-item">
+                <div class="regulation-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <div class="regulation-text">
+                    <span>Red Dates Are already Booked Time Slots & Yellow Date Is Preseved. You Cannot Make a Request During These Periods.</span>
+                </div>
+            </div>
+            <div class="regulation-item">
+                <div class="regulation-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="regulation-text">
+                    <span>After Accept the Request You Should Pay Within 2 days Otherwise Automatically Remove Your Request.</span>
+                    <br>
+                    <span>You Can Only Allocated What You Request No More Given</span>
+                    <br>
+                </div>
+                
             </div>
         </div>
     </div>
