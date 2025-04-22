@@ -8,13 +8,13 @@
         public function index(){
             $coachId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
             // Fetch all inventory items
-            $pendingSessions = $this->coachSessionsModel->getPendingCoachSessions($coachId);
-            $upcomingSessions = $this->coachSessionsModel->getUpcomingCoachSessions($coachId);
+/*             $pendingSessions = $this->coachSessionsModel->getPendingCoachSessions($coachId);
+ */            $upcomingSessions = $this->coachSessionsModel->getUpcomingCoachSessions($coachId);
             $completedSessions = $this->coachSessionsModel->getCompletedCoachSessions($coachId);
             $cancelledSessions = $this->coachSessionsModel->getCancelledCoachSessions($coachId);
 
             $data = [
-                'pendingSessions' => $pendingSessions,
+                /* 'pendingSessions' => $pendingSessions, */
                 'upcomingSessions' => $upcomingSessions,
                 'completedSessions' => $completedSessions,
                 'cancelledSessions' => $cancelledSessions
@@ -100,7 +100,6 @@
                         // Only proceed with email if we have session info
                         if ($sessionInfo) {
 
-                            
                             // Send cancellation email if session has email
                             if (property_exists($sessionInfo, 'email') && !empty($sessionInfo->email)) {
                                 $emailSent = $this->sendCancellationEmail(
@@ -219,7 +218,7 @@
                                     <p><strong>Reason for Cancellation:</strong> ' . $reason . '</p>
                                 </div>
                                 
-                                <p>If you have made a payment for this session, a refund will be processed according to our refund policy.</p>
+                                <p>A full refund will be processed according to our refund policy.</p>
                                 
                                 <p>We apologize for any inconvenience this may cause. Please feel free to book another session at your convenience.</p>
                                 
@@ -235,14 +234,14 @@
                 
                 $mail->AltBody = "Session Cancellation Notice\n\n" .
                                 "Dear " . $playerName . ",\n\n" .
-                                "We regret to inform you that your scheduled coaching session has been cancelled.\n\n" .
+                                "We regret to inform you that your scheduled coaching session has been cancelled by the coach.\n\n" .
                                 "Cancelled Session Details:\n" .
                                 "Coach: " . $coachName . "\n" .
                                 "Date: " . $sessionDate . "\n" .
                                 "Time: " . $sessionTime . "\n" .
                                 "Venue: " . $venue . "\n" .
                                 "Reason for Cancellation: " . $reason . "\n\n" .
-                                "If you have made a payment for this session, a refund will be processed according to our refund policy.\n\n" .
+                                "A full refund will be processed according to our refund policy.\n\n" .
                                 "We apologize for any inconvenience this may cause. Please feel free to book another session at your convenience.\n\n" .
                                 "Best regards,\nGrand Park Arena Team";
                 

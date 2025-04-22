@@ -101,15 +101,23 @@ class M_PlayerSessions
         } */
 
         public function getSessionById($sessionId) {
-            $this->db->query('SELECT ps.*, p.firstName, p.lastName, p.playerId, c.name, u.email
-                             FROM privateSession ps
-                             JOIN player p ON ps.playerId = p.playerId
-                             JOIN coach c ON ps.coachId = c.coachId
-                             JOIN users u ON c.coachId = u.userId
-                             WHERE ps.privateSessionId = :sessionId');
+            $this->db->query('SELECT 
+                ps.*, 
+                p.firstName, 
+                p.lastName, 
+                u_player.email AS playerEmail, 
+                c.name AS coachName,
+                u_coach.email AS coachEmail
+                FROM privateSession ps
+                LEFT JOIN player p ON ps.playerId = p.playerId
+                LEFT JOIN users u_player ON ps.playerId = u_player.userId
+                LEFT JOIN coach c ON ps.coachId = c.coachId
+                LEFT JOIN users u_coach ON c.coachId = u_coach.userId
+                WHERE ps.privateSessionId = :sessionId');
             $this->db->bind(':sessionId', $sessionId);
             return $this->db->single();
         }
+        
         
         public function getAmountPaid($sessionId) {
             $this->db->query('SELECT amountPaid FROM privateSession WHERE privateSessionId = :sessionId');
@@ -118,7 +126,7 @@ class M_PlayerSessions
             return $row ? $row->amountPaid : 0; // Return refund amount or 0 if not found
         }
 
-        public function cancelSessionWithReason($sessionId, $reason, $user_id, $refundAmount, $cancelledAt) {
+        public function cancelSessionWithReason($sessionId, $reason, $user_id, $refundRate) {
             try {
                 $this->db->beginTransaction(); // Start transaction
         
@@ -133,21 +141,21 @@ class M_PlayerSessions
                 }
         
                 // 2. Insert cancellation record
-                /* $refundAmount = $this->getAmountPaid($sessionId)*$refundRate; */
+                /* $cancelledAt = date("Y-m-d H:i:s"); */
+                $refundAmount = $this->getAmountPaid($sessionId)*$refundRate;
         
-                 if ($refundAmount == 0) {
+                if ($refundRate == 0) {
                     $refundStatus = 'No Refund'; // No refund, so refundStatus is NULL
                 } else {
                     $refundStatus = 'To be Collected'; // Default refund status when there's a refund
-                } 
+                }
 
                 $insertQuery = "INSERT INTO sessionCancellation 
                                  (privateSessionId, cancelledAt, cancelledBy, reason, refundAmount, refundStatus, refundCollectedAt) 
-                                 VALUES (:privateSessionId, :cancelledAt, :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
+                                 VALUES (:privateSessionId, NOW(), :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
         
                 $this->db->query($insertQuery);
                 $this->db->bind(':privateSessionId', $sessionId);
-                $this->db->bind(':cancelledAt', $cancelledAt);
                 $this->db->bind(':cancelledBy', $user_id);
                 $this->db->bind(':reason', $reason);
                 $this->db->bind(':refundAmount', $refundAmount);

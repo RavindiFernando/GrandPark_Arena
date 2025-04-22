@@ -148,16 +148,14 @@ class M_CoachSessions
             }
     
             // 2. Insert cancellation record
-            $cancelledAt = date("Y-m-d H:i:s");
             $refundAmount = $this->getAmountPaid($sessionId);
             $refundStatus = 'To be Collected';
             $insertQuery = "INSERT INTO sessionCancellation 
                              (privateSessionId, cancelledAt, cancelledBy, reason, refundAmount, refundStatus, refundCollectedAt) 
-                             VALUES (:privateSessionId, :cancelledAt, :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
+                             VALUES (:privateSessionId, NOW(), :cancelledBy, :reason, :refundAmount, :refundStatus, NULL)";
     
             $this->db->query($insertQuery);
             $this->db->bind(':privateSessionId', $sessionId);
-            $this->db->bind(':cancelledAt', $cancelledAt);
             $this->db->bind(':cancelledBy', $user_id);
             $this->db->bind(':reason', $reason);
             $this->db->bind(':refundAmount', $refundAmount);

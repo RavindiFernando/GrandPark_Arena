@@ -234,8 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         confirmButton.onclick = function () {
                             // Create the base request body
                             const requestBody = {
-                                status: successMessage,
-                                cancelledAt: new Date().toISOString(),
+                                status: successMessage
                             };
     
                             // Add reason only for cancellation
@@ -314,7 +313,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     
         // Setup for other buttons
-        setupConfirmation(".cancel-button", "confirmation2", "/GPA-FrontEnd/managerSessions/cancel", "Cancelled");
+        setupConfirmation(".cancel-button", "confirmation2", "/GPA-FrontEnd/playerSessions/cancel", "Cancelled");
 
     function showModal(message, shouldReload = false) {
         console.log("Showing modal with message:", message);

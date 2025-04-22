@@ -1,5 +1,6 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/vendor/autoload.php';
+require_once APPROOT .'/config/emailConfig.php';
 
 class NetPayment extends Controller {
 
@@ -123,6 +124,7 @@ class NetPayment extends Controller {
                         
                         if ($sessionId) {
                             $successCount++;
+                            $this->sendBookingEmails($booking, $sessionId);
                         } else {
                             $failedBookings[] = [
                                 'booking' => $booking,
@@ -157,7 +159,8 @@ class NetPayment extends Controller {
                     'successCount' => $successCount,
                     'totalCount' => $totalCount,
                     'skippedCount' => count($skippedBookings),
-                    'booking_type' => 'Net Booking'
+                    'booking_type' => 'Net Booking',
+                    'email_sent' => true // Add this flag to indicate emails were sent
                 ];
                 
                 // If there were skipped bookings, add a message
@@ -174,6 +177,142 @@ class NetPayment extends Controller {
         } catch (Exception $e) {
             flash('payment_message', 'An error occurred while processing your payment. Please contact support.', 'alert alert-danger');
             redirect('netBooking');
+        }
+
+        
+    }
+
+    private function sendBookingEmails($booking, $sessionId) {
+        // Load required models to get user details
+        $playerModel = $this->model('M_Player');
+        
+        // Get player and coach details
+        $player = $playerModel->getPlayerById($booking['playerId']);
+        
+        if (!$player) {
+            return false;
+        }
+        
+        // Format date and time for display
+        $bookingDate = date('l, F j, Y', strtotime($booking['date']));
+        $startTime = date('g:i A', strtotime($booking['startTime']));
+        $endTime = date('g:i A', strtotime($booking['startTime'] . ' + 1 hour'));
+        
+        // Send email to player
+        $playerEmailSent = $this->sendPlayerBookingEmail(
+            $player->email,
+            $player->firstName,
+            $sessionId,
+            $bookingDate,
+            $startTime,
+            $endTime,
+            $booking['venue'],
+            $booking['totalAmount']
+        );
+        
+        return $playerEmailSent;
+    }
+    
+
+    private function sendPlayerBookingEmail($email, $playerName, $sessionId, $date, $startTime, $endTime, $venue, $amount) {
+        // Load PHPMailer
+        require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
+        require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
+        require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
+        
+        $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+        
+        try {
+            // Server settings
+            $mail->isSMTP();
+            $mail->Host = SMTP_HOST;
+            $mail->SMTPAuth = true;
+            $mail->Username = SMTP_USERNAME;
+            $mail->Password = SMTP_PASSWORD;
+            $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = SMTP_PORT;
+            
+            // Disable SSL certificate verification (for development only)
+            $mail->SMTPOptions = array(
+                'ssl' => array(
+                    'verify_peer' => false,
+                    'verify_peer_name' => false,
+                    'allow_self_signed' => true
+                )
+            );
+            
+            // Recipients
+            $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
+            $mail->addAddress($email);
+            
+            // Content
+            $mail->isHTML(true);
+            $mail->Subject = 'Grand Park Arena - Net Booking Confirmation';
+            
+            $mail->Body = '
+                <html>
+                <head>
+                    <style>
+                        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                        .header { background-color: #2c3e50; color: white; padding: 15px; text-align: center; }
+                        .content { padding: 20px; border: 1px solid #ddd; }
+                        .booking-details { background-color: #f9f9f9; padding: 15px; margin: 15px 0; }
+                        .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #777; }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="header">
+                            <h2>Booking Confirmation</h2>
+                        </div>
+                        <div class="content">
+                            <p>Dear ' . $playerName . ',</p>
+                            <p>Thank you for booking a private coaching session at Grand Park Arena. Your booking has been confirmed!</p>
+                            
+                            <div class="booking-details">
+                                <h3>Session Details:</h3>
+                                <p><strong>Session ID:</strong> ' . $sessionId . '</p>
+                                <p><strong>Date:</strong> ' . $date . '</p>
+                                <p><strong>Time:</strong> ' . $startTime . ' - ' . $endTime . '</p>
+                                <p><strong>Venue:</strong> ' . $venue . '</p>
+                                <p><strong>Amount Paid:</strong> Rs. ' . number_format($amount, 2) . '</p>
+                            </div>
+                            
+                            <p>Please arrive 10 minutes before your session starts. Don\'t forget to bring appropriate cricket gear for your training.</p>
+                            
+                            <p>A full refund is available if cancelled more than 48 hours before the session; otherwise, 60% refund applies.</p>
+                            
+                            <p>We look forward to seeing you!</p>
+                            
+                            <p>Best regards,<br>Grand Park Arena Team</p>
+                        </div>
+                        <div class="footer">
+                            <p>© 2024 Grand Park Arena. All rights reserved.</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            ';
+            
+            $mail->AltBody = "Booking Confirmation\n\n" .
+                            "Dear " . $playerName . ",\n\n" .
+                            "Thank you for booking an indoor net at Grand Park Arena. Your booking has been confirmed!\n\n" .
+                            "Session Details:\n" .
+                            "Session ID: " . $sessionId . "\n" .
+                            "Date: " . $date . "\n" .
+                            "Time: " . $startTime . " - " . $endTime . "\n" .
+                            "Venue: " . $venue . "\n" .
+                            "Amount Paid: Rs. " . number_format($amount, 2) . "\n\n" .
+                            "Please arrive 10 minutes before your session starts. Don't forget to bring appropriate cricket gear for your training.\n\n" .
+                            "We look forward to seeing you!\n\n" .
+                            "Best regards,\nGrand Park Arena Team";
+            
+            $mail->send();
+            return true;
+        } catch (Exception $e) {
+            error_log("Player Email Error: " . $mail->ErrorInfo);
+            return false;
         }
     }
 }

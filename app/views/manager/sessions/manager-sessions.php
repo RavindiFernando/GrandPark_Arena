@@ -192,7 +192,7 @@
                                 <label for="refundRate">Refund Rate:</label>
                                 <select id="refundRate" class="input-box">
                                     <option value="full">Full Amount</option>
-                                    <option value="40%">40% of Amount</option>
+                                    <option value="60%">60% of Amount</option>
                                     <option value="none">No Refund</option>
                                 </select>
 
