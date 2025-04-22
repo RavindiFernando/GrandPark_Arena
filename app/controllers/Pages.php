@@ -308,7 +308,7 @@ class Pages extends Controller
         $topCoaches = $this->pagesModel->getTopCoaches();
         $playersByAgeCategory = $this->pagesModel->getPlayersByAgeCategory(); // Add this
         $monthlyNewPlayers = $this->pagesModel->getMonthlyNewPlayers(); // Add this
-        $yearlyPlayerGrowth = $this->pagesModel->getYearlyPlayerGrowth(); // Add this
+        $yearlyPlayerGrowth = $this->pagesModel->getYearlyPlayerGrowth();// Add this
 
         $data = [
             'events' => $events,
@@ -317,7 +317,7 @@ class Pages extends Controller
             'coaches' => $topCoaches,
             'playersByAgeCategory' => $playersByAgeCategory, // Add this
             'monthlyNewPlayers' => $monthlyNewPlayers, // Add this
-            'yearlyPlayerGrowth' => $yearlyPlayerGrowth // Add this
+             'yearlyPlayerGrowth' => $yearlyPlayerGrowth 
         ];
 
         $this->view('manager/home/home', $data);

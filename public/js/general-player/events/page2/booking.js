@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 
                 console.log('Added tooltip to date:', fullDate); // Debug log
             } else if (diffDays >= 0 && diffDays <= 0) {
-                // Add yellow styling for next 3 days (including today)
+                // Add yellow styling for today
                 
                 dateElement.classList.add('restricted-date');
                 dateElement.style.backgroundColor = 'rgba(255, 255, 0, 0.2)';
