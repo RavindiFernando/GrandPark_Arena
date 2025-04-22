@@ -365,8 +365,8 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
 
                                 if (refundRateSelect.value === "full") {
                                     requestBody.refundRate = 1; // Full refund
-                                } else if (refundRateSelect.value === "40%") {
-                                    requestBody.refundRate = 0.4; // 40% refund
+                                } else if (refundRateSelect.value === "60%") {
+                                    requestBody.refundRate = 0.6; // 60% refund
                                 } else {
                                     requestBody.refundRate = 0; // No refund
                                 }

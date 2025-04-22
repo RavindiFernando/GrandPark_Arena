@@ -91,8 +91,8 @@ class SessionPayment extends Controller {
                 $transactionId = $session->payment_intent;
 
                 // Load required models
-                $playerModel = $this->model('M_Player');
-                $smsNotification = new SMSNotification();
+                /* $playerModel = $this->model('M_Player');
+                $smsNotification = new SMSNotification(); */
                 
                 $successCount = 0;
                 $failedBookings = [];
@@ -323,7 +323,7 @@ private function sendPlayerBookingEmail($email, $playerName, $coachName, $sessio
                         
                         <p>Please arrive 10 minutes before your session starts. Don\'t forget to bring appropriate cricket gear for your training.</p>
                         
-                        <p>If you need to cancel or reschedule your session, please contact us at least 24 hours before your scheduled time.</p>
+                        <p>A full refund is available if cancelled more than 48 hours before the session; otherwise, 60% refund applies.</p>
                         
                         <p>We look forward to seeing you!</p>
                         

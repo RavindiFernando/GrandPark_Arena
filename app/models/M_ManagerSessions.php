@@ -8,6 +8,25 @@ class M_ManagerSessions
         $this->db = new Database();
     }
 
+    public function getSessionById($sessionId) {
+        $this->db->query('SELECT 
+            ps.*, 
+            p.firstName, 
+            p.lastName, 
+            u_player.email AS playerEmail,
+            c.name AS coachName,
+            u_coach.email AS coachEmail
+            FROM privateSession ps
+            LEFT JOIN player p ON ps.playerId = p.playerId
+            LEFT JOIN users u_player ON ps.playerId = u_player.userId
+            LEFT JOIN coach c ON ps.coachId = c.coachId
+            LEFT JOIN users u_coach ON c.coachId = u_coach.userId
+            WHERE ps.privateSessionId = :sessionId');
+        $this->db->bind(':sessionId', $sessionId);
+        return $this->db->single();
+    }
+
+    
     public function getUpcomingManagerSessions()
     {
         $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName, c.name, ps.type, ps.totalAmount, ps.amountPaid, sp.paymentDate, sp.transactionId
@@ -139,7 +158,7 @@ class M_ManagerSessions
                 }
         
                 // 2. Insert cancellation record
-                $cancelledAt = date("Y-m-d H:i:s");
+                /* $cancelledAt = date("Y-m-d H:i:s"); */
                 $refundAmount = $this->getAmountPaid($sessionId)*$refundRate;
         
                 if ($refundRate == 0) {
