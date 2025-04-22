@@ -57,10 +57,10 @@
         .dashboard-grid {
             display: grid;
             grid-template-areas:
-                "events sessions tournaments"
-                "progress net-booking academy-sessions"
-                "coaches coaches coaches";
-            grid-template-columns: 1fr 1fr 1fr;
+                "events achievements sessions tournaments"
+                "progress net-booking academy-sessions academy-sessions"
+                "coaches coaches coaches coaches";
+            grid-template-columns: 1fr 1fr 1fr 1fr;
             gap: 24px;
         }
 
@@ -94,6 +94,7 @@
 
         /* Dashboard cards */
         .box-events { grid-area: events; }
+        .box-achievements { grid-area: achievements; }
         .box-tournaments { grid-area: tournaments; }
         .box-sessions { grid-area: sessions; }
         .box-progress { grid-area: progress; }
@@ -101,7 +102,7 @@
         .box-academy-sessions { grid-area: academy-sessions; }
         .box-coaches { 
             grid-area: coaches;
-            grid-column: span 3;
+            grid-column: span 4;
         }
 
         /* Chart styling */
@@ -276,9 +277,10 @@
         @media (max-width: 1200px) {
             .dashboard-grid {
                 grid-template-areas:
-                    "events sessions"
+                    "events achievements"
+                    "sessions tournaments"
                     "progress net-booking"
-                    "tournaments academy-sessions"
+                    "academy-sessions academy-sessions"
                     "coaches coaches";
                 grid-template-columns: 1fr 1fr;
             }
@@ -292,6 +294,7 @@
             .dashboard-grid {
                 grid-template-areas:
                     "events"
+                    "achievements"
                     "sessions"
                     "progress"
                     "net-booking"
@@ -324,38 +327,34 @@
         
         <div class="dashboard-grid">
             <!-- Events Box -->
-             <!--
             <div class="box box-events">
                 <h4>Events</h4>
                 <div class="metric-container">
-                    <div class="metric-label">Events Booked</div>
-                    <div class="metric-value">
-                        <?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?>
-                    </div>
+                    <div class="metric-label">Upcoming Events</div>
+                    <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?></div>
+                    
                 </div>
                 <div class="metric-container">
-                    <div class="metric-label">Upcoming Events</div>
-                    <div class="metric-value">
-                        <?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?>
-                    </div>
+                    <div class="metric-label">Completed Events </div>
+                    <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
                     <span class="badge badge-red">This Month</span>
                 </div>
-            </div>-->
-<!--yes-->
-            <div class="box box-events">
-            <h4>Events</h4>
-            <div class="metric-container">
-                <div class="metric-label">Upcoming Events</div>
-                <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?></div>
-                
             </div>
-            <div class="metric-container">
-                <div class="metric-label">Completed Events </div>
-                <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
-                <span class="badge badge-red">This Month</span>
+            
+            <!-- NEW Achievements Box (Copy of Events Box) -->
+            <div class="box box-achievements">
+                <h4>Achievements</h4>
+                <div class="metric-container">
+                    <div class="metric-label">Total Achievements</div>
+                    <div class="metric-value"><?php echo isset($data['achievements']) ? $data['achievements']['total'] : 0; ?></div>
+                    
+                </div>
+                <div class="metric-container">
+                    <div class="metric-label">Recent Awards</div>
+                    <div class="metric-value"><?php echo isset($data['achievements']) ? $data['achievements']['recent'] : 0; ?></div>
+                    <span class="badge badge-red">This Month</span>
+                </div>
             </div>
-
-        </div>
             
             <!-- Sessions Box -->
             <div class="box box-sessions">
@@ -365,22 +364,21 @@
             
             <!-- Tournaments Box -->
             <div class="box box-tournaments">
-    <h4>Upcoming Tournaments</h4>
-    <div class="tournament-list">
-        <?php if (!empty($data['tournaments'])): ?>
-            <?php foreach ($data['tournaments'] as $tournament): ?>
-                <div class="tournament">
-                    <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
-                    <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
-                    <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
+                <h4>Upcoming Tournaments</h4>
+                <div class="tournament-list">
+                    <?php if (!empty($data['tournaments'])): ?>
+                        <?php foreach ($data['tournaments'] as $tournament): ?>
+                            <div class="tournament">
+                                <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                                <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                                <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p>No upcoming tournaments.</p>
+                    <?php endif; ?>
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No upcoming tournaments.</p>
-        <?php endif; ?>
-    </div>
-</div>
-
+            </div>
             
             <!-- Progress Box -->
             <div class="box box-progress">
