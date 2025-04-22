@@ -155,7 +155,7 @@
                                         <li>
                         <a href="/Gpa-frontend/pages/HourlyRateManagement">
                             <i class="fas fa-building"></i>
-                            <span class="navbar-text">Event Hourly Rate Management</span>
+                            <span class="navbar-text">Event Hourly Rate</span>
                         </a>
                     </li>
                 `;

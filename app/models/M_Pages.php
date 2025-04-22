@@ -308,7 +308,7 @@ public function getAcademySessionTypes($playerId) {
   return $this->db->resultSet();
 }
 
-
+/*
 public function getMonthlyPlayerGrowth() {
   // Get data for the last 5 months
   $this->db->query("SELECT 
@@ -321,7 +321,25 @@ public function getMonthlyPlayerGrowth() {
                   ORDER BY DATE_FORMAT(registration_date, '%Y-%m') ASC");
   
   return $this->db->resultSet();
+}*/
+
+public function getMonthlyPlayerGrowth() {
+  // Get data for the last 5 months, only for General-Player and Academy-Player user types
+  $this->db->query("SELECT 
+                    DATE_FORMAT(registration_date, '%Y-%m') as month,
+                    DATE_FORMAT(registration_date, '%M') as month_name,
+                    COUNT(*) as new_players
+                  FROM Users
+                  WHERE registration_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                  AND (userType = 'General-Player' OR userType = 'Academy-Player')
+                  GROUP BY DATE_FORMAT(registration_date, '%Y-%m'), DATE_FORMAT(registration_date, '%M')
+                  ORDER BY DATE_FORMAT(registration_date, '%Y-%m') ASC
+                  LIMIT 5");
+  
+  return $this->db->resultSet();
 }
+
+
 
 
 public function getNewRegistrations() {
