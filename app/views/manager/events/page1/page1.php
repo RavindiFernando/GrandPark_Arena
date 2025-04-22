@@ -632,7 +632,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
 $pendingBookingsExist = false;
 if (!empty($data['bookings'])):
     foreach ($data['bookings'] as $booking):
-        if ($booking->status === 'pending'):
+        if (strtotime($booking->date) >= strtotime('today') && $booking->status === 'pending'):
             $pendingBookingsExist = true;
 ?>
             <div class="table-row2">
@@ -686,7 +686,7 @@ if (!$pendingBookingsExist):
         $acceptedBookingsExist = false;
         if (!empty($data['bookings'])):
             foreach ($data['bookings'] as $booking):
-                if ($booking->status === 'confirmed' && $booking->pay_status === 'pending'):
+                if (strtotime($booking->date) >= strtotime('today') && $booking->status === 'confirmed' && $booking->pay_status === 'pending'):
                     $acceptedBookingsExist = true;
         ?>
                     <div class="table-row1">
@@ -729,7 +729,7 @@ if (!$pendingBookingsExist):
         $paidBookingsExist = false;
         if (!empty($data['bookings'])):
             foreach ($data['bookings'] as $booking):
-                if ($booking->pay_status === 'paid'):
+                if (strtotime($booking->date) >= strtotime('today') && $booking->pay_status === 'paid'):
                     $paidBookingsExist = true;
         ?>
                     <div class="table-row1">

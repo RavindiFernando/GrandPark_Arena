@@ -559,7 +559,7 @@ function filterByDate() {
 $hasPendingBookings = false;
 if (!empty($data['bookings'])): 
     foreach ($data['bookings'] as $booking):
-        if ($booking->status === 'confirmed' && $booking->pay_status === 'pending'):
+        if (strtotime($booking->date) >= strtotime('today') && $booking->status === 'confirmed' && $booking->pay_status === 'pending'):
             $hasPendingBookings = true;
 ?>
             <div class="table-row2">
