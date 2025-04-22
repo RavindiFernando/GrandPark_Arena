@@ -12,13 +12,13 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #e63946;
-            --secondary: #cf1124;
+            --primary:rgb(156, 3, 15);
+            --secondary:rgb(169, 0, 17);
             --dark: #121212;
             --darker: #0a0a0a;
             --light: #f8f9fa;
-            --grey: #333333;
-            --light-grey: #444444;
+            --grey:rgb(34, 34, 34);
+            --light-grey:rgb(53, 53, 53);
         }
 
         body {
@@ -182,13 +182,13 @@
 
         .contact-form input:focus, .contact-form textarea:focus {
             outline: none;
-            box-shadow: 0 0 0 2px var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
         }
 
         .contact-form button {
             width: 100%;
             padding: 14px;
-            background-color: var(--primary);
+            background-color: var(--dark);
             color: #fff;
             border: none;
             border-radius: 6px;
@@ -198,13 +198,13 @@
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+            box-shadow: 0 5px 15px rgba(74, 73, 73, 0.3);
         }
 
         .contact-form button:hover {
-            background-color: var(--secondary);
+            background-color: var(--darker);
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.5);
+            box-shadow: 0 8px 25px rgba(68, 68, 68, 0.5);
         }
 
         /* Contact Info Icon Cards */

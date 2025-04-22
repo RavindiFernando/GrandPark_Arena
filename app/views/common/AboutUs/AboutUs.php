@@ -12,7 +12,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #e63946;
+            --primary:rgb(144, 0, 12);
             --secondary: #cf1124;
             --dark: #121212;
             --darker: #0a0a0a;
@@ -208,19 +208,19 @@
             font-size: 18px;
             font-weight: 600;
             color: var(--light);
-            background: var(--primary);
+            background: var(--dark);
             border-radius: 5px;
             text-decoration: none;
             transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+            box-shadow: 0 5px 15px rgba(69, 69, 69, 0.3);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         .cta-btn:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.5);
-            background: var(--secondary);
+            box-shadow: 0 8px 25px rgba(71, 70, 70, 0.5);
+            background: var(--darker);
         }
 
         .testimonials {
@@ -324,7 +324,7 @@
         .stat-number {
             font-size: 42px;
             font-weight: 700;
-            color: var(--primary);
+            color: white;
             margin-bottom: 10px;
         }
 
@@ -462,7 +462,7 @@
         <div class="cta-content">
             <h3>Ready to Join Our Cricket Community?</h3>
             <p>Experience world-class facilities and be part of a thriving cricket family</p>
-            <a href="/GPA-FrontEnd/contact" class="cta-btn">Join Us Today</a>
+            <a href="/GPA-FrontEnd/users" class="cta-btn">Join Us Today</a>
         </div>
     </div>
 </div>
