@@ -62,7 +62,7 @@
             grid-template-areas:
                 "rating reviews sentiment"
                 "sessions-net progress events"
-                "coaches coaches tournaments";
+                "stats stats tournaments";
             grid-template-columns: 1fr 1fr 1fr;
             gap: 24px;
         }
@@ -91,6 +91,11 @@
         /* Dashboard cards */
         .box-events {
             grid-area: events;
+        }
+
+        .box-stats {
+            grid-area: stats;
+            grid-column: span 2;
         }
 
         .box-tournaments {
@@ -354,12 +359,13 @@
                     "rating reviews"
                     "sentiment sessions-net"
                     "progress events"
+                    "stats stats"
                     "tournaments tournaments" 
                     "coaches coaches";
                 grid-template-columns: 1fr 1fr;
             }
 
-            .box-coaches {
+            .box-coaches, .box-stats {
                 grid-column: span 2;
             }
         }
@@ -373,12 +379,13 @@
                     "sessions-net"
                     "progress"
                     "events"
+                    "stats"
                     "tournaments"
                     "coaches";
                 grid-template-columns: 1fr;
             }
             
-            .box-coaches {
+            .box-coaches, .box-stats {
                 grid-column: span 1;
             }
             
@@ -405,40 +412,11 @@
     </header>
 
     <div class="dashboard-grid">
-        <!-- Overall Rating -->
-        <!-- <div class="box">
-            <h4>Overall Rating</h4>
-            <div class="progress-circle">
-                <svg class="progress-ring" width="120" height="120">
-                    <circle class="progress-circle-bg" cx="60" cy="60" r="50"></circle>
-                    <circle class="progress-circle-value" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="<?php echo 314 - (314 * (isset($data['sessionStats']['completion_rate']) ? $data['sessionStats']['completion_rate'] : 80) / 100); ?>"></circle>
-                </svg>
-                <div class="progress-text"><?php echo isset($data['sessionStats']['completion_rate']) ? $data['sessionStats']['completion_rate'] : 80; ?>%</div>
-            </div>
-            <div class="progress-subtitle">Completion Rate</div>
-        </div> -->
-
         <!-- Sessions & Net Bookings Summary -->
         <div class="box box-sessions-net">
             <h4>Private Sessions & Net Bookings</h4>
             <canvas id="combinedChart"></canvas>
         </div>
-
-        <!-- Player Sentiment -->
-        <!-- <div class="box">
-            <h4>Player Sentiment</h4>
-            <div class="summary-stats">
-                <div class="stat-item">
-                    <div class="stat-value"><?php echo isset($data['playerSentiment']['satisfaction']) ? $data['playerSentiment']['satisfaction'] : 92; ?>%</div>
-                    <div class="stat-label">Satisfaction</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-value"><?php echo isset($data['playerSentiment']['improvement']) ? $data['playerSentiment']['improvement'] : 85; ?>%</div>
-                    <div class="stat-label">Improvement</div>
-                </div>
-            </div>
-            <p style="text-align: center; margin-top: 15px; color: #ff1744; font-weight: 600;">Great Progress!</p>
-        </div> -->
 
         <!-- Session Progress -->
         <div class="box box-progress">
@@ -463,25 +441,43 @@
                 <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
                 <span class="badge badge-red">This Month</span>
             </div>
+        </div>
 
+        <!-- New Stats Box (Similar to Events) -->
+        <div class="box box-stats">
+            <h4>Performance Stats</h4>
+            <div class="metric-container">
+                <div class="metric-label">Current Ranking</div>
+                <div class="metric-value"><?php echo isset($data['playerStats']) ? $data['playerStats']['ranking'] : 0; ?></div>
+            </div>
+            <div class="metric-container">
+                <div class="metric-label">Win Rate </div>
+                <div class="metric-value"><?php echo isset($data['playerStats']) ? $data['playerStats']['win_rate'] : 0; ?>%</div>
+                <span class="badge badge-green">Last 30 Days</span>
+            </div>
+            <div class="metric-container">
+                <div class="metric-label">Average Score </div>
+                <div class="metric-value"><?php echo isset($data['playerStats']) ? $data['playerStats']['avg_score'] : 0; ?></div>
+                <span class="badge badge-blue">Season</span>
+            </div>
         </div>
 
         <!-- Tournaments Box -->
         <div class="box box-tournaments">
-    <h4>Upcoming Tournaments</h4>
-    <div class="tournament-list">
-        <?php if (!empty($data['tournaments'])): ?>
-            <?php foreach ($data['tournaments'] as $tournament): ?>
-                <div class="tournament">
-                    <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
-                    <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
-                    <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
-                </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No upcoming tournaments.</p>
-        <?php endif; ?>
-    </div>
+            <h4>Upcoming Tournaments</h4>
+            <div class="tournament-list">
+                <?php if (!empty($data['tournaments'])): ?>
+                    <?php foreach ($data['tournaments'] as $tournament): ?>
+                        <div class="tournament">
+                            <p><strong><?php echo htmlspecialchars($tournament->tournamentName); ?></strong></p>
+                            <p>Date: <?php echo date("d F Y", strtotime($tournament->startDate)); ?></p>
+                            <p>Days Left: <span class="days-left" data-date="<?php echo $tournament->startDate; ?>"></span></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>No upcoming tournaments.</p>
+                <?php endif; ?>
+            </div>
         </div>
 
         <!-- Top Coaches Box -->
@@ -534,152 +530,151 @@
 
     // Set Chart.js defaults for dark theme
     Chart.defaults.color = '#b0b0b0';
-Chart.defaults.borderColor = '#333';
+    Chart.defaults.borderColor = '#333';
 
-// Combined Chart for Session Summary and Net Booking Summary
-var ctxCombined = document.getElementById('combinedChart').getContext('2d');
+    // Combined Chart for Session Summary and Net Booking Summary
+    var ctxCombined = document.getElementById('combinedChart').getContext('2d');
 
-// Process monthly data
-var monthLabels = [];
-var coachingData = [];
-var netBookingData = [];
+    // Process monthly data
+    var monthLabels = [];
+    var coachingData = [];
+    var netBookingData = [];
 
-<?php if (!empty($data['sessionStats']['monthly_data'])): ?>
-    <?php foreach($data['sessionStats']['monthly_data'] as $month): ?>
-        monthLabels.push('<?php echo $month->month_name; ?>');
-        coachingData.push(<?php echo $month->coaching_sessions ?? 0; ?>);
-        netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
-    <?php endforeach; ?>
-<?php else: ?>
-    monthLabels = ['No Data'];
-    coachingData = [0];
-    netBookingData = [0];
-<?php endif; ?>
+    <?php if (!empty($data['sessionStats']['monthly_data'])): ?>
+        <?php foreach($data['sessionStats']['monthly_data'] as $month): ?>
+            monthLabels.push('<?php echo $month->month_name; ?>');
+            coachingData.push(<?php echo $month->coaching_sessions ?? 0; ?>);
+            netBookingData.push(<?php echo $month->net_bookings ?? 0; ?>);
+        <?php endforeach; ?>
+    <?php else: ?>
+        monthLabels = ['No Data'];
+        coachingData = [0];
+        netBookingData = [0];
+    <?php endif; ?>
 
-new Chart(ctxCombined, {
-    type: 'bar',
-    data: {
-        labels: monthLabels,
-        datasets: [
-            {
-                label: 'Coaching Sessions',
-                data: coachingData,
-                backgroundColor: 'rgba(255, 23, 68, 0.7)',
-                borderColor: 'rgba(255, 23, 68, 1)',
-                borderWidth: 1,
-                borderRadius: 5
-            },
-            {
-                label: 'Net Bookings',
-                data: netBookingData,
-                backgroundColor: 'rgba(180, 180, 180, 0.5)',
-                borderColor: 'rgba(180, 180, 180, 0.8)',
-                borderWidth: 1,
-                borderRadius: 5
-            }
-        ]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'bottom',
-                labels: {
-                    boxWidth: 12,
+    new Chart(ctxCombined, {
+        type: 'bar',
+        data: {
+            labels: monthLabels,
+            datasets: [
+                {
+                    label: 'Coaching Sessions',
+                    data: coachingData,
+                    backgroundColor: 'rgba(255, 23, 68, 0.7)',
+                    borderColor: 'rgba(255, 23, 68, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5
+                },
+                {
+                    label: 'Net Bookings',
+                    data: netBookingData,
+                    backgroundColor: 'rgba(180, 180, 180, 0.5)',
+                    borderColor: 'rgba(180, 180, 180, 0.8)',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        font: {
+                            size: 11
+                        }
+                    }
+                },
+                title: {
+                    display: true,
+                    text: 'Last 5 Months',
+                    color: '#b0b0b0',
                     font: {
-                        size: 11
+                        size: 12
                     }
                 }
             },
-            title: {
-                display: true,
-                text: 'Last 5 Months',
-                color: '#b0b0b0',
-                font: {
-                    size: 12
-                }
-            }
-        },
-        scales: {
-            y: { 
-                beginAtZero: true,
-                grid: {
-                    color: 'rgba(255, 255, 255, 0.05)'
-                }
-            },
-            x: {
-                grid: {
-                    display: false
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
                 }
             }
         }
-    }
-});
+    });
 
     // Chart for Progress Overview
-  // Chart for Progress Overview
-var ctxProgress = document.getElementById('progressChart').getContext('2d');
+    var ctxProgress = document.getElementById('progressChart').getContext('2d');
 
-// Process monthly progress data
-var progressMonthLabels = [];
-var progressData = [];
+    // Process monthly progress data
+    var progressMonthLabels = [];
+    var progressData = [];
 
-<?php if (!empty($data['sessionStats']['monthly_progress'])): ?>
-    <?php foreach($data['sessionStats']['monthly_progress'] as $progress): ?>
-        progressMonthLabels.push('<?php echo date("M Y", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
-        progressData.push(<?php echo $progress->session_count; ?>);
-    <?php endforeach; ?>
-<?php else: ?>
-    progressMonthLabels = ['No data'];
-    progressData = [0];
-<?php endif; ?>
+    <?php if (!empty($data['sessionStats']['monthly_progress'])): ?>
+        <?php foreach($data['sessionStats']['monthly_progress'] as $progress): ?>
+            progressMonthLabels.push('<?php echo date("M Y", mktime(0, 0, 0, $progress->month, 1, $progress->year)); ?>');
+            progressData.push(<?php echo $progress->session_count; ?>);
+        <?php endforeach; ?>
+    <?php else: ?>
+        progressMonthLabels = ['No data'];
+        progressData = [0];
+    <?php endif; ?>
 
-new Chart(ctxProgress, {
-    type: 'line',
-    data: {
-        labels: progressMonthLabels,
-        datasets: [{
-            label: 'Sessions',
-            data: progressData,
-            borderColor: '#ff1744',
-            backgroundColor: 'rgba(255, 23, 68, 0.1)',
-            fill: true,
-            tension: 0.3,
-            pointBackgroundColor: '#ff1744',
-            pointRadius: 4,
-            pointHoverRadius: 6
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                display: false
-            },
-            title: {
-                display: true,
-                text: 'Last 5 Months',
-                color: '#b0b0b0',
-                font: {
-                    size: 12
-                }
-            }
+    new Chart(ctxProgress, {
+        type: 'line',
+        data: {
+            labels: progressMonthLabels,
+            datasets: [{
+                label: 'Sessions',
+                data: progressData,
+                borderColor: '#ff1744',
+                backgroundColor: 'rgba(255, 23, 68, 0.1)',
+                fill: true,
+                tension: 0.3,
+                pointBackgroundColor: '#ff1744',
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
         },
-        scales: {
-            y: { 
-                beginAtZero: true,
-                grid: {
-                    color: 'rgba(255, 255, 255, 0.05)'
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Last 5 Months',
+                    color: '#b0b0b0',
+                    font: {
+                        size: 12
+                    }
                 }
             },
-            x: {
-                grid: {
-                    display: false
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
                 }
             }
         }
-    }
-});
+    });
 </script>
 </body>
 <?php include APPROOT . '/views/components/footer.php'; ?>
