@@ -212,6 +212,13 @@
     background-color: #777;
 }
 
+.password-requirements {
+    display: block;
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
 
     </style>
 </head>
@@ -271,6 +278,10 @@
             <div class="form-group">
                 <label for="newPassword">New Password</label>
                 <input type="password" id="newPassword" required>
+                <small class="password-requirements">
+                    Password must be at least 8 characters long and contain at least one uppercase letter, 
+                    one lowercase letter, one number, and one special character.
+                </small>
             </div>
             <div class="form-group">
                 <label for="confirmPassword">Confirm New Password</label>
@@ -412,19 +423,58 @@ passwordResetForm.addEventListener('submit', async (e) => {
     const currentPassword = document.getElementById('currentPassword').value;
     const newPassword = document.getElementById('newPassword').value;
     const confirmPassword = document.getElementById('confirmPassword').value;
+    const successMessage = document.getElementById('successMessage');
     
-    // Basic validation
-    if (newPassword !== confirmPassword) {
-        const successMessage = document.getElementById('successMessage');
+        // Check if passwords match
+        if (newPassword !== confirmPassword) {
         successMessage.textContent = "New passwords do not match!";
         successMessage.style.backgroundColor = "#f44336";
         successMessage.style.display = 'block';
-        
-        setTimeout(() => {
-            successMessage.style.display = 'none';
-        }, 3000);
+        setTimeout(() => { successMessage.style.display = 'none'; }, 3000);
         return;
     }
+    // Password validation
+    if (newPassword.length < 8) {
+        successMessage.textContent = "Password must be at least 8 characters long";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        setTimeout(() => { successMessage.style.display = 'none'; }, 3000);
+        return;
+    }
+    
+    if (!/[A-Z]/.test(newPassword)) {
+        successMessage.textContent = "Password must contain at least one uppercase letter";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        setTimeout(() => { successMessage.style.display = 'none'; }, 3000);
+        return;
+    }
+    
+    if (!/[a-z]/.test(newPassword)) {
+        successMessage.textContent = "Password must contain at least one lowercase letter";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        setTimeout(() => { successMessage.style.display = 'none'; }, 3000);
+        return;
+    }
+    
+    if (!/\d/.test(newPassword)) {
+        successMessage.textContent = "Password must contain at least one number";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        setTimeout(() => { successMessage.style.display = 'none'; }, 3000);
+        return;
+    }
+    
+    if (!/[\W_]/.test(newPassword)) {
+        successMessage.textContent = "Password must contain at least one special character";
+        successMessage.style.backgroundColor = "#f44336";
+        successMessage.style.display = 'block';
+        setTimeout(() => { successMessage.style.display = 'none'; }, 3000);
+        return;
+    }
+    
+
     
     try {
         const response = await fetch('/GPA-FrontEnd/coaching/resetPassword', {
@@ -458,8 +508,6 @@ passwordResetForm.addEventListener('submit', async (e) => {
             throw new Error('Invalid response from server');
         }
         
-        const successMessage = document.getElementById('successMessage');
-        
         if (result.status === 'success') {
             successMessage.textContent = "Password updated successfully!";
             successMessage.style.backgroundColor = "#4CAF50";
@@ -478,7 +526,6 @@ passwordResetForm.addEventListener('submit', async (e) => {
         
     } catch (error) {
         console.error('Error:', error);
-        const successMessage = document.getElementById('successMessage');
         successMessage.textContent = "Error updating password: " + error.message;
         successMessage.style.backgroundColor = "#f44336";
         successMessage.style.display = 'block';
