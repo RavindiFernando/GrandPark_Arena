@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <!-- Academy Player Form -->
 <form class="signup-container" id="sign_up" method="POST" action="/GPA-FrontEnd/users/registerAcademyRequest">
     <div class="academy-notice">
-        <strong>Note:</strong> Academy player registrations require admin approval. You will be notified after approval.
+        <strong>Note:</strong> Academy player registrations require admin approval. You will be notified after approval through your mail.
     </div>
     
     <div class="input-icon">

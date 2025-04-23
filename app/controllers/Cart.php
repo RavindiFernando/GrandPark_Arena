@@ -1,5 +1,6 @@
 <?php
 require_once APPROOT . '/helpers/flash_helper.php';
+require_once APPROOT . '/helpers/MailHelper.php';
 
 class Cart extends Controller
 {
@@ -118,38 +119,41 @@ class Cart extends Controller
         'status' => 'processing'
     ];
 
-    if ($this->cartModel->createOrder($orderData)) {
-        $orderId = $this->cartModel->getLastInsertedOrderId();
+        if ($this->cartModel->createOrder($orderData)) {
+            $orderId = $this->cartModel->getLastInsertedOrderId();
 
-        // In the Cart.php controller's paymentSuccess method:
-        foreach ($selectedCartItems as $item) {
-            $orderItemData = [
-                'orderId' => $orderId,
-                'id' => $item->productId,
-                'quantity' => $item->quantity,
-                'price' => $item->price
-            ];
+            // In the Cart.php controller's paymentSuccess method:
+            foreach ($selectedCartItems as $item) {
+                $orderItemData = [
+                    'orderId' => $orderId,
+                    'id' => $item->productId,
+                    'quantity' => $item->quantity,
+                    'price' => $item->price
+                ];
 
-            $this->cartModel->createOrderItem($orderItemData);
-            
-            // Update inventory quantity
-            $inventoryModel->updateQuantity($item->productId, $item->quantity);
+                $this->cartModel->createOrderItem($orderItemData);
+                
+                // Update inventory quantity
+                $inventoryModel->updateQuantity($item->productId, $item->quantity);
 
-            // Only remove items from cart if it's not a quick order
-            if (!$isQuickOrder) {
-                $this->cartModel->deleteCartItem($item->cartItemId);
+                // Only remove items from cart if it's not a quick order
+                if (!$isQuickOrder) {
+                    $this->cartModel->deleteCartItem($item->cartItemId);
+                }
             }
+
+            // Send order confirmation email
+            MailHelper::sendOrderConfirmationEmail($userId, $orderId, $cartTotal, $selectedCartItems);
+
+            // Clear the session variables
+            unset($_SESSION['selected_cart_items']);
+            unset($_SESSION['quick_order']);
+
+            flash('payment_success', 'Order placed successfully!');
+            redirect('orderhistory');
+        } else {
+            flash('payment_error', 'Failed to create your order. Please try again.');
+            redirect('Cart');
         }
-
-        // Clear the session variables
-        unset($_SESSION['selected_cart_items']);
-        unset($_SESSION['quick_order']);
-
-        flash('payment_success', 'Order placed successfully!');
-        redirect('orderhistory');
-    } else {
-        flash('payment_error', 'Failed to create your order. Please try again.');
-        redirect('Cart');
-    }
 }
 }

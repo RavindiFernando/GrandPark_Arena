@@ -77,23 +77,31 @@ class Admin extends Controller {
                 
                 if ($registrationResult) {
                     // Then update the request status
-                    if ($academyRequestModel->approveRequest($requestId)) {
-                        flash('admin_message', 'Academy player request approved successfully', 'flash-success');
-                    } else {
-                        flash('admin_message', 'Error updating request status', 'flash-error');
-                    }
+                if ($academyRequestModel->approveRequest($requestId)) {
+                    // Send approval email
+                    require_once APPROOT . '/helpers/MailHelper.php';
+                    MailHelper::sendApprovalNotificationEmail($request->email, $request->firstName, $request->lastName, 'approved');
+
+                    flash('admin_message', 'Academy player request approved successfully', 'flash-success');
                 } else {
-                    flash('admin_message', 'Error registering academy player. Check server logs for details.', 'flash-error');
+                    flash('admin_message', 'Error updating request status', 'flash-error');
                 }
-            } elseif ($action == 'decline') {
-                if ($academyRequestModel->declineRequest($requestId)) {
-                    flash('admin_message', 'Academy player request declined', 'flash-success');
-                } else {
-                    flash('admin_message', 'Error declining request', 'flash-error');
-                }
+            } else {
+                flash('admin_message', 'Error registering academy player. Check server logs for details.', 'flash-error');
             }
-            
-            redirect('admin/approveAcademyPlayers');
+        } elseif ($action == 'decline') {
+            if ($academyRequestModel->declineRequest($requestId)) {
+                // Send decline email
+                require_once APPROOT . '/helpers/MailHelper.php';
+                MailHelper::sendApprovalNotificationEmail($request->email, $request->firstName, $request->lastName, 'declined');
+
+                flash('admin_message', 'Academy player request declined', 'flash-success');
+            } else {
+                flash('admin_message', 'Error declining request', 'flash-error');
+            }
+        }
+        
+        redirect('admin/approveAcademyPlayers');
         } else {
             redirect('admin/approveAcademyPlayers');
         }
