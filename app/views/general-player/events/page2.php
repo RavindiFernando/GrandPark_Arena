@@ -539,7 +539,7 @@
     min-width: 400px;
     margin-left:-100% ;
     margin-top: -37%;
-    height: 25vh;
+    
     
 }
 
