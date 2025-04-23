@@ -810,7 +810,7 @@
     </div>
 </div>
 
-
+<!-- yes -->
      
 
     <script src="/GPA-FrontEnd/public/js/general-player/events/page2/page2.js?v=<?php echo time();?>"></script>
