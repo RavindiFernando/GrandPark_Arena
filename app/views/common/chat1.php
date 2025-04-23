@@ -124,26 +124,32 @@
             direction: rtl;
         }
 
-        .chat-box > * {
-        direction: ltr; /* This keeps the content left-to-right */
-    }
+        .chat-box>* {
+            direction: ltr;
+            /* This keeps the content left-to-right */
+        }
+
         .message {
+            display: block;
             max-width: 50%;
-            margin: 15px 0;
-            padding: 12px 20px;
+            min-width: 100px;
+            margin: 5px 0;
+            padding: 10px 10px;
             border-radius: 18px;
+            word-wrap: break-word;
+            width: fit-content;
         }
 
         .sent-message {
-            background: linear-gradient(135deg, rgba(11, 165, 73, 0.15), rgba(76, 175, 80, 0.05));
+            background: linear-gradient(135deg, rgba(12, 225, 97, 0.42), rgba(15, 210, 22, 0.9));
             backdrop-filter: blur(8px);
             margin-left: auto;
             border: 1px solid rgba(76, 175, 80, 0.2);
-    }
-        
+        }
+
 
         .received-message {
-            background: linear-gradient(135deg, rgba(106, 117, 110, 0.15), rgba(76, 175, 80, 0.05));
+            background: linear-gradient(135deg, rgba(12, 222, 89, 0.81), rgba(76, 175, 80, 0.05));
             backdrop-filter: blur(8px);
             margin-right: auto;
             border: 1px solid hsla(210, 2.00%, 39.20%, 0.20);
@@ -194,7 +200,7 @@
         .search-container {
             padding: 15px;
             background: rgba(255, 255, 255, 0.03);
-            
+
         }
 
         .search-input {
@@ -220,13 +226,7 @@
             margin-top: 2px;
         }
 
-        .unread-dot {
-            width: 8px;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            margin-left: auto;
-        }
+    
 
         .message-time {
             font-size: 0.75rem;
@@ -275,29 +275,42 @@
             width: 95%;
             z-index: 100;
         }
-        
+
         .search-result-item {
             padding: 10px 15px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        
+
         .search-result-item:hover {
             background: rgba(255, 255, 255, 0.1);
         }
-        
+
         .search-result-item:last-child {
             border-bottom: none;
         }
-        
+
         .search-container {
             position: relative;
             padding: 15px;
             background: rgba(255, 255, 255, 0.03);
         }
 
-        
+        .unread-badge {
+    background-color: #f44336;
+    color: white;
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-left: auto;
+    padding: 2px;
+}
+
     </style>
 </head>
 
@@ -308,8 +321,8 @@
         <div class="chat-container">
             <div class="sidebar">
                 <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" 
-       placeholder="<?php echo $_SESSION['user_role'] === 'Coach' ? 'Search Players' : 'Search Coaches'; ?>">
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="<?php echo $_SESSION['user_role'] === 'Coach' ? 'Search Players' : 'Search Coaches'; ?>">
 
                     <div id="searchResults" class="search-results"></div>
                 </div>
@@ -327,7 +340,11 @@
                                     <span class="user-type"><?php echo $user->playerType; ?></span>
                                 <?php endif; ?>
                             </div>
+                            <?php if (isset($user->unread_count) && $user->unread_count > 0): ?>
+                                <div class="unread-badge"><?php echo $user->unread_count; ?></div>
+                            <?php endif; ?>
                         </div>
+
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -346,7 +363,7 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const chatBox = document.getElementById('chatBox');
             const messageForm = document.getElementById('messageForm');
             const messageInput = messageForm.querySelector('.chat-input');
@@ -358,7 +375,7 @@
 
             // Handle existing chat selection
             document.querySelectorAll('.chat-list-item').forEach(item => {
-                item.addEventListener('click', function () {
+                item.addEventListener('click', function() {
                     selectChatUser(this);
                 });
             });
@@ -375,116 +392,116 @@
             }
 
             // Search functionality
-           // Search functionality
-searchInput.addEventListener('input', function() {
-    const searchTerm = this.value.trim();
-    
-    // Clear previous timeout
-    if (searchTimeout) {
-        clearTimeout(searchTimeout);
-    }
-    
-    if (searchTerm.length < 2) {
-        searchResults.style.display = 'none';
-        return;
-    }
-    
-    // Set a timeout to avoid too many requests
-    searchTimeout = setTimeout(() => {
-        fetch(`<?php echo URLROOT; ?>/chat/search?term=${encodeURIComponent(searchTerm)}`)
-            .then(response => response.json())
-            .then(data => {
-                searchResults.innerHTML = '';
-                
-                if (data.length === 0) {
-                    searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
-                } else {
-                    data.forEach(result => {
-                        const resultItem = document.createElement('div');
-                        resultItem.className = 'search-result-item';
-                        
-                        // Format display text based on user role
-                        if ('<?php echo $_SESSION['user_role']; ?>' === 'Coach') {
-                            // For coaches searching players
-                            resultItem.textContent = `${result.firstName} ${result.lastName} (${result.playerType})`;
-                            resultItem.setAttribute('data-id', result.playerId);
-                            resultItem.setAttribute('data-name', `${result.firstName} ${result.lastName}`);
-                        } else {
-                            // For players searching coaches
-                            resultItem.textContent = `${result.name} `;
-                            resultItem.setAttribute('data-id', result.coachId);
-                            resultItem.setAttribute('data-name', result.name);
-                        }
-                        
-                        resultItem.addEventListener('click', function() {
-                            const userId = this.getAttribute('data-id');
-                            const userName = this.getAttribute('data-name');
-                            
-                            // Check if this user is already in the chat list
-                            let existingChatItem = null;
-                            document.querySelectorAll('.chat-list-item').forEach(item => {
-                                if (item.getAttribute('data-id') === userId) {
-                                    existingChatItem = item;
-                                }
-                            });
-                            
-                            if (existingChatItem) {
-                                // If user already exists in chat list, select it
-                                selectChatUser(existingChatItem);
-                            } else {
-                                // If user doesn't exist in chat list, create a new chat item
-                                const newChatItem = document.createElement('div');
-                                newChatItem.className = 'chat-list-item';
-                                newChatItem.setAttribute('data-id', userId);
-                                
-                                const avatar = document.createElement('div');
-                                avatar.className = 'user-avatar';
-                                avatar.textContent = userName.charAt(0);
-                                
-                                const userInfo = document.createElement('div');
-                                userInfo.className = 'user-info';
-                                
-                                const userNameSpan = document.createElement('span');
-                                userNameSpan.className = 'user-name';
-                                userNameSpan.textContent = userName;
-                                
-                                userInfo.appendChild(userNameSpan);
-                                
-                                // Add user type for coaches viewing players
-                                if ('<?php echo $_SESSION['user_role']; ?>' === 'Coach') {
-                                    const userType = document.createElement('span');
-                                    userType.className = 'user-type';
-                                    userType.textContent = result.playerType;
-                                    userInfo.appendChild(userType);
-                                }
-                                
-                                newChatItem.appendChild(avatar);
-                                newChatItem.appendChild(userInfo);
-                                
-                                newChatItem.addEventListener('click', function() {
-                                    selectChatUser(this);
-                                });
-                                
-                                document.querySelector('.chat-list').appendChild(newChatItem);
-                                selectChatUser(newChatItem);
-                            }
-                            
-                            // Clear search
-                            searchInput.value = '';
-                            searchResults.style.display = 'none';
-                        });
-                        
-                        searchResults.appendChild(resultItem);
-                    });
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim();
+
+                // Clear previous timeout
+                if (searchTimeout) {
+                    clearTimeout(searchTimeout);
                 }
-                
-                searchResults.style.display = 'block';
-            })
-            .catch(error => {
-                console.error('Error searching:', error);
+
+                if (searchTerm.length < 2) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+
+                // Set a timeout to avoid too many requests
+                searchTimeout = setTimeout(() => {
+                    fetch(`<?php echo URLROOT; ?>/chat/search?term=${encodeURIComponent(searchTerm)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            searchResults.innerHTML = '';
+
+                            if (data.length === 0) {
+                                searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+                            } else {
+                                data.forEach(result => {
+                                    const resultItem = document.createElement('div');
+                                    resultItem.className = 'search-result-item';
+
+                                    // Format display text based on user role
+                                    if ('<?php echo $_SESSION['user_role']; ?>' === 'Coach') {
+                                        // For coaches searching players
+                                        resultItem.textContent = `${result.firstName} ${result.lastName} (${result.playerType})`;
+                                        resultItem.setAttribute('data-id', result.playerId);
+                                        resultItem.setAttribute('data-name', `${result.firstName} ${result.lastName}`);
+                                    } else {
+                                        // For players searching coaches
+                                        resultItem.textContent = `${result.name} `;
+                                        resultItem.setAttribute('data-id', result.coachId);
+                                        resultItem.setAttribute('data-name', result.name);
+                                    }
+
+                                    resultItem.addEventListener('click', function() {
+                                        const userId = this.getAttribute('data-id');
+                                        const userName = this.getAttribute('data-name');
+
+                                        // Check if this user is already in the chat list
+                                        let existingChatItem = null;
+                                        document.querySelectorAll('.chat-list-item').forEach(item => {
+                                            if (item.getAttribute('data-id') === userId) {
+                                                existingChatItem = item;
+                                            }
+                                        });
+
+                                        if (existingChatItem) {
+                                            // If user already exists in chat list, select it
+                                            selectChatUser(existingChatItem);
+                                        } else {
+                                            // If user doesn't exist in chat list, create a new chat item
+                                            const newChatItem = document.createElement('div');
+                                            newChatItem.className = 'chat-list-item';
+                                            newChatItem.setAttribute('data-id', userId);
+
+                                            const avatar = document.createElement('div');
+                                            avatar.className = 'user-avatar';
+                                            avatar.textContent = userName.charAt(0);
+
+                                            const userInfo = document.createElement('div');
+                                            userInfo.className = 'user-info';
+
+                                            const userNameSpan = document.createElement('span');
+                                            userNameSpan.className = 'user-name';
+                                            userNameSpan.textContent = userName;
+
+                                            userInfo.appendChild(userNameSpan);
+
+                                            // Add user type for coaches viewing players
+                                            if ('<?php echo $_SESSION['user_role']; ?>' === 'Coach') {
+                                                const userType = document.createElement('span');
+                                                userType.className = 'user-type';
+                                                userType.textContent = result.playerType;
+                                                userInfo.appendChild(userType);
+                                            }
+
+                                            newChatItem.appendChild(avatar);
+                                            newChatItem.appendChild(userInfo);
+
+                                            newChatItem.addEventListener('click', function() {
+                                                selectChatUser(this);
+                                            });
+
+                                            document.querySelector('.chat-list').appendChild(newChatItem);
+                                            selectChatUser(newChatItem);
+                                        }
+
+                                        // Clear search
+                                        searchInput.value = '';
+                                        searchResults.style.display = 'none';
+                                    });
+
+                                    searchResults.appendChild(resultItem);
+                                });
+                            }
+
+                            searchResults.style.display = 'block';
+                        })
+                        .catch(error => {
+                            console.error('Error searching:', error);
+                        });
+                }, 300);
             });
-    }, 300);
-});
 
 
             // Hide search results when clicking outside
@@ -520,21 +537,46 @@ searchInput.addEventListener('input', function() {
             }
 
             function loadMessages() {
-                if (!currentReceiverId) return;
-                fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
-                    .then(response => response.json())
-                    .then(messages => {
-                        chatBox.innerHTML = '';
-                        messages.forEach(message => {
-                            const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
-                            const messageElement = createMessageElement(message, isOwnMessage);
-                            chatBox.appendChild(messageElement);
-                        });
-                        chatBox.scrollTop = chatBox.scrollHeight;
-                    });
-            }
+    if (!currentReceiverId) return;
+    
+    fetch(`<?php echo URLROOT; ?>/chat/getMessages?receiver_id=${currentReceiverId}`)
+        .then(response => response.json())
+        .then(messages => {
+            // Clear chat box and add messages
+            chatBox.innerHTML = '';
+            
+            messages.forEach(message => {
+                const isOwnMessage = message.sender_id === '<?php echo $_SESSION['user_id']; ?>';
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isOwnMessage ? 'sent-message' : 'received-message'}`;
+                messageDiv.innerHTML = `
+                    <div class="message-content">${message.message}</div>
+                    <div class="message-time">${new Date(message.timestamp).toLocaleTimeString()}</div>
+                    ${isOwnMessage ? `<div class="message-status">${message.is_read ? 'Read' : 'Unread'}</div>` : ''}
+                `;
+                chatBox.appendChild(messageDiv);
+            });
+            
+            // Scroll to bottom and refresh unread counts
+            chatBox.scrollTop = chatBox.scrollHeight;
+            refreshUnreadCounts();
+        })
+        .catch(error => console.error('Error loading messages:', error));
+}
 
-            messageForm.addEventListener('submit', function (e) {
+// Simple function to refresh unread counts
+function refreshUnreadCounts() {
+    // Find all chat items with unread badges
+    document.querySelectorAll('.chat-list-item').forEach(item => {
+        if (item.getAttribute('data-id') === currentReceiverId) {
+            // Remove unread badge from current chat
+            const badge = item.querySelector('.unread-badge');
+            if (badge) badge.remove();
+        }
+    });
+}
+
+            messageForm.addEventListener('submit', function(e) {
                 e.preventDefault();
                 if (!currentReceiverId) return;
 
@@ -543,9 +585,9 @@ searchInput.addEventListener('input', function() {
                 formData.append('message', messageInput.value);
 
                 fetch('<?php echo URLROOT; ?>/chat/sendMessage', {
-                    method: 'POST',
-                    body: formData
-                })
+                        method: 'POST',
+                        body: formData
+                    })
                     .then(response => response.json())
                     .then(data => {
                         if (data.status === 'success') {

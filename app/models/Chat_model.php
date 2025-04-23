@@ -108,40 +108,42 @@ class Chat_model
         return $this->db->execute();
     }
     public function getChattedUsers($userId)
-    {
-        if ($_SESSION['user_role'] === 'Coach') {
-            $this->db->query("SELECT DISTINCT p.playerId as userId, p.firstName, p.lastName, 
-                              p.playerType as playerType,
-                              (SELECT COUNT(*) FROM chat_messages 
-                               WHERE sender_id = p.playerId 
-                               AND receiver_id = :userId 
-                               AND is_read = 0) as unread_count,
-                              (SELECT MAX(timestamp) FROM chat_messages 
-                               WHERE (sender_id = p.playerId AND receiver_id = :userId) 
-                               OR (sender_id = :userId AND receiver_id = p.playerId)) as last_message_time
-                              FROM player p 
-                              LEFT JOIN chat_messages m 
-                              ON (m.sender_id = p.playerId OR m.receiver_id = p.playerId)
-                              WHERE m.sender_id = :userId OR m.receiver_id = :userId
-                              ORDER BY last_message_time DESC");
-        }
-        
-        
-         else {
-            $this->db->query("SELECT DISTINCT c.coachId as userId, c.name, 
-                             (SELECT MAX(timestamp) FROM chat_messages 
-                              WHERE (sender_id = c.coachId AND receiver_id = :userId) 
-                              OR (sender_id = :userId AND receiver_id = c.coachId)) as last_message_time
-                             FROM coach c 
-                             LEFT JOIN chat_messages m 
-                             ON (m.sender_id = c.coachId OR m.receiver_id = c.coachId)
-                             WHERE m.sender_id = :userId OR m.receiver_id = :userId
-                             ORDER BY last_message_time DESC");
-        }
-
-        $this->db->bind(':userId', $userId);
-        return $this->db->resultSet();
+{
+    if ($_SESSION['user_role'] === 'Coach') {
+        $this->db->query("SELECT DISTINCT p.playerId as userId, p.firstName, p.lastName, 
+                          p.playerType as playerType,
+                          (SELECT COUNT(*) FROM chat_messages 
+                           WHERE sender_id = p.playerId 
+                           AND receiver_id = :userId 
+                           AND is_read = 0) as unread_count,
+                          (SELECT MAX(timestamp) FROM chat_messages 
+                           WHERE (sender_id = p.playerId AND receiver_id = :userId) 
+                           OR (sender_id = :userId AND receiver_id = p.playerId)) as last_message_time
+                          FROM player p 
+                          LEFT JOIN chat_messages m 
+                          ON (m.sender_id = p.playerId OR m.receiver_id = p.playerId)
+                          WHERE m.sender_id = :userId OR m.receiver_id = :userId
+                          ORDER BY last_message_time DESC");
+    } else {
+        $this->db->query("SELECT DISTINCT c.coachId as userId, c.name, 
+                         (SELECT COUNT(*) FROM chat_messages 
+                          WHERE sender_id = c.coachId 
+                          AND receiver_id = :userId 
+                          AND is_read = 0) as unread_count,
+                         (SELECT MAX(timestamp) FROM chat_messages 
+                          WHERE (sender_id = c.coachId AND receiver_id = :userId) 
+                          OR (sender_id = :userId AND receiver_id = c.coachId)) as last_message_time
+                         FROM coach c 
+                         LEFT JOIN chat_messages m 
+                         ON (m.sender_id = c.coachId OR m.receiver_id = c.coachId)
+                         WHERE m.sender_id = :userId OR m.receiver_id = :userId
+                         ORDER BY last_message_time DESC");
     }
+
+    $this->db->bind(':userId', $userId);
+    return $this->db->resultSet();
+}
+
 
 
 
