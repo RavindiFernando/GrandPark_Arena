@@ -8,8 +8,8 @@ class M_Team {
     }
 
     // Add a new team to the database
-    public function addTeam($data,$playerId) {
-        $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status,ManagerEmail) 
+    public function addTeam($data, $playerId) {
+        $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status, ManagerEmail) 
                           VALUES (:userId, :tournamentId, :captainName, :managerName, :category, :teamName, :contactNo, :noOfPlayers, :status, :Manager_Email)');
         $this->db->bind(':userId', $playerId); // Nullable
         $this->db->bind(':tournamentId', $data['tournamentId']);
@@ -23,6 +23,15 @@ class M_Team {
         $this->db->bind(':Manager_Email', $data['Manager_Email']);
 
         return $this->db->execute(); // Execute and return success or failure
+    }
+
+    // Check if team name already exists in the tournament
+    public function checkTeamNameExists($teamName, $tournamentId) {
+        $this->db->query('SELECT COUNT(*) as count FROM team WHERE teamName = :teamName AND tournamentId = :tournamentId');
+        $this->db->bind(':teamName', $teamName);
+        $this->db->bind(':tournamentId', $tournamentId);
+        $row = $this->db->single();
+        return ($row->count > 0);
     }
 
     // Fetch all pending teams
@@ -51,15 +60,15 @@ class M_Team {
         return $this->db->resultSet(); // Return all teams
     }
 
-    //for retrieve the tournament details
+    // For retrieving the tournament details
     public function getTournaments() {
-        $this->db->query("SELECT category,status, teamName FROM team");
+        $this->db->query("SELECT category, status, teamName FROM team");
         return $this->db->resultSet();
     }
     
-        //for retrieve the tournament details
-        public function getTournaments2() {
-            $this->db->query("
+    // For retrieving the tournament details with joins
+    public function getTournaments2() {
+        $this->db->query("
             SELECT 
                 team.teamId,
                 team.category, 
@@ -69,48 +78,46 @@ class M_Team {
                 tournament.tournamentName
             FROM team
             INNER JOIN tournament ON team.tournamentId = tournament.tournamentID
-            
         ");
         return $this->db->resultSet();
-        }    
-        
-        
-        public function updateTeamStatus($teamId, $status)
-        {
-            // Prepare SQL query
-            $sql = "UPDATE team SET status = :status WHERE teamId = :teamId";
+    }    
     
-            // Bind parameters and execute
-            $this->db->query($sql);
-            $this->db->bind(':status', $status);
-            $this->db->bind(':teamId', $teamId);
-    
-            return $this->db->execute();
-        }
+    // Update team status
+    public function updateTeamStatus($teamId, $status) {
+        // Prepare SQL query
+        $sql = "UPDATE team SET status = :status WHERE teamId = :teamId";
 
-        public function getAcceptedTeams() {
-            $this->db->query('
-                SELECT 
-                    t.teamId,
-                    t.teamName,
-                    t.managerName,
-                    tour.tournamentName
-                FROM team t
-                INNER JOIN tournament tour ON t.tournamentId = tour.tournamentID
-                WHERE t.status = "Approved" OR t.status = "confirmed"
-            ');
-            return $this->db->resultSet();
-        }
+        // Bind parameters and execute
+        $this->db->query($sql);
+        $this->db->bind(':status', $status);
+        $this->db->bind(':teamId', $teamId);
 
-        public function getUpcomingTournaments() {
-            $this->db->query("
-                SELECT tournamentID, tournamentName 
-                FROM tournament 
-                WHERE startDate >= CURDATE() 
-                ORDER BY startDate ASC
-            ");
-            return $this->db->resultSet();
-        }
+        return $this->db->execute();
+    }
 
+    // Get accepted teams
+    public function getAcceptedTeams() {
+        $this->db->query('
+            SELECT 
+                t.teamId,
+                t.teamName,
+                t.managerName,
+                tour.tournamentName
+            FROM team t
+            INNER JOIN tournament tour ON t.tournamentId = tour.tournamentID
+            WHERE t.status = "Approved" OR t.status = "confirmed"
+        ');
+        return $this->db->resultSet();
+    }
+
+    // Get upcoming tournaments
+    public function getUpcomingTournaments() {
+        $this->db->query("
+            SELECT tournamentID, tournamentName 
+            FROM tournament 
+            WHERE startDate >= CURDATE() 
+            ORDER BY startDate ASC
+        ");
+        return $this->db->resultSet();
+    }
 }
-
