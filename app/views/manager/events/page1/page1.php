@@ -375,7 +375,7 @@ input[type="date"]::-ms-reveal {
 
         document.addEventListener("DOMContentLoaded", function () {
 
-//for accept button
+/// For accept button
 // For accept button
 // For accept button
 // For accept button
@@ -390,6 +390,15 @@ acceptButtons.forEach(button => {
         const currentDate = currentRow.querySelector('[data-date]').getAttribute('data-date');
 
         const handleYesClick = function() {
+            // Show loading message immediately
+            const successMessage = document.createElement('div');
+            successMessage.className = 'alert-success';
+            successMessage.textContent = 'Processing...';
+            document.body.appendChild(successMessage);
+            
+            // Hide the modal immediately
+            modal.style.display = 'none';
+
             fetch('http://localhost/GPA-FrontEnd/ManagerEvent/acceptEvent', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -397,26 +406,40 @@ acceptButtons.forEach(button => {
             })
             .then(response => response.json())
             .then(data => {
-                const successMessage = document.createElement('div');
-                successMessage.className = 'alert-success';
-                successMessage.textContent = `Booking accepted successfully!`;
-                document.body.appendChild(successMessage);
-
-                setTimeout(() => {
-                        window.location.reload();
-                    }, 1000);
-
-                // Remove all rows with the same date
-                const allRows = document.querySelectorAll('.table-row2');
-                allRows.forEach(row => {
-                    const rowDate = row.querySelector('[data-date]').getAttribute('data-date');
-                    if (rowDate === currentDate) {
-                        row.remove();
+                if(data.success) {
+                    // Update the success message
+                    let messageText = 'Booking accepted successfully!';
+                    if (data.overlappingEventsDeclined > 0) {
+                        messageText += ` ${data.overlappingEventsDeclined} overlapping booking(s) automatically declined.`;
                     }
-                });
+                    successMessage.textContent = messageText;
+                    
+                    // Remove all rows with the same date immediately
+                    const allRows = document.querySelectorAll('.table-row2');
+                    allRows.forEach(row => {
+                        const rowDate = row.querySelector('[data-date]').getAttribute('data-date');
+                        if (rowDate === currentDate) {
+                            row.remove();
+                        }
+                    });
+                    
+                    // Set a timeout to reload the page
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1000); // Increased to 2 seconds to allow reading the message
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                successMessage.textContent = 'An error occurred. Please try again.';
+                successMessage.style.backgroundColor = '#f44336'; // Red color for error
+                
+                // Still reload after error to ensure consistent state
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
             });
 
-            modal.style.display = 'none';
             document.getElementById('confirmYes').removeEventListener('click', handleYesClick);
         };
 
@@ -429,8 +452,7 @@ acceptButtons.forEach(button => {
 
 
 
-
-// For decline button
+// For decline button - similar optimizations
 const declineButtons = document.querySelectorAll(".decline-button");
 declineButtons.forEach(button => {
     button.addEventListener("click", function(event) {
@@ -444,8 +466,17 @@ declineButtons.forEach(button => {
         document.getElementById('decline-reason').value = '';
 
         const handleYesClick = function() {
-            // Get the decline reason (or use default if empty)
+            // Get the decline reason
             const declineReason = document.getElementById('decline-reason').value.trim() || "Not provided";
+            
+            // Show loading message immediately
+            const successMessage = document.createElement('div');
+            successMessage.className = 'alert-success';
+            successMessage.textContent = 'Processing...';
+            document.body.appendChild(successMessage);
+            
+            // Hide the modal immediately
+            modal.style.display = 'none';
             
             fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent', {
                 method: 'POST',
@@ -454,24 +485,29 @@ declineButtons.forEach(button => {
             })
             .then(response => response.json())
             .then(data => {
-                const successMessage = document.createElement('div');
-                successMessage.className = 'alert-success';
-                successMessage.textContent = 'Booking declined successfully!';
-                document.body.appendChild(successMessage);
-
-                setTimeout(() => {
-                    successMessage.style.opacity = '0';
-                    setTimeout(() => successMessage.remove(), 500);
-                }, 3000);
-
-                row.remove();
+                if(data.success) {
+                    // Update success message
+                    successMessage.textContent = 'Booking declined successfully!';
+                    
+                    // Remove the row immediately
+                    row.remove();
+                    
+                    // Set a shorter timeout
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1000);
+                }
             })
             .catch(error => {
-                console.log('Operation completed');
-                row.remove();
+                console.error('Error:', error);
+                successMessage.textContent = 'An error occurred. Please try again.';
+                successMessage.style.backgroundColor = '#f44336';
+                
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
             });
 
-            modal.style.display = 'none';
             document.getElementById('confirmYes2').removeEventListener('click', handleYesClick);
         };
 

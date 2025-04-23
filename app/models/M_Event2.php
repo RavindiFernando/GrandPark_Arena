@@ -88,25 +88,74 @@ class M_Event2
         $acceptedEvent = $this->db->single();
         
         if (!$acceptedEvent) {
-            return false;
+            return ['success' => false, 'overlappingEvents' => []];
         }
         
-        // Delete all pending events with time overlaps
-        $this->db->query("UPDATE `event` SET `status` = 'declined' ,cancel_reason='Not Provided'
-        WHERE `eventId` != :eventId
-        AND `date` = :date
-        AND `status` = 'pending'
-        AND (
-            (`time_from` < :time_to AND `time_to` > :time_from)
-        )");
-
+        // Get all overlapping events before updating them
+        $this->db->query("SELECT * FROM `event` 
+                         WHERE `eventId` != :eventId
+                         AND `date` = :date
+                         AND `status` = 'pending'
+                         AND (
+                             (`time_from` < :time_to AND `time_to` > :time_from)
+                         )");
+        
         $this->db->bind(':eventId', $eventId);
         $this->db->bind(':date', $acceptedEvent->date);
         $this->db->bind(':time_from', $acceptedEvent->time_from);
         $this->db->bind(':time_to', $acceptedEvent->time_to);
         
-        return $this->db->execute();
+        $this->db->execute();
+        $overlappingEvents = $this->db->resultSet();
+        
+        // Now update the overlapping events
+        $this->db->query("UPDATE `event` SET `status` = 'declined', `cancel_reason` = 'Time slot already booked' 
+                         WHERE `eventId` != :eventId
+                         AND `date` = :date
+                         AND `status` = 'pending'
+                         AND (
+                             (`time_from` < :time_to AND `time_to` > :time_from)
+                         )");
+        
+        $this->db->bind(':eventId', $eventId);
+        $this->db->bind(':date', $acceptedEvent->date);
+        $this->db->bind(':time_from', $acceptedEvent->time_from);
+        $this->db->bind(':time_to', $acceptedEvent->time_to);
+        
+        $updateResult = $this->db->execute();
+        
+        // Return both the update result and the list of affected events
+        return [
+            'success' => $updateResult,
+            'overlappingEvents' => $overlappingEvents
+        ];
     }
+    
+    
+    // Add a new method to get user details for multiple events
+    public function getUserDetailsForEvents($eventIds) {
+        if (empty($eventIds)) {
+            return [];
+        }
+        
+        // Create placeholders for the IN clause
+        $placeholders = implode(',', array_fill(0, count($eventIds), '?'));
+        
+        // Make sure the join is correct - check your actual table structure
+        $this->db->query("SELECT e.*, u.email FROM `event` e 
+                         JOIN `users` u ON e.userId = u.userId 
+                         WHERE e.eventId IN ($placeholders)");
+        
+        // Bind all event IDs to the query
+        foreach ($eventIds as $index => $id) {
+            $this->db->bind($index + 1, $id);
+        }
+        
+        $this->db->execute();
+        return $this->db->resultSet();
+    }
+    
+    
     
     
     public function UpdateEventById3($eventId){
@@ -236,6 +285,21 @@ class M_Event2
         return $this->db->execute();
     }
     
+    public function getEventById($eventId) {
+        $this->db->query('SELECT * FROM `event` WHERE eventId = :eventId');
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+        return $this->db->single();
+    }
+    
+    public function getUserDetailsByEventId($eventId) {
+        $this->db->query('SELECT e.*, u.email FROM `event` e 
+                         JOIN `users` u ON e.userId = u.userId 
+                         WHERE e.eventId = :eventId');
+        $this->db->bind(':eventId', $eventId);
+        $this->db->execute();
+        return $this->db->single();
+    }
     
     
     
