@@ -171,6 +171,18 @@
             color: #e0e0e0;
         }
     </style>
+    <script>
+        // Add JavaScript to populate the TournamentName field
+        document.addEventListener('DOMContentLoaded', function() {
+            const tournamentSelect = document.getElementById('Tournament');
+            const tournamentNameInput = document.getElementById('TournamentName');
+            
+            tournamentSelect.addEventListener('change', function() {
+                const selectedOption = tournamentSelect.options[tournamentSelect.selectedIndex];
+                tournamentNameInput.value = selectedOption.text;
+            });
+        });
+    </script>
 </head>
 <body>
     <div class="navbar">
@@ -200,7 +212,7 @@
             </div>
             <div class="form-group">
                 <label for="No_of_Players">Number of Players</label>
-                <input type="text" id="No_of_Players" name="No_of_Players" placeholder="Enter number of players" required>
+                <input type="number" id="No_of_Players" name="No_of_Players" placeholder="Enter number of players" min="1" max="50" required>
             </div>
             <div class="form-group">
                 <label for="Captain_Name">Captain Name</label>
@@ -212,7 +224,7 @@
             </div>
             <div class="form-group">
                 <label for="Manager_Contact_No">Manager Contact Number</label>
-                <input type="text" id="Manager_Contact_No" name="Manager_Contact_No" placeholder="Enter contact number" required>
+                <input type="tel" id="Manager_Contact_No" name="Manager_Contact_No" placeholder="Enter contact number (10 digits)" pattern="[0-9]{10}" required>
             </div>
             <div class="form-group">
                 <label for="Manager_Email">Manager Email</label>
@@ -220,6 +232,14 @@
             </div>
             <div class="error-message">
                 <p><?php echo isset($data['contact_err']) ? $data['contact_err'] : ''; ?></p>
+                <p><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></p>
+                <p><?php echo isset($data['players_err']) ? $data['players_err'] : ''; ?></p>
+                <p><?php echo isset($data['team_err']) ? $data['team_err'] : ''; ?></p>
+                <p><?php echo isset($data['tournament_err']) ? $data['tournament_err'] : ''; ?></p>
+                <p><?php echo isset($data['category_err']) ? $data['category_err'] : ''; ?></p>
+                <p><?php echo isset($data['captain_err']) ? $data['captain_err'] : ''; ?></p>
+                <p><?php echo isset($data['manager_err']) ? $data['manager_err'] : ''; ?></p>
+                <p><?php echo isset($data['db_err']) ? $data['db_err'] : ''; ?></p>
             </div>
             <button type="submit" class="form-submitbutton">Submit</button>
         </form>

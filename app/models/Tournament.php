@@ -55,4 +55,14 @@ class Tournament {
         $this->db->bind(':id', $id);
         return $this->db->execute();
     }
+    
+    // Add new method to check if tournament is open for registration
+    public function isTournamentOpenForRegistration($tournamentId) {
+        $this->db->query('SELECT COUNT(*) as count FROM tournament 
+                      WHERE tournamentID = :tournamentId 
+                      AND startDate > CURDATE()');
+        $this->db->bind(':tournamentId', $tournamentId);
+        $row = $this->db->single();
+        return ($row->count > 0);
+    }
 }
