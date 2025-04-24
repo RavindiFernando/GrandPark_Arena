@@ -234,12 +234,12 @@
         
 <div class="form-container">
     <h2>Add a New Coach</h2>
-    <?php if (isset($data['debugInfo']) && !empty($data['debugInfo'])): ?>
+    <!-- <?php if (isset($data['debugInfo']) && !empty($data['debugInfo'])): ?>
         <div style="background-color: #333; color: #fff; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
             <h3>Debug Information:</h3>
             <pre><?php echo htmlspecialchars($data['debugInfo']); ?></pre>
         </div>
-    <?php endif; ?>
+    <?php endif; ?> -->
     <?php if (!empty($error)): ?>
             <p class="error"><?php echo $error; ?></p>
         <?php endif; ?>

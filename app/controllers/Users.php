@@ -289,7 +289,7 @@
         
                 // Handle image upload with better error handling
                 if (!empty($_FILES['image']['name'])) {
-                    $uploadDir = dirname(APPROOT) . 'GPA-FrontEnd/public/images/coaches/';
+                    $uploadDir = dirname(APPROOT) . '/public/images/coaches/';
                     
                     // Ensure directory exists
                     if (!file_exists($uploadDir)) {
@@ -304,7 +304,7 @@
                         $uploadPath = $uploadDir . $fileName;
                         
                         if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
-                            $data['profileImage'] = 'GPA-FrontEnd/public/images/coaches/' . $fileName;
+                            $data['profileImage'] = '/GPA-FrontEnd/public/images/coaches/' . $fileName;
                             $data['debugInfo'] .= 'Image uploaded successfully; ';
                         } else {
                             $error = error_get_last();
