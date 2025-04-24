@@ -221,6 +221,16 @@
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
+                <li>
+                        <a>
+                            <i class="fas fa-cogs"></i>
+                            <span class="navbar-text">GPA store</span>
+                        </a>
+                        <ul>
+                            <li><a href="/Gpa-frontend/pages/academystore"><span class="navbar-text">→View Store</span></a></li>
+                            <li><a href="/Gpa-frontend/orderhistory"> <span class="navbar-text">→ Order History</span></a></li>
+                        </ul>
+                    </li>
                     <li>
                         <a>
                             <i class="fas fa-cogs"></i>

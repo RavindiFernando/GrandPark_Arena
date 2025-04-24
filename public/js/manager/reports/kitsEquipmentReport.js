@@ -1,5 +1,7 @@
+
 // Kits & Equipment Report Module
 import { reportModal, reportContent, printReport, downloadPDF } from '../reportgeneration.js';
+
 
 export function generateKitsEquipmentReport(dateData) {
     // Add global styles for proper pagination
@@ -37,7 +39,6 @@ export function generateKitsEquipmentReport(dateData) {
     }
 }
 
-// Keep the existing function but rename it to generateSingleMonthReport
 function generateSingleMonthReport(selectedMonth) {
     // Create form data
     const formData = new FormData();
@@ -123,17 +124,6 @@ function generateSingleMonthReport(selectedMonth) {
                     </div>
                 </div>
 
-                <div class="report-charts no-page-break">
-                    <div class="chart-container">
-                        <h3>Sales by Category</h3>
-                        <canvas id="salesByCategoryChart"></canvas>
-                    </div>
-                    <div class="chart-container">
-                        <h3>Top Selling Items</h3>
-                        <canvas id="topSellingItemsChart"></canvas>
-                    </div>
-                </div>
-
                 <div class="report-tables">
                     <div class="report-table page-break-before">
                         <h3>Low Stock Items (Quantity ≤ 5)</h3>
@@ -189,7 +179,12 @@ function generateSingleMonthReport(selectedMonth) {
                         </table>
                     </div>
                 </div>
-
+                <div class="report-charts no-page-break">
+                    <div class="chart-container">
+                        <h3>Sales by Category</h3>
+                        <canvas id="salesByCategoryChart"></canvas>
+                    </div>
+                </div>
                 <div class="report-conclusion no-page-break">
                     <h3>Recommendations</h3>
                     <ul>
@@ -206,79 +201,75 @@ function generateSingleMonthReport(selectedMonth) {
 
             reportContent.innerHTML = reportHTML;
 
-            // Create the sales by category chart
-            if (data.salesByCategory && data.salesByCategory.length > 0) {
-                const categoryCtx = document.getElementById('salesByCategoryChart').getContext('2d');
-                const categories = data.salesByCategory.map(item => item.category);
-                const salesData = data.salesByCategory.map(item => item.totalRevenue);
+            // Wait for DOM to update before creating charts
+            setTimeout(() => {
+                try {
+                    // Create the sales by category chart
+                    const categoryCtx = document.getElementById('salesByCategoryChart');
+                    if (categoryCtx && data.salesByCategory && data.salesByCategory.length > 0) {
+                        const ctx = categoryCtx.getContext('2d');
+                        const categories = data.salesByCategory.map(item => item.category);
+                        const salesData = data.salesByCategory.map(item => item.totalRevenue);
+                        
+                        // Calculate the total for percentages
+                        const total = salesData.reduce((acc, value) => acc + parseFloat(value), 0);
 
-                new Chart(categoryCtx, {
-                    type: 'pie',
-                    data: {
-                        labels: categories,
-                        datasets: [{
-                            data: salesData,
-                            backgroundColor: [
-                                '#4CAF50', '#2196F3', '#FFC107', '#F44336',
-                                '#9C27B0', '#FF5722', '#795548', '#607D8B',
-                                '#E91E63', '#00BCD4'
-                            ],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                            }
-                        },
-                        animation: {
-                            duration: 500 // Shorter animation to ensure chart renders quickly
-                        }
+                        new Chart(ctx, {
+                            type: 'pie',
+                            data: {
+                                labels: categories,
+                                datasets: [{
+                                    data: salesData,
+                                    backgroundColor: [
+                                        '#4CAF50', '#2196F3', '#FFC107', '#F44336',
+                                        '#9C27B0', '#FF5722', '#795548', '#607D8B',
+                                        '#E91E63', '#00BCD4'
+                                    ],
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function(context) {
+                                                const value = context.raw;
+                                                const percentage = ((value / total) * 100).toFixed(1);
+                                                return `${context.label}: Rs. ${parseFloat(value).toLocaleString()} (${percentage}%)`;
+                                            }
+                                        }
+                                    },
+                                    datalabels: {
+                                        formatter: (value, ctx) => {
+                                            const percentage = ((value / total) * 100).toFixed(1);
+                                            return `${percentage}%`;
+                                        },
+                                        color: '#fff',
+                                        font: {
+                                            weight: 'bold',
+                                            size: 12
+                                        }
+                                    }
+                                },
+                                animation: {
+                                    duration: 500 // Shorter animation to ensure chart renders quickly
+                                }
+                            },
+                            plugins: [ChartDataLabels]
+                        });
                     }
-                });
-            }
 
-            // Create the top selling items chart
-            if (data.topSellingItems && data.topSellingItems.length > 0) {
-                const itemsCtx = document.getElementById('topSellingItemsChart').getContext('2d');
-                const items = data.topSellingItems.slice(0, 5).map(item => item.name);
-                const quantitySold = data.topSellingItems.slice(0, 5).map(item => item.totalQuantitySold);
-
-                new Chart(itemsCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: items,
-                        datasets: [{
-                            label: 'Quantity Sold',
-                            data: quantitySold,
-                            backgroundColor: '#4CAF50',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        },
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        },
-                        animation: {
-                            duration: 500 // Shorter animation to ensure chart renders quickly
-                        }
-                    }
-                });
-            }
-
-            // Add event listeners for action buttons
-            document.getElementById('printReport').addEventListener('click', printReport);
-            document.getElementById('downloadPDF').addEventListener('click', downloadPDF);
+                    // Add event listeners for action buttons
+                    document.getElementById('printReport').addEventListener('click', printReport);
+                    document.getElementById('downloadPDF').addEventListener('click', downloadPDF);
+                } catch (error) {
+                    console.error('Error creating charts:', error);
+                }
+            }, 100); // Small delay to ensure DOM is updated
         })
         .catch(error => {
             console.error('Error fetching report data:', error);
@@ -293,7 +284,6 @@ function generateSingleMonthReport(selectedMonth) {
         });
 }
 
-// New function to generate a date range report
 // New function to generate a date range report
 function generateRangeReport(dateData) {
     // Create form data
@@ -394,19 +384,8 @@ function generateRangeReport(dateData) {
                         <canvas id="monthlySalesChart"></canvas>
                     </div>
                 </div>
-                
-                <div class="report-charts no-page-break">
-                    <div class="chart-container">
-                        <h3>Overall Sales by Category</h3>
-                        <canvas id="overallSalesByCategoryChart"></canvas>
-                    </div>
-                    <div class="chart-container">
-                        <h3>Top Selling Items (Overall)</h3>
-                        <canvas id="overallTopSellingItemsChart"></canvas>
-                    </div>
-                </div>
 
-                                <div class="report-table page-break-before">
+                <div class="report-table page-break-before">
                     <h3>Low Stock Items (Quantity ≤ 5)</h3>
                     <table>
                         <thead>
@@ -539,144 +518,84 @@ function generateRangeReport(dateData) {
 
             reportContent.innerHTML = reportHTML;
 
-            // Create the monthly sales trend chart
-            const monthlyTrendCtx = document.getElementById('monthlySalesChart').getContext('2d');
-            const months = Object.keys(data.monthlyData).map(key => data.monthlyData[key].display);
-            const orderCounts = Object.keys(data.monthlyData).map(key => data.monthlyData[key].orderCount);
-            const salesData = Object.keys(data.monthlyData).map(key => data.monthlyData[key].totalSales);
+            // Wait for DOM to update before creating charts
+            setTimeout(() => {
+                try {
+                    // Create the monthly sales trend chart
+                    const monthlyTrendCtx = document.getElementById('monthlySalesChart');
+                    if (monthlyTrendCtx) {
+                        const ctx = monthlyTrendCtx.getContext('2d');
+                        const months = Object.keys(data.monthlyData).map(key => data.monthlyData[key].display);
+                        const orderCounts = Object.keys(data.monthlyData).map(key => data.monthlyData[key].orderCount);
+                        const salesData = Object.keys(data.monthlyData).map(key => data.monthlyData[key].totalSales);
 
-            new Chart(monthlyTrendCtx, {
-                type: 'bar',
-                data: {
-                    labels: months,
-                    datasets: [
-                        {
-                            label: 'Orders',
-                            data: orderCounts,
-                            backgroundColor: '#4CAF50',
-                            borderWidth: 1,
-                            order: 2,
-                            yAxisID: 'y'
-                        },
-                        {
-                            label: 'Revenue (Rs.)',
-                            data: salesData,
-                            type: 'line',
-                            borderColor: '#2196F3',
-                            backgroundColor: 'rgba(33, 150, 243, 0.2)',
-                            borderWidth: 2,
-                            fill: false,
-                            order: 1,
-                            yAxisID: 'y1'
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Number of Orders'
-                            }
-                        },
-                        y1: {
-                            beginAtZero: true,
-                            position: 'right',
-                            title: {
-                                display: true,
-                                text: 'Revenue (Rs.)'
+                        new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: months,
+                                datasets: [
+                                    {
+                                        label: 'Orders',
+                                        data: orderCounts,
+                                        backgroundColor: '#4CAF50',
+                                        borderWidth: 1,
+                                        order: 2,
+                                        yAxisID: 'y'
+                                    },
+                                    {
+                                        label: 'Revenue (Rs.)',
+                                        data: salesData,
+                                        type: 'line',
+                                        borderColor: '#2196F3',
+                                        backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                                        borderWidth: 2,
+                                        fill: false,
+                                        order: 1,
+                                        yAxisID: 'y1'
+                                    }
+                                ]
                             },
-                            grid: {
-                                drawOnChartArea: false
+                            options: {
+                                responsive: true,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        title: {
+                                            display: true,
+                                            text: 'Number of Orders'
+                                        }
+                                    },
+                                    y1: {
+                                        beginAtZero: true,
+                                        position: 'right',
+                                        title: {
+                                            display: true,
+                                            text: 'Revenue (Rs.)'
+                                        },
+                                        grid: {
+                                            drawOnChartArea: false
+                                        }
+                                    }
+                                },
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                    }
+                                },
+                                animation: {
+                                    duration: 500 // Shorter animation to ensure chart renders quickly
+                                }
                             }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        }
-                    },
-                    animation: {
-                        duration: 500 // Shorter animation to ensure chart renders quickly
+                        });
                     }
+
+                    // Add event listeners for action buttons
+                    document.getElementById('printReport').addEventListener('click', printReport);
+                    document.getElementById('downloadPDF').addEventListener('click', downloadPDF);
+                } catch (error) {
+                    console.error('Error creating charts:', error);
                 }
-            });
-
-            // Create the overall sales by category chart
-            if (data.overallSalesByCategory && data.overallSalesByCategory.length > 0) {
-                const categoryCtx = document.getElementById('overallSalesByCategoryChart').getContext('2d');
-                const categories = data.overallSalesByCategory.map(item => item.category);
-                const categorySalesData = data.overallSalesByCategory.map(item => item.totalRevenue);
-
-                new Chart(categoryCtx, {
-                    type: 'pie',
-                    data: {
-                        labels: categories,
-                        datasets: [{
-                            data: categorySalesData,
-                            backgroundColor: [
-                                '#4CAF50', '#2196F3', '#FFC107', '#F44336',
-                                '#9C27B0', '#FF5722', '#795548', '#607D8B',
-                                '#E91E63', '#00BCD4'
-                            ],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                            }
-                        },
-                        animation: {
-                            duration: 500 // Shorter animation to ensure chart renders quickly
-                        }
-                    }
-                });
-            }
-
-            // Create the overall top selling items chart
-            if (data.overallTopSellingItems && data.overallTopSellingItems.length > 0) {
-                const itemsCtx = document.getElementById('overallTopSellingItemsChart').getContext('2d');
-                const items = data.overallTopSellingItems.slice(0, 5).map(item => item.name);
-                const quantitySold = data.overallTopSellingItems.slice(0, 5).map(item => item.totalQuantitySold);
-
-                new Chart(itemsCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: items,
-                        datasets: [{
-                            label: 'Quantity Sold',
-                            data: quantitySold,
-                            backgroundColor: '#4CAF50',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        },
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        },
-                        animation: {
-                            duration: 500 // Shorter animation to ensure chart renders quickly
-                        }
-                    }
-                });
-            }
-
-            // Add event listeners for action buttons
-            document.getElementById('printReport').addEventListener('click', printReport);
-            document.getElementById('downloadPDF').addEventListener('click', downloadPDF);
+            }, 100); // Small delay to ensure DOM is updated
         })
         .catch(error => {
             console.error('Error fetching report data:', error);
@@ -690,4 +609,3 @@ function generateRangeReport(dateData) {
         `;
         });
 }
-

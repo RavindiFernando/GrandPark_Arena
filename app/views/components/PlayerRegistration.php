@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://kit.fontawesome.com/1c1508aefb.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap?v=<?php echo time(); ?>">
     <title>GPA-Registration</title>
@@ -114,6 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <body>
+<?php include APPROOT . '/views/components/navbar.php'; ?>
     <div class="lg-container">
         <div class="left-c">
             <div class="header">GPA PLAYER REGISTRATION</div>
@@ -153,20 +156,20 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span class="form-invalid"><?php echo isset($data['gender_err']) ? $data['gender_err'] : ''; ?></span>
 
                     <div class="input-icon">
-                        <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required placeholder="Contact Number">
+                        <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required placeholder="Contact Number Eg:XXXXXXXXXX">
                         <i class="fas fa-phone"></i>
                     </div>
                     <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ? $data['contactNumber_err'] : ''; ?></span>
 
                     <div class="input-icon">
-                        <input class="input-i" type="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" required placeholder="Enter email">
+                        <input class="input-i" type="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" required placeholder="Email">
                         <i class="fas fa-envelope"></i>
                     </div>
                     <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
 
                     <div class="input-icon">
                         <div class="password-container">
-                            <input class="input-i" type="password" name="password" id="password1" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Enter password">
+                            <input class="input-i" type="password" name="password" id="password1" value="<?php echo isset($data['password']) ? htmlspecialchars($data['password']) : ''; ?>" required placeholder="Password">
                             <i class="fas fa-lock"></i>
                             <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
                         </div>
@@ -222,13 +225,13 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div class="input-icon">
-        <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['academyData']['contactNumber']) ? htmlspecialchars($data['academyData']['contactNumber']) : ''; ?>" required placeholder="Contact Number">
+        <input class="input-i" type="tel" name="contactNumber" value="<?php echo isset($data['academyData']['contactNumber']) ? htmlspecialchars($data['academyData']['contactNumber']) : ''; ?>" required placeholder="Contact Number Eg:XXXXXXXXXX">
         <i class="fas fa-phone"></i>
     </div>
     <span class="form-invalid"><?php echo isset($data['academyData']['contactNumber_err']) ? $data['academyData']['contactNumber_err'] : ''; ?></span>
 
     <div class="input-icon">
-        <input class="input-i" type="email" name="email" value="<?php echo isset($data['academyData']['email']) ? htmlspecialchars($data['academyData']['email']) : ''; ?>" required placeholder="Enter email">
+        <input class="input-i" type="email" name="email" value="<?php echo isset($data['academyData']['email']) ? htmlspecialchars($data['academyData']['email']) : ''; ?>" required placeholder="email">
         <i class="fas fa-envelope"></i>
     </div>
     <span class="form-invalid"><?php echo isset($data['academyData']['email_err']) ? $data['academyData']['email_err'] : ''; ?></span>
@@ -239,13 +242,13 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div class="input-icon">
-        <input class="input-i" type="text" name="medicalIssues" value="<?php echo isset($data['academyData']['medicalIssues']) ? htmlspecialchars($data['academyData']['medicalIssues']) : ''; ?>" placeholder="Medical Issue (if any)">
+        <input class="input-i" type="text" name="medicalIssues" value="<?php echo isset($data['academyData']['medicalIssues']) ? htmlspecialchars($data['academyData']['medicalIssues']) : ''; ?>" placeholder="Medical Issue (if any).Use maximum 30 words">
         <i class="fas fa-notes-medical"></i>
     </div>
 
     <div class="input-icon">
         <div class="password-container">
-            <input class="input-i" type="password" name="password" id="password2" value="<?php echo isset($data['academyData']['password']) ? htmlspecialchars($data['academyData']['password']) : ''; ?>" required placeholder="Enter password">
+            <input class="input-i" type="password" name="password" id="password2" value="<?php echo isset($data['academyData']['password']) ? htmlspecialchars($data['academyData']['password']) : ''; ?>" required placeholder="password">
             <i class="fas fa-lock"></i>
             <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
         </div>
@@ -311,6 +314,90 @@ document.addEventListener('DOMContentLoaded', function() {
             switchToGeneralPlayer();
         <?php endif; ?>
     });
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+    // Get all date of birth inputs (one for each form)
+    const dobInputs = document.querySelectorAll('input[name="dateOfBirth"]');
+    
+    // Add validation to each date input
+    dobInputs.forEach(function(dobInput) {
+        dobInput.addEventListener('change', function() {
+            validateDateOfBirth(this);
+        });
+    });
+    
+    // Function to validate date of birth
+    function validateDateOfBirth(input) {
+        const selectedDate = new Date(input.value);
+        const today = new Date();
+        
+        // Calculate minimum valid date (8 years ago)
+        const minValidDate = new Date();
+        minValidDate.setFullYear(today.getFullYear() - 8);
+        
+        // Check if date is in the future
+        if (selectedDate > today) {
+            input.setCustomValidity("Date of birth cannot be in the future");
+            showDateError(input, "Date of birth cannot be in the future");
+            return false;
+        }
+        
+        // Check if player is at least 8 years old
+        if (selectedDate > minValidDate) {
+            input.setCustomValidity("Player must be at least 8 years old");
+            showDateError(input, "Player must be at least 8 years old");
+            return false;
+        }
+        
+        // Valid date
+        input.setCustomValidity("");
+        clearDateError(input);
+        return true;
+    }
+    
+    // Function to show error message
+    function showDateError(input, message) {
+        // Find the error span that follows this input's parent div
+        const errorSpan = input.parentElement.nextElementSibling;
+        if (errorSpan && errorSpan.classList.contains('form-invalid')) {
+            errorSpan.textContent = message;
+            errorSpan.style.display = 'block';
+        }
+    }
+    
+    // Function to clear error message
+    function clearDateError(input) {
+        const errorSpan = input.parentElement.nextElementSibling;
+        if (errorSpan && errorSpan.classList.contains('form-invalid')) {
+            errorSpan.textContent = '';
+            errorSpan.style.display = 'none';
+        }
+    }
+    
+    // Add form submission validation
+    const generalPlayerForm = document.getElementById('login');
+    const academyPlayerForm = document.getElementById('sign_up');
+    
+    if (generalPlayerForm) {
+        generalPlayerForm.addEventListener('submit', function(e) {
+            const dobInput = this.querySelector('input[name="dateOfBirth"]');
+            if (!validateDateOfBirth(dobInput)) {
+                e.preventDefault();
+            }
+        });
+    }
+    
+    if (academyPlayerForm) {
+        academyPlayerForm.addEventListener('submit', function(e) {
+            const dobInput = this.querySelector('input[name="dateOfBirth"]');
+            if (!validateDateOfBirth(dobInput)) {
+                e.preventDefault();
+            }
+        });
+    }
+});
+
 </script>
 
     
