@@ -55,11 +55,16 @@
                 <div class="footer-social-media">
                     <h3 class="footer-text-wrapper">Follow us on</h3>
                     <div class="footer-social-icons">
-                        <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/grandparkarena/" class="footer-social-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/gpa_cricket/" class="footer-social-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i>
+                        </a>
                     </div>
                 </div>
             </div>
+
         </div>
     </footer>
 </body>
