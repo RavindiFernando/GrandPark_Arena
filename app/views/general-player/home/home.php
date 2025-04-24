@@ -345,25 +345,7 @@
         </header>
         
         <div class="dashboard-grid">
-            <!-- Events Box -->
-             <!--
-            <div class="box box-events">
-                <h4>Events</h4>
-                <div class="metric-container">
-                    <div class="metric-label">Events Booked</div>
-                    <div class="metric-value">
-                        <?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?>
-                    </div>
-                </div>
-                <div class="metric-container">
-                    <div class="metric-label">Upcoming Events</div>
-                    <div class="metric-value">
-                        <?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?>
-                    </div>
-                    <span class="badge badge-red">This Month</span>
-                </div>
-            </div>-->
-<!--yes-->
+            
             <div class="box box-events">
             <h4>Events</h4>
             <div class="metric-container">
@@ -603,7 +585,7 @@ new Chart(ctx2, {
             },
             title: {
                 display: true,
-                text: 'Last 5 Months',
+                text: 'Current Month',
                 color: '#b0b0b0',
                 font: {
                     size: 12
