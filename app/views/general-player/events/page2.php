@@ -539,9 +539,8 @@
     transition: transform 0.3s ease;
     min-width: 400px;
     margin-left:-100% ;
-    margin-top: -37%;
-    
-    
+    margin-top: -230px;
+    height: fit-content;
 }
 
 .regulations-card:hover {
