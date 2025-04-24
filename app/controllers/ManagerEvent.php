@@ -405,7 +405,11 @@ class ManagerEvent extends Controller
                                 </div>
                                 
                                 <p>Please make the payment as soon as possible to confirm your booking.</p>
-                                
+                                <p>you have to pay to the request within 2 days otherwise your request automatically remove</p>
+                                 <p>after pay for the request If you cancel more than 3 days before the event, you will receive a full refund. Otherwise, you will receive 60% of the booking amount.
+
+</p>
+                                <p>You will only allocated what you request no more given</p>
                                 <p>We look forward to seeing you!</p>
                                 
                                 <p>Best regards,<br>Grand Park Arena Team</p>
