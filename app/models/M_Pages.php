@@ -187,21 +187,7 @@ public function getMonthlySessionTypes($coachId) {
   return $this->db->resultSet();
 }
 
-/*
-public function getMonthlySessionTypes($coachId) {
-  $this->db->query("SELECT 
-                      type,
-                      COUNT(*) as session_count
-                    FROM privatesession 
-                    WHERE coachId = :coachId 
-                    AND MONTH(date) = MONTH(CURRENT_DATE())
-                    AND YEAR(date) = YEAR(CURRENT_DATE())
-                    AND status = 'Confirmed'
-                    GROUP BY type");
-  $this->db->bind(':coachId', $coachId);
-  return $this->db->resultSet();
-}
-*/
+
 
 public function getPlayerSessionStats($playerId) {
   // Get total sessions completed
@@ -235,7 +221,7 @@ public function getPlayerSessionStats($playerId) {
                     FROM privatesession 
                     WHERE playerId = :playerId 
                     AND status = 'Completed'
-                    AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                    AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 1 MONTH)
                     GROUP BY YEAR(date), MONTH(date)
                     ORDER BY YEAR(date) ASC, MONTH(date) ASC
                     LIMIT 5");
