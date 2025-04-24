@@ -365,6 +365,71 @@ input[type="date"]::-ms-reveal {
     margin-left: 0%;
 }
 
+.optimal-event {
+    outline: 3px solid #ff3b3b !important;
+    position: relative;
+    box-shadow: 0 0 10px rgba(255, 59, 59, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 59, 59, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 59, 59, 0);
+    }
+}
+
+.optimal-event::after {
+    content: "✓ Optimal";
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    background-color: #ff3b3b;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* Modal styling improvements */
+#maxProfitModal #modal-content {
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+#max-profit-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+#max-profit-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+#max-profit-content::-webkit-scrollbar-track {
+    background: #3a3a3a;
+    border-radius: 4px;
+}
+
+#max-profit-content::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+#max-profit-content::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
 
 
 
@@ -893,6 +958,11 @@ document.addEventListener('DOMContentLoaded', function() {
         maxProfitModal.style.display = 'flex';
         maxProfitContent.innerHTML = '<p>Calculating maximum profit combinations...</p>';
         
+        // First, remove any existing highlights
+        document.querySelectorAll('.optimal-event').forEach(row => {
+            row.classList.remove('optimal-event');
+        });
+        
         // Collect all pending bookings
         const pendingBookings = [];
         const bookingRows = document.querySelectorAll('#request-content .table-row2');
@@ -922,7 +992,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         date: date,
                         timeFrom: timeFrom,
                         timeTo: timeTo,
-                        payment: payment
+                        payment: payment,
+                        element: row  // Store reference to the DOM element
                     });
                 }
             }
@@ -939,6 +1010,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // For each date, calculate the maximum profit combination
         let resultHTML = '';
+        let totalMaxProfit = 0;
         
         if (Object.keys(bookingsByDate).length === 0) {
             resultHTML = '<p>No pending bookings found to analyze.</p>';
@@ -952,11 +1024,24 @@ document.addEventListener('DOMContentLoaded', function() {
                         <h4 style="margin-top: 0;">Date: ${date}</h4>
                         <p>Only one booking available for this date. No combinations to analyze.</p>
                     </div>`;
+                    
+                    // If only one booking, it's automatically optimal
+                    if (bookingsForDate.length === 1) {
+                        bookingsForDate[0].element.classList.add('optimal-event');
+                        totalMaxProfit += bookingsForDate[0].payment;
+                    }
+                    
                     continue;
                 }
                 
                 // Find maximum profit combination with no time conflicts
                 const result = findMaxProfitCombination(bookingsForDate);
+                totalMaxProfit += result.maxProfit;
+                
+                // Highlight the optimal events in the UI
+                result.selectedEvents.forEach(event => {
+                    event.element.classList.add('optimal-event');
+                });
                 
                 resultHTML += `<div style="margin-bottom: 20px; padding: 10px; background-color: #3a3a3a; border-radius: 8px;">
                     <h4 style="margin-top: 0;">Date: ${date}</h4>
@@ -983,6 +1068,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 resultHTML += `</ul></div>`;
             }
+            
+            // Add total maximum profit at the top
+            resultHTML = `<div style="background-color: #4e4e4e; padding: 10px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid #ff6b6b;">
+                <h3 style="margin-top: 0; margin-bottom: 5px;">Total Maximum Profit: Rs. ${totalMaxProfit}</h3>
+                <p style="margin-top: 5px; margin-bottom: 0;">The recommended events are highlighted with a red outline in the booking list.</p>
+            </div>` + resultHTML;
         }
         
         maxProfitContent.innerHTML = resultHTML;
