@@ -97,7 +97,7 @@
                     <li>
                         <a >
                             <i class="fas fa-calendar"></i>
-                            <span class="navbar-text">Events</span>
+                            <span class="navbar-text">Outdoor Reservations</span>
                         </a>
                         <ul>
                             <li><a href="/GPA-frontEnd/ManagerEvent"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
@@ -156,7 +156,7 @@
                                         <li>
                         <a href="/Gpa-frontend/pages/HourlyRateManagement">
                             <i class="fas fa-building"></i>
-                            <span class="navbar-text">Event Hourly Rate</span>
+                            <span class="navbar-text">Outdoor Booking Rate</span>
                         </a>
                     </li>
                 `;
@@ -205,7 +205,7 @@
                     <li>
                         <a>
                             <i class="fas fa-calendar"></i>
-                            <span class="navbar-text">Events</span>
+                            <span class="navbar-text">Outdoor Reservation</span>
                         </a>
                         <ul>
                             <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
@@ -257,7 +257,7 @@
                     <li>
                         <a>
                             <i class="fas fa-calendar"></i>
-                            <span class="navbar-text">Events</span>
+                            <span class="navbar-text">Outdoor Reservation</span>
                         </a>
                         <ul>
                             <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
