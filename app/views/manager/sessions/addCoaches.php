@@ -209,28 +209,7 @@
 <br/>
 
 
-       <!-- <div class="coach-card">
-            <img src="/GPA-FrontEnd/public/images/coach1.jpeg" alt="Coach 1">
-            <h4>Vajira Sampath</h4>
-            <p>Specialty: Batting, Wicket Keeping, Fielding</p>
-            <p>Charge: 2000/hr</p>
-        </div>
-
-    
-        <div class="coach-card">
-            <img src="/GPA-FrontEnd/public/images/coach2.webp" alt="Coach 2">
-            <h4>John Doe</h4>
-            <p>Specialty: Bowling, Batting</p>
-            <p>Charge: 2200/hr</p>
-        </div>
-
-
-        <div class="coach-card">
-            <img src="/GPA-FrontEnd/public/images/coach3.webp" alt="Coach 3">
-            <h4>Alice Johnson</h4>
-            <p>Specialty: Fielding, Batting</p>
-            <p>Charge: 2700/hr</p>
-        </div>  -->
+       
         
 <div class="form-container">
     <h2>Add a New Coach</h2>

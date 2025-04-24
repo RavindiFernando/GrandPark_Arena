@@ -1,6 +1,6 @@
 <?php
 require_once APPROOT . '/helpers/auth_check.php';
-authCheck(['Academy-Player'])
+authCheck(['Academy-Player','General-Player'])
 ?>
 
 <!DOCTYPE html>

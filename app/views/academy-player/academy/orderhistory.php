@@ -1,6 +1,6 @@
 <?php
 require_once APPROOT . '/helpers/auth_check.php';
-authCheck(['Academy-Player'])
+authCheck(['Academy-Player','General-Player'])
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,7 +32,6 @@ authCheck(['Academy-Player'])
     <div class="wrapper">
         <div class="order-status-tabs">
             <button class="tab-btn active-tab" id="processingBtn">Processing</button>
-            <button class="tab-btn" id="shippedBtn">Shipped</button>
             <button class="tab-btn" id="completedBtn">Completed</button>
             <button class="tab-btn" id="cancelledBtn">Cancelled</button>
         </div>
@@ -83,67 +82,7 @@ authCheck(['Academy-Player'])
 </div>
 </div>
 
-<script>
-    const processingBtn = document.getElementById('processingBtn');
-    const shippedBtn = document.getElementById('shippedBtn');
-    const completedBtn = document.getElementById('completedBtn');
-    const cancelledBtn = document.getElementById('cancelledBtn');
-    const searchBar = document.getElementById('searchBar');
-    const orderCards = document.querySelectorAll('.order-card');
-
-    function filterOrders(status) {
-        const searchQuery = searchBar.value.toLowerCase();
-
-        orderCards.forEach(card => {
-            const cardStatus = card.getAttribute('data-status');
-            const cardSummaryText = card.querySelector('.order-summary').textContent.toLowerCase();
-
-            if ((cardStatus === status || status === 'all') &&
-                (cardSummaryText.includes(searchQuery) || searchQuery === '')) {
-                card.style.display = 'flex';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    }
-
-    orderCards.forEach(card => {
-        card.addEventListener('click', () => {
-            card.classList.toggle('expanded');
-        });
-    });
-
-    processingBtn.addEventListener('click', () => {
-        filterOrders('processing');
-        processingBtn.classList.add('active-tab');
-        [shippedBtn, completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
-    });
-
-    shippedBtn.addEventListener('click', () => {
-        filterOrders('shipped');
-        shippedBtn.classList.add('active-tab');
-        [processingBtn, completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
-    });
-
-    completedBtn.addEventListener('click', () => {
-        filterOrders('completed');
-        completedBtn.classList.add('active-tab');
-        [processingBtn, shippedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
-    });
-
-    cancelledBtn.addEventListener('click', () => {
-        filterOrders('cancelled');
-        cancelledBtn.classList.add('active-tab');
-        [processingBtn, shippedBtn, completedBtn].forEach(btn => btn.classList.remove('active-tab'));
-    });
-
-    searchBar.addEventListener('input', () => {
-        const activeTab = document.querySelector('.active-tab').id.replace('Btn', '').toLowerCase();
-        filterOrders(activeTab);
-    });
-
-    filterOrders('processing');
-</script>
+<script src="/GPA-FrontEnd/public/js/academyplayer/academy/orderhistory.js"></script>
 </body>
 
 </html>

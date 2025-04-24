@@ -220,10 +220,6 @@ body {
   font-weight: bold;
 }
 
-.status-shipped {
-  color: #ffd700; /* Yellow */
-  font-weight: bold;
-}
 
 .status-completed {
   color: rgb(60, 240, 60);
