@@ -525,7 +525,6 @@
     display: flex;
     justify-content: center;
     margin: 30px auto;
-    margin-top: 30px;
     max-width: 600px;
    
 }
@@ -539,8 +538,9 @@
     transition: transform 0.3s ease;
     min-width: 400px;
     margin-left:-100% ;
-    margin-top: -230px;
-    height: fit-content;
+    margin-top: -37%;
+    
+    
 }
 
 .regulations-card:hover {
@@ -754,7 +754,7 @@
     </div>
 
     <div class="rate-information">
-    <div class="rate-card" style="margin-top: -17%;">
+    <div class="rate-card">
         <div class="rate-header">
             <i class="fas fa-clock"></i>
             <h3>Hourly Rates For The Outdoor Space</h3>
