@@ -190,7 +190,7 @@
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 20px;
             max-height: 250px;
-            overflow-y: auto;
+            
         }
 
         .coach-info {
@@ -273,6 +273,7 @@
         }
 
         /* Scrollbar styling */
+        /*
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -290,7 +291,7 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: #555;
-        }
+        }*/
 
         /* Responsive design */
         @media (max-width: 1200px) {
@@ -328,6 +329,7 @@
         }
 
         /* Scrollbar styling */
+        /*
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -346,7 +348,7 @@
 ::-webkit-scrollbar-thumb:hover {
     background: #555;
 }
-
+*/
     </style>
 </head>
 

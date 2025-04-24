@@ -24,7 +24,7 @@
 
   public function getUpcomingEvents2() {
     $currentDate = date('Y-m-d');
-    $this->db->query('SELECT * FROM `event` WHERE date >= :currentDate AND status = "confirmed" AND pay_status ="paid" ORDER BY date ASC ');
+    $this->db->query('SELECT * FROM `event` WHERE date >= :currentDate AND status = "confirmed" AND pay_status ="paid" ORDER BY date ASC LIMIT 2 ');
     $this->db->bind(':currentDate', $currentDate);
     
     if ($this->db->execute()) {
