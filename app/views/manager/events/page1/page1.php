@@ -682,11 +682,11 @@ document.querySelector('.clear-all').addEventListener('click', () => {
         <button class="clear-all" style="padding: 5px 15px; background: transparent; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; text-decoration: underline;">Clear All</button>
     </div>
 </div>
-<div class="max-profit-container" style="display: flex; justify-content: flex-start; margin-left: 5%; margin-bottom: 10px;">
+<!-- <div class="max-profit-container" style="display: flex; justify-content: flex-start; margin-left: 5%; margin-bottom: 10px;">
     <button id="calculate-max-profit" class="button-container" style="background-color: #606060; color: white; padding: 8px 15px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; box-shadow: 1px 1px 1px #000000;">
         Calculate Maximum Profit Combination
     </button>
-</div>
+</div> -->
 
 <!-- Add this modal for showing the maximum profit combination -->
 <div id="maxProfitModal" class="modal">
@@ -703,6 +703,11 @@ document.querySelector('.clear-all').addEventListener('click', () => {
 
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
+            <div class="max-profit-container" style="display: flex; justify-content: flex-start; margin-left: 5%; margin-bottom: 10px;">
+                <button id="calculate-max-profit" class="button-container" style="background-color: #606060; color: white; padding: 8px 15px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; box-shadow: 1px 1px 1px #000000;">
+                    Calculate Maximum Profit Combination
+                </button>
+            </div>
             <!-- Request Booking content -->
             <form id="booking-form">
                 <div class="booking-table">
