@@ -617,15 +617,31 @@ document.querySelector('.clear-all').addEventListener('click', () => {
         <button class="clear-all" style="padding: 5px 15px; background: transparent; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; text-decoration: underline;">Clear All</button>
     </div>
 </div>
+<div class="max-profit-container" style="display: flex; justify-content: flex-start; margin-left: 5%; margin-bottom: 10px;">
+    <button id="calculate-max-profit" class="button-container" style="background-color: #606060; color: white; padding: 8px 15px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; box-shadow: 1px 1px 1px #000000;">
+        Calculate Maximum Profit Combination
+    </button>
+</div>
+
+<!-- Add this modal for showing the maximum profit combination -->
+<div id="maxProfitModal" class="modal">
+    <div id="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+        <h3 style="color: white; margin-top: 0;">Maximum Profit Combination</h3>
+        <div id="max-profit-content" style="color: white; text-align: left; margin: 15px 0;">
+            <p>Loading combinations...</p>
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+            <button id="closeMaxProfitModal" class="confirm-button no-button">Close</button>
+        </div>
+    </div>
+</div>
+
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
             <!-- Request Booking content -->
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
-                    
-                        
-                        
                         <span class="wspan02">Name</span>
                         <span class="wspan02">Contact</span>
                         <span class="span01">Email</span>
@@ -859,7 +875,215 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const maxProfitButton = document.getElementById('calculate-max-profit');
+    const maxProfitModal = document.getElementById('maxProfitModal');
+    const closeMaxProfitModalBtn = document.getElementById('closeMaxProfitModal');
+    const maxProfitContent = document.getElementById('max-profit-content');
+    
+    // Close modal when clicking the close button
+    closeMaxProfitModalBtn.addEventListener('click', function() {
+        maxProfitModal.style.display = 'none';
+    });
+    
+    // Calculate maximum profit combination
+    maxProfitButton.addEventListener('click', function() {
+        // Show the modal with loading message
+        maxProfitModal.style.display = 'flex';
+        maxProfitContent.innerHTML = '<p>Calculating maximum profit combinations...</p>';
+        
+        // Collect all pending bookings
+        const pendingBookings = [];
+        const bookingRows = document.querySelectorAll('#request-content .table-row2');
+        
+        bookingRows.forEach(row => {
+            // Only process rows that are currently visible
+            if (row.style.display !== 'none') {
+                const name = row.querySelector('.k:nth-child(1)').textContent;
+                const eventType = row.querySelector('.k:nth-child(4)').textContent;
+                const dateElement = row.querySelector('.k[data-date]');
+                const date = dateElement.getAttribute('data-date');
+                const timeSpan = row.querySelector('.k:nth-child(6)').textContent;
+                const paymentText = row.querySelector('.k:nth-child(7)').textContent;
+                const payment = parseInt(paymentText.replace(/[^0-9]/g, ''));
+                const eventId = row.querySelector('.accept-button').getAttribute('data-id');
+                
+                // Extract start and end times
+                const timeParts = timeSpan.split(' - ');
+                if (timeParts.length === 2) {
+                    const timeFrom = convertTo24Hour(timeParts[0].trim());
+                    const timeTo = convertTo24Hour(timeParts[1].trim());
+                    
+                    pendingBookings.push({
+                        id: eventId,
+                        name: name,
+                        eventType: eventType,
+                        date: date,
+                        timeFrom: timeFrom,
+                        timeTo: timeTo,
+                        payment: payment
+                    });
+                }
+            }
+        });
+        
+        // Group bookings by date
+        const bookingsByDate = {};
+        pendingBookings.forEach(booking => {
+            if (!bookingsByDate[booking.date]) {
+                bookingsByDate[booking.date] = [];
+            }
+            bookingsByDate[booking.date].push(booking);
+        });
+        
+        // For each date, calculate the maximum profit combination
+        let resultHTML = '';
+        
+        if (Object.keys(bookingsByDate).length === 0) {
+            resultHTML = '<p>No pending bookings found to analyze.</p>';
+        } else {
+            for (const date in bookingsByDate) {
+                const bookingsForDate = bookingsByDate[date];
+                
+                // Skip dates with only one booking
+                if (bookingsForDate.length <= 1) {
+                    resultHTML += `<div style="margin-bottom: 20px; padding: 10px; background-color: #3a3a3a; border-radius: 8px;">
+                        <h4 style="margin-top: 0;">Date: ${date}</h4>
+                        <p>Only one booking available for this date. No combinations to analyze.</p>
+                    </div>`;
+                    continue;
+                }
+                
+                // Find maximum profit combination with no time conflicts
+                const result = findMaxProfitCombination(bookingsForDate);
+                
+                resultHTML += `<div style="margin-bottom: 20px; padding: 10px; background-color: #3a3a3a; border-radius: 8px;">
+                    <h4 style="margin-top: 0;">Date: ${date}</h4>
+                    <p>Total Events: ${bookingsForDate.length}</p>
+                    <p>Maximum Profit: Rs. ${result.maxProfit}</p>
+                    <p>Optimal Combination (${result.selectedEvents.length} events):</p>
+                    <ul style="padding-left: 20px;">`;
+                
+                result.selectedEvents.forEach(event => {
+                    resultHTML += `<li>${event.name} (${event.timeFrom} - ${event.timeTo}) - Rs. ${event.payment}</li>`;
+                });
+                
+                resultHTML += `</ul>
+                    <p>Events Not Selected (${bookingsForDate.length - result.selectedEvents.length} events):</p>
+                    <ul style="padding-left: 20px;">`;
+                
+                const notSelectedEvents = bookingsForDate.filter(event => 
+                    !result.selectedEvents.some(selected => selected.id === event.id)
+                );
+                
+                notSelectedEvents.forEach(event => {
+                    resultHTML += `<li>${event.name} (${event.timeFrom} - ${event.timeTo}) - Rs. ${event.payment}</li>`;
+                });
+                
+                resultHTML += `</ul></div>`;
+            }
+        }
+        
+        maxProfitContent.innerHTML = resultHTML;
+    });
+    
+    // Helper function to convert time from 12-hour to 24-hour format
+    function convertTo24Hour(time12h) {
+        // If it's already in 24-hour format or doesn't have AM/PM, return as is
+        if (!time12h.match(/am|pm/i)) {
+            return time12h;
+        }
+        
+        const [hours, minutesPeriod] = time12h.split(':');
+        let minutes = minutesPeriod.substring(0, 2);
+        const period = minutesPeriod.substring(2).toLowerCase();
+        
+        let hours24 = parseInt(hours, 10);
+        
+        if (period === 'pm' && hours24 < 12) {
+            hours24 += 12;
+        } else if (period === 'am' && hours24 === 12) {
+            hours24 = 0;
+        }
+        
+        return `${hours24.toString().padStart(2, '0')}:${minutes}`;
+    }
+    
+    // Check if two events have time conflicts
+    function hasTimeConflict(event1, event2) {
+        // Convert time strings to comparable values (minutes since midnight)
+        function timeToMinutes(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+        
+        const start1 = timeToMinutes(event1.timeFrom);
+        const end1 = timeToMinutes(event1.timeTo);
+        const start2 = timeToMinutes(event2.timeFrom);
+        const end2 = timeToMinutes(event2.timeTo);
+        
+        // Check if one event starts during the other event
+        return (start1 < end2 && start2 < end1);
+    }
+    
+    // Find maximum profit combination using Dynamic Programming approach
+    function findMaxProfitCombination(events) {
+        // Sort events by end time
+        events.sort((a, b) => {
+            const timeA = a.timeTo.split(':').map(Number);
+            const timeB = b.timeTo.split(':').map(Number);
+            return (timeA[0] * 60 + timeA[1]) - (timeB[0] * 60 + timeB[1]);
+        });
+        
+        const n = events.length;
+        let maxProfit = 0;
+        let selectedEvents = [];
+        
+        // Try all possible combinations using bitmask
+        const totalCombinations = 1 << n; // 2^n combinations
+        
+        for (let mask = 0; mask < totalCombinations; mask++) {
+            let currentEvents = [];
+            let currentProfit = 0;
+            let hasConflict = false;
+            
+            // Generate current combination
+            for (let i = 0; i < n; i++) {
+                if ((mask & (1 << i)) !== 0) {
+                    currentEvents.push(events[i]);
+                }
+            }
+            
+            // Check for conflicts in current combination
+            for (let i = 0; i < currentEvents.length; i++) {
+                for (let j = i + 1; j < currentEvents.length; j++) {
+                    if (hasTimeConflict(currentEvents[i], currentEvents[j])) {
+                        hasConflict = true;
+                        break;
+                    }
+                }
+                if (hasConflict) break;
+            }
+            
+            // If no conflicts, calculate profit
+            if (!hasConflict) {
+                currentProfit = currentEvents.reduce((sum, event) => sum + event.payment, 0);
+                
+                if (currentProfit > maxProfit) {
+                    maxProfit = currentProfit;
+                    selectedEvents = [...currentEvents];
+                }
+            }
+        }
+        
+        return {
+            maxProfit,
+            selectedEvents
+        };
+    }
+});
+</script>
 
     <script src="/GPA-FrontEnd/public/js/manager/events/page1/page1.js"></script>
    
