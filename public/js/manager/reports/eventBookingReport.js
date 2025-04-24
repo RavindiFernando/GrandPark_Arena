@@ -43,11 +43,11 @@ function generateSingleMonthReport(selectedMonth) {
 
         // Calculate confirmation rate
         const totalEvents = data.totalEvents || 0;
-        const confirmedEvents = (data.eventsByStatus && data.eventsByStatus['Confirmed']) || 0;
+        const confirmedEvents = (data.eventsByStatus && data.eventsByStatus['confirmed']) || 0;
         const confirmationRate = totalEvents > 0 ? ((confirmedEvents / totalEvents) * 100).toFixed(1) : 0;
 
         // Calculate payment collection rate
-        const paidEvents = (data.eventsByPayStatus && data.eventsByPayStatus['Paid']) || 0;
+        const paidEvents = (data.eventsByPayStatus && data.eventsByPayStatus['paid']) || 0;
         const paymentRate = confirmedEvents > 0 ? ((paidEvents / confirmedEvents) * 100).toFixed(1) : 0;
 
         // Generate the report HTML
@@ -150,7 +150,7 @@ function generateSingleMonthReport(selectedMonth) {
                                 
                                 // Determine status class
                                 let statusClass = '';
-                                if (event.status === 'Confirmed') statusClass = 'paid-status';
+                                if (event.status === 'Confirmed') statusClass = 'g-status';
                                 else if (event.status === 'Pending') statusClass = 'partial-status';
                                 else if (event.status === 'Cancelled') statusClass = 'unpaid-status';
                                 
@@ -217,7 +217,7 @@ function generateSingleMonthReport(selectedMonth) {
             
             // Define colors for different statuses
             const statusColors = {
-                'Confirmed': '#4CAF50',
+                'confirmed': '#4CAF50',
                 'Pending': '#FFC107',
                 'Cancelled': '#F44336',
                 'Declined': '#9E9E9E'
@@ -257,10 +257,10 @@ function generateSingleMonthReport(selectedMonth) {
             
             // Define colors for different payment statuses
             const payStatusColors = {
-                'Paid': '#4CAF50',
-                'Pending': '#FFC107',
-                'Cancelled': '#F44336',
-                'Refunded': '#9C27B0'
+                'paid': '#4CAF50',
+                'pending': '#FFC107',
+                'cancelled': '#F44336',
+                'refunded': '#9C27B0'
             };
             
             // Map colors to labels, defaulting to a standard color if not found
@@ -535,7 +535,7 @@ function generateSingleMonthReport(selectedMonth) {
                                     <tbody>
                                         ${Object.keys(data.monthlyData).map(monthKey => {
                                             const monthData = data.monthlyData[monthKey];
-                                            const monthConfirmedEvents = (monthData.eventsByStatus && monthData.eventsByStatus['Confirmed']) || 0;
+                                            const monthConfirmedEvents = (monthData.eventsByStatus && monthData.eventsByStatus['confirmed']) || 0;
                                             const monthConfirmationRate = monthData.totalEvents > 0 ? 
                                                 ((monthConfirmedEvents / monthData.totalEvents) * 100).toFixed(1) : 0;
                                             
@@ -589,7 +589,7 @@ function generateSingleMonthReport(selectedMonth) {
                                 
                                 ${Object.keys(data.monthlyData).map((monthKey) => {
                                     const monthData = data.monthlyData[monthKey];
-                                    const monthConfirmedEvents = (monthData.eventsByStatus && monthData.eventsByStatus['Confirmed']) || 0;
+                                    const monthConfirmedEvents = (monthData.eventsByStatus && monthData.eventsByStatus['confirmed']) || 0;
                                     const monthConfirmationRate = monthData.totalEvents > 0 ? 
                                         ((monthConfirmedEvents / monthData.totalEvents) * 100).toFixed(1) : 0;
                                     
@@ -782,7 +782,7 @@ function generateSingleMonthReport(selectedMonth) {
                 
                 // Define colors for different payment statuses
                 const payStatusColors = {
-                    'Paid': '#4CAF50',
+                    'paid': '#4CAF50',
                     'Pending': '#FFC107',
                     'Cancelled': '#F44336',
                     'Refunded': '#9C27B0'
