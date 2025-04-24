@@ -252,7 +252,7 @@
 
         <div class="form-group">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" required>
+            <input type="text" id="name" name="name" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" maxlength="100" required>
             
         </div>
         <span class="form-invalid"><?php echo isset($data['name_err']) ?  $data['name_err'] : ''; ?> </span>
@@ -289,34 +289,32 @@
 
         <div class="form-group">
             <label for="contactNumber">Contact Number</label>
-            <input type="text" id="contactNumber" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" required>
+            <input type="text" id="contactNumber" name="contactNumber" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" maxlength="10" required>
         </div>
         <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ?  $data['contactNumber_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>"required>
+            <input type="email" id="email" name="email" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" maxlength="100" required>
         </div>
         <span class="form-invalid"><?php echo isset($data['email_err']) ?  $data['email_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
+            <input type="password" id="password" name="password" maxlength="100" required>
         </div>
         <span class="form-invalid"><?php echo isset($data['password_err']) ?  $data['password_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="password_confirm">Confirm Password</label>
-            <input type="password" id="password_confirm" name="password_confirm" required>
+            <input type="password" id="password_confirm" name="password_confirm" maxlength="100" required>
         </div>
         <span class="form-invalid"><?php echo isset($data['confirmPassword_err']) ?  $data['confirmPassword_err'] : ''; ?> </span>
 
         <div class="form-group">
             <label for="image">Profile Image</label>
-            <input type="file" id="image" name="image" accept="image/*" value="<?php echo isset($data['image']) ? htmlspecialchars($data['image']) : ''; ?>" required>
+            <input type="file" id="image" name="image" accept="image/*" value="<?php echo isset($data['image']) ? htmlspecialchars($data['image']) : ''; ?>" maxlength="255" required>
         </div>
-
-
 
         <div class="form-buttons">
             <button type="submit">Add Coach</button>

@@ -393,11 +393,11 @@
             <div class="stat-label">Years Experience</div>
         </div>
         <div class="stat-item">
-            <div class="stat-number">1000+</div>
+            <div class="stat-number">500+</div>
             <div class="stat-label">Happy Players</div>
         </div>
         <div class="stat-item">
-            <div class="stat-number">50+</div>
+            <div class="stat-number">30+</div>
             <div class="stat-label">Tournaments Hosted</div>
         </div>
     </div>
