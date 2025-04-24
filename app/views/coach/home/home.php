@@ -148,7 +148,7 @@
             padding: 0;
             margin: 0;
             max-height: 220px;
-            overflow-y: auto;
+            
         }
 
         .box-upcoming-sessions li {
@@ -167,6 +167,7 @@
         }
 
         /* Scrollbar styling */
+        /*
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -184,7 +185,7 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: #555;
-        }
+        }*/
 
         /* Responsive design */
         @media (max-width: 1200px) {
