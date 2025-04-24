@@ -251,7 +251,7 @@ public function getPlayerSessionStats($playerId) {
                     FROM privatesession 
                     WHERE playerId = :playerId 
                     AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
-                    AND status = 'Upcoming'
+                    AND status = 'Completed'
                     GROUP BY month_key, month_name
                     ORDER BY month_key ASC");
   $this->db->bind(':playerId', $playerId);
