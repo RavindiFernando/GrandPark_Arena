@@ -219,6 +219,37 @@
     margin-top: 5px;
 }
 
+.image-container {
+        position: relative;
+        width: 100%;
+        margin-bottom: 50px;
+    }
+    
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+        border-radius: 10px;
+        pointer-events: none;
+    }
+    
+    .image-overlay i {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+    
+    .image-overlay span {
+        font-size: 14px;
+    }
 
     </style>
 </head>
@@ -228,11 +259,18 @@
     
     <div class="profile-container">
     <div class="profile-left">
-    <img id="profile-image" src="<?php echo isset($data['coach']->image) && !empty($data['coach']->image) ? /* '/GPA-FrontEnd/' .  */$data['coach']->image : '/GPA-FrontEnd/public/images/empty.png'; ?>" alt="Coaching Image">
+    <div class="image-container">
+        <img id="profile-image" src="<?php echo isset($data['coach']->image) && !empty($data['coach']->image) ? $data['coach']->image : '/GPA-FrontEnd/public/images/empty.png'; ?>" alt="Coaching Image">
+        <div id="image-overlay" class="image-overlay">
+            <i class="fas fa-camera"></i>
+            <span>Click to change</span>
+        </div>
+    </div>
+    
     <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <p><?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->coachId) : 'ID Not Available'; ?><br>
-           <?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->name) : '0'; ?> </p>
-        </div>
+           <?php echo isset($data['coach']) ? htmlspecialchars($data['coach']->name) : '-'; ?> </p>
+    </div>
 
         <div class="profile-right">
             <h2>Coach Profile</h2>
@@ -314,7 +352,23 @@
     updateBtn.disabled = false;
     editBtn.style.display = 'none'; // Hide the edit button
     
+    // Show the image overlay
+    const imageOverlay = document.getElementById('image-overlay');
+        imageOverlay.style.opacity = '1';
+        imageOverlay.style.pointerEvents = 'auto';
+
     profileImage.style.cursor = 'pointer';
+
+    // Add hover effect for the image
+    const imageContainer = document.querySelector('.image-container');
+        imageContainer.addEventListener('mouseenter', () => {
+            imageOverlay.style.opacity = '1';
+        });
+        
+        imageContainer.addEventListener('mouseleave', () => {
+            imageOverlay.style.opacity = '0.7';
+        });
+
     profileImage.addEventListener('click', () => imageUpload.click());
 
     imageUpload.addEventListener('change', (e) => {
@@ -338,6 +392,9 @@
     formData.append('contactNumber', document.getElementById('contact-number').value);
     formData.append('email', document.getElementById('email').value);
     
+    document.getElementById('image-overlay').style.opacity = '0';
+        document.getElementById('image-overlay').style.pointerEvents = 'none';
+
     if (imageUpload.files[0]) {
         formData.append('image', imageUpload.files[0]);
     }
