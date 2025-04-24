@@ -525,6 +525,7 @@
     display: flex;
     justify-content: center;
     margin: 30px auto;
+    margin-top: 30px;
     max-width: 600px;
    
 }
@@ -754,7 +755,7 @@
     </div>
 
     <div class="rate-information">
-    <div class="rate-card">
+    <div class="rate-card" style="margin-top: -17%;">
         <div class="rate-header">
             <i class="fas fa-clock"></i>
             <h3>Hourly Rates For The Outdoor Space</h3>

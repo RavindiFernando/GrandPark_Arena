@@ -42,7 +42,7 @@ body {
 }
 
 #description:focus {
-    border-color: #4ECDC4;
+    border-color:rgb(191, 191, 191);
     box-shadow: 0 0 15px rgba(78, 205, 196, 0.2);
 }
 
@@ -59,7 +59,7 @@ body {
 input[type="file"] {
     background: #363636;
     color: #ffffff;
-    border: 2px dashed #4ECDC4;
+    border: 2px dashedrgb(217, 217, 217);
     border-radius: 10px;
     padding: 15px;
     width: 100%;
