@@ -252,8 +252,6 @@
             margin-right: 2px;
         }
 
-        /* Scrollbar styling */
-        /*
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -271,7 +269,7 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: #555;
-        }*/
+        }
 
         /* Responsive design */
         @media (max-width: 1200px) {
