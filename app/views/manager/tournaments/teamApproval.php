@@ -457,8 +457,8 @@
             if (teamId) {
                 const endpoint =
                     action === "accept"
-                        ? `http://localhost/GPA-FrontEnd/ManagerTeam/confirmTeam/${teamId}`
-                        : `http://localhost/GPA-FrontEnd/ManagerTeam/deleteTeam/${teamId}`;
+                        ? `http://localhost/GPA-FrontEnd/Team/confirmTeam`
+                        : `http://localhost/GPA-FrontEnd/Team/deleteTeam`;
 
                 fetch(endpoint, {
                     method: "POST",
@@ -520,7 +520,8 @@
         this.classList.add('active');
         document.getElementById('teams-tab').classList.remove('active');
     });
-    </script>
+</script>
+
 </body>
 
 </html>
