@@ -54,12 +54,7 @@
                 `;
                 navbarSecondaryLinks.innerHTML = `
 
-                    <li>
-                        <a href="/Gpa-frontend/Pages/manageUsersManager">
-                            <i class="fas fa-address-book"></i>
-                            <span class="navbar-text">View Users</span>
-                        </a>
-                    </li>
+                    
 
                     <li>
                         <a>
@@ -118,6 +113,12 @@
                             <span class="navbar-text">Manage Schedule</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="/Gpa-frontend/Pages/manageUsersManager">
+                            <i class="fas fa-address-book"></i>
+                            <span class="navbar-text">View Users</span>
+                        </a>
+                    </li>
                 `;
             } else if (userRole === 'Admin') {
                 navbarActions.innerHTML = `
@@ -174,11 +175,12 @@
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/pages/academystore"> <span class="navbar-text">Academy Store</span></a></li>
                             <li><a href="/Gpa-frontend/pages/academyschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
                             <li><a href="/Gpa-frontend/pages/payfee"> <span class="navbar-text">Pay Fees</span></a></li>
                         </ul>
                     </li>
+
+                     <li><a href="/Gpa-frontend/pages/academystore"> <span class="navbar-text">GPA Store</span></a></li>
                     <li>
                         <a>
                             <i class="fas fa-cogs"></i>

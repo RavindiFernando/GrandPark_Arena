@@ -412,6 +412,32 @@ public function getMonthlyNewPlayers() {
   return $this->db->resultSet();
 }
 
+
+public function getTodayUpcomingSessions() {
+  // Get current date and time
+  $currentDate = date('Y-m-d');
+  $currentTime = date('H:i:s');
+  
+  // Query to get sessions for today that are after the current time
+  $this->db->query("SELECT ps.*, 
+                    p.firstName, p.lastName, 
+                    c.name as coachName, 
+                    c.image as coachImage
+                    FROM privatesession ps
+                    LEFT JOIN player p ON ps.playerId = p.playerId
+                    LEFT JOIN coach c ON ps.coachId = c.coachId
+                    WHERE ps.date = :currentDate 
+                    AND ps.startTime > :currentTime
+                    AND ps.status = 'Upcoming'
+                    ORDER BY ps.startTime ASC
+                    LIMIT 5");
+  
+  $this->db->bind(':currentDate', $currentDate);
+  $this->db->bind(':currentTime', $currentTime);
+  
+  return $this->db->resultSet();
+}
+
 // For the yearly player growth chart
 public function getYearlyPlayerGrowth() {
   $this->db->query("SELECT 

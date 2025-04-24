@@ -57,9 +57,9 @@
         .dashboard-grid {
             display: grid;
             grid-template-areas:
+            "reports events tournaments "
                 "players coaches coaches"
-                "events tournaments stats"
-                "reports dashboard last-month";
+                "stats dashboard last-month";
             grid-template-columns: 1fr 1fr 1fr;
             gap: 24px;
         }
@@ -272,34 +272,13 @@
             transform: translateX(5px);
         }
 
-        /* Scrollbar styling */
-        /*
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #252525;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #444;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }*/
-
-        /* Responsive design */
+    
         @media (max-width: 1200px) {
             .dashboard-grid {
                 grid-template-areas:
-                    "players coaches"
-                    "events tournaments"
+                "events tournaments"
                     "stats reports"
+                    "players coaches"
                     "dashboard last-month";
                 grid-template-columns: 1fr 1fr;
             }
@@ -312,11 +291,11 @@
         @media (max-width: 768px) {
             .dashboard-grid {
                 grid-template-areas:
-                    "players"
-                    "coaches"
                     "events"
                     "tournaments"
                     "stats"
+                    "players"
+                    "coaches"
                     "reports"
                     "dashboard"
                     "last-month";
@@ -328,8 +307,88 @@
             }
         }
 
-        /* Scrollbar styling */
-        /*
+        /* Session list styling */
+.session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.session-item {
+    display: flex;
+    background: #252525;
+    border-radius: 10px;
+    padding: 12px;
+    border-left: 4px solid #ff1744;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+.session-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.session-time {
+    background: #333;
+    color: #fff;
+    padding: 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: center;
+    margin-right: 12px;
+    align-self: center;
+}
+
+.session-details {
+    flex: 1;
+}
+
+.session-type {
+    font-weight: 600;
+    color: #f0f0f0;
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.session-player, .session-coach, .session-venue {
+    font-size: 13px;
+    color: #d0d0d0;
+    margin: 3px 0;
+}
+
+.no-sessions {
+    color: #999;
+    text-align: center;
+    padding: 20px 0;
+    font-style: italic;
+}
+
+.session-list::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.session-list::-webkit-scrollbar-track {
+    background: #252525;
+    border-radius: 4px;
+}
+
+.session-list::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.session-list::-webkit-scrollbar-thumb:hover {
+    background: #ff1744;
+}
+
+
+       
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -348,7 +407,7 @@
 ::-webkit-scrollbar-thumb:hover {
     background: #555;
 }
-*/
+
     </style>
 </head>
 
@@ -362,53 +421,39 @@
         </header>
 
         <div class="dashboard-grid">
-            <!-- Players Box -->
-            <div class="box box-players">
-                <h4>Players</h4>
-                <div class="player-stats">
-                    <div class="stat-item">
-                        <span class="stat-label">Total Players:</span>
-                        <span class="stat-value"><?php echo isset($data['players']['total']) ? $data['players']['total'] : 0; ?></span>
+        <div class="box box-reports">
+    <h4>Today's Upcoming Sessions</h4>
+    
+    <?php if (!empty($data['todaySessions'])): ?>
+        <div class="session-list">
+            <?php foreach ($data['todaySessions'] as $session): ?>
+                <div class="session-item">
+                    <div class="session-time">
+                        <?php echo date('h:i A', strtotime($session->startTime)); ?>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Academy Players:</span>
-                        <span class="stat-value"><?php echo isset($data['players']['academy']) ? $data['players']['academy'] : 0; ?></span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">General Players:</span>
-                        <span class="stat-value"><?php echo isset($data['players']['general']) ? $data['players']['general'] : 0; ?></span>
+                    <div class="session-details">
+                        <p class="session-type"><?php echo htmlspecialchars($session->type); ?></p>
+                        <p class="session-player">
+                            <strong>Player:</strong> <?php echo htmlspecialchars($session->firstName . ' ' . $session->lastName); ?>
+                        </p>
+                        <?php if (!empty($session->coachName)): ?>
+                            <p class="session-coach">
+                                <strong>Coach:</strong> <?php echo htmlspecialchars($session->coachName); ?>
+                            </p>
+                        <?php endif; ?>
+                        <p class="session-venue">
+                            <strong>Venue:</strong> <?php echo htmlspecialchars($session->venue); ?>
+                        </p>
                     </div>
                 </div>
-                <a href="<?php echo URLROOT; ?>pages/Table_scheduleMatch" class="view-all-link">Manage Players →</a>
-            </div>
-
-            <!-- Top Coaches Box -->
-            <div class="box box-coaches">
-                <h4>Top Coaches</h4>
-                <ul>
-                    <?php if (!empty($data['coaches'])): ?>
-                        <?php foreach ($data['coaches'] as $coach): ?>
-                            <li>
-                                <div class="coach-info">
-                                    <img src="<?php echo htmlspecialchars($coach->image); ?>" 
-                                         alt="<?php echo htmlspecialchars($coach->name); ?>" 
-                                         class="coach-image"
-                                         onerror="this.src='/GPA-FrontEnd/public/images/default-coach.png'">
-                                    <div class="coach-details">
-                                        <p class="coach-name"><?php echo htmlspecialchars($coach->name); ?></p>
-                                        <p class="charge-rate">Rs<?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</p>
-                                    </div>
-                                </div>
-                            </li>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <li>No coach data available</li>
-                    <?php endif; ?>
-                </ul>
-                <a href="/Gpa-frontend/coaches" class="view-all-link">View All Coaches →</a>
-            </div>
-
-            <!-- Upcoming Events Box -->
+            <?php endforeach; ?>
+        </div>
+    <?php else: ?>
+        <p class="no-sessions">No more sessions scheduled for today</p>
+    <?php endif; ?>
+    
+    <a href="/Gpa-frontend/managerSessions" class="view-all-link">View All Sessions →</a>
+</div>
             <div class="box box-events">
                 <h4>Upcoming Events</h4>
                 <div class="event-list">
@@ -449,24 +494,64 @@
             </div>
 
             <!-- Stats Box -->
+            
+
+            <!-- Top Coaches Box -->
+            <div class="box box-coaches">
+                <h4>Top Coaches</h4>
+                <ul>
+                    <?php if (!empty($data['coaches'])): ?>
+                        <?php foreach ($data['coaches'] as $coach): ?>
+                            <li>
+                                <div class="coach-info">
+                                    <img src="<?php echo htmlspecialchars($coach->image); ?>" 
+                                         alt="<?php echo htmlspecialchars($coach->name); ?>" 
+                                         class="coach-image"
+                                         onerror="this.src='/GPA-FrontEnd/public/images/default-coach.png'">
+                                    <div class="coach-details">
+                                        <p class="coach-name"><?php echo htmlspecialchars($coach->name); ?></p>
+                                        <p class="charge-rate">Rs<?php echo htmlspecialchars($coach->chargePerHour); ?> per hour</p>
+                                    </div>
+                                </div>
+                            </li>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <li>No coach data available</li>
+                    <?php endif; ?>
+                </ul>
+                <a href="/Gpa-frontend/coaches" class="view-all-link">View All Coaches →</a>
+            </div>
+
             <div class="box box-stats">
                 <h4>Yearly Player Growth</h4>
                 <canvas id="statsChart"></canvas>
             </div>
 
-            <!-- Reports Box -->
-            <div class="box box-reports">
-                <h4>Reports</h4>
-                <div class="stat-item">
-                    <span class="stat-label">Monthly Reports</span>
-                    <span class="stat-value">Available</span>
+            <div class="box box-players">
+                <h4>Players</h4>
+                <div class="player-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Players:</span>
+                        <span class="stat-value"><?php echo isset($data['players']['total']) ? $data['players']['total'] : 0; ?></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Academy Players:</span>
+                        <span class="stat-value"><?php echo isset($data['players']['academy']) ? $data['players']['academy'] : 0; ?></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">General Players:</span>
+                        <span class="stat-value"><?php echo isset($data['players']['general']) ? $data['players']['general'] : 0; ?></span>
+                    </div>
                 </div>
-                <button class="btn">Generate Report</button>
+                <a href="<?php echo URLROOT; ?>pages/Table_scheduleMatch" class="view-all-link">Manage Players →</a>
             </div>
+            <!-- Replace the Reports Box with Today's Sessions Box -->
+
+
 
             <!-- Dashboard Overview Box -->
             <div class="box box-dashboard">
-                <h4>Players by Age Category</h4>
+                <h4>Academy players by Age Category</h4>
                 <canvas id="overviewChart"></canvas>
             </div>
 
