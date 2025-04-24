@@ -253,7 +253,6 @@
         }
 
         /* Scrollbar styling */
-        /*
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -271,7 +270,7 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: #555;
-        }*/
+        }
 
         /* Responsive design */
         @media (max-width: 1200px) {
@@ -492,7 +491,7 @@
         line: 'rgb(214, 199, 199)',
         background: 'rgba(223, 55, 55, 0.68)',
         gradient: {
-            start: 'rgba(255, 0, 255, 0.8)',
+            start: 'rgba(10, 7, 10, 0.8)',
             end: 'rgba(200, 0, 255, 0.4)'
         }
     },
