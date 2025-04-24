@@ -135,7 +135,7 @@
 }
 .booking-table {
     max-width: 1205px;
-    margin: 60px auto; /* Added top margin */
+    margin: 80px auto; /* Added top margin */
     background-color: black;
     padding: 20px;
     border-radius: 10px;
@@ -573,9 +573,7 @@ function filterByDate() {
 
     
     <div style="display: flex; justify-content: space-between; align-items: center; margin: 40px 0; position: relative;">
-    <div style="margin-left: 200px;">
-        <button class="manual-accept-button" onclick="window.location.href='/GPA-FrontEnd/ManagerEvent/manualPayment'" style="padding: 10px 20px; background-color: #2d2d2d; color: white; border: none; border-radius: 10px; cursor: pointer;">Manual payment</button>
-    </div>
+
 
     <div class="category-filter" style="position: absolute; right: 100px; top: 50px; display: flex; justify-content: right; align-items: center; gap: 10px;">
         <label for="category" style="color: white; font-weight: 500;"></label>
