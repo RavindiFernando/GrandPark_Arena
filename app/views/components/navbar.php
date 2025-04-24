@@ -57,7 +57,7 @@
                     <li>
                         <a href="/Gpa-frontend/Pages/manageUsersManager">
                             <i class="fas fa-address-book"></i>
-                            <span class="navbar-text">Manage Users</span>
+                            <span class="navbar-text">View Users</span>
                         </a>
                     </li>
 
