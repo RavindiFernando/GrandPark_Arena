@@ -54,7 +54,6 @@ authCheck(['Manager']);
     <div class="wrapper">
         <div class="order-status-tabs">
             <button class="tab-btn active-tab" id="processingBtn">Processing</button>
-            <button class="tab-btn" id="shippedBtn">Shipped</button>
             <button class="tab-btn" id="completedBtn">Completed</button>
             <button class="tab-btn" id="cancelledBtn">Cancelled</button>
         </div>
@@ -80,12 +79,8 @@ authCheck(['Manager']);
                                 <p><i class="fas fa-calendar"></i> Placed on: <?php echo date('d F Y H:i:s', strtotime($order->order_date)); ?></p>
                                 
                                 <div class="status-actions">
-                                    <?php if($order->status === 'shipped'): ?>
-                                        <button class="status-btn complete-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="completed">Mark Completed</button>
-                                        <button class="status-btn cancel-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="cancelled">Cancel Order</button>
-                                    <?php endif; ?>
                                     <?php if($order->status === 'processing'): ?>
-                                        <button class="status-btn ship-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="shipped">Mark Shipped</button>
+                                        <button class="status-btn complete-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="completed">Mark Completed</button>
                                         <button class="status-btn cancel-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="cancelled">Cancel Order</button>
                                     <?php endif; ?>
                                 </div>
@@ -133,7 +128,6 @@ authCheck(['Manager']);
         });
 
         const processingBtn = document.getElementById('processingBtn');
-        const shippedBtn = document.getElementById('shippedBtn');
         const completedBtn = document.getElementById('completedBtn');
         const cancelledBtn = document.getElementById('cancelledBtn');
         const searchBar = document.getElementById('searchBar');
@@ -186,9 +180,7 @@ authCheck(['Manager']);
                         // Show appropriate success message based on the action
                         let successMessage = '';
                         
-                        if (status === 'shipped') {
-                            successMessage = `Order #${orderId} has been marked as shipped!`;
-                        } else if (status === 'completed') {
+                        if (status === 'completed') {
                             successMessage = `Order #${orderId} has been marked as completed!`;
                         } else if (status === 'cancelled') {
                             successMessage = `Order #${orderId} has been cancelled!`;
@@ -212,25 +204,21 @@ authCheck(['Manager']);
         processingBtn.addEventListener('click', () => {
             filterOrders('processing');
             processingBtn.classList.add('active-tab');
-            [shippedBtn, completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
+            [completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
         });
 
-        shippedBtn.addEventListener('click', () => {
-            filterOrders('shipped');
-            shippedBtn.classList.add('active-tab');
-            [processingBtn, completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
-        });
+       
 
         completedBtn.addEventListener('click', () => {
             filterOrders('completed');
             completedBtn.classList.add('active-tab');
-            [processingBtn, shippedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
+            [processingBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
         });
 
         cancelledBtn.addEventListener('click', () => {
             filterOrders('cancelled');
             cancelledBtn.classList.add('active-tab');
-            [processingBtn, shippedBtn, completedBtn].forEach(btn => btn.classList.remove('active-tab'));
+            [processingBtn,  completedBtn].forEach(btn => btn.classList.remove('active-tab'));
         });
 
         searchBar.addEventListener('input', () => {

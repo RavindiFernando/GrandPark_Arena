@@ -54,12 +54,7 @@
                 `;
                 navbarSecondaryLinks.innerHTML = `
 
-                    <li>
-                        <a href="/Gpa-frontend/Pages/manageUsersManager">
-                            <i class="fas fa-address-book"></i>
-                            <span class="navbar-text">View Users</span>
-                        </a>
-                    </li>
+                    
 
                     <li>
                         <a>
@@ -97,7 +92,7 @@
                     <li>
                         <a >
                             <i class="fas fa-calendar"></i>
-                            <span class="navbar-text">Events</span>
+                            <span class="navbar-text">Outdoor Reservations</span>
                         </a>
                         <ul>
                             <li><a href="/GPA-frontEnd/ManagerEvent"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
@@ -116,6 +111,12 @@
                         <a href="/GPA-frontEnd/ManageSchedule">
                             <i class="fas fa-calendar-alt"></i>
                             <span class="navbar-text">Manage Schedule</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gpa-frontend/Pages/manageUsersManager">
+                            <i class="fas fa-address-book"></i>
+                            <span class="navbar-text">View Users</span>
                         </a>
                     </li>
                 `;
@@ -156,7 +157,7 @@
                                         <li>
                         <a href="/Gpa-frontend/pages/HourlyRateManagement">
                             <i class="fas fa-building"></i>
-                            <span class="navbar-text">Event Hourly Rate</span>
+                            <span class="navbar-text">Outdoor Booking Rate</span>
                         </a>
                     </li>
                 `;
@@ -174,11 +175,12 @@
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/pages/academystore"> <span class="navbar-text">Academy Store</span></a></li>
                             <li><a href="/Gpa-frontend/pages/academyschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
                             <li><a href="/Gpa-frontend/pages/payfee"> <span class="navbar-text">Pay Fees</span></a></li>
                         </ul>
                     </li>
+
+                     <li><a href="/Gpa-frontend/pages/academystore"> <span class="navbar-text">GPA Store</span></a></li>
                     <li>
                         <a>
                             <i class="fas fa-cogs"></i>
@@ -205,7 +207,7 @@
                     <li>
                         <a>
                             <i class="fas fa-calendar"></i>
-                            <span class="navbar-text">Events</span>
+                            <span class="navbar-text">Outdoor Reservation</span>
                         </a>
                         <ul>
                             <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
@@ -221,6 +223,16 @@
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
+                <li>
+                        <a>
+                            <i class="fas fa-cogs"></i>
+                            <span class="navbar-text">GPA store</span>
+                        </a>
+                        <ul>
+                            <li><a href="/Gpa-frontend/pages/academystore"><span class="navbar-text">→View Store</span></a></li>
+                            <li><a href="/Gpa-frontend/orderhistory"> <span class="navbar-text">→ Order History</span></a></li>
+                        </ul>
+                    </li>
                     <li>
                         <a>
                             <i class="fas fa-cogs"></i>
@@ -247,7 +259,7 @@
                     <li>
                         <a>
                             <i class="fas fa-calendar"></i>
-                            <span class="navbar-text">Events</span>
+                            <span class="navbar-text">Outdoor Reservation</span>
                         </a>
                         <ul>
                             <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>

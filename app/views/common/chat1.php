@@ -141,7 +141,7 @@
         }
 
         .sent-message {
-            background: linear-gradient(135deg, rgba(12, 225, 97, 0.42), rgba(15, 210, 22, 0.9));
+            background: linear-gradient(135deg, rgba(205, 216, 210, 0.06), rgba(253, 253, 253, 0.13));
             backdrop-filter: blur(8px);
             margin-left: auto;
             border: 1px solid rgba(76, 175, 80, 0.2);
@@ -149,7 +149,7 @@
 
 
         .received-message {
-            background: linear-gradient(135deg, rgba(12, 222, 89, 0.81), rgba(76, 175, 80, 0.05));
+            background: linear-gradient(135deg, rgba(23, 23, 23, 0.79), rgba(175, 96, 76, 0.22));
             backdrop-filter: blur(8px);
             margin-right: auto;
             border: 1px solid hsla(210, 2.00%, 39.20%, 0.20);

@@ -1,7 +1,8 @@
 <?php
-
 class Pages extends Controller
 {
+    
+private $pagesModel;
     public function __construct()
     {
         $this->pagesModel = $this->model('M_Pages');
@@ -276,16 +277,7 @@ class Pages extends Controller
         require_once APPROOT . '/views/manager/tournaments/editTournament.php';
     }
 
-    // public function updateTournament() {
-    //     // Load the view
-    //     require_once APPROOT . '/views/manager/tournaments/updateTournament.php';
-    // }
-
-    // public function upcomingTournaments() {
-    //     // Load the view
-    //     require_once APPROOT . '/views/manager/tournaments/upcomingTournaments.php';
-    // }
-
+   
     public function addTeams()
     {
         // Load the view
@@ -293,12 +285,7 @@ class Pages extends Controller
     }
 
 
-    /*
-        public function teamApproval() {
-            // Load the view
-            require_once APPROOT . '/views/manager/tournaments/teamApproval.php';
-        }   */
-
+   
 
     public function managerdashboard()
     {
@@ -306,24 +293,27 @@ class Pages extends Controller
         $playerCounts = $this->pagesModel->getPlayerCounts();
         $tournaments = $this->pagesModel->getUpcomingTournaments();
         $topCoaches = $this->pagesModel->getTopCoaches();
-        $playersByAgeCategory = $this->pagesModel->getPlayersByAgeCategory(); // Add this
-        $monthlyNewPlayers = $this->pagesModel->getMonthlyNewPlayers(); // Add this
-        $yearlyPlayerGrowth = $this->pagesModel->getYearlyPlayerGrowth();// Add this
-
+        $playersByAgeCategory = $this->pagesModel->getPlayersByAgeCategory();
+        $monthlyNewPlayers = $this->pagesModel->getMonthlyNewPlayers();
+        $yearlyPlayerGrowth = $this->pagesModel->getYearlyPlayerGrowth();
+        
+        // Get today's upcoming sessions
+        $todaySessions = $this->pagesModel->getTodayUpcomingSessions();
+    
         $data = [
             'events' => $events,
             'players' => $playerCounts,
             'tournaments' => $tournaments,
             'coaches' => $topCoaches,
-            'playersByAgeCategory' => $playersByAgeCategory, // Add this
-            'monthlyNewPlayers' => $monthlyNewPlayers, // Add this
-             'yearlyPlayerGrowth' => $yearlyPlayerGrowth 
+            'playersByAgeCategory' => $playersByAgeCategory,
+            'monthlyNewPlayers' => $monthlyNewPlayers,
+            'yearlyPlayerGrowth' => $yearlyPlayerGrowth,
+            'todaySessions' => $todaySessions // Add this to the data array
         ];
-
+    
         $this->view('manager/home/home', $data);
     }
-
-
+    
 
 
     public function admindashboard()

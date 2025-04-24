@@ -7,15 +7,22 @@
 body {
     background-color: #000;
     height: 100vh;
-    display: grid;
-    place-items: center;
+  
     font-family: 'Poppins', sans-serif;
+}
+
+#navbar {
+    width: 100%;
+    position: relative;
+    z-index: 100;
 }
 
 .lg-container {
     width: 100vw;
     height: 100vh;
     display: flex;
+    display: grid;
+    place-items: center;
 }
 
 .lg-container .left-c {
@@ -40,6 +47,7 @@ body {
     margin-bottom: 5px;
     color: #fff;
     margin-left: 150px;
+    margin-top: 5px;
 }
 
 .lg-link {

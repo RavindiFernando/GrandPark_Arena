@@ -187,21 +187,7 @@ public function getMonthlySessionTypes($coachId) {
   return $this->db->resultSet();
 }
 
-/*
-public function getMonthlySessionTypes($coachId) {
-  $this->db->query("SELECT 
-                      type,
-                      COUNT(*) as session_count
-                    FROM privatesession 
-                    WHERE coachId = :coachId 
-                    AND MONTH(date) = MONTH(CURRENT_DATE())
-                    AND YEAR(date) = YEAR(CURRENT_DATE())
-                    AND status = 'Confirmed'
-                    GROUP BY type");
-  $this->db->bind(':coachId', $coachId);
-  return $this->db->resultSet();
-}
-*/
+
 
 public function getPlayerSessionStats($playerId) {
   // Get total sessions completed
@@ -235,7 +221,7 @@ public function getPlayerSessionStats($playerId) {
                     FROM privatesession 
                     WHERE playerId = :playerId 
                     AND status = 'Completed'
-                    AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
+                    AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 1 MONTH)
                     GROUP BY YEAR(date), MONTH(date)
                     ORDER BY YEAR(date) ASC, MONTH(date) ASC
                     LIMIT 5");
@@ -251,7 +237,7 @@ public function getPlayerSessionStats($playerId) {
                     FROM privatesession 
                     WHERE playerId = :playerId 
                     AND date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
-                    AND status = 'Upcoming'
+                    AND status = 'Completed'
                     GROUP BY month_key, month_name
                     ORDER BY month_key ASC");
   $this->db->bind(':playerId', $playerId);
@@ -408,6 +394,32 @@ public function getMonthlyNewPlayers() {
                     WHERE registration_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)
                     GROUP BY DATE_FORMAT(registration_date, '%Y-%m'), DATE_FORMAT(registration_date, '%M')
                     ORDER BY DATE_FORMAT(registration_date, '%Y-%m') ASC");
+  
+  return $this->db->resultSet();
+}
+
+
+public function getTodayUpcomingSessions() {
+  // Get current date and time
+  $currentDate = date('Y-m-d');
+  $currentTime = date('H:i:s');
+  
+  // Query to get sessions for today that are after the current time
+  $this->db->query("SELECT ps.*, 
+                    p.firstName, p.lastName, 
+                    c.name as coachName, 
+                    c.image as coachImage
+                    FROM privatesession ps
+                    LEFT JOIN player p ON ps.playerId = p.playerId
+                    LEFT JOIN coach c ON ps.coachId = c.coachId
+                    WHERE ps.date = :currentDate 
+                    AND ps.startTime > :currentTime
+                    AND ps.status = 'Upcoming'
+                    ORDER BY ps.startTime ASC
+                    LIMIT 5");
+  
+  $this->db->bind(':currentDate', $currentDate);
+  $this->db->bind(':currentTime', $currentTime);
   
   return $this->db->resultSet();
 }

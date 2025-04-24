@@ -5,131 +5,228 @@
 
 <style>
 body {
-    background: #1a1a1a;
-    color: #ffffff;
+    background: #121212;
+    color: #f5f5f5;
     font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
 }
 
 .notification-container {
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 30px;
+    padding: 40px 20px;
 }
 
 .notification-container h2 {
-    font-size: 36px;
-
+    font-size: 2.5rem;
+    font-weight: 700;
     text-align: center;
     margin-bottom: 40px;
-    color: white
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+.notification-container h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
 }
 
 .notification-form {
-    background: #2d2d2d;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    margin-bottom: 40px;
+    background: #1e1e1e;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    margin-bottom: 50px;
+    border: 1px solid #333333;
+    transition: transform 0.3s ease;
+}
+
+.notification-form:hover {
+    transform: translateY(-5px);
 }
 
 #description {
-    background: #363636;
-    color: #ffffff;
-    border: 2px solid #4a4a4a;
-    border-radius: 10px;
+    background: #262626;
+    color: #f5f5f5;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
     font-size: 16px;
+    padding: 15px;
+    width: 100%;
     transition: all 0.3s ease;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 120px;
+    margin-bottom: 20px;
 }
 
 #description:focus {
-    border-color:rgb(191, 191, 191);
-    box-shadow: 0 0 15px rgba(78, 205, 196, 0.2);
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    outline: none;
 }
 
 #target {
-    background: #363636;
-    color: #ffffff;
-    border: 2px solid #4a4a4a;
-    border-radius: 10px;
-    padding: 15px;
+    background: #262626;
+    color: #f5f5f5;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    padding: 12px 15px;
     width: 100%;
-    margin: 15px 0;
+    margin-bottom: 20px;
+    appearance: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+#target:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    outline: none;
 }
 
 input[type="file"] {
-    background: #363636;
-    color: #ffffff;
-    border: 2px dashedrgb(217, 217, 217);
-    border-radius: 10px;
-    padding: 15px;
+    background: #262626;
+    color: #f5f5f5;
+    border: 2px dashed #3d3d3d;
+    border-radius: 8px;
+    padding: 20px;
     width: 100%;
-    margin: 15px 0;
+    margin-bottom: 25px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #505050;
+    background: #2a2a2a;
 }
 
 button {
-    background: #1d1d1d;
+    background: #333333;
     color: white;
     border: none;
-    padding: 15px 30px;
-    border-radius: 10px;
+    padding: 12px 25px;
+    border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    font-size: 15px;
+    display: inline-block;
 }
 
 button:hover {
+    background: #444444;
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
 }
 
 .notification {
-    background: #2d2d2d;
-    border-radius: 15px;
-    margin: 25px 0;
+    background: #1e1e1e;
+    border-radius: 12px;
+    margin: 30px 0;
     overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    border: 1px solid #333333;
+    position: relative;
 }
 
 .notification:hover {
     transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .notification-image {
     width: 100%;
     max-height: 300px;
     object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #333333;
 }
 
 .notification-content {
-    padding: 25px;
+    padding: 25px 30px;
 }
 
 .notification-text {
     color: #e0e0e0;
     font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
 }
 
 .target-info {
-    color: #4ECDC4;
+    color: #a0a0a0;
     font-size: 14px;
     font-weight: 500;
+    display: inline-block;
+    background: #262626;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
 }
 
 .read-more {
-    color: #FF6B6B;
+    color: #ffffff;
     text-decoration: none;
     font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+    padding-bottom: 2px;
+}
+
+.read-more:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #ffffff;
+    transition: width 0.3s ease;
+}
+
+.read-more:hover:after {
+    width: 100%;
+}
+
+.edit-btn, .delete-btn {
+    padding: 10px 20px;
+    margin: 0 10px 20px 30px;
 }
 
 .edit-btn {
-    background: #1d1d1d;
+    background: #333333;
+}
+
+.edit-btn:hover {
+    background:rgb(68, 68, 68);
 }
 
 .delete-btn {
-    background: linear-gradient(45deg, #FF6B6B, #FF4757);
+    background: #3d3d3d;
+}
+
+.delete-btn:hover {
+    background: #4a4a4a;
 }
 
 .action-buttons {
@@ -145,19 +242,29 @@ button:hover {
 
 .notification {
     animation: fadeIn 0.5s ease forwards;
+    animation-delay: calc(var(--index) * 0.1s);
 }
 
 @media (max-width: 768px) {
     .notification-container {
-        padding: 15px;
+        padding: 20px 15px;
     }
     
     .notification-container h2 {
-        font-size: 28px;
+        font-size: 2rem;
+    }
+    
+    .notification-form {
+        padding: 25px;
     }
     
     .action-buttons {
         flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+        margin-bottom: 10px;
     }
 }
 
@@ -165,14 +272,15 @@ button:hover {
     position: fixed;
     top: 20px;
     right: 20px;
-    background-color: #4CAF50;
+    background-color:rgb(27, 193, 36);
     color: white;
     padding: 15px 25px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(54, 221, 24, 0.3);
     display: none;
     animation: slideIn 0.5s ease-out;
     z-index: 1000;
+    border-left: 4px solid #ffffff;
 }
 
 @keyframes slideIn {
@@ -186,7 +294,6 @@ button:hover {
     }
 }
 
-
 .modal {
     display: none;
     position: fixed;
@@ -194,8 +301,9 @@ button:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(0, 0, 0, 0.8);
     z-index: 1000;
+    backdrop-filter: blur(5px);
 }
 
 .modal-content {
@@ -203,36 +311,105 @@ button:hover {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: #2d2d2d;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    background: #1e1e1e;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
     text-align: center;
     min-width: 300px;
+    border: 1px solid #333333;
+    animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
 }
 
 .modal-buttons {
     display: flex;
     justify-content: center;
     gap: 15px;
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
 .modal-buttons button {
-    padding: 10px 25px;
+    padding: 12px 25px;
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
+    min-width: 120px;
 }
 
 .confirm-delete {
-    background: linear-gradient(45deg, #FF6B6B, #FF4757);
+    background: #333333;
+}
+
+.confirm-delete:hover {
+    background: #444444;
 }
 
 .cancel-delete {
-    background: linear-gradient(45deg, #4ECDC4, #2ECC71);
+    background: #262626;
 }
 
+.cancel-delete:hover {
+    background: #333333;
+}
+
+.edit-form textarea {
+    background: #262626;
+    color: #f5f5f5;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    font-size: 16px;
+    padding: 15px;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 120px;
+    margin: 20px 0;
+}
+
+.edit-form select {
+    background: #262626;
+    color: #f5f5f5;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    padding: 12px 15px;
+    width: 100%;
+    margin-bottom: 20px;
+    appearance: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.edit-form input[type="file"] {
+    margin-bottom: 20px;
+}
+
+.edit-form button {
+    margin-right: 10px;
+}
+
+/* Add subtle highlight effects */
+::selection {
+    background: rgba(255, 255, 255, 0.1);
+}
 
 
 </style>

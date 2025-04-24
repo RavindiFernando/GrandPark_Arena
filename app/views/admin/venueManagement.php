@@ -16,11 +16,20 @@
         /* Venue Management Specific Styles */
 
 
+/* Fixed Navbar Styles */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Ensures navbar stays on top of other content */
+}
+
+/* Add padding to body to prevent content from hiding behind navbar */
 body {
   margin: 0;
-  padding: 20px;
-  background-color:rgb(0, 0, 0);
-
+  padding-top: 90px; /* Adjust this value to match your navbar height */
+  background-color: rgb(0, 0, 0);
 }
 
 .container {
@@ -264,6 +273,8 @@ tr:hover {
         <?php include APPROOT . '/views/components/navbar.php'; ?>
 
 <div class="container">
+    <br/><br/><br/>
+
 
     <h1>Venue Management</h1>
     
