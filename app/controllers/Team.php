@@ -1,5 +1,5 @@
 <?php
-
+require_once APPROOT . '/config/emailConfig.php';
 class Team extends Controller {
     private $teamModel;
     private $tournamentModel;
@@ -126,24 +126,93 @@ class Team extends Controller {
     }
 
     // Approve a team
-    public function approve($teamId) {
-        if ($this->teamModel->approveTeam($teamId)) {
-            flash('team_message', 'Team approved successfully!');
-        } else {
-            flash('team_message', 'Failed to approve the team.', 'alert alert-danger');
+// Update the approve method to send email
+public function approve($teamId) {
+    // Get team details before approval for email
+    $teamDetails = $this->teamModel->getTeamById($teamId);
+    
+    if ($this->teamModel->approveTeam($teamId)) {
+        // Send confirmation email
+        if ($teamDetails && isset($teamDetails->ManagerEmail)) {
+            $this->sendTeamStatusEmail(
+                $teamDetails->ManagerEmail,
+                $teamDetails->teamName,
+                $teamDetails->tournamentName,
+                $teamDetails->managerName,
+                'accepted'
+            );
         }
-        redirect('teams/pendingTeams');
+        
+        flash('team_message', 'Team approved successfully!');
+    } else {
+        flash('team_message', 'Failed to approve the team.', 'alert alert-danger');
     }
+    redirect('teams/pendingTeams');
+}
 
-    // Decline a team
-    public function decline($teamId) {
-        if ($this->teamModel->declineTeam($teamId)) {
-            flash('team_message', 'Team declined successfully!');
-        } else {
-            flash('team_message', 'Failed to decline the team.', 'alert alert-danger');
+    // Update the decline method to send email
+public function decline($teamId) {
+    // Get team details before declining for email
+    $teamDetails = $this->teamModel->getTeamById($teamId);
+    
+    if ($this->teamModel->declineTeam($teamId)) {
+        // Send decline email
+        if ($teamDetails && isset($teamDetails->ManagerEmail)) {
+            $this->sendTeamStatusEmail(
+                $teamDetails->ManagerEmail,
+                $teamDetails->teamName,
+                $teamDetails->tournamentName,
+                $teamDetails->managerName,
+                'declined'
+            );
         }
-        redirect('teams/pendingTeams');
+        
+        flash('team_message', 'Team declined successfully!');
+    } else {
+        flash('team_message', 'Failed to decline the team.', 'alert alert-danger');
     }
+    redirect('teams/pendingTeams');
+}
+
+// Add this method to the Team controller class
+
+
+// Add these methods to handle AJAX requests from teamApproval.php
+
+public function deleteTeam() {
+    header('Content-Type: application/json');
+    
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $data = json_decode(file_get_contents('php://input'), true);
+        $teamId = $data['teamId'] ?? null;
+        
+        if ($teamId) {
+            // Get team details for email
+            $teamDetails = $this->teamModel->getTeamById($teamId);
+            
+            // Delete team
+            if ($this->teamModel->declineTeam($teamId)) {
+                // Send email if team details are available
+                if ($teamDetails && isset($teamDetails->ManagerEmail)) {
+                    $this->sendTeamStatusEmail(
+                        $teamDetails->ManagerEmail,
+                        $teamDetails->teamName,
+                        $teamDetails->tournamentName,
+                        $teamDetails->managerName,
+                        'declined'
+                    );
+                }
+                
+                echo json_encode(['success' => true]);
+                exit();
+            }
+        }
+    }
+    
+    echo json_encode(['success' => false]);
+    exit();
+}
+
 
     public function acceptedTeams() {
         $teams = $this->teamModel->getAcceptedTeams();
@@ -152,4 +221,197 @@ class Team extends Controller {
         ];
         $this->view('manager/tournaments/addTeams', $data); // Note: Check case sensitivity in path
     }
+
+    // Add this method to the Team controller class
+    
+    private function sendTeamStatusEmail($email, $teamName, $tournamentName, $managerName, $status) {
+        // Load PHPMailer
+        require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
+        require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
+        require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
+        require_once APPROOT . '/config/emailConfig.php';
+        
+        $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+        
+        try {
+            // Server settings
+            $mail->isSMTP();
+            $mail->Host = SMTP_HOST;
+            $mail->SMTPAuth = true;
+            $mail->Username = SMTP_USERNAME;
+            $mail->Password = SMTP_PASSWORD;
+            $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = SMTP_PORT;
+            
+            // Disable SSL certificate verification (for development only)
+            $mail->SMTPOptions = array(
+                'ssl' => array(
+                    'verify_peer' => false,
+                    'verify_peer_name' => false,
+                    'allow_self_signed' => true
+                )
+            );
+            
+            // Recipients
+            $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
+            $mail->addAddress($email);
+            
+            // Content
+            $mail->isHTML(true);
+            
+            if ($status === 'accepted') {
+                $mail->Subject = 'Grand Park Arena - Team Registration Accepted';
+                
+                $mail->Body = '
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background-color: #2c3e50; color: white; padding: 15px; text-align: center; }
+                            .content { padding: 20px; border: 1px solid #ddd; }
+                            .team-details { background-color: #f9f9f9; padding: 15px; margin: 15px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #777; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="container">
+                            <div class="header">
+                                <h2>Team Registration Accepted</h2>
+                            </div>
+                            <div class="content">
+                                <p>Dear ' . $managerName . ',</p>
+                                <p>We are pleased to inform you that your team registration for the tournament at Grand Park Arena has been <strong>accepted</strong>!</p>
+                                
+                                <div class="team-details">
+                                    <h3>Team Details:</h3>
+                                    <p><strong>Team Name:</strong> ' . $teamName . '</p>
+                                    <p><strong>Tournament:</strong> ' . $tournamentName . '</p>
+                                </div>
+                                
+                                <p>Please make sure your team arrives on time for all scheduled matches. Further details about the tournament schedule will be communicated to you soon.</p>
+                                
+                                <p>We look forward to seeing your team compete!</p>
+                                
+                                <p>Best regards,<br>Grand Park Arena Team</p>
+                            </div>
+                            <div class="footer">
+                                <p>© 2024 Grand Park Arena. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                ';
+                
+                $mail->AltBody = "Team Registration Accepted\n\n" .
+                                "Dear " . $managerName . ",\n\n" .
+                                "We are pleased to inform you that your team registration for the tournament at Grand Park Arena has been accepted!\n\n" .
+                                "Team Details:\n" .
+                                "Team Name: " . $teamName . "\n" .
+                                "Tournament: " . $tournamentName . "\n\n" .
+                                "Please make sure your team arrives on time for all scheduled matches. Further details about the tournament schedule will be communicated to you soon.\n\n" .
+                                "We look forward to seeing your team compete!\n\n" .
+                                "Best regards,\nGrand Park Arena Team";
+            } else {
+                $mail->Subject = 'Grand Park Arena - Team Registration Declined';
+                
+                $mail->Body = '
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background-color: #2c3e50; color: white; padding: 15px; text-align: center; }
+                            .content { padding: 20px; border: 1px solid #ddd; }
+                            .team-details { background-color: #f9f9f9; padding: 15px; margin: 15px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #777; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="container">
+                            <div class="header">
+                                <h2>Team Registration Declined</h2>
+                            </div>
+                            <div class="content">
+                                <p>Dear ' . $managerName . ',</p>
+                                <p>We regret to inform you that your team registration for the tournament at Grand Park Arena has been <strong>declined</strong>.</p>
+                                
+                                <div class="team-details">
+                                    <h3>Team Details:</h3>
+                                    <p><strong>Team Name:</strong> ' . $teamName . '</p>
+                                    <p><strong>Tournament:</strong> ' . $tournamentName . '</p>
+                                </div>
+                                
+                                <p>This could be due to various reasons such as tournament capacity being reached, eligibility criteria not being met, or other administrative considerations.</p>
+                                
+                                <p>If you have any questions or would like more information, please feel free to contact us.</p>
+                                
+                                <p>We apologize for any inconvenience and hope you will consider participating in our future tournaments.</p>
+                                
+                                <p>Best regards,<br>Grand Park Arena Team</p>
+                            </div>
+                            <div class="footer">
+                                <p>© 2024 Grand Park Arena. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                ';
+                
+                $mail->AltBody = "Team Registration Declined\n\n" .
+                                "Dear " . $managerName . ",\n\n" .
+                                "We regret to inform you that your team registration for the tournament at Grand Park Arena has been declined.\n\n" .
+                                "Team Details:\n" .
+                                "Team Name: " . $teamName . "\n" .
+                                "Tournament: " . $tournamentName . "\n\n" .
+                                "This could be due to various reasons such as tournament capacity being reached, eligibility criteria not being met, or other administrative considerations.\n\n" .
+                                "If you have any questions or would like more information, please feel free to contact us.\n\n" .
+                                "We apologize for any inconvenience and hope you will consider participating in our future tournaments.\n\n" .
+                                "Best regards,\nGrand Park Arena Team";
+            }
+            
+            $mail->send();
+            return true;
+        } catch (Exception $e) {
+            error_log("Email Error: " . $mail->ErrorInfo);
+            return false;
+        }
+    }
+    
+
+    
+public function confirmTeam() {
+    header('Content-Type: application/json');
+    
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $data = json_decode(file_get_contents('php://input'), true);
+        $teamId = $data['teamId'] ?? null;
+        
+        if ($teamId) {
+            // Get team details for email
+            $teamDetails = $this->teamModel->getTeamById($teamId);
+            
+            // Update team status
+            if ($this->teamModel->updateTeamStatus($teamId, 'confirmed')) {
+                // Send email if team details are available
+                if ($teamDetails && isset($teamDetails->ManagerEmail)) {
+                    $this->sendTeamStatusEmail(
+                        $teamDetails->ManagerEmail,
+                        $teamDetails->teamName,
+                        $teamDetails->tournamentName,
+                        $teamDetails->managerName,
+                        'accepted'
+                    );
+                }
+                
+                echo json_encode(['success' => true]);
+                exit();
+            }
+        }
+    }
+    
+    echo json_encode(['success' => false]);
+    exit();
+}
+
 }

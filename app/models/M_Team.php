@@ -120,4 +120,22 @@ class M_Team {
         ");
         return $this->db->resultSet();
     }
+
+    // Add this method to get team details by ID
+public function getTeamById($teamId) {
+    $this->db->query('
+        SELECT 
+            t.teamId,
+            t.teamName,
+            t.managerName,
+            t.ManagerEmail,
+            tour.tournamentName
+        FROM team t
+        INNER JOIN tournament tour ON t.tournamentId = tour.tournamentID
+        WHERE t.teamId = :teamId
+    ');
+    $this->db->bind(':teamId', $teamId);
+    return $this->db->single();
+}
+
 }
