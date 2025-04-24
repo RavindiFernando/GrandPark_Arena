@@ -131,7 +131,7 @@
 }
 
 .flash-popup-content {
-    background-color: #121212;
+    background-color:rgb(25, 25, 25);
     color: #fff;
     margin: 15% auto;
     font-size: 18px;
@@ -144,7 +144,14 @@
     position: relative;
     animation: slideIn 0.4s;
 }
-
+.error-message {
+        color: #ff0000;
+    }
+    
+    .error-message p {
+        color: #ff0000;
+        font-weight: 500;
+    }
 .close-popup {
     color: #999;
     float: right;
@@ -220,7 +227,7 @@
                     <!-- <i class="fas fa-lock"></i> -->
                 </div>
 
-                <div class="error-message">
+                <div class="error-message" style="color: #ff0000;">
             <?php if (isset($data['email_err']) && !empty($data['email_err'])): ?>
                 <p><span class="asterisk">*</span> <?php echo $data['email_err']; ?></p>
             <?php endif; ?>
@@ -248,6 +255,7 @@
     </div>
 
     <script>
+        
 document.addEventListener('DOMContentLoaded', function() {
     const togglePassword = document.querySelector('#togglePassword1');
     const password = document.querySelector('input[name="password"]');
@@ -261,6 +269,7 @@ document.addEventListener('DOMContentLoaded', function() {
         this.classList.toggle('fa-eye');
         this.classList.toggle('fa-eye-slash');
     });
+
     var popup = document.getElementById('flash-popup');
     var closeBtn = document.getElementsByClassName('close-popup')[0];
     var popupMessage = document.getElementById('popup-message');
@@ -286,6 +295,27 @@ document.addEventListener('DOMContentLoaded', function() {
             popup.style.display = 'none';
         }
     }
+
+    const loginForm = document.querySelector('form');
+    loginForm.addEventListener('submit', function(event) {
+        const email = document.querySelector('input[name="email"]').value.trim();
+        const password = document.querySelector('input[name="password"]').value.trim();
+
+        if (!email || !password) {
+            event.preventDefault();
+            // Instead of alert, show our custom popup
+            const popupMsg = document.getElementById('popup-message');
+            popupMsg.innerHTML = '<div id="msg-flash" style="color:#ff0000; font-weight: 500;">Please enter both email and password.</div>';
+            
+            // Display the popup
+            document.getElementById('flash-popup').style.display = 'block';
+            
+            // Auto close after 5 seconds
+            setTimeout(function() {
+                document.getElementById('flash-popup').style.display = 'none';
+            }, 5000);
+        }
+    });
 });
 
 
@@ -334,6 +364,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     </script>
-    <script src="/GPA-FrontEnd/public/js/components/userlogin.js"></script>
+    <!-- <script src="/GPA-FrontEnd/public/js/components/userlogin.js"></script> -->
 </body>
 </html>

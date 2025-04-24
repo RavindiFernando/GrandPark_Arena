@@ -195,8 +195,6 @@
             }
         }
             
-        
-
         public function addCoach() {
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 
@@ -291,7 +289,7 @@
         
                 // Handle image upload with better error handling
                 if (!empty($_FILES['image']['name'])) {
-                    $uploadDir = dirname(APPROOT) . '/public/uploads/coaches/';
+                    $uploadDir = dirname(APPROOT) . '/public/images/coaches/';
                     
                     // Ensure directory exists
                     if (!file_exists($uploadDir)) {
@@ -306,7 +304,7 @@
                         $uploadPath = $uploadDir . $fileName;
                         
                         if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
-                            $data['profileImage'] = 'uploads/coaches/' . $fileName;
+                            $data['profileImage'] = '/GPA-FrontEnd/public/images/coaches/' . $fileName;
                             $data['debugInfo'] .= 'Image uploaded successfully; ';
                         } else {
                             $error = error_get_last();
@@ -380,9 +378,6 @@
                 $this->view('manager/sessions/addCoaches', $data);
             }
         }
-
-
-        
 
         public function login() {
             if (session_status() === PHP_SESSION_NONE) {
