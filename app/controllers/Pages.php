@@ -340,29 +340,33 @@ private $pagesModel;
 
 
     public function generalplayerdashboard()
-    {
-        $tournaments = $this->pagesModel->getUpcomingTournaments();
-        $topCoaches = $this->pagesModel->getTopCoaches();
+{
+    $tournaments = $this->pagesModel->getUpcomingTournaments();
+    $topCoaches = $this->pagesModel->getTopCoaches();
+
+    // Get player session stats
+    $playerId = $_SESSION['user_id'];
+    $playerEvents = $this->pagesModel->getEventsByPlayerId($playerId);
+    $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
+    $academySessionTypes = $this->pagesModel->getAcademySessionTypes($playerId);
+    $upcomingSessions = $this->pagesModel->getUpcomingPrivateSessions($playerId);
     
-        // Get player session stats
-        $playerId = $_SESSION['user_id'];
-        $playerEvents = $this->pagesModel->getEventsByPlayerId($playerId);
-        $sessionStats = $this->pagesModel->getPlayerSessionStats($playerId);
-        $academySessionTypes = $this->pagesModel->getAcademySessionTypes($playerId);
-        $upcomingSessions = $this->pagesModel->getUpcomingPrivateSessions($playerId);
-    
-        $data = [
-            'events2' => $playerEvents,
-            'tournaments' => $tournaments,
-            'coaches' => $topCoaches,
-            'sessionStats' => $sessionStats,
-            'academySessionTypes' => $academySessionTypes,
-            'upcomingSessions' => $upcomingSessions
-        ];
-    
-        $this->view('general-player/home/home', $data);
-    }
-     
+    // Get detailed upcoming events for this player
+    $upcomingEvents = $this->pagesModel->getDetailedUpcomingEventsByPlayerId($playerId);
+
+    $data = [
+        'events2' => $playerEvents,
+        'tournaments' => $tournaments,
+        'coaches' => $topCoaches,
+        'sessionStats' => $sessionStats,
+        'academySessionTypes' => $academySessionTypes,
+        'upcomingSessions' => $upcomingSessions,
+        'upcomingEvents' => $upcomingEvents // Add this to the data array
+    ];
+
+    $this->view('general-player/home/home', $data);
+}
+
 
 
     public function academyplayerdashboard()
@@ -462,11 +466,26 @@ private $pagesModel;
         // Load the view
         require_once APPROOT . '/views/common/gallery/gallery.php';
     }
-    public function agecategory()
-    {
-        // Load the view
-        require_once APPROOT . '/views/academy-player/academy/agecategory.php';
+    // In the controller method that loads the agecategory.php view
+public function agecategory() {
+    // Load the coach allocation model
+    $coachAllocationModel = $this->model('M_CoachAllocation');
+    
+    // Get all age categories
+    $categories = $coachAllocationModel->getAgeCategories();
+    
+    // Get coaches for each category
+    $categoryCoaches = [];
+    foreach ($categories as $category) {
+        $categoryCoaches[$category] = $coachAllocationModel->getCoachesByCategory($category);
     }
+    
+    $data = [
+        'categoryCoaches' => $categoryCoaches
+    ];
+    
+    $this->view('academy-player/academy/agecategory', $data);
+}
 
     public function galleryAdmin()
     {

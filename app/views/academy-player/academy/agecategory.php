@@ -127,6 +127,7 @@ h5 {
                         <th>Category</th>
                         <th>Age Range</th>
                         <th>Training Focus</th>
+                        <th>Allocated Coaches</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -142,6 +143,19 @@ h5 {
                                 <li>Weekly sessions with specialized coaches</li>
                             </ul>
                         </td>
+                        <td class="category-coaches">
+            <?php if (!empty($data['categoryCoaches']['Under 10'])): ?>
+                <ul class="coach-list">
+                    <?php foreach ($data['categoryCoaches']['Under 10'] as $coach): ?>
+                        <li class="coach-item">
+                            <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p class="no-coaches">No coaches currently allocated</p>
+            <?php endif; ?>
+        </td>
                     </tr>
                     <tr class="category-row">
                         <td class="category-name">Under 13 (U13)</td>
@@ -154,6 +168,19 @@ h5 {
                                 <li>Participation in GPA's junior league matches and friendly tournaments</li>
                             </ul>
                         </td>
+                        <td class="category-coaches">
+            <?php if (!empty($data['categoryCoaches']['Under 13'])): ?>
+                <ul class="coach-list">
+                    <?php foreach ($data['categoryCoaches']['Under 13'] as $coach): ?>
+                        <li class="coach-item">
+                            <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p class="no-coaches">No coaches currently allocated</p>
+            <?php endif; ?>
+        </td>
                     </tr>
                     <tr class="category-row">
                         <td class="category-name">Under 15 (U15)</td>
@@ -166,6 +193,19 @@ h5 {
                                 <li>Quarterly performance assessments with personalized improvement plans</li>
                             </ul>
                         </td>
+                        <td class="category-coaches">
+            <?php if (!empty($data['categoryCoaches']['Under 15'])): ?>
+                <ul class="coach-list">
+                    <?php foreach ($data['categoryCoaches']['Under 15'] as $coach): ?>
+                        <li class="coach-item">
+                            <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p class="no-coaches">No coaches currently allocated</p>
+            <?php endif; ?>
+        </td>
                     </tr>
                     <tr class="category-row">
                         <td class="category-name">Under 17 (U17)</td>
@@ -180,6 +220,19 @@ h5 {
                                 <li>Participation in regional tournaments and exposure matches</li>
                             </ul>
                         </td>
+                        <td class="category-coaches">
+            <?php if (!empty($data['categoryCoaches']['Under 17'])): ?>
+                <ul class="coach-list">
+                    <?php foreach ($data['categoryCoaches']['Under 17'] as $coach): ?>
+                        <li class="coach-item">
+                            <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p class="no-coaches">No coaches currently allocated</p>
+            <?php endif; ?>
+        </td>
                     </tr>
 
                     <tr class="category-row">
@@ -193,6 +246,19 @@ h5 {
                                 <li>Competitive league matches with scouting opportunities for higher levels</li>
                             </ul>
                         </td>
+                        <td class="category-coaches">
+            <?php if (!empty($data['categoryCoaches']['Under 19'])): ?>
+                <ul class="coach-list">
+                    <?php foreach ($data['categoryCoaches']['Under 19'] as $coach): ?>
+                        <li class="coach-item">
+                            <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p class="no-coaches">No coaches currently allocated</p>
+            <?php endif; ?>
+        </td>
                     </tr>
                     <tr class="category-row">
                         <td class="category-name">Open Category (Above 19)</td>
@@ -207,6 +273,19 @@ h5 {
                                 <li>Optional one-on-one coaching with specialized coaches</li>
                             </ul>
                         </td>
+                        <td class="category-coaches">
+            <?php if (!empty($data['categoryCoaches']['Open Category(Above 19)'])): ?>
+                <ul class="coach-list">
+                    <?php foreach ($data['categoryCoaches']['Open Category(Above 19)'] as $coach): ?>
+                        <li class="coach-item">
+                            <span class="coach-name"><?php echo htmlspecialchars($coach->name); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p class="no-coaches">No coaches currently allocated</p>
+            <?php endif; ?>
+        </td>
                     </tr>
                 </tbody>
             </table>

@@ -1327,7 +1327,7 @@ GROUP BY ageCategory");
             // Get total revenue (confirmed and paid events)
             $this->db->query("SELECT SUM(payment) as totalRevenue FROM event 
                               WHERE MONTH(date) = :month AND YEAR(date) = :year 
-                              AND status = 'Confirmed' AND pay_status = 'Paid'");
+                              AND status = 'confirmed' AND pay_status = 'paid'");
             $this->db->bind(':month', $monthNum);
             $this->db->bind(':year', $year);
             $revenueResult = $this->db->single();
@@ -1336,7 +1336,7 @@ GROUP BY ageCategory");
             // Get potential revenue (confirmed but not paid yet)
             $this->db->query("SELECT SUM(payment) as potentialRevenue FROM event 
                               WHERE MONTH(date) = :month AND YEAR(date) = :year 
-                              AND status = 'Confirmed' AND pay_status = 'Pending'");
+                              AND status = 'confirmed' AND pay_status = 'pending'");
             $this->db->bind(':month', $monthNum);
             $this->db->bind(':year', $year);
             $potentialResult = $this->db->single();
@@ -1404,7 +1404,8 @@ GROUP BY ageCategory");
             }
             
             // Get recent events (limit to 10)
-            $this->db->query("SELECT * FROM event 
+            $this->db->query("SELECT eventId, userId, name, date, time_from, time_to, event_type, status, email, contact, pay_status, payment 
+                              FROM event 
                               WHERE MONTH(date) = :month AND YEAR(date) = :year 
                               ORDER BY date DESC, time_from DESC 
                               LIMIT 10");
@@ -1426,243 +1427,243 @@ GROUP BY ageCategory");
             
             $this->db->query("SELECT SUM(payment) as revenue FROM event 
                               WHERE MONTH(date) = :month AND YEAR(date) = :year 
-                              AND status = 'Confirmed' AND pay_status = 'Paid'");
+                              AND status = 'confirmed' AND pay_status = 'paid'");
             $this->db->bind(':month', $prevMonth);
             $this->db->bind(':year', $prevYear);
             $prevRevenueResult = $this->db->single();
             $prevMonthRevenue = $prevRevenueResult && $prevRevenueResult->revenue ? $prevRevenueResult->revenue : 0;
-            
             // Calculate growth percentages
             $bookingGrowth = $prevMonthCount > 0 ? 
-                round((($totalEvents - $prevMonthCount) / $prevMonthCount) * 100, 1) : 0;
-            
-            $revenueGrowth = $prevMonthRevenue > 0 ? 
-                round((($totalRevenue - $prevMonthRevenue) / $prevMonthRevenue) * 100, 1) : 0;
-            
-            // Return the data
-            return [
-                'month' => date('F Y', $monthDate),
-                'totalEvents' => $totalEvents,
-                'totalRevenue' => $totalRevenue,
-                'potentialRevenue' => $potentialRevenue,
-                'eventsByStatus' => $eventsByStatus,
-                'eventsByPayStatus' => $eventsByPayStatus,
-                'eventsByType' => $eventsByType,
-                'dailyBookings' => $dailyBookings,
-                'recentEvents' => $recentEvents,
-                'growth' => [
-                    'bookings' => [
-                        'current' => $totalEvents,
-                        'previous' => $prevMonthCount,
-                        'percentage' => $bookingGrowth
-                    ],
-                    'revenue' => [
-                        'current' => $totalRevenue,
-                        'previous' => $prevMonthRevenue,
-                        'percentage' => $revenueGrowth
-                    ]
-                ]
-            ];
-        } catch (Exception $e) {
-            // Log the error
-            error_log('Error in getEventBookingData: ' . $e->getMessage());
-            
-            // Return empty data structure as fallback
-            return [
-                'month' => date('F Y', $monthDate),
-                'totalEvents' => 0,
-                'totalRevenue' => 0,
-                'potentialRevenue' => 0,
-                'eventsByStatus' => [],
-                'eventsByPayStatus' => [],
-                'eventsByType' => [],
-                'dailyBookings' => [],
-                'recentEvents' => [],
-                'growth' => [
-                    'bookings' => ['current' => 0, 'previous' => 0, 'percentage' => 0],
-                    'revenue' => ['current' => 0, 'previous' => 0, 'percentage' => 0]
-                ]
-            ];
-        }
-    }
-
-    public function getEventBookingDataRange($startMonth, $endMonth) {
-        // Parse the selected months to get month names and years
-        $startDate = strtotime($startMonth . '-01');
-        $endDate = strtotime($endMonth . '-01');
+            round((($totalEvents - $prevMonthCount) / $prevMonthCount) * 100, 1) : 0;
         
-        try {
-            // Generate all months in the range
-            $monthsInRange = $this->getAllMonthsInRange($startDate, $endDate);
+        $revenueGrowth = $prevMonthRevenue > 0 ? 
+            round((($totalRevenue - $prevMonthRevenue) / $prevMonthRevenue) * 100, 1) : 0;
+        
+        // Return the data
+        return [
+            'month' => date('F Y', $monthDate),
+            'totalEvents' => $totalEvents,
+            'totalRevenue' => $totalRevenue,
+            'potentialRevenue' => $potentialRevenue,
+            'eventsByStatus' => $eventsByStatus,
+            'eventsByPayStatus' => $eventsByPayStatus,
+            'eventsByType' => $eventsByType,
+            'dailyBookings' => $dailyBookings,
+            'recentEvents' => $recentEvents,
+            'growth' => [
+                'bookings' => [
+                    'current' => $totalEvents,
+                    'previous' => $prevMonthCount,
+                    'percentage' => $bookingGrowth
+                ],
+                'revenue' => [
+                    'current' => $totalRevenue,
+                    'previous' => $prevMonthRevenue,
+                    'percentage' => $revenueGrowth
+                ]
+            ]
+        ];
+    } catch (Exception $e) {
+        // Log the error
+        error_log('Error in getEventBookingData: ' . $e->getMessage());
+        
+        // Return empty data structure as fallback
+        return [
+            'month' => date('F Y', $monthDate),
+            'totalEvents' => 0,
+            'totalRevenue' => 0,
+            'potentialRevenue' => 0,
+            'eventsByStatus' => [],
+            'eventsByPayStatus' => [],
+            'eventsByType' => [],
+            'dailyBookings' => [],
+            'recentEvents' => [],
+            'growth' => [
+                'bookings' => ['current' => 0, 'previous' => 0, 'percentage' => 0],
+                'revenue' => ['current' => 0, 'previous' => 0, 'percentage' => 0]
+            ]
+        ];
+    }
+}
+
+
+public function getEventBookingDataRange($startMonth, $endMonth) {
+    // Parse the selected months to get month names and years
+    $startDate = strtotime($startMonth . '-01');
+    $endDate = strtotime($endMonth . '-01');
+    
+    try {
+        // Generate all months in the range
+        $monthsInRange = $this->getAllMonthsInRange($startDate, $endDate);
+        
+        // Initialize arrays to store monthly data
+        $monthlyData = [];
+        $totalEvents = 0;
+        $totalConfirmedEvents = 0;
+        $totalPaidEvents = 0;
+        $totalRevenue = 0;
+        $totalPotentialRevenue = 0;
+        
+        // Aggregate data for event types, statuses, and payment statuses
+        $overallEventsByType = [];
+        $overallEventsByStatus = [];
+        $overallEventsByPayStatus = [];
+        
+        // For each month in the range, get event data
+        foreach ($monthsInRange as $monthInfo) {
+            $monthYear = $monthInfo['year'] . '-' . str_pad($monthInfo['number'], 2, '0', STR_PAD_LEFT);
+            $monthDate = $monthYear . '-01';
             
-            // Initialize arrays to store monthly data
-            $monthlyData = [];
-            $totalEvents = 0;
-            $totalConfirmedEvents = 0;
-            $totalPaidEvents = 0;
-            $totalRevenue = 0;
-            $totalPotentialRevenue = 0;
+            // Get monthly data
+            $monthData = $this->getEventBookingData($monthYear);
             
-            // Aggregate data for event types, statuses, and payment statuses
-            $overallEventsByType = [];
-            $overallEventsByStatus = [];
-            $overallEventsByPayStatus = [];
+            // Add to totals
+            $totalEvents += $monthData['totalEvents'];
+            $totalRevenue += $monthData['totalRevenue'];
+            $totalPotentialRevenue += $monthData['potentialRevenue'];
             
-            // For each month in the range, get event data
-            foreach ($monthsInRange as $monthInfo) {
-                $monthYear = $monthInfo['year'] . '-' . str_pad($monthInfo['number'], 2, '0', STR_PAD_LEFT);
-                $monthDate = $monthYear . '-01';
-                
-                // Get monthly data
-                $monthData = $this->getEventBookingData($monthYear);
-                
-                // Add to totals
-                $totalEvents += $monthData['totalEvents'];
-                $totalRevenue += $monthData['totalRevenue'];
-                $totalPotentialRevenue += $monthData['potentialRevenue'];
-                
-                // Count confirmed and paid events
-                $confirmedEvents = isset($monthData['eventsByStatus']['Confirmed']) ? $monthData['eventsByStatus']['Confirmed'] : 0;
-                $paidEvents = isset($monthData['eventsByPayStatus']['Paid']) ? $monthData['eventsByPayStatus']['Paid'] : 0;
-                
-                $totalConfirmedEvents += $confirmedEvents;
-                $totalPaidEvents += $paidEvents;
-                
-                // Aggregate event types
-                if (isset($monthData['eventsByType']) && is_array($monthData['eventsByType'])) {
-                    foreach ($monthData['eventsByType'] as $typeData) {
-                        $typeFound = false;
-                        foreach ($overallEventsByType as &$existingType) {
-                            if ($existingType['type'] === $typeData['type']) {
-                                $existingType['count'] += $typeData['count'];
-                                $existingType['revenue'] += $typeData['revenue'];
-                                $typeFound = true;
-                                break;
-                            }
-                        }
-                        
-                        if (!$typeFound) {
-                            $overallEventsByType[] = [
-                                'type' => $typeData['type'],
-                                'count' => $typeData['count'],
-                                'revenue' => $typeData['revenue']
-                            ];
+            // Count confirmed and paid events
+            $confirmedEvents = isset($monthData['eventsByStatus']['confirmed']) ? $monthData['eventsByStatus']['confirmed'] : 0;
+            $paidEvents = isset($monthData['eventsByPayStatus']['paid']) ? $monthData['eventsByPayStatus']['paid'] : 0;
+            
+            $totalConfirmedEvents += $confirmedEvents;
+            $totalPaidEvents += $paidEvents;
+            
+            // Aggregate event types
+            if (isset($monthData['eventsByType']) && is_array($monthData['eventsByType'])) {
+                foreach ($monthData['eventsByType'] as $typeData) {
+                    $typeFound = false;
+                    foreach ($overallEventsByType as &$existingType) {
+                        if ($existingType['type'] === $typeData['type']) {
+                            $existingType['count'] += $typeData['count'];
+                            $existingType['revenue'] += $typeData['revenue'];
+                            $typeFound = true;
+                            break;
                         }
                     }
-                }
-                
-                // Aggregate event statuses
-                if (isset($monthData['eventsByStatus']) && is_array($monthData['eventsByStatus'])) {
-                    foreach ($monthData['eventsByStatus'] as $status => $count) {
-                        if (!isset($overallEventsByStatus[$status])) {
-                            $overallEventsByStatus[$status] = 0;
-                        }
-                        $overallEventsByStatus[$status] += $count;
+                    
+                    if (!$typeFound) {
+                        $overallEventsByType[] = [
+                            'type' => $typeData['type'],
+                            'count' => $typeData['count'],
+                            'revenue' => $typeData['revenue']
+                        ];
                     }
                 }
-                
-                // Aggregate payment statuses
-                if (isset($monthData['eventsByPayStatus']) && is_array($monthData['eventsByPayStatus'])) {
-                    foreach ($monthData['eventsByPayStatus'] as $status => $count) {
-                        if (!isset($overallEventsByPayStatus[$status])) {
-                            $overallEventsByPayStatus[$status] = 0;
-                        }
-                        $overallEventsByPayStatus[$status] += $count;
+            }
+            
+            // Aggregate event statuses
+            if (isset($monthData['eventsByStatus']) && is_array($monthData['eventsByStatus'])) {
+                foreach ($monthData['eventsByStatus'] as $status => $count) {
+                    if (!isset($overallEventsByStatus[$status])) {
+                        $overallEventsByStatus[$status] = 0;
                     }
-                }
-                
-                // Store all data for this month
-                $monthlyData[$monthYear] = [
-                    'display' => $monthInfo['display'],
-                    'totalEvents' => $monthData['totalEvents'],
-                    'totalRevenue' => $monthData['totalRevenue'],
-                    'potentialRevenue' => $monthData['potentialRevenue'],
-                    'eventsByStatus' => $monthData['eventsByStatus'],
-                    'eventsByPayStatus' => $monthData['eventsByPayStatus'],
-                    'eventsByType' => $monthData['eventsByType'],
-                    'dailyBookings' => $monthData['dailyBookings']
-                ];
-            }
-            
-            // Sort event types by count
-            usort($overallEventsByType, function($a, $b) {
-                return $b['count'] - $a['count'];
-            });
-            
-            // Find the month with the highest number of events
-            $bestMonth = null;
-            $highestEventCount = 0;
-            foreach ($monthlyData as $monthKey => $monthData) {
-                if ($monthData['totalEvents'] > $highestEventCount) {
-                    $highestEventCount = $monthData['totalEvents'];
-                    $bestMonth = $monthData;
+                    $overallEventsByStatus[$status] += $count;
                 }
             }
             
-            // Find the month with the highest revenue
-            $bestRevenueMonth = null;
-            $highestRevenue = 0;
-            foreach ($monthlyData as $monthKey => $monthData) {
-                if ($monthData['totalRevenue'] > $highestRevenue) {
-                    $highestRevenue = $monthData['totalRevenue'];
-                    $bestRevenueMonth = $monthData;
+            // Aggregate payment statuses
+            if (isset($monthData['eventsByPayStatus']) && is_array($monthData['eventsByPayStatus'])) {
+                foreach ($monthData['eventsByPayStatus'] as $status => $count) {
+                    if (!isset($overallEventsByPayStatus[$status])) {
+                        $overallEventsByPayStatus[$status] = 0;
+                    }
+                    $overallEventsByPayStatus[$status] += $count;
                 }
             }
             
-            // Calculate average monthly revenue
-            $monthCount = count($monthlyData);
-            $avgMonthlyRevenue = $monthCount > 0 ? $totalRevenue / $monthCount : 0;
-            
-            // Get top event type
-            $topEventType = !empty($overallEventsByType) ? $overallEventsByType[0] : null;
-            
-            // Return the data
-            return [
-                'totalEvents' => $totalEvents,
-                'totalConfirmedEvents' => $totalConfirmedEvents,
-                'totalPaidEvents' => $totalPaidEvents,
-                'totalRevenue' => $totalRevenue,
-                'totalPotentialRevenue' => $totalPotentialRevenue,
-                'avgMonthlyRevenue' => $avgMonthlyRevenue,
-                'monthlyData' => $monthlyData,
-                'overallEventsByType' => $overallEventsByType,
-                'overallEventsByStatus' => $overallEventsByStatus,
-                'overallEventsByPayStatus' => $overallEventsByPayStatus,
-                'monthCount' => $monthCount,
-                'topEventType' => $topEventType,
-                'bestMonth' => $bestMonth,
-                'bestRevenueMonth' => $bestRevenueMonth,
-                'startMonth' => date('F Y', $startDate),
-                'endMonth' => date('F Y', $endDate)
-            ];
-        } catch (Exception $e) {
-            // Log the error
-            error_log('Error in getEventBookingDataRange: ' . $e->getMessage());
-            
-            // Return empty data structure as fallback
-            return [
-                'totalEvents' => 0,
-                'totalConfirmedEvents' => 0,
-                'totalPaidEvents' => 0,
-                'totalRevenue' => 0,
-                'totalPotentialRevenue' => 0,
-                'avgMonthlyRevenue' => 0,
-                'monthlyData' => [],
-                'overallEventsByType' => [],
-                'overallEventsByStatus' => [],
-                'overallEventsByPayStatus' => [],
-                'monthCount' => 0,
-                'topEventType' => null,
-                'bestMonth' => null,
-                'bestRevenueMonth' => null,
-                'startMonth' => date('F Y', $startDate),
-                'endMonth' => date('F Y', $endDate),
-                'error' => true,
-                'errorMessage' => 'Database error: ' . $e->getMessage(),
-                'errorDetails' => 'There appears to be an issue with the database. Please contact the system administrator.'
+            // Store all data for this month
+            $monthlyData[$monthYear] = [
+                'display' => $monthInfo['display'],
+                'totalEvents' => $monthData['totalEvents'],
+                'totalRevenue' => $monthData['totalRevenue'],
+                'potentialRevenue' => $monthData['potentialRevenue'],
+                'eventsByStatus' => $monthData['eventsByStatus'],
+                'eventsByPayStatus' => $monthData['eventsByPayStatus'],
+                'eventsByType' => $monthData['eventsByType'],
+                'dailyBookings' => $monthData['dailyBookings']
             ];
         }
+        
+        // Sort event types by count
+        usort($overallEventsByType, function($a, $b) {
+            return $b['count'] - $a['count'];
+        });
+        
+        // Find the month with the highest number of events
+        $bestMonth = null;
+        $highestEventCount = 0;
+        foreach ($monthlyData as $monthKey => $monthData) {
+            if ($monthData['totalEvents'] > $highestEventCount) {
+                $highestEventCount = $monthData['totalEvents'];
+                $bestMonth = $monthData;
+            }
+        }
+        
+        // Find the month with the highest revenue
+        $bestRevenueMonth = null;
+        $highestRevenue = 0;
+        foreach ($monthlyData as $monthKey => $monthData) {
+            if ($monthData['totalRevenue'] > $highestRevenue) {
+                $highestRevenue = $monthData['totalRevenue'];
+                $bestRevenueMonth = $monthData;
+            }
+        }
+        
+        // Calculate average monthly revenue
+        $monthCount = count($monthlyData);
+        $avgMonthlyRevenue = $monthCount > 0 ? $totalRevenue / $monthCount : 0;
+        
+        // Get top event type
+        $topEventType = !empty($overallEventsByType) ? $overallEventsByType[0] : null;
+        
+        // Return the data
+        return [
+            'totalEvents' => $totalEvents,
+            'totalConfirmedEvents' => $totalConfirmedEvents,
+            'totalPaidEvents' => $totalPaidEvents,
+            'totalRevenue' => $totalRevenue,
+            'totalPotentialRevenue' => $totalPotentialRevenue,
+            'avgMonthlyRevenue' => $avgMonthlyRevenue,
+            'monthlyData' => $monthlyData,
+            'overallEventsByType' => $overallEventsByType,
+            'overallEventsByStatus' => $overallEventsByStatus,
+            'overallEventsByPayStatus' => $overallEventsByPayStatus,
+            'monthCount' => $monthCount,
+            'topEventType' => $topEventType,
+            'bestMonth' => $bestMonth,
+            'bestRevenueMonth' => $bestRevenueMonth,
+            'startMonth' => date('F Y', $startDate),
+            'endMonth' => date('F Y', $endDate)
+        ];
+    } catch (Exception $e) {
+        // Log the error
+        error_log('Error in getEventBookingDataRange: ' . $e->getMessage());
+        
+        // Return empty data structure as fallback
+        return [
+            'totalEvents' => 0,
+            'totalConfirmedEvents' => 0,
+            'totalPaidEvents' => 0,
+            'totalRevenue' => 0,
+            'totalPotentialRevenue' => 0,
+            'avgMonthlyRevenue' => 0,
+            'monthlyData' => [],
+            'overallEventsByType' => [],
+            'overallEventsByStatus' => [],
+            'overallEventsByPayStatus' => [],
+            'monthCount' => 0,
+            'topEventType' => null,
+            'bestMonth' => null,
+            'bestRevenueMonth' => null,
+            'startMonth' => date('F Y', $startDate),
+            'endMonth' => date('F Y', $endDate),
+            'error' => true,
+            'errorMessage' => 'Database error: ' . $e->getMessage(),
+            'errorDetails' => 'There appears to be an issue with the database. Please contact the system administrator.'
+        ];
     }
+}
     
     
 }

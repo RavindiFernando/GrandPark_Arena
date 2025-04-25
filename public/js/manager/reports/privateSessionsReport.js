@@ -81,16 +81,6 @@ function generateSingleMonthReport(selectedMonth) {
                             ${data.growth.revenue.percentage >= 0 ? '↑' : '↓'} ${Math.abs(data.growth.revenue.percentage)}% from last month
                         </p>
                     </div>
-                    <div class="summary-card">
-                        <h3>Collection Rate</h3>
-                        <p class="number">${collectionRate}%</p>
-                        <p class="sub-text">Rs. ${parseFloat(data.totalPaid || 0).toLocaleString()} collected</p>
-                    </div>
-                    <div class="summary-card">
-                        <h3>Outstanding Amount</h3>
-                        <p class="number">Rs. ${parseFloat(data.outstandingAmount || 0).toLocaleString()}</p>
-                        <p class="sub-text">${data.paymentStatus.unpaid + data.paymentStatus.partiallyPaid} sessions with pending payments</p>
-                    </div>
                 </div>
 
                 <div class="report-charts">

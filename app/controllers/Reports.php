@@ -276,7 +276,7 @@ public function getNewPlayerRegistrationDataRange() {
             exit;
         }
     }
-
+    
     public function getEventBookingDataRange() {
         // Check if it's an AJAX request
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -313,5 +313,8 @@ public function getNewPlayerRegistrationDataRange() {
             exit;
         }
     }
+    
+
+    
     
 }

@@ -62,6 +62,17 @@
             grid-template-columns: 1fr 1fr 1fr;
             gap: 24px;
         }
+        .top-players-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    max-height: 250px;
+    overflow-y: auto; /* Add this line to enable vertical scrolling */
+    padding-right: 5px; /* Add some padding for the scrollbar */
+}
 
         /* Box styling */
         .box {
@@ -166,8 +177,78 @@
             box-shadow: 0 3px 10px rgba(0,0,0,0.2);
         }
 
+        /* Top Players styling */
+.top-players-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    max-height: 250px;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #252525;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #333;
+}
+
+.player-info:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-color: #ff1744;
+}
+
+.player-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 3px solid #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.player-details {
+    flex: 1;
+}
+
+.player-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f0f0f0;
+    margin-bottom: 5px;
+}
+
+.session-count {
+    font-size: 14px;
+    color: #ff1744;
+    font-weight: 500;
+}
+
+.view-all-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #ff1744;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.view-all-link:hover {
+    color: #ff4569;
+    transform: translateX(5px);
+}
+
+
         /* Scrollbar styling */
-        /*
+    
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -185,7 +266,7 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: #555;
-        }*/
+        }
 
         /* Responsive design */
         @media (max-width: 1200px) {
@@ -232,8 +313,8 @@
         <!-- Session Statistics Box -->
         <div class="box box-session-stats">
             <h4>Session Statistics</h4>
-            <p>Sessions This Month: <span id="monthlySessions"><?php echo $data['sessionStats']->monthly_sessions; ?></span></p>
-            <p>Total Sessions: <span id="totalSessions"><?php echo $data['sessionStats']->total_sessions; ?></span></p>
+            <p>Completed Sessions This Month: <span id="monthlySessions"><?php echo $data['sessionStats']->monthly_sessions; ?></span></p>
+            <p>Total Completed Sessions: <span id="totalSessions"><?php echo $data['sessionStats']->total_sessions; ?></span></p>
         </div>
 
         <!-- Upcoming Sessions Box -->
@@ -268,10 +349,33 @@
         </div>
 
         <!-- Booking Comparison Box -->
-        <div class="box box-booking-comparison">
-            <h4>Top Players</h4>
-            <canvas id="clientComparisonChart"></canvas>
-        </div>
+        <!-- Replace the existing Booking Comparison Box with this Top Players Box -->
+<div class="box box-booking-comparison">
+    <h4>Top Players</h4>
+    <ul class="top-players-list">
+        <?php if (!empty($data['topClients'])): ?>
+            <?php 
+            // Limit to first 5 players
+            $topFivePlayers = array_slice($data['topClients'], 0, 5);
+            foreach($topFivePlayers as $player): 
+            ?>
+                <li>
+                    <div class="player-info">
+        
+                        <div class="player-details">
+                            <p class="player-name"><?php echo htmlspecialchars($player->firstName . ' ' . $player->lastName); ?></p>
+                            <p class="session-count"><?php echo htmlspecialchars($player->session_count); ?> sessions</p>
+                        </div>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <li>No player data available</li>
+        <?php endif; ?>
+    </ul>
+    <a href="/Gpa-frontend/coachSessions" class="view-all-link">View All Sessions →</a>
+</div>
+
     </div>
 </div>
 
