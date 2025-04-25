@@ -70,7 +70,7 @@
         .profile-right h2 {
             text-align: center;
             margin-bottom: 20px;
-            font-size: 24px;
+            font-size: 20px;
         }
 
         .profile-info {

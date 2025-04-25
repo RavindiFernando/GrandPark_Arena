@@ -36,7 +36,7 @@
             display: flex;
             overflow: hidden;
             font-size: 20px;
-            margin: 40px auto;
+            margin: 28px auto;
             background-color: #1c1c1c;
         }
 
@@ -57,7 +57,7 @@
 
         .profile-left h2,
         .profile-left p {
-            margin-top: 10px;
+            margin-top: 15px;
         }
 
         .profile-right {
@@ -69,19 +69,20 @@
 
         .profile-right h2 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             font-size: 24px;
         }
 
         .profile-info {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 10px;
         }
 
         .profile-info label {
             font-weight: bold;
-            margin-bottom: 5px;
+            font-size: 18px;
+            margin-bottom: 0px;
         }
 
         .profile-info input,
