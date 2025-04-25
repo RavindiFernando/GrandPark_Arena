@@ -298,7 +298,7 @@
                     </li>
                     <li>
                         <a href="/Gpa-frontend/coachAvailability">
-                            <i class="fas fa-chart-line"></i>
+                            <i class="fas fa-calendar-check"></i>
                             <span class="navbar-text">Update Availability</span>
                         </a>
                     </li>

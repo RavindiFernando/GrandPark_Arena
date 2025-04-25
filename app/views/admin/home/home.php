@@ -26,7 +26,7 @@
             padding: 20px 30px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
             margin-bottom: 25px;
-            border-bottom: 2px solid #ff1e56;
+            border-bottom: 2px solid rgb(147, 1, 1);
             border-radius: 0 0 12px 12px;
             z-index: 10;
             transition: all 0.3s ease-in-out;
@@ -106,19 +106,19 @@
         .overview-box .count {
             font-size: 32px;
             font-weight: 700;
-            color: #ff1744;
+            color:rgb(233, 233, 233);
             margin: 5px 0;
         }
 
         .overview-box p {
             margin: 5px 0;
             font-size: 14px;
-            color: #d0d0d0;
+            color:rgb(244, 244, 244);
         }
 
         .overview-box p span {
             font-weight: 600;
-            color: #ff1744;
+            color:rgb(255, 255, 255);
         }
 
         /* Event styling */

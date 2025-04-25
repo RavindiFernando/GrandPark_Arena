@@ -269,9 +269,9 @@ tr:hover {
     </style>
 </head>
 <body>
-<div class="navbar">
+
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-    </div>
+
 <div class="container">
     <br/><br/><br/>
 

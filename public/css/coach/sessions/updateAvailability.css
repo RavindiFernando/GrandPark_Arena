@@ -213,10 +213,11 @@ h2 {
 }
 
 .calendar-day.selected {
-  background-color: #980101;
+  background-color: #0a0a0a;
   color: white;
   transform: scale(1.1);
-  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.2);
+  box-shadow: 0 4px 10px rgba(67, 67, 67, 0.2);
+  border: 1px solid #2f2f2f;
 }
 
 .calendar-day.past-date {
@@ -276,13 +277,13 @@ h2 {
 }
 
 .time-slot-button.available {
-  background-color: #103214;
-  border-left: 4px solid #1e9a52;
+  background-color: #103214bd;
+  border-left: 3px solid #005222;
 }
 
 .time-slot-button.unavailable {
-  background-color: #371c1c;
-  border-left: 4px solid #9c0e0e;
+  background-color: #391515da;
+  border-left: 3px solid #6e0101;
 }
 
 .time-slot-button.booked {
@@ -325,35 +326,6 @@ h2 {
   margin-top: 20px;
 }
 
-.slot-item {
-  display: flex;
-  align-items: center;
-  background-color: #2a2a2a;
-  padding: 10px 15px;
-  border-radius: 6px;
-  border-left: 4px solid #bb1010;
-}
-
-.slot-item .slot-date {
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-.slot-item .slot-time {
-  color: #ccc;
-}
-
-.slot-item .remove-slot {
-  margin-left: 10px;
-  cursor: pointer;
-  color: #bb1010;
-  transition: all 0.2s ease;
-}
-
-.slot-item .remove-slot:hover {
-  color: #ff3333;
-  transform: scale(1.2);
-}
 
 /* Buttons */
 .button-container {
@@ -397,7 +369,7 @@ button {
 .save-availability {
   background-color: #000000;
   padding: 12px 20px;
-  border: 2px solid #900000;
+  border: 1px solid #900000;
   color: #ffffff;  
   box-shadow: 0 4px 8px rgba(141, 4, 4, 0.2);
 }
@@ -434,7 +406,7 @@ button {
   color: white;
   padding: 12px 15px;
   font-size: 15px;
-  border-left: 4px solid #bb1010;
+  border-left: 4px solid #000000;
   transition: all 0.3s ease;
 }
 
@@ -536,5 +508,161 @@ button {
       width: 100%;
       margin-left: 0;
       margin-bottom: 10px;
+  }
+}
+
+
+/* Date-grouped available slots with fixed width */
+.slots-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.date-group {
+  width: calc(33.33% - 10px); /* Fixed width for 3 columns */
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #1e1e1e;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  min-width: 250px; /* Minimum width for readability */
+  flex-grow: 0; /* Prevent flex growth to maintain consistent width */
+}
+
+.date-group-header {
+  background-color: #292929;
+  padding: 12px 15px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-left: 4px solid #000000;
+  height: 30px;
+}
+
+.date-group-header:hover {
+  background-color: #333333;
+}
+
+.date-group-title {
+  font-size: 15px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 65%;
+}
+
+.date-group-count {
+  background-color: #000000;
+  color: white;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 13px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.date-group-toggle {
+  color: #ccc;
+  transition: transform 0.3s;
+  margin-left: 8px;
+}
+
+.date-group-toggle.expanded {
+  transform: rotate(180deg);
+}
+
+.date-group-slots {
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease;
+}
+
+.date-group-slots.expanded {
+  padding: 15px;
+  max-height: 500px; /* Limited height with scrolling */
+  overflow-y: auto;
+}
+
+.date-slots-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Update time slot items to show 2 per row */
+.slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #2a2a2a;
+  padding: 10px 15px;
+  border-radius: 6px;
+  border-left: 4px solid #000000;
+  width: calc(50% - 5px); /* Two slots per row with gap */
+  box-sizing: border-box;
+  min-width: 100px;
+}
+
+.slot-item .slot-time {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ccc;
+  flex-grow: 1;
+}
+
+.slot-item .slot-date {
+  display: none; /* Hide individual date display since we have date headers */
+}
+
+.slot-item .remove-slot {
+  cursor: pointer;
+  color: #bb1010;
+  transition: all 0.2s ease;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.slot-item .remove-slot:hover {
+  color: #ff3333;
+  transform: scale(1.2);
+}
+
+/* Responsive styles for date groups */
+@media (max-width: 1200px) {
+  .date-group {
+    width: calc(33.33% - 10px); /* Maintain 3 columns on larger screens */
+  }
+}
+
+@media (max-width: 900px) {
+  .date-group {
+    width: calc(50% - 10px); /* 2 columns for medium screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .date-group {
+    width: 100%; /* Full width for mobile */
+  }
+  
+  /* On mobile, still show 2 time slots per row if possible */
+  .slot-item {
+    width: calc(50% - 5px);
+  }
+}
+
+@media (max-width: 400px) {
+  /* On very small screens, switch to 1 time slot per row */
+  .slot-item {
+    width: 100%;
   }
 }
