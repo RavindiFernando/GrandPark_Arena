@@ -61,6 +61,40 @@ class M_AcademyPlayer {
         }
     }
     
+    public function getPlayerAgeCategory($userId) {
+        $this->db->query('SELECT ageCategory FROM academyplayer WHERE playerId = :userId');
+        $this->db->bind(':userId', $userId);
+        
+        $result = $this->db->single();
+        
+        return $result ? $result->ageCategory : null;
+    }
+    
+
+    public function searchPlayersByCategories($searchTerm, $categories) {
+        // Convert categories array to string for IN clause
+        $placeholders = implode(',', array_fill(0, count($categories), '?'));
+        
+        $this->db->query("SELECT p.playerId as playerId, p.firstName, p.lastName, ap.ageCategory as playerType 
+                         FROM player p 
+                         JOIN academyplayer ap ON p.playerId = ap.playerId 
+                         WHERE (p.firstName LIKE ? OR p.lastName LIKE ?) 
+                         AND ap.ageCategory IN ($placeholders)
+                         ORDER BY p.firstName, p.lastName");
+        
+        // Bind search term parameters
+        $this->db->bind(1, '%' . $searchTerm . '%');
+        $this->db->bind(2, '%' . $searchTerm . '%');
+        
+        // Bind category parameters
+        $paramIndex = 3;
+        foreach ($categories as $category) {
+            $this->db->bind($paramIndex, $category);
+            $paramIndex++;
+        }
+        
+        return $this->db->resultSet();
+    }
     
     
 }

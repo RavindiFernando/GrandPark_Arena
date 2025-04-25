@@ -322,7 +322,15 @@
             <div class="sidebar">
                 <div class="search-container">
                     <input type="text" id="searchInput" class="search-input"
-                        placeholder="<?php echo $_SESSION['user_role'] === 'Coach' ? 'Search Players' : 'Search Coaches'; ?>">
+                    placeholder="<?php 
+            if ($_SESSION['user_role'] === 'Coach') {
+                echo 'Search Players';
+            } elseif ($_SESSION['user_role'] === 'Academy-Player') {
+                echo 'Search Coaches from your Age Category';
+            } else {
+                echo 'Search Coaches';
+            }
+        ?>">
 
                     <div id="searchResults" class="search-results"></div>
                 </div>
@@ -391,7 +399,6 @@
                 loadMessages();
             }
 
-            // Search functionality
             // Search functionality
             searchInput.addEventListener('input', function() {
                 const searchTerm = this.value.trim();
