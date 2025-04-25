@@ -791,7 +791,7 @@
                     <i class="fas fa-ban"></i>
                 </div>
                 <div class="regulation-text">
-                    <span>Red Dates Are already Booked Time Slots & Yellow Date Is Preseved. You Cannot Make a Request During These Periods.</span>
+                    <span>Red Dates Has already Booked Time Slots & Yellow Date Is Completely Preseved. You Cannot Make a Request During These Periods.</span>
                 </div>
             </div>
             <div class="regulation-item">
