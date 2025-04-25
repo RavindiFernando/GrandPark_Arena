@@ -23,14 +23,14 @@ class M_Event2
     // Get all bookings
     public function getAllBookings()
     {
-        $this->db->query('SELECT * FROM `event`');
+        $this->db->query('SELECT * FROM `event` ORDER BY date ASC');
         if ($this->db->execute()) {
             return $this->db->resultSet();
         } else {
             die("Database query failed: " . $this->db->error());
         }
-    
     }
+    
 
 
     public function deleteEventBy($eventId) {

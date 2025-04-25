@@ -123,7 +123,7 @@ class M_Event
     {
 
         // Prepare the query with a WHERE clause to filter by playerId
-        $this->db->query('SELECT * FROM event WHERE userId = :playerId ORDER BY date DESC');
+        $this->db->query('SELECT * FROM event WHERE userId = :playerId ORDER BY date ASC');
         
         // Bind the playerId to prevent SQL injection
         $this->db->bind(':playerId', $playerId);

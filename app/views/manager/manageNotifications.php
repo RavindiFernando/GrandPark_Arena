@@ -141,12 +141,15 @@ button:active {
 .notification {
     background: #1e1e1e;
     border-radius: 12px;
-    margin: 30px 0;
+    margin: 20px 0; /* Reduced from 30px 0 */
     overflow: hidden;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     transition: all 0.3s ease;
     border: 1px solid #333333;
     position: relative;
+    max-width: 800px; /* Added max-width to reduce overall size */
+    margin-left: auto; /* Center the box */
+    margin-right: auto; /* Center the box */
 }
 
 .notification:hover {
@@ -156,32 +159,34 @@ button:active {
 
 .notification-image {
     width: 100%;
-    max-height: 300px;
+    max-height: 200px; /* Reduced from 300px */
     object-fit: cover;
     display: block;
     border-bottom: 1px solid #333333;
 }
 
 .notification-content {
-    padding: 25px 30px;
+    padding: 15px 20px; /* Reduced from 25px 30px */
 }
+
 
 .notification-text {
     color: #e0e0e0;
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 20px;
+    font-size: 14px; /* Reduced from 16px */
+    line-height: 1.6;
+    margin-bottom: 15px; /* Reduced from 20px */
 }
+
 
 .target-info {
     color: #a0a0a0;
-    font-size: 14px;
+    font-size: 12px; /* Reduced from 14px */
     font-weight: 500;
     display: inline-block;
     background: #262626;
-    padding: 5px 12px;
+    padding: 4px 10px; /* Reduced from 5px 12px */
     border-radius: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 15px; /* Reduced from 20px */
 }
 
 .read-more {
@@ -208,9 +213,11 @@ button:active {
     width: 100%;
 }
 
+
 .edit-btn, .delete-btn {
-    padding: 10px 20px;
-    margin: 0 10px 20px 30px;
+    padding: 8px 15px; /* Reduced from 10px 20px */
+    margin: 0 8px 15px 20px; /* Reduced from 0 10px 20px 30px */
+    font-size: 14px; /* Added smaller font size */
 }
 
 .edit-btn {

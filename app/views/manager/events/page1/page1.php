@@ -669,11 +669,12 @@ document.querySelector('.clear-all').addEventListener('click', () => {
 
 
     <div class="tabs">
-        <button class="tab active" id="request-tab" onclick="showContent('request')">Pending Booking</button>
-        <button class="tab" id="previous-tab" onclick="showContent('previous')">Accepted Bookings</button>
-        <button class="tab" id="decline-tab" onclick="showContent('decline')">Paid Bookings</button>
-        
-    </div>
+    <button class="tab active" id="request-tab" onclick="showContent('request')">Pending </button>
+    <button class="tab" id="previous-tab" onclick="showContent('previous')">Accepted </button>
+    <button class="tab" id="decline-tab" onclick="showContent('decline')">Paid </button>
+    <button class="tab" id="declined-tab" onclick="showContent('declined')">Declined </button>
+</div>
+
     <!-- Move this div closer to the tabs -->
 <div class="header" style="margin-top: 5px; margin-bottom: 15px;">
     <div class="category-filter" style="display: flex; justify-content: flex-end; margin-right: 5%; width: 95%;">
@@ -876,6 +877,52 @@ if (!$pendingBookingsExist):
         <?php endif; ?>
     </div>
 </div>
+
+<!-- For Declined Booking Tab -->
+<div id="declined-content" class="tab-content">
+    <div class="booking-table">
+        <div class="table-header">
+            <span class="vspan1">Name</span>
+            <span class="vspan2">Contact No</span>
+            <span class="vspan3">Email</span>
+            <span class="vspan4">Event Type</span>
+            <span class="vspan5">Date</span>
+            <span class="vspan6">Time</span>
+            <span class="span3">Amount</span>
+            <span class="span3">Reason</span>
+        </div>
+        
+        <?php 
+        $declinedBookingsExist = false;
+        if (!empty($data['bookings'])):
+            foreach ($data['bookings'] as $booking):
+                if (strtotime($booking->date) >= strtotime('today') && $booking->status === 'declined'):
+                    $declinedBookingsExist = true;
+        ?>
+                    <div class="table-row1">
+                        <span><?php echo htmlspecialchars($booking->name); ?></span>
+                        <span><?php echo htmlspecialchars($booking->contact); ?></span>
+                        <span><?php echo htmlspecialchars($booking->email); ?></span>
+                        <span><?php echo htmlspecialchars($booking->event_type); ?></span>
+                        <span data-date="<?php echo htmlspecialchars($booking->date); ?>">
+                            <?php echo htmlspecialchars($booking->date); ?>
+                        </span>
+                        <span><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
+                        <span><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
+                        <span><?php echo htmlspecialchars($booking->decline_reason ?? 'Not provided'); ?></span>
+                    </div>
+        <?php 
+                endif;
+            endforeach;
+        endif;
+        
+        if (!$declinedBookingsExist): 
+        ?>
+            <p style="color:white; text-align:center; padding:20px; margin-top:20px;">No declined bookings found.</p>
+        <?php endif; ?>
+    </div>
+</div>
+
 
 
     <!-- Popup Modal -->

@@ -175,12 +175,12 @@ authCheck(['Admin'])
         }
 
         .btn-primary {
-            background-color: #4CAF50;
+            background-color:rgb(6, 6, 6);
             color: white;
         }
 
         .btn-primary:hover {
-            background-color: #3e9142;
+            background-color:rgb(19, 19, 19);
         }
 
         .btn-secondary {
@@ -417,9 +417,9 @@ authCheck(['Admin'])
 </head>
 
 <body>
-    <div class="navbar">
+
         <?php include APPROOT . '/views/components/navbar.php'; ?>
-    </div>
+
 
     <div class="page-container">
         <div class="page-title">
@@ -466,19 +466,19 @@ authCheck(['Admin'])
                     <form method="POST" action="/GPA-FrontEnd/Admin/addManagers" enctype="multipart/form-data">
                         <div class="form-group">
                             <label for="name">Full Name</label>
-                            <input type="text" id="name" name="name" class="form-control" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" placeholder="Enter manager's full name">
+                            <input type="text" id="name" name="name" maxlength="100" class="form-control" value="<?php echo isset($data['name']) ? htmlspecialchars($data['name']) : ''; ?>" placeholder="Enter manager's full name">
                             <span class="form-invalid"><?php echo isset($data['name_err']) ? $data['name_err'] : ''; ?></span>
                         </div>
 
                         <div class="form-group">
                             <label for="contactNumber">Contact Number</label>
-                            <input type="text" id="contactNumber" name="contactNumber" class="form-control" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" placeholder="Enter contact number">
+                            <input type="text" id="contactNumber" name="contactNumber" maxlength="10" class="form-control" value="<?php echo isset($data['contactNumber']) ? htmlspecialchars($data['contactNumber']) : ''; ?>" placeholder="Enter contact number">
                             <span class="form-invalid"><?php echo isset($data['contactNumber_err']) ? $data['contactNumber_err'] : ''; ?></span>
                         </div>
 
                         <div class="form-group">
                             <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" class="form-control" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" placeholder="Enter email address">
+                            <input type="email" id="email" name="email" maxlength="100" class="form-control" value="<?php echo isset($data['email']) ? htmlspecialchars($data['email']) : ''; ?>" placeholder="Enter email address">
                             <span class="form-invalid"><?php echo isset($data['email_err']) ? $data['email_err'] : ''; ?></span>
                         </div>
 
@@ -496,7 +496,7 @@ authCheck(['Admin'])
 
                         <div class="form-group">
                             <label for="profileImage">Profile Image (Optional)</label>
-                            <input type="file" id="profileImage" name="image" class="form-control" accept="image/*">
+                            <input type="file" id="profileImage" name="image" maxlength="400" class="form-control" accept="image/*">
                         </div>
 
                         <div class="form-buttons">

@@ -269,9 +269,7 @@ select:disabled {
 
 
 <body>
-<div class="navbar">
-    <?php include APPROOT . '/views/components/navbar.php'; ?>
-</div>
+<?php include APPROOT . '/views/components/navbar.php'; ?>
 
 
 

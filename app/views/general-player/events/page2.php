@@ -728,7 +728,7 @@
                 
                 <div class="form-group">
                     <label for="contact">Contact no</label>
-                    <input type="tel" id="contact" placeholder="Contact No" name="contact" required>
+                    <input type="tel" id="contact" placeholder="Contact No" name="contact" maxlength="10" required>
                     <div class="error-message">
     <p><?php echo isset($data['contact_err']) ? $data['contact_err'] : ''; ?></p>
 </div>
@@ -791,7 +791,7 @@
                     <i class="fas fa-ban"></i>
                 </div>
                 <div class="regulation-text">
-                    <span>Red Dates Are already Booked Time Slots & Yellow Date Is Preseved. You Cannot Make a Request During These Periods.</span>
+                    <span>Red Dates Has already Booked Time Slots & Yellow Date Is Completely Preseved. You Cannot Make a Request During These Periods.</span>
                 </div>
             </div>
             <div class="regulation-item">
