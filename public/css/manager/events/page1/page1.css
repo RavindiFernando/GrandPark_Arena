@@ -105,7 +105,7 @@ body {
 
 
 .accept-button {
-    background-color: rgb(4, 170, 4);
+    background-color: rgb(3, 114, 3);
     color: #ffffff;
     padding: 8px 8px;
     margin-top: 20px;
@@ -130,7 +130,7 @@ body {
 }
 
 .decline-button {
-    background-color: red;
+    background-color: rgb(161, 3, 3);
     color: white;
     padding: 8px 8px;
     margin-top: 20px;

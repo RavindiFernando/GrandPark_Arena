@@ -197,7 +197,7 @@ private $pagesModel;
     public function pastTournamentsAndMatches()
     {
         // Load the view
-        require_once APPROOT . '/views/guest/tournaments/pastTournamentsAndMatches.php';
+        require_once APPROOT . '/views/general-player/tournaments/pastTournamentsAndMatches.php';
     }
 
     public function pastTournamentsAndMatchesGuest()
