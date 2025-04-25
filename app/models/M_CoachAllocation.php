@@ -63,4 +63,34 @@ class M_CoachAllocation {
         
         return $this->db->execute();
     }
+
+    public function searchCoachesByCategory($searchTerm, $category) {
+        $this->db->query('SELECT c.coachId, c.name, c.specialties, c.image 
+                         FROM coach c 
+                         JOIN coachallocationbycategories ca ON c.coachId = ca.coachId 
+                         WHERE ca.ageCategory = :category 
+                         AND c.name LIKE :searchTerm
+                         ORDER BY c.name');
+        
+        $this->db->bind(':category', $category);
+        $this->db->bind(':searchTerm', '%' . $searchTerm . '%');
+        
+        return $this->db->resultSet();
+    }
+    
+    public function getCoachCategories($coachId) {
+        $this->db->query('SELECT ageCategory FROM coachallocationbycategories WHERE coachId = :coachId');
+        $this->db->bind(':coachId', $coachId);
+        
+        $results = $this->db->resultSet();
+        
+        // Extract just the category names into an array
+        $categories = [];
+        foreach ($results as $result) {
+            $categories[] = $result->ageCategory;
+        }
+        
+        return $categories;
+    }
+    
 }

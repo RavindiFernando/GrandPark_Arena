@@ -8,24 +8,7 @@ class Chat_model
         $this->db = new Database;
     }
 
-    public function getCoaches()
-    {
-        $this->db->query("SELECT u.userId, u.userType, c.name 
-                          FROM users u 
-                          JOIN coach c ON u.userId = c.coachId 
-                          WHERE u.userType = 'Coach'");
-        return $this->db->resultSet();
-    }
-
-
-    public function getPlayers()
-    {
-        $this->db->query("SELECT DISTINCT p.playerId, p.firstName, p.lastName, u.email, u.userType 
-                         FROM player p 
-                         JOIN users u ON p.playerId = u.userId 
-                         WHERE u.userType IN ('General-Player', 'Academy-Player')");
-        return $this->db->resultSet();
-    }
+    
 
 
 

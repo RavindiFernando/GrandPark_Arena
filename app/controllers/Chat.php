@@ -80,12 +80,41 @@ class Chat extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['term'])) {
             $searchTerm = $_GET['term'];
             $chatModel = $this->model('Chat_model');
+            $userId = $_SESSION['user_id'];
+    $results = [];
             
             // Check user role and search accordingly
             if ($_SESSION['user_role'] === 'Coach') {
-                // Coaches search for players
-                $results = $chatModel->searchAllPlayers($searchTerm);
-            } else {
+                $playerModel = $this->model('M_Player');
+        
+                // Get all categories this coach is allocated to
+                $coachAllocationModel = $this->model('M_CoachAllocation');
+                $allocatedCategories = $coachAllocationModel->getCoachCategories($userId);
+                
+                // Get academy players from allocated categories
+                $academyPlayers = [];
+                if (!empty($allocatedCategories)) {
+                    $academyPlayerModel = $this->model('M_AcademyPlayer');
+                    $academyPlayers = $academyPlayerModel->searchPlayersByCategories($searchTerm, $allocatedCategories);
+                }
+                
+                // Get general players
+                $generalPlayers = $playerModel->searchGeneralPlayers($searchTerm);
+                
+                // Combine results
+                $results = array_merge($academyPlayers, $generalPlayers);
+            } 
+            elseif ($_SESSION['user_role'] === 'Academy-Player') {
+                $academyPlayerModel = $this->model('M_AcademyPlayer');
+        $ageCategory = $academyPlayerModel->getPlayerAgeCategory($userId);
+        if ($ageCategory) {
+            // Get coaches allocated to this age category
+            $coachAllocationModel = $this->model('M_CoachAllocation');
+            $results = $coachAllocationModel->searchCoachesByCategory($searchTerm, $ageCategory);
+        }
+            }
+            
+            else {
                 // Players search for coaches
                 $results = $chatModel->searchAllCoaches($searchTerm);
             }
