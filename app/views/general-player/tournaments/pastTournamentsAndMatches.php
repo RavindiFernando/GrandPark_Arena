@@ -19,12 +19,12 @@
 </head>
 
 <body>
-<div class="navbar">
+
 <?php include APPROOT . '/views/components/navbar.php'; ?>
 <!-- <script>
         localStorage.setItem('userRole', 'guest');
  </script> -->
-</div>
+
 
     <div id="banner-section"></div>
         <script src="/GPA-FrontEnd/public/js/components/banner.js"></script><!-- Link to external JavaScript -->

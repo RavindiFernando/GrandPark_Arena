@@ -5,47 +5,17 @@
     background: #1a1a1a;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-     overflow-y: auto;
 }
-
-
-
 
 .notification-container {
-    max-width: 1500px;
+    max-width: 1200px;
     margin: 80px auto 30px;
-    padding: 280px;
-    /* Add these properties for scrolling */
-    max-height: calc(100vh - 150px); /* Subtract navbar and margins */
-    overflow-y: auto; /* Enable vertical scrolling */
-    /* Hide scrollbar but maintain functionality */
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
-    width: 500%;
-}
-
-.notification-container::-webkit-scrollbar {
-    display: none;
-}
-
-.notification-container::-webkit-scrollbar-track {
-    background: #2d2d2d;
-    border-radius: 10px;
-}
-
-.notification-container::-webkit-scrollbar-thumb {
-    background: #FF6B6B;
-    border-radius: 10px;
-}
-
-.notification-container::-webkit-scrollbar-thumb:hover {
-    background: #FF4757;
+    padding: 30px;
 }
 
 .notification-container h2 {
     font-size: 36px;
-    background: white;
+    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
@@ -64,7 +34,6 @@
     gap: 20px;
 }
 
-
 .notification:hover {
     transform: translateY(-5px);
 }
@@ -78,7 +47,7 @@
 
 .notification-content {
     flex: 1;
-    padding: -10px;
+    padding: 25px;
 }
 
 .notification-text {
@@ -87,19 +56,6 @@
     line-height: 1.6;
     margin-bottom: 15px;
 }
-
-.notification-compact {
-    padding: 15px;
-}
-
-.notification-compact .notification-content {
-    padding: 15px;
-}
-
-.notification-compact .notification-text {
-    margin-bottom: 10px;
-}
-
 
 .read-more {
     color: #FF6B6B;
@@ -156,7 +112,6 @@
     }
 }
 
-
 </style>
 
 
@@ -170,12 +125,12 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css" />
 </head>
 <body>
-<div class="navbar">
+
 <?php include APPROOT . '/views/components/navbar.php'; ?>
 <!--     <script>
         localStorage.setItem('userRole', 'admin');
     </script> -->
-</div>
+
     <div class="notification-container">
         <h2>Notifications</h2>
         <?php if (isset($data['notifications']) && !empty($data['notifications'])): ?>
