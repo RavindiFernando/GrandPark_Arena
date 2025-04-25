@@ -83,4 +83,18 @@ class M_Player {
     public function lastInsertId() {
         return $this->db->lastInsertId(); // Optional, might not be needed since you're manually fetching the playerId
     }
+
+    public function searchGeneralPlayers($searchTerm) {
+        $this->db->query("SELECT p.playerId as playerId, p.firstName, p.lastName, 'General-Player' as playerType 
+                         FROM player p 
+                         LEFT JOIN academyplayer ap ON p.playerId = ap.playerId 
+                         WHERE (p.firstName LIKE :searchTerm OR p.lastName LIKE :searchTerm) 
+                         AND ap.playerId IS NULL
+                         ORDER BY p.firstName, p.lastName");
+        
+        $this->db->bind(':searchTerm', '%' . $searchTerm . '%');
+        
+        return $this->db->resultSet();
+    }
+    
 }
