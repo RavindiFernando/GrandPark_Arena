@@ -154,6 +154,7 @@
 .booking-table {
     max-width: 1205px;
     margin: 100px auto; /* Added top margin */
+    margin-right: 120px;
     background-color: black;
     padding: 20px;
     border-radius: 10px;

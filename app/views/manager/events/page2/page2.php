@@ -136,6 +136,7 @@
 .booking-table {
     max-width: 1205px;
     margin: 80px auto; /* Added top margin */
+    margin-right: 130px;
     background-color: black;
     padding: 20px;
     border-radius: 10px;
@@ -145,6 +146,7 @@
     margin-left: 200px;
     overflow-y: auto;
     max-height: 80vh
+    
 }
 
 

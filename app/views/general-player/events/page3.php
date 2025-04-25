@@ -462,10 +462,10 @@ function filterByDate() {
 
     <div class="tournament-container">
         <div class="tab-header">
-            <button class="tab-button active" id="upcoming-button">Request</button>
+            <button class="tab-button active" id="upcoming-button">Requests</button>
             <button class="tab-button" id="completed-button">Upcoming</button>
             <button class="tab-button" id="complet-button">Completed</button>
-            <button class="tab-button" id="cancelled-button">Canceled</button>
+            <button class="tab-button" id="cancelled-button">Cancelled</button>
         </div>
         <div class="header">
             <div class="category-filter">
