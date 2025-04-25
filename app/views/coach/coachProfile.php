@@ -34,7 +34,7 @@
             display: flex;
             overflow: hidden;
             font-size: 20px;
-            margin: 40px auto;
+            margin: 22px auto;
             background-color: #1c1c1c;
         }
 
@@ -59,10 +59,20 @@
             width: 70%;
             overflow: auto;
         }
+        .profile-right h2 {
+            margin-bottom: 10px;
+            font-size: 25px;
+        }
 
+        .profile-right label {
+            font-weight: 400;
+            font-size: medium;
+            margin-bottom: 5px;
+            display: block;
+        }
         .profile-info input,
         .profile-info textarea {
-            padding: 10px;
+            padding: 8px;
             border-radius: 5px;
             border: 1px solid #444;
             background-color: #333;
@@ -80,18 +90,19 @@
         .profile-buttons button {
             background-color: #555;
             color: white;
-            padding: 10px 20px;
+            padding: 6px 15px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             transition: 0.3s;
+            font-size: 14px;
         }
 
         .profile-buttons button#updateBtn {
     display: none;
     background-color: #555;
     color: white;
-    font-size: 16px;
+    font-size: 14px;
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
