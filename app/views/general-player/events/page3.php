@@ -465,7 +465,7 @@ function filterByDate() {
             <button class="tab-button active" id="upcoming-button">Request</button>
             <button class="tab-button" id="completed-button">Upcoming</button>
             <button class="tab-button" id="complet-button">Completed</button>
-            <button class="tab-button" id="cancelled-button">Canceled Booking</button>
+            <button class="tab-button" id="cancelled-button">Canceled</button>
         </div>
         <div class="header">
             <div class="category-filter">
@@ -613,8 +613,7 @@ function filterByDate() {
             <?php endif; ?>
         </div>
 
-               <!-- Completed Section -->
-<!-- Completed Section -->
+            <!-- Completed Section -->
 <div class="tournament-table" id="completed-section2" style="display:none;">
     <div class="table-row6">
         <!--<div class="table-cell head3">Name</div>-->
@@ -629,10 +628,25 @@ function filterByDate() {
 
     <?php
     $hasCompletedBookings = false;
+    
+    // Create a copy of the bookings array for completed bookings
+    $completedBookings = [];
     if (!empty($data['bookings'])):
         foreach ($data['bookings'] as $booking):
             if (strtotime($booking->date) <= strtotime('today') && $booking->status == 'confirmed' && $booking->pay_status == 'paid'):
-                $hasCompletedBookings = true;
+                $completedBookings[] = $booking;
+            endif;
+        endforeach;
+    endif;
+    
+    // Sort completed bookings by date in descending order
+    usort($completedBookings, function($a, $b) {
+        return strtotime($b->date) - strtotime($a->date);
+    });
+    
+    if (!empty($completedBookings)):
+        $hasCompletedBookings = true;
+        foreach ($completedBookings as $booking):
     ?>
                 <div class="table-row2">
                     
@@ -644,7 +658,6 @@ function filterByDate() {
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                 </div>
     <?php
-            endif;
         endforeach;
     endif;
     
@@ -652,8 +665,7 @@ function filterByDate() {
         <p class="no-bookings-message">No bookings found.</p>
     <?php endif; ?>
 </div>
-
-        <!-- Cancelled Bookings Section -->
+       <!-- Cancelled Bookings Section -->
 <div class="tournament-table" id="cancelled-section" style="display:none;">
     <div class="table-row1">
         <div class="table-cell head4">Date</div>
@@ -667,10 +679,25 @@ function filterByDate() {
 
     <?php 
     $hasCancelledBookings = false;
+    
+    // Create a copy of the bookings array for cancelled bookings
+    $cancelledBookings = [];
     if (!empty($data['bookings'])): 
         foreach ($data['bookings'] as $booking):
-            if ($booking->status == 'cancel' ):
-                $hasCancelledBookings = true;
+            if ($booking->status == 'cancel'):
+                $cancelledBookings[] = $booking;
+            endif;
+        endforeach;
+    endif;
+    
+    // Sort cancelled bookings by date in descending order
+    usort($cancelledBookings, function($a, $b) {
+        return strtotime($b->date) - strtotime($a->date);
+    });
+    
+    if (!empty($cancelledBookings)):
+        $hasCancelledBookings = true;
+        foreach ($cancelledBookings as $booking):
     ?>
                 <div class="table-row7">
                     <div class="table-cell head1 date"><?php echo htmlspecialchars($booking->date); ?></div>
@@ -698,7 +725,6 @@ function filterByDate() {
                     
                 </div>
     <?php 
-            endif;
         endforeach;
     endif;
     
@@ -706,7 +732,6 @@ function filterByDate() {
         <p class="no-bookings-message">No cancelled bookings found.</p>
     <?php endif; ?>
 </div>
-
 
     </div>
 

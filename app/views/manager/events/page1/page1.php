@@ -669,10 +669,10 @@ document.querySelector('.clear-all').addEventListener('click', () => {
 
 
     <div class="tabs">
-    <button class="tab active" id="request-tab" onclick="showContent('request')">Pending Booking</button>
-    <button class="tab" id="previous-tab" onclick="showContent('previous')">Accepted Bookings</button>
-    <button class="tab" id="decline-tab" onclick="showContent('decline')">Paid Bookings</button>
-    <button class="tab" id="declined-tab" onclick="showContent('declined')">Declined Bookings</button>
+    <button class="tab active" id="request-tab" onclick="showContent('request')">Pending </button>
+    <button class="tab" id="previous-tab" onclick="showContent('previous')">Accepted </button>
+    <button class="tab" id="decline-tab" onclick="showContent('decline')">Paid </button>
+    <button class="tab" id="declined-tab" onclick="showContent('declined')">Declined </button>
 </div>
 
     <!-- Move this div closer to the tabs -->

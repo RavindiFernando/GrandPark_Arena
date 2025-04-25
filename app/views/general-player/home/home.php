@@ -347,14 +347,14 @@
         <div class="dashboard-grid">
             
             <div class="box box-events">
-            <h4>Events</h4>
+            <h4>Outdoor Space Reservation</h4>
             <div class="metric-container">
-                <div class="metric-label">Upcoming Events</div>
+                <div class="metric-label">Upcoming Reservation</div>
                 <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['upcoming'] : 0; ?></div>
                 
             </div>
             <div class="metric-container">
-                <div class="metric-label">Completed Events </div>
+                <div class="metric-label">Completed Reservation </div>
                 <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
                 <span class="badge badge-red">This Month</span>
             </div>
