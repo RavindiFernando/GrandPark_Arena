@@ -506,8 +506,7 @@ authCheck(['Academy-Player', 'General-Player']) // Accept both player types
         <div class="dashboard-grid">
 
             <div class="box box-events">
-
-                <h4>Upcoming Reservations</h4>
+                <h4>Upcoming Events</h4>
                 <div class="events-list">
                     <?php if (isset($data['upcomingEvents']) && !empty($data['upcomingEvents'])): ?>
                         <?php foreach ($data['upcomingEvents'] as $event): ?>
@@ -533,12 +532,11 @@ authCheck(['Academy-Player', 'General-Player']) // Accept both player types
                     <?php endif; ?>
                 </div>
                 <div class="metric-container">
-                    <div class="metric-label">Completed Reservations</div>
+                    <div class="metric-label">Completed Events</div>
                     <div class="metric-value"><?php echo isset($data['events2']) ? $data['events2']['total'] : 0; ?></div>
                     <span class="badge badge-red">This Month</span>
                 </div>
-
-        
+            </div>
 
 
 

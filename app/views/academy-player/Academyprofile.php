@@ -41,7 +41,7 @@
         }
 
         .profile-left {
-            background-color: black;
+            background-color:rgb(28, 28, 28);
             color: white;
             padding: 10px;
             text-align: center;
@@ -61,7 +61,7 @@
         }
 
         .profile-right {
-            background-color: #2d2d2d;
+            background-color:rgb(34, 34, 34);
             padding: 20px;
             width: 70%;
             overflow: auto;
@@ -89,7 +89,7 @@
             padding: 10px;
             border-radius: 5px;
             border: 1px solid #444;
-            background-color: #333;
+            background-color:rgb(38, 37, 37);
             color: white;
             width: 90%;
         }
@@ -263,6 +263,27 @@ select:disabled {
     margin-top: 5px;
 }
 
+.image-container {
+        position: relative;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .image-edit-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 8px 5px;
+        font-size: 14px;
+        text-align: center;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        transition: opacity 0.3s ease;
+        display: none;
+    }
     </style>
 </head>
 
@@ -273,12 +294,14 @@ select:disabled {
 
 
 
-
-
-
 <div class="profile-container">
 <div class="profile-left">
-    <img id="profile-image" src="<?php echo isset($data['player']->image) ? '/GPA-FrontEnd/' . $data['player']->image :  '/GPA-FrontEnd/public/images/empty.png'; ?>" alt="Player Image">
+<div class="image-container">
+        <img id="profile-image" src="<?php echo isset($data['player']->image) ? '/GPA-FrontEnd/' . $data['player']->image : '/GPA-FrontEnd/public/images/empty.png'; ?>" alt="Player Image">
+        <div class="image-edit-overlay" id="image-edit-overlay">
+            <i class="fas fa-camera image-edit-icon"></i>Click to change photo
+        </div>
+    </div>
     <input type="file" id="image-upload" accept="image/*" style="display: none;">
         <h2><?php echo isset($data['player']) ? htmlspecialchars($data['player']->firstName . ' ' . $data['player']->lastName) : 'Name Not Available'; ?></h2>
         <p><?php echo isset($data['player']) ? htmlspecialchars($data['player']->playerId) : 'ID Not Available'; ?><br>
@@ -359,131 +382,114 @@ select:disabled {
 </div>
 
 
-    <script>
-        const editBtn = document.getElementById('editBtn');
-        const updateBtn = document.getElementById('updateBtn');
-        const inputs = document.querySelectorAll('.profile-info input, .profile-info select');
-        const profileImage = document.getElementById('profile-image');
-        const imageUpload = document.getElementById('image-upload');
+<script>
+    const editBtn = document.getElementById('editBtn');
+    const updateBtn = document.getElementById('updateBtn');
+    const inputs = document.querySelectorAll('.profile-info input, .profile-info select');
+    const profileImage = document.getElementById('profile-image');
+    const imageUpload = document.getElementById('image-upload');
+    const imageEditOverlay = document.getElementById('image-edit-overlay');
 
-        editBtn.addEventListener('click', () => {
-            const editableInputs = document.querySelectorAll('.profile-info input:not(#email), .profile-info select');
-            inputs.forEach(input => {
-                input.removeAttribute('readonly');
-                input.style.backgroundColor = '#222';
-            });
-            updateBtn.style.display = 'block';
-            updateBtn.disabled = false;
-
-            
-    profileImage.style.cursor = 'pointer';
-    profileImage.addEventListener('click', () => imageUpload.click());
-
-
-    imageUpload.addEventListener('change', (e) => {
-    if (e.target.files && e.target.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            profileImage.src = e.target.result;
-        };
-        reader.readAsDataURL(e.target.files[0]);
-    }
-});
+    editBtn.addEventListener('click', () => {
+        const editableInputs = document.querySelectorAll('.profile-info input:not(#email), .profile-info select');
+        inputs.forEach(input => {
+            input.removeAttribute('readonly');
+            input.style.backgroundColor = '#222';
         });
+        
+        // Hide the Edit button
+        editBtn.style.display = 'none';
+        
+        // Show the Update button
+        updateBtn.style.display = 'block';
+        updateBtn.disabled = false;
 
-        updateBtn.addEventListener('click', async () => {
-    const formData = new FormData();
-    formData.append('playerId', "<?php echo $_SESSION['user_id']; ?>");
-    formData.append('dateOfBirth', document.getElementById('dob').value);
-    formData.append('gender', document.getElementById('gender').value);
-    formData.append('contactNumber', document.getElementById('phone-number').value);
-    formData.append('email', document.getElementById('email').value);
-    formData.append('parentName', document.getElementById('parent-name').value);
-    formData.append('medicalIssues', document.getElementById('medical-issues').value);
-    
-    if (imageUpload.files[0]) {
-        formData.append('image', imageUpload.files[0]);
-    }
+        // Show the edit overlay and make image clickable
+        imageEditOverlay.style.display = 'block';
+        imageEditOverlay.style.opacity = '1';
+        profileImage.style.cursor = 'pointer';
+        
+        // Add click event to image
+        profileImage.addEventListener('click', () => imageUpload.click());
 
-    try {
-        const response = await fetch('/GPA-FrontEnd/players/updateProfile2', {
-            method: 'POST',
-            body: formData
+        // Add change event to file input
+        imageUpload.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    profileImage.src = e.target.result;
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
         });
+    });
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
+    updateBtn.addEventListener('click', async () => {
+        // Hide the edit overlay when update is clicked
+        imageEditOverlay.style.display = 'none';
+        profileImage.style.cursor = 'default';
+        
+        // Rest of the update code remains the same
+        const formData = new FormData();
+        formData.append('playerId', "<?php echo $_SESSION['user_id']; ?>");
+        formData.append('dateOfBirth', document.getElementById('dob').value);
+        formData.append('gender', document.getElementById('gender').value);
+        formData.append('contactNumber', document.getElementById('phone-number').value);
+        formData.append('email', document.getElementById('email').value);
+        formData.append('parentName', document.getElementById('parent-name').value);
+        formData.append('medicalIssues', document.getElementById('medical-issues').value);
+        
+        if (imageUpload.files[0]) {
+            formData.append('image', imageUpload.files[0]);
         }
 
-        const result = await response.json();
-        
-        if (result.status === 'success') {
-            inputs.forEach(input => {
-                input.setAttribute('readonly', true);
-                input.style.backgroundColor = '#444';
+        try {
+            const response = await fetch('/GPA-FrontEnd/players/updateProfile2', {
+                method: 'POST',
+                body: formData
             });
-            updateBtn.disabled = true;
-            updateBtn.style.display = 'none'; // Hide update button
-            editBtn.style.display = 'block';  // Show edit button again
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const result = await response.json();
             
-            // Show dynamic success message
+            if (result.status === 'success') {
+                inputs.forEach(input => {
+                    input.setAttribute('readonly', true);
+                    input.style.backgroundColor = '#444';
+                });
+                updateBtn.disabled = true;
+                updateBtn.style.display = 'none'; // Hide update button
+                editBtn.style.display = 'block';  // Show edit button again
+                
+                // Show dynamic success message
+                const successMessage = document.getElementById('successMessage');
+                successMessage.textContent = "Profile updated successfully!";
+                successMessage.style.display = 'block';
+                
+                // Hide message after 3 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    window.location.reload();
+                }, 3000);
+            } else {
+                throw new Error('Update failed');
+            }
+        } catch (error) {
+            console.error('Error:', error);
             const successMessage = document.getElementById('successMessage');
-            successMessage.textContent = "Profile updated successfully!";
+            successMessage.textContent = "Error updating profile: " + error.message;
+            successMessage.style.backgroundColor = "#f44336";
             successMessage.style.display = 'block';
             
-            // Hide message after 3 seconds
             setTimeout(() => {
                 successMessage.style.display = 'none';
-                window.location.reload();
             }, 3000);
-        } else {
-            throw new Error('Update failed');
-        }
-    } catch (error) {
-        console.error('Error:', error);
-        const successMessage = document.getElementById('successMessage');
-        successMessage.textContent = "Error updating profile: " + error.message;
-        successMessage.style.backgroundColor = "#f44336";
-        successMessage.style.display = 'block';
-        
-        setTimeout(() => {
-            successMessage.style.display = 'none';
-        }, 3000);
-    }
-});
-
-
-
-editBtn.addEventListener('click', () => {
-    const editableInputs = document.querySelectorAll('.profile-info input:not(#email), .profile-info select');
-    inputs.forEach(input => {
-        input.removeAttribute('readonly');
-        input.style.backgroundColor = '#222';
-    });
-    
-    // Hide the Edit button
-    editBtn.style.display = 'none';
-    
-    // Show the Update button
-    updateBtn.style.display = 'block';
-    updateBtn.disabled = false;
-
-    profileImage.style.cursor = 'pointer';
-    profileImage.addEventListener('click', () => imageUpload.click());
-
-    imageUpload.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                profileImage.src = e.target.result;
-            };
-            reader.readAsDataURL(e.target.files[0]);
         }
     });
-});
-
-
-    </script>
+</script>
 
     <script> 
         // Password Reset Modal
