@@ -48,10 +48,11 @@ authCheck(['Academy-Player']);
             <tbody>
                 <?php
                 $timeslots = ["8.00 to 10.00", "10.00 to 12.00", "13.00 to 15.00", "15.00 to 17.00", "17.00 to 19.00"];
+               /*  $days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]; */
                 foreach ($timeslots as $timeslot) {
                     echo "<tr>";
                     echo "<td>$timeslot</td>";
-
+                   /*  foreach ($days as $day) { */
                     for ($day = 1; $day <= 7; $day++) {
                         $ageCategory = '';
                         if (isset($data['schedule'])) {

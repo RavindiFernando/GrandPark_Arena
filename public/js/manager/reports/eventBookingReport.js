@@ -150,14 +150,14 @@ function generateSingleMonthReport(selectedMonth) {
                                 
                                 // Determine status class
                                 let statusClass = '';
-                                if (event.status === 'Confirmed') statusClass = 'g-status';
-                                else if (event.status === 'Pending') statusClass = 'partial-status';
-                                else if (event.status === 'Cancelled') statusClass = 'unpaid-status';
+                                if (event.status === 'confirmed') statusClass = 'paid-status';
+                                else if (event.status === 'pending') statusClass = 'partial-status';
+                                else if (event.status === 'declined') statusClass = 'unpaid-status';
                                 
                                 // Determine payment status class
                                 let payStatusClass = '';
-                                if (event.pay_status === 'Paid') payStatusClass = 'paid-status';
-                                else if (event.pay_status === 'Pending') payStatusClass = 'partial-status';
+                                if (event.pay_status === 'paid') payStatusClass = 'paid-status';
+                                else if (event.pay_status === 'pending') payStatusClass = 'partial-status';
                                 else payStatusClass = 'unpaid-status';
                                 
                                 return `
@@ -218,9 +218,9 @@ function generateSingleMonthReport(selectedMonth) {
             // Define colors for different statuses
             const statusColors = {
                 'confirmed': '#4CAF50',
-                'Pending': '#FFC107',
-                'Cancelled': '#F44336',
-                'Declined': '#9E9E9E'
+                'pending': '#FFC107',
+                'declined': '#F44336',
+                'cancelled': '#9E9E9E'
             };
             
             // Map colors to labels, defaulting to a standard color if not found
@@ -660,7 +660,7 @@ function generateSingleMonthReport(selectedMonth) {
                                         `<li>Month with highest bookings: <strong>${data.bestMonth.display}</strong> with ${data.bestMonth.totalEvents} events</li>` : 
                                         ''
                                     }
-                                                           ${data.bestRevenueMonth ? 
+                                                            ${data.bestRevenueMonth ? 
                             `<li>Month with highest revenue: <strong>${data.bestRevenueMonth.display}</strong> with Rs. ${parseFloat(data.bestRevenueMonth.totalRevenue || 0).toLocaleString()}</li>` : 
                             ''
                         }
@@ -673,241 +673,241 @@ function generateSingleMonthReport(selectedMonth) {
             </div>
         `;
 
-            reportContent.innerHTML = reportHTML;
+        reportContent.innerHTML = reportHTML;
 
-            // Create the monthly trend chart
-            const monthlyTrendCtx = document.getElementById('monthlyTrendChart').getContext('2d');
-            const months = Object.keys(data.monthlyData).map(key => data.monthlyData[key].display);
-            const bookingCounts = Object.keys(data.monthlyData).map(key => data.monthlyData[key].totalEvents);
-            const revenues = Object.keys(data.monthlyData).map(key => data.monthlyData[key].totalRevenue);
+        // Create the monthly trend chart
+        const monthlyTrendCtx = document.getElementById('monthlyTrendChart').getContext('2d');
+        const months = Object.keys(data.monthlyData).map(key => data.monthlyData[key].display);
+        const bookingCounts = Object.keys(data.monthlyData).map(key => data.monthlyData[key].totalEvents);
+        const revenues = Object.keys(data.monthlyData).map(key => data.monthlyData[key].totalRevenue);
 
-            new Chart(monthlyTrendCtx, {
+        new Chart(monthlyTrendCtx, {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [
+                    {
+                        label: 'Number of Bookings',
+                        data: bookingCounts,
+                        backgroundColor: '#4CAF50',
+                        borderWidth: 1,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Revenue (Rs.)',
+                        data: revenues,
+                        type: 'line',
+                        borderColor: '#2196F3',
+                        backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                        borderWidth: 2,
+                        fill: false,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Number of Bookings'
+                        },
+                        ticks: {
+                            precision: 0
+                        }
+                    },
+                    y1: {
+                        beginAtZero: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Revenue (Rs.)'
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Create the event status chart
+        if (data.overallEventsByStatus && Object.keys(data.overallEventsByStatus).length > 0) {
+            const statusCtx = document.getElementById('eventStatusChart').getContext('2d');
+            const statusLabels = Object.keys(data.overallEventsByStatus);
+            const statusData = statusLabels.map(label => data.overallEventsByStatus[label]);
+            
+            // Define colors for different statuses
+            const statusColors = {
+                'confirmed': '#4CAF50',
+                'pending': '#FFC107',
+                'declined': '#F44336',
+                'cancelled': '#9E9E9E'
+            };
+            
+            // Map colors to labels, defaulting to a standard color if not found
+            const backgroundColors = statusLabels.map(label => 
+                statusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
+            );
+
+            new Chart(statusCtx, {
+                type: 'pie',
+                data: {
+                    labels: statusLabels,
+                    datasets: [{
+                        data: statusData,
+                        backgroundColor: backgroundColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create the payment status chart
+        if (data.overallEventsByPayStatus && Object.keys(data.overallEventsByPayStatus).length > 0) {
+            const payStatusCtx = document.getElementById('paymentStatusChart').getContext('2d');
+            const payStatusLabels = Object.keys(data.overallEventsByPayStatus);
+            const payStatusData = payStatusLabels.map(label => data.overallEventsByPayStatus[label]);
+            
+            // Define colors for different payment statuses
+            const payStatusColors = {
+                'paid': '#4CAF50',
+                'pending': '#FFC107',
+                'cancelled': '#F44336',
+                'refunded': '#9C27B0'
+            };
+            
+            // Map colors to labels, defaulting to a standard color if not found
+            const backgroundColors = payStatusLabels.map(label => 
+                payStatusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
+            );
+
+            new Chart(payStatusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: payStatusLabels,
+                    datasets: [{
+                        data: payStatusData,
+                        backgroundColor: backgroundColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create the event type chart
+        if (data.overallEventsByType && data.overallEventsByType.length > 0) {
+            const typeCtx = document.getElementById('eventTypeChart').getContext('2d');
+            const types = data.overallEventsByType.map(item => item.type);
+            const typeCounts = data.overallEventsByType.map(item => item.count);
+            
+            // Generate colors for each type
+            const backgroundColors = types.map((_, index) => {
+                const hue = (index * 137) % 360; // Use golden angle approximation for nice color distribution
+                return `hsl(${hue}, 70%, 60%)`;
+            });
+
+            new Chart(typeCtx, {
                 type: 'bar',
                 data: {
-                    labels: months,
-                    datasets: [
-                        {
-                            label: 'Number of Bookings',
-                            data: bookingCounts,
-                            backgroundColor: '#4CAF50',
-                            borderWidth: 1,
-                            yAxisID: 'y'
-                        },
-                        {
-                            label: 'Revenue (Rs.)',
-                            data: revenues,
-                            type: 'line',
-                            borderColor: '#2196F3',
-                            backgroundColor: 'rgba(33, 150, 243, 0.2)',
-                            borderWidth: 2,
-                            fill: false,
-                            yAxisID: 'y1'
-                        }
-                    ]
+                    labels: types,
+                    datasets: [{
+                        label: 'Number of Events',
+                        data: typeCounts,
+                        backgroundColor: backgroundColors,
+                        borderWidth: 1
+                    }]
                 },
                 options: {
                     responsive: true,
                     scales: {
                         y: {
                             beginAtZero: true,
-                            position: 'left',
-                            title: {
-                                display: true,
-                                text: 'Number of Bookings'
-                            },
                             ticks: {
                                 precision: 0
                             }
-                        },
-                        y1: {
-                            beginAtZero: true,
-                            position: 'right',
-                            title: {
-                                display: true,
-                                text: 'Revenue (Rs.)'
-                            },
-                            grid: {
-                                drawOnChartArea: false
-                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
                         }
                     }
                 }
             });
+        }
 
-            // Create the event status chart
-            if (data.overallEventsByStatus && Object.keys(data.overallEventsByStatus).length > 0) {
-                const statusCtx = document.getElementById('eventStatusChart').getContext('2d');
-                const statusLabels = Object.keys(data.overallEventsByStatus);
-                const statusData = statusLabels.map(label => data.overallEventsByStatus[label]);
-                
-                // Define colors for different statuses
-                const statusColors = {
-                    'Confirmed': '#4CAF50',
-                    'Pending': '#FFC107',
-                    'Cancelled': '#F44336',
-                    'Declined': '#9E9E9E'
-                };
-                
-                // Map colors to labels, defaulting to a standard color if not found
-                const backgroundColors = statusLabels.map(label => 
-                    statusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
-                );
+        // Create the revenue by type chart
+        if (data.overallEventsByType && data.overallEventsByType.length > 0) {
+            const revenueCtx = document.getElementById('revenueByTypeChart').getContext('2d');
+            const types = data.overallEventsByType.map(item => item.type);
+            const revenues = data.overallEventsByType.map(item => item.revenue);
+            
+            // Generate colors for each type (offset from the previous chart)
+            const backgroundColors = types.map((_, index) => {
+                const hue = ((index * 137) + 60) % 360; // Offset from the previous chart
+                return `hsl(${hue}, 70%, 60%)`;
+            });
 
-                new Chart(statusCtx, {
-                    type: 'pie',
-                    data: {
-                        labels: statusLabels,
-                        datasets: [{
-                            data: statusData,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 1
-                        }]
+            new Chart(revenueCtx, {
+                type: 'bar',
+                data: {
+                    labels: types,
+                    datasets: [{
+                        label: 'Revenue (Rs.)',
+                        data: revenues,
+                        backgroundColor: backgroundColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
                     },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                            }
+                    plugins: {
+                        legend: {
+                            display: false
                         }
                     }
-                });
-            }
+                }
+            });
+        }
 
-            // Create the payment status chart
-            if (data.overallEventsByPayStatus && Object.keys(data.overallEventsByPayStatus).length > 0) {
-                const payStatusCtx = document.getElementById('paymentStatusChart').getContext('2d');
-                const payStatusLabels = Object.keys(data.overallEventsByPayStatus);
-                const payStatusData = payStatusLabels.map(label => data.overallEventsByPayStatus[label]);
-                
-                // Define colors for different payment statuses
-                const payStatusColors = {
-                    'paid': '#4CAF50',
-                    'Pending': '#FFC107',
-                    'Cancelled': '#F44336',
-                    'Refunded': '#9C27B0'
-                };
-                
-                // Map colors to labels, defaulting to a standard color if not found
-                const backgroundColors = payStatusLabels.map(label => 
-                    payStatusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
-                );
-
-                new Chart(payStatusCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: payStatusLabels,
-                        datasets: [{
-                            data: payStatusData,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Create the event type chart
-            if (data.overallEventsByType && data.overallEventsByType.length > 0) {
-                const typeCtx = document.getElementById('eventTypeChart').getContext('2d');
-                const types = data.overallEventsByType.map(item => item.type);
-                const typeCounts = data.overallEventsByType.map(item => item.count);
-                
-                // Generate colors for each type
-                const backgroundColors = types.map((_, index) => {
-                    const hue = (index * 137) % 360; // Use golden angle approximation for nice color distribution
-                    return `hsl(${hue}, 70%, 60%)`;
-                });
-
-                new Chart(typeCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: types,
-                        datasets: [{
-                            label: 'Number of Events',
-                            data: typeCounts,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                ticks: {
-                                    precision: 0
-                                }
-                            }
-                        },
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Create the revenue by type chart
-            if (data.overallEventsByType && data.overallEventsByType.length > 0) {
-                const revenueCtx = document.getElementById('revenueByTypeChart').getContext('2d');
-                const types = data.overallEventsByType.map(item => item.type);
-                const revenues = data.overallEventsByType.map(item => item.revenue);
-                
-                // Generate colors for each type (offset from the previous chart)
-                const backgroundColors = types.map((_, index) => {
-                    const hue = ((index * 137) + 60) % 360; // Offset from the previous chart
-                    return `hsl(${hue}, 70%, 60%)`;
-                });
-
-                new Chart(revenueCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: types,
-                        datasets: [{
-                            label: 'Revenue (Rs.)',
-                            data: revenues,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        },
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Add event listeners for action buttons
-            document.getElementById('printReport').addEventListener('click', printReport);
-            document.getElementById('downloadPDF').addEventListener('click', downloadPDF);
-        })
-        .catch(error => {
-            console.error('Error fetching report data:', error);
-            reportContent.innerHTML = `
-            <div class="error">
-                <h3>Error loading report data</h3>
-                <p>${error.message}</p>
-                <p>Please try again later or contact the system administrator.</p>
-                <button class="btn-action" onclick="location.reload()">Refresh Page</button>
-            </div>
-        `;
-        });
+        // Add event listeners for action buttons
+        document.getElementById('printReport').addEventListener('click', printReport);
+        document.getElementById('downloadPDF').addEventListener('click', downloadPDF);
+    })
+    .catch(error => {
+        console.error('Error fetching report data:', error);
+        reportContent.innerHTML = `
+        <div class="error">
+            <h3>Error loading report data</h3>
+            <p>${error.message}</p>
+            <p>Please try again later or contact the system administrator.</p>
+            <button class="btn-action" onclick="location.reload()">Refresh Page</button>
+        </div>
+    `;
+    });
 }

@@ -191,11 +191,10 @@ h2 {
 
 .category-btn i {
     font-size: 16px;
+    margin-right: 5px;
 }
 
-/* Add this to your existing academyschedule.css file */
 
-/* Style specifically for time slot cells (first column) */
 .schedule-table tbody td:first-child {
     font-weight: 600;
     color: #fff;

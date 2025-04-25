@@ -13,10 +13,10 @@
 <body>
     <!-- Navbar HTML -->
     <nav id="navbar">
-    <div class="navbar__logo">
-        <img src="/GPA-FrontEnd/public/images/logo.png" alt="GPA Cricket Logo">
-        <span class="brand-name">Grand Park Arena</span>
-    </div>
+        <div class="navbar__logo">
+            <img src="/GPA-FrontEnd/public/images/logo.png" alt="GPA Cricket Logo">
+            <span class="brand-name">Grand Park Arena</span>
+        </div>
         <ul id="navbar-links" class="navbar__links">
             <!-- Links will be inserted here based on the user role -->
         </ul>
@@ -66,6 +66,8 @@
                             <li><a href="/Gpa-frontend/pages/manageracschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
                             <li><a href="/Gpa-frontend/pages/paymenthistory"> <span class="navbar-text">Payments</span></a></li>
                             <li><a href="/Gpa-frontend/pages/managerorderhistory"> <span class="navbar-text">Order History</span></a></li>
+                           <li><a href="/GPA-FrontEnd/coachAllocation"> <span class="navbar-text">Coach Allocation</span></a></li>
+
                         </ul>
                     </li>
                     <li>
@@ -180,7 +182,7 @@
                         </ul>
                     </li>
 
-                     <li><a href="/Gpa-frontend/pages/academystore"> <span class="navbar-text">GPA Store</span></a></li>
+                    <li><a href="/Gpa-frontend/pages/academystore"><i class="fas fa-store"></i> <span class="navbar-text">GPA Store</span></a></li>
                     <li>
                         <a>
                             <i class="fas fa-cogs"></i>
@@ -191,7 +193,7 @@
                             <li><a href="/Gpa-frontend/privateCoaching"> <span class="navbar-text">→ Book a Coach</span></a></li>
                             <li><a href="/Gpa-frontend/coaches"> <span class="navbar-text">→ View Coaches</span></a></li>
                             <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
-                            <li><a href="/Gpa-frontend/chat"><span class="navbar-text">→ Chat with Coach</span></a></li>
+                            
                         </ul>
                     </li>
                     <li>
@@ -214,6 +216,8 @@
                             <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→View Bookings </span></a></li>
                         </ul>
                     </li>
+                   <li><a href="/Gpa-frontend/pages/academystore"><i class="fas fa-store"></i> <span class="navbar-text">GPA Store</span></a></li>
+                    <li><a href="/Gpa-frontend/chat"> <i class="fas fa-comments"></i><span class="navbar-text"> Chat with Coach</span></a></li>
                 `;
             } else if (userRole === 'General-Player') {
                 navbarActions.innerHTML = `
@@ -223,16 +227,7 @@
                     <a href="/Gpa-frontend/users/logout"><i class="fas fa-sign-out-alt"></i></a>
                 `;
                 navbarSecondaryLinks.innerHTML = `
-                <li>
-                        <a>
-                            <i class="fas fa-cogs"></i>
-                            <span class="navbar-text">GPA store</span>
-                        </a>
-                        <ul>
-                            <li><a href="/Gpa-frontend/pages/academystore"><span class="navbar-text">→View Store</span></a></li>
-                            <li><a href="/Gpa-frontend/orderhistory"> <span class="navbar-text">→ Order History</span></a></li>
-                        </ul>
-                    </li>
+               
                     <li>
                         <a>
                             <i class="fas fa-cogs"></i>
@@ -264,6 +259,16 @@
                         <ul>
                             <li><a href="/Gpa-frontend/EventController/bookingevent"><span class="navbar-text">→ Make a Booking</span></a></li>
                             <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→View Bookings</span></a></li>
+                        </ul>
+                    </li>
+                     <li>
+                        <a>
+                            <i class="fas fa-store"></i>
+                            <span class="navbar-text">GPA store</span>
+                        </a>
+                        <ul>
+                            <li><a href="/Gpa-frontend/pages/academystore"><span class="navbar-text">→View Store</span></a></li>
+                            <li><a href="/Gpa-frontend/orderhistory"> <span class="navbar-text">→ Order History</span></a></li>
                         </ul>
                     </li>
                 `;

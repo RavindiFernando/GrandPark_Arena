@@ -329,6 +329,24 @@
     margin-left: 8px;
 }
 
+::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #252525;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
     </style>
 </head>
 <body>
@@ -424,7 +442,7 @@
             
             <!-- Progress Box -->
             <div class="box box-progress">
-                <h4>Session Progress - <?php echo date('F Y'); ?></h4>
+                <h4>Private Session Progress - <?php echo date('F Y'); ?></h4>
                 <div class="metric-container">
                     <div class="metric-label">Total Sessions Completed</div>
                     <div class="metric-value">

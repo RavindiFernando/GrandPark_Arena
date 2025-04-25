@@ -188,6 +188,22 @@ public function getMonthlySessionTypes($coachId) {
 }
 
 
+public function getDetailedUpcomingEventsByPlayerId($playerId) {
+  $currentDate = date('Y-m-d');
+  
+  $this->db->query('SELECT * FROM `event` 
+                   WHERE userId = :playerId 
+                   AND date >= :currentDate 
+                   AND status = "confirmed" 
+                   AND pay_status = "paid"
+                   ORDER BY date ASC
+                   LIMIT 3');
+  
+  $this->db->bind(':playerId', $playerId);
+  $this->db->bind(':currentDate', $currentDate);
+  
+  return $this->db->resultSet();
+}
 
 public function getPlayerSessionStats($playerId) {
   // Get total sessions completed

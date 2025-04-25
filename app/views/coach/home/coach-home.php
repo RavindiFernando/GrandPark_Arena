@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
     require_once APPROOT.'/helpers/auth_check.php';
     authCheck(['Coach'])
 ?>
@@ -18,10 +18,10 @@
 </head>
 
 <body>
-<!--     <script>
+    <script>
         localStorage.setItem('userRole', 'coach'); 
     </script>
-     -->
+    
     <div id="navbar-container"></div>
     <script src="../../../../public/js/components/navbar.js"></script>
 
@@ -66,3 +66,4 @@
 </body>
 
 </html>
+ -->
