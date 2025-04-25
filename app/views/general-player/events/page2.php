@@ -728,7 +728,7 @@
                 
                 <div class="form-group">
                     <label for="contact">Contact no</label>
-                    <input type="tel" id="contact" placeholder="Contact No" name="contact" required>
+                    <input type="tel" id="contact" placeholder="Contact No" name="contact" maxlength="10" required>
                     <div class="error-message">
     <p><?php echo isset($data['contact_err']) ? $data['contact_err'] : ''; ?></p>
 </div>

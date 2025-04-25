@@ -95,7 +95,7 @@
                             <span class="navbar-text">Outdoor Reservations</span>
                         </a>
                         <ul>
-                            <li><a href="/GPA-frontEnd/ManagerEvent"><i class="fas fa-eye"></i> <span class="navbar-text">View Events</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent"><i class="fas fa-eye"></i> <span class="navbar-text">View Reservation</span></a></li>
                             <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"><i class="fas fa-cogs"></i> <span class="navbar-text">Refund</span></a></li>
                             <li><a href="/GPA-frontEnd/ManagerEvent/manualPayment"><i class="fas fa-cogs"></i> <span class="navbar-text">Manual Payment</span></a></li>
                         </ul>

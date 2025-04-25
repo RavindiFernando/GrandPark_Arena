@@ -455,7 +455,7 @@
     <a href="/Gpa-frontend/managerSessions" class="view-all-link">View All Sessions →</a>
 </div>
             <div class="box box-events">
-                <h4>Upcoming Events</h4>
+                <h4>Outdoor Space Reservation</h4>
                 <div class="event-list">
                     <?php if (!empty($data['events'])): ?>
                         <?php foreach ($data['events'] as $event): ?>
@@ -469,9 +469,9 @@
                         <p>No upcoming events found</p>
                     <?php endif; ?>
                 </div>
-                <a href="/GPA-FrontEnd/ManagerEvent" class="view-all-link">View Events →</a>
+                <a href="/GPA-FrontEnd/ManagerEvent" class="view-all-link">View Reservation →</a>
                 
-                <a href="/GPA-FrontEnd/ManagerEvent/managingvent" class="view-all-link">Manage Request →</a>
+                <!--<a href="/GPA-FrontEnd/ManagerEvent/managingvent" class="view-all-link">Manage Request →</a>-->
             </div>
 
             <!-- Tournaments Box -->
