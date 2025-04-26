@@ -179,7 +179,13 @@ document.addEventListener("DOMContentLoaded", function() {
             const elementDate = new Date(fullDate);
             const diffDays = Math.ceil((elementDate - today) / (1000 * 60 * 60 * 24));
     
-            if (confirmedDatesCache.has(fullDate)) {
+            if (diffDays >= 0 && diffDays <= 0) {
+                // Add yellow styling for today
+                dateElement.classList.add('restricted-date');
+                dateElement.style.backgroundColor = 'rgba(255, 255, 0, 0.2)';
+                dateElement.style.pointerEvents = 'none';
+                dateElement.style.color = '#999';
+            } else if (confirmedDatesCache.has(fullDate)) {
                 // Keep existing red styling for confirmed dates
                 dateElement.classList.add('confirmed-date');
                 dateElement.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
@@ -200,14 +206,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 dateElement.addEventListener('mouseleave', hideBookingDetails);
                 
                 console.log('Added tooltip to date:', fullDate); // Debug log
-            } else if (diffDays >= 0 && diffDays <= 0) {
-                // Add yellow styling for today
-                
-                dateElement.classList.add('restricted-date');
-                dateElement.style.backgroundColor = 'rgba(255, 255, 0, 0.2)';
-                dateElement.style.pointerEvents = 'none';
-                dateElement.style.color = '#999';
-
             } else {
                 // Reset styling for available dates
                 dateElement.classList.remove('confirmed-date', 'restricted-date');
@@ -215,6 +213,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 dateElement.style.pointerEvents = '';
                 dateElement.style.color = '';
             }
+            
         });
     }
 

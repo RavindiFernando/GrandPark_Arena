@@ -375,9 +375,19 @@
     border-radius: 4px;
 }
 
-
-
-
+#closePopup {
+    background-color: rgb(169, 0, 0);;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
 
 
 
@@ -428,6 +438,7 @@ function filterByDate() {
         }
     });
 }
+
 
 
 
@@ -514,7 +525,7 @@ function filterByDate() {
                             echo htmlspecialchars($booking->cancel_reason ?? 'Not provided');
                         endif;
 
-                        if (strtolower($booking->status) === 'pending'): 
+                        if (strtolower($booking->status) === 'pending' ): 
                             echo htmlspecialchars($booking->cancel_reason ?? '-');
                         endif;
                         ?>
@@ -704,7 +715,16 @@ function filterByDate() {
                     <div class="table-cell head1 time"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></div>
                     <div class="table-cell head1 type"><?php echo htmlspecialchars($booking->event_type); ?></div>
                     <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->contact)); ?></div>
-                    <div class="table-cell head2 reason"><?php echo htmlspecialchars($booking->cancel_reason ?? 'Not provided'); ?></div>
+                    <div class="table-cell head2 reason">
+    <?php 
+    if ($booking->cancel_reason === NULL || empty($booking->cancel_reason)):
+        echo '-';
+    else:
+        echo htmlspecialchars($booking->cancel_reason);
+    endif;
+    ?>
+</div>
+
                     <div class="table-cell head2 pay"><?php echo htmlspecialchars($booking->payment); ?></div>
                     <div class="table-cell head2 payment"><?php if ($booking->status !== 'cancel'): ?>
     <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
@@ -719,7 +739,7 @@ function filterByDate() {
     
         <!-- Display button that shows refund popup -->
         <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
-    To Be Collect
+    To be collected
 </button>
 <?php endif; ?></div>
                     
@@ -774,7 +794,7 @@ function filterByDate() {
                 
                 <div class="button-container1">
                     <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
-                    <button class="paying " >payment process</button>
+                    <button class="paying " >Pay Here</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
 
                 </div>
@@ -837,16 +857,17 @@ function filterByDate() {
     <p>Are you sure you want to decline <span id="event-id"></span>?</p>
     
     <div class="button-container" id="clicking2">
-                <div class="button-data" data-text="Cancel Request" data-variant="alt"  > </div>
+                <div class="button-data" data-text="Cancel Request" data-variant="secondary" > </div>
             </div>
            <!-- <button id="clicking2" type="submit"> </button>-->
    <!-- 
 
     <button class="close-btn1" id="closePopup">Close</button>
   </div>-->
-  <div class="button-container" id="closePopup">
-                <div class="button-data" data-text="Cancel" data-variant="secondary" > </div>
+  <div class="button-container" id="closePopup1">
+  <button class="button-container" id="closePopup">Close</button>
             </div>   
+            
 </div>
 
  <!--background color of popup-overlay  is affect to the black color of the backgrounf of popup message-->

@@ -20,7 +20,7 @@
     <?php include APPROOT . '/views/components/navbar.php'; ?>
 </div>
 
-<br/><br/><br/><br/>
+<br/><br/><br/>
 
 <div class="tournament-container">
     <div class="tab-header">

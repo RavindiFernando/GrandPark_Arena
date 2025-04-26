@@ -176,7 +176,7 @@ th, td {
 }
 
 #refundPopup .close-btn {
-    background-color:red;
+    background-color: rgb(169, 0, 0);;
     color: white;
     
 }

@@ -618,6 +618,8 @@
 }
 
 
+
+
 </style>
 <!-- hello-->
 <?php include APPROOT. '/views/components/navbar.php'; ?>
@@ -655,99 +657,86 @@
 
     <div class="booking-form-container">
         <div class="booking-form">
-            <h2>Request for Reserve Outdoor Space</h2>
+            <h2>Request for Outdoor Reservations</h2>
 
                    
 
-            
             <form id="booking-form" action="<?php echo URLROOT;?>/EventController/bookEvent" method="POST">
+    <div class="form-group">
+        <label for="event-type">Type Of The Event</label>
+        <input type="text" id="event-type" placeholder="Type of The event" name="event_type" value="<?php echo isset($data['event_type']) ? $data['event_type'] : ''; ?>" required>
+    </div>
+    <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" value="<?php echo isset($data['date']) ? $data['date'] : ''; ?>" required>
+        <div class="error-message">
+            <p><?php echo isset($data['date_err']) ? $data['date_err'] : ''; ?></p>
+        </div>
+    </div>
+    <br>
+    <div class="form-group time-group">
+        <label for="time-from">Time *</label>
+        <div class="time-selects">
+            <select id="time-from" name="time_from" required>
+                <option value="" disabled <?php echo !isset($data['time_from']) ? 'selected' : ''; ?>>From</option> 
+                <option value="08:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '08:00') ? 'selected' : ''; ?>>8.00 </option>
+                <option value="09:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '09:00') ? 'selected' : ''; ?>>9.00</option>
+                <option value="10:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '10:00') ? 'selected' : ''; ?>>10.00</option>
+                <option value="11:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '11:00') ? 'selected' : ''; ?>>11.00</option>
+                <option value="12:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '12:00') ? 'selected' : ''; ?>>12.00</option>
+                <option value="13:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '13:00') ? 'selected' : ''; ?>>13.00</option>
+                <option value="14:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '14:00') ? 'selected' : ''; ?>>14.00</option>
+                <option value="15:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '15:00') ? 'selected' : ''; ?>>15.00</option>
+                <option value="16:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '16:00') ? 'selected' : ''; ?>>16.00</option>
+                <option value="17:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '17:00') ? 'selected' : ''; ?>>17.00</option>
+                <option value="18:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '18:00') ? 'selected' : ''; ?>>18.00</option>
+                <option value="19:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '19:00') ? 'selected' : ''; ?>>19.00</option>
+                <option value="20:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '20:00') ? 'selected' : ''; ?>>20.00</option>
+                <option value="21:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '21:00') ? 'selected' : ''; ?>>21.00</option>
+                <option value="22:00" <?php echo (isset($data['time_from']) && $data['time_from'] == '22:00') ? 'selected' : ''; ?>>22.00</option>
+            </select>
+            <select id="time-to" name="time_to" required>
+                <option value="" disabled <?php echo !isset($data['time_to']) ? 'selected' : ''; ?>>To</option> 
+                <option value="08:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '08:00') ? 'selected' : ''; ?>>8.00 </option>
+                <option value="09:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '09:00') ? 'selected' : ''; ?>>9.00</option>
+                <option value="10:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '10:00') ? 'selected' : ''; ?>>10.00</option>
+                <option value="11:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '11:00') ? 'selected' : ''; ?>>11.00</option>
+                <option value="12:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '12:00') ? 'selected' : ''; ?>>12.00</option>
+                <option value="13:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '13:00') ? 'selected' : ''; ?>>13.00</option>
+                <option value="14:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '14:00') ? 'selected' : ''; ?>>14.00</option>
+                <option value="15:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '15:00') ? 'selected' : ''; ?>>15.00</option>
+                <option value="16:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '16:00') ? 'selected' : ''; ?>>16.00</option>
+                <option value="17:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '17:00') ? 'selected' : ''; ?>>17.00</option>
+                <option value="18:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '18:00') ? 'selected' : ''; ?>>18.00</option>
+                <option value="19:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '19:00') ? 'selected' : ''; ?>>19.00</option>
+                <option value="20:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '20:00') ? 'selected' : ''; ?>>20.00</option>
+                <option value="21:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '21:00') ? 'selected' : ''; ?>>21.00</option>
+                <option value="22:00" <?php echo (isset($data['time_to']) && $data['time_to'] == '22:00') ? 'selected' : ''; ?>>22.00</option>
+            </select>
+        </div>
+        <div class="error-message">
+            <p><?php echo isset($data['time_err']) ? $data['time_err'] : ''; ?></p>
+            <p><?php echo isset($data['timeslot_err']) ? $data['timeslot_err'] : ''; ?></p>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label for="contact">Contact no</label>
+        <input type="tel" id="contact" placeholder="Contact No" name="contact" maxlength="10" value="<?php echo isset($data['contact']) ? $data['contact'] : ''; ?>" required>
+        <div class="error-message">
+            <p><?php echo isset($data['contact_err']) ? $data['contact_err'] : ''; ?></p>
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="error-message">
+            <p><?php echo isset($data['all_err']) ? $data['all_err'] : ''; ?></p>
+            <p><?php echo isset($data['book_err']) ? $data['book_err'] : ''; ?></p>
+        </div>
+    </div>
 
-            <!--
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" placeholder="Name" name="name" required>
-                </div>-->
-                <div class="form-group">
-                    <label for="event-type">Type Of The Event</label>
-                    <input type="text" id="event-type" placeholder="Type of The event" name="event_type" required>
-                </div>
-                <div class="form-group">
-                    <label for="date">Date</label>
-                    <input type="date" id="date"  name="date" required>
-                    <div class="error-message">
-    <p><?php echo isset($data['date_err']) ? $data['date_err'] : ''; ?></p>
-</div>
-                </div>
-                <br>
-                <div class="form-group time-group">
-                    <label for="time-from">Time *</label>
-                    <div class="time-selects">
-                        <select id="time-from"  name="time_from" required>
-                            <option value="" disabled selected>From</option> 
-                            <option value="08:00">8.00 </option>
-                            <option value="09:00">9.00</option>
-                            <option value="10:00">10.00</option>
-                            <option value="11:00">11.00</option>
-                            <option value="12:00">12.00</option>
-                            <option value="13:00">13.00</option>
-                            <option value="14:00">14.00</option>
-                            <option value="15:00">15.00</option>
-                            <option value="16:00">16.00</option>
-                            <option value="17:00">17.00</option>
-                            <option value="18:00">18.00</option>
-                            <option value="19:00">19.00</option>
-                            <option value="20:00">20.00</option>
-                            <option value="21:00">21.00</option>
-                            <option value="22:00">22.00</option>
-                        </select>
-                        <select id="time-to" name="time_to" required>
-                            <option value="" disabled selected>To</option> 
-                            <option value="08:00">8.00 </option>
-                            <option value="09:00">9.00</option>
-                            <option value="10:00">10.00</option>
-                            <option value="11:00">11.00</option>
-                            <option value="12:00">12.00</option>
-                            <option value="13:00">13.00</option>
-                            <option value="14:00">14.00</option>
-                            <option value="15:00">15.00</option>
-                            <option value="16:00">16.00</option>
-                            <option value="17:00">17.00</option>
-                            <option value="18:00">18.00</option>
-                            <option value="19:00">19.00</option>
-                            <option value="20:00">20.00</option>
-                            <option value="21:00">21.00</option>
-                            <option value="22:00">22.00</option>
-                        </select>
-                    </div>
-                    <div class="error-message">
-    <p><?php echo isset($data['time_err']) ? $data['time_err'] : ''; ?></p>
-    <p><?php echo isset($data['timeslot_err']) ? $data['timeslot_err'] : ''; ?></p>
-</div>
+    <button type="submit" name="submit" class="request1">Send Request</button>
+</form>
 
-                </div>
-                
-                <div class="form-group">
-                    <label for="contact">Contact no</label>
-                    <input type="tel" id="contact" placeholder="Contact No" name="contact" maxlength="10" required>
-                    <div class="error-message">
-    <p><?php echo isset($data['contact_err']) ? $data['contact_err'] : ''; ?></p>
-</div>
-                </div>
-                <div class="form-group">
-
-                </div>
-                <!--<button type="submit" id="submit-button" class="submit-button">Request booking</button>-->
-                <!--<div class="button-container">
-                    
-                    <div class="button-data" data-text="Send Request" data-variant="secondary" type='submit'></div>
-                    
-                   
-                </div>-->
-
-                <script  src="/GPA-FrontEnd/public/js/components/buttons.js"></script>
-                <button type="submit" name="submit" class="request1">Send Request</button>
-            </form>
-           
 
 
         </div>

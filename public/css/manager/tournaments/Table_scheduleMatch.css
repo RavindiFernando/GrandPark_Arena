@@ -3,39 +3,41 @@
     width: 100%;
     position: fixed;
     top: 0;
-    background-color: #1a1a1a; /* Softer black */
+    background-color: #121212; /* Darker black */
     z-index: 1000;
-    border-bottom: 1px solid red;
+    border-bottom: 1px solid #d32f2f; /* Subtler red */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 /* Main container */
 .tournament-container {
     width: 85%;
-    margin: 70px auto;
-    padding: 30px;
+    margin: 80px auto;
+    padding: 35px;
     background-color: #1e1e1e; /* Dark but not full black */
-    border-radius: 15px;
+    border-radius: 12px;
     color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 /* Tab Header */
 .tab-header {
     display: flex;
     justify-content: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .tab-button {
-    padding: 10px 20px;
+    padding: 12px 24px;
     background-color: #2c2c2c;
     border: none;
-    border-radius: 10px 10px 0 0;
-    font-size: 16px;
-    font-weight: bold;
-    color: white;
+    border-radius: 8px 8px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e0e0e0;
     cursor: pointer;
-    margin-right: 10px;
-    transition: background-color 0.3s ease;
+    margin-right: 12px;
+    transition: all 0.3s ease;
 }
 
 .tab-button:hover {
@@ -43,28 +45,30 @@
 }
 
 .tab-button.active {
-    background-color: rgb(188, 7, 7);
+    background-color: #8f4040; /* Subdued red */
     color: #fff;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
 }
 
 /* Tournament Table */
 .tournament-table {
     width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Table Header */
 .table-header {
     display: flex;
     justify-content: space-between;
-    background-color: rgb(28, 26, 26);
-    padding: 15px;
-    border-radius: 8px 8px 0 0;
-    margin-bottom: 10px;
-    font-weight: bold;
-    /* text-transform: uppercase; */
-    letter-spacing: 1px;
+    background-color: #242424;
+    padding: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     font-size: 14px;
-    box-shadow: 0 0 8px rgba(255, 0, 0, 0.2);
+    color: #f0f0f0;
+    border-bottom: 2px solid #9e2a2a; /* Subtle red accent */
 }
 
 /* Table Rows */
@@ -72,30 +76,36 @@
     display: flex;
     justify-content: space-between;
     background-color: #2a2a2a;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    box-shadow: 0 0 8px rgba(255, 0, 0, 0.1);
-    transition: background-color 0.3s ease;
+    padding: 14px 16px;
+    border-bottom: 1px solid #3d3d3d;
+    transition: background-color 0.2s ease;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+    border-radius: 0 0 8px 8px;
 }
 
 .table-row:hover {
-    background-color: #333;
+    background-color: #333333;
 }
 
 /* Table Cells */
 .table-cell {
     flex: 1;
     text-align: center;
-    font-size: 16px;
-    color: #f2f2f2;
+    font-size: 15px;
+    color: #e0e0e0;
     padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .name {
     flex: 2;
-    font-weight: bold;
-    color: #fff;
+    font-weight: 600;
+    color: #ffffff;
 }
 
 /* Action Buttons */
@@ -103,45 +113,50 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .update-button,
 .delete-button {
-    padding: 8px 16px;
+    padding: 8px 14px;
     border: none;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: bold;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
     text-decoration: none;
     color: #fff;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: background-color 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .update-button {
-    background-color: #4CAF50;
+    background-color: #3a6b3d; /* Darker green */
 }
 
 .update-button:hover {
-    background-color: #43a047;
+    background-color: #4CAF50;
+    transform: translateY(-2px);
 }
 
 .delete-button {
-    background-color: #e53935;
+    background-color: #9e2a2a; /* Subdued red */
 }
 
 .delete-button:hover {
-    background-color: #c62828;
+    background-color: #b83232;
+    transform: translateY(-2px);
 }
 
 /* No tournaments message */
 .no-tournaments {
     text-align: center;
-    padding: 25px;
-    color: #aaa;
+    padding: 30px;
+    color: #c0c0c0;
     font-style: italic;
-    font-size: 16px;
+    font-size: 15px;
+    background-color: #252525;
+    border-radius: 8px;
+    margin-top: 15px;
 }
