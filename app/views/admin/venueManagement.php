@@ -13,22 +13,20 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Venue Management Specific Styles */
 
 
-/* Fixed Navbar Styles */
+
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000; /* Ensures navbar stays on top of other content */
+  z-index: 1000;
 }
 
-/* Add padding to body to prevent content from hiding behind navbar */
 body {
   margin: 0;
-  padding-top: 90px; /* Adjust this value to match your navbar height */
+  padding-top: 90px; 
   background-color: rgb(0, 0, 0);
 }
 
@@ -190,7 +188,6 @@ tr:hover {
         font-style: italic;
     }
 
-/* Flash messages */
 .alert {
   padding: 10px 15px;
   margin-bottom: 20px;
@@ -243,7 +240,6 @@ tr:hover {
         color: #ddd;
     }
     
-    /* Animation for popup */
     @keyframes slideIn {
         from {
             right: -100px;
@@ -279,8 +275,6 @@ tr:hover {
     <h1>Venue Management</h1>
     
     
-    
-    <!-- Add New Venue Form -->
     <div class="form-section">
         <h2>Add New Venue</h2>
         <div class="form-row">
@@ -308,7 +302,6 @@ tr:hover {
         </div>
     </div>
     
-    <!-- Venues List -->
     <h2>Venues</h2>
     <table id="venues-table">
         <thead>
@@ -319,7 +312,6 @@ tr:hover {
             </tr>
         </thead>
         <tbody id="venues-list">
-            <!-- Venues will be added here dynamically -->
         </tbody>
     </table>
     <div id="popup-message" class="popup-message">
@@ -330,13 +322,11 @@ tr:hover {
 </div>
 
 <script>
-    // DOM Elements
     const venueNameInput = document.getElementById('venue-name');
     const venuePriceInput = document.getElementById('venue-price');
     const addVenueBtn = document.getElementById('add-venue-btn');
     const venuesList = document.getElementById('venues-list');
     
-    // Add event listeners
     addVenueBtn.addEventListener('click', addVenue);
     
     // Load venues from database on page load
@@ -351,18 +341,15 @@ tr:hover {
         popup.className = 'popup-message ' + type;
         popup.classList.add('show');
         
-        // Auto-hide after 5 seconds
         setTimeout(() => {
             popup.classList.remove('show');
         }, 5000);
     }
     
-    // Event listener for close button
     document.querySelector('.popup-message-close').addEventListener('click', () => {
         document.getElementById('popup-message').classList.remove('show');
     });
 
-    // Functions
     async function loadVenues() {
         try {
             const response = await fetch('<?php echo URLROOT; ?>/VenueManagement/getAll');
@@ -407,17 +394,14 @@ tr:hover {
             const data = await response.json();
             
             if (data.status === 'success') {
-                // Clear form
+
                 venueNameInput.value = '';
                 venuePriceInput.value = '';
                 
-                // Update UI
                 renderVenues(data.venues);
                 
-                // Show success message
                 showPopupMessage('Venue added successfully');
             } else {
-                // Show error message
                 showPopupMessage(data.message || 'Error adding venue', 'error');
             }
         } catch (error) {
@@ -448,7 +432,6 @@ tr:hover {
 
     
     function renderVenues(venues) {
-        // Clear current list
         venuesList.innerHTML = '';
         
         if (!venues || venues.length === 0) {
@@ -460,7 +443,6 @@ tr:hover {
             return;
         }
         
-        // Add all venues
         venues.forEach(venue => {
             const row = document.createElement('tr');
             row.innerHTML = `
@@ -475,7 +457,6 @@ tr:hover {
             venuesList.appendChild(row);
         });
         
-        // Add event listeners to delete buttons
         document.querySelectorAll('.delete-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const id = Number(e.target.getAttribute('data-id'));
