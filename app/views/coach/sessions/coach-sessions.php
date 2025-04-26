@@ -224,6 +224,17 @@
                 <button id="modalOkButton" class="confirm-button">OK</button>
             </div>
         </div>
+        <div id="processingModal" class="popup">
+            <div id="content" class="processing-content">
+                <div class="spinner">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <p>Processing your cancellation request...</p>
+                <p class="small-text">Please wait while we send confirmation emails and update your booking.</p>
+            </div>
+        </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {

@@ -10,7 +10,7 @@
             }
         
 
-        // Redirect to login or error page if access is denied
+
         switch ($userRole) {
             case 'Admin':
                 header("Location: " . URLROOT . "/pages/admindashboard");
@@ -35,7 +35,7 @@
     }
 
     // Redirect to login if not logged in
-    header("Location: " . URLROOT . "/GuestPages/login");
+    header("Location: " . URLROOT . "/users/login");
     exit();
 }
 ?>

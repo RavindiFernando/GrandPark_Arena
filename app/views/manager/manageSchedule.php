@@ -28,13 +28,13 @@
                 <div class="venue-selector">
                     <label for="venue-select">Filter by Venue:</label>
                     <select id="venue-select">
-                    <option value="all">All </option>
+                    
                         <?php foreach ($data['venues'] as $venue): ?>
                             <option value="<?php echo $venue->name; ?>" >
                                 <?php echo htmlspecialchars($venue->name); ?>
                             </option>
                         <?php endforeach; ?>
-                        
+                        <option value="all">All </option>
                         <!-- <option value="Outdoor">Outdoor</option> -->
                     </select>
                 </div>

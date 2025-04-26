@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function closeAllModals() {
-        ['confirmation', 'confirmation2', 'confirmation3','confirmation4', 'messageModal'].forEach(id => {
+        ['confirmation', 'confirmation2', 'confirmation3','confirmation4', 'messageModal', 'processingModal'].forEach(id => {
             const modal = document.getElementById(id);
             if (modal) modal.style.display = 'none';
         });
@@ -373,6 +373,15 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                             }
                         }
                         
+                        // Hide the confirmation modal
+                        modal.style.display = 'none';
+                        
+                        // Show the processing modal
+                        const processingModal = document.getElementById('processingModal');
+                        if (processingModal) {
+                            processingModal.style.display = 'flex';
+                        }
+
                         console.log("Sending request:", requestBody);
                         
                         fetch(`${apiEndpoint}/${sessionId}`, {
@@ -382,8 +391,10 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                         })
                         .then(res => res.json())
                         .then(data => {
-                            // Close confirmation modal AND dropdown
-                            modal.style.display = 'none';
+                            // Hide the processing modal when response is received
+                            if (processingModal) {
+                                processingModal.style.display = 'none';
+                            }
                             closeAllDropdowns();
                             
                             if (data.success) {
@@ -399,7 +410,10 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                         })
                         .catch(error => {
                             console.error("Error:", error);
-                            modal.style.display = 'none';
+                            // Hide the processing modal even if there's an error
+                            if (processingModal) {
+                                processingModal.style.display = 'none';
+                            }
                             closeAllDropdowns();
                             showModal("An error occurred.", true);
                         });

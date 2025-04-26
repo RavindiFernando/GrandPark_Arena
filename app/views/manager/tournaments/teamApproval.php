@@ -72,9 +72,9 @@
         }
 
         .tab.active {
-            background-color: #ff3a3a;
+            background-color:rgb(134, 0, 0);
             color: #fff;
-            border-color: #ff3a3a;
+            border-color:rgb(215, 1, 1);
             box-shadow: 0 4px 10px rgba(255, 58, 58, 0.3);
         }
 

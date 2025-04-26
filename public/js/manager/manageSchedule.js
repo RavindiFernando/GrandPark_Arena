@@ -18,7 +18,10 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentMonth = today.getMonth();
     let currentYear = today.getFullYear();
     let selectedDate = null;
-    let selectedVenue = 'all';
+    // Initialize selectedVenue with the first option from the dropdown
+    let selectedVenue = venueSelect.options[0].value;
+    // Also update the display text
+    currentVenueDisplay.textContent = venueSelect.options[0].text;
     let selectedTimeSlots = [];
     
     function showCustomAlert(message, callback) {

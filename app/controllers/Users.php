@@ -254,13 +254,14 @@
                     $data['contactNumber_err'] = 'The contact number must start with 0';
                 }
         
-                // Validate Email
+                // Validate Email - Enhanced checking
                 if (empty($data['email'])) {
                     $data['email_err'] = 'Please enter an email';
                 } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
                     $data['email_err'] = 'Please enter a valid email format';
                 } else {
-                    if ($this->coachesModel->findUserByEmail($data['email'])) {
+                    // Check both Coach model and general User model for existing email
+                    if ($this->coachesModel->findUserByEmail($data['email']) || $this->userModel->findUserByEmail($data['email'])) {
                         $data['email_err'] = 'This email is already registered';
                     }
                 }
@@ -324,26 +325,49 @@
                     empty($data['description_err']) && empty($data['chargePerHour_err']) && 
                     empty($data['profileImage_err'])) {
         
-                    // Store the original unhashed password for the email
-                    $originalPassword = $data['password'];
-
-                    // Hash Password
-                    $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+                    try {
+                        // Store the original unhashed password for the email
+                        $originalPassword = $data['password'];
         
-                    if ($this->coachesModel->addCoach($data)) {
-                        $emailSent = $this->sendCoachCredentialsEmail($data['email'], $data['name'], $originalPassword);
-
-                        $data['feedback'] = [
-                            'title' => 'Success',
-                            'message' => 'Coach added successfully.' . ($emailSent ? ' Credentials email sent to the coach.' : ' However, the credentials email could not be sent.')
-                        ];
-                    } else {
-                        $data['feedback'] = [
-                            'title' => 'Error',
-                            'message' => 'Something went wrong. Please try again. Error: ' . $this->coachesModel->getLastError()
-                        ];
-                        $data['debugInfo'] .= 'DB Error: ' . $this->coachesModel->getLastError();
+                        // Hash Password
+                        $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+        
+                        if ($this->coachesModel->addCoach($data)) {
+                            $emailSent = $this->sendCoachCredentialsEmail($data['email'], $data['name'], $originalPassword);
+        
+                            $data['feedback'] = [
+                                'title' => 'Success',
+                                'message' => 'Coach added successfully.' . ($emailSent ? ' Credentials email sent to the coach.' : ' However, the credentials email could not be sent.')
+                            ];
+                        } else {
+                            $error = $this->coachesModel->getLastError();
+                            
+                            // Check if the error is related to duplicate email
+                            if (strpos($error, 'Duplicate entry') !== false && strpos($error, 'email') !== false) {
+                                $data['email_err'] = 'This email is already registered';
+                                $data['debugInfo'] .= 'Email already exists in database; ';
+                            } else {
+                                $data['feedback'] = [
+                                    'title' => 'Error',
+                                    'message' => 'Something went wrong. Please try again.'
+                                ];
+                                $data['debugInfo'] .= 'DB Error: ' . $error;
+                            }
+                        }
+                    } catch (Exception $e) {
+                        // Check if the exception is related to duplicate email
+                        if (strpos($e->getMessage(), 'Duplicate entry') !== false && strpos($e->getMessage(), 'email') !== false) {
+                            $data['email_err'] = 'This email is already registered';
+                            $data['debugInfo'] .= 'Email already exists in database; ';
+                        } else {
+                            $data['feedback'] = [
+                                'title' => 'Error',
+                                'message' => 'Something went wrong. Please try again.'
+                            ];
+                            $data['debugInfo'] .= 'Exception: ' . $e->getMessage();
+                        }
                     }
+                    
                     $this->view('manager/sessions/addCoaches', $data);
                 } else {
                     // Debug info for validation errors
@@ -352,7 +376,7 @@
                     }, ARRAY_FILTER_USE_KEY);
                     
                     $data['debugInfo'] .= 'Validation errors: ' . implode(', ', array_keys($errorFields));
-
+        
                     // Load view with errors
                     $this->view('manager/sessions/addCoaches', $data);
                 }

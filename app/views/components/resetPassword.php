@@ -38,12 +38,12 @@
 
         .toggle-password {
             position: absolute !important;
-            right: 40px !important;
+            right: -10px !important;
             top: 50% !important;
             transform: translateY(-50%) !important;
             cursor: pointer !important;
             z-index: 10;
-            color: #ffffff !important;
+            color:rgb(200, 200, 200) !important;
         }
 
         .fa-lock {
@@ -110,13 +110,13 @@ button:hover {
             <div class="input-icon">
                 <input type="password" name="password" id="password" placeholder="Enter new password">
                 <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
-                <i class="fas fa-lock"></i>
+                
             </div>
 
             <div class="input-icon">
                 <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm new password">
                 <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
-                <i class="fas fa-lock"></i>
+                
             </div>
 
             <div class="error-message">
