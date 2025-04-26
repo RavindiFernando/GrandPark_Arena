@@ -519,7 +519,7 @@ function filterByDate() {
                     <div class="table-header">
                     
                         
-                        <span class="wspan02">Id</span>
+                        <!--<span class="wspan02">Id</span>-->
                         <span class="wspan02">Name</span>
                         <span class="wspan02">Contact No</span>
                         <!--<span class="span01">Email</span>-->
@@ -567,7 +567,7 @@ if (!empty($data['bookings'])):
 ?>
             <div class="table-row2">
                 <!-- Your existing row content -->
-                <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
+                <!--<span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>-->
                 <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k1"><?php echo htmlspecialchars($booking->contact); ?></span>
                 <!--<span class="k"><?php echo htmlspecialchars($booking->email); ?></span>-->
