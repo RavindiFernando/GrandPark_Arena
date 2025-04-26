@@ -46,11 +46,11 @@ body {
 .accept-button {
     background-color: #606060;
     color: #ffffff;
-    padding: 8px 10px;
+    padding: 10px 10px;
     margin-top: 20px;
     border: 1px solid transparent;
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 1px 1px 1px #000000;

@@ -224,7 +224,7 @@ body {
     background-color: #222222;
     color:#c1c0c0;
     padding: 10px;
-    padding-left: 50px;
+    padding-left: 30px;
     border-radius: 5px;
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -429,28 +429,20 @@ margin-bottom: 10px;
  
 }
 .close-btn{
-    background-color: red;
+    background-color: rgb(169, 0, 0);;
     color: white;
 }
 
-.close-btn:hover {
-    background-color: red;
-    
-}
 
-.close-btn:active {
-    background-color: red;
-    
-}
 
 .paying {
-    background-color: #000000;
+    
     color: #ffffff;
-    padding: 8px 10px;
+    padding: 6px 8px;
     margin-top: 20px;
     border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 14px;
+    border-radius: 8px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 1px 1px 1px #000000;
@@ -460,19 +452,11 @@ margin-bottom: 10px;
 
 
         .paying {
-            background-color: #000000;
+            background-color: rgb(111, 111, 111);
             color: #ffffff;
         }
         
-        .paying:hover {
-            background-color: #000000;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
-        }
-        
-        .paying:active {
-            background-color: #000000;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
+
 
 
         .cancel-button {

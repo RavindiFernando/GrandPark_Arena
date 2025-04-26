@@ -136,7 +136,7 @@
 .booking-table {
     max-width: 1205px;
     margin: 80px auto; /* Added top margin */
-    margin-right: 130px;
+    margin-right: 140px;
     background-color: black;
     padding: 20px;
     border-radius: 10px;
@@ -297,7 +297,7 @@
     margin-bottom: 10px;
     min-height: 10vh; /* Using min-height instead of fixed height */
     border-radius: 5px;
-    padding: 0px 10px;
+    padding: 0px 15px;
     color: white;
 }
 .table-row2 span {
@@ -346,7 +346,7 @@
 
 /* add this latest version*/
 .table-header {
-        padding: 0px 10px; /* Increased padding */
+        padding: 0px 12px; /* Increased padding */
         height: 10vh; /* Increased height */
         font-weight: bold;
         color:#c1c0c0;
@@ -654,7 +654,7 @@ function filterByDate() {
                     <div class="button-container accept-button" 
                          data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
                          data-reason="<?php echo !empty($booking->cancel_reason) ? htmlspecialchars($booking->cancel_reason) : 'No reason provided'; ?>">
-                        Refund
+                        To Be Collect
                     </div>
                     <br>
                 </div>
