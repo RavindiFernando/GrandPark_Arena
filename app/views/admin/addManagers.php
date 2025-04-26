@@ -175,12 +175,12 @@ authCheck(['Admin'])
         }
 
         .btn-primary {
-            background-color:rgb(6, 6, 6);
+            background-color: rgb(6, 6, 6);
             color: white;
         }
 
         .btn-primary:hover {
-            background-color:rgb(19, 19, 19);
+            background-color: rgb(19, 19, 19);
         }
 
         .btn-secondary {
@@ -311,114 +311,144 @@ authCheck(['Admin'])
         }
 
         .manager-actions {
-    margin-top: 15px;
-    display: flex;
-    justify-content: flex-end;
-}
+            margin-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+        }
 
-.delete-btn {
-    background-color: #f44336;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 6px 12px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
 
-.delete-btn:hover {
-    background-color: #d32f2f;
-}
+        .delete-btn:hover {
+            background-color: #d32f2f;
+        }
 
-/* Delete confirmation modal */
-.delete-modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    animation: fadeIn 0.3s ease;
-}
+        /* Delete confirmation modal */
+        .delete-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
 
-.delete-modal-content {
-    background-color: #2c2c2c;
-    margin: 15% auto;
-    padding: 30px;
-    border-radius: 10px;
-    width: 90%;
-    max-width: 500px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-    animation: slideIn 0.3s ease;
-}
+        .delete-modal-content {
+            background-color: #2c2c2c;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s ease;
+        }
 
-.delete-modal-actions {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 25px;
-}
+        .delete-modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
 
-.delete-confirm-btn {
-    background-color: #f44336;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-}
+        .delete-confirm-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
 
-.delete-cancel-btn {
-    background-color: #555;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-}
+        .delete-cancel-btn {
+            background-color: #555;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
 
-/* Flash message styles */
-.flash-success {
-    background-color: #4CAF50;
-    color: white;
-    padding: 15px;
-    border-radius: 5px;
-    margin-bottom: 20px;
-    text-align: center;
-    animation: fadeOut 5s forwards;
-}
+        /* Flash message styles */
+        .flash-success {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeOut 5s forwards;
+        }
 
-.flash-error {
-    background-color: #f44336;
-    color: white;
-    padding: 15px;
-    border-radius: 5px;
-    margin-bottom: 20px;
-    text-align: center;
-    animation: fadeOut 5s forwards;
-}
+        .flash-error {
+            background-color: #f44336;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeOut 5s forwards;
+        }
 
-@keyframes fadeOut {
-    0% { opacity: 1; }
-    70% { opacity: 1; }
-    100% { opacity: 0; }
-}
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
 
-#msg-flash {
-    margin-bottom: 20px;
-}
+            70% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        #msg-flash {
+            margin-bottom: 20px;
+        }
+
+        /* Password toggle icon styles */
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 65%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #aaa;
+            z-index: 10;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #fff;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+       
 
     </style>
 </head>
 
 <body>
 
-        <?php include APPROOT . '/views/components/navbar.php'; ?>
+    <?php include APPROOT . '/views/components/navbar.php'; ?>
 
 
     <div class="page-container">
@@ -488,6 +518,7 @@ authCheck(['Admin'])
                             <span class="form-invalid"><?php echo isset($data['password_err']) ? $data['password_err'] : ''; ?></span>
                         </div>
 
+
                         <div class="form-group">
                             <label for="confirmPassword">Confirm Password</label>
                             <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm password">
@@ -525,21 +556,56 @@ authCheck(['Admin'])
     </div>
 
     <!-- Delete Confirmation Modal -->
-<div id="deleteConfirmModal" class="delete-modal">
-    <div class="delete-modal-content">
-        <h4>Confirm Deletion</h4>
-        <p id="deleteConfirmMessage">Are you sure you want to delete this manager?</p>
-        <div class="delete-modal-actions">
-            <button class="delete-cancel-btn" onclick="closeDeleteModal()">Cancel</button>
-            <form id="deleteManagerForm" method="POST" action="">
-                <button type="submit" class="delete-confirm-btn">Delete</button>
-            </form>
+    <div id="deleteConfirmModal" class="delete-modal">
+        <div class="delete-modal-content">
+            <h4>Confirm Deletion</h4>
+            <p id="deleteConfirmMessage">Are you sure you want to delete this manager?</p>
+            <div class="delete-modal-actions">
+                <button class="delete-cancel-btn" onclick="closeDeleteModal()">Cancel</button>
+                <form id="deleteManagerForm" method="POST" action="">
+                    <button type="submit" class="delete-confirm-btn">Delete</button>
+                </form>
+            </div>
         </div>
     </div>
-</div>
 
 
     <script>
+        // Password visibility toggle functionality
+        function setupPasswordToggle(passwordFieldId, toggleIconId) {
+            const passwordField = document.getElementById(passwordFieldId);
+            const toggleIcon = document.createElement('i');
+            toggleIcon.id = toggleIconId;
+            toggleIcon.className = 'fas fa-eye-slash password-toggle';
+            toggleIcon.style.position = 'absolute';
+            toggleIcon.style.right = '15px';
+            toggleIcon.style.top = '65%';
+            toggleIcon.style.transform = 'translateY(-50%)';
+            toggleIcon.style.cursor = 'pointer';
+            toggleIcon.style.color = '#aaa';
+
+            // Insert the icon after the password field
+            passwordField.parentNode.style.position = 'relative';
+            passwordField.parentNode.appendChild(toggleIcon);
+
+            // Add event listener to toggle password visibility
+            toggleIcon.addEventListener('click', function() {
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    toggleIcon.className = 'fas fa-eye password-toggle';
+                } else {
+                    passwordField.type = 'password';
+                    toggleIcon.className = 'fas fa-eye-slash password-toggle';
+                }
+            });
+        }
+
+        // Setup password toggles when the document is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            setupPasswordToggle('password', 'togglePassword');
+            setupPasswordToggle('confirmPassword', 'toggleConfirmPassword');
+        });
+
         // Function to show modal
         function showModal(title, message) {
             document.getElementById('modalTitle').textContent = title;
@@ -575,90 +641,109 @@ authCheck(['Admin'])
 
         // Delete confirmation functions
         function confirmDelete(managerId, managerName) {
-    document.getElementById('deleteConfirmMessage').textContent = `Are you sure you want to delete ${managerName}?`;
-    // Update this to match your URL pattern
-    document.getElementById('deleteManagerForm').action = `/GPA-FrontEnd/Admin/deleteManager/${managerId}`;
-    document.getElementById('deleteConfirmModal').style.display = 'block';
-}
+            document.getElementById('deleteConfirmMessage').textContent = `Are you sure you want to delete ${managerName}?`;
+            // Update this to match your URL pattern
+            document.getElementById('deleteManagerForm').action = `/GPA-FrontEnd/Admin/deleteManager/${managerId}`;
+            document.getElementById('deleteConfirmModal').style.display = 'block';
+        }
 
-function closeDeleteModal() {
-    document.getElementById('deleteConfirmModal').style.display = 'none';
-}
+        function closeDeleteModal() {
+            document.getElementById('deleteConfirmModal').style.display = 'none';
+        }
 
-// Close delete modal when clicking outside
-window.onclick = function(event) {
-    const deleteModal = document.getElementById('deleteConfirmModal');
-    const feedbackModal = document.getElementById('feedbackModal');
-    
-    if (event.target == deleteModal) {
-        closeDeleteModal();
-    }
-    
-    if (event.target == feedbackModal) {
-        closeModal();
-    }
-}
+        // Close delete modal when clicking outside
+        window.onclick = function(event) {
+            const deleteModal = document.getElementById('deleteConfirmModal');
+            const feedbackModal = document.getElementById('feedbackModal');
+
+            if (event.target == deleteModal) {
+                closeDeleteModal();
+            }
+
+            if (event.target == feedbackModal) {
+                closeModal();
+            }
+        }
 
 
         // Form validation
-        document.querySelector('form').addEventListener('submit', function(e) {
-            let valid = true;
-            const name = document.getElementById('name');
-            const email = document.getElementById('email');
-            const contactNumber = document.getElementById('contactNumber');
-            const password = document.getElementById('password');
-            const confirmPassword = document.getElementById('confirmPassword');
+document.querySelector('form').addEventListener('submit', function(e) {
+    let valid = true;
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const contactNumber = document.getElementById('contactNumber');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
 
-            // Clear previous error messages
-            document.querySelectorAll('.form-invalid').forEach(el => el.textContent = '');
+    // Clear previous error messages
+    document.querySelectorAll('.form-invalid').forEach(el => el.textContent = '');
 
-            // Validate name
-            if (name.value.trim() === '') {
-                document.querySelector('[for="name"] + input + .form-invalid').textContent = 'Name is required';
-                valid = false;
-            }
+    // Validate name
+    if (name.value.trim() === '') {
+        document.querySelector('[for="name"] + input + .form-invalid').textContent = 'Name is required';
+        valid = false;
+    }
 
-            // Validate email
-            if (email.value.trim() === '') {
-                document.querySelector('[for="email"] + input + .form-invalid').textContent = 'Email is required';
-                valid = false;
-            } else if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
-                document.querySelector('[for="email"] + input + .form-invalid').textContent = 'Please enter a valid email address';
-                valid = false;
-            }
+    // Validate email
+    if (email.value.trim() === '') {
+        document.querySelector('[for="email"] + input + .form-invalid').textContent = 'Email is required';
+        valid = false;
+    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.value.trim())) {
+        document.querySelector('[for="email"] + input + .form-invalid').textContent = 'Please enter a valid email address';
+        valid = false;
+    }
 
-            // Validate contact number
-            if (contactNumber.value.trim() === '') {
-                document.querySelector('[for="contactNumber"] + input + .form-invalid').textContent = 'Contact number is required';
-                valid = false;
-            } else if (!/^[0-9+\s-]{10,15}$/.test(contactNumber.value.trim())) {
-                document.querySelector('[for="contactNumber"] + input + .form-invalid').textContent = 'Please enter a valid contact number';
-                valid = false;
-            }
+    // Validate contact number
+    if (contactNumber.value.trim() === '') {
+        document.querySelector('[for="contactNumber"] + input + .form-invalid').textContent = 'Contact number is required';
+        valid = false;
+    } else if (!/^[0-9+\s-]{10,15}$/.test(contactNumber.value.trim())) {
+        document.querySelector('[for="contactNumber"] + input + .form-invalid').textContent = 'Please enter a valid contact number';
+        valid = false;
+    }
 
-            // Validate password
-            if (password.value.trim() === '') {
-                document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password is required';
-                valid = false;
-            } else if (password.value.length < 6) {
-                document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password must be at least 6 characters';
-                valid = false;
-            }
+    // Validate password
+    if (password.value.trim() === '') {
+        document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password is required';
+        valid = false;
+    } else {
+        // Check password length
+        if (password.value.length < 8) {
+            document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password must be at least 8 characters';
+            valid = false;
+        } 
+        // Check for uppercase letter
+        else if (!/[A-Z]/.test(password.value)) {
+            document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password must contain at least one uppercase letter';
+            valid = false;
+        }
+        // Check for number
+        else if (!/[0-9]/.test(password.value)) {
+            document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password must contain at least one number';
+            valid = false;
+        }
+        // Check for special character
+        else if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password.value)) {
+            document.querySelector('[for="password"] + input + .form-invalid').textContent = 'Password must contain at least one special character';
+            valid = false;
+        }
+    }
 
-            // Validate confirm password
-            if (confirmPassword.value.trim() === '') {
-                document.querySelector('[for="confirmPassword"] + input + .form-invalid').textContent = 'Please confirm your password';
-                valid = false;
-            } else if (password.value !== confirmPassword.value) {
-                document.querySelector('[for="confirmPassword"] + input + .form-invalid').textContent = 'Passwords do not match';
-                valid = false;
-            }
+    // Validate confirm password
+    if (confirmPassword.value.trim() === '') {
+        document.querySelector('[for="confirmPassword"] + input + .form-invalid').textContent = 'Please confirm your password';
+        valid = false;
+    } else if (password.value !== confirmPassword.value) {
+        document.querySelector('[for="confirmPassword"] + input + .form-invalid').textContent = 'Passwords do not match';
+        valid = false;
+    }
 
-            // Prevent form submission if validation fails
-            if (!valid) {
-                e.preventDefault();
-            }
-        });
+    // Prevent form submission if validation fails
+    if (!valid) {
+        e.preventDefault();
+    }
+});
+
     </script>
 </body>
 

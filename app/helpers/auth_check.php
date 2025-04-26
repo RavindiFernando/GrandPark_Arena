@@ -35,7 +35,7 @@
     }
 
     // Redirect to login if not logged in
-    header("Location: " . URLROOT . "/GuestPages/login");
+    header("Location: " . URLROOT . "/users/login");
     exit();
 }
 ?>

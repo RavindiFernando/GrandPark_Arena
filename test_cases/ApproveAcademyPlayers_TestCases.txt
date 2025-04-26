@@ -1,0 +1,53 @@
+TID: TC001  
+Scenario Description: Load the Academy Player Approval page and verify the Pending Players tab is active by default.  
+Expected Result: The Pending Players tab is active and displays a list of pending player requests or a message if none exist.  
+Actual Result:   
+Status:  
+
+TID: TC002  
+Scenario Description: Switch to the Approved Players tab and verify the list of approved players is displayed.  
+Expected Result: The Approved Players tab is active and displays a list of approved player requests or a message if none exist.  
+Actual Result:   
+Status:  
+
+TID: TC003  
+Scenario Description: Switch to the Declined Players tab and verify the list of declined players is displayed.  
+Expected Result: The Declined Players tab is active and displays a list of declined player requests or a message if none exist.  
+Actual Result:   
+Status:  
+
+TID: TC004  
+Scenario Description: Click the "View Info" button for a player in any tab to toggle detailed player information.  
+Expected Result: The detailed player information section expands and the button text changes to "Hide Info". Clicking again collapses the section and button text reverts to "View Info".  
+Actual Result:   
+Status:  
+
+TID: TC005  
+Scenario Description: Approve a pending player request by clicking the "Accept" button.  
+Expected Result: The request is submitted with action "approve" and the player moves from Pending to Approved tab after refresh. A success flash message is displayed.  
+Actual Result:   
+Status:  
+
+TID: TC006  
+Scenario Description: Decline a pending player request by clicking the "Decline" button.  
+Expected Result: The request is submitted with action "decline" and the player moves from Pending to Declined tab after refresh. A success flash message is displayed.  
+Actual Result:   
+Status:  
+
+TID: TC007  
+Scenario Description: Attempt to approve or decline a request with an invalid or missing requestId.  
+Expected Result: The system rejects the request and displays an error flash message. No changes occur in the player lists.  
+Actual Result:   
+Status:  
+
+TID: TC008  
+Scenario Description: Verify that flash messages (success or error) auto-hide after 5 seconds.  
+Expected Result: Flash messages appear after actions and fade out and disappear after 5 seconds automatically.  
+Actual Result:   
+Status:  
+
+TID: TC009  
+Scenario Description: Verify that when there are no players in a tab, the appropriate "No ... players" message is displayed.  
+Expected Result: The message "No pending requests at this time.", "No approved players yet.", or "No declined requests." is shown in the respective tabs when empty.  
+Actual Result:   
+Status:
