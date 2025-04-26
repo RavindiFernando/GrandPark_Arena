@@ -84,14 +84,13 @@ class M_NetBooking {
     }
    
     public function addNetBooking($booking, $transactionId = null) {
-        // Generate a unique reference code
+
         $bookingRef = 'NET-' . uniqid() . '-' . rand(1000, 9999);
         
         try {
-            // Start a transaction
+
             $this->db->beginTransaction();
             
-            // 1. Insert the private session (net booking)
             $query = 'INSERT INTO privateSession (
                 playerId, date, startTime, venue, status, type, totalAmount, amountPaid, referenceCode
             ) VALUES (
@@ -116,7 +115,6 @@ class M_NetBooking {
                 throw new Exception("Failed to insert net booking session");
             }
             
-            // 2. Get the generated session ID
             $this->db->query('SELECT privateSessionId FROM privateSession WHERE referenceCode = :referenceCode');
             $this->db->bind(':referenceCode', $bookingRef);
             $this->db->execute();
@@ -128,23 +126,19 @@ class M_NetBooking {
             
             $privateSessionId = $result->privateSessionId;
             
-            // 3. If a transaction ID is provided, create a payment record
             if ($transactionId && $privateSessionId) {
-                // Get highest payment ID
+
                 $this->db->query('SELECT MAX(CAST(SUBSTRING(paymentId, 4) AS UNSIGNED)) as maxId FROM sessionPayment');
                 $this->db->execute();
                 $maxResult = $this->db->single();
                 
-                // Generate next payment ID
                 $nextId = 1;
                 if ($maxResult && isset($maxResult->maxId) && $maxResult->maxId > 0) {
                     $nextId = $maxResult->maxId + 1;
                 }
                 
-                // Format with leading zeros
                 $paymentId = 'PAY' . str_pad($nextId, 6, '0', STR_PAD_LEFT);
                 
-                // Insert payment with explicit ID
                 $paymentQuery = 'INSERT INTO sessionPayment (
                     paymentId, privateSessionId, playerId, amount, paymentDate, paymentStatus, transactionId
                 ) VALUES (
@@ -166,12 +160,10 @@ class M_NetBooking {
                 }
             }
             
-            // Commit the transaction
             $this->db->commit();
             
             return $privateSessionId;
         } catch (Exception $e) {
-            // Something went wrong, rollback
             if ($this->db->inTransaction()) {
                 $this->db->rollback();
             }

@@ -3,9 +3,9 @@ class MailHelper {
     public static function sendOrderConfirmationEmail($userId, $orderId, $totalAmount, $items) {
         // Get user details
         $db = new Database;
-$db->query('SELECT u.email, p.firstName, p.lastName FROM users u JOIN player p ON u.userId = p.playerId WHERE u.userId = :userId');
-$db->bind(':userId', $userId);
-$user = $db->single();
+        $db->query('SELECT u.email, p.firstName, p.lastName FROM users u JOIN player p ON u.userId = p.playerId WHERE u.userId = :userId');
+        $db->bind(':userId', $userId);
+        $user = $db->single();
         
         if (!$user) {
             error_log('User not found for email notification');

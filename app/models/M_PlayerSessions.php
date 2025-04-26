@@ -48,7 +48,6 @@ class M_PlayerSessions
             }
         }
     
-        // Add a method for getting completed sessions
         public function getCompletedPlayerSessions($playerId)
         {
             $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue,ps.type, ps.totalAmount, c.name
@@ -123,12 +122,12 @@ class M_PlayerSessions
             $this->db->query('SELECT amountPaid FROM privateSession WHERE privateSessionId = :sessionId');
             $this->db->bind(':sessionId', $sessionId);
             $row = $this->db->single();
-            return $row ? $row->amountPaid : 0; // Return refund amount or 0 if not found
+            return $row ? $row->amountPaid : 0; 
         }
 
         public function cancelSessionWithReason($sessionId, $reason, $user_id, $refundRate) {
             try {
-                $this->db->beginTransaction(); // Start transaction
+                $this->db->beginTransaction(); 
         
                 // 1. Update session status
                 $updateQuery = "UPDATE privateSession SET status = 'Cancelled' WHERE privateSessionId = :sessionId";
@@ -136,18 +135,16 @@ class M_PlayerSessions
                 $this->db->bind(':sessionId', $sessionId);
         
                 if (!$this->db->execute()) {
-                    $this->db->rollBack(); // Rollback if update fails
+                    $this->db->rollBack(); 
                     return ['success' => false, 'error' => 'Failed to update session status'];
                 }
         
-                // 2. Insert cancellation record
-                /* $cancelledAt = date("Y-m-d H:i:s"); */
                 $refundAmount = $this->getAmountPaid($sessionId)*$refundRate;
         
                 if ($refundRate == 0) {
-                    $refundStatus = 'No Refund'; // No refund, so refundStatus is NULL
+                    $refundStatus = 'No Refund'; 
                 } else {
-                    $refundStatus = 'To be Collected'; // Default refund status when there's a refund
+                    $refundStatus = 'To be Collected'; 
                 }
 
                 $insertQuery = "INSERT INTO sessionCancellation 
@@ -162,14 +159,14 @@ class M_PlayerSessions
                 $this->db->bind(':refundStatus', $refundStatus);
         
                 if (!$this->db->execute()) {
-                    $this->db->rollBack(); // Rollback if insert fails
+                    $this->db->rollBack(); 
                     return ['success' => false, 'error' => 'Failed to insert cancellation record'];
                 }
         
-                $this->db->commit(); // Commit transaction if both succeed
+                $this->db->commit(); 
                 return ['success' => true];
             } catch (Exception $e) {
-                $this->db->rollBack(); // Rollback on error
+                $this->db->rollBack(); 
                 return ['success' => false, 'error' => $e->getMessage()];
             }
         }

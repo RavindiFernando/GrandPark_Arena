@@ -27,7 +27,6 @@ class M_CoachSessions
         }
     }
 
-        // Add a method for getting upcoming sessions
     public function getUpcomingCoachSessions($coachId)
     {
         $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, ps.status, p.firstName, p.lastName,  ps.totalAmount, ps.amountPaid
@@ -47,7 +46,6 @@ class M_CoachSessions
         }
     }
 
-    // Add a method for getting completed sessions
     public function getCompletedCoachSessions($coachId)
     {
         $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime, ps.venue, p.firstName, p.lastName, ps.totalAmount, ps.amountPaid
@@ -65,8 +63,6 @@ class M_CoachSessions
             die("Database query failed: ");
         }
     }
-
-    
 
     public function getCancelledCoachSessions($coachId)
         {
@@ -143,7 +139,7 @@ class M_CoachSessions
             $this->db->bind(':sessionId', $sessionId);
     
             if (!$this->db->execute()) {
-                $this->db->rollBack(); // Rollback if update fails
+                $this->db->rollBack(); 
                 return ['success' => false, 'error' => 'Failed to update session status'];
             }
     
@@ -162,11 +158,11 @@ class M_CoachSessions
             $this->db->bind(':refundStatus', $refundStatus);
     
             if (!$this->db->execute()) {
-                $this->db->rollBack(); // Rollback if insert fails
+                $this->db->rollBack(); 
                 return ['success' => false, 'error' => 'Failed to insert cancellation record'];
             }
     
-            $this->db->commit(); // Commit transaction if both succeed
+            $this->db->commit(); 
             return ['success' => true];
         } catch (Exception $e) {
             $this->db->rollBack(); // Rollback on error

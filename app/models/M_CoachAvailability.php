@@ -20,7 +20,6 @@ class M_CoachAvailability
         }
     }
 
-    // Add a method for getting upcoming sessions
     public function getUpcomingCoachSessions($coachId)
     {
         $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime,  ps.status  

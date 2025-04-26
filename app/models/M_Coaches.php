@@ -11,7 +11,6 @@ class M_Coaches {
         try {
             $this->lastError = '';
             
-            // Print connection info for debugging
             $this->lastError .= "Attempting database connection...\n";
             
             if (!$this->db->beginTransaction()) {
@@ -21,7 +20,6 @@ class M_Coaches {
             
             $this->lastError .= "Transaction started. Inserting coach data...\n";
             
-            // First, insert into Coach table
             $this->db->query('INSERT INTO coach (name, chargePerHour, specialties, credentials, description, contactNo, image) 
                              VALUES (:name, :chargePerHour, :specialties, :credentials, :description, :contactNo, :image)');
             
@@ -57,7 +55,6 @@ class M_Coaches {
             $coachId = $result->coachId;
             $this->lastError .= "Coach ID retrieved: $coachId. Inserting user data...\n";
             
-            // Insert into Users table with the coach ID
             $this->db->query('INSERT INTO users (userId, email, password, userType) 
                              VALUES(:userId, :email, :password, :userType)');
             
@@ -87,13 +84,11 @@ class M_Coaches {
             // Store the exception message
             $this->lastError = 'Exception in addCoach: ' . $e->getMessage() . "\n" . $e->getTraceAsString();
             
-            // Rollback transaction on exception
             $this->db->rollback();
             return false;
         }
     }
     
-    // Method to get the last error
     public function getLastError() {
         return $this->lastError;
     }
