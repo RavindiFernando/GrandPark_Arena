@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>updateMatchSchedule page</title>
+    <title>Create Tournament</title>
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/tournaments/createTournament.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/banner.css?v=<?php echo time(); ?>"> 
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/components/navbar.css?v=<?php echo time(); ?>" />
@@ -65,6 +65,13 @@
             z-index: 999;
             display: none;
         }
+        
+        .error-message {
+            color: red;
+            margin-top: 5px;
+            display: block;
+            font-size: 14px;
+        }
     </style>
 </head>
 
@@ -83,28 +90,43 @@
                 <form class="team-registration-form" action="<?php echo URLROOT; ?>/TournamentController/create" method="POST" id="tournamentForm">
                     <div class="form-group">
                         <label for="tournamentName">Tournament Name</label>
-                        <input type="text" id="tournamentName" name="tournamentName" required>
+                        <input type="text" id="tournamentName" name="tournamentName" value="<?php echo isset($data['tournamentName']) ? $data['tournamentName'] : ''; ?>" required>
+                        <?php if (!empty($data['name_err'])) : ?>
+                            <span class="error-message"><?php echo $data['name_err']; ?></span>
+                        <?php endif; ?>
                     </div>
 
                     <div class="form-group">
                         <label for="category">Category</label>
-                        <input type="text" id="category" name="category" required>
+                        <input type="text" id="category" name="category" value="<?php echo isset($data['category']) ? $data['category'] : ''; ?>" required>
+                        <?php if (!empty($data['category_err'])) : ?>
+                            <span class="error-message"><?php echo $data['category_err']; ?></span>
+                        <?php endif; ?>
                     </div>
 
                     <div class="form-group">
                         <label for="noOfTeams">No of Teams</label>
-                        <input type="number" id="noOfTeams" name="noOfTeams" required>
+                        <input type="number" id="noOfTeams" name="noOfTeams" value="<?php echo isset($data['noOfTeams']) ? $data['noOfTeams'] : ''; ?>" required>
+                        <?php if (!empty($data['teams_err'])) : ?>
+                            <span class="error-message"><?php echo $data['teams_err']; ?></span>
+                        <?php endif; ?>
                     </div>
 
                     <div class="form-group">
                         <label for="startDate">Start Date</label>
-                        <input type="date" id="startDate" name="startDate" required>
+                        <input type="date" id="startDate" name="startDate" value="<?php echo isset($data['startDate']) ? $data['startDate'] : ''; ?>" required>
+                        <?php if (!empty($data['startDate_err'])) : ?>
+                            <span class="error-message"><?php echo $data['startDate_err']; ?></span>
+                        <?php endif; ?>
                     </div>
 
                     <div class="form-group">
                         <label for="endDate">End Date</label>
-                        <input type="date" id="endDate" name="endDate" required>
-                        <span id="dateError" style="color: red; display: none;">End date must be after start date</span>
+                        <input type="date" id="endDate" name="endDate" value="<?php echo isset($data['endDate']) ? $data['endDate'] : ''; ?>" required>
+                        <span id="dateError" class="error-message" style="display: none;">End date must be after start date</span>
+                        <?php if (!empty($data['endDate_err'])) : ?>
+                            <span class="error-message"><?php echo $data['endDate_err']; ?></span>
+                        <?php endif; ?>
                     </div>
 
                     <button type="submit" class="form-submitbutton">Create Tournament</button>
@@ -124,7 +146,40 @@
     </div>
 
     <script>
+        // Check if tournament name exists
+        document.getElementById('tournamentName').addEventListener('blur', function() {
+            const tournamentName = this.value.trim();
+            if (tournamentName) {
+                // Remove any existing error message
+                const existingError = this.parentNode.querySelector('.name-error');
+                if (existingError) {
+                    existingError.remove();
+                }
+                
+                // Check if tournament name exists
+                fetch(`<?php echo URLROOT; ?>/TournamentController/checkTournamentName?name=${encodeURIComponent(tournamentName)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.exists) {
+                            // Show error message
+                            const errorSpan = document.createElement('span');
+                            errorSpan.className = 'name-error error-message';
+                            errorSpan.textContent = 'A tournament with this name already exists';
+                            this.parentNode.insertBefore(errorSpan, this.nextSibling);
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+            }
+        });
+
         document.getElementById('tournamentForm').addEventListener('submit', function(event) {
+            // Check if tournament name error exists
+            const nameError = this.querySelector('.name-error');
+            if (nameError) {
+                event.preventDefault();
+                return;
+            }
+            
             const startDate = new Date(document.getElementById('startDate').value);
             const endDate = new Date(document.getElementById('endDate').value);
             const dateError = document.getElementById('dateError');

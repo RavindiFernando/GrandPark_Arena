@@ -32,6 +32,8 @@ class TournamentController extends Controller {
             // Validate tournament name
             if(empty($data['tournamentName'])) {
                 $data['name_err'] = 'Please enter the tournament name';
+            } elseif($this->tournamentModel->tournamentNameExists($data['tournamentName'])) {
+                $data['name_err'] = 'A tournament with this name already exists';
             }
             
             // Validate category
@@ -140,6 +142,8 @@ class TournamentController extends Controller {
             // Validate tournament name
             if(empty($data['tournamentName'])) {
                 $data['name_err'] = 'Please enter the tournament name';
+            } elseif($this->tournamentModel->tournamentNameExistsExcept($data['tournamentName'], $id)) {
+                $data['name_err'] = 'A tournament with this name already exists';
             }
             
             // Validate category
@@ -218,5 +222,29 @@ class TournamentController extends Controller {
         ];
         
         $this->view('manager/tournaments/deleteTournament', $data);
+    }
+    
+    // API endpoint to check if tournament name exists
+    public function checkTournamentName() {
+        // Only handle GET requests
+        if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+            header('Content-Type: application/json');
+            
+            if (isset($_GET['name'])) {
+                $name = trim($_GET['name']);
+                $id = isset($_GET['id']) ? $_GET['id'] : null;
+                
+                if ($id) {
+                    $exists = $this->tournamentModel->tournamentNameExistsExcept($name, $id);
+                } else {
+                    $exists = $this->tournamentModel->tournamentNameExists($name);
+                }
+                
+                echo json_encode(['exists' => $exists]);
+                return;
+            }
+            
+            echo json_encode(['error' => 'Name parameter required']);
+        }
     }
 }
