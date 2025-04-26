@@ -181,8 +181,6 @@
                             <li><a href="/Gpa-frontend/pages/payfee"> <span class="navbar-text">Pay Fees</span></a></li>
                         </ul>
                     </li>
-
-                    <li><a href="/Gpa-frontend/pages/academystore"><i class="fas fa-store"></i> <span class="navbar-text">GPA Store</span></a></li>
                     <li>
                         <a>
                             <i class="fas fa-cogs"></i>
