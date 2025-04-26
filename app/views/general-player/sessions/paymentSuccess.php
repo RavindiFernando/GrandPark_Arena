@@ -78,7 +78,7 @@
   .refund-details ul {
     margin: 0;
     padding: 0 0 0 20px;
-    color: #999;
+    color: #d8d6d6;
     font-size: 13px;
     list-style-position: inside;
     text-align: left;

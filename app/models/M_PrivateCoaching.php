@@ -21,7 +21,6 @@ class M_PrivateCoaching
     }
     
     public function getBookedSlotsByVenue($venue) {
-        // Base query to get all active sessions
         $query = 'SELECT 
                     privateSessionId,
                     date, 
@@ -33,7 +32,6 @@ class M_PrivateCoaching
                   FROM privateSession 
                   WHERE status NOT IN ("Completed", "Cancelled")';
         
-        // Add venue filter if venue is provided
         if (!empty($venue)) {
             $query .= ' AND venue = :venue';
         }
@@ -42,7 +40,6 @@ class M_PrivateCoaching
         
         $this->db->query($query);
         
-        // Bind venue parameter if venue is provided
         if (!empty($venue)) {
             $this->db->bind(':venue', $venue);
         }
@@ -52,7 +49,6 @@ class M_PrivateCoaching
             $bookedSlots = $this->db->resultSet();
         }
         
-        // Get blocked slots
         $blockedSlotsQuery = 'SELECT 
                                 date, 
                                 startTime,
@@ -127,7 +123,6 @@ class M_PrivateCoaching
                   FROM coachAvailability 
                   WHERE coachId = :coachId';
         
-        // Add date filter if provided
         if (!empty($date)) {
             $query .= ' AND date = :date';
         }
@@ -136,10 +131,8 @@ class M_PrivateCoaching
         
         $this->db->query($query);
         
-        // Bind coachId parameter
         $this->db->bind(':coachId', $coachId);
         
-        // Bind date parameter if provided
         if (!empty($date)) {
             $this->db->bind(':date', $date);
         }
