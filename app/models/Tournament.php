@@ -65,4 +65,26 @@ class Tournament {
         $row = $this->db->single();
         return ($row->count > 0);
     }
+    
+    // New method to check if tournament name already exists
+    public function tournamentNameExists($name) {
+        $this->db->query('SELECT COUNT(*) as count FROM tournament 
+                        WHERE tournamentName = :name 
+                        AND endDate >= CURDATE()');
+        $this->db->bind(':name', $name);
+        $row = $this->db->single();
+        return ($row->count > 0);
+    }
+    
+    // New method to check if tournament name exists except for a specific ID
+    public function tournamentNameExistsExcept($name, $id) {
+        $this->db->query('SELECT COUNT(*) as count FROM tournament 
+                        WHERE tournamentName = :name 
+                        AND tournamentID != :id
+                        AND endDate >= CURDATE()');
+        $this->db->bind(':name', $name);
+        $this->db->bind(':id', $id);
+        $row = $this->db->single();
+        return ($row->count > 0);
+    }
 }
