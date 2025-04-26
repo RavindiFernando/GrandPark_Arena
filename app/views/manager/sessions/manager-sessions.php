@@ -43,13 +43,11 @@
                     <option value="" disabled selected>Search by Type</option>
                     <option value="Private Coaching">Private Coaching</option>
                     <option value="Net Booking">Net Booking</option>
-                    <!-- Add more options here -->
                 </select>
             </div>
             <button class="clear-all" id="clear-filters">Clear All</button>
         </div>
 
-        <!-- Upcoming Tab -->
         <div class="booking-table" id="upcoming-section">
             <div class="table-row">
             <div class="table-cell head"></div>
@@ -66,9 +64,9 @@
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
                         <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                             <?php if ($session->type == 'Private Coaching'): ?>
-                                <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                                <i class="fas fa-user"></i>
                             <?php else: ?>
-                                <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                                <i class="fas fa-futbol"></i> 
                             <?php endif; ?>
                         </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
@@ -188,7 +186,7 @@
                                 <label for="cancellationReason">Cancellation Reason:</label>
                                 <textarea id="cancellationReason" maxlength="75" class="input-box" placeholder="Please provide a reason for cancellation" rows="4"></textarea>
                                 <span class="char-note">* Max 75 characters</span>
-                                <!-- Refund Rate Selection Section -->
+
                                 <label for="refundRate">Refund Rate:</label>
                                 <select id="refundRate" class="input-box">
                                     <option value="full">Full Amount</option>
@@ -212,8 +210,7 @@
                 </div>
             <?php endif; ?>
         </div>
-        
-        <!-- Completed Tab -->
+
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
             <div class="table-cell head"></div>
@@ -229,9 +226,9 @@
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
                     <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
-                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                            <i class="fas fa-user"></i> 
                         <?php else: ?>
-                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                            <i class="fas fa-futbol"></i> 
                         <?php endif; ?>
                     </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
@@ -278,7 +275,7 @@
             <?php endif; ?>
         </div>
         
-        <!-- Cancelled Tab -->
+
         <div class="booking-table" id="cancelled-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head"></div>
@@ -294,9 +291,9 @@
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
                     <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
-                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                            <i class="fas fa-user"></i> 
                         <?php else: ?>
-                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                            <i class="fas fa-futbol"></i>
                         <?php endif; ?>
                     </div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
@@ -323,7 +320,7 @@
                                 <i class="fas fa-circle-chevron-down"></i>
                             </button>
 
-                            <!-- Refund details dropdown (hidden by default) -->
+
                             <div class="refund-details-dropdown">
                                 <div class="refund-details-content">
                                     <div class="refund-detail">
@@ -360,7 +357,7 @@
                                         <?php endif; ?>
                                 </div>
                             </div>
-                            <!-- Popup Modal for Payment -->
+
                             <div id="confirmation4" class="popup">
                                     <div id="content">
                                         <p>Are you sure you want to mark this refund as collected?</p>
@@ -422,7 +419,17 @@
             <button id="modalOkButton" class="confirm-button">OK</button>
         </div>
         </div>
-
+        <div id="processingModal" class="popup">
+            <div id="content" class="processing-content">
+                <div class="spinner">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <p>Processing your cancellation request...</p>
+                <p class="small-text">Please wait while we send confirmation emails and update your booking.</p>
+            </div>
+        </div>
     
     <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
     <script src="/GPA-FrontEnd/public/js/manager/sessions/manager-sessions.js?v=<?php echo time(); ?>"></script>

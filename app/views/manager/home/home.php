@@ -17,16 +17,16 @@
             font-family: 'Poppins', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #121212;
+            background-color:rgb(0, 0, 0);
             color: #e0e0e0;
         }
 
         header {
-            background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+            background: linear-gradient(135deg,rgb(16, 16, 16),rgb(34, 34, 34));
             padding: 20px 30px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
             margin-bottom: 25px;
-            border-bottom: 2px solid #ff1e56;
+            border-bottom: 2px solid rgb(114, 0, 0);
             border-radius: 0 0 12px 12px;
             z-index: 10;
             transition: all 0.3s ease-in-out;
@@ -45,7 +45,7 @@
             margin: 0;
             font-size: 20px;
             font-weight: 600;
-            color: #f0f0f0;
+            color:rgb(219, 219, 219);
         }
 
         .dashboard {
@@ -66,7 +66,7 @@
 
         /* Box styling */
         .box {
-            background: #1e1e1e;
+            background:rgb(27, 27, 27);
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             padding: 24px;
@@ -78,11 +78,15 @@
         .box h4 {
             font-size: 16px;
             font-weight: 600;
-            color: #f0f0f0;
+            background: linear-gradient(to right,#ffffff,#626262);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
             margin-top: 0;
             margin-bottom: 20px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #333;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(to right, rgb(202, 2, 2), #000) 1;
         }
 
         /* Dashboard cards */
@@ -111,6 +115,8 @@
         .player-stats {
             display: flex;
             flex-direction: column;
+            border-left: 2px solid;
+            border-image: linear-gradient(to right, #ca0202, #000) 1;
             gap: 10px;
         }
 
@@ -136,7 +142,7 @@
         .stat-value {
             font-size: 16px;
             font-weight: 600;
-            color: #ff1744;
+            color:rgb(228, 226, 226);
         }
 
         /* Event and tournament styling */
@@ -152,7 +158,7 @@
             background: #252525;
             border-radius: 10px;
             padding: 15px;
-            border-left: 4px solid #ff1744;
+            border-left: 3px solid rgb(151, 0, 30);
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
             transition: transform 0.2s;
         }
@@ -178,7 +184,7 @@
         .days-left, .tournament-days-left {
             display: inline-block;
             font-weight: 600;
-            color: #ff1744;
+            color:#fff;
         }
 
         /* Coaches styling */
@@ -226,19 +232,19 @@
         .coach-name {
             font-size: 16px;
             font-weight: 600;
-            color: #f0f0f0;
+            color:rgb(165, 164, 164);
             margin-bottom: 5px;
         }
 
         .charge-rate {
             font-size: 14px;
-            color: #ff1744;
+            color:rgb(255, 255, 255);
             font-weight: 500;
         }
 
         /* Button styling */
         .btn {
-            background: linear-gradient(135deg, #ff1744, #ff4569);
+            background: linear-gradient(135deg, #eaeaea, #ffffff);
             color: white;
             border: none;
             padding: 10px 20px;
@@ -260,7 +266,7 @@
         .view-all-link {
             display: inline-block;
             margin-top: 15px;
-            color: #ff1744;
+            color: #e0e0e0;
             font-size: 14px;
             font-weight: 500;
             text-decoration: none;
@@ -268,7 +274,7 @@
         }
 
         .view-all-link:hover {
-            color: #ff4569;
+            color: #ffffff;
             transform: translateX(5px);
         }
 
@@ -322,7 +328,7 @@
     background: #252525;
     border-radius: 10px;
     padding: 12px;
-    border-left: 4px solid #ff1744;
+    border-left: 3px solidrgb(174, 0, 35);
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     transition: transform 0.2s;
 }
@@ -384,7 +390,7 @@
 }
 
 .session-list::-webkit-scrollbar-thumb:hover {
-    background: #ff1744;
+    background:rgb(170, 169, 170);
 }
 
 
@@ -580,10 +586,10 @@
             
             if (daysLeft <= 0) {
                 element.textContent = 'Event Started';
-                element.style.color = '#4CAF50';
+                element.style.color = '#fff';
             } else if (daysLeft <= 7) {
                 element.textContent = daysLeft + ' days';
-                element.style.color = '#ff1744';
+                element.style.color = '#fff';
             } else {
                 element.textContent = daysLeft + ' days';
             }
@@ -596,10 +602,10 @@
             
             if (daysLeft <= 0) {
                 element.textContent = 'Tournament Started';
-                element.style.color = '#4CAF50';
+                element.style.color = '#fff';
             } else if (daysLeft <= 7) {
                 element.textContent = daysLeft + ' days';
-                element.style.color = '#ff1744';
+                element.style.color = '#fff';
             } else {
                 element.textContent = daysLeft + ' days';
             }
@@ -642,15 +648,15 @@
                     ],
                     backgroundColor: [
                         'rgba(255, 23, 68, 0.7)',
-                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(62, 169, 169, 0.7)',
                         'rgba(255, 159, 64, 0.7)',
-                        'rgba(153, 102, 255, 0.7)'
+                        'rgba(152, 125, 205, 0.7)'
                     ],
                     borderColor: [
                         'rgba(255, 23, 68, 1)',
-                        'rgba(75, 192, 192, 1)',
+                        'rgb(47, 132, 132)',
                         'rgba(255, 159, 64, 1)',
-                        'rgba(153, 102, 255, 1)'
+                        'rgb(160, 125, 228)'
                     ],
                     borderWidth: 1,
                     borderRadius: 5
@@ -729,8 +735,8 @@
                         }
                         ?>
                     ],
-                    backgroundColor: 'rgba(255, 23, 68, 0.7)',
-                    borderColor: 'rgba(255, 23, 68, 1)',
+                    backgroundColor: 'rgba(165, 88, 187, 0.86)',
+                    borderColor: 'rgb(149, 89, 164)',
                     borderWidth: 1,
                     borderRadius: 5
                 }]
@@ -795,11 +801,11 @@
                         }
                         ?>
                     ],
-                    borderColor: '#ff1744',
+                    borderColor: '#922013',
                     backgroundColor: 'rgba(255, 23, 68, 0.1)',
                     fill: true,
                     tension: 0.3,
-                    pointBackgroundColor: '#ff1744',
+                    pointBackgroundColor: 'rgb(176, 29, 0)',
                     pointRadius: 4,
                     pointHoverRadius: 6
                 }]

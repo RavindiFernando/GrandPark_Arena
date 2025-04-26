@@ -123,7 +123,24 @@
     animation: slideIn 0.5s ease-out;
     z-index: 1000;
 }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
 
+::-webkit-scrollbar-track {
+  background: #252525;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
 @keyframes slideIn {
     from {
         transform: translateX(100%);

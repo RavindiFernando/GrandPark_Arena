@@ -10,7 +10,7 @@
             }
         
 
-        // Redirect to login or error page if access is denied
+
         switch ($userRole) {
             case 'Admin':
                 header("Location: " . URLROOT . "/pages/admindashboard");

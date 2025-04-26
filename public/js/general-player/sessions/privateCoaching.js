@@ -295,8 +295,12 @@ function isDateTimePast(date, timeSlot) {
     // Set time for the selected date
     selectedDateTime.setHours(hours, minutes, 0, 0);
     
-    // Compare with current time
-    return selectedDateTime < now;
+    // Create a date object for 24 hours from now
+    const twentyFourHoursFromNow = new Date();
+    twentyFourHoursFromNow.setHours(now.getHours() + 24);
+    
+    // Compare with time 24 hours from now (instead of current time)
+    return selectedDateTime < twentyFourHoursFromNow;
 }
 
 async function updateCalendarState() {
@@ -462,8 +466,6 @@ async function renderTimeSlots(bookedSlots) {
                    bookingStart === slotStart;
         });
         
-        // Check if this slot is available for the selected coach
-        // If no coach is selected, all slots are available
         // If a coach is selected, check if this slot's start time matches any available start time
         let isAvailableForCoach = true;
         
@@ -483,21 +485,30 @@ async function renderTimeSlots(bookedSlots) {
         if (isSelected) {
             slotButton.classList.add('selected-slot');
             slotButton.disabled = true;
+            // Use both regular title and custom data attribute
             slotButton.title = 'You have selected this time slot';
+            slotButton.setAttribute('data-tooltip', 'You have selected this time slot');
         } else if (isPast) {
             slotButton.classList.add('disabled', 'past-slot');
             slotButton.disabled = true;
-            slotButton.title = 'This time slot is in the past';
+            // Use both regular title and custom data attribute
+            slotButton.title = 'Bookings require 24-hour advance notice';
+            slotButton.setAttribute('data-tooltip', 'Bookings require 24-hour advance notice');
         } else if (isVenueBooked) {
             slotButton.classList.add('disabled', 'booked-slot');
             slotButton.disabled = true;
+            // Use both regular title and custom data attribute
             slotButton.title = 'This venue is already booked for this time slot';
+            slotButton.setAttribute('data-tooltip', 'This venue is already booked for this time slot');
         } else if (!isAvailableForCoach) {
             slotButton.classList.add('disabled', 'unavailable-slot');
             slotButton.disabled = true;
+            // Use both regular title and custom data attribute
             slotButton.title = 'Coach is not available during this time slot';
+            slotButton.setAttribute('data-tooltip', 'Coach is not available during this time slot');
         } else {
             slotButton.addEventListener('click', () => handleSlotSelection(slot));
+            
         }
 
         timeSlots.appendChild(slotButton);
@@ -533,6 +544,12 @@ function handleSlotSelection(slot) {
     // Double-check the date is still within the booking window
     if (!isDateWithinBookingWindow(selectedDate)) {
         showCustomAlert('You can only book slots within the next 30 days.');
+        return;
+    }
+
+    // Double-check the slot isn't within 24 hours
+    if (isDateTimePast(selectedDate, slot)) {
+        showCustomAlert('Bookings require at least 24-hour advance notice.');
         return;
     }
     

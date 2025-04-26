@@ -11,173 +11,138 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Chart.js -->
     <style>
-        /* Dark Theme Dashboard - Black, Dark Grey, and Red */
         body {
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #121212;
-            color: #e0e0e0;
-        }
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(0, 0, 0);
+    color: #e0e0e0;
+}
 
-        header {
-            background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
-            padding: 20px 30px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-            margin-bottom: 25px;
-            border-bottom: 2px solid #ff1e56;
-            border-radius: 0 0 12px 12px;
-            z-index: 10;
-            transition: all 0.3s ease-in-out;
+header {
+    background: linear-gradient(135deg, rgb(16, 16, 16), rgb(34, 34, 34));
+    padding: 20px 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    margin-bottom: 25px;
+    border-bottom: 2px solid rgb(114, 0, 0);
+    border-radius: 0 0 12px 12px;
+    z-index: 10;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
 
-            display: flex;
-            justify-content: center; /* Center horizontally */
-            align-items: center;     /* Center vertically */
-            text-align: center;      /* Center text inside if it's multiline */
-        }
+header:hover {
+    box-shadow: 0 6px 30px rgba(255, 30, 86, 0.3);
+    transform: translateY(-2px);
+}
 
-        header:hover {
-            box-shadow: 0 6px 30px rgba(255, 30, 86, 0.3);
-            transform: translateY(-2px);
-        }
+header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: rgb(219, 219, 219);
+}
 
-        header h3 {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 600;
-            color: #f0f0f0;
-        }
+.dashboard {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
 
-        .dashboard {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 20px 40px;
-        }
+.dashboard-grid {
+    display: grid;
+    grid-template-areas:
+        "session-stats upcoming-sessions session-summary"
+        "progress-chart booking-comparison booking-comparison";
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
 
-        .dashboard-grid {
-            display: grid;
-            grid-template-areas:
-                "session-stats upcoming-sessions session-summary"
-                "progress-chart booking-comparison booking-comparison";
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 24px;
-        }
-        .top-players-list {
+/* Box styling */
+.box {
+    background: rgb(27, 27, 27);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    border-color: #ff1744;
+}
+
+.box h4 {
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(to right, #ffffff, #626262);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid;
+    border-image: linear-gradient(to right, rgb(202, 2, 2), #000) 1;
+}
+
+/* Session stats styling */
+.box-session-stats p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    padding: 10px;
+    background: #252525;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border-left: 2px solid;
+    border-image: linear-gradient(to right, rgb(202, 2, 2), #000) 1;
+}
+
+.box-session-stats p:hover {
+    background: #2c2c2c;
+    transform: translateX(5px);
+}
+
+.box-session-stats span {
+    font-weight: 600;
+    color: #fff;
+    font-size: 18px;
+}
+
+/* Upcoming sessions styling */
+.box-upcoming-sessions ul {
     list-style-type: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-    max-height: 250px;
-    overflow-y: auto; /* Add this line to enable vertical scrolling */
-    padding-right: 5px; /* Add some padding for the scrollbar */
+    max-height: 220px;
+    overflow-y: auto;
 }
 
-        /* Box styling */
-        .box {
-            background: #1e1e1e;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            padding: 24px;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid #2a2a2a;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+.box-upcoming-sessions li {
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #252525;
+    border-radius: 8px;
+    border-left: 3px solid rgb(151, 0, 30);
+    transition: all 0.2s ease;
+}
 
-        .box:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-            border-color: #ff1744;
-        }
+.box-upcoming-sessions li:hover {
+    background: #2c2c2c;
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
 
-        .box h4 {
-            font-size: 16px;
-            font-weight: 600;
-            color: #f0f0f0;
-            margin-top: 0;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #333;
-        }
-
-        /* Dashboard cards */
-        .box-session-stats {
-            grid-area: session-stats;
-        }
-
-        .box-upcoming-sessions {
-            grid-area: upcoming-sessions;
-        }
-
-        .box-session-summary {
-            grid-area: session-summary;
-        }
-
-        .box-progress-chart {
-            grid-area: progress-chart;
-        }
-
-        .box-booking-comparison {
-            grid-area: booking-comparison;
-            grid-column: span 1;
-        }
-
-        /* Chart styling */
-        canvas {
-            max-width: 100%;
-            height: 180px !important;
-        }
-
-        /* Session stats styling */
-        .box-session-stats p {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 15px 0;
-            padding: 10px;
-            background: #252525;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .box-session-stats p:hover {
-            background: #2c2c2c;
-            transform: translateX(5px);
-        }
-
-        .box-session-stats span {
-            font-weight: 600;
-            color: #ff1744;
-            font-size: 18px;
-        }
-
-        /* Upcoming sessions styling */
-        .box-upcoming-sessions ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            max-height: 220px;
-            
-        }
-
-        .box-upcoming-sessions li {
-            padding: 12px;
-            margin-bottom: 12px;
-            background: #252525;
-            border-radius: 8px;
-            border-left: 3px solid #ff1744;
-            transition: all 0.2s ease;
-        }
-
-        .box-upcoming-sessions li:hover {
-            background: #2c2c2c;
-            transform: translateX(5px);
-            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-        }
-
-        /* Top Players styling */
+/* Top Players styling */
 .top-players-list {
     list-style-type: none;
     padding: 0;
@@ -186,6 +151,8 @@
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
     max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
 }
 
 .player-info {
@@ -221,20 +188,20 @@
 .player-name {
     font-size: 16px;
     font-weight: 600;
-    color: #f0f0f0;
+    color: rgb(165, 164, 164);
     margin-bottom: 5px;
 }
 
 .session-count {
     font-size: 14px;
-    color: #ff1744;
+    color: rgb(255, 255, 255);
     font-weight: 500;
 }
 
 .view-all-link {
     display: inline-block;
     margin-top: 15px;
-    color: #ff1744;
+    color: #e0e0e0;
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
@@ -242,62 +209,60 @@
 }
 
 .view-all-link:hover {
-    color: #ff4569;
+    color: #ffffff;
     transform: translateX(5px);
 }
 
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
 
-        /* Scrollbar styling */
+::-webkit-scrollbar-track {
+    background: #252525;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(170, 169, 170);
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-areas:
+            "session-stats upcoming-sessions"
+            "session-summary progress-chart"
+            "booking-comparison booking-comparison";
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .box-booking-comparison {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-areas:
+            "session-stats"
+            "upcoming-sessions"
+            "session-summary"
+            "progress-chart"
+            "booking-comparison";
+        grid-template-columns: 1fr;
+    }
     
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #252525;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #444;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-
-        /* Responsive design */
-        @media (max-width: 1200px) {
-            .dashboard-grid {
-                grid-template-areas:
-                    "session-stats upcoming-sessions"
-                    "session-summary progress-chart"
-                    "booking-comparison booking-comparison";
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .box-booking-comparison {
-                grid-column: span 2;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .dashboard-grid {
-                grid-template-areas:
-                    "session-stats"
-                    "upcoming-sessions"
-                    "session-summary"
-                    "progress-chart"
-                    "booking-comparison";
-                grid-template-columns: 1fr;
-            }
-            
-            .box-booking-comparison {
-                grid-column: span 1;
-            }
-        }
+    .box-booking-comparison {
+        grid-column: span 1;
+    }
+}
     </style>
 </head>
 <body>

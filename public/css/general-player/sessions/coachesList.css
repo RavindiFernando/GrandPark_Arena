@@ -91,7 +91,7 @@ body {
 .card {
     width: 600px;
     height: 425px;
-    background-color: #323232;
+    background-color: #282828;
     color: #ffffff;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -106,7 +106,7 @@ body {
 
 /* Card Header */
 .card-header {
-    background-color: rgb(35, 35, 35);
+    background-color: rgb(22, 22, 22);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
     height: 35px;
     color: #faf8f8;
@@ -361,3 +361,22 @@ input[type="text"] {
 .custom-checkbox input[type="checkbox"]:focus + span {
     box-shadow: 0 0 3px #ffffff;
 }
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #252525;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }

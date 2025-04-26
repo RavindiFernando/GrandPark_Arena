@@ -435,10 +435,6 @@ button.clear-all {
 }
 
 
-
-
-
-
 @media (max-width: 768px) {
     .tab-header {
         flex-direction: column;
@@ -664,4 +660,36 @@ button.clear-all {
 .table-cell:first-child:hover::after {
     opacity: 1;
     visibility: visible;
+}
+
+.spinner {
+    margin: 20px auto;
+    width: 70px;
+    text-align: center;
+}
+
+.spinner > div {
+    width: 18px;
+    height: 18px;
+    background-color: #fff;
+    border-radius: 100%;
+    display: inline-block;
+    animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+}
+
+.spinner .bounce1 {
+    animation-delay: -0.32s; /* Makes the first dot bounce first */
+}
+
+.spinner .bounce2 {
+    animation-delay: -0.16s; /* Makes the second dot bounce second */
+}
+
+@keyframes sk-bouncedelay {
+    0%, 80%, 100% { 
+        transform: scale(0); /* Dot is invisible */
+    } 
+    40% { 
+        transform: scale(1.0); /* Dot is fully visible */
+    }
 }
