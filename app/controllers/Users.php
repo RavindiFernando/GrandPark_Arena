@@ -377,11 +377,9 @@
                     
                     $data['debugInfo'] .= 'Validation errors: ' . implode(', ', array_keys($errorFields));
         
-                    // Load view with errors
                     $this->view('manager/sessions/addCoaches', $data);
                 }
             } else {
-                // Init data
                 $data = [
                     'name' => '',
                     'specialties' => '',
@@ -403,13 +401,11 @@
                     'profileImage_err' => ''
                 ];
         
-                // Load view
                 $this->view('manager/sessions/addCoaches', $data);
             }
         }
 
         private function sendCoachCredentialsEmail($email, $name, $password) {
-            // Load PHPMailer
             require APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
             require APPROOT . '/libraries/PHPMailer/src/SMTP.php';
             require APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -434,12 +430,10 @@
                         'allow_self_signed' => true
                     )
                 );
-        
-                // Recipients
+
                 $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
                 $mail->addAddress($email, $name);
-                
-                // Content
+
                 $mail->isHTML(true);
                 $mail->Subject = 'Welcome to GPA - Your Coach Account Details';
                 
@@ -496,55 +490,43 @@
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter a password';
                 } elseif (strlen($data['password']) < 8) {
-                    // Check if the password is at least 8 characters long
                     $data['password_err'] = 'Password must be at least 8 characters long';
                 } elseif (!preg_match('/[A-Z]/', $data['password'])) {
-                    // Check if the password contains at least one uppercase letter
                     $data['password_err'] = 'Password must contain at least one uppercase letter';
                 } elseif (!preg_match('/[a-z]/', $data['password'])) {
-                    // Check if the password contains at least one lowercase letter
                     $data['password_err'] = 'Password must contain at least one lowercase letter';
                 } elseif (!preg_match('/\d/', $data['password'])) {
-                    // Check if the password contains at least one number
                     $data['password_err'] = 'Password must contain at least one number';
                 } elseif (!preg_match('/[\W_]/', $data['password'])) {
-                    // Check if the password contains at least one special character (symbol)
                     $data['password_err'] = 'Password must contain at least one special character';
                 } elseif (empty($data['confirm'])) {
-                    // Check if confirm password is empty
                     $data['confirm_err'] = 'Please confirm the password';
                 } elseif ($data['password'] != $data['confirm']) {
-                    // Check if the password and confirm password match
                     $data['confirm_err'] = 'Passwords do not match';
                 }
         
         
-                // Check for consecutive failed login attempts
                 if(isset($_SESSION['login_attempts']) && $_SESSION['login_attempts'] >= 3) {
                     if(time() - $_SESSION['last_login_attempt'] < 300) { // 5 minutes cooldown
                         $data['email_err'] = 'Too many failed attempts. Please try again in 5 minutes';
                         $this->view('components/userlogin', $data);
                         return;
                     } else {
-                        // Reset attempts after cooldown period
                         unset($_SESSION['login_attempts']);
                         unset($_SESSION['last_login_attempt']);
                     }
                 }
         
-                // If no errors found, attempt login
                 if(empty($data['email_err']) && empty($data['password_err'])) {
                     $loggedUser = $this->userModel->login($data['email'], $data['password']);
                     
                     if($loggedUser) {
-                        // Reset login attempts on successful login
                         unset($_SESSION['login_attempts']);
                         unset($_SESSION['last_login_attempt']);
                         
                         $this->createUserSession($loggedUser);
                         die('Access granted');
                     } else {
-                        // Track failed login attempts
                         $_SESSION['login_attempts'] = isset($_SESSION['login_attempts']) ? $_SESSION['login_attempts'] + 1 : 1;
                         $_SESSION['last_login_attempt'] = time();
                         
@@ -572,9 +554,9 @@
                 session_start();
             }
 
-            $_SESSION['user_id'] = $loggedUser->userId;  // Change from $loggedUser['userId'] to $loggedUser->userId
-            $_SESSION['email'] = $loggedUser->email;    // Change from $loggedUser['email'] to $loggedUser->email
-            $_SESSION['user_role'] = $loggedUser->userType; // Optional: depending on your user type needs
+            $_SESSION['user_id'] = $loggedUser->userId;  
+            $_SESSION['email'] = $loggedUser->email;    
+            $_SESSION['user_role'] = $loggedUser->userType; 
             $_SESSION['logged_in'] = true;
 
             session_regenerate_id(true);
@@ -607,7 +589,6 @@
             unset($_SESSION['user_id']);
             unset($_SESSION['user_email']);
             unset($_SESSION['user_role']);
-/*             unset($_SESSION['user_name']); */
             session_destroy();
 
             header('Location: ' . URLROOT . '/users/login');
@@ -908,7 +889,6 @@ public function forgotPassword() {
             'email_err' => ''
         ];
         
-        // Validate Email
         if(empty($data['email'])) {
             $data['email_err'] = 'Please enter email';
         } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
@@ -917,7 +897,6 @@ public function forgotPassword() {
             $data['email_err'] = 'No user found with that email';
         }
         
-        // Make sure errors are empty
         if(empty($data['email_err'])) {
             // Generate token
             $token = bin2hex(random_bytes(32));
@@ -937,7 +916,6 @@ public function forgotPassword() {
                 $this->view('components/forgotPassword', $data);
             }
         } else {
-            // Load view with errors
             $this->view('components/forgotPassword', $data);
         }
     } else {
@@ -1044,12 +1022,12 @@ private function sendResetEmail($email, $token) {
         $mail->SMTPDebug = 2;
         // Server settings
         $mail->isSMTP();
-        $mail->Host = SMTP_HOST;  // This will use the value from your emailConfig.php
+        $mail->Host = SMTP_HOST;
         $mail->SMTPAuth = true;
-        $mail->Username = SMTP_USERNAME;  // This will use the value from your emailConfig.php
-        $mail->Password = SMTP_PASSWORD;  // This will use the value from your emailConfig.php
+        $mail->Username = SMTP_USERNAME;
+        $mail->Password = SMTP_PASSWORD;  
         $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port = SMTP_PORT;  // This will use the value from your emailConfig.php
+        $mail->Port = SMTP_PORT;  
 
         // Disable SSL certificate verification (for development only)
         $mail->SMTPOptions = array(
@@ -1061,7 +1039,7 @@ private function sendResetEmail($email, $token) {
         );
 
         // Recipients
-        $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);  // Using values from emailConfig.php
+        $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME); 
         $mail->addAddress($email);
         
         // Content

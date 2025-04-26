@@ -398,9 +398,7 @@
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $data = json_decode(file_get_contents("php://input"));
                 
-                // Check if the status is valid (this part is not necessary for "mark as paid", so it's removed)
                 if ($this->managerSessionsModel->updateAmountPaid($sessionId)) {
-                    // Respond with success message
                     header('Content-Type: application/json');
                     echo json_encode([
                         'success' => true,
@@ -409,7 +407,6 @@
                     ]);
                     exit();
                 } else {
-                    // Handle failure in updating session
                     header('Content-Type: application/json', true, 500);
                     echo json_encode([
                         'success' => false,
@@ -418,7 +415,6 @@
                     exit();
                 }
             } else {
-                // Method not allowed for non-POST requests
                 header('Content-Type: application/json', true, 405);
                 echo json_encode([
                     'success' => false,
@@ -433,9 +429,7 @@
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $data = json_decode(file_get_contents("php://input"));
                 
-                // Check if the status is valid (this part is not necessary for "mark as paid", so it's removed)
                 if ($this->managerSessionsModel->updateRefundStatus($sessionId)) {
-                    // Respond with success message
                     header('Content-Type: application/json');
                     echo json_encode([
                         'success' => true,
@@ -444,7 +438,6 @@
                     ]);
                     exit();
                 } else {
-                    // Handle failure in updating session
                     header('Content-Type: application/json', true, 500);
                     echo json_encode([
                         'success' => false,
@@ -453,7 +446,6 @@
                     exit();
                 }
             } else {
-                // Method not allowed for non-POST requests
                 header('Content-Type: application/json', true, 405);
                 echo json_encode([
                     'success' => false,

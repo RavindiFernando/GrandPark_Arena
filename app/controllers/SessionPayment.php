@@ -75,12 +75,10 @@ class SessionPayment extends Controller {
         try {
             // Initialize Stripe
             \Stripe\Stripe::setApiKey('sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg');
-            
-            // Retrieve the session from Stripe
+
             $session = \Stripe\Checkout\Session::retrieve($_GET['session_id']);
             
             if ($session->payment_status === 'paid') {
-                // Check if pending bookings exist in session
                 if (!isset($_SESSION['pending_bookings']) || empty($_SESSION['pending_bookings'])) {
                     /* flash('payment_message', 'Your booking session has expired. Please try booking again.', 'alert alert-danger'); */
                     redirect('privateCoaching');
@@ -90,25 +88,18 @@ class SessionPayment extends Controller {
                 $bookings = $_SESSION['pending_bookings'];
                 $transactionId = $session->payment_intent;
 
-                // Load required models
-                /* $playerModel = $this->model('M_Player');
-                $smsNotification = new SMSNotification(); */
                 
                 $successCount = 0;
                 $failedBookings = [];
                 $skippedBookings = [];
                 $totalCount = count($bookings);
                 
-                // Process each booking independently
                 foreach ($bookings as $index => $booking) {
                     try {
-                        // Set amount paid to total amount
                         $booking['amountPaid'] = $booking['totalAmount'];
                         
-                        // Create a unique transaction ID for each booking
                         $uniqueTransactionId = substr($transactionId, 0, 80) . '-' . ($index + 1);
                         
-                        // Check if slot is already booked
                         $db = new Database();
                         $db->query('SELECT COUNT(*) as count FROM privateSession 
                                   WHERE date = :date AND startTime = :startTime 
@@ -120,12 +111,10 @@ class SessionPayment extends Controller {
                         $result = $db->single();
                         
                         if ($result && isset($result->count) && $result->count > 0) {
-                            // Slot is already booked - mark as skipped
                             $skippedBookings[] = $booking;
                             continue;
                         }
                         
-                        // Process this booking with its own transaction ID
                         $sessionId = $this->privateCoachingModel->addPrivateSession($booking, $uniqueTransactionId);
                         
                         if ($sessionId) {
@@ -160,7 +149,6 @@ class SessionPayment extends Controller {
                     }
                 }
                 
-                // Clear pending bookings from session
                 unset($_SESSION['pending_bookings']);
                 
                 // Handle results
@@ -179,7 +167,7 @@ class SessionPayment extends Controller {
                     'successCount' => $successCount,
                     'totalCount' => $totalCount,
                     'skippedCount' => count($skippedBookings),
-                    'email_sent' => true // Add this flag to indicate emails were sent
+                    'email_sent' => true 
                 ];
                 
                 // If there were skipped bookings, add a message
@@ -207,11 +195,10 @@ class SessionPayment extends Controller {
  * @return bool True if emails sent successfully, false otherwise
  */
 private function sendBookingEmails($booking, $sessionId) {
-    // Load required models to get user details
+
     $playerModel = $this->model('M_Player');
     $coachModel = $this->model('M_Coaches');
     
-    // Get player and coach details
     $player = $playerModel->getPlayerById($booking['playerId']);
     $coach = $coachModel->getCoachById($booking['coachId']);
     
@@ -219,12 +206,10 @@ private function sendBookingEmails($booking, $sessionId) {
         return false;
     }
     
-    // Format date and time for display
     $bookingDate = date('l, F j, Y', strtotime($booking['date']));
     $startTime = date('g:i A', strtotime($booking['startTime']));
     $endTime = date('g:i A', strtotime($booking['startTime'] . ' + 1 hour'));
     
-    // Send email to player
     $playerEmailSent = $this->sendPlayerBookingEmail(
         $player->email,
         $player->firstName,
@@ -237,7 +222,6 @@ private function sendBookingEmails($booking, $sessionId) {
         $booking['totalAmount']
     );
     
-    // Send email to coach
     $coachEmailSent = $this->sendCoachBookingEmail(
         $coach->email,
         $coach->name,
@@ -252,11 +236,9 @@ private function sendBookingEmails($booking, $sessionId) {
     return $playerEmailSent && $coachEmailSent;
 }
 
-/**
- * Send booking confirmation email to player
- */
+
 private function sendPlayerBookingEmail($email, $playerName, $coachName, $sessionId, $date, $startTime, $endTime, $venue, $amount) {
-    // Load PHPMailer
+
     require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
     require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
     require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -359,9 +341,6 @@ private function sendPlayerBookingEmail($email, $playerName, $coachName, $sessio
     }
 }
 
-/**
- * Send booking notification email to coach
- */
 private function sendCoachBookingEmail($email, $coachName, $playerName, $sessionId, $date, $startTime, $endTime, $venue) {
     // Load PHPMailer
     require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';

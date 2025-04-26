@@ -35,7 +35,7 @@
                     exit();
                 }
         
-                $user_id = $_SESSION['user_id']; // Get userId from session
+                $user_id = $_SESSION['user_id']; 
                 $data = json_decode(file_get_contents("php://input"));
         
                 if ($data && isset($data->status) && $data->status === 'Cancelled' && isset($data->reason) && isset($data->refundRate)) {
@@ -46,10 +46,8 @@
                     $result = $this->playerSessionsModel->cancelSessionWithReason($sessionId, $reason, $user_id, $refundRate);
                     
                     if ($result['success']) {
-                        // Session was cancelled, now send email notifications
                         $sessionInfo = $this->playerSessionsModel->getSessionById($sessionId);
                         
-                        // Only proceed with email if we have session info
                         if ($sessionInfo) {
                             $refundAmount = $sessionInfo->amountPaid * $refundRate;
                             
@@ -124,22 +122,10 @@
             }
             exit();
         }
-        /* public function cancelPending($sessionId)
-        {
-            // Call the model function to delete the item
-            if ($this->playerSessionsModel->deletePendingSession($sessionId)) {
-                header('Content-Type: application/json');
-                echo json_encode(['success' => true]);
-                exit;
-            } else {
-                header('Content-Type: application/json');
-                echo json_encode(['success' => false, 'message' => 'Database deletion failed']);
-                exit;
-            }
-        } */
+        
 
         private function sendCancellationEmail($email, $coachName, $playerName, $date, $startTime, $venue, $reason, $refundRate) {
-            // Load PHPMailer
+
             require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
             require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
             require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -148,7 +134,6 @@
             $mail = new PHPMailer\PHPMailer\PHPMailer(true);
             
             try {
-                // Format date and time for display
                 $sessionDate = date('l, F j, Y', strtotime($date));
                 $sessionTime = date('g:i A', strtotime($startTime));
                 
@@ -250,11 +235,9 @@
             $mail = new PHPMailer\PHPMailer\PHPMailer(true);
             
             try {
-                // Format date and time for display
                 $sessionDate = date('l, F j, Y', strtotime($date));
                 $sessionTime = date('g:i A', strtotime($startTime));
                 
-                // Determine session type for display
                 $sessionTypeDisplay = $sessionType;
                 if (strpos(strtolower($sessionType), 'coaching') !== false) {
                     $sessionTypeText = "Private Coaching Session";
@@ -262,7 +245,6 @@
                     $sessionTypeText = "Net Booking";
                 }
                 
-                // Refund information
                 $refundText = "";
                 if ($refundRate > 0) {
                     $refundText = "<p><strong>Refund Amount:</strong> Rs." . number_format($refundAmount, 2) . " (" . ($refundRate * 100) . "% of your payment)</p>
@@ -271,7 +253,6 @@
                     $refundText = "<p><strong>Refund:</strong> No refund is applicable as per our cancellation policy.</p>";
                 }
                 
-                // Server settings
                 $mail->isSMTP();
                 $mail->Host = SMTP_HOST;
                 $mail->SMTPAuth = true;
