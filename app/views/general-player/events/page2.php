@@ -657,7 +657,7 @@
 
     <div class="booking-form-container">
         <div class="booking-form">
-            <h2>Request for Reserve Outdoor Space</h2>
+            <h2>Request for Outdoor Reservations</h2>
 
                    
 
