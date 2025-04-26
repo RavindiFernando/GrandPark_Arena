@@ -25,7 +25,7 @@ class M_AcademyPayment {
         $this->db->bind(':payment_method', $paymentData['payment_method']);
         $this->db->bind(':transaction_id', $paymentData['transaction_id']);
         $this->db->bind(':payment_status', 'Completed');
-    
+
         return $this->db->execute();
     }
 

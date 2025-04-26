@@ -281,6 +281,7 @@ public function deleteTeam() {
                             .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #777; }
                         </style>
                     </head>
+
                     <body>
                         <div class="container">
                             <div class="header">
