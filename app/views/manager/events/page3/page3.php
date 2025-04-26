@@ -155,6 +155,7 @@
     max-width: 1205px;
     margin: 100px auto; /* Added top margin */
     margin-right: 120px;
+    
     background-color: black;
     padding: 20px;
     border-radius: 10px;
@@ -174,7 +175,7 @@
     margin-bottom: 10px;
     height: 10vh;
     border-radius: 5px;
-    padding: 0px 10px;
+    padding: 0px 20px;
     color:white;
 }  
 
@@ -518,9 +519,10 @@ function filterByDate() {
                     <div class="table-header">
                     
                         
-                        
+                        <span class="wspan02">Id</span>
                         <span class="wspan02">Name</span>
-                        <span class="span01">Email</span>
+                        <span class="wspan02">Contact No</span>
+                        <!--<span class="span01">Email</span>-->
                         
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
@@ -565,8 +567,10 @@ if (!empty($data['bookings'])):
 ?>
             <div class="table-row2">
                 <!-- Your existing row content -->
+                <span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
-                <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
+                <span class="k1"><?php echo htmlspecialchars($booking->contact); ?></span>
+                <!--<span class="k"><?php echo htmlspecialchars($booking->email); ?></span>-->
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
                     <?php echo htmlspecialchars($booking->date); ?>
@@ -598,7 +602,7 @@ if (!$hasPendingBookings): ?>
     <!-- Popup Modal -->
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
-            <p>Are you sure you want to accept <span id="event-id2"></span>?</p>
+            <p>Are you sure you want to mark as paid <span id="event-id2"></span>?</p>
             <div class="modal-buttons">
                 
                 <button id="confirmYes" class="confirm-button yes-button">Yes</button>
