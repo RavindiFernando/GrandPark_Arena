@@ -14,8 +14,7 @@
             $venues = $this->manageScheduleModel->getVenues();
 
             $data = [ 'slots' => $slots, 'sessions' => $sessions, 'events' => $events, 'venues' => $venues ];
-
-            // Load the view
+#
             $this->view('manager/manageSchedule', $data);
         }
 
@@ -31,21 +30,18 @@
                 echo json_encode(['success' => false, 'message' => 'Invalid JSON data received']);
                 return;
             }
-            
-            // Validate request structure
+
             if (!isset($data['add']) || !isset($data['delete'])) {
                 echo json_encode(['success' => false, 'message' => 'Invalid data format: missing add or delete']);
                 return;
             }
             
-            
-            // Track success/failure counts
+     
             $addSuccess = 0;
             $addFail = 0;
             $deleteSuccess = 0;
             $deleteFail = 0;
             
-            // Process slots to add
             foreach ($data['add'] as $slot) {
                 
                 if ($this->manageScheduleModel->addSlot($slot)) {
@@ -55,7 +51,6 @@
                 }
             }
             
-            // Process slots to delete
             foreach ($data['delete'] as $slot) {
                 
                 if ($this->manageScheduleModel->removeSlot($slot)) {
@@ -65,7 +60,6 @@
                 }
             }
             
-            // Prepare response message
             $message = "";
             if ($addSuccess > 0) {
                 $message .= "Added $addSuccess slot(s). ";

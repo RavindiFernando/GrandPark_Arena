@@ -7,14 +7,13 @@
 
         public function index(){
             $coachId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
-            // Fetch all inventory items
-/*             $pendingSessions = $this->coachSessionsModel->getPendingCoachSessions($coachId);
- */            $upcomingSessions = $this->coachSessionsModel->getUpcomingCoachSessions($coachId);
+
+            $upcomingSessions = $this->coachSessionsModel->getUpcomingCoachSessions($coachId);
             $completedSessions = $this->coachSessionsModel->getCompletedCoachSessions($coachId);
             $cancelledSessions = $this->coachSessionsModel->getCancelledCoachSessions($coachId);
 
             $data = [
-                /* 'pendingSessions' => $pendingSessions, */
+                
                 'upcomingSessions' => $upcomingSessions,
                 'completedSessions' => $completedSessions,
                 'cancelledSessions' => $cancelledSessions
@@ -77,7 +76,7 @@
         
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!isset($_SESSION['user_id'])) {
-                    http_response_code(401); // Unauthorized
+                    http_response_code(401); 
                     echo json_encode([
                         'success' => false,
                         'message' => 'User is not logged in.'
@@ -85,22 +84,20 @@
                     exit();
                 }
         
-                $user_id = $_SESSION['user_id']; // Get userId from session
+                $user_id = $_SESSION['user_id'];
                 $data = json_decode(file_get_contents("php://input"));
         
                 if ($data && isset($data->status) && $data->status === 'Cancelled' && isset($data->reason)  ) {
                     $reason = $data->reason;
-                    // Use a transaction to ensure both operations succeed together
+
                     $result = $this->coachSessionsModel->cancelSessionWithReason($sessionId, $reason, $user_id);
                     
                     if ($result['success']) {
-                        // Session was cancelled, now send email notification to the player
+
                         $sessionInfo = $this->coachSessionsModel->getSessionById($sessionId);
                         
-                        // Only proceed with email if we have session info
                         if ($sessionInfo) {
 
-                            // Send cancellation email if session has email
                             if (property_exists($sessionInfo, 'email') && !empty($sessionInfo->email)) {
                                 $emailSent = $this->sendCancellationEmail(
                                     $sessionInfo->email,
@@ -113,7 +110,6 @@
                                 );
                                 
                                 if (!$emailSent) {
-                                    // Log the error but don't fail the request
                                     error_log("Failed to send cancellation email to player: {$sessionInfo->email}");
                                 }
                             }
@@ -149,7 +145,7 @@
         }
         
         private function sendCancellationEmail($email, $playerName, $coachName, $date, $startTime, $venue, $reason) {
-            // Load PHPMailer
+
             require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
             require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
             require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -158,7 +154,6 @@
             $mail = new PHPMailer\PHPMailer\PHPMailer(true);
             
             try {
-                // Format date and time for display
                 $sessionDate = date('l, F j, Y', strtotime($date));
                 $sessionTime = date('g:i A', strtotime($startTime));
                 
@@ -171,7 +166,6 @@
                 $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
                 $mail->Port = SMTP_PORT;
                 
-                // Disable SSL certificate verification (for development only)
                 $mail->SMTPOptions = array(
                     'ssl' => array(
                         'verify_peer' => false,
@@ -184,7 +178,6 @@
                 $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
                 $mail->addAddress($email);
                 
-                // Content
                 $mail->isHTML(true);
                 $mail->Subject = 'Grand Park Arena - Session Cancellation Notice';
                 

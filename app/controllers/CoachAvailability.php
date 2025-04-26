@@ -17,7 +17,6 @@
             $availability = $this->coachAvailabilityModel->getAvailability($coachId);
             $upcomingSessions = $this->coachAvailabilityModel->getUpcomingCoachSessions($coachId);
 
-           /*  $upcomingSessions = $this->coachAvailabilityModel->getUpcomingCoachSessions($coachId); */
             $data = ['availability' => $availability, 'upcomingSessions' => $upcomingSessions];
 
             // Load the view
@@ -37,7 +36,6 @@
                 return;
             }
             
-            // Validate request structure
             if (!isset($data['add']) || !isset($data['delete'])) {
                 echo json_encode(['success' => false, 'message' => 'Invalid data format: missing add or delete']);
                 return;
@@ -49,15 +47,14 @@
                 return;
             }
             
-            // Track success/failure counts
             $addSuccess = 0;
             $addFail = 0;
             $deleteSuccess = 0;
             $deleteFail = 0;
             
-            // Process slots to add
+
             foreach ($data['add'] as $slot) {
-                $slot['coachId'] = $coachId; // Ensure coachId is set correctly
+                $slot['coachId'] = $coachId; 
                 
                 if ($this->coachAvailabilityModel->addAvailability($slot)) {
                     $addSuccess++;
@@ -66,7 +63,6 @@
                 }
             }
             
-            // Process slots to delete
             foreach ($data['delete'] as $slot) {
                 $slot['coachId'] = $coachId; // Ensure coachId is set correctly
                 
@@ -77,7 +73,6 @@
                 }
             }
             
-            // Prepare response message
             $message = "";
             if ($addSuccess > 0) {
                 $message .= "Added $addSuccess slot(s). ";

@@ -2,17 +2,14 @@
 class Debug extends Controller {
    
     public function process() {
-        // Enable direct output
         header('Content-Type: text/html');
         
         echo "<h1>Processing Test Bookings</h1>";
         echo "<pre>";
         
-        // Create test bookings if none exist
         if (!isset($_SESSION['pending_bookings']) || empty($_SESSION['pending_bookings'])) {
             echo "Creating test bookings...\n";
-            
-            // Create sample test data
+
             $_SESSION['pending_bookings'] = [
                 [
                     'playerId' => 'P0010',
@@ -46,8 +43,7 @@ class Debug extends Controller {
         
         echo "Found " . count($bookings) . " bookings to process\n";
         echo "Using test transaction ID: " . $testTransactionId . "\n\n";
-        
-        // Process each booking individually with detailed output
+
         $successCount = 0;
         $failedBookings = [];
         
@@ -55,20 +51,16 @@ class Debug extends Controller {
             echo "======= PROCESSING BOOKING #" . ($index + 1) . " =======\n";
             echo "Booking details:\n";
             print_r($booking);
-            
-            // Create a unique transaction ID for each booking
+
             $uniqueTransactionId = $testTransactionId . '-' . ($index + 1);
             echo "Using transaction ID: " . $uniqueTransactionId . "\n";
             
             try {
-                // Direct database operations for clarity
                 $db = new Database();
                 
-                // Generate a unique reference code
                 $bookingRef = 'REF-' . uniqid() . '-' . rand(1000, 9999);
                 echo "Generated booking reference: " . $bookingRef . "\n";
                 
-                // Check if this slot is already booked
                 $db->query('SELECT COUNT(*) as count FROM privateSession 
                            WHERE date = :date AND startTime = :startTime 
                            AND venue = :venue AND status NOT IN ("Completed", "Cancelled")');
@@ -86,7 +78,6 @@ class Debug extends Controller {
                 
                 echo "Slot is available. Proceeding with insertion...\n";
                 
-                // Insert private session
                 $query = 'INSERT INTO privateSession (coachId, playerId, date, startTime, venue, status, type, totalAmount, amountPaid, referenceCode) 
                          VALUES (:coachId, :playerId, :date, :startTime, :venue, :status, :type, :totalAmount, :amountPaid, :referenceCode)';
                 
@@ -110,7 +101,6 @@ class Debug extends Controller {
                 if (!$result) {
                     echo "ERROR inserting private session: PDO error\n";
                     
-                    // Try to get error info
                     try {
                         $errorInfo = $db->stmt->errorInfo();
                         echo "PDO Error Info: " . print_r($errorInfo, true) . "\n";
@@ -124,7 +114,6 @@ class Debug extends Controller {
                 
                 echo "Private session inserted successfully\n";
                 
-                // Get the generated ID
                 $db->query('SELECT privateSessionId FROM privateSession WHERE referenceCode = :referenceCode');
                 $db->bind(':referenceCode', $bookingRef);
                 $db->execute();
@@ -139,22 +128,19 @@ class Debug extends Controller {
                 $privateSessionId = $sessionResult->privateSessionId;
                 echo "Retrieved privateSessionId: " . $privateSessionId . "\n";
                 
-                // Get the highest payment ID - FIXED VERSION
+
                 $db->query('SELECT MAX(CAST(SUBSTRING(paymentId, 4) AS UNSIGNED)) as maxId FROM sessionPayment');
                 $db->execute();
                 $maxResult = $db->single();
                 
-                // Generate the next payment ID
                 $nextId = 1;
                 if ($maxResult && isset($maxResult->maxId) && $maxResult->maxId > 0) {
                     $nextId = $maxResult->maxId + 1;
                 }
                 
-                // Format the payment ID with leading zeros
                 $paymentId = 'PAY' . str_pad($nextId, 6, '0', STR_PAD_LEFT);
                 echo "Generated payment ID: " . $paymentId . "\n";
                 
-                // Insert payment record WITH explicit payment ID
                 $paymentQuery = 'INSERT INTO sessionPayment (paymentId, privateSessionId, playerId, amount, paymentDate, paymentStatus, transactionId) 
                             VALUES (:paymentId, :privateSessionId, :playerId, :amount, :paymentDate, :paymentStatus, :transactionId)';
                 
@@ -175,7 +161,6 @@ class Debug extends Controller {
                 if (!$paymentResult) {
                     echo "ERROR inserting payment record: PDO error\n";
                     
-                    // Try to get error info
                     try {
                         $errorInfo = $db->stmt->errorInfo();
                         echo "PDO Error Info: " . print_r($errorInfo, true) . "\n";
@@ -199,7 +184,6 @@ class Debug extends Controller {
             echo "======= FINISHED PROCESSING BOOKING #" . ($index + 1) . " =======\n\n";
         }
         
-        // Summary
         echo "SUMMARY:\n";
         echo "Total bookings: " . count($bookings) . "\n";
         echo "Successful: " . $successCount . "\n";
@@ -215,7 +199,7 @@ class Debug extends Controller {
         
         echo "</pre>";
         
-        // Add a link to go back to the debug page
+
         echo "<a href='/GPA-FrontEnd/debug/log'>Back to Debug Log</a>";
     }
 }

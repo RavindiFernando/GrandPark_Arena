@@ -6,7 +6,6 @@ class VenueManagement extends Controller {
         $this->venueModel = $this->model('M_VenueManagement');
     }
 
-    // Main view
     public function index() {
         try {
             $venues = $this->venueModel->getVenues();
@@ -18,16 +17,13 @@ class VenueManagement extends Controller {
             $this->view('admin/venueManagement', $data);
             
         } catch (Exception $e) {
-            // Handle error appropriately
             $data = ['error' => 'Unable to fetch venues: ' . $e->getMessage()];
             $this->view('errors/error', $data);
         }
     }
     
-    // Add venue
     public function add() {
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Process form
             
             // Sanitize POST data
             $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
@@ -40,12 +36,10 @@ class VenueManagement extends Controller {
                 'price_err' => ''
             ];
             
-            // Validate name
             if(empty($data['name'])) {
                 $data['name_err'] = 'Please enter venue name';
             }
             
-            // Validate price
             if(empty($data['price'])) {
                 $data['price_err'] = 'Please enter price. Enter 0 if it is hourly based.';
             } elseif(!is_numeric($data['price']) || $data['price'] < 0) {
@@ -78,8 +72,7 @@ class VenueManagement extends Controller {
             $this->view('admin/venueManagement', $data);
         }
     }
-    
-    // Delete venue
+ 
     public function delete($id) {
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
             if($this->venueModel->deleteVenue($id)) {
@@ -96,7 +89,6 @@ class VenueManagement extends Controller {
     // API methods for AJAX requests
     
     public function getAll() {
-        // Set headers for JSON response
         header('Content-Type: application/json');
         
         try {

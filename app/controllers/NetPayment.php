@@ -25,13 +25,11 @@ class NetPayment extends Controller {
             return;
         }
 
-        // Calculate total amount
         $totalAmount = 0;
         foreach ($bookings['bookings'] as $booking) {
             $totalAmount += $booking['totalAmount'];
         }
 
-        // Store booking data in session for later use
         $_SESSION['pending_net_bookings'] = $bookings['bookings'];
 
         // Initialize Stripe API
@@ -81,7 +79,6 @@ class NetPayment extends Controller {
             $session = \Stripe\Checkout\Session::retrieve($_GET['session_id']);
             
             if ($session->payment_status === 'paid') {
-                // Check if pending bookings exist in session
                 if (!isset($_SESSION['pending_net_bookings']) || empty($_SESSION['pending_net_bookings'])) {
 /*                     flash('payment_message', 'Your booking session has expired. Please try booking again.', 'alert alert-danger');
  */                    redirect('netBooking');
@@ -96,13 +93,10 @@ class NetPayment extends Controller {
                 $skippedBookings = [];
                 $totalCount = count($bookings);
                 
-                // Process each booking independently
                 foreach ($bookings as $index => $booking) {
                     try {
-                        // Create a unique transaction ID for each booking
                         $uniqueTransactionId = substr($transactionId, 0, 80) . '-' . ($index + 1);
                         
-                        // Check if slot is already booked
                         $db = new Database();
                         $db->query('SELECT COUNT(*) as count FROM privateSession 
                                   WHERE date = :date AND startTime = :startTime 
@@ -114,12 +108,10 @@ class NetPayment extends Controller {
                         $result = $db->single();
                         
                         if ($result && isset($result->count) && $result->count > 0) {
-                            // Slot is already booked - mark as skipped
                             $skippedBookings[] = $booking;
                             continue;
                         }
                         
-                        // Process this booking with its own transaction ID
                         $sessionId = $this->netBookingModel->addNetBooking($booking, $uniqueTransactionId);
                         
                         if ($sessionId) {
@@ -140,10 +132,8 @@ class NetPayment extends Controller {
                     }
                 }
                 
-                // Clear pending bookings from session
                 unset($_SESSION['pending_net_bookings']);
                 
-                // Handle results
                 if ($successCount === 0 && count($skippedBookings) === 0) {
                     // All bookings failed - critical error
                     flash('payment_message', 'Your payment was successful, but we encountered an issue processing your bookings. Our team has been notified and will contact you shortly.', 'alert alert-warning');
@@ -163,7 +153,6 @@ class NetPayment extends Controller {
                     'email_sent' => true // Add this flag to indicate emails were sent
                 ];
                 
-                // If there were skipped bookings, add a message
                 if (!empty($skippedBookings)) {
                     $viewData['skipped_message'] = 'Some of your requested slots were already booked and could not be processed.';
                 }
@@ -183,22 +172,18 @@ class NetPayment extends Controller {
     }
 
     private function sendBookingEmails($booking, $sessionId) {
-        // Load required models to get user details
         $playerModel = $this->model('M_Player');
         
-        // Get player and coach details
         $player = $playerModel->getPlayerById($booking['playerId']);
         
         if (!$player) {
             return false;
         }
         
-        // Format date and time for display
         $bookingDate = date('l, F j, Y', strtotime($booking['date']));
         $startTime = date('g:i A', strtotime($booking['startTime']));
         $endTime = date('g:i A', strtotime($booking['startTime'] . ' + 1 hour'));
         
-        // Send email to player
         $playerEmailSent = $this->sendPlayerBookingEmail(
             $player->email,
             $player->firstName,
@@ -215,7 +200,7 @@ class NetPayment extends Controller {
     
 
     private function sendPlayerBookingEmail($email, $playerName, $sessionId, $date, $startTime, $endTime, $venue, $amount) {
-        // Load PHPMailer
+
         require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
         require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
         require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -223,7 +208,6 @@ class NetPayment extends Controller {
         $mail = new PHPMailer\PHPMailer\PHPMailer(true);
         
         try {
-            // Server settings
             $mail->isSMTP();
             $mail->Host = SMTP_HOST;
             $mail->SMTPAuth = true;
@@ -232,7 +216,6 @@ class NetPayment extends Controller {
             $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port = SMTP_PORT;
             
-            // Disable SSL certificate verification (for development only)
             $mail->SMTPOptions = array(
                 'ssl' => array(
                     'verify_peer' => false,
