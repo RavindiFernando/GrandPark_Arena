@@ -20,6 +20,7 @@ class Team extends Controller {
     }
     
     // Register a new team
+    // Register a new team
     public function register() {
         $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -97,8 +98,14 @@ class Team extends Controller {
                     
                 // If no errors, add the team
                 if ($this->teamModel->addTeam($data, $playerId)) {
-                    //flash('team_message', 'Team registered successfully!');
-                    redirect('teams/index');
+                    // Check if this is an AJAX request
+                    if (isset($_POST['ajax_submit']) && $_POST['ajax_submit'] === '1') {
+                        // For AJAX requests, we return the same page (with empty error fields)
+                        $this->view('guest/Tournaments/teamRegistration', $data);
+                    } else {
+                        // For normal form submission, redirect as before
+                        redirect('teams/index');
+                    }
                 } else {
                     // Database error
                     $data['db_err'] = 'Something went wrong. Please try again.';
@@ -115,7 +122,7 @@ class Team extends Controller {
             $this->view('guest/Tournaments/teamRegistration', $data);
         }
     }
-    
+        
     // Show all pending teams
     public function pendingTeams() {
         $teams = $this->teamModel->getPendingTeams();
