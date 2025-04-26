@@ -171,8 +171,8 @@ class TournamentController extends Controller {
                 
                 // Update tournament and redirect on success
                 if ($this->tournamentModel->updateTournament($data)) {
-                    flash('tournament_message', 'Tournament updated successfully');
-                    redirect('tournaments/upcoming');
+                    // flash('tournament_message', 'Tournament updated successfully');
+                    redirect('tournaments/Table_scheduleMatch');
                     return;
                 } else {
                     $data['db_err'] = 'Something went wrong. Please try again.';
@@ -201,7 +201,7 @@ class TournamentController extends Controller {
                 // Set flash message for error
                 flash('tournament_message', 'Something went wrong, tournament could not be deleted', 'alert alert-danger');
             }
-            redirect('tournaments/upcoming');
+            redirect('tournaments/Table_scheduleMatch');
             return;
         }
         
