@@ -594,7 +594,7 @@ function filterByDate() {
                     <div class="table-header">
                     
                         
-                    <span class="span01">Id</span>
+                    <!--<span class="span01">Id</span>-->
                         <span class="wspan02">Name</span>
                         <span class="span01">Contact No</span>
                         
@@ -618,7 +618,7 @@ function filterByDate() {
             $hasCancelledBookings = true;
     ?>
             <div class="table-row2">
-            <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
+            <!--<span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>-->
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->contact); ?></span>
                 <!--<span class="k"><?php echo htmlspecialchars($booking->email); ?></span>-->
