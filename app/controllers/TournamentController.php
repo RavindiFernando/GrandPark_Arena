@@ -65,7 +65,7 @@ class TournamentController extends Controller {
                 
                 // Create tournament and redirect on success
                 if ($this->tournamentModel->createTournament($data)) {
-                    flash('tournament_message', 'Tournament created successfully');
+                    // flash('tournament_message', 'Tournament created successfully');
                     redirect('tournaments/upcoming');
                     exit; // Ensure script ends after redirect
                 } else {
@@ -196,7 +196,7 @@ class TournamentController extends Controller {
             // If confirmed, delete the tournament
             if ($this->tournamentModel->deleteTournament($id)) {
                 // Set flash message for success
-                flash('tournament_message', 'Tournament deleted successfully');
+                // flash('tournament_message', 'Tournament deleted successfully');
             } else {
                 // Set flash message for error
                 flash('tournament_message', 'Something went wrong, tournament could not be deleted', 'alert alert-danger');
