@@ -32,16 +32,18 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #c01d3e, #9b0000);
+            background: linear-gradient(90deg, #333333, #444444);
         }
 
         .delete-container h2 {
-            color: #c01d3e;
+            color: #ffffff;
             margin-bottom: 25px;
             font-size: 28px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+            border-bottom: 2px solid #444;
+            padding-bottom: 12px;
         }
 
         .tournament-info {
@@ -50,7 +52,7 @@
             background-color: #252525;
             border-radius: 8px;
             text-align: left;
-            border-left: 4px solid #c01d3e;
+            border-left: 4px solid #555555;
         }
 
         .tournament-info p {
@@ -65,14 +67,19 @@
         }
 
         .warning-text {
-            color: #c01d3e;
+            color: #f0f0f0;
             font-weight: 600;
             margin: 25px 0;
             font-size: 18px;
             padding: 15px;
-            background-color: rgba(192, 29, 62, 0.1);
+            background-color: rgba(85, 85, 85, 0.2);
             border-radius: 8px;
-            border: 1px dashed #c01d3e;
+            border: 1px dashed #555;
+        }
+
+        .warning-text span {
+            color: #e57373;
+            font-weight: 700;
         }
 
         .button-group {
@@ -102,9 +109,9 @@
         }
 
         .delete-button {
-            background-color: #c01d3e;
+            background-color: #555555;
             color: white;
-            border: none;
+            border: 1px solid #777;
             position: relative;
             overflow: hidden;
         }
@@ -116,7 +123,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
             transition: 0.5s;
         }
 
@@ -127,24 +134,30 @@
         }
 
         .delete-button:hover {
-            background-color: #9b0000;
+            background-color: #777;
+            border-color: #aaa;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(192, 29, 62, 0.3);
+            box-shadow: 0 4px 12px rgba(85, 85, 85, 0.3);
         }
 
         .delete-button:hover::after {
             left: 100%;
         }
 
+        /* Subtle red accent on delete button hover */
+        .delete-button:hover {
+            box-shadow: 0 4px 12px rgba(229, 115, 115, 0.2);
+            border-color: #e57373;
+        }
+
         /* Animation for emphasis */
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-            100% { transform: scale(1); }
+        @keyframes subtle-appear {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         .delete-container {
-            animation: pulse 0.5s ease-in-out;
+            animation: subtle-appear 0.4s ease-out;
         }
     </style>
 </head>
@@ -166,10 +179,10 @@
         <p><strong>End Date:</strong> <?php echo $data['tournament']->endDate; ?></p>
     </div>
     
-    <p class="warning-text">Are you sure you want to delete this tournament? This action cannot be undone.</p>
+    <p class="warning-text">Are you sure you want to delete this tournament? <span>This action cannot be undone.</span></p>
     
     <div class="button-group">
-        <a href="<?php echo URLROOT; ?>/tournaments/upcoming" class="cancel-button">Cancel</a>
+        <a href="<?php echo URLROOT; ?>/tournaments/Table_scheduleMatch" class="cancel-button">Cancel</a>
         <form action="<?php echo URLROOT; ?>/TournamentController/delete/<?php echo $data['tournament']->tournamentID; ?>" method="POST">
             <button type="submit" class="delete-button">Delete Tournament</button>
         </form>
