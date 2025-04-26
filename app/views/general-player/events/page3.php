@@ -739,7 +739,7 @@ function filterByDate() {
     
         <!-- Display button that shows refund popup -->
         <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
-    To Be Collect
+    To be collected
 </button>
 <?php endif; ?></div>
                     
