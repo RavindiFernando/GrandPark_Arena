@@ -713,6 +713,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
+                    
                         <span class="wspan02">Name</span>
                         <span class="wspan02">Contact</span>
                         <span class="span01">Email</span>
@@ -760,6 +761,7 @@ if (!empty($data['bookings'])):
 ?>
             <div class="table-row2">
                 <!-- Row content -->
+                
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->contact); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->email); ?></span>
@@ -796,6 +798,7 @@ if (!$pendingBookingsExist):
     <!-- Previous Bookings content -->
     <div class="booking-table">
         <div class="table-header1">
+           
             <span class="span02">Name</span>
             <span class="span03">Contact</span>
             <span class="span04">Email</span>
@@ -813,6 +816,7 @@ if (!$pendingBookingsExist):
                     $acceptedBookingsExist = true;
         ?>
                     <div class="table-row1">
+                    
                         <span class="k2"><?php echo htmlspecialchars($booking->name); ?></span>
                         <span class="k5"><?php echo htmlspecialchars($booking->contact); ?></span>
                         <span class="k4"><?php echo htmlspecialchars($booking->email); ?></span>
@@ -839,10 +843,11 @@ if (!$pendingBookingsExist):
 <div id="decline-content" class="tab-content">
     <div class="booking-table">
         <div class="table-header">
+        
             <span class="vspan1">Name</span>
             <span class="vspan2">Contact No</span>
             <span class="vspan3">Email</span>
-            <span class="vspan4">Event Type</span>
+            <span class="vspan4">Type</span>
             <span class="vspan5">Date</span>
             <span class="vspan6">Time</span>
             <span class="span3">Amount Paid</span>
@@ -856,6 +861,7 @@ if (!$pendingBookingsExist):
                     $paidBookingsExist = true;
         ?>
                     <div class="table-row1">
+                    
                         <span><?php echo htmlspecialchars($booking->name); ?></span>
                         <span><?php echo htmlspecialchars($booking->contact); ?></span>
                         <span><?php echo htmlspecialchars($booking->email); ?></span>
@@ -882,10 +888,11 @@ if (!$pendingBookingsExist):
 <div id="declined-content" class="tab-content">
     <div class="booking-table">
         <div class="table-header">
+            
             <span class="vspan1">Name</span>
             <span class="vspan2">Contact No</span>
             <span class="vspan3">Email</span>
-            <span class="vspan4">Event Type</span>
+            <span class="vspan4">Type</span>
             <span class="vspan5">Date</span>
             <span class="vspan6">Time</span>
             <span class="span3">Amount</span>
@@ -900,6 +907,7 @@ if (!$pendingBookingsExist):
                     $declinedBookingsExist = true;
         ?>
                     <div class="table-row1">
+                    
                         <span><?php echo htmlspecialchars($booking->name); ?></span>
                         <span><?php echo htmlspecialchars($booking->contact); ?></span>
                         <span><?php echo htmlspecialchars($booking->email); ?></span>

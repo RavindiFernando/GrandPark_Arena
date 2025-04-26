@@ -62,11 +62,11 @@
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/inventory"> <span class="navbar-text">Academy Store</span></a></li>
-                            <li><a href="/Gpa-frontend/pages/manageracschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="/Gpa-frontend/pages/paymenthistory"> <span class="navbar-text">Payments</span></a></li>
-                            <li><a href="/Gpa-frontend/pages/managerorderhistory"> <span class="navbar-text">Order History</span></a></li>
-                           <li><a href="/GPA-FrontEnd/coachAllocation"> <span class="navbar-text">Coach Allocation</span></a></li>
+                            <li><a href="/Gpa-frontend/inventory"> <span class="navbar-text">→Academy Store</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/manageracschedule"> <span class="navbar-text">→Academy Schedule</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/paymenthistory"> <span class="navbar-text">→Payments</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/managerorderhistory"> <span class="navbar-text">→Order History</span></a></li>
+                           <li><a href="/GPA-FrontEnd/coachAllocation"> <span class="navbar-text">→Coach Allocation</span></a></li>
 
                         </ul>
                     </li>
@@ -97,9 +97,9 @@
                             <span class="navbar-text">Outdoor Reservations</span>
                         </a>
                         <ul>
-                            <li><a href="/GPA-frontEnd/ManagerEvent"><i class="fas fa-eye"></i> <span class="navbar-text">View Reservation</span></a></li>
-                            <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"><i class="fas fa-cogs"></i> <span class="navbar-text">Refund</span></a></li>
-                            <li><a href="/GPA-frontEnd/ManagerEvent/manualPayment"><i class="fas fa-cogs"></i> <span class="navbar-text">Manual Payment</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent"></i> <span class="navbar-text">→View Reservation</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"></i> <span class="navbar-text">→Refund</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent/manualPayment"></i> <span class="navbar-text">→Manual Payment</span></a></li>
                         </ul>
                     </li>
                     
@@ -177,8 +177,8 @@
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/pages/academyschedule"> <span class="navbar-text">Academy Schedule</span></a></li>
-                            <li><a href="/Gpa-frontend/pages/payfee"> <span class="navbar-text">Pay Fees</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/academyschedule"> <span class="navbar-text">→Academy Schedule</span></a></li>
+                            <li><a href="/Gpa-frontend/pages/payfee"> <span class="navbar-text">→Pay Fees</span></a></li>
                         </ul>
                     </li>
                     <li>

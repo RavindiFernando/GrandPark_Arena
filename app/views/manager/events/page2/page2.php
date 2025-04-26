@@ -594,9 +594,10 @@ function filterByDate() {
                     <div class="table-header">
                     
                         
-                        
+                    <span class="span01">Id</span>
                         <span class="wspan02">Name</span>
-                        <!--<span class="span01">Email</span>-->
+                        <span class="span01">Contact No</span>
+                        
                         <span class="span3">Payment</span>
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
@@ -617,7 +618,10 @@ function filterByDate() {
             $hasCancelledBookings = true;
     ?>
             <div class="table-row2">
+            <span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
+                <span class="k"><?php echo htmlspecialchars($booking->contact); ?></span>
+                <!--<span class="k"><?php echo htmlspecialchars($booking->email); ?></span>-->
                 <span class="k"><?php echo htmlspecialchars($booking->payment); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 
@@ -675,7 +679,7 @@ function filterByDate() {
     <!-- Popup Modal -->
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
-        <p>Are you sure you want to accept for <span style="margin-left: 5px;"><?php echo htmlspecialchars($booking->email); ?></span> <span id="event-id2"></span>?</p>
+        <p>Are you sure you want to mark as collected <span style="margin-left: 5px;"></span> <span id="event-id2"></span>?</p>
 
             <div class="modal-buttons">
                 
