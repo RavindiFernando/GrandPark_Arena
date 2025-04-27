@@ -574,7 +574,7 @@ function filterByDate() {
             $hasUpcomingBookings = false;
             if (!empty($data['bookings'])): 
                 foreach ($data['bookings'] as $booking):
-                    if ((strtotime($booking->date) > strtotime('today') || (strtotime($booking->date)=== strtotime('today')&& strtotime('now')<strtotime($booking->time_from)))&& ($booking->pay_status == 'paid' || $booking->status == 'confirmed')&&($booking->status !== 'cancel')):
+                    if (strtotime($booking->date) >= strtotime('today') && ($booking->pay_status == 'paid' || $booking->status == 'confirmed')&&($booking->status !== 'cancel')):
                         $hasUpcomingBookings = true;
             ?>
                         <div class="table-row2">
@@ -624,7 +624,7 @@ function filterByDate() {
             <?php endif; ?>
         </div>
 
-             <!-- Completed Section -->
+            <!-- Completed Section -->
 <div class="tournament-table" id="completed-section2" style="display:none;">
     <div class="table-row6">
         <!--<div class="table-cell head3">Name</div>-->
@@ -644,7 +644,7 @@ function filterByDate() {
     $completedBookings = [];
     if (!empty($data['bookings'])):
         foreach ($data['bookings'] as $booking):
-            if ((strtotime($booking->date) < strtotime('today')|| (strtotime($booking->date)=== strtotime('today')&& strtotime('now')>strtotime($booking->time_from))) && $booking->status == 'confirmed' && $booking->pay_status == 'paid'):
+            if (strtotime($booking->date) <= strtotime('today') && $booking->status == 'confirmed' && $booking->pay_status == 'paid'):
                 $completedBookings[] = $booking;
             endif;
         endforeach;
