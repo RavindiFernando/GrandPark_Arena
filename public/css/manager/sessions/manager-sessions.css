@@ -684,7 +684,24 @@ button.clear-all {
 .spinner .bounce2 {
     animation-delay: -0.16s; /* Makes the second dot bounce second */
 }
-
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #252525;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
 @keyframes sk-bouncedelay {
     0%, 80%, 100% { 
         transform: scale(0); /* Dot is invisible */
