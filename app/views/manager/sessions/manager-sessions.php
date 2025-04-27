@@ -89,16 +89,7 @@
                             <?php endif; ?>
                         </div>
                         <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?>
-                         <!-- <div class="table-cell payment">
-                            <div class="payment-status">
-                                <?php
-                                    if ($session->amountPaid < $session->totalAmount) {
-                                        echo 'Partially';
-                                    } else {
-                                        echo 'Fully';
-                                    }
-                                ?>
-                            </div> -->
+
                             <button class="payment-details-toggle" data-title="Payment Details">
 
 
@@ -121,10 +112,6 @@
                                 </div>
                                 
                             </div>
-                            
-                            
-                            
-                           
                         </div> 
                         <div class="table-cell ">
                         <div class="button-container">
