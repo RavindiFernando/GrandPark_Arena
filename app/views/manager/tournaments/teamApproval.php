@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Fixed Navbar and Sidebar */
+        
         .navbar {
             position: fixed;
             top: 0;
@@ -24,13 +24,13 @@
             background-color: #0a0a0a;
         }
 
-        /* Add padding to body to prevent content from hiding under fixed navbar */
+        
         body {
             font-family: 'Poppins', sans-serif;
             background-color: #0a0a0a;
             color: #fff;
             margin: 0;
-            padding-top: 60px; /* Adjust this value based on your navbar height */
+            padding-top: 60px; 
             min-height: 100vh;
         }
 
@@ -44,7 +44,7 @@
             border: 1px solid #2a2a2a;
         }
 
-        /* Tabs Styling */
+        
         .tabs {
             display: flex;
             margin-bottom: 20px;
@@ -78,7 +78,7 @@
             box-shadow: 0 4px 10px rgba(255, 58, 58, 0.3);
         }
 
-        /* Filters Styling */
+        
         .filters {
             margin-bottom: 20px;
         }
@@ -98,7 +98,7 @@
             border-color: #ff3a3a;
         }
 
-        /* Team List Styling */
+        
         .team-list {
             display: flex;
             flex-direction: column;
@@ -192,7 +192,7 @@
             border-color: rgba(220, 53, 69, 0.5);
         }
 
-        /* Completed Tournament Table */
+        
         .completed-tournament-table {
             width: 100%;
             border-collapse: collapse;
@@ -230,7 +230,7 @@
             color: #e0e0e0;
         }
 
-        /* Modal Styling */
+        
         .modal {
             position: fixed;
             top: 0;
@@ -292,7 +292,7 @@
             transform: translateY(-2px);
         }
 
-        /* No Teams Message */
+        
         p {
             color: #888;
             text-align: center;
@@ -336,19 +336,19 @@
 </head>
 
 <body>
-    <!-- Navbar -->
+    
     <div class="navbar">
         <?php include APPROOT . '/views/components/navbar.php'; ?>
     </div>
         <br/><br/><br/>
-    <!-- Team Approval Container -->
+    
     <div class="team-approval-container">
         <div class="tabs">
             <button class="tab active" id="teams-tab">Teams</button>
             <button class="tab" id="completed-tab">Accepted Teams</button>
         </div>
 
-        <!-- Pending Teams Section -->
+        
         <div class="content" id="teams-content">
             <div class="filters">
                 <select class="filter" id="tournament-filter">
@@ -417,7 +417,7 @@
         </div>
     </div>
 
-    <!-- Confirmation Modal -->
+    
     <div id="confirmationModal" class="modal">
         <div class="modal-content">
             <p id="modal-message">Are you sure you want to proceed with Team ID: <span id="event-id2"></span>?</p>
@@ -428,10 +428,10 @@
         </div>
     </div>
 
-    <!-- JavaScript -->
+    
     <script>
     document.addEventListener("DOMContentLoaded", () => {
-    // Fetch and populate tournaments dropdown
+    
     fetch('http://localhost/GPA-FrontEnd/ManagerTeam/getUpcomingTournaments')
         .then(response => response.json())
         .then(tournaments => {
@@ -445,14 +445,14 @@
         })
         .catch(error => console.error('Error fetching tournaments:', error));
 
-    // Filter teams based on selected tournament
+   
     document.getElementById('tournament-filter').addEventListener('change', function() {
         const selectedTournamentId = this.value;
         const selectedTournamentName = this.options[this.selectedIndex].text;
         const teamEntries = document.querySelectorAll('.team-entry');
         
         teamEntries.forEach(entry => {
-            // Extract just the tournament name without the "Tournament: " prefix
+            
             const tournamentElement = entry.querySelector('.tournament-name');
             const tournamentText = tournamentElement.textContent;
             const actualTournamentName = tournamentText.replace('Tournament: ', '');
@@ -475,7 +475,7 @@
         let teamId = null;
         let action = null;
 
-        // Handle Decline Button Click
+        
         declineButtons.forEach((button) => {
             button.addEventListener("click", function () {
                 teamId = this.getAttribute("data-id");
@@ -486,7 +486,7 @@
             });
         });
 
-        // Handle Accept Button Click
+        
         acceptButtons.forEach((button) => {
             button.addEventListener("click", function () {
                 teamId = this.getAttribute("data-id");
@@ -497,7 +497,7 @@
             });
         });
 
-        // Handle Confirm Button Click
+        
         confirmBtn.addEventListener("click", () => {
             if (teamId) {
                 const endpoint =
@@ -522,7 +522,7 @@
                             ).closest(".team-entry");
                             if (teamEntry && action === "decline") teamEntry.remove();
                             
-                            // Refresh the page if a team was accepted
+                            
                             if (action === "accept") {
                                 location.reload();
                             }
@@ -539,12 +539,12 @@
             modal.style.display = "none";
         });
 
-        // Handle Cancel Button Click
+        
         cancelBtn.addEventListener("click", () => {
             modal.style.display = "none";
         });
 
-        // Close Modal on Outside Click
+        
         window.addEventListener("click", (e) => {
             if (e.target === modal) {
                 modal.style.display = "none";
