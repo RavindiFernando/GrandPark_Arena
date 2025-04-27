@@ -1091,10 +1091,10 @@ GROUP BY ageCategory");
             $previousMonthRevenue = $previousMonthResult ? $previousMonthResult->totalRevenue : 0;
             
             $sessionGrowth = $previousMonthSessions > 0 ? 
-                (($totalSessions - $previousMonthSessions) / $previousMonthSessions) * 100 : 0;
+                (($totalSessions - $previousMonthSessions) / $totalSessions) * 100 : 0;
             
             $revenueGrowth = $previousMonthRevenue > 0 ? 
-                (($revenueResult->totalRevenue - $previousMonthRevenue) / $previousMonthRevenue) * 100 : 0;
+                (($revenueResult->totalRevenue - $previousMonthRevenue) / $revenueResult->totalRevenue ) * 100 : 0;
             
             // Return the data
             return [
@@ -1434,7 +1434,7 @@ GROUP BY ageCategory");
             $prevMonthRevenue = $prevRevenueResult && $prevRevenueResult->revenue ? $prevRevenueResult->revenue : 0;
             // Calculate growth percentages
             $bookingGrowth = $prevMonthCount > 0 ? 
-            round((($totalEvents - $prevMonthCount) / $prevMonthCount) * 100, 1) : 0;
+            round((($totalEvents - $prevMonthCount) / $totalEvents) * 100, 1) : 0;
         
         $revenueGrowth = $prevMonthRevenue > 0 ? 
             round((($totalRevenue - $prevMonthRevenue) / $prevMonthRevenue) * 100, 1) : 0;
