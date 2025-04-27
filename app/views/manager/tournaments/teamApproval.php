@@ -413,33 +413,39 @@
     <!-- JavaScript -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
-        // Fetch and populate tournaments dropdown
-        fetch('http://localhost/GPA-FrontEnd/ManagerTeam/getUpcomingTournaments')
-            .then(response => response.json())
-            .then(tournaments => {
-                const dropdown = document.getElementById('tournament-filter');
-                tournaments.forEach(tournament => {
-                    const option = document.createElement('option');
-                    option.value = tournament.tournamentID;
-                    option.textContent = tournament.tournamentName;
-                    dropdown.appendChild(option);
-                });
-            })
-            .catch(error => console.error('Error fetching tournaments:', error));
-
-        // Filter teams based on selected tournament
-        document.getElementById('tournament-filter').addEventListener('change', function() {
-            const selectedTournamentId = this.value;
-            const teamEntries = document.querySelectorAll('.team-entry');
-            
-            teamEntries.forEach(entry => {
-                if (!selectedTournamentId || entry.querySelector('.tournament-name').textContent === this.options[this.selectedIndex].text) {
-                    entry.style.display = 'flex';
-                } else {
-                    entry.style.display = 'none';
-                }
+    // Fetch and populate tournaments dropdown
+    fetch('http://localhost/GPA-FrontEnd/ManagerTeam/getUpcomingTournaments')
+        .then(response => response.json())
+        .then(tournaments => {
+            const dropdown = document.getElementById('tournament-filter');
+            tournaments.forEach(tournament => {
+                const option = document.createElement('option');
+                option.value = tournament.tournamentID;
+                option.textContent = tournament.tournamentName;
+                dropdown.appendChild(option);
             });
+        })
+        .catch(error => console.error('Error fetching tournaments:', error));
+
+    // Filter teams based on selected tournament
+    document.getElementById('tournament-filter').addEventListener('change', function() {
+        const selectedTournamentId = this.value;
+        const selectedTournamentName = this.options[this.selectedIndex].text;
+        const teamEntries = document.querySelectorAll('.team-entry');
+        
+        teamEntries.forEach(entry => {
+            // Extract just the tournament name without the "Tournament: " prefix
+            const tournamentElement = entry.querySelector('.tournament-name');
+            const tournamentText = tournamentElement.textContent;
+            const actualTournamentName = tournamentText.replace('Tournament: ', '');
+            
+            if (!selectedTournamentId || actualTournamentName === selectedTournamentName) {
+                entry.style.display = 'flex';
+            } else {
+                entry.style.display = 'none';
+            }
         });
+    });
 
         const declineButtons = document.querySelectorAll(".decline-btn");
         const acceptButtons = document.querySelectorAll(".accept-btn");
