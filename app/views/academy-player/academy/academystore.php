@@ -171,33 +171,44 @@ authCheck(['Academy-Player','General-Player'])
 
     <main>
         <?php
-        // Display products grouped by category
-        foreach ($categories as $categoryName => $items) {
-            if (!empty($items)) {
-                echo "<div class='category-section' data-category='" . htmlspecialchars($categoryName) . "'>";
-                echo "<h2 class='category-heading'>" . htmlspecialchars(ucfirst($categoryName)) . "</h2>";
-                echo "<div class='product-grid'>";
+        
+       
+// In the main section where products are displayed
+foreach ($categories as $categoryName => $items) {
+    if (!empty($items)) {
+        echo "<div class='category-section' data-category='" . htmlspecialchars($categoryName) . "'>";
+        echo "<h2 class='category-heading'>" . htmlspecialchars(ucfirst($categoryName)) . "</h2>";
+        echo "<div class='product-grid'>";
 
-                foreach ($items as $product) {
-                    echo "<div class='product-item' data-category='" . htmlspecialchars($product->category) . "'>";
-                    // Match the image path structure from academyinventory.php
-                    echo "<img src='/GPA-FrontEnd/" . htmlspecialchars($product->image) . "' alt='" . htmlspecialchars($product->name) . "' class='product-image'>";
-                    echo "<h2>" . htmlspecialchars($product->name) . "</h2>";
-                    echo "<p>Rs. " . number_format($product->price, 2, '.', ',') . "</p>";
-                    echo "<div class='buttons-container'>";
-                    echo "<button class='add-to-cart' data-id='" . $product->id . "'><i class='fa fa-shopping-cart' aria-hidden='true'></i></button>";
-                    echo "<button class='buy-now' data-id='" . $product->id . "'><i class='fa fa-shopping-bag' aria-hidden='true'></i></button>";
-                    echo "</div>";
-                    echo "</div>";
-                }
+        // Filter out items with quantity less than 5
+        $availableItems = array_filter($items, function($product) {
+            return $product->quantity >= 5;
+        });
 
-
-
+        // Check if there are any available items after filtering
+        if (empty($availableItems)) {
+            echo "<p class='no-items-message'>No items currently available in this category.</p>";
+        } else {
+            foreach ($availableItems as $product) {
+                echo "<div class='product-item' data-category='" . htmlspecialchars($product->category) . "'>";
+                // Match the image path structure from academyinventory.php
+                echo "<img src='/GPA-FrontEnd/" . htmlspecialchars($product->image) . "' alt='" . htmlspecialchars($product->name) . "' class='product-image'>";
+                echo "<h2>" . htmlspecialchars($product->name) . "</h2>";
+                echo "<p>Rs. " . number_format($product->price, 2, '.', ',') . "</p>";
+                echo "<div class='buttons-container'>";
+                echo "<button class='add-to-cart' data-id='" . $product->id . "'><i class='fa fa-shopping-cart' aria-hidden='true'></i></button>";
+                echo "<button class='buy-now' data-id='" . $product->id . "'><i class='fa fa-shopping-bag' aria-hidden='true'></i></button>";
                 echo "</div>";
                 echo "</div>";
             }
         }
-        ?>
+
+        echo "</div>";
+        echo "</div>";
+    }
+}
+?>
+
     </main>
 
     <script>

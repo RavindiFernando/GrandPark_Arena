@@ -74,9 +74,9 @@ header h1 {
 }
 
 main {
-  padding: 20px;
+  padding: 10px;
   margin-left: 40px;
-  margin-top: 50px;
+  margin-top: 1px;
 }
 
 .product-actions {
@@ -374,3 +374,81 @@ main {
 .modal-content input::placeholder {
   color: #ccc;
 }
+
+
+/* Add this to your CSS file for the manager inventory page */
+.low-stock-alert {
+  background-color: #000;
+  border: none;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 1px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-left: 60px;
+  margin-top: 90px;
+}
+
+.alert-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1px;
+}
+
+.alert-header i {
+  color: #ffc107;
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+.alert-header h3 {
+  margin: 0;
+  color: #fff;
+  flex-grow: 1;
+}
+
+.count-badge {
+  background-color: #ffc107;
+  color: #856404;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.low-stock-list {
+  list-style: none;
+  padding: 0;
+  margin: 1px 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ffe8a1;
+  border-radius: 4px;
+}
+
+.low-stock-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 15px;
+  border-bottom: 1px solid #ffe8a1;
+}
+
+.low-stock-list li:last-child {
+  border-bottom: none;
+}
+
+.item-name {
+  font-weight: 500;
+  color: #fff;
+}
+
+.item-quantity {
+  color: #e67e22;
+  font-weight: 500;
+}
+
+.item-quantity.critical {
+  color: #e74c3c;
+  font-weight: 700;
+}
+
+

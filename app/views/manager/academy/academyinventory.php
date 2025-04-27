@@ -53,7 +53,25 @@ authCheck(['Manager'])
     </div>
 </header>
  
-
+<?php if(!empty($data['lowStockItems'])): ?>
+<div class="low-stock-alert">
+    
+    <div class="alert-content">
+        
+        <ul class="low-stock-list">
+            <?php foreach($data['lowStockItems'] as $item): ?>
+                <li>
+                    <span class="item-name"><?php echo htmlspecialchars($item->name); ?></span>
+                    <span class="item-quantity <?php echo $item->quantity <= 2 ? 'critical' : ''; ?>">
+                        <?php echo $item->quantity; ?> units left
+                    </span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+        
+    </div>
+</div>
+<?php endif; ?>
     <main>
         <div class="product-grid" id="product-grid">
             <?php
