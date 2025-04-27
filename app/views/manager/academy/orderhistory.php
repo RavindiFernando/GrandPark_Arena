@@ -57,7 +57,7 @@ authCheck(['Manager']);
 
         /* Add styles for the refund button */
         .refund-btn {
-            background-color: #ff9800;
+            background-color:rgba(237, 233, 228, 0.37);
             color: white;
             margin-top: 5px;
         }

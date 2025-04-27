@@ -24,7 +24,7 @@
         
         <div class="allocation-container">
             <div class="allocation-form">
-                <h2>Add New Allocation</h2>
+                <h2>Allocate Coach</h2>
                 <form id="allocation-form">
                     <div class="form-group">
                         <label for="category">Age Category:</label>
