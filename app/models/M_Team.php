@@ -35,10 +35,10 @@ class M_Team {
     }
 
     // Fetch all pending teams
-    public function getPendingTeams() {
-        $this->db->query('SELECT * FROM teams WHERE status = "Pending"');
-        return $this->db->resultSet(); // Return all pending teams
-    }
+public function getPendingTeams() {
+    $this->db->query('SELECT * FROM teams WHERE status = "Pending"');
+    return $this->db->resultSet(); // Return all pending teams
+}
 
     // Approve a team
     public function approveTeam($teamId) {
@@ -67,20 +67,23 @@ class M_Team {
     }
     
     // For retrieving the tournament details with joins
-    public function getTournaments2() {
-        $this->db->query("
-            SELECT 
-                team.teamId,
-                team.category, 
-                team.teamName, 
-                team.status,
-                team.managerName,
-                tournament.tournamentName
-            FROM team
-            INNER JOIN tournament ON team.tournamentId = tournament.tournamentID
-        ");
-        return $this->db->resultSet();
-    }    
+public function getTournaments2() {
+    $this->db->query("
+        SELECT 
+            team.teamId,
+            team.category, 
+            team.teamName, 
+            team.status,
+            team.managerName,
+            team.captainName,  
+            team.contactNo,    
+            team.managerEmail,
+            tournament.tournamentName
+        FROM team
+        INNER JOIN tournament ON team.tournamentId = tournament.tournamentID
+    ");
+    return $this->db->resultSet();
+}
     
     // Update team status
     public function updateTeamStatus($teamId, $status) {
@@ -102,6 +105,9 @@ class M_Team {
                 t.teamId,
                 t.teamName,
                 t.managerName,
+                t.captainName, 
+                t.contactNo,
+                t.managerEmail,    
                 tour.tournamentName
             FROM team t
             INNER JOIN tournament tour ON t.tournamentId = tour.tournamentID

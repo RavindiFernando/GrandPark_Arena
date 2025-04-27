@@ -124,13 +124,13 @@ class Team extends Controller {
     }
         
     // Show all pending teams
-    public function pendingTeams() {
-        $teams = $this->teamModel->getPendingTeams();
-        $data = [
-            'pendingTeams' => $teams
-        ];
-        $this->view('manager/teams/pending', $data);
-    }
+public function pendingTeams() {
+    $teams = $this->teamModel->getPendingTeams();
+    $data = [
+        'pendingTeams' => $teams
+    ];
+    $this->view('manager/teams/pending', $data);
+}
 
     // Approve a team
 // Update the approve method to send email

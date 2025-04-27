@@ -1,9 +1,10 @@
 <?php
-require_once APPROOT.'/helpers/auth_check.php';
+require_once APPROOT . '/helpers/auth_check.php';
 authCheck(['Manager']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,18 +30,50 @@ authCheck(['Manager']);
             animation: fadeIn 0.3s, fadeOut 0.3s 2.7s;
             font-family: 'Poppins', sans-serif;
         }
-        
+
         @keyframes fadeIn {
-            from {opacity: 0; transform: translateY(-20px);}
-            to {opacity: 1; transform: translateY(0);}
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        
+
         @keyframes fadeOut {
-            from {opacity: 1; transform: translateY(0);}
-            to {opacity: 0; transform: translateY(-20px);}
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Add styles for the refund button */
+        .refund-btn {
+            background-color: #ff9800;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .refund-btn:hover {
+            background-color: #f57c00;
+        }
+
+        /* Add styles for refunded status */
+        .status-refunded {
+            color: rgba(251, 156, 14, 0.44);
+            font-weight: bold;
         }
     </style>
 </head>
+
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
 
@@ -56,6 +89,7 @@ authCheck(['Manager']);
             <button class="tab-btn active-tab" id="processingBtn">Processing</button>
             <button class="tab-btn" id="completedBtn">Completed</button>
             <button class="tab-btn" id="cancelledBtn">Cancelled</button>
+            <button class="tab-btn" id="refundedBtn">Refunded</button>
         </div>
 
         <div id="orderContainer" class="order-container">
@@ -65,129 +99,145 @@ authCheck(['Manager']);
                 foreach ($data['orders'] as $order):
                     if ($currentOrderId !== $order->orderId):
                         if ($currentOrderId !== ''): ?>
-                            </div>
-                        </div>
-                        <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
 
-                        <div class="order-card" data-status="<?php echo htmlspecialchars($order->status); ?>">
-                            <div class="order-summary">
-                                <p><i class="fas fa-shopping-cart"></i> Order <strong>#<?php echo htmlspecialchars($order->orderId); ?></strong></p>
-                                <p><i class="fas fa-user"></i> Customer ID: <strong><?php echo htmlspecialchars($order->userId); ?></strong></p>
-                                <p><i class="fas fa-envelope"></i> Customer Email: <strong><?php echo htmlspecialchars($order->customer_email); ?></strong></p>
-                                <p><i class="fas fa-money-bill"></i> Total: Rs.<?php echo number_format($order->total_amount, 2); ?></p>
-                                <p><i class="fas fa-clock"></i> Status: <span class="status-received"><?php echo htmlspecialchars($order->status); ?></span></p>
-                                <p><i class="fas fa-calendar"></i> Placed on: <?php echo date('d F Y H:i:s', strtotime($order->order_date)); ?></p>
-                                
-                                <div class="status-actions">
-                                    <?php if($order->status === 'processing'): ?>
-                                        <button class="status-btn complete-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="completed">Mark Completed</button>
-                                        <button class="status-btn cancel-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="cancelled">Cancel Order</button>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                            <div class="order-details-hidden">
-                    <?php endif; ?>
+<div class="order-card" data-status="<?php echo htmlspecialchars($order->status); ?>">
+    <div class="order-summary">
+        <p><i class="fas fa-shopping-cart"></i> Order <strong>#<?php echo htmlspecialchars($order->orderId); ?></strong></p>
+        <p><i class="fas fa-user"></i> Customer ID: <strong><?php echo htmlspecialchars($order->userId); ?></strong></p>
+        <p><i class="fas fa-envelope"></i> Customer Email: <strong><?php echo htmlspecialchars($order->customer_email); ?></strong></p>
+        <p><i class="fas fa-money-bill"></i> Total: Rs.<?php echo number_format($order->total_amount, 2); ?></p>
+        <p><i class="fas fa-clock"></i> Status: <span class="status-received"><?php echo htmlspecialchars($order->status); ?></span></p>
+        <p><i class="fas fa-calendar"></i> Placed on: <?php echo date('d F Y H:i:s', strtotime($order->order_date)); ?></p>
 
-                    <div class="order-item">
-                        <div class="order-image">
-                            <img src="<?php echo URLROOT . '/' . htmlspecialchars($order->image); ?>" alt="<?php echo htmlspecialchars($order->product_name); ?>">
-                        </div>
-                        <div class="order-details">
-                            <p>Item: <?php echo htmlspecialchars($order->product_name); ?></p>
-                            <p>Quantity: <?php echo htmlspecialchars($order->quantity); ?></p>
-                            <p>Price: Rs.<?php echo number_format($order->price, 2); ?></p>
-                            
-                        </div>
-                    </div>
-
-                    <?php 
-                    $currentOrderId = $order->orderId;
-                endforeach;
-                
-                if (!empty($data['orders'])): ?>
-                    </div>
-                </div>
-                <?php endif; ?>
-            <?php else: ?>
-                <p class="no-orders">No orders found.</p>
+        <div class="status-actions">
+            <?php if ($order->status === 'processing'): ?>
+                <button class="status-btn complete-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="completed">Mark as completed</button>
             <?php endif; ?>
+
+            <?php if ($order->status === 'cancelled'): ?>
+                <button class="status-btn refund-btn" data-orderid="<?php echo $order->orderId; ?>" data-status="refunded">Mark as Refunded</button>
+            <?php endif; ?>
+
+            <?php if ($order->status === 'refunded'): ?>
+                <p><i class="fas fa-check-circle"></i> <span class="status-refunded">Refund Processed</span></p>
+            <?php endif; ?>
+
+        </div>
+    </div>
+    <div class="order-details-hidden">
+    <?php endif; ?>
+
+    <div class="order-item">
+        <div class="order-image">
+            <img src="<?php echo URLROOT . '/' . htmlspecialchars($order->image); ?>" alt="<?php echo htmlspecialchars($order->product_name); ?>">
+        </div>
+        <div class="order-details">
+            <p>Item: <?php echo htmlspecialchars($order->product_name); ?></p>
+            <p>Quantity: <?php echo htmlspecialchars($order->quantity); ?></p>
+            <p>Price: Rs.<?php echo number_format($order->price, 2); ?></p>
+
         </div>
     </div>
 
-    <!-- Success message popup -->
-    <div id="successPopup" class="success-popup"></div>
+<?php
+                    $currentOrderId = $order->orderId;
+                endforeach;
 
-    <script>
-        document.querySelectorAll('.order-summary').forEach(summary => {
-            summary.addEventListener('click', (e) => {
-                if (!e.target.classList.contains('status-btn')) {
-                    const card = summary.closest('.order-card');
-                    card.classList.toggle('expanded');
-                }
-            });
+                if (!empty($data['orders'])): ?>
+    </div>
+</div>
+<?php endif; ?>
+<?php else: ?>
+    <p class="no-orders">No orders found.</p>
+<?php endif; ?>
+</div>
+</div>
+
+<!-- Success message popup -->
+<div id="successPopup" class="success-popup"></div>
+
+<script>
+    document.querySelectorAll('.order-summary').forEach(summary => {
+        summary.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('status-btn')) {
+                const card = summary.closest('.order-card');
+                card.classList.toggle('expanded');
+            }
         });
+    });
 
-        const processingBtn = document.getElementById('processingBtn');
-        const completedBtn = document.getElementById('completedBtn');
-        const cancelledBtn = document.getElementById('cancelledBtn');
-        const searchBar = document.getElementById('searchBar');
-        const orderCards = document.querySelectorAll('.order-card');
-        const successPopup = document.getElementById('successPopup');
+    const processingBtn = document.getElementById('processingBtn');
+    const completedBtn = document.getElementById('completedBtn');
+    const cancelledBtn = document.getElementById('cancelledBtn');
+    const refundedBtn = document.getElementById('refundedBtn');
+    const searchBar = document.getElementById('searchBar');
+    const orderCards = document.querySelectorAll('.order-card');
+    const successPopup = document.getElementById('successPopup');
 
-        // Function to show success message
-        function showSuccessMessage(message) {
-            successPopup.textContent = message;
-            successPopup.style.display = 'block';
-            
-            // Hide the message after 3 seconds
-            setTimeout(() => {
-                successPopup.style.display = 'none';
-            }, 3000);
-        }
+    // Function to show success message
+    function showSuccessMessage(message) {
+        successPopup.textContent = message;
+        successPopup.style.display = 'block';
 
-        function filterOrders(status) {
-            const searchQuery = searchBar.value.toLowerCase();
+        // Hide the message after 3 seconds
+        setTimeout(() => {
+            successPopup.style.display = 'none';
+        }, 3000);
+    }
 
-            orderCards.forEach(card => {
-                const cardStatus = card.getAttribute('data-status');
-                const cardSummaryText = card.querySelector('.order-summary').textContent.toLowerCase();
+    function filterOrders(status) {
+        const searchQuery = searchBar.value.toLowerCase();
 
-                if ((cardStatus === status || status === 'all') &&
-                    (cardSummaryText.includes(searchQuery) || searchQuery === '')) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
+        orderCards.forEach(card => {
+            const cardStatus = card.getAttribute('data-status');
+            const cardSummaryText = card.querySelector('.order-summary').textContent.toLowerCase();
 
-        document.querySelectorAll('.status-btn').forEach(button => {
-            button.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const orderId = this.dataset.orderid;
-                const status = this.dataset.status;
-                
-                fetch('/GPA-FrontEnd/pages/updateOrderStatus', {
+            if ((cardStatus === status || status === 'all') &&
+                (cardSummaryText.includes(searchQuery) || searchQuery === '')) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    document.querySelectorAll('.status-btn').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const orderId = this.dataset.orderid;
+            const status = this.dataset.status;
+
+            // Determine the endpoint based on the action
+            let endpoint = '/GPA-FrontEnd/managerOrderController/updateOrderStatus';
+            let requestBody = `orderId=${orderId}&status=${status}`;
+
+
+            fetch(endpoint, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
                     },
-                    body: `orderId=${orderId}&status=${status}`
+                    body: requestBody
                 })
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
                         // Show appropriate success message based on the action
                         let successMessage = '';
-                        
+
                         if (status === 'completed') {
                             successMessage = `Order #${orderId} has been marked as completed!`;
                         } else if (status === 'cancelled') {
                             successMessage = `Order #${orderId} has been cancelled!`;
+                        } else if (status === 'refunded') {
+                            successMessage = `Refund for Order #${orderId} has been processed!`;
                         }
-                        
+
                         showSuccessMessage(successMessage);
-                        
+
                         // Reload the page after a short delay to show the updated status
                         setTimeout(() => {
                             window.location.reload();
@@ -198,35 +248,40 @@ authCheck(['Manager']);
                     console.error('Error:', error);
                     showSuccessMessage('An error occurred. Please try again.');
                 });
-            });
         });
+    });
 
-        processingBtn.addEventListener('click', () => {
-            filterOrders('processing');
-            processingBtn.classList.add('active-tab');
-            [completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
-        });
-
-       
-
-        completedBtn.addEventListener('click', () => {
-            filterOrders('completed');
-            completedBtn.classList.add('active-tab');
-            [processingBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
-        });
-
-        cancelledBtn.addEventListener('click', () => {
-            filterOrders('cancelled');
-            cancelledBtn.classList.add('active-tab');
-            [processingBtn,  completedBtn].forEach(btn => btn.classList.remove('active-tab'));
-        });
-
-        searchBar.addEventListener('input', () => {
-            const activeTab = document.querySelector('.active-tab').id.replace('Btn', '').toLowerCase();
-            filterOrders(activeTab);
-        });
-
+    processingBtn.addEventListener('click', () => {
         filterOrders('processing');
-    </script>
+        processingBtn.classList.add('active-tab');
+        [completedBtn, cancelledBtn, refundedBtn].forEach(btn => btn.classList.remove('active-tab'));
+    });
+
+    completedBtn.addEventListener('click', () => {
+        filterOrders('completed');
+        completedBtn.classList.add('active-tab');
+        [processingBtn, cancelledBtn, refundedBtn].forEach(btn => btn.classList.remove('active-tab'));
+    });
+
+    cancelledBtn.addEventListener('click', () => {
+        filterOrders('cancelled');
+        cancelledBtn.classList.add('active-tab');
+        [processingBtn, completedBtn, refundedBtn].forEach(btn => btn.classList.remove('active-tab'));
+    });
+
+    refundedBtn.addEventListener('click', () => {
+        filterOrders('refunded');
+        refundedBtn.classList.add('active-tab');
+        [processingBtn, completedBtn, cancelledBtn].forEach(btn => btn.classList.remove('active-tab'));
+    });
+
+    searchBar.addEventListener('input', () => {
+        const activeTab = document.querySelector('.active-tab').id.replace('Btn', '').toLowerCase();
+        filterOrders(activeTab);
+    });
+
+    filterOrders('processing');
+</script>
 </body>
+
 </html>

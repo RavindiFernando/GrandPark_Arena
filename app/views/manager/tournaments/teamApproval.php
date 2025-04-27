@@ -302,6 +302,18 @@
             border: 1px dashed #333;
             margin: 20px 0;
         }
+
+        .captain-name {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+        .contact-no {
+            color: #aaa;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 3px;
+        }
     </style>
 </head>
 
@@ -331,9 +343,12 @@
                         <?php if ($team->status === 'Pending'): ?>
                             <div class="team-entry">
                                 <div class="team-info">
-                                    <div class="date"><?= htmlspecialchars($team->category) ?></div>
-                                    <div class="tournament-name"><?= htmlspecialchars($team->tournamentName) ?></div>
-                                    <div class="team-name"><?= htmlspecialchars($team->teamName) ?></div>
+                                    <div class="date">Category: <?= htmlspecialchars($team->category) ?></div>
+                                    <div class="tournament-name">Tournament: <?= htmlspecialchars($team->tournamentName) ?></div>
+                                    <div class="team-name">Team: <?= htmlspecialchars($team->teamName) ?></div>
+                                    <div class="captain-name">Captain: <?= htmlspecialchars($team->captainName) ?></div>
+                                    <div class="contact-no">Manager Contact: <?= htmlspecialchars($team->contactNo) ?></div>
+                                    <div class="contact-no">Manager Email: <?= htmlspecialchars($team->managerEmail) ?></div>
                                 </div>
                                 <div class="action-buttons">
                                     <button class="accept-btn" data-id="<?= htmlspecialchars($team->teamId) ?>">Accept</button>
@@ -349,32 +364,38 @@
         </div>
 
         <div class="content" id="completed-content" style="display: none;">
-            <table class="completed-tournament-table">
-                <thead>
+        <table class="completed-tournament-table">
+            <thead>
+                <tr>
+                    <th>Team name</th>
+                    <th>Tournament Name</th>
+                    <th>Manager Name</th>
+                    <th>Captain Name</th>  
+                    <th>Contact No</th> 
+                    <th>Manager Email</th>   
+                </tr>
+            </thead>
+            <tbody id="completed-tournament-list">
+                <?php if (!empty($data['tournaments'])): ?>
+                    <?php foreach ($data['tournaments'] as $team): ?>
+                        <?php if ($team->status === 'confirmed'): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($team->teamName) ?></td>
+                                <td><?= htmlspecialchars($team->tournamentName) ?></td>
+                                <td><?= htmlspecialchars($team->managerName) ?></td>
+                                <td><?= htmlspecialchars($team->captainName) ?></td>  
+                                <td><?= htmlspecialchars($team->contactNo) ?></td>  
+                                <td><?= htmlspecialchars($team->managerEmail) ?></td>   
+                            </tr>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php else: ?>
                     <tr>
-                        <th>Team name</th>
-                        <th>Tournament Name</th>
-                        <th>Manager Name</th>
+                        <td colspan="6">No completed tournaments available.</td>  
                     </tr>
-                </thead>
-                <tbody id="completed-tournament-list">
-                    <?php if (!empty($data['tournaments'])): ?>
-                        <?php foreach ($data['tournaments'] as $team): ?>
-                            <?php if ($team->status === 'confirmed'): ?>
-                                <tr>
-                                    <td><?= htmlspecialchars($team->teamName) ?></td>
-                                    <td><?= htmlspecialchars($team->tournamentName) ?></td>
-                                    <td><?= htmlspecialchars($team->managerName) ?></td>
-                                </tr>
-                            <?php endif; ?>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <tr>
-                            <td colspan="3">No completed tournaments available.</td>
-                        </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+                <?php endif; ?>
+            </tbody>
+        </table>
         </div>
     </div>
 

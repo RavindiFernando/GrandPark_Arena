@@ -780,7 +780,7 @@
                     <i class="fas fa-ban"></i>
                 </div>
                 <div class="regulation-text">
-                    <span>Red Dates Has already Booked Time Slots & Yellow Date Is Completely Preseved. You Cannot Make a Request During These Periods.</span>
+                    <span>Red dates has already booked time slots & yellow date is completely reseved.</span>
                 </div>
             </div>
             <div class="regulation-item">
@@ -788,10 +788,8 @@
                     <i class="fas fa-exclamation-triangle"></i>
                 </div>
                 <div class="regulation-text">
-                    <span>After Accept the Request You Should Pay Within 2 days Otherwise Automatically Remove Your Request.</span>
-                    <br>
-                    <span>You Can Only Allocated What You Request No More Given</span>
-                    <br>
+                    <span>After the request approval, you should pay within 2 days. Otherwise, your request will be automatically cancelled.</span>
+
                 </div>
                 
             </div>

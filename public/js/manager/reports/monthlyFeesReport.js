@@ -148,12 +148,7 @@ function generateSingleMonthReport(data) {
                 </div>
             </div>
 
-            <div class="report-charts">
-                                <div class="chart-container">
-                    <h3>Payment Status by Category</h3>
-                    <canvas id="categoryChart"></canvas>
-                </div>
-            </div>
+            
 
             ${
               data.unpaidPlayers && data.unpaidPlayers.length > 0
@@ -190,6 +185,12 @@ function generateSingleMonthReport(data) {
             `
                 : ""
             }
+            <div class="report-charts">
+                                <div class="chart-container">
+                    <h3>Payment Status by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
 
             <div class="report-conclusion">
                 <h3>Conclusions</h3>
@@ -208,6 +209,8 @@ function generateSingleMonthReport(data) {
                 </ul>
             </div>
         </div>
+
+        
         <div class="report-actions">
             <button id="printReport" class="btn-action">Print Report</button>
             <button id="downloadPDF" class="btn-action">Download as PDF</button>
@@ -294,23 +297,21 @@ function generateRangeReport(data) {
                       }).join('')}
                   </div>
               </div>
-              <div class="summary-card">
-                  <h3>Months Analyzed</h3>
-                  <p class="number">${data.monthCount}</p>
-              </div>
+              
               <div class="summary-card">
                   <h3>Total Revenue</h3>
                   <p class="number">Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</p>
-                  <p class="sub-text">Avg: Rs. ${parseFloat(data.avgRevenue || 0).toLocaleString()}/month</p>
+                  <div class="monthly-revenue">
+                      
+                      ${Object.keys(data.monthlyData).map(monthKey => {
+                          const monthData = data.monthlyData[monthKey];
+                          return `<p class="month-revenue">${monthData.display}: <strong>Rs. ${parseFloat(monthData.revenue || 0).toLocaleString()}</strong></p>`;
+                      }).join('')}
+                  </div>
               </div>
           </div>
 
-          <div class="report-charts no-page-break">
-              <div class="chart-container full-width">
-                  <h3>Monthly Payment Trends</h3>
-                  <canvas id="monthlyTrendChart"></canvas>
-              </div>
-          </div>
+          
 
                       <div class="monthly-breakdown">
                 <h3>Monthly Breakdown</h3>
@@ -405,13 +406,18 @@ function generateRangeReport(data) {
                     </tbody>
                 </table>
             </div>
+            <div class="report-charts no-page-break">
+              <div class="chart-container full-width">
+                  <h3>Monthly Payment Trends</h3>
+                  <canvas id="monthlyTrendChart"></canvas>
+              </div>
+          </div>
 
             <div class="report-conclusion no-page-break">
                 <h3>Conclusions</h3>
                 <ul>
                     <li>Average monthly payment completion rate: <strong>${Math.round((data.avgPaidCount / (data.totalPlayers || 1)) * 100)}%</strong></li>
                     <li>Total revenue collected: <strong>Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</strong> over ${data.monthCount} months</li>
-                    <li>Average monthly revenue: <strong>Rs. ${parseFloat(data.avgRevenue || 0).toLocaleString()}</strong></li>
                     <li>Players with multiple missed payments: <strong>${data.overallUnpaidPlayers.filter(player => player.missedMonths.length > 1).length}</strong></li>
                 </ul>
             </div>
