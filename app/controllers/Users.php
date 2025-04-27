@@ -24,7 +24,6 @@
 
         public function index() {
 
-            // Load the view
             $this->view('components/playerRegistration');
         }
 
@@ -45,7 +44,7 @@
                     'email' => trim($_POST['email']),
                     'password' => trim($_POST['password']),
                     'confirmPassword' => trim($_POST['confirmPassword']),
-                    'playerType' => 'General', // Set type as 'general' for general players
+                    'playerType' => 'General', 
         
                     'firstName_err' => '',
                     'lastName_err' => '',
@@ -56,40 +55,31 @@
                     'password_err' => '',
                     'confirmPassword_err' => ''
                 ];
-                /* echo '<pre>'; print_r($data); echo '</pre>'; */
-                // Validate First Name
                 if (empty($data['firstName'])) {
                     $data['firstName_err'] = 'Please enter first name';
                 }
 
-                // Validate Last Name
                 if (empty($data['lastName'])) {
                     $data['lastName_err'] = 'Please enter last name';
                 }
 
-                // Validate Date of Birth
                 if (empty($data['dateOfBirth'])) {
                     $data['dateOfBirth_err'] = 'Please enter date of birth';
                 }
 
-                // Validate Gender
                 if (empty($data['gender'])) {
                     $data['gender_err'] = 'Please enter gender';
                 }
 
-                // Validate Contact Number
                 if (empty($data['contactNumber'])) {
                     $data['contactNumber_err'] = 'Please enter contact number';
                 }
 
-                // Validate Email
-                // Validate Email
                 if (empty($data['email'])) {
                     $data['email_err'] = 'Please enter an email';
                 } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
                     $data['email_err'] = 'Please enter a valid email format (e.g., abc@gmail.com)';
                 } else {
-                    // Check if email is already registered
                     if ($this->playerModel->findUserByEmail($data['email'])) {
                         $data['email_err'] = 'This email is already registered';
                     }
@@ -98,75 +88,65 @@
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter a password';
                 } elseif (strlen($data['password']) < 8) {
-                    // Check if the password is at least 8 characters long
                     $data['password_err'] = 'Password must be at least 8 characters long';
                 } elseif (!preg_match('/[A-Z]/', $data['password'])) {
-                    // Check if the password contains at least one uppercase letter
                     $data['password_err'] = 'Password must contain at least one uppercase letter';
                 } elseif (!preg_match('/[a-z]/', $data['password'])) {
-                    // Check if the password contains at least one lowercase letter
                     $data['password_err'] = 'Password must contain at least one lowercase letter';
                 } elseif (!preg_match('/\d/', $data['password'])) {
-                    // Check if the password contains at least one number
                     $data['password_err'] = 'Password must contain at least one number';
                 } elseif (!preg_match('/[\W_]/', $data['password'])) {
-                    // Check if the password contains at least one special character (symbol)
                     $data['password_err'] = 'Password must contain at least one special character';
                 } elseif (empty($data['confirm'])) {
-                    // Check if confirm password is empty
                     $data['confirm_err'] = 'Please confirm the password';
                 } elseif ($data['password'] != $data['confirm']) {
-                    // Check if the password and confirm password match
                     $data['confirm_err'] = 'Passwords do not match';
                 }
 
 
                 if (empty($data['contactNumber'])) {
-                    $data['contactNumber_err'] = 'Please enter a contact number'; // Check if the field is empty
+                    $data['contactNumber_err'] = 'Please enter a contact number'; 
                 
                 } elseif (strlen($data['contactNumber']) !== 10) {
-                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long'; // Check if it is exactly 10 digits
+                    $data['contactNumber_err'] = 'The contact number must be exactly 10 digits long'; 
 
                 }elseif (!ctype_digit($data['contactNumber']) || !is_numeric($data['contactNumber'])) {
-                        $data['contactNumber_err'] = 'The contact number must contain only numbers'; // Check if it contains only numeric characters
+                        $data['contactNumber_err'] = 'The contact number must contain only numbers'; 
     
                 } elseif ($data['contactNumber'][0] !== '0') {
-                    $data['contactNumber_err'] = 'The contact number must start with 0'; // Check if it starts with 0
+                    $data['contactNumber_err'] = 'The contact number must start with 0'; 
                 }
 
 
-                // Validate Confirm Password
                 if (empty($data['confirmPassword'])) {
                     $data['confirmPassword_err'] = 'Please confirm password';
                 } elseif ($data['password'] != $data['confirmPassword']) {
                     $data['confirmPassword_err'] = 'Passwords do not match';
                 }
-                /* echo '<pre>'; print_r($data); echo '</pre>'; */
-                // Make sure errors are empty
+
                 if (empty($data['firstName_err']) && empty($data['lastName_err']) && 
                     empty($data['dateOfBirth_err']) && empty($data['gender_err']) && 
                     empty($data['contactNumber_err']) && empty($data['email_err']) && 
                     empty($data['password_err']) && empty($data['confirmPassword_err'])) {
                    /*  echo '<pre>'; print_r($data); echo '</pre>'; */
-                    // Hash Password
+
                     $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
                     /* echo '<pre>'; print_r($data); echo '</pre>'; */
 
                     // Debug output
-                    var_dump($data['password']); // This should display a hashed string
+                    var_dump($data['password']); 
 
                     if ($this->playerModel->registerPlayer($data)) {
                         flash('register_success', 'Registration successful! You can now log in with your credentials.');
-                        // Redirect to login page
+
                         header('Location: ' . URLROOT . '/users/login');
-                        /* redirect('users/login'); */
+
                         exit();
                     } else {
                         die('Something went wrong');
                     }
                     
                 } else {
-                    // Load view with errors
                     $this->view('components/playerRegistration', $data);
                 }
             } else {
@@ -190,7 +170,6 @@
                     'confirmPassword_err' => ''
                 ];
 
-                // Load view
                 $this->view('components/playerRegistration', $data);
             }
         }
