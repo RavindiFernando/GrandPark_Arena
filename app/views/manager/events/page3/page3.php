@@ -496,10 +496,7 @@ function filterByDate() {
 
     </script>
 
-<!--
-    <div class="navbar">
-        <h1 class="text1">BOOKINGS</h1>
-    </div>-->
+
 
     <div class="tab-contents" style="position: relative;">
     <div class="header" style="position: absolute; right: 0; top: -30px; z-index: 10; width: 100%;">
@@ -513,50 +510,25 @@ function filterByDate() {
 
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
-            <!-- Request Booking content -->
+            
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
                     
                         
-                        <!--<span class="wspan02">Id</span>-->
+                     
                         <span class="wspan02">Name</span>
                         <span class="wspan02">Contact No</span>
-                        <!--<span class="span01">Email</span>-->
+                       
                         
                         <span class="wspan01">Type</span>
                         <span class="wspan1">Date</span>
                         <span class="wspan2">Time</span>
                         <span class="span4">Amount To Pay</span>
                         <span class="span3"></span>
-                        <!--<span class="wspan3">Amount</span>-->
+                       
                     </div>
-                    <!--
-                    <div class="table-row">
-                    
-                        <span class='k1'>1</span>
-                        
-                        
-                        <span class='k3'>kavindu samarasinghe</span>
-                        <span class='k4'>Playing Games</span>
-                        <span class='k5'>26/07 (Mon)</span>
-                        <span class='k6'>3:00pm - 4:00pm</span>
-
-                        <div class="action-buttons">
-                            <div class="button-container accept-button">Accept</div>
-                            
-                            <div class="button-container decline-button" >Decline</div>
-                        </div>
-
-                        <div class="input-group">
-                            <input type="number" class="amount-input" id="input1" required>
-                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
-                        </div>
-                        
-                        <div class="output1"></div>
-                        
-                    </div>
--->
+                   
               
 <?php 
 $hasPendingBookings = false;
@@ -566,11 +538,10 @@ if (!empty($data['bookings'])):
             $hasPendingBookings = true;
 ?>
             <div class="table-row2">
-                <!-- Your existing row content -->
-                <!--<span class="k1"><?php echo htmlspecialchars($booking->eventId); ?></span>-->
+               
                 <span class="k1"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k1"><?php echo htmlspecialchars($booking->contact); ?></span>
-                <!--<span class="k"><?php echo htmlspecialchars($booking->email); ?></span>-->
+                
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 <span class="k" data-date="<?php echo htmlspecialchars($booking->date); ?>">
                     <?php echo htmlspecialchars($booking->date); ?>
@@ -599,7 +570,7 @@ if (!$hasPendingBookings): ?>
         </div>
         
 
-    <!-- Popup Modal -->
+    
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
             <p>Are you sure you want to mark as paid <span id="event-id2"></span>?</p>
@@ -613,7 +584,7 @@ if (!$hasPendingBookings): ?>
         </div>
     </div>
 
-    <!-- Popup Modal2 -->
+   
     <div id="confirmationModal2" class="modal2">
         <div id="modal-content2">
             <p>Are you sure you want to decline <span id="event-id"></span>?</p>
@@ -626,29 +597,29 @@ if (!$hasPendingBookings): ?>
 
     <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Add event listener for the clear all button
+   
     const clearAllButton = document.querySelector('.clear-all');
     
     if (clearAllButton) {
         clearAllButton.addEventListener('click', function() {
             console.log("Clear All button clicked");
             
-            // Reset the date input
+            
             const dateInput = document.getElementById('category');
             dateInput.value = '';
             
-            // Get all booking tables
+        
             const sections = document.querySelectorAll('.booking-table');
             
             sections.forEach(section => {
                 if (section.style.display !== 'none') {
-                    // Remove any existing "no bookings" message
+                    
                     const existingMessage = section.querySelector('p');
                     if (existingMessage && existingMessage.textContent.includes('No bookings found')) {
                         existingMessage.remove();
                     }
                     
-                    // Show all rows again - both table-row1 and table-row2
+                   
                     const rows = section.querySelectorAll('.table-row1, .table-row2');
                     rows.forEach(row => {
                         row.style.display = 'flex';

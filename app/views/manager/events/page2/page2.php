@@ -37,18 +37,18 @@
 
 
 
-    /* Modal (popup) container */
+ 
 .modal {
     display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 100; /* Sit on top */
+    position: fixed; 
+    z-index: 100; 
     left: 0;
     top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
-    justify-content: center; /* Center content horizontally */
-    align-items: center; /* Center content vertically */
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    justify-content: center; 
+    align-items: center; 
 }
 
 /* Modal content box */
@@ -263,31 +263,7 @@
     background-color: #666;
 }
 
-    /* Update the table row styling 
-    .table-row2 {
-        display: flex;
-        flex: 1; 
-        justify-content: space-between;
-        align-items: center;
-        background-color: #2d2d2d;
-        margin-bottom: 10px;
-        min-height: 10vh; 
-        height: auto;
-        color: white;
-        border-radius: 5px;
-        padding: 10px; 
-    }
-    
-    
-    .table-row2 span {
-        flex: 1;
-        text-align: center;
-        padding: 5px 10px;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-        white-space: normal; 
-        min-width: 0; 
-    }*/
+
 
     .table-row2 {
     display: flex;
@@ -355,26 +331,23 @@
     .table-header span {
         flex: 1;
         text-align: center;
-        padding: 0 15px; /* Increased horizontal padding */
-        font-size: 16px; /* Slightly larger font */
-        font-weight: bold; /* Make it a bit bolder */
+        padding: 0 15px; 
+        font-size: 16px; 
+        font-weight: bold; 
     }
     
-    /* Increase spacing in table rows */
-
-    
-    /* Add more vertical space between rows */
+   
     .booking-table {
         row-gap: 15px;
     }
     
-    /* Ensure consistent spacing in all table elements */
+    
     .wspan01, .wspan02, .span01, .wspan1, .wspan2, .span3, .k {
         padding: 0 15px;
-        margin: 8px 0; /* Add vertical margin */
+        margin: 8px 0; 
     }
     
-    /* Increase spacing for the input group */
+    
     .input-group1 {
         padding: 0 10px;
     }
@@ -396,13 +369,11 @@
    </style> 
 
 <script>
-        //for accept button
+       
 
         document.addEventListener("DOMContentLoaded", function () {
 
-//for accept button
-// For accept button
-// For accept button
+
 const acceptButtons = document.querySelectorAll(".accept-button");
 acceptButtons.forEach(button => {
     button.addEventListener("click", function(event) {
@@ -448,7 +419,7 @@ acceptButtons.forEach(button => {
     });
 });
 
-// For decline button
+
 const declineButtons = document.querySelectorAll(".decline-button");
 declineButtons.forEach(button => {
     button.addEventListener("click", function(event) {
@@ -499,15 +470,15 @@ declineButtons.forEach(button => {
 
 function filterByDate() {
     const selectedDate = document.getElementById('category').value;
-    console.log("Filtering by date:", selectedDate); // Debug log
+    console.log("Filtering by date:", selectedDate); 
     
     if (!selectedDate) {
-        // If no date selected, show all rows
+      
         document.querySelectorAll('.table-row2').forEach(row => {
             row.style.display = 'flex';
         });
         
-        // Remove any existing "no bookings" message
+    
         const existingMessage = document.querySelector('.no-bookings-message');
         if (existingMessage) {
             existingMessage.remove();
@@ -519,12 +490,12 @@ function filterByDate() {
     const rows = document.querySelectorAll('.table-row2');
     
     rows.forEach(row => {
-        // Find the date span within this row
+        
         const dateSpan = row.querySelector('[data-date]');
         
         if (dateSpan) {
             const rowDate = dateSpan.getAttribute('data-date');
-            console.log("Row date:", rowDate); // Debug log
+            console.log("Row date:", rowDate);
             
             if (selectedDate === rowDate) {
                 row.style.display = 'flex';
@@ -533,31 +504,30 @@ function filterByDate() {
                 row.style.display = 'none';
             }
         } else {
-            console.log("No date span found in row:", row); // Debug log
+            console.log("No date span found in row:", row); 
         }
     });
     
-    // Handle the "No bookings found" message
+ 
     const bookingTable = document.querySelector('.booking-table');
     
-    // Remove any existing message first
     const existingMessage = bookingTable.querySelector('.no-bookings-message');
     if (existingMessage) {
         existingMessage.remove();
     }
     
-    // If no rows are visible, show the message
+  
     if (!hasVisibleRows) {
-        console.log("No visible rows, adding message"); // Debug log
+        console.log("No visible rows, adding message");
         const message = document.createElement('p');
         message.className = 'no-bookings-message';
         message.textContent = 'No bookings found.';
-        message.style.color = 'white'; // Ensure text is visible
-        message.style.textAlign = 'center'; // Center the text
-        message.style.padding = '20px'; // Add some padding
-        message.style.width = '80%'; // Full width
+        message.style.color = 'white'; 
+        message.style.textAlign = 'center'; 
+        message.style.padding = '20px'; 
+        message.style.width = '80%'; 
         
-        // Append to the booking table
+ 
         bookingTable.appendChild(message);
     }
 }
@@ -568,10 +538,7 @@ function filterByDate() {
 
     </script>
 
-<!--
-    <div class="navbar">
-        <h1 class="text1">BOOKINGS</h1>
-    </div>-->
+
 
     
     <div style="display: flex; justify-content: space-between; align-items: center; margin: 40px 0; position: relative;">
@@ -588,13 +555,13 @@ function filterByDate() {
 
     <div class="tab-contents">
         <div id="request-content" class="tab-content active-content">
-            <!-- Request Booking content -->
+            
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
                     
                         
-                    <!--<span class="span01">Id</span>-->
+                  
                         <span class="wspan02">Name</span>
                         <span class="span01">Contact No</span>
                         
@@ -606,7 +573,7 @@ function filterByDate() {
                         <span class="span3">Refund</span>
                         
                         <span class="span3"></span>
-                        <!--<span class="wspan3">Amount</span>-->
+                        
                     </div>
 
               
@@ -618,10 +585,10 @@ function filterByDate() {
             $hasCancelledBookings = true;
     ?>
             <div class="table-row2">
-            <!--<span class="k"><?php echo htmlspecialchars($booking->eventId); ?></span>-->
+            
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->contact); ?></span>
-                <!--<span class="k"><?php echo htmlspecialchars($booking->email); ?></span>-->
+                
                 <span class="k"><?php echo htmlspecialchars($booking->payment); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->event_type); ?></span>
                 
@@ -630,22 +597,22 @@ function filterByDate() {
                 </span>
                 <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
 
-                <!-- Calculate amount based on date difference -->
+             
                 <?php 
-                // Get current date and booking date
+               
                 $currentDate = new DateTime($booking->cancel_date);
                 $bookingDate = new DateTime($booking->date);
                 
-                // Calculate days difference
+                
                 $daysDiff = $currentDate->diff($bookingDate)->days;
                 $isBeforeBooking = $currentDate < $bookingDate;
                 
-                // If current date is less than 3 days from booking date, show 60% of payment
+               
                 if ($isBeforeBooking && $daysDiff <= 3) {
                     $refundAmount = intval($booking->payment * 0.6);
                     echo "<span>Rs. {$refundAmount}</span>";
                 } else {
-                    // Otherwise show full amount
+                  
                     echo "<span>Rs. " . htmlspecialchars($booking->payment) . "</span>";
                 }
                 ?>
@@ -676,7 +643,7 @@ function filterByDate() {
         </div>
         
 
-    <!-- Popup Modal -->
+   
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
         <p>Are you sure you want to mark as collected <span style="margin-left: 5px;"></span> <span id="event-id2"></span>?</p>
@@ -691,7 +658,6 @@ function filterByDate() {
         </div>
     </div>
 
-    <!-- Popup Modal2 -->
     <div id="confirmationModal2" class="modal2">
         <div id="modal-content2">
             <p>Are you sure you want to decline <span id="event-id"></span>?</p>
@@ -705,29 +671,29 @@ function filterByDate() {
     
     <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Add event listener for the clear all button
+    
     const clearAllButton = document.querySelector('.clear-all');
     
     if (clearAllButton) {
         clearAllButton.addEventListener('click', function() {
             console.log("Clear All button clicked");
             
-            // Reset the date input
+            
             const dateInput = document.getElementById('category');
             dateInput.value = '';
             
-            // Get all booking tables
+            
             const sections = document.querySelectorAll('.booking-table');
             
             sections.forEach(section => {
                 if (section.style.display !== 'none') {
-                    // Remove any existing "no bookings" message
+                    
                     const existingMessage = section.querySelector('p');
                     if (existingMessage && existingMessage.textContent.includes('No bookings found')) {
                         existingMessage.remove();
                     }
                     
-                    // Show all rows again - both table-row1 and table-row2
+                    
                     const rows = section.querySelectorAll('.table-row1, .table-row2');
                     rows.forEach(row => {
                         row.style.display = 'flex';

@@ -23,9 +23,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 20vh; /* Set to the height of the parent container */
-    text-align: center; /* Center text inside the element */
-    font-size: 1rem; /* Adjust font size for better visibility */
+    height: 20vh; 
+    text-align: center; 
+    font-size: 1rem; 
     color:black;
    
 }
@@ -84,40 +84,40 @@
 
 
 
-/* Style the date label to be white */
+
 .category-filter label {
         color: white;
     }
     
-    /* Style the date input field to have white text */
+   
     #category {
         color: white;
         background-color: transparent;
         border: 1px solid #555;
     }
     
-    /* Style the date input placeholder to be white */
+    
     #category::placeholder {
         color: white;
         opacity: 0.7;
     }
     
-    /* Make the calendar icon white */
+
     #category::-webkit-calendar-picker-indicator {
-        filter: invert(1); /* This inverts the color, making it white */
+        filter: invert(1); 
     }
     
-    /* For Firefox */
+    
     #category::-moz-calendar-picker-indicator {
         filter: invert(1);
     }
     
-    /* For other browsers */
+    
     #category::-ms-calendar-picker-indicator {
         filter: invert(1);
     }
     
-    /* Ensure the date input maintains white text when filled */
+   
     #category:-webkit-autofill,
     #category:-webkit-autofill:hover, 
     #category:-webkit-autofill:focus,
@@ -129,18 +129,15 @@
 
 
 
-        /* Change table headers text color to white */
+      
 
     
-    /* Ensure the table header row has proper contrast */
-
     
-    /* Make sure the header text is bold and visible */
     .table-row1 .table-cell {
         font-weight: bold;
     }
     
-    /* Ensure consistent styling across all three tables */
+ 
     #upcoming-section .table-row1 .table-cell,
     #completed-section .table-row1 .table-cell,
     #completed-section2 .table-row1 .table-cell,
@@ -164,26 +161,26 @@
     }
 
 
-        /* Style all table rows with dark background and white text */
+      
          .table-row2 {
-        background-color: #222222 !important; /* Dark background */
+        background-color: #222222 !important; 
         color: #c1c0c0 !important;
     }
     
-    /* Ensure all table cells have white text */
+    
     .table-cell {
         color: white !important;
     }
     
-    /* Make sure data cells are visible with proper contrast */
+    
     .table-row2 .table-cell {
         color: white !important;
     }
     
-    /* Apply consistent styling across all three tables */
+    
  
     
-    /* Ensure status and payment cells remain readable */
+  
     .table-cell.status, 
     .table-cell.payment,
     .table-cell.pay {
@@ -193,21 +190,19 @@
     
 
     
-    /* Style the "No bookings found" message to be visible on dark background */
+    
     .no-bookings-message {
         color: white !important;
     }
 
 
 
-    /*add this*/
-
-    /* Update the table row styles to have equal left and right padding */
+   
 .table-row1, .table-row2, .table-row3, .table-row4 {
     display: flex;
     justify-content: space-between;
     background-color: #222222;
-    padding: 10px 30px; /* Equal left and right padding */
+    padding: 10px 30px; 
     border-radius: 5px;
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -218,19 +213,19 @@
     display: none;
 }
 
-/* Make data rows slightly different in color but same padding */
+
 .table-row2, .table-row3, .table-row4 {
     background-color: #333333;
     
 }
 
-/* Reset all the individual margin adjustments that cause uneven spacing */
+
 .head01, .head03, .head04, .head05, .head06, .head07, .head08, .head09, .head10 {
     margin-left: 0;
     margin-right: 0;
 }
 
-/* Ensure consistent cell padding and alignment */
+
 .table-cell {
     flex: 1;
     text-align: center;
@@ -239,16 +234,16 @@
     padding: 10px;
 }
 
-/* Adjust the tournament table container to have consistent padding */
+
 #upcoming-section, #completed-section, #completed-section2 {
     table-layout: fixed;
     width: 100%;
-    padding-left: 0; /* Remove the 1% padding-left from #upcoming-section */
+    padding-left: 0; 
 }
 
 
 
-    /* Force the background color for all table elements */
+   
     #popupOverlay table,
     #popupOverlay table tr,
     #popupOverlay table th,
@@ -261,19 +256,19 @@
         color: white !important;
     }
     
-    /* Override any browser default styling */
+   
     #popupOverlay table {
         background-color: #2c2c2c !important;
     }
     
-    /* Ensure no borders or other styling affects the background */
+    
     #popupOverlay table td,
     #popupOverlay table th {
         border-color: #444 !important;
         background-clip: padding-box !important;
     }
 
-    /* Cancellation reason styling */
+  
 .cancellation-reason {
   margin: 15px 0;
   width: 100%;
@@ -304,38 +299,35 @@
 }
 
 
-/* Add this to your existing <style> section */
 
-/* Remove scrollbars from popup container */
 .popup-container {
-    overflow: hidden !important; /* Prevents both horizontal and vertical scrollbars */
-    max-height: none !important; /* Removes any max-height constraint that might cause vertical scrollbar */
-    width: auto !important; /* Ensures container fits content without horizontal scrollbar */
+    overflow: hidden !important; 
+    max-height: none !important; 
+    width: auto !important; 
 }
 
-/* Adjust the height of the popup content to fit without scrolling */
 .event-details, .booking-details {
-    margin-bottom: 15px; /* Add some spacing between sections */
+    margin-bottom: 15px; 
 }
 
-/* Reduce the spacing between elements to make everything fit better */
+
 .event-row {
-    margin-bottom: 10px !important; /* Reduce the space between rows */
+    margin-bottom: 10px !important; 
 }
 
-/* Remove the extra <br> tags that are causing additional spacing */
+
 .event-row + br + br + br + br {
     display: none;
 }
 
-/* Make the table more compact */
+
 .booking-details table {
     margin-bottom: 15px;
 }
 
-/* Adjust the cancellation reason textarea to be more compact */
+
 .cancelReasonInput {
-    max-height: 60px; /* Limit the height of the textarea */
+    max-height: 60px; 
 }
 
 .clear-all {
@@ -363,7 +355,7 @@
     font-weight: bold;
     color: #ccc;
 }
-/* Add this to your existing <style> section */
+
 #policyMessage {
     margin: 15px 0;
     padding: 12px;
@@ -399,18 +391,18 @@ function filterByDate() {
     const selectedDate = document.getElementById('category').value;
     console.log("Selected Date:", selectedDate);
 
-    // Get all tournament tables
+    
     const sections = document.querySelectorAll('.tournament-table');
     
     sections.forEach(section => {
         if (section.style.display !== 'none') {
-            // First remove any existing "no bookings" message
+           
             const existingMessage = section.querySelector('.no-bookings-message');
             if (existingMessage) {
                 existingMessage.remove();
             }
 
-            // Get both table-row2 and table-row7 rows
+            
             const rows = section.querySelectorAll('.table-row2, .table-row7');
             
             let hasVisibleRows = false;
@@ -428,7 +420,7 @@ function filterByDate() {
                 }
             });
             
-            // Only add "no bookings" message if there are no visible rows
+            
             if (!hasVisibleRows) {
                 const message = document.createElement('p');
                 message.className = 'no-bookings-message';
@@ -446,12 +438,7 @@ function filterByDate() {
 
 
 <?php include APPROOT. '/views/components/navbar.php'; ?>
-<!-- <script>
-        localStorage.setItem('userRole', 'genaral-player'); 
-    </script>
-     -->
 
-     <!-- i add this  -->
 <?php if(isset($_SESSION['success_message'])): ?>
     <div class="alert-success">
         <?php 
@@ -487,7 +474,7 @@ function filterByDate() {
             </div>
         </div>
         
- <!-- Pending Section -->
+ 
  <div class="tournament-table" id="upcoming-section">
             <div class="table-row1">
                
@@ -520,7 +507,7 @@ function filterByDate() {
                             <div class="table-cell head2 status"><?php echo ucfirst(htmlspecialchars($booking->status)); ?></div>
                             <div class="table-cell head2 payment">
                         <?php 
-                        // Display reason only if status is not pending
+                        
                         if (strtolower($booking->status) !== 'pending'): 
                             echo htmlspecialchars($booking->cancel_reason ?? 'Not provided');
                         endif;
@@ -552,18 +539,15 @@ function filterByDate() {
         </div>
     
 
-       <!--</div>-->
-        
-
-<!-- Upcoming Section -->
+      
 <div class="tournament-table" id="completed-section" style="display:none;">
             <div class="table-row1">
                 
                 <div class="table-cell head4">Date</div>
                 <div class="table-cell head5">Time</div>
-                <!--<div class="table-cell head">Email</div>-->
+                
                 <div class="table-cell head7">Type</div>
-                <!--<div class="table-cell head8">Contact no</div>-->
+                
                 <div class="table-cell head9">Contact No</div>
                 <div class="table-cell head10">Pay Status</div>
                 <div class="table-cell head">Payment</div>
@@ -593,19 +577,19 @@ function filterByDate() {
                         <?php else: ?>
                             <button class="button-primary1" id='<?php echo $booking->eventId; ?>' onclick="showPopup(event)" style="visibility: hidden;">Payment</button>
                         <?php endif; ?>
-<!-- First, modify the showPopup1 function to pass status and pay_status -->
+
 <?php if ($booking->status !== 'cancel'): ?>
     <button class="cancel-button" id="openPopup" onclick="showPopup1(event, '<?php echo $booking->eventId; ?>', '<?php echo $booking->status; ?>', '<?php echo $booking->pay_status; ?>')" data-event-id="<?php echo $booking->eventId; ?>">Cancel</button>
 <?php else: ?>
     
     <?php
-    // Extract only the numeric part of the payment value
+    
     $paymentNumeric = preg_replace('/[^0-9.]/', '', $booking->payment);
     $bookingDate = $booking->date;
     ?>
 
     
-        <!-- Display button that shows refund popup -->
+       
         <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
     Collect
 </button>
@@ -624,13 +608,13 @@ function filterByDate() {
             <?php endif; ?>
         </div>
 
-            <!-- Completed Section -->
+           
 <div class="tournament-table" id="completed-section2" style="display:none;">
     <div class="table-row6">
-        <!--<div class="table-cell head3">Name</div>-->
+       
         <div class="table-cell head4">Date</div>
         <div class="table-cell head5">Type</div>
-       <!-- <div class="table-cell head">Email</div>-->
+       
         <div class="table-cell head7">Time</div>
         <div class="table-cell head8">Contact no</div>
    
@@ -640,7 +624,7 @@ function filterByDate() {
     <?php
     $hasCompletedBookings = false;
     
-    // Create a copy of the bookings array for completed bookings
+    
     $completedBookings = [];
     if (!empty($data['bookings'])):
         foreach ($data['bookings'] as $booking):
@@ -650,7 +634,7 @@ function filterByDate() {
         endforeach;
     endif;
     
-    // Sort completed bookings by date in descending order
+    
     usort($completedBookings, function($a, $b) {
         return strtotime($b->date) - strtotime($a->date);
     });
@@ -676,7 +660,7 @@ function filterByDate() {
         <p class="no-bookings-message">No bookings found.</p>
     <?php endif; ?>
 </div>
-       <!-- Cancelled Bookings Section -->
+      
 <div class="tournament-table" id="cancelled-section" style="display:none;">
     <div class="table-row1">
         <div class="table-cell head4">Date</div>
@@ -691,7 +675,7 @@ function filterByDate() {
     <?php 
     $hasCancelledBookings = false;
     
-    // Create a copy of the bookings array for cancelled bookings
+    
     $cancelledBookings = [];
     if (!empty($data['bookings'])): 
         foreach ($data['bookings'] as $booking):
@@ -701,7 +685,7 @@ function filterByDate() {
         endforeach;
     endif;
     
-    // Sort cancelled bookings by date in descending order
+    
     usort($cancelledBookings, function($a, $b) {
         return strtotime($b->date) - strtotime($a->date);
     });
@@ -731,13 +715,13 @@ function filterByDate() {
 <?php else: ?>
     
     <?php
-    // Extract only the numeric part of the payment value
+   
     $paymentNumeric = preg_replace('/[^0-9.]/', '', $booking->payment);
     $bookingDate = $booking->date;
     ?>
 
     
-        <!-- Display button that shows refund popup -->
+        
         <button class="button-alt1" onclick="showRefundPopup(event, <?php echo $paymentNumeric; ?>, '<?php echo $bookingDate; ?>', '<?php echo $booking->cancel_date; ?>')">
     To be collected
 </button>
@@ -758,7 +742,7 @@ function filterByDate() {
     
     
 
-    <!-- Popup message -->
+    
     <div id="popup" class="popup-overlay">
         <div class="popup-message">
             <div class="container">
@@ -793,7 +777,7 @@ function filterByDate() {
         
                 
                 <div class="button-container1">
-                    <!--<div class="button-data paying " data-text="Payment process" data-variant="primary" id="paying"></div>-->
+                    
                     <button class="paying " >Pay Here</button>
                     <button class="close-btn" onclick="closePopup(event)">Close</button>
 
@@ -802,7 +786,7 @@ function filterByDate() {
         </div>
     </div>
 
-    <!--second popup message-->
+    
 
     <div class="popup-overlay" id="popupOverlay">
   <div class="popup-container" >
@@ -846,7 +830,7 @@ function filterByDate() {
       </table>
     
 </div>
-  <!-- Add cancellation reason input field here -->
+  
   <div class="cancellation-reason">
   <strong style='color:red;'>Cancellation Policy:</strong>
   <p id="policyMessage">If you cancel more than 3 days before the event, you will receive a full refund. Otherwise, you will receive 60% of the booking amount.</p>
@@ -859,18 +843,14 @@ function filterByDate() {
     <div class="button-container" id="clicking2">
                 <div class="button-data" data-text="Cancel Request" data-variant="secondary" > </div>
             </div>
-           <!-- <button id="clicking2" type="submit"> </button>-->
-   <!-- 
 
-    <button class="close-btn1" id="closePopup">Close</button>
-  </div>-->
   <div class="button-container" id="closePopup1">
   <button class="button-container" id="closePopup">Close</button>
             </div>   
             
 </div>
 
- <!--background color of popup-overlay  is affect to the black color of the backgrounf of popup message-->
+ 
 
 
     </div>
@@ -878,29 +858,29 @@ function filterByDate() {
     <script>
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Add event listener for the clear all button
+    
     const clearAllButton = document.querySelector('.clear-all');
     
     if (clearAllButton) {
         clearAllButton.addEventListener('click', function() {
             console.log("Clear All button clicked");
             
-            // Reset the date input
+            
             const dateInput = document.getElementById('category');
             dateInput.value = '';
             
-            // Get all tournament tables
+           
             const sections = document.querySelectorAll('.tournament-table');
             
             sections.forEach(section => {
                 if (section.style.display !== 'none') {
-                    // Remove any existing "no bookings" message
+                   
                     const existingMessage = section.querySelector('.no-bookings-message');
                     if (existingMessage) {
                         existingMessage.remove();
                     }
                     
-                    // Show all rows again - include table-row7 for cancelled bookings
+                    
                     const rows = section.querySelectorAll('.table-row2, .table-row7');
                     rows.forEach(row => {
                         row.style.display = 'flex';
@@ -916,7 +896,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 
-<!-- Add this new popup HTML at the bottom of the page, before the closing </body> tag -->
+
 <div id="refundPopup" class="popup-overlay" style="display: none;">
     <div class="popup-message">
         <div class="container">
@@ -942,15 +922,15 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 
-<!-- Add this JavaScript to handle the refund popup -->
+
 <script>
 function showRefundPopup(event, payment, bookingDate, cancelDate) {
     event.preventDefault();
     
-    // Parse the payment as a number
+    
     payment = parseFloat(payment);
     
-    // Check if payment is valid
+
     if (isNaN(payment)) {
         console.error("Invalid payment value:", payment);
         document.querySelector('#refundPopup .refund-amount').textContent = 
@@ -959,22 +939,22 @@ function showRefundPopup(event, payment, bookingDate, cancelDate) {
         return;
     }
     
-    // Get booking date and cancel date
-    const bookingDateObj = new Date(bookingDate);
-    const cancelDateObj = cancelDate ? new Date(cancelDate) : new Date(); // Use current date as fallback
     
-    // Calculate days difference between booking date and cancellation date
+    const bookingDateObj = new Date(bookingDate);
+    const cancelDateObj = cancelDate ? new Date(cancelDate) : new Date(); 
+    
+ 
     const timeDiff = bookingDateObj.getTime() - cancelDateObj.getTime();
     const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
     
     let refundText;
     
-    // If cancellation date is less than 3 days from booking date, show 60% refund
+    
     if (daysDiff <= 3 && daysDiff > 0) {
         const refundAmount = Math.floor(payment * 0.6);
         refundText = `Come to collect Refund amount: ${refundAmount}`;
     } else {
-        // Otherwise show full amount
+        
         refundText = `Come to collect Refund amount: ${payment}`;
     }
 
@@ -982,14 +962,13 @@ function showRefundPopup(event, payment, bookingDate, cancelDate) {
 refundElement.textContent = refundText;
 refundElement.classList.add('large-refund-text');
     
-    // Update the refund amount in the popup
+  
     document.querySelector('#refundPopup .refund-amount').textContent = refundText;
-    
-    // Show the popup
+ 
     document.getElementById('refundPopup').style.display = 'flex';
 }
 
-// Function to close the refund popup
+
 function closeRefundPopup() {
     document.getElementById('refundPopup').style.display = 'none';
 }
@@ -997,7 +976,7 @@ function closeRefundPopup() {
 
     <script src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time();?>"></script>
     <script src="/GPA-FrontEnd/public/js/general-player/events/page3/page3.js?v=<?php echo time();?>"></script>
-    <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
+    
 </body>
 
 </html>
