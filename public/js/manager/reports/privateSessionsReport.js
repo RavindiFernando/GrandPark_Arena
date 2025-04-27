@@ -47,9 +47,7 @@ function generateSingleMonthReport(selectedMonth) {
                 month: 'long'
             });
 
-            // Calculate collection rate
-            const collectionRate = data.totalRevenue > 0 ? 
-                ((data.totalPaid / data.totalRevenue) * 100).toFixed(1) : 0;
+            
 
             // Generate the report HTML
             const reportHTML = `
@@ -90,6 +88,35 @@ function generateSingleMonthReport(selectedMonth) {
 
                 </div>
 
+                <div class="report-table">
+                    <h3>Top Coaches (${displayMonth})</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Coach Name</th>
+                                <th>Sessions Conducted</th>
+                                <th>Revenue Generated</th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.topCoaches && data.topCoaches.length > 0 ? 
+                                data.topCoaches.map(coach => {
+                                    
+                                    
+                                    return `<tr>
+                                        <td>${coach.name}</td>
+                                        <td>${coach.sessionCount}</td>
+                                        <td>Rs. ${parseFloat(coach.totalRevenue).toLocaleString()}</td>
+                                        
+                                    </tr>`;
+                                }).join('') : 
+                                '<tr><td colspan="4">No coach data available for this month</td></tr>'
+                            }
+                        </tbody>
+                    </table>
+                    </div>
+
                 
 
                 <div class="report-charts">
@@ -108,35 +135,8 @@ function generateSingleMonthReport(selectedMonth) {
                     <canvas id="dailyTrendChart"></canvas>
                 </div>
 
-                <div class="report-table">
-                    <h3>Top Coaches (${displayMonth})</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Coach Name</th>
-                                <th>Sessions Conducted</th>
-                                <th>Revenue Generated</th>
-                                <th>Average Session Value</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${data.topCoaches && data.topCoaches.length > 0 ? 
-                                data.topCoaches.map(coach => {
-                                    const avgSessionValue = coach.sessionCount > 0 ? 
-                                        (coach.totalRevenue / coach.sessionCount).toFixed(2) : 0;
-                                    
-                                    return `<tr>
-                                        <td>${coach.name}</td>
-                                        <td>${coach.sessionCount}</td>
-                                        <td>Rs. ${parseFloat(coach.totalRevenue).toLocaleString()}</td>
-                                        <td>Rs. ${parseFloat(avgSessionValue).toLocaleString()}</td>
-                                    </tr>`;
-                                }).join('') : 
-                                '<tr><td colspan="4">No coach data available for this month</td></tr>'
-                            }
-                        </tbody>
-                    </table>
-                </div>
+                
+                
 
             
                 <div class="report-conclusion">
@@ -145,7 +145,7 @@ function generateSingleMonthReport(selectedMonth) {
                         <li>Total private sessions conducted: <strong>${data.totalSessions}</strong> in ${displayMonth}</li>
                         <li>Month-over-month growth: <strong class="${data.growth.sessions.percentage >= 0 ? 'positive' : 'negative'}">${data.growth.sessions.percentage >= 0 ? '+' : ''}${data.growth.sessions.percentage}%</strong> in session count</li>
                         <li>Revenue generated: <strong>Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</strong> (${data.growth.revenue.percentage >= 0 ? '+' : ''}${data.growth.revenue.percentage}% from previous month)</li>
-                        <li>Payment collection rate: <strong>${collectionRate}%</strong> with <strong>Rs. ${parseFloat(data.outstandingAmount || 0).toLocaleString()}</strong> still outstanding</li>
+                        
                         ${data.sessionsByType && data.sessionsByType.length > 0 ? 
                             `<li>Most popular session type: <strong>${data.sessionsByType[0].type}</strong> with ${data.sessionsByType[0].sessionCount} sessions</li>` : 
                             ''
@@ -374,10 +374,7 @@ function generateRangeReport(dateData) {
             const endDate = new Date(dateData.endMonth + '-01');
             const displayRange = `${startDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })} - ${endDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}`;
 
-            // Calculate overall collection rate
-            const collectionRate = data.totalRevenue > 0 ? 
-                ((data.totalPaid / data.totalRevenue) * 100).toFixed(1) : 0;
-
+            
             // Generate the report HTML
             const reportHTML = `
             <div id="reportToPrint">
@@ -404,22 +401,40 @@ function generateRangeReport(dateData) {
                         <p class="number">Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</p>
                         <p class="sub-text">Avg: Rs. ${parseFloat(data.avgMonthlyRevenue || 0).toLocaleString()}/month</p>
                     </div>
-                    <div class="summary-card">
-                        <h3>Collection Rate</h3>
-                        <p class="number">${collectionRate}%</p>
-                        <p class="sub-text">Rs. ${parseFloat(data.totalPaid || 0).toLocaleString()} collected</p>
-                    </div>
-                    <div class="summary-card">
-                        <h3>Outstanding Amount</h3>
-                        <p class="number">Rs. ${parseFloat(data.outstandingAmount || 0).toLocaleString()}</p>
-                        <p class="sub-text">${data.totalUnpaidSessions} sessions with pending payments</p>
-                    </div>
+                   
+                    
                 </div>
 
-                <div class="chart-container full-width">
-                    <h3>Monthly Sessions & Revenue Trend</h3>
-                    <canvas id="monthlyTrendChart"></canvas>
+                <div class="report-table">
+                    <h3>Top Coaches (${displayRange})</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Coach Name</th>
+                                <th>Sessions Conducted</th>
+                                <th>Revenue Generated</th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.topCoaches && data.topCoaches.length > 0 ? 
+                                data.topCoaches.map(coach => {
+                                   
+                                    
+                                    return `<tr>
+                                        <td>${coach.name}</td>
+                                        <td>${coach.sessionCount}</td>
+                                        <td>Rs. ${parseFloat(coach.totalRevenue).toLocaleString()}</td>
+                                       
+                                    </tr>`;
+                                }).join('') : 
+                                '<tr><td colspan="4">No coach data available for this period</td></tr>'
+                            }
+                        </tbody>
+                    </table>
                 </div>
+
+                
 
                 <div class="report-table">
                     <h3>Monthly Sessions Breakdown</h3>
@@ -429,25 +444,21 @@ function generateRangeReport(dateData) {
                                 <th>Month</th>
                                 <th>Total Sessions</th>
                                 <th>Revenue (Rs.)</th>
-                                <th>Amount Paid (Rs.)</th>
-                                <th>Collection Rate</th>
-                                <th>Outstanding (Rs.)</th>
+                                
                             </tr>
                         </thead>
                         <tbody>
                             ${Object.keys(data.monthlyData).map(monthKey => {
                                 const monthData = data.monthlyData[monthKey];
-                                const monthCollectionRate = monthData.totalRevenue > 0 ? 
-                                    ((monthData.totalPaid / monthData.totalRevenue) * 100).toFixed(1) : 0;
-                                const outstanding = monthData.totalRevenue - monthData.totalPaid;
+                                
+                               
                                 
                                 return `<tr>
                                     <td>${monthData.display}</td>
                                     <td>${monthData.totalSessions}</td>
                                     <td>${parseFloat(monthData.totalRevenue || 0).toLocaleString()}</td>
-                                    <td>${parseFloat(monthData.totalPaid || 0).toLocaleString()}</td>
-                                    <td>${monthCollectionRate}%</td>
-                                    <td>${parseFloat(outstanding || 0).toLocaleString()}</td>
+                                    
+                                    
                                 </tr>`;
                             }).join('')}
                         </tbody>
@@ -457,11 +468,15 @@ function generateRangeReport(dateData) {
                                 <th>${data.totalSessions}</th>
                                 <th>${parseFloat(data.totalRevenue || 0).toLocaleString()}</th>
                                 <th>${parseFloat(data.totalPaid || 0).toLocaleString()}</th>
-                                <th>${collectionRate}%</th>
-                                <th>${parseFloat(data.outstandingAmount || 0).toLocaleString()}</th>
+                                
                             </tr>
                         </tfoot>
                     </table>
+                </div>
+
+                <div class="chart-container full-width">
+                    <h3>Monthly Sessions & Revenue Trend</h3>
+                    <canvas id="monthlyTrendChart"></canvas>
                 </div>
 
                 <div class="report-charts">
@@ -475,35 +490,7 @@ function generateRangeReport(dateData) {
                     </div>
                 </div>
 
-                <div class="report-table">
-                    <h3>Top Coaches (${displayRange})</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Coach Name</th>
-                                <th>Sessions Conducted</th>
-                                <th>Revenue Generated</th>
-                                <th>Average Session Value</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${data.topCoaches && data.topCoaches.length > 0 ? 
-                                data.topCoaches.map(coach => {
-                                    const avgSessionValue = coach.sessionCount > 0 ? 
-                                        (coach.totalRevenue / coach.sessionCount).toFixed(2) : 0;
-                                    
-                                    return `<tr>
-                                        <td>${coach.name}</td>
-                                        <td>${coach.sessionCount}</td>
-                                        <td>Rs. ${parseFloat(coach.totalRevenue).toLocaleString()}</td>
-                                        <td>Rs. ${parseFloat(avgSessionValue).toLocaleString()}</td>
-                                    </tr>`;
-                                }).join('') : 
-                                '<tr><td colspan="4">No coach data available for this period</td></tr>'
-                            }
-                        </tbody>
-                    </table>
-                </div>
+                
 
                 <div class="monthly-breakdown">
                     <h3>Monthly Details</h3>
@@ -517,7 +504,7 @@ function generateRangeReport(dateData) {
                                     <div class="month-stats">
                                         <span>Sessions: ${monthData.totalSessions}</span>
                                         <span>Revenue: Rs. ${parseFloat(monthData.totalRevenue || 0).toLocaleString()}</span>
-                                        <span>Collection: ${monthData.totalRevenue > 0 ? ((monthData.totalPaid / monthData.totalRevenue) * 100).toFixed(1) : 0}%</span>
+                                       
                                     </div>
                                 </div>
                                 
@@ -542,10 +529,7 @@ function generateRangeReport(dateData) {
                                         }
                                     </div>
                                     
-                                    <h5>Payment Status</h5>
-                                    <p>Fully Paid: ${monthData.paymentStatus.fullyPaid} sessions</p>
-                                    <p>Partially Paid: ${monthData.paymentStatus.partiallyPaid} sessions</p>
-                                    <p>Unpaid: ${monthData.paymentStatus.unpaid} sessions</p>
+                                    
                                 </div>
                                 
                                 <hr class="month-divider">
@@ -557,11 +541,11 @@ function generateRangeReport(dateData) {
                               <div class="report-conclusion">
                     <h3>Key Insights</h3>
                     <ul>
-                        <li>Total private sessions conducted: <strong>${data.totalSessions}</strong> across ${data.monthCount} months</li>
+                        
                         <li>Average monthly sessions: <strong>${(data.totalSessions / data.monthCount).toFixed(1)}</strong> sessions per month</li>
-                        <li>Total revenue generated: <strong>Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</strong></li>
+                        
                         <li>Average monthly revenue: <strong>Rs. ${parseFloat(data.avgMonthlyRevenue || 0).toLocaleString()}</strong></li>
-                        <li>Overall payment collection rate: <strong>${collectionRate}%</strong> with <strong>Rs. ${parseFloat(data.outstandingAmount || 0).toLocaleString()}</strong> still outstanding</li>
+                       
                         ${data.topSessionType ? 
                             `<li>Most popular session type: <strong>${data.topSessionType.type}</strong> with ${data.topSessionType.sessionCount} sessions</li>` : 
                             ''

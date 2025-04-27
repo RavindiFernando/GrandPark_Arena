@@ -97,10 +97,7 @@ function generateSingleMonthReport(selectedMonth) {
                     <h3>Event Status Distribution</h3>
                     <canvas id="eventStatusChart"></canvas>
                 </div>
-                <div class="chart-container">
-                    <h3>Payment Status</h3>
-                    <canvas id="paymentStatusChart"></canvas>
-                </div>
+                
             </div>
 
             <div class="report-charts">
@@ -108,10 +105,7 @@ function generateSingleMonthReport(selectedMonth) {
                     <h3>Events by Type</h3>
                     <canvas id="eventTypeChart"></canvas>
                 </div>
-                <div class="chart-container">
-                    <h3>Revenue by Event Type</h3>
-                    <canvas id="revenueByTypeChart"></canvas>
-                </div>
+               
             </div>
 
             <div class="chart-container full-width">
@@ -181,9 +175,9 @@ function generateSingleMonthReport(selectedMonth) {
             <div class="report-conclusion">
                 <h3>Key Insights</h3>
                 <ul>
-                    <li>Total event bookings: <strong>${data.totalEvents}</strong> in ${displayMonth}</li>
-                    <li>Confirmation rate: <strong>${confirmationRate}%</strong> (${confirmedEvents} of ${totalEvents} events confirmed)</li>
-                    <li>Payment collection rate: <strong>${paymentRate}%</strong> of confirmed events</li>
+                    
+                    
+                    
                     <li>Total revenue: <strong>Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</strong></li>
                     <li>Potential additional revenue: <strong>Rs. ${parseFloat(data.potentialRevenue || 0).toLocaleString()}</strong> from confirmed but unpaid events</li>
                     ${data.eventsByType && data.eventsByType.length > 0 ? 
@@ -209,86 +203,69 @@ function generateSingleMonthReport(selectedMonth) {
 
         reportContent.innerHTML = reportHTML;
 
-        // Create the event status chart
-        if (data.eventsByStatus && Object.keys(data.eventsByStatus).length > 0) {
-            const statusCtx = document.getElementById('eventStatusChart').getContext('2d');
-            const statusLabels = Object.keys(data.eventsByStatus);
-            const statusData = statusLabels.map(label => data.eventsByStatus[label]);
-            
-            // Define colors for different statuses
-            const statusColors = {
-                'confirmed': '#4CAF50',
-                'pending': '#FFC107',
-                'declined': '#F44336',
-                'cancelled': '#9E9E9E'
-            };
-            
-            // Map colors to labels, defaulting to a standard color if not found
-            const backgroundColors = statusLabels.map(label => 
-                statusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
-            );
+        // Find the event status chart creation code in the generateSingleMonthReport function
+if (data.eventsByStatus && Object.keys(data.eventsByStatus).length > 0) {
+    const statusCtx = document.getElementById('eventStatusChart').getContext('2d');
+    const statusLabels = Object.keys(data.eventsByStatus);
+    const statusData = statusLabels.map(label => data.eventsByStatus[label]);
+    
+    // Define colors for different statuses
+    const statusColors = {
+        'confirmed': '#4CAF50',
+        'pending': '#FFC107',
+        'declined': '#F44336',
+        'cancelled': '#9E9E9E'
+    };
+    
+    // Map colors to labels, defaulting to a standard color if not found
+    const backgroundColors = statusLabels.map(label => 
+        statusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
+    );
 
-            new Chart(statusCtx, {
-                type: 'pie',
-                data: {
-                    labels: statusLabels,
-                    datasets: [{
-                        data: statusData,
-                        backgroundColor: backgroundColors,
-                        borderWidth: 1
-                    }]
+    // Calculate the total for percentage calculation
+    const total = statusData.reduce((sum, value) => sum + value, 0);
+
+    // Register the datalabels plugin if not already registered
+    Chart.register(ChartDataLabels);
+
+    new Chart(statusCtx, {
+        type: 'pie',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusData,
+                backgroundColor: backgroundColors,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
                 },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        }
-                    }
+                datalabels: {
+                    formatter: (value, ctx) => {
+                        const percentage = ((value / total) * 100).toFixed(1) + '%';
+                        return percentage;
+                    },
+                    color: '#fff',
+                    font: {
+                        weight: 'bold',
+                        size: 12
+                    },
+                    textAlign: 'center',
+                    textStrokeColor: '#000',
+                    textStrokeWidth: 1,
+                    padding: 6
                 }
-            });
+            }
         }
+    });
+}
 
-        // Create the payment status chart
-        if (data.eventsByPayStatus && Object.keys(data.eventsByPayStatus).length > 0) {
-            const payStatusCtx = document.getElementById('paymentStatusChart').getContext('2d');
-            const payStatusLabels = Object.keys(data.eventsByPayStatus);
-            const payStatusData = payStatusLabels.map(label => data.eventsByPayStatus[label]);
-            
-            // Define colors for different payment statuses
-            const payStatusColors = {
-                'paid': '#4CAF50',
-                'pending': '#FFC107',
-                'cancelled': '#F44336',
-                'refunded': '#9C27B0'
-            };
-            
-            // Map colors to labels, defaulting to a standard color if not found
-            const backgroundColors = payStatusLabels.map(label => 
-                payStatusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
-            );
 
-            new Chart(payStatusCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: payStatusLabels,
-                    datasets: [{
-                        data: payStatusData,
-                        backgroundColor: backgroundColors,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        }
-                    }
-                }
-            });
-        }
-
+       
         // Create the event type chart
         if (data.eventsByType && data.eventsByType.length > 0) {
             const typeCtx = document.getElementById('eventTypeChart').getContext('2d');
@@ -331,44 +308,7 @@ function generateSingleMonthReport(selectedMonth) {
             });
         }
 
-        // Create the revenue by type chart
-        if (data.eventsByType && data.eventsByType.length > 0) {
-            const revenueCtx = document.getElementById('revenueByTypeChart').getContext('2d');
-            const types = data.eventsByType.map(item => item.type);
-            const revenues = data.eventsByType.map(item => item.revenue);
-            
-                        // Generate colors for each type (offset from the previous chart)
-                        const backgroundColors = types.map((_, index) => {
-                            const hue = ((index * 137) + 60) % 360; // Offset from the previous chart
-                            return `hsl(${hue}, 70%, 60%)`;
-                        });
-            
-                        new Chart(revenueCtx, {
-                            type: 'bar',
-                            data: {
-                                labels: types,
-                                datasets: [{
-                                    label: 'Revenue (Rs.)',
-                                    data: revenues,
-                                    backgroundColor: backgroundColors,
-                                    borderWidth: 1
-                                }]
-                            },
-                            options: {
-                                responsive: true,
-                                scales: {
-                                    y: {
-                                        beginAtZero: true
-                                    }
-                                },
-                                plugins: {
-                                    legend: {
-                                        display: false
-                                    }
-                                }
-                            }
-                        });
-                    }
+        
             
                     // Create the daily trend chart
                     if (data.dailyBookings && data.dailyBookings.length > 0) {
@@ -514,10 +454,7 @@ function generateSingleMonthReport(selectedMonth) {
                                 </div>
                             </div>
             
-                            <div class="chart-container full-width">
-                                <h3>Monthly Bookings & Revenue Trend</h3>
-                                <canvas id="monthlyTrendChart"></canvas>
-                            </div>
+                            
             
                             <div class="report-table">
                                 <h3>Monthly Bookings Breakdown</h3>
@@ -561,28 +498,13 @@ function generateSingleMonthReport(selectedMonth) {
                                     </tfoot>
                                 </table>
                             </div>
-            
-                            <div class="report-charts">
-                                <div class="chart-container">
-                                    <h3>Overall Event Status Distribution</h3>
-                                    <canvas id="eventStatusChart"></canvas>
-                                </div>
-                                <div class="chart-container">
-                                    <h3>Overall Payment Status</h3>
-                                    <canvas id="paymentStatusChart"></canvas>
-                                </div>
+
+                            <div class="chart-container full-width">
+                                <h3>Monthly Bookings & Revenue Trend</h3>
+                                <canvas id="monthlyTrendChart"></canvas>
                             </div>
             
-                            <div class="report-charts">
-                                <div class="chart-container">
-                                    <h3>Events by Type</h3>
-                                    <canvas id="eventTypeChart"></canvas>
-                                </div>
-                                <div class="chart-container">
-                                    <h3>Revenue by Event Type</h3>
-                                    <canvas id="revenueByTypeChart"></canvas>
-                                </div>
-                            </div>
+                           
             
                             <div class="monthly-breakdown">
                                 <h3>Monthly Details</h3>
@@ -641,17 +563,33 @@ function generateSingleMonthReport(selectedMonth) {
                                     `;
                                 }).join('')}
                             </div>
+
+                             <div class="report-charts">
+                                <div class="chart-container">
+                                    <h3>Overall Event Status Distribution</h3>
+                                    <canvas id="eventStatusChart"></canvas>
+                                </div>
+                                
+                            </div>
+            
+                            <div class="report-charts">
+                                <div class="chart-container">
+                                    <h3>Events by Type</h3>
+                                    <canvas id="eventTypeChart"></canvas>
+                                </div>
+                                
+                            </div>
             
                             <div class="report-conclusion">
                                 <h3>Key Insights</h3>
                                 <ul>
-                                    <li>Total event bookings: <strong>${data.totalEvents}</strong> across ${data.monthCount} months</li>
+                                   
                                     <li>Average monthly bookings: <strong>${(data.totalEvents / data.monthCount).toFixed(1)}</strong> events per month</li>
                                     <li>Overall confirmation rate: <strong>${confirmationRate}%</strong> (${confirmedEvents} of ${totalEvents} events confirmed)</li>
-                                    <li>Overall payment collection rate: <strong>${paymentRate}%</strong> of confirmed events</li>
-                                    <li>Total revenue generated: <strong>Rs. ${parseFloat(data.totalRevenue || 0).toLocaleString()}</strong></li>
+                                  
+                                    
                                     <li>Average monthly revenue: <strong>Rs. ${parseFloat(data.avgMonthlyRevenue || 0).toLocaleString()}</strong></li>
-                                    <li>Potential additional revenue: <strong>Rs. ${parseFloat(data.totalPotentialRevenue || 0).toLocaleString()}</strong> from confirmed but unpaid events</li>
+                                    
                                     ${data.topEventType ? 
                                         `<li>Most popular event type: <strong>${data.topEventType.type}</strong> with ${data.topEventType.count} bookings</li>` : 
                                         ''
@@ -734,86 +672,68 @@ function generateSingleMonthReport(selectedMonth) {
             }
         });
 
-        // Create the event status chart
-        if (data.overallEventsByStatus && Object.keys(data.overallEventsByStatus).length > 0) {
-            const statusCtx = document.getElementById('eventStatusChart').getContext('2d');
-            const statusLabels = Object.keys(data.overallEventsByStatus);
-            const statusData = statusLabels.map(label => data.overallEventsByStatus[label]);
-            
-            // Define colors for different statuses
-            const statusColors = {
-                'confirmed': '#4CAF50',
-                'pending': '#FFC107',
-                'declined': '#F44336',
-                'cancelled': '#9E9E9E'
-            };
-            
-            // Map colors to labels, defaulting to a standard color if not found
-            const backgroundColors = statusLabels.map(label => 
-                statusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
-            );
+        // Find the event status chart creation code in the generateRangeReport function
+if (data.overallEventsByStatus && Object.keys(data.overallEventsByStatus).length > 0) {
+    const statusCtx = document.getElementById('eventStatusChart').getContext('2d');
+    const statusLabels = Object.keys(data.overallEventsByStatus);
+    const statusData = statusLabels.map(label => data.overallEventsByStatus[label]);
+    
+    // Define colors for different statuses
+    const statusColors = {
+        'confirmed': '#4CAF50',
+        'pending': '#FFC107',
+        'declined': '#F44336',
+        'cancelled': '#9E9E9E'
+    };
+    
+    // Map colors to labels, defaulting to a standard color if not found
+    const backgroundColors = statusLabels.map(label => 
+        statusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
+    );
 
-            new Chart(statusCtx, {
-                type: 'pie',
-                data: {
-                    labels: statusLabels,
-                    datasets: [{
-                        data: statusData,
-                        backgroundColor: backgroundColors,
-                        borderWidth: 1
-                    }]
+    // Calculate the total for percentage calculation
+    const total = statusData.reduce((sum, value) => sum + value, 0);
+
+    // Register the datalabels plugin if not already registered
+    Chart.register(ChartDataLabels);
+
+    new Chart(statusCtx, {
+        type: 'pie',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusData,
+                backgroundColor: backgroundColors,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
                 },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        }
-                    }
+                datalabels: {
+                    formatter: (value, ctx) => {
+                        const percentage = ((value / total) * 100).toFixed(1) + '%';
+                        return percentage;
+                    },
+                    color: '#fff',
+                    font: {
+                        weight: 'bold',
+                        size: 12
+                    },
+                    textAlign: 'center',
+                    textStrokeColor: '#000',
+                    textStrokeWidth: 1,
+                    padding: 6
                 }
-            });
+            }
         }
+    });
+}
 
-        // Create the payment status chart
-        if (data.overallEventsByPayStatus && Object.keys(data.overallEventsByPayStatus).length > 0) {
-            const payStatusCtx = document.getElementById('paymentStatusChart').getContext('2d');
-            const payStatusLabels = Object.keys(data.overallEventsByPayStatus);
-            const payStatusData = payStatusLabels.map(label => data.overallEventsByPayStatus[label]);
-            
-            // Define colors for different payment statuses
-            const payStatusColors = {
-                'paid': '#4CAF50',
-                'pending': '#FFC107',
-                'cancelled': '#F44336',
-                'refunded': '#9C27B0'
-            };
-            
-            // Map colors to labels, defaulting to a standard color if not found
-            const backgroundColors = payStatusLabels.map(label => 
-                payStatusColors[label] || `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
-            );
-
-            new Chart(payStatusCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: payStatusLabels,
-                    datasets: [{
-                        data: payStatusData,
-                        backgroundColor: backgroundColors,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        }
-                    }
-                }
-            });
-        }
-
+         
         // Create the event type chart
         if (data.overallEventsByType && data.overallEventsByType.length > 0) {
             const typeCtx = document.getElementById('eventTypeChart').getContext('2d');
@@ -856,44 +776,7 @@ function generateSingleMonthReport(selectedMonth) {
             });
         }
 
-        // Create the revenue by type chart
-        if (data.overallEventsByType && data.overallEventsByType.length > 0) {
-            const revenueCtx = document.getElementById('revenueByTypeChart').getContext('2d');
-            const types = data.overallEventsByType.map(item => item.type);
-            const revenues = data.overallEventsByType.map(item => item.revenue);
-            
-            // Generate colors for each type (offset from the previous chart)
-            const backgroundColors = types.map((_, index) => {
-                const hue = ((index * 137) + 60) % 360; // Offset from the previous chart
-                return `hsl(${hue}, 70%, 60%)`;
-            });
-
-            new Chart(revenueCtx, {
-                type: 'bar',
-                data: {
-                    labels: types,
-                    datasets: [{
-                        label: 'Revenue (Rs.)',
-                        data: revenues,
-                        backgroundColor: backgroundColors,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    scales: {
-                        y: {
-                            beginAtZero: true
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
-            });
-        }
+        
 
         // Add event listeners for action buttons
         document.getElementById('printReport').addEventListener('click', printReport);
