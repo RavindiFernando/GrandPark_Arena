@@ -13,7 +13,7 @@ class Schedule {
     }
 
     public function updateSchedule($scheduleData) {
-        // Clear existing schedule
+        //clear existing data and add new
         $this->db->query('DELETE FROM academy_schedule');
         $this->db->execute();
         

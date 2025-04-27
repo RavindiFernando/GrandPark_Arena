@@ -18,9 +18,6 @@ authCheck(['Academy-Player']);
 </head>
 <div class="navbar">
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <!--     <script>
-        localStorage.setItem('userRole', 'academy-player');
-    </script> -->
 </div>
 
 <body>
@@ -84,7 +81,6 @@ authCheck(['Academy-Player']);
 
         </table>
     </div>
-    <!-- Add this script before closing body tag -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const tableRows = document.querySelectorAll('.schedule-table tbody tr');
@@ -98,7 +94,7 @@ authCheck(['Academy-Player']);
                     }
                 });
             }, {
-                threshold: 0.1
+                threshold: 0.1 // percentage of the target element's visibility required to trigger
             });
 
             tableRows.forEach(row => observer.observe(row));
