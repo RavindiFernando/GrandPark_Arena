@@ -34,7 +34,7 @@ authCheck(['Admin'])
 
         .container {
             max-width: 1200px;
-            margin: 100px auto 30px; /* Added top margin to account for fixed navbar */
+            margin: 100px auto 30px; 
             padding: 30px;
             background-color: #1c1c1c;
             border-radius: 10px;
@@ -125,7 +125,7 @@ authCheck(['Admin'])
             margin-right: 8px;
         }
         
-        /* Search styles from the first file */
+        
         .search-container {
             margin-bottom: 20px;
             position: relative;
@@ -157,7 +157,7 @@ authCheck(['Admin'])
             color: #888;
         }
         
-        /* Empty state styling */
+        
         .empty-state {
             padding: 40px 20px;
             text-align: center;
@@ -171,7 +171,7 @@ authCheck(['Admin'])
             opacity: 0.5;
         }
 
-        /* User details section styling */
+        
         .user-details {
             display: none;
             background-color: #383838;
@@ -228,7 +228,7 @@ authCheck(['Admin'])
     <div class="container">
         <h2>Manage Users</h2>
         
-        <!-- Search Bar -->
+        
         <div class="search-container">
             <i class="fas fa-search search-icon"></i>
             <input type="text" class="search-input" id="userSearch" placeholder="Search by email, ID or user type..." onkeyup="searchTable()">
@@ -253,7 +253,7 @@ authCheck(['Admin'])
                         $conn = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASSWORD);
                         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-                        // Modified query to include both player tables
+                        
                         $stmt = $conn->prepare("
                             SELECT 
                                 u.userid, 
@@ -308,14 +308,14 @@ authCheck(['Admin'])
                             echo "</td>";
                             echo "</tr>";
                             
-                            // Add hidden details section
+                            
                             echo "<tr>";
                             echo "<td colspan='5'>";
                             echo "<div class='user-details' id='details-" . htmlspecialchars($row['userid']) . "'>";
                             
-                            // Display user type specific information
+                            
                             if ($row['playerType'] === 'Academy') {
-                                // Academy Player
+                                
                                 echo "<div><strong>Full Name:</strong> " . htmlspecialchars($row['playerFirstName'] . ' ' . $row['playerLastName']) . "</div>";
                                 echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['playerContact']) . "</div>";
                                 echo "<div><strong>Gender:</strong> " . htmlspecialchars($row['playerGender']) . "</div>";
@@ -324,25 +324,19 @@ authCheck(['Admin'])
                                 echo "<div><strong>Parent Name:</strong> " . htmlspecialchars($row['academyParentName']) . "</div>";
                                 echo "<div><strong>Age Category:</strong> " . htmlspecialchars($row['academyAgeCategory']) . "</div>";
                                 echo "<div><strong>Medical Issues:</strong> " . htmlspecialchars($row['academyMedicalIssues'] ?: 'None') . "</div>";
-                                // if (!empty($row['playerImage'])) {
-                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
-                                // }
+                                
                             } else if ($row['playerType'] === 'General') {
-                                // General Player
+                                
                                 echo "<div><strong>Full Name:</strong> " . htmlspecialchars($row['playerFirstName'] . ' ' . $row['playerLastName']) . "</div>";
                                 echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['playerContact']) . "</div>";
                                 echo "<div><strong>Gender:</strong> " . htmlspecialchars($row['playerGender']) . "</div>";
                                 echo "<div><strong>Date of Birth:</strong> " . htmlspecialchars($row['playerDOB']) . "</div>";
                                 echo "<div><strong>Player Type:</strong> " . htmlspecialchars($row['playerType']) . "</div>";
-                                // if (!empty($row['playerImage'])) {
-                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
-                                // }
+                                
                             } else if ($row['userType'] === 'Manager') {
                                 echo "<div><strong>Name:</strong> " . htmlspecialchars($row['managerName']) . "</div>";
                                 echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['managerContact']) . "</div>";
-                                // if (!empty($row['managerImage'])) {
-                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['managerImage']) . "</div>";
-                                // }
+                                
                             } else if ($row['userType'] === 'Coach') {
                                 echo "<div><strong>Name:</strong> " . htmlspecialchars($row['coachName']) . "</div>";
                                 echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['coachContact']) . "</div>";
@@ -350,9 +344,7 @@ authCheck(['Admin'])
                                 echo "<div><strong>Specialties:</strong> " . htmlspecialchars($row['coachSpecialties']) . "</div>";
                                 echo "<div><strong>Credentials:</strong> " . htmlspecialchars($row['coachCredentials']) . "</div>";
                                 echo "<div><strong>Description:</strong> " . htmlspecialchars($row['coachDescription']) . "</div>";
-                                // if (!empty($row['coachImage'])) {
-                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['coachImage']) . "</div>";
-                                // }
+                                
                             }
                             
                             echo "<div><strong>Email:</strong> " . htmlspecialchars($row['email']) . "</div>";
@@ -382,7 +374,7 @@ authCheck(['Admin'])
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Search functionality
+        
         function searchTable() {
             const input = document.getElementById('userSearch');
             const filter = input.value.toUpperCase();
@@ -390,15 +382,15 @@ authCheck(['Admin'])
             const rows = table.getElementsByTagName('tr');
             let noResults = true;
             
-            for (let i = 1; i < rows.length; i++) { // Start from 1 to skip the header
+            for (let i = 1; i < rows.length; i++) { 
                 const row = rows[i];
                 const cells = row.getElementsByTagName('td');
                 let found = false;
                 
-                // Skip the error or empty state rows
+                
                 if (cells.length <= 1) continue;
                 
-                for (let j = 0; j < cells.length - 1; j++) { // Exclude the Actions column
+                for (let j = 0; j < cells.length - 1; j++) { 
                     const cell = cells[j];
                     if (cell) {
                         const textValue = cell.textContent || cell.innerText;
@@ -417,7 +409,7 @@ authCheck(['Admin'])
                 }
             }
             
-            // Show "no results" message if needed
+            
             const existingNoResults = document.getElementById('no-results-row');
             if (noResults && filter !== '' && !existingNoResults) {
                 const tbody = table.getElementsByTagName('tbody')[0];
@@ -437,7 +429,7 @@ authCheck(['Admin'])
             }
         }
 
-        // Add view info button functionality
+        
         document.addEventListener("DOMContentLoaded", () => {
             const viewInfoButtons = document.querySelectorAll(".view-info-btn");
             viewInfoButtons.forEach(button => {
