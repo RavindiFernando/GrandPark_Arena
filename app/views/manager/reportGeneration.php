@@ -428,25 +428,25 @@ overflow-x: auto;
         <br />
         <div class="reports-grid">
             <div class="report-box">
-                <h4>Academy Reports</h4>
+                <h4>GPA Academy </h4>
                 <ul>
                     <li>
-                        <span>Monthly Fees Report</span>
+                        <span>Academy Monthly Fee Payment Report</span>
                         <button class="btn-generate" data-report="monthlyFees">Generate</button>
                     </li>
                     <li>
-                        <span>Kits & Equipment Purchasing Report</span>
+                        <span>GPA Store Management Report</span>
                         <button class="btn-generate" data-report="kitsPurchasing">Generate</button>
                     </li>
                     <li>
-                        <span>New Registration Report</span>
+                        <span>New Player Registration Report</span>
                         <button class="btn-generate" data-report="newRegistration">Generate</button>
                     </li>
                 </ul>
             </div>
 
             <div class="report-box">
-                <h4>Session-Related Reports</h4>
+                <h4>Private Session</h4>
                 <ul>
                     <li>
                         <span>Private Sessions Report</span>
@@ -456,10 +456,10 @@ overflow-x: auto;
             </div>
 
             <div class="report-box">
-                <h4>Events Reports</h4>
+                <h4>Outdoor Reservation</h4>
                 <ul>
                     <li>
-                        <span>Event Booking & Income Report</span>
+                        <span>Outdoor Reservsation & Income Report</span>
                         <button class="btn-generate" data-report="eventBooking">Generate</button>
                     </li>
                 </ul>
