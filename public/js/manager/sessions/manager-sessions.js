@@ -50,12 +50,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const filterCoach = document.querySelector('.filter-coach');
         
         if (activeTab === tabs.cancelled) {
-            // For cancelled tab, change date filter labels and hide coach search
             if (filterDateLabels[0]) filterDateLabels[0].textContent = "Cancelled From:";
             if (filterDateLabels[1]) filterDateLabels[1].textContent = "Cancelled To:";
             if (filterCoach) filterCoach.style.display = 'none';
         } else {
-            // For other tabs, reset to default labels and show coach search
             if (filterDateLabels[0]) filterDateLabels[0].textContent = "Start Date:";
             if (filterDateLabels[1]) filterDateLabels[1].textContent = "End Date:";
             if (filterCoach) filterCoach.style.display = 'block';
@@ -78,7 +76,6 @@ document.addEventListener("DOMContentLoaded", function () {
             const playerCell = row.querySelector('.table-cell.player');
             const coachCell = row.querySelector('.table-cell.coach');
 
-            // Different date field based on the active tab
             if (currentTab === tabs.cancelled) {
                 dateCell = row.querySelector('.table-cell.cancelledAt');
             } else {
@@ -92,7 +89,6 @@ document.addEventListener("DOMContentLoaded", function () {
             const startDateObj = startDate ? new Date(startDate) : null;
             const endDateObj = endDate ? new Date(endDate) : null;
 
-            // Apply coach filter only if not on cancelled tab
             const coachMatch = currentTab === tabs.cancelled ? true : 
                 (coachSearch ? coachCell?.textContent.toLowerCase().includes(coachSearch) : true);
 
@@ -149,7 +145,6 @@ document.addEventListener("DOMContentLoaded", function () {
     setupDropdownToggle('.refund-details-toggle', '.refund-details-dropdown.active');
     setupDropdownToggle('.session-button', '.session-details-dropdown.active');
 
-    // Special handling for "Mark as Fully Paid" button
     document.querySelectorAll('.mark-paid-button').forEach(button => {
         button.addEventListener('click', function(event) {
             event.preventDefault();
@@ -161,13 +156,11 @@ document.addEventListener("DOMContentLoaded", function () {
             if (confirmationModal) {
                 confirmationModal.style.display = 'flex';
                 
-                // Get the Yes button using the correct ID
                 const confirmButton = document.getElementById('confirmYes4');
                 
                 if (confirmButton) {
                     confirmButton.setAttribute("data-session-id", sessionId);
                     
-                    // Set up the onclick event for the Yes button
                     confirmButton.onclick = function() {
                         fetch(`/GPA-FrontEnd/managerSessions/markAsCollected/${sessionId}`, {
                             method: 'POST',
@@ -176,28 +169,23 @@ document.addEventListener("DOMContentLoaded", function () {
                         })
                         .then(res => res.json())
                         .then(data => {
-                            // Close confirmation modal AND dropdown
                             confirmationModal.style.display = 'none';
                             closeAllDropdowns();
                             
                             if (data.success) {
-                                // Update the UI to reflect the payment
                                 const paymentStatusElem = button.closest('.payment-details-content')
                                     .querySelector('.payment-detail:last-of-type');
                                 if (paymentStatusElem) {
                                     paymentStatusElem.querySelector('span:last-child').textContent = 'Rs.0.00';
                                 }
                                 
-                                // Hide the Mark as Fully Paid button
                                 button.style.display = 'none';
                                 
-                                // Update the payment status in the table
                                 const paymentStatus = button.closest('.table-cell').querySelector('.payment-status');
                                 if (paymentStatus) {
                                     paymentStatus.textContent = 'Fully';
                                 }
                                 
-                                // Show success message
                                 showModal("Session payment status updated to 'Fully Paid'", true);
                             } else {
                                 showModal("Failed to update payment status. Please try again.", true);
@@ -236,13 +224,11 @@ document.addEventListener("DOMContentLoaded", function () {
             if (confirmationModal) {
                 confirmationModal.style.display = 'flex';
                 
-                // Get the Yes button using the correct ID
                 const confirmButton = document.getElementById('confirmYes4');
                 
                 if (confirmButton) {
                     confirmButton.setAttribute("data-session-id", sessionId);
-                    
-                    // Set up the onclick event for the Yes button
+                
                     confirmButton.onclick = function() {
                         fetch(`/GPA-FrontEnd/managerSessions/markAsCollected/${sessionId}`, {
                             method: 'POST',
@@ -251,22 +237,18 @@ document.addEventListener("DOMContentLoaded", function () {
                         })
                         .then(res => res.json())
                         .then(data => {
-                            // Close confirmation modal AND dropdown
                             confirmationModal.style.display = 'none';
                             closeAllDropdowns();
                             
                             if (data.success) {
-                                // Update the UI to reflect the payment
                                 const refundStatusElem = button.closest('.refund-details-content')
                                     .querySelector('.refund-detail:last-of-type');
                                 if (refundStatusElem) {
                                     refundStatusElem.querySelector('span:last-child').textContent = 'Rs.0.00';
                                 }
                                 
-                                // Hide the Mark as Fully Paid button
                                 button.style.display = 'none';
                                 
-                                // Update the payment status in the table
                                 const refundStatus = button.closest('.table-cell').querySelector('.refund-status');
                                 if (refundStatus) {
                                     refundStatus.textContent = 'Fully';
@@ -301,7 +283,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // The issue is in the setupConfirmation function
 function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
     document.querySelectorAll(buttonClass).forEach(button => {
         button.addEventListener('click', function (event) {
@@ -373,7 +354,6 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                             }
                         }
                         
-                        // Hide the confirmation modal
                         modal.style.display = 'none';
                         
                         // Show the processing modal
@@ -391,7 +371,6 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                         })
                         .then(res => res.json())
                         .then(data => {
-                            // Hide the processing modal when response is received
                             if (processingModal) {
                                 processingModal.style.display = 'none';
                             }
@@ -420,13 +399,12 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                     };
                 }
                 
-                // Add event handler for No button
                 const noButton = document.getElementById(noId);
                 if (noButton) {
                     noButton.onclick = function() {
                         // Reset modal fields when 'No' is clicked
                         if (reasonId) {
-                            document.getElementById(reasonId).value = ''; // Reset cancellation reason
+                            document.getElementById(reasonId).value = '';
                         }
                         
                         const refundRateSelect = document.getElementById("refundRate");

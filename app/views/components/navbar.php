@@ -11,24 +11,19 @@
 </head>
 
 <body>
-    <!-- Navbar HTML -->
     <nav id="navbar">
         <div class="navbar__logo">
             <img src="/GPA-FrontEnd/public/images/logo.png" alt="GPA Cricket Logo">
             <span class="brand-name">Grand Park Arena</span>
         </div>
         <ul id="navbar-links" class="navbar__links">
-            <!-- Links will be inserted here based on the user role -->
         </ul>
         <div id="navbar-actions" class="navbar__actions">
-            <!-- Actions will be inserted here based on the user role -->
         </div>
     </nav>
 
-    <!-- Sidebar Navigation -->
     <div id="side-navbar" class="side-navbar">
         <ul id="navbar-secondary-links">
-            <!-- Links for specific user roles will go here -->
         </ul>
     </div>
 
@@ -317,12 +312,10 @@
                     <li><a href="/Gpa-frontend/pages/agecategory"><i class="fas fa-user-friends"></i><span class="navbar-text">Academy sessions</span></a></li>
                 `;
 
-                /* sideNavbar.style.display = 'none'; */
             }
         }
-        //Call the function to set the navbar when the document is ready
         document.addEventListener('DOMContentLoaded', function() {
-            setNavbar(userRole); // Set navbar based on the role
+            setNavbar(userRole); 
         });
 
         /* document.addEventListener('DOMContentLoaded', function() {

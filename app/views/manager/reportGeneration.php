@@ -11,18 +11,15 @@ authCheck(['Manager'])
     <title>Manager Reports</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/manager/reportGeneration.css?v=<?php echo time(); ?>">
-    <!-- Add Chart.js library -->
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Add jsPDF for PDF generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
-    <!-- Add this script tag in the head section of reportGeneration.php -->
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
 
     
     <style>
-/* Modal styles */
 .modal {
 display: none;
 position: fixed;
@@ -62,7 +59,6 @@ color: black;
 text-decoration: none;
 }
 
-/* Report styles */
 .report-header {
 text-align: center;
 margin-bottom: 30px;
@@ -257,7 +253,6 @@ background-color: #f9f9f9;
 background-color: #f1f1f1;
 }
 
-/* Additional styles */
 .chart-container.full-width {
 width: 100%;
 margin-bottom: 30px;
@@ -411,7 +406,7 @@ overflow-x: auto;
         border-bottom: 1px solid #444;
     }
     input[type="month"]::-webkit-calendar-picker-indicator {
-    filter: invert(1); /* This inverts the color, making the icon white */
+    filter: invert(1); 
     opacity: 0.7;
     cursor: pointer;
 }
@@ -432,7 +427,6 @@ overflow-x: auto;
         </header>
         <br />
         <div class="reports-grid">
-            <!-- Academy Reports -->
             <div class="report-box">
                 <h4>Academy Reports</h4>
                 <ul>
@@ -451,7 +445,6 @@ overflow-x: auto;
                 </ul>
             </div>
 
-            <!-- Session-Related Reports -->
             <div class="report-box">
                 <h4>Session-Related Reports</h4>
                 <ul>
@@ -462,7 +455,6 @@ overflow-x: auto;
                 </ul>
             </div>
 
-            <!-- Events Reports -->
             <div class="report-box">
                 <h4>Events Reports</h4>
                 <ul>
@@ -474,18 +466,14 @@ overflow-x: auto;
             </div>
         </div>
 
-        <!-- Report Modal -->
         <div id="reportModal" class="modal">
             <div class="modal-content">
                 <span class="close">&times;</span>
                 <div id="reportContent">
-                    <!-- Report content will be loaded here -->
                 </div>
             </div>
         </div>
 
-        <!-- Month Selection Modal for Reports -->
-<!-- Month Selection Modal for Reports -->
 <div id="monthSelectionModal" class="modal">
     <div class="modal-content" style="max-width: 500px;">
         <span class="close" id="closeMonthModal">&times;</span>

@@ -72,12 +72,9 @@
             </div>
             </div>
  
-    <!-- Container for calendar and booking details -->
     <div class="booking-container">
-        <!-- Include the calendar component -->
         <div class="calendar-container">
         <div class="calendar-top">
-            <!-- <i class="fa fa-calendar-check" aria-hidden="true"></i> -->
              <p class="current-date">27 Tuesday</p><span> , </span><p class="current-monthyear">January 2024</p> 
         </div>
         <div class="calendar-header">
@@ -128,15 +125,7 @@
                 </div>
         </div>
     </div>        
-        <!--  General Popup Modal 
-        <div id="messageModal" class="popup" style="display: none;">
-            <div id="content">
-                <p>Request sent!</p>
-                <p>Your request for private coaching session(s) has been sent successfully. 
-                    We will notify you once the coach confirms availability.</p>
-                    <button id="modalOkButton" class="modalOkButton">OK</button>
-            </div>
-        </div> -->
+        
 <script>
     document.addEventListener('DOMContentLoaded', () => {
     const coachSelect = document.getElementById('coach-select');
@@ -147,12 +136,10 @@
         const coachValue = selectedOption.value;
 
         if (!coachValue) {
-            // If no coach is selected, display a placeholder message
             coachCard.innerHTML = `
                 <h4>No coach is selected yet</h4>
             `;
         } else {
-            // Display the selected coach's details
             const coachName = selectedOption.getAttribute('data-name');
             const coachSpecialties = selectedOption.getAttribute('data-specialties');
             const coachRate = selectedOption.getAttribute('data-rate');
@@ -169,13 +156,11 @@
         }
     });
 
-    // Trigger change event on page load to set the initial coach card details
     coachSelect.dispatchEvent(new Event('change'));
 });
 
 </script>
     <script>
-        // Ensure the JavaScript is executed after the DOM is fully loaded
         document.addEventListener('DOMContentLoaded', function() {
             initializePrivateCoaching(); 
         });

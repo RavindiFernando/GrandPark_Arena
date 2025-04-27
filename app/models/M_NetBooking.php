@@ -6,28 +6,14 @@ class M_NetBooking {
         $this->db = new Database();
     }
     
-    /* public function getUpcomingPrivateSessions()
-    {
-        $this->db->query('SELECT ps.privateSessionId,ps.date, ps.startTime,  ps.status  
-                                    FROM privateSession ps
-                                    WHERE ps.status NOT IN ( "Completed", "Cancelled")
-                                    ORDER BY ps.date, ps.startTime;
-                                    ');
-
-
-        if ($this->db->execute()) {
-            return $this->db->resultSet();
-        } else {
-            die("Database query failed: ");
-        }
-    } */
+    
     public function getVenues() {
         $this->db->query("SELECT * FROM venue WHERE name LIKE :pattern ORDER BY id");
         $this->db->bind(':pattern', 'Net%');
         return $this->db->resultSet();
     }
     public function getBookedSlotsByVenue($venue) {
-        // Get active private sessions first
+
         $this->db->query('
             SELECT 
                 privateSessionId,
@@ -42,7 +28,6 @@ class M_NetBooking {
             ' . (!empty($venue) ? ' AND venue = :venue' : '') . '
         ');
         
-        // Bind venue parameter if venue is provided
         if (!empty($venue)) {
             $this->db->bind(':venue', $venue);
         }
@@ -53,7 +38,6 @@ class M_NetBooking {
         
         $bookedSlots = $this->db->resultSet();
         
-        // Now get blocked slots from blocked_slots table
         $this->db->query('
             SELECT 
                 NULL as privateSessionId,
@@ -68,7 +52,6 @@ class M_NetBooking {
             ' . (!empty($venue) ? ' WHERE venue = :venue' : '') . '
         ');
         
-        // Bind venue parameter if venue is provided
         if (!empty($venue)) {
             $this->db->bind(':venue', $venue);
         }
@@ -79,7 +62,6 @@ class M_NetBooking {
             return array_merge($bookedSlots, $blockedSlots);
         }
         
-        // If query fails, just return the booked slots
         return $bookedSlots;
     }
    

@@ -26,7 +26,6 @@ class M_Inventory
             throw new Exception("Quantity cannot be negative!");
         }
 
-        // Ensure $price is a decimal, $quantity is an integer, and $name is a string
         $query = "INSERT INTO inventory (name, price, quantity,  category,image) VALUES (:name, :price, :quantity,  :category,:image)";
         $this->db->query($query);
 

@@ -24,7 +24,6 @@ class M_GPlayer {
             // Handle image path if provided
             $imagePath = isset($data->image) ? $data->image : null;
             
-            // Update Player table including image
             $this->db->query("UPDATE Player SET 
                 dateOfBirth = :dateOfBirth,
                 gender = :gender,

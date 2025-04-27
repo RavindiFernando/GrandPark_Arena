@@ -24,7 +24,6 @@
         <div class="tab-header">
             <button class="tab-button active" id="upcoming-button">Upcoming</button>
             <button class="tab-button" id="completed-button">Completed</button>
-            <!-- <button class="tab-button" id="pending-button">Pending</button> -->
             <button class="tab-button" id="cancelled-button">Cancelled</button>
         </div>
         <div class="filter-section">
@@ -37,21 +36,11 @@
         <div class="filter-player">
             <input type="text" id="player-search" name="player-search" placeholder="Search by Player Name">
         </div>
-            
-            <!-- <div class="filter-dropdown">
-                <select name="payment-filter" id="payment-filter">
-                    <label for="payment-filter">Payment Status</label>
-                    <option value="" disabled selected>Payment Status</option>
-                    <option value="" disabled selected>Paid</option>
-                    <option value="" disabled selected>Unpaid</option>
-                    <option value="" disabled selected>Partially Paid</option>
-                </select>
-            </div> -->
+          
             <button class="clear-all" id="clear-filters">Clear All</button>
         </div>
 
         
-        <!-- Upcoming Tab -->
         <div class="booking-table" id="upcoming-section">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
@@ -76,43 +65,11 @@
                         <div class="table-cell venue"><?= htmlspecialchars($session->venue) ?></div>
                         <div class="table-cell player"><?= htmlspecialchars($session->firstName . ' ' . $session->lastName) ?></div>
                         <div class="table-cell payment"><?= htmlspecialchars($session->totalAmount) ?></div>
-                        <!-- <div class="table-cell payment">
-                            <div class="payment-status">
-                                <?php
-                                    if ($session->amountPaid < $session->totalAmount) {
-                                        echo 'Partially';
-                                    } else {
-                                        echo 'Fully';
-                                    }
-                                ?>
-                            </div>
-                            <button class="payment-details-toggle" data-title="Payment Details">
-                                <i class="fas fa-info-circle"></i>
-                            </button>
-                            
-                            
-                            <div class="payment-details-dropdown">
-                                <div class="payment-details-content">
-                                    <div class="payment-detail">
-                                        <span>Amount Paid:</span>
-                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
-                                    </div>
-                                    <div class="payment-detail">
-                                        <span>Total Amount:</span>
-                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
-                                    </div>
-                                    <div class="payment-detail">
-                                        <span>Remaining:</span>
-                                        <span>Rs.<?= number_format($session->totalAmount - $session->amountPaid, 2) ?></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
+                        
                         <div class="table-cell">
                         <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-times"></i>
                             </button>
-                            <!-- Popup Modal for Decline/Cancel -->
                             <div id="confirmation2" class="popup">
                             <div id="content">
                                 <p>Are you sure you want to cancel this session?</p>
@@ -136,7 +93,6 @@
             <?php endif; ?>
         </div>
 
-        <!-- Completed Tab -->
         <div class="booking-table" id="completed-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
@@ -169,7 +125,6 @@
             <?php endif; ?>
         </div>
         
-        <!-- Cancelled Tab -->
         <div class="booking-table" id="cancelled-section" style="display:none;">
             <div class="table-row">
                 <div class="table-cell head">Date</div>
@@ -217,7 +172,6 @@
         </div>
 
 
-        <!-- General Popup Modal -->
         <div id="messageModal" class="popup">
             <div id="content">
                 <p id="modalMessage">This is a placeholder message.</p>
@@ -247,17 +201,7 @@
 /*             const pendingButton = document.getElementById('pending-button');
  */            const cancelledButton = document.getElementById('cancelled-button');
 
-            /* // Event listeners for the tabs
-            pendingButton.addEventListener('click', () => {
-                upcomingSection.style.display = 'none';
-                completedSection.style.display = 'none';
-                pendingSection.style.display = 'block';
-                cancelledSection.style.display = 'none';
-                pendingButton.classList.add('active');
-                upcomingButton.classList.remove('active');
-                completedButton.classList.remove('active');
-                cancelledButton.classList.remove('active');
-            }); */
+            
 
             upcomingButton.addEventListener('click', () => {
                 upcomingSection.style.display = 'block';

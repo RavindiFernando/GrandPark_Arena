@@ -196,20 +196,16 @@ class M_PrivateCoaching
 
     public function addPrivateSession($booking, $transactionId = null)
     {
-        // Generate a unique reference code
         $bookingRef = 'REF-' . uniqid() . '-' . rand(1000, 9999);
         
         try {
-            // Start a transaction
             $this->db->beginTransaction();
             
-            // 1. Insert the private session
             $query = 'INSERT INTO privateSession (coachId, playerId, date, startTime, venue, status, type, totalAmount, amountPaid, referenceCode) 
                      VALUES (:coachId, :playerId, :date, :startTime, :venue, :status, :type, :totalAmount, :amountPaid, :referenceCode)';
             
             $this->db->query($query);
             
-            // Bind parameters
             $this->db->bind(':coachId', $booking['coachId']);
             $this->db->bind(':playerId', $booking['playerId']);
             $this->db->bind(':date', $booking['date']);
@@ -226,7 +222,6 @@ class M_PrivateCoaching
                 throw new Exception("Failed to insert private session");
             }
             
-            // 2. Get the generated session ID
             $this->db->query('SELECT privateSessionId FROM privateSession WHERE referenceCode = :referenceCode');
             $this->db->bind(':referenceCode', $bookingRef);
             $this->db->execute();
@@ -238,23 +233,18 @@ class M_PrivateCoaching
             
             $privateSessionId = $result->privateSessionId;
             
-            // 3. If a transaction ID is provided, create a payment record with manual ID
             if ($transactionId && $privateSessionId) {
-                // Get highest payment ID
                 $this->db->query('SELECT MAX(CAST(SUBSTRING(paymentId, 4) AS UNSIGNED)) as maxId FROM sessionPayment');
                 $this->db->execute();
                 $maxResult = $this->db->single();
                 
-                // Generate next payment ID
                 $nextId = 1;
                 if ($maxResult && isset($maxResult->maxId) && $maxResult->maxId > 0) {
                     $nextId = $maxResult->maxId + 1;
                 }
                 
-                // Format with leading zeros
                 $paymentId = 'PAY' . str_pad($nextId, 6, '0', STR_PAD_LEFT);
                 
-                // Insert payment with explicit ID
                 $paymentQuery = 'INSERT INTO sessionPayment (paymentId, privateSessionId, playerId, amount, paymentDate, paymentStatus, transactionId) 
                             VALUES (:paymentId, :privateSessionId, :playerId, :amount, now(), :paymentStatus, :transactionId)';
                 
@@ -273,12 +263,10 @@ class M_PrivateCoaching
                 }
             }
             
-            // Commit the transaction
             $this->db->commit();
             
             return $privateSessionId;
         } catch (Exception $e) {
-            // Something went wrong, rollback
             if ($this->db->inTransaction()) {
                 $this->db->rollback();
             }

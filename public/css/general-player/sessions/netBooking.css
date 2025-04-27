@@ -6,9 +6,8 @@
     margin-top: 10px; 
     margin-bottom: 50px; 
 }
-/* Assuming the calendar is inside a container with a specific class or ID */
 .calendar-container {
-    flex: 0.8; /* Allows the calendar to take up available space */
+    flex: 0.8; 
 }
 
 .select-group {
@@ -50,8 +49,8 @@ label {
     text-align: center;
     color: rgb(190, 187, 187);
     z-index: 2;
-    opacity: 0; /* Hidden initially */
-    animation: slideUpFadeIn 1.5s ease-out forwards; /* One-time animation */
+    opacity: 0;
+    animation: slideUpFadeIn 1.5s ease-out forwards; 
 }
 
 .header-text h2 {
@@ -74,7 +73,6 @@ label {
     color: #b6b6b6;
 }
 
-/* Enhanced Booking Details Section */
 .booking-details-section {
     color: white;
     margin-left: 0px;
@@ -109,7 +107,6 @@ label {
     border-radius: 2px;
 }
 
-/* Booking list styling */
 #booking-details-list {
     list-style: none;
     padding: 0;
@@ -126,7 +123,6 @@ label {
     border-bottom: none;
 }
 
-/* Booking item layout */
 .booking-detail {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -236,29 +232,27 @@ label {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* Header Background */
 .header-background {
     position: relative;
     width: 100%;
     height: 180px;
     
-    overflow: hidden; /* Ensures only the header height is visible */
+    overflow: hidden; 
 }
 
 .header-background img {
     position: absolute;
     top: 0;
-    left: 50%; /* Align the center of the image with the center of the container */
-    transform: translateX(-50%); /* Center the image horizontally */
-    width: 100%; /* Adjust the width of the image as needed */
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 100%; 
     height: auto;
     object-fit: cover;
     opacity: 0.5;
     z-index: 1;
-    /* Add a fading effect to blend edges */
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    animation: moveDown 5s infinite alternate ease-in-out; /* Smooth vertical animation */
+    animation: moveDown 5s infinite alternate ease-in-out; 
 }
 
 
@@ -434,7 +428,6 @@ label {
     margin-bottom: 20px;
 }
 
-/* Updated booking details in the confirmation dialog */
 #request-booking-details {
     margin: 20px 0;
     max-height: 300px;
@@ -453,59 +446,7 @@ label {
     text-align: center;
     padding: 10px 0;
   }
-  
 
-/* #amount-pay-input {
-    padding: 6px;
-    width: 100px;
-    color: #fff;
-    border: 1px solid #7a7a7a;
-    background-color: #5a5a5a;
-    border-radius: 4px;
-    text-align: right;
-    font-size: 16px; 
-}
-
-
-.error-message {
-    color: red;
-    font-size: 14px;
-    text-align: right;
-    margin-top: 5px;
-    visibility: hidden;
-}
-
-.error-message.show {
-    visibility: visible;
-} */
-
-/* 
-.button-container {
-    text-align: center;
-    margin-top: 25px;
-}
-
-#pay-now-button {
-    background-color: #000000;
-  color: white;
-  border: none;
-  padding: 8px 10px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background-color 0.3s;
-
-}
-
-#pay-now-button:hover {
-    background-color: #696a69;
-    color: white;
-}
-
-.note-text {
-    font-size: 14px;
-    color: red;
-} */
 .buttons {
     display: flex;
     justify-content: center;
@@ -553,7 +494,7 @@ label {
 }
 
 .time-slot.blocked {
-    background-color: #d9534f; /* Red color for blocked slots */
+    background-color: #d9534f;
     color: white;
     cursor: not-allowed;
     opacity: 0.7;
@@ -579,17 +520,16 @@ label {
 }
 
 .time-slot.selected-slot {
-    background-color: #650101 !important; /* Bright red */
+    background-color: #650101 !important;
     color: white !important;
     border-color: #7e0101 !important;
     font-weight: bold;
 }
 
 .time-slot.selected-slot:hover {
-    background-color: #810303 !important; /* Darker red on hover */
+    background-color: #810303 !important; 
 }
 
-/* Custom Alert Styles */
 .custom-alert-overlay {
     position: fixed;
     top: 0;
@@ -637,21 +577,21 @@ label {
 
   @keyframes moveDown {
     0% {
-        transform: translate(-50%, -500px); /* Move up while keeping it horizontally centered */
+        transform: translate(-50%, -500px); 
     }
     100% {
-        transform: translate(-50%, -200px); /* Move down while staying horizontally centered */
+        transform: translate(-50%, -200px); 
     }
 }
 
 @keyframes slideUpFadeIn {
     0% {
-        transform: translate(-50%, 20%); /* Starts below its position */
-        opacity: 0; /* Fully transparent */
+        transform: translate(-50%, 20%); 
+        opacity: 0; 
     }
     100% {
-        transform: translate(-50%, -50%); /* Final position */
-        opacity: 1; /* Fully visible */
+        transform: translate(-50%, -50%); 
+        opacity: 1; 
     }
 }
 

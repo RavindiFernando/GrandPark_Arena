@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (coachSearchInput) coachSearchInput.value = '';
         if (typeFilter) typeFilter.value = '';
     
-        filterData(); // Re-apply filters to show all data
+        filterData(); 
     }
 
     const overlay = document.createElement('div');
@@ -154,7 +154,6 @@ document.addEventListener("DOMContentLoaded", function () {
   
 
 
-    // The issue is in the setupConfirmation function
     function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
         document.querySelectorAll(buttonClass).forEach(button => {
             button.addEventListener('click', function (event) {
@@ -166,15 +165,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 const sessionStartTimeString = this.getAttribute('data-start-time');
                 const sessionDate = this.getAttribute('data-date');
 
-                // Combine date and time into a full datetime string (e.g., '2025-03-30T10:00:00')
                 const fullDateTimeString = sessionDate + 'T' + sessionStartTimeString;
                 console.log('Full DateTime String:', fullDateTimeString);
 
-                // Create a Date object from the combined string
                 const sessionStartTime = new Date(fullDateTimeString);
                 console.log('Parsed session start time:', sessionStartTime);
 
-                // Check if the Date object is valid
                 if (isNaN(sessionStartTime)) {
                     console.error('Invalid session start time:', fullDateTimeString);
                     return;
@@ -186,23 +182,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (modal) {
                     modal.style.display = 'flex';
                     
-                    // Calculate the time difference between now and the session start time
                     const currentTime = new Date();
-                    const timeDifference = sessionStartTime - currentTime; // in milliseconds
-                    const hoursToSessionStart = timeDifference / (1000 * 60 * 60); // Convert to hours
+                    const timeDifference = sessionStartTime - currentTime; 
+                    const hoursToSessionStart = timeDifference / (1000 * 60 * 60); 
                     console.log('Hours to session start:', hoursToSessionStart);
-                    // Calculate the refund rate and amount
+
                     let refundRate = 0;
                     let refundAmount = 0;
                     
                     if (hoursToSessionStart > 48) {
-                        refundRate = 1; // Full refund
+                        refundRate = 1; 
                         refundAmount = amountPaid;
                     } else if (hoursToSessionStart > 0 && hoursToSessionStart <= 48) {
-                        refundRate = 0.6; // 60% refund
+                        refundRate = 0.6;
                         refundAmount = amountPaid * 0.6;
                     } else {
-                        refundRate = 0; // No refund if the session has already started
+                        refundRate = 0; 
                         refundAmount = 0;
                     }
                     
@@ -256,10 +251,8 @@ document.addEventListener("DOMContentLoaded", function () {
                                 requestBody.refundRate = refundRate;
                             }
 
-                            // Close the confirmation modal
                             modal.style.display = 'none';
                                                     
-                            // Show the processing modal
                             const processingModal = document.getElementById('processingModal');
                             if (processingModal) {
                                 processingModal.style.display = 'flex';
@@ -274,7 +267,6 @@ document.addEventListener("DOMContentLoaded", function () {
                             })
                             .then(res => res.json())
                             .then(data => {
-                                // Close confirmation modal AND dropdown
                                 if (processingModal) {
                                     processingModal.style.display = 'none';
                                 }
@@ -302,18 +294,16 @@ document.addEventListener("DOMContentLoaded", function () {
                         };
                     }
                     
-                    // Add event handler for No button
                     const noButton = document.getElementById(noId);
                     if (noButton) {
                         noButton.onclick = function() {
-                            // Reset modal fields when 'No' is clicked
                             if (reasonId) {
-                                document.getElementById(reasonId).value = ''; // Reset cancellation reason
+                                document.getElementById(reasonId).value = ''; 
                             }
                             
                             const refundRateSelect = document.getElementById("refundRate");
                             if (refundRateSelect) {
-                                refundRateSelect.value = ""; // Reset refund rate selection
+                                refundRateSelect.value = ""; 
                             }
                             modal.style.display = 'none';
                         };
@@ -323,7 +313,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
     
-        // Setup for other buttons
         setupConfirmation(".cancel-button", "confirmation2", "/GPA-FrontEnd/playerSessions/cancel", "Cancelled");
 
     function showModal(message, shouldReload = false) {
