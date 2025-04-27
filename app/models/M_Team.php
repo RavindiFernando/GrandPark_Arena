@@ -4,14 +4,14 @@ class M_Team {
     private $db;
 
     public function __construct() {
-        $this->db = new Database(); // Initialize the Database connection
+        $this->db = new Database(); 
     }
 
-    // Add a new team to the database
+    
     public function addTeam($data, $playerId) {
         $this->db->query('INSERT INTO team (userId, tournamentId, captainName, managerName, category, teamName, contactNo, noOfPlayers, status, ManagerEmail) 
                           VALUES (:userId, :tournamentId, :captainName, :managerName, :category, :teamName, :contactNo, :noOfPlayers, :status, :Manager_Email)');
-        $this->db->bind(':userId', $playerId); // Nullable
+        $this->db->bind(':userId', $playerId); 
         $this->db->bind(':tournamentId', $data['tournamentId']);
         $this->db->bind(':captainName', $data['captainName']);
         $this->db->bind(':managerName', $data['managerName']);
@@ -19,13 +19,13 @@ class M_Team {
         $this->db->bind(':teamName', $data['teamName']);
         $this->db->bind(':contactNo', $data['contactNo']);
         $this->db->bind(':noOfPlayers', $data['noOfPlayers']);
-        $this->db->bind(':status', $data['status']); // Default 'Pending'
+        $this->db->bind(':status', $data['status']);
         $this->db->bind(':Manager_Email', $data['Manager_Email']);
 
-        return $this->db->execute(); // Execute and return success or failure
+        return $this->db->execute(); 
     }
 
-    // Check if team name already exists in the tournament
+    
     public function checkTeamNameExists($teamName, $tournamentId) {
         $this->db->query('SELECT COUNT(*) as count FROM team WHERE teamName = :teamName AND tournamentId = :tournamentId');
         $this->db->bind(':teamName', $teamName);
@@ -34,39 +34,39 @@ class M_Team {
         return ($row->count > 0);
     }
 
-    // Fetch all pending teams
+    
 public function getPendingTeams() {
     $this->db->query('SELECT * FROM teams WHERE status = "Pending"');
-    return $this->db->resultSet(); // Return all pending teams
+    return $this->db->resultSet(); 
 }
 
-    // Approve a team
+    
     public function approveTeam($teamId) {
         $this->db->query('UPDATE teams SET status = "confirmed" WHERE teamId = :teamId');
         $this->db->bind(':teamId', $teamId);
-        return $this->db->execute(); // Execute the update
+        return $this->db->execute(); 
     }
 
-    // Decline a team
+    
     public function declineTeam($teamId) {
         $this->db->query('DELETE FROM team WHERE teamId = :teamId');
         $this->db->bind(':teamId', $teamId);
-        return $this->db->execute(); // Execute the deletion
+        return $this->db->execute(); 
     }
 
-    // Fetch all teams
+    
     public function getAllTeams() {
         $this->db->query('SELECT * FROM team');
-        return $this->db->resultSet(); // Return all teams
+        return $this->db->resultSet(); 
     }
 
-    // For retrieving the tournament details
+    
     public function getTournaments() {
         $this->db->query("SELECT category, status, teamName FROM team");
         return $this->db->resultSet();
     }
     
-    // For retrieving the tournament details with joins
+    
 public function getTournaments2() {
     $this->db->query("
         SELECT 
@@ -85,12 +85,12 @@ public function getTournaments2() {
     return $this->db->resultSet();
 }
     
-    // Update team status
+    
     public function updateTeamStatus($teamId, $status) {
-        // Prepare SQL query
+        
         $sql = "UPDATE team SET status = :status WHERE teamId = :teamId";
 
-        // Bind parameters and execute
+        
         $this->db->query($sql);
         $this->db->bind(':status', $status);
         $this->db->bind(':teamId', $teamId);
@@ -98,7 +98,7 @@ public function getTournaments2() {
         return $this->db->execute();
     }
 
-    // Get accepted teams
+    
     public function getAcceptedTeams() {
         $this->db->query('
             SELECT 
@@ -116,7 +116,7 @@ public function getTournaments2() {
         return $this->db->resultSet();
     }
 
-    // Get upcoming tournaments
+    
     public function getUpcomingTournaments() {
         $this->db->query("
             SELECT tournamentID, tournamentName 
@@ -127,7 +127,7 @@ public function getTournaments2() {
         return $this->db->resultSet();
     }
 
-    // Add this method to get team details by ID
+    
 public function getTeamById($teamId) {
     $this->db->query('
         SELECT 

@@ -5,30 +5,29 @@ class Team extends Controller {
     private $tournamentModel;
 
     public function __construct() {
-        // Load the M_Team model
+        
         $this->teamModel = $this->model('M_Team');
         $this->tournamentModel = $this->model('Tournament');
     }
 
-    // Show the team registration form
+    
     public function index() {
-        $tournaments = $this->tournamentModel->getCurrentTournaments(); // Fetch current tournaments from the database
+        $tournaments = $this->tournamentModel->getCurrentTournaments(); 
         $data = [
             'tournaments' => $tournaments
         ];
         $this->view('guest/Tournaments/teamRegistration', $data);
     }
     
-    // Register a new team
-    // Register a new team
+
     public function register() {
         $playerId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Get tournament ID and name from the POST data
+            
             $tournamentId = trim($_POST['Tournament']);  
             $tournamentName = trim($_POST['TournamentName']);  
             
-            // Initialize an empty data array
+            
             $data = [
                 'userId' => null,
                 'tournamentId' => $tournamentId,
@@ -47,83 +46,83 @@ class Team extends Controller {
                 'team_err' => '',
                 'tournament_err' => '',
                 'category_err' => '',
-                'tournaments' => $this->tournamentModel->getCurrentTournaments() // For re-rendering the form
+                'tournaments' => $this->tournamentModel->getCurrentTournaments() 
             ];
             
-            // Contact Number Validation
+            
             if (!preg_match("/^\d{10}$/", $data['contactNo'])) {
                 $data['contact_err'] = 'Invalid contact number. Please enter 10 digits.';
             }
             
-            // Email Validation
+            
             if (!filter_var($data['Manager_Email'], FILTER_VALIDATE_EMAIL)) {
                 $data['email_err'] = 'Invalid email address.';
             }
             
-            // Number of Players Validation
+            
             if (!is_numeric($data['noOfPlayers']) || $data['noOfPlayers'] < 1 || $data['noOfPlayers'] > 50) {
                 $data['players_err'] = 'Number of players must be between 1 and 50.';
             }
             
-            // Team Name Validation - Check for uniqueness
+            
             if ($this->teamModel->checkTeamNameExists($data['teamName'], $data['tournamentId'])) {
                 $data['team_err'] = 'Team name already exists in this tournament.';
             }
             
-            // Tournament Validation - Check if tournament exists and is open
+            
             if (!$this->tournamentModel->isTournamentOpenForRegistration($data['tournamentId'])) {
                 $data['tournament_err'] = 'This tournament is not available for registration.';
             }
             
-            // Category Validation - Check if category is not empty and valid
+            
             if (empty($data['category'])) {
                 $data['category_err'] = 'Category cannot be empty.';
             }
             
-            // Captain Name Validation
+            
             if (empty($data['captainName'])) {
                 $data['captain_err'] = 'Captain name cannot be empty.';
             }
             
-            // Manager Name Validation
+           
             if (empty($data['managerName'])) {
                 $data['manager_err'] = 'Manager name cannot be empty.';
             }
             
-            // Check if any errors exist
+            
             if (empty($data['contact_err']) && empty($data['email_err']) && 
                 empty($data['players_err']) && empty($data['team_err']) && 
                 empty($data['tournament_err']) && empty($data['category_err']) &&
                 empty($data['captain_err']) && empty($data['manager_err'])) {
                     
-                // If no errors, add the team
+               
                 if ($this->teamModel->addTeam($data, $playerId)) {
-                    // Check if this is an AJAX request
+                    
                     if (isset($_POST['ajax_submit']) && $_POST['ajax_submit'] === '1') {
-                        // For AJAX requests, we return the same page (with empty error fields)
+                        
                         $this->view('guest/Tournaments/teamRegistration', $data);
                     } else {
-                        // For normal form submission, redirect as before
+                        
                         redirect('teams/index');
                     }
                 } else {
-                    // Database error
+                    
                     $data['db_err'] = 'Something went wrong. Please try again.';
                     $this->view('guest/Tournaments/teamRegistration', $data);
                 }
             } else {
-                // If there are errors, re-render the form with error messages
+                
                 $this->view('guest/Tournaments/teamRegistration', $data);
             }
         } else {
-            // If not POST, just show the registration form
+            
             $tournaments = $this->tournamentModel->getCurrentTournaments();
             $data = ['tournaments' => $tournaments];
             $this->view('guest/Tournaments/teamRegistration', $data);
         }
     }
         
-    // Show all pending teams
+    
 public function pendingTeams() {
     $teams = $this->teamModel->getPendingTeams();
     $data = [
@@ -132,14 +131,13 @@ public function pendingTeams() {
     $this->view('manager/teams/pending', $data);
 }
 
-    // Approve a team
-// Update the approve method to send email
+    
 public function approve($teamId) {
-    // Get team details before approval for email
+    
     $teamDetails = $this->teamModel->getTeamById($teamId);
     
     if ($this->teamModel->approveTeam($teamId)) {
-        // Send confirmation email
+        
         if ($teamDetails && isset($teamDetails->ManagerEmail)) {
             $this->sendTeamStatusEmail(
                 $teamDetails->ManagerEmail,
@@ -157,13 +155,13 @@ public function approve($teamId) {
     redirect('teams/pendingTeams');
 }
 
-    // Update the decline method to send email
+   
 public function decline($teamId) {
-    // Get team details before declining for email
+    
     $teamDetails = $this->teamModel->getTeamById($teamId);
     
     if ($this->teamModel->declineTeam($teamId)) {
-        // Send decline email
+        
         if ($teamDetails && isset($teamDetails->ManagerEmail)) {
             $this->sendTeamStatusEmail(
                 $teamDetails->ManagerEmail,
@@ -181,10 +179,7 @@ public function decline($teamId) {
     redirect('teams/pendingTeams');
 }
 
-// Add this method to the Team controller class
 
-
-// Add these methods to handle AJAX requests from teamApproval.php
 
 public function deleteTeam() {
     header('Content-Type: application/json');
@@ -194,12 +189,12 @@ public function deleteTeam() {
         $teamId = $data['teamId'] ?? null;
         
         if ($teamId) {
-            // Get team details for email
+            
             $teamDetails = $this->teamModel->getTeamById($teamId);
             
-            // Delete team
+            
             if ($this->teamModel->declineTeam($teamId)) {
-                // Send email if team details are available
+                
                 if ($teamDetails && isset($teamDetails->ManagerEmail)) {
                     $this->sendTeamStatusEmail(
                         $teamDetails->ManagerEmail,
@@ -226,13 +221,13 @@ public function deleteTeam() {
         $data = [
             'acceptedTeams' => $teams
         ];
-        $this->view('manager/tournaments/addTeams', $data); // Note: Check case sensitivity in path
+        $this->view('manager/tournaments/addTeams', $data); 
     }
 
-    // Add this method to the Team controller class
+    
     
     private function sendTeamStatusEmail($email, $teamName, $tournamentName, $managerName, $status) {
-        // Load PHPMailer
+       
         require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
         require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
         require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -241,7 +236,7 @@ public function deleteTeam() {
         $mail = new PHPMailer\PHPMailer\PHPMailer(true);
         
         try {
-            // Server settings
+            
             $mail->isSMTP();
             $mail->Host = SMTP_HOST;
             $mail->SMTPAuth = true;
@@ -250,7 +245,7 @@ public function deleteTeam() {
             $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port = SMTP_PORT;
             
-            // Disable SSL certificate verification (for development only)
+            
             $mail->SMTPOptions = array(
                 'ssl' => array(
                     'verify_peer' => false,
@@ -259,11 +254,11 @@ public function deleteTeam() {
                 )
             );
             
-            // Recipients
+           
             $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
             $mail->addAddress($email);
             
-            // Content
+           
             $mail->isHTML(true);
             
             if ($status === 'accepted') {
@@ -396,12 +391,12 @@ public function confirmTeam() {
         $teamId = $data['teamId'] ?? null;
         
         if ($teamId) {
-            // Get team details for email
+            
             $teamDetails = $this->teamModel->getTeamById($teamId);
             
-            // Update team status
+            
             if ($this->teamModel->updateTeamStatus($teamId, 'confirmed')) {
-                // Send email if team details are available
+                
                 if ($teamDetails && isset($teamDetails->ManagerEmail)) {
                     $this->sendTeamStatusEmail(
                         $teamDetails->ManagerEmail,

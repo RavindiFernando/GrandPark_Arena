@@ -10,7 +10,7 @@
     <title>Team Registration</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <style>
-        /* Reset Styles */
+        
         * {
             margin: 0;
             padding: 0;
@@ -18,7 +18,7 @@
         }
 
         body {
-            background-color: #000; /* Black background */
+            background-color: #000;
             color: white;
             display: flex;
             flex-direction: column;
@@ -31,14 +31,14 @@
             margin-bottom: 20px;
             position: fixed;
             top: 0;
-            background-color: #000; /* Ensure the navbar has a background color */
-            z-index: 1000; /* Ensure the navbar is above other content */
+            background-color: #000; 
+            z-index: 1000; 
         }
 
         .team-registration-container {
             margin-top: 100px;
             display: flex;
-            background-color: #1a1a1a; /* Dark gray background */
+            background-color: #1a1a1a; 
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
             padding: 20px;
@@ -58,7 +58,7 @@
 
         .team-registration-form h2 {
             text-align: left;
-            color: #e0e0e0; /* Light gray text */
+            color: #e0e0e0; 
             margin-bottom: 10px;
             text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
         }
@@ -70,19 +70,19 @@
 
         .form-group label {
             font-size: 14px;
-            color: #b0b0b0; /* Light gray text */
+            color: #b0b0b0;
             margin-bottom: 5px;
         }
 
         .form-group input,
         .form-group select {
             padding: 10px;
-            background-color: #2a2a2a; /* Darker input fields */
+            background-color: #2a2a2a; 
             border: 1px solid #444;
             border-radius: 5px;
             font-size: 14px;
             width: 90%;
-            color: #e0e0e0; /* Light text */
+            color: #e0e0e0; 
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -95,7 +95,7 @@
 
         .form-group input::placeholder,
         .form-group select::placeholder {
-            color: #666; /* Dark gray placeholder text */
+            color: #666; 
         }
 
         .form-submitbutton {
@@ -138,13 +138,13 @@
             transition: transform 0.5s ease, filter 0.3s ease;
         }
 
-        /* 3D Hover Effect */
+        
         .payment-image:hover img {
-            transform: rotateY(10deg) scale(1.1); /* Rotate and scale the image */
+            transform: rotateY(10deg) scale(1.1); 
             filter: brightness(1.2);
         }
 
-        /* Floating effect */
+        
         @keyframes float {
             0%, 100% {
                 transform: translateY(0);
@@ -159,19 +159,19 @@
         }
 
         .error-message {
-            color: #ff5555; /* Bright red for errors */
+            color: #ff5555; 
             font-weight: bold;
             margin-top: 10px;
             text-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
         }
 
-        /* Option styles */
+        
         select option {
             background-color: #2a2a2a;
             color: #e0e0e0;
         }
 
-        /* Success Popup Styles */
+        
         .success-popup {
             position: fixed;
             top: 50%;
@@ -237,7 +237,7 @@
             }
         }
 
-        /* Overlay for popup background */
+        
         .popup-overlay {
             position: fixed;
             top: 0;
@@ -312,7 +312,7 @@
                 <p><?php echo isset($data['db_err']) ? $data['db_err'] : ''; ?></p>
             </div>
             <button type="submit" class="form-submitbutton">Submit</button>
-            <!-- Add hidden field to detect AJAX submission -->
+            
             <input type="hidden" name="ajax_submit" id="ajax_submit" value="0">
         </form>
 
@@ -321,7 +321,7 @@
         </div>
     </div>
 
-    <!-- Success Popup -->
+    
     <div class="popup-overlay" id="popupOverlay"></div>
     <div class="success-popup" id="successPopup">
         <i class="fas fa-check-circle"></i>
@@ -332,7 +332,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Populate the Tournament Name field
+           
             const tournamentSelect = document.getElementById('Tournament');
             const tournamentNameInput = document.getElementById('TournamentName');
             
@@ -341,29 +341,29 @@
                 tournamentNameInput.value = selectedOption.text;
             });
 
-            // Form submission handling with AJAX
+            
             const form = document.getElementById('teamRegistrationForm');
             const successPopup = document.getElementById('successPopup');
             const popupOverlay = document.getElementById('popupOverlay');
             const closePopupBtn = document.getElementById('closePopup');
             
             form.addEventListener('submit', function(event) {
-                event.preventDefault(); // Prevent normal form submission
+                event.preventDefault();
                 
-                // Set the ajax_submit flag
+                
                 document.getElementById('ajax_submit').value = '1';
                 
-                // Create form data object
+                
                 const formData = new FormData(form);
                 
-                // Make AJAX request
+               
                 fetch(form.action, {
                     method: 'POST',
                     body: formData
                 })
                 .then(response => response.text())
                 .then(data => {
-                    // Check if there are error messages in the response
+                    
                     const parser = new DOMParser();
                     const htmlDoc = parser.parseFromString(data, 'text/html');
                     const errorMessages = htmlDoc.querySelectorAll('.error-message p');
@@ -376,12 +376,12 @@
                     });
                     
                     if (!hasErrors) {
-                        // If no errors, show success popup
+                        
                         showSuccessPopup();
-                        // Reset the form
+                        
                         form.reset();
                     } else {
-                        // If there are errors, update the page with error messages
+                        
                         document.querySelector('.error-message').innerHTML = '';
                         errorMessages.forEach(message => {
                             if (message.textContent.trim() !== '') {
@@ -395,19 +395,19 @@
                 });
             });
             
-            // Function to show success popup
+            
             function showSuccessPopup() {
                 successPopup.classList.add('show');
                 popupOverlay.classList.add('show');
             }
             
-            // Close popup when clicking the OK button
+            
             closePopupBtn.addEventListener('click', function() {
                 successPopup.classList.remove('show');
                 popupOverlay.classList.remove('show');
             });
             
-            // Close popup when clicking outside
+           
             popupOverlay.addEventListener('click', function() {
                 successPopup.classList.remove('show');
                 popupOverlay.classList.remove('show');
