@@ -16,7 +16,6 @@
                 'cancelledSessions' => $cancelledSessions
             ];
 
-            // Load the view
             $this->view('manager/sessions/manager-sessions', $data);
         }
         
@@ -26,11 +25,10 @@
                 $data = json_decode(file_get_contents("php://input"));
                 error_log('Received POST data: ' . print_r($data, true));
                 
-                // Check if status is valid
                 if ($data && isset($data->status) && $data->status === 'Completed') {
-                    // Update the session status in the database
+
                     if ($this->managerSessionsModel->updateSessionStatus($sessionId, 'Completed')) {
-                        // Respond with success message
+
                         header('Content-Type: application/json');
                         echo json_encode([
                             'success' => true,
@@ -39,7 +37,6 @@
                         ]);
                         exit();
                     } else {
-                        // Handle failure in updating session
                         header('Content-Type: application/json', true, 500);
                         echo json_encode([
                             'success' => false,
@@ -48,7 +45,6 @@
                         exit();
                     }
                 } else {
-                    // Invalid status or missing data
                     header('Content-Type: application/json', true, 400);
                     echo json_encode([
                         'success' => false,
@@ -57,7 +53,6 @@
                     exit();
                 }
             } else {
-                // Method not allowed for non-POST requests
                 header('Content-Type: application/json', true, 405);
                 echo json_encode([
                     'success' => false,
@@ -81,25 +76,21 @@
                     exit();
                 }
         
-                $user_id = $_SESSION['user_id']; // Get userId from session
+                $user_id = $_SESSION['user_id']; 
                 $data = json_decode(file_get_contents("php://input"));
         
                 if ($data && isset($data->status) && $data->status === 'Cancelled' && isset($data->reason) && isset($data->refundRate)) {
                     $reason = $data->reason;
                     $refundRate = $data->refundRate; 
-                    // Use a transaction to ensure both operations succeed together
                     $result = $this->managerSessionsModel->cancelSessionWithReason($sessionId, $reason, $user_id, $refundRate);
                     
                     if ($result['success']) {
-                        // Session was cancelled, now send email notifications
                         $sessionInfo = $this->managerSessionsModel->getSessionById($sessionId);
                         
-                        // Only proceed with email if we have session info
                         if ($sessionInfo) {
                             $refundAmount = $sessionInfo->amountPaid * $refundRate;
                             $isPrivateCoaching = property_exists($sessionInfo, 'coachId') && !empty($sessionInfo->coachId);
                             
-                            // 1. Send email to player
                             if (property_exists($sessionInfo, 'playerEmail') && !empty($sessionInfo->playerEmail)) {
                                 $playerName = $sessionInfo->firstName . ' ' . ($sessionInfo->lastName ?? '');
                                 
@@ -119,7 +110,6 @@
                                 }
                             }
                             
-                            // 2. Send email to coach if it's a private coaching session
                             if ($isPrivateCoaching && 
                                 property_exists($sessionInfo, 'coachEmail') && 
                                 !empty($sessionInfo->coachEmail)) {
@@ -181,11 +171,9 @@
             $mail = new PHPMailer\PHPMailer\PHPMailer(true);
             
             try {
-                // Format date and time for display
                 $sessionDate = date('l, F j, Y', strtotime($date));
                 $sessionTime = date('g:i A', strtotime($startTime));
                 
-                // Determine if this is a private coaching session or net booking
                 $sessionType = $coachName ? 'Coaching Session' : 'Net Booking';
                 
                 // Server settings
@@ -206,15 +194,12 @@
                     )
                 );
                 
-                // Recipients
                 $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
                 $mail->addAddress($email);
                 
-                // Content
                 $mail->isHTML(true);
                 $mail->Subject = 'Grand Park Arena - ' . $sessionType . ' Cancellation Notice';
                 
-                // Refund message based on refund rate
                 $refundMessage = '';
                 if ($refundRate == 1) {
                     $refundMessage = 'A full refund will be processed according to our refund policy.';
@@ -290,7 +275,6 @@
             }
         }
         
-        // Email to coach about session cancellation
         private function sendCoachCancellationEmail($email, $coachName, $playerName, $date, $startTime, $venue, $reason) {
             // Load PHPMailer
             require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
@@ -301,7 +285,6 @@
             $mail = new PHPMailer\PHPMailer\PHPMailer(true);
             
             try {
-                // Format date and time for display
                 $sessionDate = date('l, F j, Y', strtotime($date));
                 $sessionTime = date('g:i A', strtotime($startTime));
                 
@@ -323,11 +306,9 @@
                     )
                 );
                 
-                // Recipients
                 $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
                 $mail->addAddress($email);
                 
-                // Content
                 $mail->isHTML(true);
                 $mail->Subject = 'Grand Park Arena - Coaching Session Cancellation Notice';
                 
