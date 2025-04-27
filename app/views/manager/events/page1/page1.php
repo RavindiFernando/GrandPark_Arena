@@ -191,27 +191,7 @@
     overflow-y: auto; /* Add scrolling if content exceeds viewport */
     max-height: 80vh
 }
-/*
-.table-row2 {
-    display: flex;
-    flex: 1; 
-    justify-content: space-between;
-    align-items: center;
-    background-color: #2d2d2d;
-    margin-bottom: 10px;
-    height:10vh;
-    color:white;
-    border-radius: 5px;
-    padding: 5px 10px;
 
-    
-}
-
-.table-row2 span {
-    flex: 1;
-    text-align: center;
-    padding-right: 5%;
-}  */
 
 .table-row2 {
     display: flex;
@@ -354,7 +334,7 @@ input[type="date"]::-ms-reveal {
     background-color: #666;
 }
 
-/* Add these CSS rules to adjust the ID and Name column headers */
+
 .wspan01 {
     text-align: center;
     margin-left: -3%;
@@ -453,14 +433,11 @@ input[type="date"]::-ms-reveal {
    </style> 
 
 <script>
-        //for accept button
+        
 
         document.addEventListener("DOMContentLoaded", function () {
 
-/// For accept button
-// For accept button
-// For accept button
-// For accept button
+
 const acceptButtons = document.querySelectorAll(".accept-button");
 acceptButtons.forEach(button => {
     button.addEventListener("click", function(event) {
@@ -472,13 +449,13 @@ acceptButtons.forEach(button => {
         const currentDate = currentRow.querySelector('[data-date]').getAttribute('data-date');
 
         const handleYesClick = function() {
-            // Show loading message immediately
+            
             const successMessage = document.createElement('div');
             successMessage.className = 'alert-success';
             successMessage.textContent = 'Processing...';
             document.body.appendChild(successMessage);
             
-            // Hide the modal immediately
+          
             modal.style.display = 'none';
 
             fetch('http://localhost/GPA-FrontEnd/ManagerEvent/acceptEvent', {
@@ -489,14 +466,14 @@ acceptButtons.forEach(button => {
             .then(response => response.json())
             .then(data => {
                 if(data.success) {
-                    // Update the success message
+                    
                     let messageText = 'Booking accepted successfully!';
                     if (data.overlappingEventsDeclined > 0) {
                         messageText += ` ${data.overlappingEventsDeclined} overlapping booking(s) automatically declined.`;
                     }
                     successMessage.textContent = messageText;
                     
-                    // Remove all rows with the same date immediately
+                    
                     const allRows = document.querySelectorAll('.table-row2');
                     allRows.forEach(row => {
                         const rowDate = row.querySelector('[data-date]').getAttribute('data-date');
@@ -505,18 +482,18 @@ acceptButtons.forEach(button => {
                         }
                     });
                     
-                    // Set a timeout to reload the page
+                    
                     setTimeout(() => {
                         window.location.reload();
-                    }, 1000); // Increased to 2 seconds to allow reading the message
+                    }, 1000); 
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
                 successMessage.textContent = 'An error occurred. Please try again.';
-                successMessage.style.backgroundColor = '#f44336'; // Red color for error
+                successMessage.style.backgroundColor = '#f44336'; 
                 
-                // Still reload after error to ensure consistent state
+               
                 setTimeout(() => {
                     window.location.reload();
                 }, 1500);
@@ -534,7 +511,7 @@ acceptButtons.forEach(button => {
 
 
 
-// For decline button - similar optimizations
+
 const declineButtons = document.querySelectorAll(".decline-button");
 declineButtons.forEach(button => {
     button.addEventListener("click", function(event) {
@@ -544,20 +521,20 @@ declineButtons.forEach(button => {
         modal.style.display = 'flex';
         const row = button.closest('.table-row2');
         
-        // Clear the reason field when opening the modal
+   
         document.getElementById('decline-reason').value = '';
 
         const handleYesClick = function() {
-            // Get the decline reason
+          
             const declineReason = document.getElementById('decline-reason').value.trim() || "Not provided";
             
-            // Show loading message immediately
+           
             const successMessage = document.createElement('div');
             successMessage.className = 'alert-success';
             successMessage.textContent = 'Processing...';
             document.body.appendChild(successMessage);
             
-            // Hide the modal immediately
+           
             modal.style.display = 'none';
             
             fetch('http://localhost/GPA-FrontEnd/ManagerEvent/declineEvent', {
@@ -568,13 +545,13 @@ declineButtons.forEach(button => {
             .then(response => response.json())
             .then(data => {
                 if(data.success) {
-                    // Update success message
+                   
                     successMessage.textContent = 'Booking declined successfully!';
                     
-                    // Remove the row immediately
+                    
                     row.remove();
                     
-                    // Set a shorter timeout
+                    
                     setTimeout(() => {
                         window.location.reload();
                     }, 1000);
@@ -610,13 +587,13 @@ function filterByDate() {
     
     sections.forEach(section => {
         if (section.style.display !== 'none') {
-            // Remove any existing "no bookings" message
+            
             const existingMessage = section.querySelector('.no-bookings-message');
             if (existingMessage) {
                 existingMessage.remove();
             }
 
-            // Get all types of table rows (table-row1, table-row2, table-row7, etc.)
+            
             const rows = section.querySelectorAll('[class^="table-row"]');
             let hasVisibleRows = false;
             
@@ -633,7 +610,7 @@ function filterByDate() {
                 }
             });
             
-            // Add "no bookings" message if no visible rows
+           
             if (!hasVisibleRows) {
                 const message = document.createElement('p');
                 message.className = 'no-bookings-message';
@@ -647,7 +624,7 @@ function filterByDate() {
     });
 }
 
-// Update the clear all button functionality
+
 document.querySelector('.clear-all').addEventListener('click', () => {
     document.getElementById('category').value = '';
     
@@ -658,7 +635,6 @@ document.querySelector('.clear-all').addEventListener('click', () => {
             existingMessage.remove();
         }
 
-        // Get all types of table rows
         const rows = section.querySelectorAll('[class^="table-row"]');
         rows.forEach(row => {
             if (section.style.display !== 'none') {
@@ -676,10 +652,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
 
     </script>
 
-<!--
-    <div class="navbar">
-        <h1 class="text1">BOOKINGS</h1>
-    </div>-->
+
     <div class="tab-contents">
 
 
@@ -692,7 +665,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
     <button class="tab" id="declined-tab" onclick="showContent('declined')">Declined </button>
 </div>
 
-    <!-- Move this div closer to the tabs -->
+   
 <div class="header" style="margin-top: 5px; margin-bottom: 15px;">
     <div class="category-filter" style="display: flex; justify-content: flex-end; margin-right: 5%; width: 95%;">
         <label for="category" style="color: white; font-weight: 500; margin-right: 10px;"></label>
@@ -700,13 +673,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
         <button class="clear-all" style="padding: 5px 15px; background: transparent; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; text-decoration: underline;">Clear All</button>
     </div>
 </div>
-<!-- <div class="max-profit-container" style="display: flex; justify-content: flex-start; margin-left: 5%; margin-bottom: 10px;">
-    <button id="calculate-max-profit" class="button-container" style="background-color: #606060; color: white; padding: 8px 15px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; box-shadow: 1px 1px 1px #000000;">
-        Calculate Maximum Profit Combination
-    </button>
-</div> -->
 
-<!-- Add this modal for showing the maximum profit combination -->
 <div id="maxProfitModal" class="modal">
     <div id="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
         <h3 style="color: white; margin-top: 0;">Maximum Profit Combination</h3>
@@ -726,7 +693,7 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                     Maximum Profit Combination
                 </button>
             </div>
-            <!-- Request Booking content -->
+           
             <form id="booking-form">
                 <div class="booking-table">
                     <div class="table-header">
@@ -740,34 +707,9 @@ document.querySelector('.clear-all').addEventListener('click', () => {
                         <span class="wspan2">Time</span>
                         <span class="wspan02">Amount</span>
                         <span class="span3"></span>
-                        <!--<span class="wspan3">Amount</span>-->
+                       
                     </div>
-                    <!--
-                    <div class="table-row">
                     
-                        <span class='k1'>1</span>
-                        
-                        
-                        <span class='k3'>kavindu samarasinghe</span>
-                        <span class='k4'>Playing Games</span>
-                        <span class='k5'>26/07 (Mon)</span>
-                        <span class='k6'>3:00pm - 4:00pm</span>
-
-                        <div class="action-buttons">
-                            <div class="button-container accept-button">Accept</div>
-                            
-                            <div class="button-container decline-button" >Decline</div>
-                        </div>
-
-                        <div class="input-group">
-                            <input type="number" class="amount-input" id="input1" required>
-                            <button type="button" class="accept-button1" onclick="validateRow(this)">Set</button>
-                        </div>
-                        
-                        <div class="output1"></div>
-                        
-                    </div>
--->
               
 <?php 
 $pendingBookingsExist = false;
@@ -777,7 +719,7 @@ if (!empty($data['bookings'])):
             $pendingBookingsExist = true;
 ?>
             <div class="table-row2">
-                <!-- Row content -->
+                
                 
                 <span class="k"><?php echo htmlspecialchars($booking->name); ?></span>
                 <span class="k"><?php echo htmlspecialchars($booking->contact); ?></span>
@@ -812,7 +754,7 @@ if (!$pendingBookingsExist):
             </form>
         </div>
         <div id="previous-content" class="tab-content">
-    <!-- Previous Bookings content -->
+    
     <div class="booking-table">
         <div class="table-header1">
            
@@ -856,7 +798,7 @@ if (!$pendingBookingsExist):
     </div>
 </div>
 
-<!-- For Paid Booking Tab -->
+
 <div id="decline-content" class="tab-content">
     <div class="booking-table">
         <div class="table-header">
@@ -901,7 +843,7 @@ if (!$pendingBookingsExist):
     </div>
 </div>
 
-<!-- For Declined Booking Tab -->
+
 <div id="declined-content" class="tab-content">
     <div class="booking-table">
         <div class="table-header">
@@ -950,7 +892,6 @@ if (!$pendingBookingsExist):
 
 
 
-    <!-- Popup Modal -->
     <div id="confirmationModal" class="modal">
         <div id="modal-content">
             <p>Are you sure you want to accept <span id="event-id2"></span>?</p>
@@ -964,7 +905,7 @@ if (!$pendingBookingsExist):
         </div>
     </div>
 
-    <!-- Popup Modal2 -->
+ 
     <div id="confirmationModal2" class="modal2">
         <div id="modal-content2">
             <p>Are you sure you want to decline <span id="event-id"></span>?</p>
@@ -981,29 +922,29 @@ if (!$pendingBookingsExist):
 
     <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Add event listener for the clear all button
+
     const clearAllButton = document.querySelector('.clear-all');
     
     if (clearAllButton) {
         clearAllButton.addEventListener('click', function() {
             console.log("Clear All button clicked");
             
-            // Reset the date input
+          
             const dateInput = document.getElementById('category');
             dateInput.value = '';
             
-            // Get all booking tables
+           
             const sections = document.querySelectorAll('.booking-table');
             
             sections.forEach(section => {
                 if (section.style.display !== 'none') {
-                    // Remove any existing "no bookings" message
+                  
                     const existingMessage = section.querySelector('p');
                     if (existingMessage && existingMessage.textContent.includes('No bookings found')) {
                         existingMessage.remove();
                     }
                     
-                    // Show all rows again - both table-row1 and table-row2
+                    
                     const rows = section.querySelectorAll('.table-row1, .table-row2');
                     rows.forEach(row => {
                         row.style.display = 'flex';
@@ -1024,28 +965,28 @@ document.addEventListener('DOMContentLoaded', function() {
     const closeMaxProfitModalBtn = document.getElementById('closeMaxProfitModal');
     const maxProfitContent = document.getElementById('max-profit-content');
     
-    // Close modal when clicking the close button
+    
     closeMaxProfitModalBtn.addEventListener('click', function() {
         maxProfitModal.style.display = 'none';
     });
     
-    // Calculate maximum profit combination
+    
     maxProfitButton.addEventListener('click', function() {
-        // Show the modal with loading message
+     
         maxProfitModal.style.display = 'flex';
         maxProfitContent.innerHTML = '<p>Calculating maximum profit combinations...</p>';
         
-        // First, remove any existing highlights
+      
         document.querySelectorAll('.optimal-event').forEach(row => {
             row.classList.remove('optimal-event');
         });
         
-        // Collect all pending bookings
+        
         const pendingBookings = [];
         const bookingRows = document.querySelectorAll('#request-content .table-row2');
         
         bookingRows.forEach(row => {
-            // Only process rows that are currently visible
+            
             if (row.style.display !== 'none') {
                 const name = row.querySelector('.k:nth-child(1)').textContent;
                 const eventType = row.querySelector('.k:nth-child(4)').textContent;
@@ -1056,7 +997,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 const payment = parseInt(paymentText.replace(/[^0-9]/g, ''));
                 const eventId = row.querySelector('.accept-button').getAttribute('data-id');
                 
-                // Extract start and end times
                 const timeParts = timeSpan.split(' - ');
                 if (timeParts.length === 2) {
                     const timeFrom = convertTo24Hour(timeParts[0].trim());
@@ -1070,13 +1010,13 @@ document.addEventListener('DOMContentLoaded', function() {
                         timeFrom: timeFrom,
                         timeTo: timeTo,
                         payment: payment,
-                        element: row  // Store reference to the DOM element
+                        element: row  
                     });
                 }
             }
         });
         
-        // Group bookings by date
+   
         const bookingsByDate = {};
         pendingBookings.forEach(booking => {
             if (!bookingsByDate[booking.date]) {
@@ -1085,7 +1025,6 @@ document.addEventListener('DOMContentLoaded', function() {
             bookingsByDate[booking.date].push(booking);
         });
         
-        // For each date, calculate the maximum profit combination
         let resultHTML = '';
         let totalMaxProfit = 0;
         
@@ -1095,14 +1034,13 @@ document.addEventListener('DOMContentLoaded', function() {
             for (const date in bookingsByDate) {
                 const bookingsForDate = bookingsByDate[date];
                 
-                // Skip dates with only one booking
+               
                 if (bookingsForDate.length <= 1) {
                     resultHTML += `<div style="margin-bottom: 20px; padding: 10px; background-color: #3a3a3a; border-radius: 8px;">
                         <h4 style="margin-top: 0;">Date: ${date}</h4>
                         <p>Only one booking available for this date. No combinations to analyze.</p>
                     </div>`;
                     
-                    // If only one booking, it's automatically optimal
                     if (bookingsForDate.length === 1) {
                         bookingsForDate[0].element.classList.add('optimal-event');
                         totalMaxProfit += bookingsForDate[0].payment;
@@ -1111,11 +1049,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     continue;
                 }
                 
-                // Find maximum profit combination with no time conflicts
+                
                 const result = findMaxProfitCombination(bookingsForDate);
                 totalMaxProfit += result.maxProfit;
                 
-                // Highlight the optimal events in the UI
+              
                 result.selectedEvents.forEach(event => {
                     event.element.classList.add('optimal-event');
                 });
@@ -1146,7 +1084,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 resultHTML += `</ul></div>`;
             }
             
-            // Add total maximum profit at the top
+           
             resultHTML = `<div style="background-color: #4e4e4e; padding: 10px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid #ff6b6b;">
                 <h3 style="margin-top: 0; margin-bottom: 5px;">Total Maximum Profit: Rs. ${totalMaxProfit}</h3>
                 <p style="margin-top: 5px; margin-bottom: 0;">The recommended events are highlighted with a red outline in the booking list.</p>
@@ -1156,9 +1094,9 @@ document.addEventListener('DOMContentLoaded', function() {
         maxProfitContent.innerHTML = resultHTML;
     });
     
-    // Helper function to convert time from 12-hour to 24-hour format
+    
     function convertTo24Hour(time12h) {
-        // If it's already in 24-hour format or doesn't have AM/PM, return as is
+     
         if (!time12h.match(/am|pm/i)) {
             return time12h;
         }
@@ -1178,9 +1116,9 @@ document.addEventListener('DOMContentLoaded', function() {
         return `${hours24.toString().padStart(2, '0')}:${minutes}`;
     }
     
-    // Check if two events have time conflicts
+    
     function hasTimeConflict(event1, event2) {
-        // Convert time strings to comparable values (minutes since midnight)
+ 
         function timeToMinutes(timeStr) {
             const [hours, minutes] = timeStr.split(':').map(Number);
             return hours * 60 + minutes;
@@ -1191,13 +1129,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const start2 = timeToMinutes(event2.timeFrom);
         const end2 = timeToMinutes(event2.timeTo);
         
-        // Check if one event starts during the other event
+        
         return (start1 < end2 && start2 < end1);
     }
     
-    // Find maximum profit combination using Dynamic Programming approach
+    
     function findMaxProfitCombination(events) {
-        // Sort events by end time
+  
         events.sort((a, b) => {
             const timeA = a.timeTo.split(':').map(Number);
             const timeB = b.timeTo.split(':').map(Number);
@@ -1207,23 +1145,22 @@ document.addEventListener('DOMContentLoaded', function() {
         const n = events.length;
         let maxProfit = 0;
         let selectedEvents = [];
-        
-        // Try all possible combinations using bitmask
-        const totalCombinations = 1 << n; // 2^n combinations
+       
+        const totalCombinations = 1 << n;
         
         for (let mask = 0; mask < totalCombinations; mask++) {
             let currentEvents = [];
             let currentProfit = 0;
             let hasConflict = false;
             
-            // Generate current combination
+           
             for (let i = 0; i < n; i++) {
                 if ((mask & (1 << i)) !== 0) {
                     currentEvents.push(events[i]);
                 }
             }
             
-            // Check for conflicts in current combination
+            
             for (let i = 0; i < currentEvents.length; i++) {
                 for (let j = i + 1; j < currentEvents.length; j++) {
                     if (hasTimeConflict(currentEvents[i], currentEvents[j])) {
@@ -1234,7 +1171,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (hasConflict) break;
             }
             
-            // If no conflicts, calculate profit
+            
             if (!hasConflict) {
                 currentProfit = currentEvents.reduce((sum, event) => sum + event.payment, 0);
                 

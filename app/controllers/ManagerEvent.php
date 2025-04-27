@@ -6,7 +6,7 @@
 
 class ManagerEvent extends Controller
 {
-    //add to this eventmodel error
+    
     private $eventModel;
 
     public function __construct()
@@ -14,14 +14,14 @@ class ManagerEvent extends Controller
         $this->eventModel = $this->model('M_Event2');
     }
 
-    // Display the booking form
+    
     public function index()
     {
                 
-                                // Fetch all bookings from the model
+                                
                                 $Bookings = $this->eventModel->getAllBookings();
 
-                                // Pass data to view for displaying
+                                
                                 $data = ['bookings' => $Bookings];
                                 $this->view('manager/events/page1/page1', $data);
                             
@@ -37,10 +37,9 @@ class ManagerEvent extends Controller
 
     public function v_index()
     {
-                // Fetch all bookings from the model
                 $Bookings = $this->eventModel->getAllBookings();
 
-                // Pass data to view for displaying
+                
                 $data = ['bookings' => $Bookings];
                 $this->view('manager/events/page1/page1', $data);
     
@@ -49,17 +48,17 @@ class ManagerEvent extends Controller
     public function managingvent(){
         $Bookings = $this->eventModel->getConfirmedBookings();
 
-        // Pass data to view for displaying
+        
         $data = ['bookings' => $Bookings];
         $this->view('manager/events/page2/page2',$data);
     }
 
     public function ManageEvent()
     {
-                // Fetch all bookings from the model
+                
                 $Bookings = $this->eventModel->getAllBookings();
 
-                // Pass data to view for displaying
+                
                 $data = ['bookings' => $Bookings];
                 $this->view('manager/events/page1/page1', $data);
     
@@ -80,7 +79,7 @@ class ManagerEvent extends Controller
         echo json_encode(['success' => false]);
         exit();
     }
-    //when clicked the request button then handle this function
+    
     public function gonext1(){
         $this->view('general-player/events/page2');
     }
@@ -88,35 +87,21 @@ class ManagerEvent extends Controller
     public function v1_index(){
         $Bookings = $this->eventModel->getAllBookings();
 
-        // Pass data to view for displaying
+       
         $data = ['bookings' => $Bookings];
         $this->view('general-player/events/page3', $data);
 
     }
- /*
-    public function declineEvent() {
-        header('Content-Type: application/json');
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $eventId = $_POST['eventId'] ?? null;
-    
-            if ($eventId) {
-                $isDeclined = $this->eventModel->deleteEventById($eventId);
-                echo json_encode(['success' => true]);
-                exit();
-            }
-        }
-        echo json_encode(['success' => false]);
-        exit();
-    }*/
+ 
 
     public function acceptEvent() {
-        // Disable error display for this request
+       
         ini_set('display_errors', 0);
         error_reporting(E_ALL);
         
         header('Content-Type: application/json');
         
-        // Start output buffering to catch any unexpected output
+        
         ob_start();
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -126,12 +111,12 @@ class ManagerEvent extends Controller
                 try {
                     $isAccepted = $this->eventModel->UpdateEventById($eventId);
                     
-                    // Get event details for email
+                    
                     $eventDetails = $this->eventModel->getUserDetailsByEventId($eventId);
                     
                     $emailSent = false;
                     if ($eventDetails && isset($eventDetails->email)) {
-                        // Send confirmation email
+                        
                         $emailSent = $this->sendEventStatusEmail(
                             $eventDetails->email,
                             $eventDetails->name,
@@ -144,15 +129,15 @@ class ManagerEvent extends Controller
                         );
                     }
                     
-                    // Delete overlapping events and get the list of affected events
+                   
                     $overlappingResult = $this->eventModel->deleteOverlappingEvents($eventId);
                     
-                    // Log the overlapping events for debugging
+                
                     error_log('Overlapping events result: ' . print_r($overlappingResult, true));
                     
                     $overlappingEventsCount = 0;
                     
-                    // Send decline emails for overlapping events
+                   
                     if (isset($overlappingResult['overlappingEvents']) && !empty($overlappingResult['overlappingEvents'])) {
                         $overlappingEvents = $overlappingResult['overlappingEvents'];
                         $overlappingEventsCount = count($overlappingEvents);
@@ -163,12 +148,12 @@ class ManagerEvent extends Controller
                             return $event->eventId; 
                         }, $overlappingEvents);
                         
-                        // Get user details for all overlapping events
+                        
                         $userDetails = $this->eventModel->getUserDetailsForEvents($eventIds);
                         
                         error_log('User details for overlapping events: ' . print_r($userDetails, true));
                         
-                        // Send decline emails
+                    
                         foreach ($userDetails as $user) {
                             if (isset($user->email)) {
                                 $declineEmailSent = $this->sendEventStatusEmail(
@@ -192,11 +177,11 @@ class ManagerEvent extends Controller
                         error_log('No overlapping events found');
                     }
                     
-                    // Set a flash message in session
+                    
                     $_SESSION['flash_message'] = 'Booking accepted successfully!';
                     $_SESSION['flash_type'] = 'success';
                     
-                    // Clear any output that might have been generated
+                   
                     ob_clean();
                     
                     echo json_encode([
@@ -207,10 +192,10 @@ class ManagerEvent extends Controller
                     ]);
                     exit();
                 } catch (Exception $e) {
-                    // Clear any output that might have been generated
+                    
                     ob_clean();
                     
-                    // Log the error
+                   
                     error_log('Error accepting event: ' . $e->getMessage());
                     error_log('Stack trace: ' . $e->getTraceAsString());
                     
@@ -221,7 +206,7 @@ class ManagerEvent extends Controller
                     exit();
                 }
             } else {
-                // Clear any output that might have been generated
+                
                 ob_clean();
                 
                 echo json_encode([
@@ -232,7 +217,7 @@ class ManagerEvent extends Controller
             }
         }
         
-        // Clear any output that might have been generated
+      
         ob_clean();
         
         echo json_encode([
@@ -245,13 +230,13 @@ class ManagerEvent extends Controller
     
     
     public function declineEvent() {
-        // Disable error display for this request
+       
         ini_set('display_errors', 0);
         error_reporting(E_ALL);
         
         header('Content-Type: application/json');
         
-        // Start output buffering to catch any unexpected output
+       
         ob_start();
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -262,12 +247,12 @@ class ManagerEvent extends Controller
                 try {
                     $isDeclined = $this->eventModel->deleteEventById($eventId, $reason);
                     
-                    // Get event details for email
+                    
                     $eventDetails = $this->eventModel->getUserDetailsByEventId($eventId);
                     
                     $emailSent = false;
                     if ($eventDetails && isset($eventDetails->email)) {
-                        // Send decline email
+                      
                         $emailSent = $this->sendEventStatusEmail(
                             $eventDetails->email,
                             $eventDetails->name,
@@ -281,11 +266,11 @@ class ManagerEvent extends Controller
                         );
                     }
                     
-                    // Set a flash message in session
+                  
                     $_SESSION['flash_message'] = 'Booking declined successfully!';
                     $_SESSION['flash_type'] = 'danger';
                     
-                    // Clear any output that might have been generated
+                    
                     ob_clean();
                     
                     echo json_encode([
@@ -295,10 +280,10 @@ class ManagerEvent extends Controller
                     ]);
                     exit();
                 } catch (Exception $e) {
-                    // Clear any output that might have been generated
+                   
                     ob_clean();
                     
-                    // Log the error
+                    
                     error_log('Error declining event: ' . $e->getMessage());
                     
                     echo json_encode([
@@ -308,7 +293,7 @@ class ManagerEvent extends Controller
                     exit();
                 }
             } else {
-                // Clear any output that might have been generated
+              
                 ob_clean();
                 
                 echo json_encode([
@@ -319,7 +304,7 @@ class ManagerEvent extends Controller
             }
         }
         
-        // Clear any output that might have been generated
+        
         ob_clean();
         
         echo json_encode([
@@ -333,7 +318,7 @@ class ManagerEvent extends Controller
     
 
     private function sendEventStatusEmail($email, $userName, $date, $timeFrom, $timeTo, $eventType, $amount, $status, $reason = '') {
-        // Load PHPMailer
+    
         require_once APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
         require_once APPROOT . '/libraries/PHPMailer/src/SMTP.php';
         require_once APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -342,7 +327,7 @@ class ManagerEvent extends Controller
         $mail = new PHPMailer\PHPMailer\PHPMailer(true);
         
         try {
-            // Server settings
+            
             $mail->isSMTP();
             $mail->Host = SMTP_HOST;
             $mail->SMTPAuth = true;
@@ -351,7 +336,7 @@ class ManagerEvent extends Controller
             $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port = SMTP_PORT;
             
-            // Disable SSL certificate verification (for development only)
+            
             $mail->SMTPOptions = array(
                 'ssl' => array(
                     'verify_peer' => false,
@@ -360,16 +345,16 @@ class ManagerEvent extends Controller
                 )
             );
             
-            // Format date and time for display
+       
             $bookingDate = date('l, F j, Y', strtotime($date));
             $startTime = date('g:i A', strtotime($timeFrom));
             $endTime = date('g:i A', strtotime($timeTo));
             
-            // Recipients
+            
             $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
             $mail->addAddress($email);
             
-            // Content
+          
             $mail->isHTML(true);
             
             if ($status === 'accepted') {
@@ -499,13 +484,13 @@ class ManagerEvent extends Controller
     }
 
 
-    // Show all bookings for managers
+    
     public function showAllBookings()
     {
-        // Fetch all bookings from the model
+        
         $allBookings = $this->eventModel->getAllBookings();
 
-        // Pass data to view for displaying
+        
         $data = ['bookings' => $allBookings];
         $this->view('manager/events/page1', $data);
     }
@@ -538,13 +523,13 @@ class ManagerEvent extends Controller
         $data = ['events' => $upcomingEvents];
         $this->view('manager/home/home', $data);
     }
-    //for manager notification
+    
     public function NotifyAdd()
     {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             session_write_close();
             
-            // Handle image upload
+           
             $imagePath = null;
             if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
                 $uploadDir = APPROOT . '/../public/images/notifications/';
@@ -576,12 +561,12 @@ class ManagerEvent extends Controller
 
     public function manageNotifications() {
         $notifications = $this->eventModel->getAllNotifications();
-        var_dump($notifications); // Check what data reaches the controller
+        var_dump($notifications); 
         $data = ['notifications' => $notifications];
         $this->view('manager/manageNotifications', $data);
     }
     
-    //delete the notification
+
     public function deleteNotification() {
         header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -601,7 +586,7 @@ class ManagerEvent extends Controller
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notificationId = $_POST['id'] ?? null;
             
-            // Handle image upload
+          
             $imagePath = $_POST['image'] ?? null;
             if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
                 $uploadDir = APPROOT . '/../public/images/notifications/';

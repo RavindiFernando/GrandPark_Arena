@@ -1,18 +1,15 @@
 <?php
-// Assuming that you have a Database class included here or defined somewhere in the project.
-//require_once '../libraries/Database.php';
-//require_once '../libraries/Controller.php';
-//require_once '../config/config.php';
+
 
 class M_Event2
 {
     private $db;
 
-    // Constructor to initialize Database
+   
     public function __construct()
     {
-        //echo "Initializing M_Event..."; // Debug message
-        $this->db = new Database(); // Initialize Database connection
+        
+        $this->db = new Database(); 
         
     }
 
@@ -20,7 +17,7 @@ class M_Event2
     
 
 
-    // Get all bookings
+    
     public function getAllBookings()
     {
         $this->db->query('SELECT * FROM `event` ORDER BY date ASC');
@@ -40,15 +37,7 @@ class M_Event2
         $this->db->execute();
     }
 
- /*
-    public function deleteEventById($eventId) {
-        $currentDate = date('Y-m-d');
-        $query = "UPDATE `event` SET `status` = 'declined', `cancel_date` = :cancel_date WHERE `eventId` = :eventId";
-        $this->db->query($query);
-        $this->db->bind(':eventId', $eventId);
-        $this->db->bind(':cancel_date', $currentDate);
-        $this->db->execute();
-    }*/
+
 
     public function deleteEventById($eventId, $reason = 'Not provided') {
         $currentDate = date('Y-m-d');
@@ -61,18 +50,10 @@ class M_Event2
     }
     
 
-    /*
-    public function UpdateEventById($eventId){
-        $currentDate = date('Y-m-d'); // Get only current date without time
-        $query = "UPDATE `event` SET `status` = 'confirmed', `confirmed_date` = :confirmed_date WHERE `eventId` = :eventId";
-        $this->db->query($query);
-        $this->db->bind(':eventId', $eventId);
-        $this->db->bind(':confirmed_date', $currentDate);
-        return $this->db->execute();
-    }*/
+  
 
     public function UpdateEventById($eventId){
-        $currentDate = date('Y-m-d'); // Get only current date without time
+        $currentDate = date('Y-m-d'); 
         $query = "UPDATE `event` SET `status` = 'confirmed', `confirmed_date` = :confirmed_date WHERE `eventId` = :eventId";
         $this->db->query($query);
         $this->db->bind(':eventId', $eventId);
@@ -81,7 +62,7 @@ class M_Event2
     }
     
     public function deleteOverlappingEvents($eventId) {
-        // First get the details of the accepted event
+     
         $this->db->query("SELECT `date`, `time_from`, `time_to` FROM `event` WHERE `eventId` = :eventId");
         $this->db->bind(':eventId', $eventId);
         $this->db->execute();
@@ -91,7 +72,7 @@ class M_Event2
             return ['success' => false, 'overlappingEvents' => []];
         }
         
-        // Get all overlapping events before updating them
+    
         $this->db->query("SELECT * FROM `event` 
                          WHERE `eventId` != :eventId
                          AND `date` = :date
@@ -108,7 +89,7 @@ class M_Event2
         $this->db->execute();
         $overlappingEvents = $this->db->resultSet();
         
-        // Now update the overlapping events
+        
         $this->db->query("UPDATE `event` SET `status` = 'declined', `cancel_reason` = 'Time slot already booked' 
                          WHERE `eventId` != :eventId
                          AND `date` = :date
@@ -124,7 +105,7 @@ class M_Event2
         
         $updateResult = $this->db->execute();
         
-        // Return both the update result and the list of affected events
+       
         return [
             'success' => $updateResult,
             'overlappingEvents' => $overlappingEvents
@@ -132,21 +113,21 @@ class M_Event2
     }
     
     
-    // Add a new method to get user details for multiple events
+    
     public function getUserDetailsForEvents($eventIds) {
         if (empty($eventIds)) {
             return [];
         }
         
-        // Create placeholders for the IN clause
+        
         $placeholders = implode(',', array_fill(0, count($eventIds), '?'));
         
-        // Make sure the join is correct - check your actual table structure
+    
         $this->db->query("SELECT e.*, u.email FROM `event` e 
                          JOIN `users` u ON e.userId = u.userId 
                          WHERE e.eventId IN ($placeholders)");
         
-        // Bind all event IDs to the query
+        
         foreach ($eventIds as $index => $id) {
             $this->db->bind($index + 1, $id);
         }
@@ -159,13 +140,13 @@ class M_Event2
     
     
     public function UpdateEventById3($eventId){
-        // First get the date from the specified event
+        
         $dateQuery = "SELECT `date` FROM `event` WHERE `eventId` = :eventId";
         $this->db->query($dateQuery);
         $this->db->bind(':eventId', $eventId);
         $eventDate = $this->db->single()->date;
     
-        // Then update all other events with the same date
+        
         $updateQuery = "UPDATE `event` SET `status` = 'declined' 
                        WHERE `eventId` != :eventId 
                        AND `date` = :date";
@@ -239,7 +220,7 @@ class M_Event2
     
             return $this->db->execute();
         } catch (Exception $e) {
-            // Log the error
+          
             error_log('Error adding notification: ' . $e->getMessage());
             return false;
         }
@@ -266,7 +247,7 @@ class M_Event2
                   SET role = :role, 
                       description = :description";
         
-        // Only update image if provided
+       
         if ($data['image']) {
             $query .= ", image = :image";
         }

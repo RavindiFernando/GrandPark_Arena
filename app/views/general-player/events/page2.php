@@ -38,11 +38,11 @@
 }
 
 .request1 {
-        background-color: #2d2d2d; /* Red background */
-        color: white; /* White text */
+        background-color: #2d2d2d; 
+        color: white; 
         padding: 8px 15px;
         margin-top: 20px;
-        border: none; /* Remove border for cleaner look */
+        border: none; 
         border-radius: 10px;
         font-size: 14px;
         font-weight: 600;
@@ -52,20 +52,20 @@
         align-items: center;
     }
     
-    /* Hover state - slightly darker red */
+    
     .request1:hover {
-        background-color: #cc0000; /* Darker red on hover */
+        background-color: #cc0000; 
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
     }
     
-    /* Active/pressed state */
+    
     .request1:active {
-        background-color: #b30000; /* Even darker red when clicked */
+        background-color: #b30000; 
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
 
-/* calander css*/
+
 
 
 
@@ -105,104 +105,102 @@
 
 
 
-    /* Style form inputs and selects with black background */
+    
     .form-group input, 
     .form-group select,
     .time-selects select {
         width: 100%;
         padding: 10px;
         font-size: 14px;
-        border: 1px solid #333; /* Dark border */
+        border: 1px solid #333; 
         border-radius: 5px;
         box-sizing: border-box;
-        background-color: #000000; /* Black background */
-        color: white; /* White text */
+        background-color: #000000; 
+        color: white; 
     }
     
-    /* Style input focus state */
+   
     .form-group input:focus, 
     .form-group select:focus,
     .time-selects select:focus {
         outline: none;
-        border-color: #555; /* Slightly lighter border on focus */
+        border-color: #555; 
         box-shadow: 0 0 3px rgba(85, 85, 85, 0.5);
     }
     
-    /* Style select dropdown options */
+   
     .form-group select option,
     .time-selects select option {
-        background-color: #000000; /* Black background */
-        color: white; /* White text */
+        background-color: #000000; 
+        color: white; 
     }
     
-    /* Style placeholders */
     .form-group input::placeholder {
-        color: #aaa; /* Light gray placeholder text */
+        color: #aaa; 
     }
     
-    /* Style the date input specifically */
+   
     #date {
-        background-color: #000000; /* Black background */
-        color: white; /* White text */
+        background-color: #000000; 
+        color: white;
         border: 1px solid #333;
     }
     
-    /* Style the time selects specifically */
+   
     #time-from, #time-to {
-        background-color: #000000; /* Black background */
-        color: white; /* White text */
+        background-color: #000000; 
+        color: white; 
         border: 1px solid #333;
     }
     
-    /* Style the contact input specifically */
+  
     #contact {
-        background-color: #000000; /* Black background */
-        color: white; /* White text */
+        background-color: #000000;
+        color: white; 
         border: 1px solid #333;
     }
     
-    /* Style the event-type input specifically */
+    
     #event-type {
-        background-color: #000000; /* Black background */
-        color: white; /* White text */
+        background-color: #000000; 
+        color: white; 
         border: 1px solid #333;
     }
 
 
 
-        /* Make the calendar icon in the date field white */
+      
         input[type="date"]::-webkit-calendar-picker-indicator {
-        filter: invert(1); /* This inverts the color, making it white */
+        filter: invert(1); 
     }
     
-    /* For Firefox */
     input[type="date"]::-moz-calendar-picker-indicator {
         filter: invert(1);
     }
     
-    /* For other browsers */
+    
     input[type="date"]::-ms-calendar-picker-indicator {
         filter: invert(1);
     }
 
 
 
-    /* Make the calendar icon in the date field white */
+   
     input[type="date"]::-webkit-calendar-picker-indicator {
-        filter: invert(1); /* This inverts the color, making it white */
+        filter: invert(1); 
     }
     
-    /* For Firefox */
+  
     input[type="date"]::-moz-calendar-picker-indicator {
         filter: invert(1);
     }
     
-    /* For other browsers */
+    
     input[type="date"]::-ms-calendar-picker-indicator {
         filter: invert(1);
     }
     
-    /* Ensure input fields remain black even after being filled */
+    
     .form-group input:-webkit-autofill,
     .form-group input:-webkit-autofill:hover, 
     .form-group input:-webkit-autofill:focus,
@@ -212,7 +210,7 @@
         transition: background-color 5000s ease-in-out 0s;
     }
     
-    /* Additional styles to ensure inputs remain black */
+ 
     .form-group input,
     .form-group select,
     .time-selects select {
@@ -220,7 +218,7 @@
         color: white !important;
     }
     
-    /* Ensure focus state also maintains black background */
+   
     .form-group input:focus,
     .form-group select:focus,
     .time-selects select:focus {
@@ -228,20 +226,20 @@
         color: white !important;
     }
     
-    /* Ensure filled state also maintains black background */
+   
     .form-group input:not(:placeholder-shown),
     .form-group select:not([value=""]) {
         background-color: #000000 !important;
         color: white !important;
     }
 
-        /* Add this to your existing styles */
+        
     
         .calendar-grid .calendar-day {
-        font-size: 16px; /* Larger font size */
-        width: 40px; /* Larger width */
-        height: 35px; /* Larger height */
-        line-height: 40px; /* Match height for vertical centering */
+        font-size: 16px; 
+        width: 40px; 
+        height: 35px; 
+        line-height: 40px; 
     }
 
 
@@ -251,12 +249,12 @@
         padding-left: 10%;
     }
     
-    /* Style the venue select element */
+    
     #venue-select {
         display: inline-block;
         padding: 10px 20px;
-        background-color: #2e2e2e; /* Dark gray background as requested */
-        color: white; /* White text as requested */
+        background-color: #2e2e2e; 
+        color: white; 
         font-weight: bold;
         border-radius: 5px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -269,7 +267,7 @@
     }
 
 
-        /* Rate Information Styling */
+        
         .rate-information {
         display: flex;
         justify-content: center;
@@ -277,16 +275,16 @@
         max-width: 600px;
     }
     
-/* Modify the rate-card class to ensure it fills the container */
+
 .rate-card {
     background-color: #2e2e2e;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    width: 100%; /* This ensures it takes full width of parent */
+    width: 100%; 
     overflow: hidden;
     transition: transform 0.3s ease;
-    min-width: 400px; /* Add minimum width to ensure it's not too narrow */
-    height: 18vh; /* Reduced from 25vh to 18vh */
+    min-width: 400px;
+    height: 18vh;
 }
 
     
@@ -297,7 +295,7 @@
     .rate-header {
     background-color: #222;
     color: white;
-    padding: 10px; /* Reduced from 15px */
+    padding: 10px; 
     text-align: center;
     border-bottom: 1px solid #444;
 }
@@ -314,14 +312,14 @@
     }
     
     .rate-details {
-    padding: 10px; /* Reduced from 15px */
+    padding: 10px;
 }
     
     .rate-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 0; /* Reduced from 12px */
+    padding: 8px 0; 
     border-bottom: 1px solid #444;
 }
     
@@ -358,7 +356,7 @@
         font-weight: normal;
     }
     
-    /* Responsive adjustments */
+   
     @media (max-width: 768px) {
         .rate-information {
             padding: 0 15px;
@@ -373,64 +371,61 @@
         }
     }
 
-        /* Rate Information Styling */
-/* Modify the rate-information class to increase width */
+        
 .rate-information {
     display: flex;
     justify-content: center;
-    margin: -10px auto 20px; /* Keep existing margin */
-    max-width: 500px; /* Increase from 600px to 800px */
+    margin: -10px auto 20px; 
+    max-width: 500px; 
     margin-top: -15.5%;
     margin-left: 60%;
 }
 
-/* Modify the rate-card class to ensure it fills the container */
+
 .rate-card {
     background-color: #2e2e2e;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    width: 50%; /* This ensures it takes full width of parent */
+    width: 50%; 
     overflow: hidden;
     transition: transform 0.3s ease;
-    min-width: 400px; /* Add minimum width to ensure it's not too narrow */
+    min-width: 400px; 
     height: 20vh;
 }
 
-/* Add these styles to reduce font sizes in the rate card */
+
 .rate-header h3 {
     margin: 0;
-    font-size: 16px; /* Reduced from 18px */
+    font-size: 16px; 
     display: inline-block;
 }
 
 .time {
-    font-size: 14px; /* Reduced from 16px */
+    font-size: 14px; 
     font-weight: bold;
     color: white;
 }
 
 .day-label {
-    font-size: 11px; /* Reduced from 12px */
+    font-size: 11px; 
     color: #aaa;
     margin-top: 3px;
 }
 
 .price {
-    font-size: 16px; /* Reduced from 18px */
+    font-size: 16px; 
     font-weight: bold;
     color: white;
 }
 
 .per-hour {
-    font-size: 10px; /* Reduced from 12px */
+    font-size: 10px; 
     color: #aaa;
     font-weight: normal;
 }
 
 
-        /* ... existing styles ... */
-    
-/* Add this to your existing styles section */
+      
 .booking-tooltip::after {
     content: '';
     position: absolute;
@@ -443,7 +438,7 @@
     border-top: 5px solid rgba(0, 0, 0, 0.8);
 }
 
-/* When tooltip is below the date, flip the arrow */
+
 .booking-tooltip.below::after {
     bottom: auto;
     top: -5px;
@@ -452,75 +447,75 @@
 }
 
 .booking-form {
-        margin-top: 30px; /* Reduced from 20px */
-        padding: 20px; /* Add compact padding */
+        margin-top: 30px; 
+        padding: 20px; 
     }
     
     .booking-form h2 {
         margin-top: 0;
-        margin-bottom: 10px; /* Reduced heading margin */
-        font-size: 18px; /* Slightly smaller heading */
+        margin-bottom: 10px;
+        font-size: 18px; 
     }
     
-    /* Make form groups more compact */
+    
     .form-group {
-        margin-bottom: 10px; /* Reduced from default */
+        margin-bottom: 10px; 
     }
     
-    /* Reduce input field heights */
+   
     .form-group input, 
     .form-group select,
     .time-selects select {
-        padding: 6px 10px; /* Reduced padding */
-        font-size: 13px; /* Slightly smaller font */
-        height: 32px; /* Explicitly set height */
+        padding: 6px 10px;
+        font-size: 13px; 
+        height: 32px; 
     }
     
-    /* Reduce space between label and input */
+  
     .form-group label {
         margin-bottom: 3px;
         display: inline-block;
-        font-size: 13px; /* Smaller label text */
+        font-size: 13px;
     }
     
-    /* Make the time selects more compact */
+    
     .time-selects {
         display: flex;
-        gap: 5px; /* Reduced gap between selects */
+        gap: 5px; 
     }
     
-    /* Reduce space after time group */
+  
     .form-group.time-group {
         margin-bottom: 10px;
     }
     
-    /* Reduce space between time label and selects */
+    
     .form-group.time-group label {
         margin-bottom: 3px;
     }
     
-    /* Make error messages more compact */
+    
     .error-message {
         margin-bottom: 5px;
         padding: 0px;
         font-size: 13px;
     }
     
-    /* Make the submit button smaller */
+ 
     .request1 {
         padding: 6px 12px;
-        margin-top: 10px; /* Reduced from 20px */
+        margin-top: 10px; 
         font-size: 13px;
     }
     
-    /* Remove any extra <br> tags that might be adding space */
+    
     .form-group br {
         display: none;
     }
 
-    /* Add this to your existing <style> section */
+   
 
-/* Regulations Information Styling */
+
 .regulations-information {
     display: flex;
     justify-content: center;
@@ -584,7 +579,7 @@
 .regulation-icon {
     margin-right: 15px;
     font-size: 18px;
-    color: #ff4d4d; /* Red color for icons */
+    color: #ff4d4d; 
 }
 
 .regulation-text {
@@ -594,19 +589,19 @@
 .regulation-text span {
     font-size: 12px;
     line-height: 1.4;
-    color: grey; /* Red color for text */
+    color: grey; 
 }
 
-/* Make the second regulation item's icon yellow */
+
 .regulation-item:nth-child(2) .regulation-icon {
-    color: #ffcc00; /* Yellow color */
+    color: #ffcc00; 
 }
 
 .regulation-item:nth-child(2) .regulation-text span {
-    color: grey; /* Yellow color */
+    color: grey;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
     .regulations-information {
         padding: 0 15px;
@@ -621,22 +616,19 @@
 
 
 </style>
-<!-- hello-->
+
 <?php include APPROOT. '/views/components/navbar.php'; ?>
-<!-- <script>
-        localStorage.setItem('userRole', 'general-player'); 
-    </script>
--->
+
 
 
     </div>
     <div class="calendar">
     <div class="booking-container">
-        <!-- Include the calendar component -->
+       
         
             <?php include APPROOT.'/views/components/calendar.php'; ?>
 
-        <!-- Booking Details -->
+     
          
         <div class="booking-details-section" style="visibility: hidden;">
             
@@ -767,7 +759,7 @@
     </div>
 </div>
 
-    <!-- Add this after the closing </div> of the booking-form-container -->
+    
 <div class="regulations-information">
     <div class="regulations-card">
         <div class="regulations-header">
@@ -799,11 +791,11 @@
     </div>
 </div>
 
-<!-- yes -->
+
      
 
     <script src="/GPA-FrontEnd/public/js/general-player/events/page2/page2.js?v=<?php echo time();?>"></script>
-    <!--<script src="/GPA-FrontEnd/public/js/components/navbar.js"></script>-->
+   
    
     <script src="/GPA-FrontEnd/public/js/general-player/events/page2/booking.js?v=<?php echo time();?>"></script>
     <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time();?>"></script>
