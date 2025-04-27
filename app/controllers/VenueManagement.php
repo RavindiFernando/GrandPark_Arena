@@ -22,7 +22,7 @@ class VenueManagement extends Controller {
         }
     }
     
-    public function add() {
+    /* public function add() {
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
             
             // Sanitize POST data
@@ -50,7 +50,7 @@ class VenueManagement extends Controller {
             if(empty($data['name_err']) && empty($data['price_err'])) {
                 // Validated
                 if($this->venueModel->addVenue($data)) {
-                    /* flash('venue_message', 'Venue Added'); */
+                     flash('venue_message', 'Venue Added'); 
                     redirect('VenueManagement');
                 } else {
                     die('Something went wrong');
@@ -76,7 +76,7 @@ class VenueManagement extends Controller {
     public function delete($id) {
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
             if($this->venueModel->deleteVenue($id)) {
-                /* flash('venue_message', 'Venue Removed'); */
+                 flash('venue_message', 'Venue Removed'); 
                 redirect('VenueManagement');
             } else {
                 die('Something went wrong');
@@ -84,7 +84,7 @@ class VenueManagement extends Controller {
         } else {
             redirect('VenueManagement');
         }
-    }
+    } */
     
     // API methods for AJAX requests
     
