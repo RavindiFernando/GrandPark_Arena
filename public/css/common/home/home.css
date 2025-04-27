@@ -104,24 +104,23 @@ body {
 }
 
 .glass-container, .glass-container-2, .glass-container-3, .glass-container-4, .glass-container-5, .glass-container-6, .glass-container-7 {
-    display: flex; /* Flexbox for side-by-side alignment */
-    align-items: center; /* Vertically align text and image */
-    justify-content: space-between; /* Ensure spacing between text and image */
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
     position: absolute;
     left: 13%;
     transform: translate(-50%, -50%);
-    width: 70%; /* Adjust width as needed */
+    width: 70%; 
     padding: 20px;
-    background: rgba(0, 0, 0, 0.2); /* Semi-transparent black for glass effect */
-    border: 1px solid rgba(0, 0, 0, 0.3); /* Subtle border */
-    backdrop-filter: blur(10px); /* Frosted glass effect */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Soft shadow */
-    border-radius: 15px; /* Rounded corners */
-    color: white; /* Text color */
-    z-index: 3; /* Ensure it appears above other elements */
+    background: rgba(0, 0, 0, 0.2); 
+    border: 1px solid rgba(0, 0, 0, 0.3); 
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); 
+    border-radius: 15px; 
+    color: white; 
+    z-index: 3; 
 }
 
-/* Base style for glass containers */
 .glass-container, .glass-container-2, .glass-container-3, .glass-container-4, .glass-container-5, .glass-container-6, .glass-container-7 {
     opacity: 0;  /* Initially hidden */
     transform: translateY(50px); /* Starts from below */
@@ -465,7 +464,6 @@ header a{
 .carousel .list .item:nth-child(1) .content .buttons{
     animation-delay: 1.8s!important;
 }
-/* create animation when next click */
 .carousel.next .list .item:nth-child(1) img{
     width: 150px;
     height: 220px;
@@ -508,8 +506,6 @@ header a{
     }
 }
 
-
-/* prev click */
 
 .carousel.prev .list .item:nth-child(2){
     z-index: 2;
@@ -565,7 +561,6 @@ header a{
     }
 }
 
-/* Quote Section */
 .quote {
     position: relative;
     background-color: #040404;
@@ -576,7 +571,7 @@ header a{
     padding-bottom: 30px;
     padding-left: 300px;
     padding-right: 300px;
-    z-index: 2; /* Ensure the quote section is above other sections */
+    z-index: 2; 
 }
 
 .quote-text {
@@ -601,10 +596,10 @@ header a{
 
 .quote-image-wrapper {
     width: 13%;
-    position: absolute; /* Make the image position absolute */
-    top: 5%; /* Adjust this value to control the vertical positioning */
-    right: 20%; /* Adjust this value to control horizontal positioning */
-    z-index: 1; /* Layer the image properly */
+    position: absolute; 
+    top: 5%; 
+    right: 20%; 
+    z-index: 1;
 }
 
 .quote-image-wrapper img {
@@ -617,10 +612,9 @@ header a{
 .promo-card {
     position: relative;
     z-index: 0;
-    margin-top: -60px; /* Overlaps with the image */
+    margin-top: -60px; 
 }
 
-/* Outdoor Space Section */
 .outdoor-space {
     background-color: black;
     display: flex;
@@ -629,7 +623,7 @@ header a{
     justify-content: center;
     text-align: center;
     padding: 40px 20px;
-    height: 100px; /* Adjust height as needed */
+    height: 100px; 
     z-index: 1;
 }
 
@@ -671,24 +665,41 @@ header a{
         width: 100%;
     }
 }
-/* Updated styles for carousel text */
+
 .carousel .list .item .content .title {
     font-size: 5em;
     font-weight: bold;
     line-height: 1.3em;
-    text-transform: none; /* Ensures proper capitalization is maintained */
+    text-transform: none;
 }
 
-/* Increased size for description text */
 .carousel .list .item .content .des {
-    font-size: 1.4em; /* Increased from original size */
+    font-size: 1.4em; 
     line-height: 1.5;
     margin-top: 15px;
     font-weight: 400;
-    max-width: 80%; /* Ensures readability */
+    max-width: 80%; 
 }
 
-/* Responsive adjustments */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #252525;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  
 @media screen and (max-width: 1200px) {
     .carousel .list .item .content .title {
         font-size: 3.5em;

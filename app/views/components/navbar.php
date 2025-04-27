@@ -72,7 +72,7 @@
                     </li>
                     <li>
                         <a >
-                            <i class="fas fa-cogs"></i>
+                            <i class="fas fa-baseball-ball"></i>
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
@@ -183,11 +183,11 @@
                     </li>
                     <li>
                         <a>
-                            <i class="fas fa-cogs"></i>
+                            <i class="fas fa-baseball-ball"></i>
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/pages/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
+                            <li><a href="/Gpa-frontend/netBooking"><span class="navbar-text">→ Book a Net</span></a></li>
                             <li><a href="/Gpa-frontend/privateCoaching"> <span class="navbar-text">→ Book a Coach</span></a></li>
                             <li><a href="/Gpa-frontend/coaches"> <span class="navbar-text">→ View Coaches</span></a></li>
                             <li><a href="/Gpa-frontend/playerSessions"><span class="navbar-text">→ View Sessions</span></a></li>
@@ -228,7 +228,7 @@
                
                     <li>
                         <a>
-                            <i class="fas fa-cogs"></i>
+                            <i class="fas fa-baseball-ball"></i>
                             <span class="navbar-text">Private Sessions</span>
                         </a>
                         <ul>
