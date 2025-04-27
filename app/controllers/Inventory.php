@@ -9,11 +9,23 @@ class Inventory extends Controller
     }
 
     public function index()
-    {
-        $items = $this->inventoryModel->getAllItems();
-        $data = ['items' => $items];
-        $this->view('manager/academy/academyinventory', $data);
-    }
+{
+    $items = $this->inventoryModel->getAllItems();
+    
+    // Filter low stock items (quantity < 5)
+    $lowStockItems = array_filter($items, function($item) {
+        return $item->quantity < 5;
+    });
+    
+    $data = [
+        'items' => $items,
+        'lowStockItems' => $lowStockItems,
+        'lowStockCount' => count($lowStockItems)
+    ];
+    
+    $this->view('manager/academy/academyinventory', $data);
+}
+
 
     public function addItem()
     {
