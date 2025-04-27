@@ -410,6 +410,15 @@ overflow-x: auto;
     #monthSelectionModal .date-selection-tabs {
         border-bottom: 1px solid #444;
     }
+    input[type="month"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* This inverts the color, making the icon white */
+    opacity: 0.7;
+    cursor: pointer;
+}
+    
+    
+
+    
 
 </style>
 </head>
