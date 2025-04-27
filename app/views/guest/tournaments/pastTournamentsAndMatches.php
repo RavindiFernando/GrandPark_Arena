@@ -41,7 +41,7 @@
         
         .past-tournaments-header h1 {
             font-size: 2.0rem;
-            /* text-transform: uppercase; */
+            
             letter-spacing: 1px;
             margin: 0;
             color: #fff;
@@ -148,7 +148,7 @@
     </div>
 
     <br/><br/><br/><br/>
-    <!-- Past Tournaments Header (instead of banner) -->
+    
     <div class="past-tournaments-header">
         <h1>Past Tournaments</h1>
     </div>
@@ -160,9 +160,7 @@
         <div class="text-container">
             <h3>Malaysian Women's Team Visit</h3>
             <p>Thrilled to have the Malaysian women's national team at Grand Park Arena earlier this week for an inspiring practice session!</p>
-            <!-- <div class="button-container">
-                <button class="view-more-btn">View More</button>
-            </div> -->
+            
         </div>
     </div>
     
@@ -173,9 +171,7 @@
         <div class="text-container">
             <h3>GPA vs Abingdon High School</h3>
             <p>An exhilarating display of talent and sportsmanship unfolded yesterday at the Surrey Cricket Grounds, where the Grand Park Arena Cricket Academy, Piliyandala, took on Abingdon High School, UK. A match that was more than just a game; it was a testament to the endless opportunities Grand Park Arena provides to its players, nurturing their skills and aspirations on a global stage. Proud moments, remarkable performances, and unforgettable experiences – this is what cricket dreams are made of. 🏏</p>
-            <!-- <div class="button-container">
-                <button class="view-more-btn">View More</button>
-            </div> -->
+            
         </div>
     </div>
     
@@ -186,9 +182,7 @@
         <div class="text-container">
             <h3>Super 8's 2024 Tournament</h3>
             <p>🏏Thrills, cheers, and sheer cricketing prowess at Grand Park Arena! Congratulations to KG-W Cricket Academy for clinching the champion's trophy at the Grand Park Arena Super 8's 2024 tournament in Piliyandala! 🏆 A special shout-out to Shehandu Dinhas for sweeping the awards as Best Fielder, All-rounder, Player of the Final, and Player of the Series. Cheers to all the young talents who showed their skills and brought the community together in this spectacular event. Here's to the future of cricket! 🌟</p>
-            <!-- <div class="button-container">
-                <button class="view-more-btn">View More</button>
-            </div> -->
+            
         </div>
     </div>
     
