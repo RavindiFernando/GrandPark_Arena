@@ -183,14 +183,14 @@ header h1 {
 }
 
 .mark-paid-btn {
-    background-color: #4CAF50;
+    background-color: #000;
+    border: 1px solid #fff;
     color: white;
-    border: none;
     padding: 5px 10px;
     border-radius: 4px;
     cursor: pointer;
 }
 
 .mark-paid-btn:hover {
-    background-color: #45a049;
+    transform: scale(1.05);
 }

@@ -95,22 +95,6 @@ function generateSingleMonthReport(selectedMonth) {
                     </div>
                 </div>
 
-                <div class="report-charts">
-                    <div class="chart-container">
-                        <h3>Player Type Distribution</h3>
-                        <canvas id="playerTypeChart"></canvas>
-                    </div>
-                    <div class="chart-container">
-                        <h3>Age Category Distribution</h3>
-                        <canvas id="ageCategoryChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="chart-container full-width">
-                    <h3>Daily Registration Trend - ${displayMonth}</h3>
-                    <canvas id="dailyTrendChart"></canvas>
-                </div>
-
                 <div class="report-table">
                     <h3>New Player Details (${displayMonth})</h3>
                     <table>
@@ -153,23 +137,22 @@ function generateSingleMonthReport(selectedMonth) {
                     </table>
                 </div>
 
-                <div class="report-conclusion">
-                    <h3>Key Insights</h3>
-                    <ul>
-                        <li>Total new registrations: <strong>${data.totalRegistrations}</strong> players in ${displayMonth}</li>
-                        <li>Month-over-month growth: <strong class="${data.growthPercentage >= 0 ? 'positive' : 'negative'}">${data.growthPercentage >= 0 ? '+' : ''}${data.growthPercentage.toFixed(1)}%</strong> (${data.previousMonthCount} → ${data.currentMonthCount})</li>
-                        <li>Player type ratio: <strong>${data.playerTypeData.Academy} Academy</strong> vs <strong>${data.playerTypeData.General} General</strong> players</li>
-                        <li>Gender distribution: <strong>${data.genderData.Male} Male</strong>, <strong>${data.genderData.Female} Female</strong>, <strong>${data.genderData.Other || 0} Other</strong></li>
-                        ${data.registrationsByAge && data.registrationsByAge.length > 0 ? 
-                            `<li>Most popular age category: <strong>${getMostPopularCategory(data.registrationsByAge)}</strong></li>` : 
-                            ''
-                        }
-                        ${data.dailyRegistrations && data.dailyRegistrations.length > 0 ? 
-                            `<li>Peak registration day: <strong>${getPeakRegistrationDay(data.dailyRegistrations, selectedMonth)}</strong></li>` : 
-                            ''
-                        }
-                    </ul>
+                <div class="report-charts">
+                    
+                    <div class="chart-container">
+                        <h3>Age category distribution of newly registered academy players</h3>
+                        <canvas id="ageCategoryChart"></canvas>
+                    </div>
                 </div>
+
+                <div class="chart-container full-width">
+                    <h3>Daily Registration Trend - ${displayMonth}</h3>
+                    <canvas id="dailyTrendChart"></canvas>
+                </div>
+
+                
+
+               
             </div>
             <div class="report-actions">
                 <button id="printReport" class="btn-action">Print Report</button>
@@ -179,28 +162,7 @@ function generateSingleMonthReport(selectedMonth) {
 
             reportContent.innerHTML = reportHTML;
 
-            // Create the player type distribution chart
-            const playerTypeCtx = document.getElementById('playerTypeChart').getContext('2d');
-            new Chart(playerTypeCtx, {
-                type: 'pie',
-                data: {
-                    labels: ['Academy Players', 'General Players'],
-                    datasets: [{
-                        data: [data.playerTypeData.Academy, data.playerTypeData.General],
-                        backgroundColor: ['#4CAF50', '#2196F3'],
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        }
-                    }
-                }
-            });
-
+            
             // Create the age category distribution chart
             if (data.registrationsByAge && data.registrationsByAge.length > 0) {
                 const ageCategoryCtx = document.getElementById('ageCategoryChart').getContext('2d');
@@ -232,7 +194,9 @@ function generateSingleMonthReport(selectedMonth) {
                             legend: {
                                 display: false
                             }
-                        }
+                        },
+                        barPercentage: 0.5, // This controls the width of the bars (0.5 = 50% of available width)
+                        categoryPercentage: 0.8 
                     }
                 });
             }
@@ -461,10 +425,10 @@ function generateRangeReport(dateData) {
                 <div class="report-conclusion">
                     <h3>Key Insights</h3>
                     <ul>
-                        <li>Total new registrations over the period: <strong>${data.totalRegistrations}</strong> players</li>
+                        
                         <li>Average monthly registrations: <strong>${(data.totalRegistrations / data.monthCount).toFixed(1)}</strong> players</li>
                         <li>Player type ratio: <strong>${data.playerTypeData.Academy} Academy</strong> vs <strong>${data.playerTypeData.General} General</strong> players</li>
-                        <li>Gender distribution: <strong>${data.genderData.Male} Male</strong>, <strong>${data.genderData.Female} Female</strong>, <strong>${data.genderData.Other || 0} Other</strong></li>
+                       
                         <li>Most popular age category: <strong>${getMostPopularCategory(data.registrationsByAge)}</strong></li>
                         <li>Month with highest registrations: <strong>${getMonthWithHighestRegistrations(data.monthlyData)}</strong></li>
                     </ul>
