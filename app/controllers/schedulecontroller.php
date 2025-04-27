@@ -9,10 +9,9 @@ class ScheduleController extends Controller {
     public function index() {
         $scheduleData = $this->scheduleModel->getSchedule();
         $data = [
-            'schedule' => $scheduleData
+            'schedule' => $scheduleData  //associative array of schedule data
         ];
     
-        // Check user type and load appropriate view
         if (isset($_SESSION['user_type'])) {
             if ($_SESSION['user_type'] === 'Manager') {
                 $this->view('manager/academy/academyschedule', $data);
@@ -23,7 +22,7 @@ class ScheduleController extends Controller {
     }
     
     public function saveSchedule() {
-        // Set JSON header first
+        // Set JSON header first to indicate that the response will be in JSON format
         header('Content-Type: application/json');
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {

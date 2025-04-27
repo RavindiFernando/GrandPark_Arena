@@ -12,26 +12,25 @@ body {
 h2 {
     text-align: center;
     color: #ffffff;
-    margin: 0px 0 0px 0; /* Reduced bottom margin */
     font-size: 2.2em;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 .schedule-container {
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 0 auto; /*evenly distribute the space on the left and right sides*/
     padding: 0 20px;
     animation: tableReveal 0.8s ease-out forwards;
 }
 
 .schedule-table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 1px; /* Reduced from 3px to 1px for tighter cells */
+    border-collapse: separate; /*adjacent table cells are separated*/
+    border-spacing: 1px; 
     background: none;
     border-radius: 15px;
-    overflow: hidden;
+    overflow: hidden; 
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
@@ -42,7 +41,7 @@ h2 {
     text-transform: uppercase;
     letter-spacing: 1px;
     border: none;
-    position: relative;
+    position: relative; /*positioning the element relative to its normal position*/
     background-color: none;
     color: #ffffff;
 }
@@ -58,10 +57,10 @@ h2 {
 }
 
 .schedule-table tbody td {
-    padding: 22px;
+    padding: 22px; 
     text-align: center;
     color: #fff;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     border: none;
     background-color: none;
     transition: all 0.4s ease;
@@ -69,7 +68,7 @@ h2 {
     vertical-align: middle;
 }
 
-.schedule-table tbody td:first-child {
+.schedule-table tbody td:first-child { /*schedule-table tbody td:nth-child(2)*/
     font-weight: 600;
     color: #fff;
     background-color: none;
@@ -77,7 +76,7 @@ h2 {
 }
 
 .schedule-table tbody tr:hover td {
-    transform: scale(1.01) translateX(5px);
+    transform: scale(1.01) translateX(5px); /*moves the cells 5 pixels to the right horizontally*/
     
 }
 
@@ -90,14 +89,14 @@ h2 {
     font-weight: 500;
     letter-spacing: 0.5px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /*No left/right shift, 6 pixels down(vertical offset,blur 15px*/
     animation: glowCell 3s infinite;
 }
 
 
 .schedule-table tbody tr {
     border-bottom: 2px solid #eef2f7;
-    opacity: 0;
+    opacity: 0; /* 0 to 1*/
 }
 
 .schedule-table tbody tr.animate {
@@ -148,9 +147,9 @@ h2 {
 }
 
 @keyframes glowCell {
-    0% { box-shadow: 0 0 5px rgba(251, 251, 252, 0.3); }
-    50% { box-shadow: 0 0 20px rgba(229, 231, 232, 0.5); }
-    100% { box-shadow: 0 0 5px rgba(243, 245, 246, 0.3); }
+    0% { box-shadow: 0 0 5px rgba(251, 251, 252, 0.3); } /* Initial glow */
+    50% { box-shadow: 0 0 20px rgba(229, 231, 232, 0.5); } /* Mid glow */
+    100% { box-shadow: 0 0 5px rgba(243, 245, 246, 0.3); } /* End glow */
 }
 
 @keyframes tableReveal {
@@ -171,7 +170,7 @@ h2 {
 }
 
 .category-btn {
-    display: inline-flex;
+    display: inline-flex; /* helps align the icon and text horizontally */
     align-items: center;
     gap: 0px;
     padding: 12px 24px;
@@ -179,7 +178,7 @@ h2 {
     color: white;
     border: 1px solid #fff;
     border-radius: 8px;
-    text-decoration: none;
+    text-decoration: none; /* underline , overline, line-through */
     font-weight: 500;
     transition: all 0.3s ease;
 }
@@ -206,7 +205,7 @@ h2 {
     transition: all 0.3s ease;
 }
 
-/* Hover effect for time slot cells */
+
 .schedule-table tbody td:first-child:hover {
     border-color: rgba(255, 255, 255, 0.5);
     background-color: rgba(0, 0, 0, 0.8);
