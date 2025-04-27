@@ -324,9 +324,9 @@ authCheck(['Admin'])
                                 echo "<div><strong>Parent Name:</strong> " . htmlspecialchars($row['academyParentName']) . "</div>";
                                 echo "<div><strong>Age Category:</strong> " . htmlspecialchars($row['academyAgeCategory']) . "</div>";
                                 echo "<div><strong>Medical Issues:</strong> " . htmlspecialchars($row['academyMedicalIssues'] ?: 'None') . "</div>";
-                                if (!empty($row['playerImage'])) {
-                                    echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
-                                }
+                                // if (!empty($row['playerImage'])) {
+                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
+                                // }
                             } else if ($row['playerType'] === 'General') {
                                 // General Player
                                 echo "<div><strong>Full Name:</strong> " . htmlspecialchars($row['playerFirstName'] . ' ' . $row['playerLastName']) . "</div>";
@@ -334,15 +334,15 @@ authCheck(['Admin'])
                                 echo "<div><strong>Gender:</strong> " . htmlspecialchars($row['playerGender']) . "</div>";
                                 echo "<div><strong>Date of Birth:</strong> " . htmlspecialchars($row['playerDOB']) . "</div>";
                                 echo "<div><strong>Player Type:</strong> " . htmlspecialchars($row['playerType']) . "</div>";
-                                if (!empty($row['playerImage'])) {
-                                    echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
-                                }
+                                // if (!empty($row['playerImage'])) {
+                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['playerImage']) . "</div>";
+                                // }
                             } else if ($row['userType'] === 'Manager') {
                                 echo "<div><strong>Name:</strong> " . htmlspecialchars($row['managerName']) . "</div>";
                                 echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['managerContact']) . "</div>";
-                                if (!empty($row['managerImage'])) {
-                                    echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['managerImage']) . "</div>";
-                                }
+                                // if (!empty($row['managerImage'])) {
+                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['managerImage']) . "</div>";
+                                // }
                             } else if ($row['userType'] === 'Coach') {
                                 echo "<div><strong>Name:</strong> " . htmlspecialchars($row['coachName']) . "</div>";
                                 echo "<div><strong>Contact Number:</strong> " . htmlspecialchars($row['coachContact']) . "</div>";
@@ -350,9 +350,9 @@ authCheck(['Admin'])
                                 echo "<div><strong>Specialties:</strong> " . htmlspecialchars($row['coachSpecialties']) . "</div>";
                                 echo "<div><strong>Credentials:</strong> " . htmlspecialchars($row['coachCredentials']) . "</div>";
                                 echo "<div><strong>Description:</strong> " . htmlspecialchars($row['coachDescription']) . "</div>";
-                                if (!empty($row['coachImage'])) {
-                                    echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['coachImage']) . "</div>";
-                                }
+                                // if (!empty($row['coachImage'])) {
+                                //     echo "<div><strong>Profile Image:</strong> " . htmlspecialchars($row['coachImage']) . "</div>";
+                                // }
                             }
                             
                             echo "<div><strong>Email:</strong> " . htmlspecialchars($row['email']) . "</div>";
