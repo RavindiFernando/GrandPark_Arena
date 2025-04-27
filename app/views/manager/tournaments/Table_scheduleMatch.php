@@ -28,7 +28,7 @@
     </div>
 
     <div class="tournament-table" id="upcoming-section">
-        <!-- Table header with column titles -->
+        
         <div class="table-header">
             <div class="table-cell">Date</div>
             <div class="table-cell name">Tournament Name</div>
