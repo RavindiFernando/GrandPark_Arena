@@ -837,7 +837,7 @@ GROUP BY ageCategory");
             // Calculate growth percentage
             $currentMonth = $monthOverMonth->currentMonth;
             $previousMonth = $monthOverMonth->previousMonth;
-            $growthPercentage = $previousMonth > 0 ? (($currentMonth - $previousMonth) / $previousMonth) * 100 : 0;
+            $growthPercentage = $previousMonth > 0 ? (($currentMonth - $previousMonth) / ($previousMonth+$currentMonth)) * 100 : 0;
 
             // Return the data
             return [

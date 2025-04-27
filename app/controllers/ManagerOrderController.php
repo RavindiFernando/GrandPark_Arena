@@ -17,6 +17,24 @@ class ManagerOrderController extends Controller {
         $this->view('manager/academy/orderhistory', $data);
     }
 
+    public function updateOrderStatus()
+    {
+        header('Content-Type: application/json');
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $orderId = $_POST['orderId'];
+            $newStatus = $_POST['status'];
+
+            $managerOrderModel = $this->model('ManagerOrderModel');
+            $success = $managerOrderModel->updateOrderStatus($orderId, $newStatus);
+
+            echo json_encode(['success' => $success]);
+            exit;
+        }
+    }
+
+    
+
     
     
 }

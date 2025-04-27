@@ -81,18 +81,16 @@ function generateSingleMonthReport(selectedMonth) {
                             ${data.growth.revenue.percentage >= 0 ? '↑' : '↓'} ${Math.abs(data.growth.revenue.percentage)}% from last month
                         </p>
                     </div>
+
+                    <div class="summary-card">
+                       
+                          <h3>Sessions by Type</h3>
+    <canvas id="sessionTypeChart"></canvas>
+                    </div>
+
                 </div>
 
-                <div class="report-charts">
-                    <div class="chart-container">
-                        <h3>Payment Status Overview</h3>
-                        <canvas id="paymentStatusChart"></canvas>
-                    </div>
-                    <div class="chart-container">
-                        <h3>Sessions by Type</h3>
-                        <canvas id="sessionTypeChart"></canvas>
-                    </div>
-                </div>
+                
 
                 <div class="report-charts">
                     <div class="chart-container">
@@ -140,63 +138,7 @@ function generateSingleMonthReport(selectedMonth) {
                     </table>
                 </div>
 
-                <div class="report-table">
-                    <h3>Recent Private Sessions (${displayMonth})</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Time</th>
-                                <th>Player</th>
-                                <th>Coach</th>
-                                <th>Type</th>
-                                <th>Venue</th>
-                                <th>Amount</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${data.recentSessions && data.recentSessions.length > 0 ? 
-                                data.recentSessions.map(session => {
-                                    // Format date
-                                    const sessionDate = new Date(session.date).toLocaleDateString('en-US', {
-                                        year: 'numeric',
-                                        month: 'short',
-                                        day: 'numeric'
-                                    });
-                                    
-                                    // Format time
-                                    const timeStr = session.startTime;
-                                    const timeParts = timeStr.split(':');
-                                    const hours = parseInt(timeParts[0]);
-                                    const minutes = timeParts[1];
-                                    const formattedTime = `${hours}:${minutes}`;
-                                    
-                                    // Calculate payment status
-                                    let paymentStatus = 'Unpaid';
-                                    if (session.amountPaid >= session.totalAmount) {
-                                        paymentStatus = 'Paid';
-                                    } else if (session.amountPaid > 0) {
-                                        paymentStatus = 'Partial';
-                                    }
-                                    
-                                    return `<tr>
-                                        <td>${sessionDate}</td>
-                                        <td>${formattedTime}</td>
-                                        <td>${session.playerFirstName} ${session.playerLastName}</td>
-                                        <td>${session.coachName}</td>
-                                        <td>${session.type}</td>
-                                        <td>${session.venue}</td>
-                                        <td>Rs. ${parseFloat(session.totalAmount).toLocaleString()}</td>
-                                        <td class="${paymentStatus.toLowerCase()}-status">${paymentStatus}</td>
-                                    </tr>`;
-                                }).join('') : 
-                                '<tr><td colspan="8">No sessions found for this month</td></tr>'
-                            }
-                        </tbody>
-                    </table>
-                </div>
-
+            
                 <div class="report-conclusion">
                     <h3>Key Insights</h3>
                     <ul>
@@ -227,73 +169,21 @@ function generateSingleMonthReport(selectedMonth) {
 
             reportContent.innerHTML = reportHTML;
 
-            // Create the payment status chart
-            const paymentStatusCtx = document.getElementById('paymentStatusChart').getContext('2d');
-            new Chart(paymentStatusCtx, {
-                type: 'pie',
-                data: {
-                    labels: ['Fully Paid', 'Partially Paid', 'Unpaid'],
-                    datasets: [{
-                        data: [
-                            data.paymentStatus.fullyPaid, 
-                            data.paymentStatus.partiallyPaid, 
-                            data.paymentStatus.unpaid
-                        ],
-                        backgroundColor: ['#4CAF50', '#FFC107', '#F44336'],
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    const value = context.raw;
-                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((value / total) * 100).toFixed(1);
-                                    return `${context.label}: ${value} sessions (${percentage}%)`;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
+            
 
-            // Create the session type chart
+            // Create the session type 
             if (data.sessionsByType && data.sessionsByType.length > 0) {
-                const sessionTypeCtx = document.getElementById('sessionTypeChart').getContext('2d');
-                const types = data.sessionsByType.map(item => item.type);
-                const typeCounts = data.sessionsByType.map(item => item.sessionCount);
-                
-                // Generate colors for each type
-                const backgroundColors = types.map((_, index) => {
-                    const hue = (index * 137) % 360; // Use golden angle approximation for nice color distribution
-                    return `hsl(${hue}, 70%, 60%)`;
-                });
-
-                new Chart(sessionTypeCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: types,
-                        datasets: [{
-                            data: typeCounts,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                            }
-                        }
-                    }
-                });
+                // Replace the chart with text content
+                const sessionTypeContainer = document.getElementById('sessionTypeChart').parentNode;
+                sessionTypeContainer.innerHTML = `
+                    <h3>Sessions by Type</h3>
+                    <div class="session-types-text">
+                        ${data.sessionsByType.map(item => {
+                            const percentage = ((item.sessionCount / data.totalSessions) * 100).toFixed(1);
+                            return `<p><strong>${item.type}:</strong> ${item.sessionCount} sessions (${percentage}% of total)</p>`;
+                        }).join('')}
+                    </div>
+                `;
             }
 
             // Create the day of week chart
@@ -758,37 +648,19 @@ function generateRangeReport(dateData) {
                 }
             });
 
-            // Create the session type chart
             if (data.sessionsByType && data.sessionsByType.length > 0) {
-                const sessionTypeCtx = document.getElementById('sessionTypeChart').getContext('2d');
-                const types = data.sessionsByType.map(item => item.type);
-                const typeCounts = data.sessionsByType.map(item => item.sessionCount);
-                
-                // Generate colors for each type
-                const backgroundColors = types.map((_, index) => {
-                    const hue = (index * 137) % 360; // Use golden angle approximation for nice color distribution
-                    return `hsl(${hue}, 70%, 60%)`;
-                });
-
-                new Chart(sessionTypeCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: types,
-                        datasets: [{
-                            data: typeCounts,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                            }
-                        }
-                    }
-                });
+                // Replace the chart with text content
+                const sessionTypeContainer = document.getElementById('sessionTypeChart').parentNode;
+                sessionTypeContainer.innerHTML = `
+                    <h3>Overall Session Types</h3>
+                    <div class="session-types-text">
+                        ${data.sessionsByType.map(item => {
+                            const percentage = ((item.sessionCount / data.totalSessions) * 100).toFixed(1);
+                            const revenue = parseFloat(item.typeRevenue || 0).toLocaleString();
+                            return `<p><strong>${item.type}:</strong> ${item.sessionCount} sessions (${percentage}% of total) - Revenue: Rs. ${revenue}</p>`;
+                        }).join('')}
+                    </div>
+                `;
             }
 
             // Create the venue chart

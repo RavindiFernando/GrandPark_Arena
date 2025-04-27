@@ -111,7 +111,7 @@ function generateSingleMonthReport(selectedMonth) {
                         <p class="number">${data.salesSummary.orderCount || 0}</p>
                     </div>
                     <div class="summary-card">
-                        <h3>Total Sales</h3>
+                        <h3>Total Sales Revenue</h3>
                         <p class="number">Rs. ${parseFloat(data.salesSummary.totalSales || 0).toLocaleString()}</p>
                     </div>
                     <div class="summary-card">
@@ -119,9 +119,15 @@ function generateSingleMonthReport(selectedMonth) {
                         <p class="number">${data.lowStockItems.length}</p>
                     </div>
                     <div class="summary-card">
-                        <h3>Categories</h3>
-                        <p class="number">${data.inventoryByCategory.length}</p>
-                    </div>
+    <h3>Product Categories</h3>
+    <p class="number">${data.inventoryByCategory.length}</p>
+    <div class="category-list">
+        ${data.inventoryByCategory.map(category => 
+            `<p class="category-item">${category.category}</p>`
+        ).join('')}
+    </div>
+</div>
+
                 </div>
 
                 <div class="report-tables">
@@ -378,13 +384,7 @@ function generateRangeReport(dateData) {
                     </div>
                 </div>
 
-                <div class="report-charts no-page-break">
-                    <div class="chart-container full-width">
-                        <h3>Monthly Sales Trend</h3>
-                        <canvas id="monthlySalesChart"></canvas>
-                    </div>
-                </div>
-
+                
                 <div class="report-table page-break-before">
                     <h3>Low Stock Items (Quantity ≤ 5)</h3>
                     <table>
@@ -412,33 +412,7 @@ function generateRangeReport(dateData) {
                     </table>
                 </div>
 
-                <div class="report-table page-break-before">
-                    <h3>Top Selling Items (Overall)</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Item Name</th>
-                                <th>Category</th>
-                                <th>Quantity Sold</th>
-                                <th>Revenue</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${data.overallTopSellingItems.length > 0 ? 
-                                data.overallTopSellingItems.map(item => `
-                                    <tr>
-                                        <td>${item.name}</td>
-                                        <td>${item.category}</td>
-                                        <td>${item.totalQuantitySold}</td>
-                                        <td>Rs. ${parseFloat(item.totalRevenue).toLocaleString()}</td>
-                                    </tr>
-                                `).join('') : 
-                                '<tr><td colspan="4">No sales data for this period</td></tr>'
-                            }
-                        </tbody>
-                    </table>
-                </div>
-
+                
                 <div class="monthly-breakdown">
                     <h3>Monthly Breakdown</h3>
                     
@@ -499,6 +473,42 @@ function generateRangeReport(dateData) {
                         `;
                     }).join('')}
                 </div>
+
+                <div class="report-table page-break-before">
+                    <h3>Top Selling Items (Overall)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Quantity Sold</th>
+                                <th>Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.overallTopSellingItems.length > 0 ? 
+                                data.overallTopSellingItems.map(item => `
+                                    <tr>
+                                        <td>${item.name}</td>
+                                        <td>${item.category}</td>
+                                        <td>${item.totalQuantitySold}</td>
+                                        <td>Rs. ${parseFloat(item.totalRevenue).toLocaleString()}</td>
+                                    </tr>
+                                `).join('') : 
+                                '<tr><td colspan="4">No sales data for this period</td></tr>'
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="report-charts no-page-break">
+                    <div class="chart-container full-width">
+                        <h3>Monthly Sales Trend</h3>
+                        <canvas id="monthlySalesChart"></canvas>
+                    </div>
+                </div>
+
+
 
                 <div class="report-conclusion no-page-break">
                     <h3>Insights & Recommendations</h3>

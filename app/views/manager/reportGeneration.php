@@ -36,7 +36,7 @@ background-color: rgba(0, 0, 0, 0.4);
 }
 
 .modal-content {
-background-color: #fefefe;
+background-color: #fff;
 margin: 5% auto;
 padding: 20px;
 border: 1px solid #888;
@@ -45,6 +45,7 @@ max-width: 1000px;
 border-radius: 8px;
 max-height: 80vh;
 overflow-y: auto;
+
 }
 
 .close {
@@ -162,9 +163,9 @@ margin-top: 20px;
 }
 
 .btn-action {
-background-color: #4CAF50;
+background-color: #000;
 color: white;
-border: none;
+border: 1px solid #fff;
 padding: 10px 15px;
 margin-left: 10px;
 border-radius: 4px;
@@ -367,6 +368,49 @@ min-width: 600px;
 overflow-x: auto;
 }
 }
+
+
+    #monthSelectionModal .modal-content {
+        background-color: #000;
+        color: #fff;
+        border: 1px solid #333;
+    }
+    
+    #monthSelectionModal .close {
+        color: #fff;
+    }
+    
+    #monthSelectionModal .close:hover,
+    #monthSelectionModal .close:focus {
+        color: #ccc;
+    }
+    
+    #monthSelectionModal .tab-button {
+        color: #ccc;
+    }
+    
+    #monthSelectionModal .tab-button.active {
+        color: #fff;
+    }
+    
+    #monthSelectionModal label {
+        color: #fff;
+    }
+    
+    #monthSelectionModal input {
+        background-color: #222;
+        color: #fff;
+        border: 1px solid #444;
+    }
+    
+    #monthSelectionModal h3 {
+        color: #fff;
+    }
+    
+    #monthSelectionModal .date-selection-tabs {
+        border-bottom: 1px solid #444;
+    }
+
 </style>
 </head>
 
@@ -468,16 +512,10 @@ overflow-x: auto;
         </div>
     </div>
 </div>
-
-
     </div>
-
-    
-
 
 </body>
 <script type="module" src="/GPA-FrontEnd/public/js/manager/reportgeneration.js"></script>
-
 </html>
 
 

@@ -62,7 +62,7 @@
                             <span class="navbar-text">Academy</span>
                         </a>
                         <ul>
-                            <li><a href="/Gpa-frontend/inventory"> <span class="navbar-text">→Academy Store</span></a></li>
+                            <li><a href="/Gpa-frontend/inventory"> <span class="navbar-text">→Academy Inventory</span></a></li>
                             <li><a href="/Gpa-frontend/pages/manageracschedule"> <span class="navbar-text">→Academy Schedule</span></a></li>
                             <li><a href="/Gpa-frontend/pages/paymenthistory"> <span class="navbar-text">→Payments</span></a></li>
                             <li><a href="/Gpa-frontend/pages/managerorderhistory"> <span class="navbar-text">→Order History</span></a></li>
@@ -214,7 +214,15 @@
                             <li><a href="/Gpa-frontend/EventController/Bookinghistory"><span class="navbar-text">→View Bookings </span></a></li>
                         </ul>
                     </li>
-                   <li><a href="/Gpa-frontend/pages/academystore"><i class="fas fa-store"></i> <span class="navbar-text">GPA Store</span></a></li>
+
+                   <li><a><i class="fas fa-store"></i> <span class="navbar-text">GPA Store</span></a>
+                    <ul>
+                            <li><a href="/Gpa-frontend/pages/academystore"><span class="navbar-text">→ View Store</span></a></li>
+                            <li><a href="/Gpa-frontend/Cart"> <span class="navbar-text">→ View Cart</span></a></li>
+                            <li><a href="/Gpa-frontend/orderhistory"> <span class="navbar-text">→ Order History</span></a></li>
+                    </ul>
+                    </li>
+                
                     <li><a href="/Gpa-frontend/chat"> <i class="fas fa-comments"></i><span class="navbar-text"> Chat with Coach</span></a></li>
                 `;
             } else if (userRole === 'General-Player') {
@@ -306,6 +314,7 @@
                         </a>
                     </li>
                     <li><a href="/Gpa-frontend/chat"><i class="fas fa-comments"></i><span class="navbar-text">Chat with Player</span></a></li>
+                    <li><a href="/Gpa-frontend/pages/agecategory"><i class="fas fa-user-friends"></i><span class="navbar-text">Academy sessions</span></a></li>
                 `;
 
                 /* sideNavbar.style.display = 'none'; */
