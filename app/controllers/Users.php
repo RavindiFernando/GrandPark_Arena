@@ -226,7 +226,6 @@
                     'profileImage_err' => ''
                 ];
         
-                // Validate Name
                 if (empty($data['name'])) {
                     $data['name_err'] = 'Please enter name';
                 }
@@ -239,7 +238,6 @@
                 if (empty($data['credentials'])) {
                     $data['credentials_err'] = 'Please enter credentials';
                 }
-                // Validate Description
                 if (empty($data['description'])) {
                     $data['description_err'] = 'Please enter a description';
                 }
@@ -254,19 +252,16 @@
                     $data['contactNumber_err'] = 'The contact number must start with 0';
                 }
         
-                // Validate Email - Enhanced checking
                 if (empty($data['email'])) {
                     $data['email_err'] = 'Please enter an email';
                 } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
                     $data['email_err'] = 'Please enter a valid email format';
                 } else {
-                    // Check both Coach model and general User model for existing email
                     if ($this->coachesModel->findUserByEmail($data['email']) || $this->userModel->findUserByEmail($data['email'])) {
                         $data['email_err'] = 'This email is already registered';
                     }
                 }
         
-                // Validate Password
                 if (empty($data['password'])) {
                     $data['password_err'] = 'Please enter a password';
                 } elseif (strlen($data['password']) < 8) {
@@ -281,14 +276,13 @@
                     $data['password_err'] = 'Password must contain at least one special character';
                 }
         
-                // Validate Confirm Password
                 if (empty($data['confirmPassword'])) {
                     $data['confirmPassword_err'] = 'Please confirm password';
                 } elseif ($data['password'] != $data['confirmPassword']) {
                     $data['confirmPassword_err'] = 'Passwords do not match';
                 }
         
-                // Handle image upload with better error handling
+                // Handle image upload
                 if (!empty($_FILES['image']['name'])) {
                     $uploadDir = dirname(APPROOT) . '/public/images/coaches/';
                     
@@ -326,10 +320,8 @@
                     empty($data['profileImage_err'])) {
         
                     try {
-                        // Store the original unhashed password for the email
                         $originalPassword = $data['password'];
         
-                        // Hash Password
                         $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
         
                         if ($this->coachesModel->addCoach($data)) {
@@ -342,7 +334,6 @@
                         } else {
                             $error = $this->coachesModel->getLastError();
                             
-                            // Check if the error is related to duplicate email
                             if (strpos($error, 'Duplicate entry') !== false && strpos($error, 'email') !== false) {
                                 $data['email_err'] = 'This email is already registered';
                                 $data['debugInfo'] .= 'Email already exists in database; ';
@@ -355,7 +346,6 @@
                             }
                         }
                     } catch (Exception $e) {
-                        // Check if the exception is related to duplicate email
                         if (strpos($e->getMessage(), 'Duplicate entry') !== false && strpos($e->getMessage(), 'email') !== false) {
                             $data['email_err'] = 'This email is already registered';
                             $data['debugInfo'] .= 'Email already exists in database; ';
@@ -370,7 +360,6 @@
                     
                     $this->view('manager/sessions/addCoaches', $data);
                 } else {
-                    // Debug info for validation errors
                     $errorFields = array_filter($data, function($key) use ($data) {
                         return strpos($key, '_err') !== false && !empty($data[$key]);
                     }, ARRAY_FILTER_USE_KEY);
@@ -422,7 +411,7 @@
                 $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
                 $mail->Port = SMTP_PORT;
         
-                // Disable SSL certificate verification (for development only)
+                // Disable SSL certificate verification 
                 $mail->SMTPOptions = array(
                     'ssl' => array(
                         'verify_peer' => false,
@@ -438,7 +427,7 @@
                 $mail->Subject = 'Welcome to GPA - Your Coach Account Details';
                 
                 $loginLink = URLROOT . '/users/login';
-                $resetLink = URLROOT . '/users/forgotPassword'; // Link to request password reset
+                $resetLink = URLROOT . '/users/forgotPassword'; 
                 
                 $mail->Body = '
                     <h2>Welcome to GPA!</h2>
@@ -476,7 +465,6 @@
                     'password_err' => ''
                 ];
         
-                // Email validation
                 if(empty($data['email'])) {
                     $data['email_err'] = 'Please enter your email';
                 } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
@@ -878,12 +866,11 @@ public function registerAcademyPlayer($data) {
 }
 
 public function forgotPassword() {
-    // Check for POST request
+
     if($_SERVER['REQUEST_METHOD'] == 'POST') {
-        // Process form
+
         $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
         
-        // Init data
         $data = [
             'email' => trim($_POST['email']),
             'email_err' => ''
@@ -898,12 +885,11 @@ public function forgotPassword() {
         }
         
         if(empty($data['email_err'])) {
-            // Generate token
+
             $token = bin2hex(random_bytes(32));
             
-            // Store token in database
             if($this->userModel->storeResetToken($data['email'], $token, null)) {
-                // Send email with reset link
+
                 if($this->sendResetEmail($data['email'], $token)) {
                     flash('password_message', 'Password reset link has been sent to your email. The link will expire in 30 minutes.');
                     redirect('users/login');
@@ -919,29 +905,24 @@ public function forgotPassword() {
             $this->view('components/forgotPassword', $data);
         }
     } else {
-        // Init data
         $data = [
             'email' => '',
             'email_err' => ''
         ];
         
-        // Load view
         $this->view('components/forgotPassword', $data);
     }
 }
 
 public function resetPassword($token = null) {
-    // Check if token is valid
     if($token === null || !$this->userModel->checkResetToken($token)) {
         flash('password_message', 'Invalid or expired password reset token', 'alert alert-danger');
         redirect('users/login');
     }
     
     if($_SERVER['REQUEST_METHOD'] == 'POST') {
-        // Process form
         $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
         
-        // Init data
         $data = [
             'token' => $token,
             'password' => trim($_POST['password']),
@@ -950,7 +931,6 @@ public function resetPassword($token = null) {
             'confirmPassword_err' => ''
         ];
         
-        // Validate Password
         if(empty($data['password'])) {
             $data['password_err'] = 'Please enter a password';
         } elseif(strlen($data['password']) < 8) {
@@ -965,24 +945,20 @@ public function resetPassword($token = null) {
             $data['password_err'] = 'Password must contain at least one special character';
         }
         
-        // Validate Confirm Password
         if(empty($data['confirmPassword'])) {
             $data['confirmPassword_err'] = 'Please confirm password';
         } elseif($data['password'] != $data['confirmPassword']) {
             $data['confirmPassword_err'] = 'Passwords do not match';
         }
         
-        // Make sure errors are empty
         if(empty($data['password_err']) && empty($data['confirmPassword_err'])) {
-            // Get user email from token
+
             $userEmail = $this->userModel->getEmailFromToken($token);
             
-            // Hash Password
             $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
             
-            // Update password
             if($this->userModel->updatePassword($userEmail, $data['password'])) {
-                // Invalidate token
+
                 $this->userModel->invalidateToken($token);
                 
                 flash('password_message', 'Your password has been reset successfully. You can now log in with your new password.', 'alert alert-success');
@@ -992,11 +968,9 @@ public function resetPassword($token = null) {
                 $this->view('components/resetPassword', $data);
             }
         } else {
-            // Load view with errors
             $this->view('components/resetPassword', $data);
         }
     } else {
-        // Init data
         $data = [
             'token' => $token,
             'password' => '',
@@ -1005,13 +979,12 @@ public function resetPassword($token = null) {
             'confirmPassword_err' => ''
         ];
         
-        // Load view
         $this->view('components/resetPassword', $data);
     }
 }
 
 private function sendResetEmail($email, $token) {
-    // Load PHPMailer
+
     require APPROOT . '/libraries/PHPMailer/src/PHPMailer.php';
     require APPROOT . '/libraries/PHPMailer/src/SMTP.php';
     require APPROOT . '/libraries/PHPMailer/src/Exception.php';
@@ -1020,7 +993,7 @@ private function sendResetEmail($email, $token) {
     
     try {
         $mail->SMTPDebug = 2;
-        // Server settings
+
         $mail->isSMTP();
         $mail->Host = SMTP_HOST;
         $mail->SMTPAuth = true;
@@ -1038,11 +1011,9 @@ private function sendResetEmail($email, $token) {
             )
         );
 
-        // Recipients
         $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME); 
         $mail->addAddress($email);
         
-        // Content
         $mail->isHTML(true);
         $mail->Subject = 'Password Reset Request';
         
