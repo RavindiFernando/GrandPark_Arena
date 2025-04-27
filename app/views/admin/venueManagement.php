@@ -14,8 +14,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
 
-
-
 .navbar {
   position: fixed;
   top: 0;
@@ -269,7 +267,7 @@ tr:hover {
         <?php include APPROOT . '/views/components/navbar.php'; ?>
 
 <div class="container">
-    <br/><br/><br/>
+
 
 
     <h1>Venue Management</h1>
@@ -287,6 +285,7 @@ tr:hover {
                 >
                 <small class="input-note">For nets, use format 'Net #' (e.g., Net A)</small>
             </div>
+            
             <div class="form-group price-input">
                 <label for="venue-price">Price per Hour (Rs.)</label>
                 <input 
@@ -307,7 +306,7 @@ tr:hover {
         <thead>
             <tr>
                 <th>Name</th>
-                <th>Price per Hour (Rs.)</th>
+                <th style="text-align: right;">Price per Hour (Rs.)</th>
                 <th>Action</th>
             </tr>
         </thead>
