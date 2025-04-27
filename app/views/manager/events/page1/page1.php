@@ -857,7 +857,7 @@ if (!$pendingBookingsExist):
         $paidBookingsExist = false;
         if (!empty($data['bookings'])):
             foreach ($data['bookings'] as $booking):
-                if (strtotime($booking->date) >= strtotime('today') && $booking->pay_status === 'paid'):
+                if (strtotime($booking->date) >= strtotime('today') && $booking->pay_status === 'paid' && $booking->status !== 'cancel'):
                     $paidBookingsExist = true;
         ?>
                     <div class="table-row1">
