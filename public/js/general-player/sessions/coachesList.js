@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const clearFiltersButton = document.getElementById("clear-filters");
     const cards = document.querySelectorAll(".card");
 
-    // Function to filter coaches
     function filterCoaches() {
         const searchValue = searchInput.value.trim().toLowerCase();
         const selectedSpecialties = Array.from(checkboxes)
@@ -18,16 +17,13 @@ document.addEventListener("DOMContentLoaded", function () {
             // Name filtering
             const nameMatch = coachName.includes(searchValue);
 
-            // Speciality filtering (if at least one checkbox is checked, match at least one)
             const specialtyMatch = selectedSpecialties.length === 0 || 
                 selectedSpecialties.some(spec => coachSpecialties.includes(spec));
 
-            // Show or hide based on filters
             card.style.display = nameMatch && specialtyMatch ? "block" : "none";
         });
     }
 
-    // Event listeners
     searchInput.addEventListener("input", filterCoaches);
     checkboxes.forEach(checkbox => checkbox.addEventListener("change", filterCoaches));
     clearFiltersButton.addEventListener("click", function () {
@@ -36,6 +32,5 @@ document.addEventListener("DOMContentLoaded", function () {
         filterCoaches();
     });
 
-    // Run filter function initially in case some checkboxes are checked
     filterCoaches();
 });

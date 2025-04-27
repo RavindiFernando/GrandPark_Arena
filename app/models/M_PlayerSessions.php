@@ -8,27 +8,6 @@ class M_PlayerSessions
         $this->db = new Database();
     }
 
-
-        /* public function getPendingPlayerSessions($playerId)
-        {
-            $this->db->query('SELECT ps.privateSessionId, ps.date,ps.type, ps.startTime, ps.venue,ps.totalAmount, c.name, ps.coachId
-                                    FROM privateSession ps
-                                    JOIN coach c ON ps.coachId = c.coachId
-                                    WHERE ps.status = "Pending"
-                                    AND ps.playerId = :playerId
-                                    ORDER BY ps.date, ps.startTime;
-                                    ');
-    
-            $this->db->bind(':playerId', $playerId);
-    
-            if ($this->db->execute()) {
-                return $this->db->resultSet();
-            } else {
-                die("Database query failed.");
-            }
-        }
-     */
-
         public function getUpcomingPlayerSessions($playerId)
         {
             $this->db->query('SELECT ps.privateSessionId, ps.date, ps.startTime, ps.type, ps.venue, ps.status,ps.totalAmount, ps.amountPaid, c.name, ps.coachId

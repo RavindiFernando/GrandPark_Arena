@@ -45,12 +45,9 @@
                 </select>
             </div>
 
-        <!-- Container for calendar and booking details -->
         <div class="booking-container">
-            <!-- Include the calendar component -->
             <div class="calendar-container">
             <div class="calendar-top">
-                <!-- <i class="fa fa-calendar-check" aria-hidden="true"></i> -->
                 <p class="current-date">27 Tuesday</p><span> , </span><p class="current-monthyear">January 2024</p> 
             </div>
             <div class="calendar-header">
@@ -86,32 +83,7 @@
         </div>
     </div>
     
-    <!-- <div id="payment-modal">
-        <div id="payment-content">
-            <div class="payment-row">
-                <span class="payment-label">Total Amount:</span>
-                <span class="payment-value" id="total-amount">Rs. 0.00</span>
-            </div>
-            <div class="payment-row">
-                <span class="payment-label">Amount Due Now:</span>
-                <span class="payment-value" id="due-now-amount">Rs. 0.00</span>
-            </div>
-            <div class="payment-row">
-                <span class="payment-label">Amount You Wish to Pay Now:</span>
-                <span class="payment-value" id="due-now-amount">Rs. </span>
-                <input type="number" id="amount-pay-input" value="0.00" class="payment-value" />
-            </div>
-            <div class="error-message" id="amount-error">
-                A minimum payment of 40% is required to confirm your booking*
-            </div>
-            
-            
-                <div class="button-container">
-                    <button id="pay-now-button">Pay Now</button>
-                </div>
-
-        </div>
-    </div> -->
+    
     <div id="requestModal" style="display: none;" >
         <div id="request-content">
             <p>Are you sure you want to book the following session(s)?</p>
@@ -136,9 +108,8 @@
             initializeNetBooking();
         });
 
-        // Add the upcoming sessions (booked slots) data
         const bookedSessions = <?php echo json_encode(array_map(function($item) {
-            // Ensure consistent property names
+
             return [
                 'privateSessionId' => $item->privateSessionId ?? $item['privateSessionId'] ?? null,
                 'date' => $item->date ?? $item['date'] ?? null,
@@ -149,13 +120,13 @@
 
         console.log('Booked sessions data:', bookedSessions);
 
-        // Add the venues data
+
 const venuesData = <?php echo json_encode($data['venues'] ?? []); ?>;
 console.log('Venues data:', venuesData);
     </script>
     <script type="module" src="/GPA-FrontEnd/public/js/components/buttons.js?v=<?php echo time(); ?>"></script>
     <!-- <script src="/GPA-FrontEnd/public/js/components/homecard.js?v=<?php echo time(); ?>"></script> -->
-    <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> <!-- Net Booking specific logic -->
+    <script src="/GPA-FrontEnd/public/js/general-player/sessions/netBooking.js?v=<?php echo time(); ?>"></script> 
     
 
 </body>

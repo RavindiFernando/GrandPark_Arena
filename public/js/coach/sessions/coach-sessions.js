@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         closeAllDropdowns();
         closeAllModals();
-        filterData(); // Call filterData to apply filters when switching tabs
+        filterData(); 
     }
 
     Object.entries(tabs).forEach(([key, tab]) => {
@@ -111,8 +111,6 @@ document.addEventListener("DOMContentLoaded", function () {
     setupDropdownToggle('.refund-details-toggle', '.refund-details-dropdown.active');
     setupDropdownToggle('.session-button', '.session-details-dropdown.active');
 
-
-    // The issue is in the setupConfirmation function
     function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
         document.querySelectorAll(buttonClass).forEach(button => {
             button.addEventListener('click', function (event) {
@@ -131,7 +129,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (modal) {
                     modal.style.display = 'flex';
                     
-                    // Get confirm buttons by their specific IDs based on the modal
                     let confirmId;
                     let noId;
                     let reasonId;
@@ -147,18 +144,15 @@ document.addEventListener("DOMContentLoaded", function () {
                         confirmButton.setAttribute("data-id", sessionId);
                         
                         confirmButton.onclick = function () {
-                            // Create the base request body
                             const requestBody = {
                                 status: successMessage
                             };
     
-                            // Add reason only for cancellation
                             if (successMessage === "Cancelled") {
                                 const reasonInput = document.getElementById(reasonId);
                                 if (reasonInput) {
                                     requestBody.reason = reasonInput.value;
                                     
-                                    // Validation: Check if reason is provided
                                     if (!requestBody.reason || requestBody.reason.trim() === "") {
                                         alert("Please provide a cancellation reason");
                                         return;
@@ -171,10 +165,8 @@ document.addEventListener("DOMContentLoaded", function () {
     
                                 
                             }
-                            // Close the confirmation modal
                             modal.style.display = 'none';
                             
-                            // Show the processing modal
                             const processingModal = document.getElementById('processingModal');
                             if (processingModal) {
                                 processingModal.style.display = 'flex';
@@ -189,8 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             })
                             .then(res => res.json())
                             .then(data => {
-                                // Close confirmation modal AND dropdown
-                                // Hide the processing modal
+
                                 if (processingModal) {
                                     processingModal.style.display = 'none';
                                 }                                
@@ -207,7 +198,6 @@ document.addEventListener("DOMContentLoaded", function () {
                             })
                             .catch(error => {
                                 console.error("Error:", error);
-                                // Hide the processing modal even if there's an error
                                 if (processingModal) {
                                     processingModal.style.display = 'none';
                                 }
@@ -217,18 +207,16 @@ document.addEventListener("DOMContentLoaded", function () {
                         };
                     }
                     
-                    // Add event handler for No button
                     const noButton = document.getElementById(noId);
                     if (noButton) {
                         noButton.onclick = function() {
-                            // Reset modal fields when 'No' is clicked
                             if (reasonId) {
-                                document.getElementById(reasonId).value = ''; // Reset cancellation reason
+                                document.getElementById(reasonId).value = ''; 
                             }
                             
                             const refundRateSelect = document.getElementById("refundRate");
                             if (refundRateSelect) {
-                                refundRateSelect.value = ""; // Reset refund rate selection
+                                refundRateSelect.value = "";
                             }
                             modal.style.display = 'none';
                         };

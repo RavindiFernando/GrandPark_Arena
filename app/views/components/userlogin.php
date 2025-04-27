@@ -27,7 +27,7 @@
             transform: translateY(-50%) !important;
             cursor: pointer !important;
             z-index: 10;
-            color:rgb(169, 169, 169) !important; /* Changed to white for visibility on dark background */
+            color:rgb(169, 169, 169) !important; 
         }
 
         .fa-lock {
@@ -35,20 +35,19 @@
             right: 10px;
             top: 50%;
             transform: translateY(-50%);
-            color:rgb(187, 187, 187) !important; /* Changed to white for visibility on dark background */
+            color:rgb(187, 187, 187) !important; 
         }
 
         .fa-envelope {
-            color:rgb(169, 169, 169) !important; /* Changed to white for visibility on dark background */
+            color:rgb(169, 169, 169) !important; 
             right: -20px !important;
         }
 
-        /* Ensure all icons in input fields are visible */
         .input-icon i {
-            color:rgb(187, 187, 187) !important; /* Changed to white for visibility on dark background */
+            color:rgb(187, 187, 187) !important; 
         }
 
-        /* Optional: Add a subtle glow effect to make icons stand out more */
+
         .input-icon i:hover {
             text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
         }
@@ -56,9 +55,9 @@
 
         .flash-message-container {
         position: fixed;
-        top: 70px; /* Adjust based on your navbar height */
+        top: 70px; 
         right: 20px;
-        width: 300px; /* Smaller width */
+        width: 300px; 
         max-width: 90%;
         z-index: 1000;
     }
@@ -99,7 +98,6 @@
         }
     }
     
-    /* Close button for flash message */
     .close-flash {
         position: absolute;
         right: 10px;
@@ -175,7 +173,6 @@
     margin: 0;
 }
 
-/* Animations */
 @keyframes fadeIn {
     from {opacity: 0}
     to {opacity: 1}
@@ -224,7 +221,6 @@
                 <div class="input-icon">
                     <input type="password" name="password" placeholder="Enter password">
                     <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
-                    <!-- <i class="fas fa-lock"></i> -->
                 </div>
 
                 <div class="error-message" style="color: #ff0000;">
@@ -261,11 +257,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const password = document.querySelector('input[name="password"]');
     
     togglePassword.addEventListener('click', function() {
-        // Toggle the type attribute
+
         const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
         password.setAttribute('type', type);
         
-        // Toggle the eye icon
         this.classList.toggle('fa-eye');
         this.classList.toggle('fa-eye-slash');
     });
@@ -274,22 +269,18 @@ document.addEventListener('DOMContentLoaded', function() {
     var closeBtn = document.getElementsByClassName('close-popup')[0];
     var popupMessage = document.getElementById('popup-message');
     
-    // If there's a flash message, show the popup
     if (popupMessage.innerHTML.trim() !== '') {
         popup.style.display = 'block';
         
-        // Auto close after 5 seconds
         setTimeout(function() {
             popup.style.display = 'none';
         }, 5000);
     }
     
-    // Close on clicking X
     closeBtn.onclick = function() {
         popup.style.display = 'none';
     }
     
-    // Close when clicking outside the popup
     window.onclick = function(event) {
         if (event.target == popup) {
             popup.style.display = 'none';
@@ -303,14 +294,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (!email || !password) {
             event.preventDefault();
-            // Instead of alert, show our custom popup
             const popupMsg = document.getElementById('popup-message');
             popupMsg.innerHTML = '<div id="msg-flash" style="color:#ff0000; font-weight: 500;">Please enter both email and password.</div>';
             
-            // Display the popup
             document.getElementById('flash-popup').style.display = 'block';
             
-            // Auto close after 5 seconds
             setTimeout(function() {
                 document.getElementById('flash-popup').style.display = 'none';
             }, 5000);
@@ -319,28 +307,22 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-// Flash message handling
 document.addEventListener('DOMContentLoaded', function() {
     const flashMessageContainer = document.querySelector('.flash-message-container');
     const flashMessage = document.querySelector('.alert');
     
-    // Only process if a flash message exists
     if (flashMessage) {
-        // Show the container
         flashMessageContainer.style.display = 'block';
         
-        // Add close button to flash message
         const closeButton = document.createElement('span');
         closeButton.innerHTML = '&times;';
         closeButton.className = 'close-flash';
         flashMessage.appendChild(closeButton);
         
-        // Auto-dismiss after 5 seconds
         const autoDismissTimeout = setTimeout(function() {
             dismissFlashMessage(flashMessage);
         }, 15000);
         
-        // Manual dismiss on click
         closeButton.addEventListener('click', function() {
             clearTimeout(autoDismissTimeout);
             dismissFlashMessage(flashMessage);
@@ -355,7 +337,6 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(function() {
             if (element.parentNode) {
                 element.parentNode.removeChild(element);
-                // Hide the container after removing the message
                 flashMessageContainer.style.display = 'none';
             }
         }, 500);

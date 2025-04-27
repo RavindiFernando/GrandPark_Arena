@@ -5,7 +5,6 @@
         $this->db = new Database();
     } 
 
-   //Register the user
     public function register($data) {
         $this->db->query('INSERT INTO Users ( userId,email,password,userType,registration_date) VALUES(:userId, :email, :password, :userType,NOW())') ;
         $this->db->bind(':userId', $data['userId']);
@@ -83,30 +82,24 @@
         $row = $this->db->single();
     
         if($row && password_verify($password, $row->password)) {
-            // Password matches, return the user object
             return $row;
         } else {
-            // Password does not match
             return false;
         }
     }
     
     public function deleteUser($userId) {
-        // Start a transaction to ensure all related deletes succeed or fail together
         $this->db->beginTransaction();
         
         try {
-            // First delete from users table
             $this->db->query('DELETE FROM users WHERE userId = :userId');
             $this->db->bind(':userId', $userId);
             $this->db->execute();
             
-            // If we got here, the delete succeeded, so commit the transaction
             $this->db->commit();
             return true;
             
         } catch (Exception $e) {
-            // Something went wrong, rollback the transaction
             $this->db->rollBack();
             // Log the error
             error_log('Error deleting user: ' . $e->getMessage());
@@ -120,10 +113,8 @@
         $row = $this->db->single();
         
         if($this->db->rowCount() > 0) {
-            // Update existing token - use MySQL's DATE_ADD function to set expiration
             $this->db->query('UPDATE password_resets SET token = :token, expires = DATE_ADD(NOW(), INTERVAL 30 MINUTE), created_at = NOW() WHERE email = :email');
         } else {
-            // Create new token record - use MySQL's DATE_ADD function to set expiration
             $this->db->query('INSERT INTO password_resets (email, token, expires, created_at) VALUES (:email, :token, DATE_ADD(NOW(), INTERVAL 30 MINUTE), NOW())');
         }
         

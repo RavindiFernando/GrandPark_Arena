@@ -1,4 +1,4 @@
-/* Main Page Layout */
+
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #f5f7fa;
@@ -34,7 +34,6 @@ header p {
     margin: 0 auto;
 }
 
-/* Report Boxes Grid */
 .reports-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -398,7 +397,6 @@ header p {
     font-weight: 600;
 }
 
-/* Loading and Error States */
 .loading {
     text-align: center;
     padding: 50px;
@@ -436,7 +434,6 @@ header p {
     color: #c0392b;
 }
 
-/* Responsive Adjustments */
 @media (max-width: 992px) {
     .reports-grid {
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -529,7 +526,6 @@ header p {
 }
 
 
-/* Date range report styles - non-accordion version */
 .monthly-breakdown {
     margin: 30px 0;
 }
@@ -656,7 +652,6 @@ header p {
     }
 }
 
-/* Print styles for date range report */
 @media print {
     .month-section {
         break-inside: avoid;

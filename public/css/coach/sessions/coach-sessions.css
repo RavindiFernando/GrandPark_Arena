@@ -120,14 +120,12 @@ button.clear-all {
     flex: 2;
 }
 
-/* Container for buttons */
 .button-container {
     display: flex;
     gap: 25px;
     justify-content: center;
 }
 
-/* Base styles shared by both buttons */
 .cancel-button {
     background-color: #b60000;
     color: #e3e3e3;
@@ -150,7 +148,6 @@ button.clear-all {
     font-size: 15px;
 }
 
-/* Tooltip styling */
 .cancel-button::after,
 .complete-button::after,
 .payment-details-toggle::after {
@@ -171,7 +168,6 @@ button.clear-all {
     z-index: 10;
 }
 
-/* Tooltip arrow */
 .cancel-button::before,
 .complete-button::before,
 .payment-details-toggle::before  {
@@ -189,20 +185,17 @@ button.clear-all {
     z-index: 10;
 }
 
-/* Show tooltip on hover */
 .cancel-button:hover::after,
 .cancel-button:hover::before {
     opacity: 1;
     visibility: visible;
 }
 
-/* Active state */
 .cancel-button:active{
     transform: translateY(0);
     box-shadow: none;
 }
 
-/* Focus state for accessibility */
 .cancel-button:focus {
     outline: none;
     box-shadow: 0 0 0 3px rgba(46, 47, 48, 0.3);
@@ -216,13 +209,11 @@ button.clear-all {
     padding-right: 10px;
 }
 
-/* Style the payment status text */
 .payment {
     margin-right: 5px;
 }
 
 
-/* Animation for dropdown */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -248,7 +239,6 @@ button.clear-all {
     justify-content: center;
     align-items: center;
 }
-/* Label styling */
 .popup label {
     display: block;
     margin-bottom: 8px;
@@ -284,12 +274,11 @@ button.clear-all {
     margin-top: 10px;
 }
 
-/* Yes Button */
 .yes-button, .no-button, #modalOkButton {
-    background-color: #01a50e; /* Same as Yes button */
+    background-color: #01a50e; 
     color: #dfdfdf;
-    min-width: 50px; /* Changed from max-width to min-width */
-    padding: 5px 5px; /* Slightly larger padding */
+    min-width: 50px; 
+    padding: 5px 5px; 
     margin-top: 5px;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -313,10 +302,9 @@ button.clear-all {
     margin-bottom: 15px;
   }
 .modalOkButton {
-    color: #505050; /* Dark gray text color for Ok */
+    color: #505050; 
 }
 
-/* Hover State (Consistent for Yes, No, Ok) */
 .yes-button:hover, .no-button:hover, #modalOkButton:hover {
     background-color: #01b610;
     box-shadow: 0 2px 3px rgb(134, 134, 134);
@@ -325,7 +313,6 @@ button.clear-all {
 .no-button:hover{
     background-color: #bd0202;
 }
-/* Active State (Consistent for Yes, No, Ok) */
 .yes-button:active, .no-button:active, .modalOkButton:active {
     background-color: #302f2f;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
@@ -359,23 +346,21 @@ button.clear-all {
 
 
 .table-cell.reason {
-    max-width: 200px; /* Adjust this value as needed */
+    max-width: 200px; 
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: normal; /* Changed from nowrap to normal */
-    word-wrap: break-word; /* Allows words to break */
-    line-height: 1.3; /* Add some spacing between lines */
-    max-height: 3.9em; /* Limits to about 3 lines (3 × line-height) */
+    white-space: normal; 
+    word-wrap: break-word; 
+    line-height: 1.3; 
+    max-height: 3.9em;
     position: relative;
 }
 
-/* Add tooltip functionality to display full text on hover */
 .table-cell.reason:hover {
     overflow: visible;
     z-index: 10;
 }
 
-/* Create a hover effect popup for long text */
 .table-cell.reason:hover::after {
     content: attr(data-full-text);
     position: absolute;
@@ -397,9 +382,9 @@ button.clear-all {
 
 @media (max-width: 768px) {
     .booking-container {
-        margin-left: 60px; /* Increased space for sidebar */
-        width: calc(100% - 110px); /* Adjusted width to account for sidebar */
-        padding: 15px; /* Slightly reduced padding */
+        margin-left: 60px; 
+        width: calc(100% - 110px); 
+        padding: 15px; 
     }
     
     .tab-header {
@@ -409,8 +394,8 @@ button.clear-all {
     .tab-button {
         margin-right: 0;
         margin-bottom: 10px;
-        max-width: 100%; /* Allow buttons to expand full width */
-        font-size: 14px; /* Slightly smaller font size */
+        max-width: 100%; 
+        font-size: 14px; 
     }
 
     .filter-section {
@@ -423,7 +408,7 @@ button.clear-all {
     .filter-player input,
     .filter-coach input,
     .filter-type select {
-        width: 130px; /* Slightly narrower inputs */
+        width: 130px; 
     }
 
     .table-row {
@@ -431,57 +416,50 @@ button.clear-all {
     }
     
     .table-cell {
-        font-size: 13px; /* Smaller font size */
+        font-size: 13px; 
         padding: 3px 0;
     }
     
-    /* Adjust first cell styling */
     .table-cell:first-child {
-        margin-left: 5px; /* Reduced margin */
-        min-width: 30px; /* Smaller minimum width */
+        margin-left: 5px; 
+        min-width: 30px; 
     }
     
-    /* Make the name cell smaller */
     .table-cell.name {
-        flex: 1.5; /* Reduced from 2 */
+        flex: 1.5; 
     }
     
-    /* Adjust button spacing */
     .button-container {
-        gap: 15px; /* Reduced gap */
+        gap: 15px; 
     }
     
-    /* Make dropdown narrower */
     .payment-details-dropdown,
     .refund-details-dropdown,
     .session-details-dropdown {
-        width: 300px; /* Narrower dropdown */
+        width: 300px; 
     }
 }
 
-/* For very small screens */
 @media (max-width: 480px) {
     .booking-container {
-        margin-left: 50px; /* Even more space reduction */
+        margin-left: 50px; 
         width: calc(100% - 50px);
         padding: 10px;
     }
     
     .table-cell {
-        font-size: 12px; /* Even smaller font */
+        font-size: 12px; 
     }
     
-    /* Hide less important cells on very small screens */
     .table-cell.reason {
         max-width: 150px;
     }
     
-    /* Adjust payment/refund dropdowns */
     .payment-details-dropdown,
     .refund-details-dropdown,
     .session-details-dropdown {
         width: 250px;
-        right: -50px; /* Shift to be more centered */
+        right: -50px; 
     }
 }
 
@@ -520,18 +498,18 @@ button.clear-all {
 }
 
 .spinner .bounce1 {
-    animation-delay: -0.32s; /* Makes the first dot bounce first */
+    animation-delay: -0.32s; 
 }
 
 .spinner .bounce2 {
-    animation-delay: -0.16s; /* Makes the second dot bounce second */
+    animation-delay: -0.16s; 
 }
 
 @keyframes sk-bouncedelay {
     0%, 80%, 100% { 
-        transform: scale(0); /* Dot is invisible */
+        transform: scale(0); 
     } 
     40% { 
-        transform: scale(1.0); /* Dot is fully visible */
+        transform: scale(1.0); 
     }
 }

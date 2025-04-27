@@ -233,7 +233,6 @@ header h3 {
     background: rgb(170, 169, 170);
 }
 
-/* Responsive design */
 @media (max-width: 1200px) {
     .dashboard-grid {
         grid-template-areas:
@@ -275,14 +274,12 @@ header h3 {
     </header>
 
     <div class="dashboard-grid">
-        <!-- Session Statistics Box -->
         <div class="box box-session-stats">
             <h4>Session Statistics</h4>
             <p>Completed Sessions This Month: <span id="monthlySessions"><?php echo $data['sessionStats']->monthly_sessions; ?></span></p>
             <p>Total Completed Sessions: <span id="totalSessions"><?php echo $data['sessionStats']->total_sessions; ?></span></p>
         </div>
 
-        <!-- Upcoming Sessions Box -->
         <div class="box box-upcoming-sessions">
             <h4>Upcoming Sessions</h4>
             <ul id="upcomingSessions">
@@ -301,7 +298,6 @@ header h3 {
             </ul>
         </div>
 
-        <!-- Session Types Comparison Box -->
         <div class="box box-session-summary">
             <h4>Monthly Session Comparison</h4>
             <canvas id="sessionChart"></canvas>

@@ -342,19 +342,16 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
 
-           // Add event listeners to all form inputs to clear their respective errors when changed
     const formInputs = document.querySelectorAll('form input, form textarea, form select');
     
     formInputs.forEach(function(input) {
         input.addEventListener('input', function() {
-            // Find the corresponding error span for this input
             const errorSpan = this.closest('.form-group').nextElementSibling;
             
             if (errorSpan && errorSpan.classList.contains('form-invalid')) {
-                // Clear the error text
+
                 errorSpan.textContent = '';
                 
-                // If this was the email field and the modal is showing an email error, hide it
                 if (this.id === 'email' && 
                     document.getElementById('modalTitle').textContent === 'Email Error' ||
                     document.getElementById('modalTitle').textContent === 'Email Already Exists') {
@@ -364,20 +361,17 @@
         });
     });
 
-    // Define a single function to check for errors
     function checkForErrors() {
         const errorElements = document.querySelectorAll('.form-invalid');
         let hasErrors = false;
         
-        // Check if any error spans have content
         errorElements.forEach(function(element) {
             if (element.textContent.trim() !== '') {
                 hasErrors = true;
                 
-                // Check specifically for email error
                 const prevElement = element.previousElementSibling;
                 if (prevElement && prevElement.querySelector('#email')) {
-                    // This is an email error - show popup
+
                     setTimeout(function() {
                         showFeedbackModal('Email Error', element.textContent.trim());
                     }, 100);
@@ -385,7 +379,6 @@
             }
         });
         
-        // If there are any errors, hide the processing modal
         if (hasErrors) {
             document.getElementById('feedbackModal').style.display = 'none';
         }
@@ -393,14 +386,13 @@
         return hasErrors;
     }
     
-    // Run error check on page load
     checkForErrors();
     
-    // Set up form submission handling
+
     const form = document.querySelector('form');
     if (form) {
         form.addEventListener('submit', function(e) {
-            // Check for validation errors
+
             if (!form.checkValidity() || checkForErrors()) {
                 e.preventDefault();
             } else {
@@ -409,7 +401,6 @@
         });
     }
     
-    // Show modal if feedback exists
     <?php if (isset($data['feedback'])) : ?>
         showFeedbackModal(
             "<?php echo htmlspecialchars($data['feedback']['title']); ?>",
@@ -418,7 +409,6 @@
     <?php endif; ?>
 });
 
-// Define feedback modal functions
 function showFeedbackModal(title, message) {
     document.getElementById('processingContent').style.display = 'none';
     document.getElementById('feedbackContent').style.display = 'block';
@@ -427,34 +417,29 @@ function showFeedbackModal(title, message) {
     document.getElementById('feedbackModal').style.display = 'block';
 }
 
-// Function to show processing modal
 function showProcessingModal() {
     document.getElementById('feedbackContent').style.display = 'none';
     document.getElementById('processingContent').style.display = 'block';
     document.getElementById('feedbackModal').style.display = 'block';
 }
 
-// Function to close modal
 function closeModal() {
     document.getElementById('feedbackModal').style.display = 'none';
-    // Redirect if it was a success message
+
     if (document.getElementById('modalTitle').textContent === 'Success') {
         window.location.href = '<?php echo URLROOT; ?>/users/addCoach';
     }
 }
 
-// Close modal when clicking outside (but not for processing)
 window.onclick = function(event) {
     if (event.target == document.getElementById('feedbackModal')) {
-        // Only close if not in processing state
+
         if (document.getElementById('processingContent').style.display === 'none') {
             closeModal();
         }
     }
 }
 
-// Add this at the very end
-// Force check for email errors specifically
 window.addEventListener('load', function() {
     const emailErrElement = document.querySelector('input[id="email"]')
                             ?.closest('.form-group')
@@ -463,10 +448,8 @@ window.addEventListener('load', function() {
     if (emailErrElement && 
         emailErrElement.classList.contains('form-invalid') && 
         emailErrElement.textContent.trim() !== '') {
-        // Hide any processing modal
         document.getElementById('feedbackModal').style.display = 'none';
-        
-        // Show email error in modal
+
         setTimeout(function() {
             showFeedbackModal('Email Already Exists', emailErrElement.textContent.trim());
         }, 300);

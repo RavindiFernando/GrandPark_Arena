@@ -1,4 +1,4 @@
-/* General Styles */
+
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #000000;
@@ -6,29 +6,27 @@ body {
     padding: 20px;
 }
 
-/* Header Background */
 .header-background {
     position: relative;
     width: 100%;
     height: 180px;
     
-    overflow: hidden; /* Ensures only the header height is visible */
+    overflow: hidden; 
 }
 
 .header-background img {
     position: absolute;
     top: 0;
-    left: 50%; /* Align the center of the image with the center of the container */
-    transform: translateX(50%); /* Center the image horizontally */
-    width: 50%; /* Adjust the width of the image as needed */
+    left: 50%; 
+    transform: translateX(50%); 
+    width: 50%; 
     height: auto;
     object-fit: cover;
     opacity: 0.5;
     z-index: 1;
-    /* Add a fading effect to blend edges */
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    animation: moveDown 5s infinite alternate ease-in-out; /* Smooth vertical animation */
+    animation: moveDown 5s infinite alternate ease-in-out;
 }
 
 .header-text {
@@ -41,7 +39,7 @@ body {
     color: rgb(220, 218, 218);
     z-index: 2;
     opacity: 0; /* Hidden initially */
-    animation: slideUpFadeIn 1.5s ease-out forwards; /* One-time animation */
+    animation: slideUpFadeIn 1.5s ease-out forwards; 
 }
 
 .header-text h2 {
@@ -84,7 +82,7 @@ body {
     padding: 20px;
     gap: 20px;
     
-    align-items: stretch; /* Makes sure all cards have the same height */
+    align-items: stretch;
 }
 
 /* Coach Card */
@@ -104,7 +102,6 @@ body {
 }
 
 
-/* Card Header */
 .card-header {
     background-color: rgb(22, 22, 22);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
@@ -113,18 +110,15 @@ body {
     font-size: 1rem;
     font-weight: bold;
     text-align: left;
-    padding: 15px 20px 10px 25px; /* Adjust padding to position text */
-    line-height: 0; /* Ensures proper line height */
+    padding: 15px 20px 10px 25px; 
+    line-height: 0; 
 }
 
-
-
-/* Card Body */
 .card-body {
     display: flex;
     padding: 30px;
     color: #ffffff;
-    flex-grow: 1 /* Ensures the body takes up available space */
+    flex-grow: 1 
 }
 
 .button-container {
@@ -132,11 +126,10 @@ body {
     justify-content: flex-end; 
     gap: 120px;
     margin-bottom: 10px;
-    align-self: flex-end; /* Keeps the button container fixed at the end */
+    align-self: flex-end;
     z-index: 2000;
 }
 
-/* Image Section */
 .image-section {
     flex: 1;
     text-align: center;
@@ -155,7 +148,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* Details Section */
 .details-section {
     flex: 2;
     padding-left: 40px;
@@ -184,7 +176,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* Charges Section */
 .charges {
     display: flex;
     justify-content: space-between;
@@ -196,13 +187,12 @@ body {
     color: #ffffff;
 }
 
-/* Footer Link */
 .card-footer {
     background-color: #7c7b7b;
     text-align: left;
     padding: 10px;
     font-size: 0.9rem;
-    margin-top: auto; /* Pushes the footer to the bottom */
+    margin-top: auto;
 }
 
 .card-footer a {
@@ -221,42 +211,41 @@ body {
     margin-top: 30px;
     margin-left: 10%;
     margin-right: 10%;
-    justify-content: space-between; /* Space between filter elements */
-    align-items: center; /* Center align items vertically */
-    margin-bottom: 10px; /* Space below the filter section */
-    padding: 20px; /* Add some padding for better spacing */
-    background-color: transparent; /* Dark background for the filter section */
-    border-radius: 5px; /* Rounded corners */
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 10px; 
+    padding: 20px;
+    background-color: transparent; 
+    border-radius: 5px; 
 }
 
 .filter-coach {
-    flex: 1; /* Allow this section to grow */
-    margin-right: 100px; /* Space between filters */
+    flex: 1;
+    margin-right: 100px;
     max-width: 300px;
     margin-left: 30px;
 }
 
 .filter-speciality {
-    flex: 1; /* Allow this section to grow */
+    flex: 1; 
     display: flex;
-    gap: 20px; /* Space between checkboxes */
+    gap: 20px;
 }
 
 .filter-speciality label {
-    color: #f0f0f0; /* Light text color for better contrast */
-    font-size: 14px; /* Font size for labels */
+    color: #f0f0f0; 
+    font-size: 14px; 
 }
 
 .clear-all {
     background: none;
     border: none;
-    color: #bdbdbd; /* Highlight color for the clear button */
+    color: #bdbdbd; 
     font-size: 14px;
     cursor: pointer;
-    text-decoration: underline; /* Underline for emphasis */
+    text-decoration: underline; 
 }
 
-/* Input styles */
 input[type="text"] {
     padding: 8px;
     border: 1.5px solid #ffffff;
@@ -264,43 +253,41 @@ input[type="text"] {
     font-size: 14px;
     color: #fafafa;
     background-color: transparent;
-    width: 100%; /* Full width for the input */
+    width: 100%;
 }
 
 
-
-/* Responsive Design */
 @media (max-width: 768px) {
     .filter-section {
-        flex-direction: column; /* Stack filters vertically on small screens */
-        align-items: flex-start; /* Align items to the start */
+        flex-direction: column; 
+        align-items: flex-start; 
     }
 
     .filter-coach,
     .filter-speciality {
-        width: 100%; /* Full width for each filter */
-        margin-bottom: 10px; /* Space between stacked filters */
+        width: 100%; 
+        margin-bottom: 10px; 
     }
 }
 
 
 @keyframes moveDown {
     0% {
-        transform: translate(-50%, -160px); /* Move up while keeping it horizontally centered */
+        transform: translate(-50%, -160px); 
     }
     100% {
-        transform: translate(-50%, 0); /* Move down while staying horizontally centered */
+        transform: translate(-50%, 0); 
     }
 }
 
 @keyframes slideUpFadeIn {
     0% {
-        transform: translate(-50%, 50%); /* Starts below its position */
-        opacity: 0; /* Fully transparent */
+        transform: translate(-50%, 50%); 
+        opacity: 0; 
     }
     100% {
-        transform: translate(-50%, -50%); /* Final position */
-        opacity: 1; /* Fully visible */
+        transform: translate(-50%, -50%);
+        opacity: 1;
     }
 }
 

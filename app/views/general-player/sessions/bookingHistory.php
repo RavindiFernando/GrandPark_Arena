@@ -18,9 +18,7 @@
 
 <body>
     <?php include APPROOT . '/views/components/navbar.php'; ?>
-    <!-- <script>
-        localStorage.setItem('userRole', 'general-player');
-    </script> -->
+    
 
     <div class="booking-container">
         <div class="tab-header">
@@ -47,15 +45,7 @@
             </select>
         </div>
             
-            <!-- <div class="filter-dropdown">
-                <select name="payment-filter" id="payment-filter">
-                    <label for="payment-filter">Payment Status</label>
-                    <option value="" disabled selected>Payment Status</option>
-                    <option value="" disabled selected>Paid</option>
-                    <option value="" disabled selected>Unpaid</option>
-                    <option value="" disabled selected>Partially Paid</option>
-                </select>
-            </div> -->
+            
             <button class="clear-all" id="clear-filters">Clear All</button>
         </div>
         
@@ -75,9 +65,9 @@
                     <div class="table-row"  data-type="<?= htmlspecialchars($session->type) ?>">
                     <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
-                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                            <i class="fas fa-user"></i> 
                         <?php else: ?>
-                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                            <i class="fas fa-futbol"></i> >
                         <?php endif; ?>
                     </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
@@ -189,9 +179,9 @@
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
                     <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
-                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                            <i class="fas fa-user"></i> 
                         <?php else: ?>
-                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                            <i class="fas fa-futbol"></i> 
                         <?php endif; ?>
                     </div>
                         <div class="table-cell date"><?= htmlspecialchars($session->date) ?></div>
@@ -235,9 +225,9 @@
                     <div class="table-row" data-type="<?= htmlspecialchars($session->type) ?>">
                     <div class="table-cell type" data-type="<?= htmlspecialchars($session->type) ?>">
                         <?php if ($session->type == 'Private Coaching'): ?>
-                            <i class="fas fa-user"></i> <!-- Icon for Private Coaching -->
+                            <i class="fas fa-user"></i> 
                         <?php else: ?>
-                            <i class="fas fa-futbol"></i> <!-- Icon for Net Booking -->
+                            <i class="fas fa-futbol"></i> 
                         <?php endif; ?>
                     </div>
                     <div class="table-cell cancelledBy">
@@ -263,17 +253,13 @@
                                 <i class="fas fa-chevron-down"></i>
                             </button>
 
-                            <!-- Refund details dropdown (hidden by default) -->
                             <div class="refund-details-dropdown">
                                 <div class="refund-details-content">
                                     <div class="refund-detail">
                                         <span>Amount Paid:</span>
                                         <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
                                     </div>
-                                    <!-- <div class="refund-detail">
-                                        <span>Total Amount:</span>
-                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
-                                    </div> -->
+                                    
                                     <div class="refund-detail">
                                         <span>Refund Amount:</span>
                                         <span>Rs.<?= number_format($session->refundAmount , 2) ?></span>
@@ -334,7 +320,6 @@
         </div>
         
               
-        <!-- General Popup Modal -->
         <div id="messageModal" class="popup">
         <div id="content">
             <p id="modalMessage">This is a placeholder message.</p>

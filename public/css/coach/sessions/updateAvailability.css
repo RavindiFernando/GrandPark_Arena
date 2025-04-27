@@ -18,7 +18,6 @@ h2 {
   margin-bottom: 10px;
 }
 
-/* Availability Container */
 .availability-container {
   background-color: #101010;
   border-radius: 8px;
@@ -33,7 +32,6 @@ h2 {
   margin-bottom: 25px;
 }
 
-/* Toggle Tabs */
 .toggle-container {
   display: flex;
   max-width: fit-content;
@@ -59,7 +57,6 @@ h2 {
   color: white;
 }
 
-/* Tab content */
 .tab-content {
   display: none;
 }
@@ -74,14 +71,12 @@ h2 {
   to { opacity: 1; }
 }
 
-/* Calendar Layout */
 .availability-layout {
   display: flex;
   gap: 30px;
   margin-bottom: 30px;
 }
 
-/* Calendar Container */
 .calendar-container {
   background-color: #171717;
   border-radius: 10px;
@@ -92,14 +87,13 @@ h2 {
   border-bottom: 1.5px solid #bb1010;
 }
 
-/* Fix for the calendar top date alignment */
 .calendar-top {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
   padding-top: 15px;
   padding-left: 30px;
-  margin-top: 0px;  /* Added some padding for better appearance */
+  margin-top: 0px;  
   font-size: 19px;
   font-weight: bold;
   background: linear-gradient(180deg, #3e3e3e, #1e1e1e);
@@ -116,9 +110,8 @@ h2 {
   color: white;
 }
 
-/* This is the problematic rule - remove the negative margin */
 .calendar-top span {
-  margin: 0 2px;  /* Changed from -20px to 0 */
+  margin: 0 2px;  
   vertical-align: middle;
   display: inline-block;
   line-height: 1.2;
@@ -639,29 +632,27 @@ button {
 /* Responsive styles for date groups */
 @media (max-width: 1200px) {
   .date-group {
-    width: calc(33.33% - 10px); /* Maintain 3 columns on larger screens */
+    width: calc(33.33% - 10px); 
   }
 }
 
 @media (max-width: 900px) {
   .date-group {
-    width: calc(50% - 10px); /* 2 columns for medium screens */
+    width: calc(50% - 10px); 
   }
 }
 
 @media (max-width: 600px) {
   .date-group {
-    width: 100%; /* Full width for mobile */
+    width: 100%; 
   }
   
-  /* On mobile, still show 2 time slots per row if possible */
   .slot-item {
     width: calc(50% - 5px);
   }
 }
 
 @media (max-width: 400px) {
-  /* On very small screens, switch to 1 time slot per row */
   .slot-item {
     width: 100%;
   }

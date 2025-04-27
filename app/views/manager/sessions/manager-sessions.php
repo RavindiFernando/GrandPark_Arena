@@ -101,7 +101,6 @@
                             </div> -->
                             <button class="payment-details-toggle" data-title="Payment Details">
 
-                                    <!-- <i class="fas fa-info-circle"></i> -->
 
                                     <i class="fas fa-circle-chevron-down"></i>
 
@@ -123,39 +122,9 @@
                                 
                             </div>
                             
-                            <!-- <div class="payment-details-dropdown">
-                                <div class="payment-details-content">
-                                    <div class="payment-detail">
-                                        <span>Amount Paid:</span>
-                                        <span>Rs.<?= number_format($session->amountPaid, 2) ?></span>
-                                    </div>
-                                    <div class="payment-detail">
-                                        <span>Total Amount:</span>
-                                        <span>Rs.<?= number_format($session->totalAmount, 2) ?></span>
-                                    </div>
-                                    <div class="payment-detail">
-                                        <span>Remaining:</span>
-                                        <span>Rs.<?= number_format($session->totalAmount - $session->amountPaid, 2) ?></span>
-                                    </div>
-                                    <?php if ($session->amountPaid < $session->totalAmount): ?>
-                                        <button class="mark-paid-button" data-session-id="<?= $session->privateSessionId ?>">
-                                            Mark as Fully Paid
-                                        </button>
-                                    <?php endif; ?>
-                                    
-                                </div>
-                                
-                            </div> -->
                             
-                            <!-- <div id="confirmation3" class="popup">
-                                    <div id="content">
-                                        <p>Are you sure you want to mark this session as fully paid?</p>
-                                        <div class="buttons">
-                                        <button id="confirmYes3" class="confirm-button yes-button" data-id="">Yes</button>
-                                        <button id="confirmNo3" class="confirm-button no-button">No</button>
-                                        </div>
-                                    </div>
-                                    </div> -->
+                            
+                           
                         </div> 
                         <div class="table-cell ">
                         <div class="button-container">
@@ -164,7 +133,6 @@
                                 <i class="fas fa-check"></i>
                             </button>
 
-                            <!-- Popup Modal for Accept/Complete -->
                             <div id="confirmation" class="popup">
                                     <div id="content">
                                         <p>Are you sure you want to mark this session as 'Completed'?</p>
@@ -179,7 +147,6 @@
                             <button class="cancel-button" data-title="Cancel Session" data-session-id="<?= $session->privateSessionId ?>">
                                 <i class="fas fa-times"></i>
                             </button>
-                            <!-- Popup Modal for Decline/Cancel -->
                             <div id="confirmation2" class="popup">
                             <div id="content">
                                 <p>Are you sure you want to cancel this session?</p>

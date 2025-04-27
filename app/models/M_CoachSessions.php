@@ -126,14 +126,13 @@ class M_CoachSessions
         $this->db->query('SELECT amountPaid FROM privateSession WHERE privateSessionId = :sessionId');
         $this->db->bind(':sessionId', $sessionId);
         $row = $this->db->single();
-        return $row ? $row->amountPaid : 0; // Return refund amount or 0 if not found
+        return $row ? $row->amountPaid : 0; 
     }
 
     public function cancelSessionWithReason($sessionId, $reason, $user_id) {
         try {
-            $this->db->beginTransaction(); // Start transaction
+            $this->db->beginTransaction(); 
     
-            // 1. Update session status
             $updateQuery = "UPDATE privateSession SET status = 'Cancelled' WHERE privateSessionId = :sessionId";
             $this->db->query($updateQuery);
             $this->db->bind(':sessionId', $sessionId);
@@ -143,7 +142,6 @@ class M_CoachSessions
                 return ['success' => false, 'error' => 'Failed to update session status'];
             }
     
-            // 2. Insert cancellation record
             $refundAmount = $this->getAmountPaid($sessionId);
             $refundStatus = 'To be Collected';
             $insertQuery = "INSERT INTO sessionCancellation 
@@ -165,7 +163,7 @@ class M_CoachSessions
             $this->db->commit(); 
             return ['success' => true];
         } catch (Exception $e) {
-            $this->db->rollBack(); // Rollback on error
+            $this->db->rollBack(); 
             return ['success' => false, 'error' => $e->getMessage()];
         }
     }
