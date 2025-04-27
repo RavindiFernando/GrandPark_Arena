@@ -644,7 +644,7 @@ function filterByDate() {
     $completedBookings = [];
     if (!empty($data['bookings'])):
         foreach ($data['bookings'] as $booking):
-            if (strtotime($booking->date) <= strtotime('today') && $booking->status == 'confirmed' && $booking->pay_status == 'paid'):
+            if ((strtotime($booking->date) < strtotime('today')|| (strtotime($booking->date)=== strtotime('today')&& strtotime('now')>strtotime($booking->time_from))) && $booking->status == 'confirmed' && $booking->pay_status == 'paid'):
                 $completedBookings[] = $booking;
             endif;
         endforeach;
