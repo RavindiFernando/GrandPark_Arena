@@ -278,7 +278,14 @@
             </div>
             <div class="form-group">
                 <label for="Category">Category</label>
-                <input type="text" id="Category" name="Category" placeholder="Enter category" required>
+                <select id="Category" name="Category" required>
+                    <option value="" disabled selected>Select category</option>
+                    <option value="u19">U13</option>
+                    <option value="u19">U15</option>
+                    <option value="u23">U19</option>
+                    <option value="u25">U23</option>
+                    <option value="u25">Open</option>
+                </select>
             </div>
             <div class="form-group">
                 <label for="No_of_Players">Number of Players</label>
