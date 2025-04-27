@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function() {
     let confirmedDatesCache = new Set();
     let tooltipElement = null;
 
-    // Create tooltip element
+    
     function createTooltip() {
         if (!tooltipElement) {
             tooltipElement = document.createElement('div');
@@ -22,14 +22,13 @@ document.addEventListener("DOMContentLoaded", function() {
         return tooltipElement;
     }
 
-    // Show tooltip with booking details
-    // Show tooltip with booking details
+ 
     async function showBookingDetails(date, element) {
         const tooltip = createTooltip();
         tooltip.innerHTML = 'Loading...';
         tooltip.style.display = 'block';
         
-        // Position the tooltip
+        
         const rect = element.getBoundingClientRect();
         tooltip.style.left = `${rect.left}px`;
         
@@ -42,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
         
         try {
-            // Fetch booking details
+            
             const response = await fetch('/GPA-FrontEnd/EventController/getBookingDetailsByDate', {
                 method: 'POST',
                 headers: {
@@ -56,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function() {
             let hasContent = false;
             let tooltipContent = '';
             
-            // Display confirmed bookings
+            
             if (data.success && data.bookings && data.bookings.length > 0) {
                 tooltipContent += '<strong>Booked Times:</strong><br>';
                 data.bookings.forEach(booking => {
@@ -65,34 +64,34 @@ document.addEventListener("DOMContentLoaded", function() {
                 hasContent = true;
             }
             
-            // Check for blocked slots from our global variable
+            
             if (window.blockedSlotsData && window.blockedSlotsData.length > 0) {
-                // Filter blocked slots for this specific date
+                
                 const blockedSlotsForDate = window.blockedSlotsData.filter(slot => {
                     const slotDate = slot.date || '';
                     return slotDate === date;
                 });
                 
                 if (blockedSlotsForDate.length > 0) {
-                    if (hasContent) tooltipContent += '<br>'; // Add separator if we already have bookings
+                    if (hasContent) tooltipContent += '<br>';
                     tooltipContent += '<strong>Blocked Times:</strong><br>';
                     
                     blockedSlotsForDate.forEach(slot => {
-                        // Format the time range (startTime to startTime + 1 hour)
+                        
                         let startTime = slot.startTime || '';
                         if (startTime) {
-                            // Make sure we only take the time part
+                           
                             if (startTime.includes(' ')) {
                                 startTime = startTime.split(' ')[1];
                             }
                             
-                            // Format to HH:MM
+                           
                             startTime = startTime.substring(0, 5);
                             
-                            // Calculate end time (1 hour later)
+                            
                             const [hours, minutes] = startTime.split(':');
                             let endHour = parseInt(hours) + 1;
-                            if (endHour > 23) endHour = 0; // Handle midnight rollover
+                            if (endHour > 23) endHour = 0; 
                             const endTime = `${endHour.toString().padStart(2, '0')}:${minutes}`;
                             
                             tooltipContent += `Blocked: ${startTime} - ${endTime}<br>`;
@@ -109,7 +108,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 tooltip.innerHTML = 'No booking details available';
             }
             
-            // Reposition after content is added
+          
             const updatedRect = element.getBoundingClientRect();
             tooltip.style.left = `${updatedRect.left}px`;
             
@@ -128,7 +127,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
     
 
-    // Hide tooltip
+    
     function hideBookingDetails() {
         if (tooltipElement) {
             tooltipElement.style.display = 'none';
@@ -148,7 +147,7 @@ document.addEventListener("DOMContentLoaded", function() {
             if (data.success) {
                 confirmedDatesCache = new Set(data.confirmedDates.map(d => d.date));
                 
-                // Store blocked slots in a global variable for later use
+                
                 window.blockedSlotsData = data.blockedSlots || [];
                 console.log('Fetched blocked slots data:', window.blockedSlotsData);
             }
@@ -180,34 +179,34 @@ document.addEventListener("DOMContentLoaded", function() {
             const diffDays = Math.ceil((elementDate - today) / (1000 * 60 * 60 * 24));
     
             if (diffDays >= 0 && diffDays <= 0) {
-                // Add yellow styling for today
+                
                 dateElement.classList.add('restricted-date');
                 dateElement.style.backgroundColor = 'rgba(255, 255, 0, 0.2)';
                 dateElement.style.pointerEvents = 'none';
                 dateElement.style.color = '#999';
             } else if (confirmedDatesCache.has(fullDate)) {
-                // Keep existing red styling for confirmed dates
+               
                 dateElement.classList.add('confirmed-date');
                 dateElement.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
-                dateElement.style.pointerEvents = 'auto'; // Enable pointer events for tooltip
-                dateElement.style.cursor = 'help'; // Change cursor to indicate more info
+                dateElement.style.pointerEvents = 'auto'; 
+                dateElement.style.cursor = 'help'; 
                 dateElement.style.color = '#999';
                 
-                // Remove old event listeners to prevent duplicates
+                
                 dateElement.removeEventListener('mouseenter', function() {
                     showBookingDetails(fullDate, dateElement);
                 });
                 dateElement.removeEventListener('mouseleave', hideBookingDetails);
                 
-                // Add new event listeners
+                
                 dateElement.addEventListener('mouseenter', function() {
                     showBookingDetails(fullDate, dateElement);
                 });
                 dateElement.addEventListener('mouseleave', hideBookingDetails);
                 
-                console.log('Added tooltip to date:', fullDate); // Debug log
+                console.log('Added tooltip to date:', fullDate); 
             } else {
-                // Reset styling for available dates
+                
                 dateElement.classList.remove('confirmed-date', 'restricted-date');
                 dateElement.style.backgroundColor = '';
                 dateElement.style.pointerEvents = '';
@@ -218,7 +217,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     if (calendar) {
-        // Initial fetch and update
+      
         updateCalendarWithConfirmedDates();
         
         const prevMonthBtn = document.querySelector('#prev-month');
@@ -235,7 +234,7 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         }
 
-        // Refresh booking dates every minute
+        
         setInterval(async () => {
             confirmedDatesCache.clear();
             await updateCalendarWithConfirmedDates();
