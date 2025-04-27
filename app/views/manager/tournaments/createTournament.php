@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time(); ?>">
     <style>
-        /* Dark Theme Popup Styles */
         .popup {
             position: fixed;
             top: 50%;
@@ -135,7 +134,6 @@
         </div>
     </div>   
 
-    <!-- Popup and Overlay -->
     <div class="overlay" id="overlay"></div>
     <div class="popup" id="successPopup">
         <div class="popup-content">
@@ -146,22 +144,18 @@
     </div>
 
     <script>
-        // Check if tournament name exists
         document.getElementById('tournamentName').addEventListener('blur', function() {
             const tournamentName = this.value.trim();
             if (tournamentName) {
-                // Remove any existing error message
                 const existingError = this.parentNode.querySelector('.name-error');
                 if (existingError) {
                     existingError.remove();
                 }
                 
-                // Check if tournament name exists
                 fetch(`<?php echo URLROOT; ?>/TournamentController/checkTournamentName?name=${encodeURIComponent(tournamentName)}`)
                     .then(response => response.json())
                     .then(data => {
                         if (data.exists) {
-                            // Show error message
                             const errorSpan = document.createElement('span');
                             errorSpan.className = 'name-error error-message';
                             errorSpan.textContent = 'A tournament with this name already exists';
@@ -173,7 +167,6 @@
         });
 
         document.getElementById('tournamentForm').addEventListener('submit', function(event) {
-            // Check if tournament name error exists
             const nameError = this.querySelector('.name-error');
             if (nameError) {
                 event.preventDefault();
@@ -190,10 +183,8 @@
             } else {
                 dateError.style.display = 'none';
                 
-                // Intercept the form submission
                 event.preventDefault();
                 
-                // Create form data and send via AJAX
                 const formData = new FormData(this);
                 
                 fetch('<?php echo URLROOT; ?>/TournamentController/create', {
@@ -201,7 +192,6 @@
                     body: formData
                 })
                 .then(response => {
-                    // Show success popup
                     document.getElementById('overlay').style.display = 'block';
                     document.getElementById('successPopup').style.display = 'block';
                 })
@@ -211,7 +201,6 @@
             }
         });
 
-        // Real-time validation when end date changes
         document.getElementById('endDate').addEventListener('change', function() {
             const startDate = new Date(document.getElementById('startDate').value);
             const endDate = new Date(this.value);
@@ -224,7 +213,6 @@
             }
         });
 
-        // When start date changes, validate end date if it's already set
         document.getElementById('startDate').addEventListener('change', function() {
             const endDateField = document.getElementById('endDate');
             if (endDateField.value) {
@@ -240,12 +228,10 @@
             }
         });
         
-        // Close popup and redirect
         document.getElementById('closePopup').addEventListener('click', function() {
             document.getElementById('overlay').style.display = 'none';
             document.getElementById('successPopup').style.display = 'none';
             
-            // Redirect to tournaments page after closing popup
             window.location.href = '<?php echo URLROOT; ?>/tournaments/Table_scheduleMatch';
         });
     </script>

@@ -144,13 +144,13 @@
             left: 100%;
         }
 
-        /* Subtle red accent on delete button hover */
+        
         .delete-button:hover {
             box-shadow: 0 4px 12px rgba(229, 115, 115, 0.2);
             border-color: #e57373;
         }
 
-        /* Animation for emphasis */
+        
         @keyframes subtle-appear {
             0% { opacity: 0; transform: translateY(10px); }
             100% { opacity: 1; transform: translateY(0); }
