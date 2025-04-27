@@ -56,7 +56,6 @@ class Tournament {
         return $this->db->execute();
     }
     
-    // Add new method to check if tournament is open for registration
     public function isTournamentOpenForRegistration($tournamentId) {
         $this->db->query('SELECT COUNT(*) as count FROM tournament 
                       WHERE tournamentID = :tournamentId 
@@ -66,7 +65,6 @@ class Tournament {
         return ($row->count > 0);
     }
     
-    // New method to check if tournament name already exists
     public function tournamentNameExists($name) {
         $this->db->query('SELECT COUNT(*) as count FROM tournament 
                         WHERE tournamentName = :name 
@@ -76,7 +74,6 @@ class Tournament {
         return ($row->count > 0);
     }
     
-    // New method to check if tournament name exists except for a specific ID
     public function tournamentNameExistsExcept($name, $id) {
         $this->db->query('SELECT COUNT(*) as count FROM tournament 
                         WHERE tournamentName = :name 

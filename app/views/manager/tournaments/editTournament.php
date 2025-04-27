@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/GPA-FrontEnd/public/css/styles.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=<?php echo time(); ?>">
     <style>
-        /* Dark Theme Popup Styles */
+        
         .popup {
             position: fixed;
             top: 50%;
@@ -135,7 +135,7 @@
         </div>
     </div>   
 
-    <!-- Popup and Overlay -->
+    
     <div class="overlay" id="overlay"></div>
     <div class="popup" id="successPopup">
         <div class="popup-content">
