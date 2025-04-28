@@ -854,7 +854,7 @@ if (!$pendingBookingsExist):
             <span class="vspan4">Type</span>
             <span class="vspan5">Date</span>
             <span class="vspan6">Time</span>
-            <span class="span3">Amount</span>
+            <!--<span class="span3">Amount</span>-->
             <span class="span3">Reason</span>
         </div>
         
@@ -875,7 +875,7 @@ if (!$pendingBookingsExist):
                             <?php echo htmlspecialchars($booking->date); ?>
                         </span>
                         <span><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
-                        <span><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
+                        <!--<span><?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>-->
                         <span><?php echo htmlspecialchars($booking->decline_reason ?? 'Not provided'); ?></span>
                     </div>
         <?php 
