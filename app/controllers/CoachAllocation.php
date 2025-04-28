@@ -7,7 +7,7 @@ class CoachAllocation extends Controller {
     }
     
     public function index() {
-        // Check if user is logged in and is a manager
+        
         if (!isLoggedIn() || $_SESSION['user_role'] !== 'Manager') {
             redirect('users/login');
         }
@@ -16,7 +16,7 @@ class CoachAllocation extends Controller {
         $categories = $this->coachAllocationModel->getAgeCategories();
         $allocations = $this->coachAllocationModel->getAllAllocations();
         
-        // Group allocations by category
+        
         $allocationsByCategory = [];
         foreach ($categories as $category) {
             $allocationsByCategory[$category] = [];
@@ -36,14 +36,14 @@ class CoachAllocation extends Controller {
     }
     
     public function add() {
-        // Check if user is logged in and is a manager
+        
         if (!isLoggedIn() || $_SESSION['user_role'] !== 'Manager') {
             echo json_encode(['success' => false, 'message' => 'Unauthorized access']);
             return;
         }
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Sanitize POST data
+            
             $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
             
             $category = trim($_POST['category']);
@@ -56,7 +56,7 @@ class CoachAllocation extends Controller {
             
             try {
                 if ($this->coachAllocationModel->addAllocation($category, $coachId)) {
-                    // Get the coach details for the response
+                   
                     $coaches = $this->coachAllocationModel->getCoaches();
                     $coach = null;
                     foreach ($coaches as $c) {
@@ -75,7 +75,7 @@ class CoachAllocation extends Controller {
                     echo json_encode(['success' => false, 'message' => 'Failed to allocate coach']);
                 }
             } catch (PDOException $e) {
-                // Check if it's a duplicate entry error
+                
                 if ($e->getCode() == 23000) {
                     echo json_encode(['success' => false, 'message' => 'This coach is already allocated to this category']);
                 } else {
@@ -88,14 +88,14 @@ class CoachAllocation extends Controller {
     }
     
     public function remove() {
-        // Check if user is logged in and is a manager
+        
         if (!isLoggedIn() || $_SESSION['user_role'] !== 'Manager') {
             echo json_encode(['success' => false, 'message' => 'Unauthorized access']);
             return;
         }
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Sanitize POST data
+            
             $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
             
             $category = trim($_POST['category']);

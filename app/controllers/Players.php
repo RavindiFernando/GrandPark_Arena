@@ -18,9 +18,9 @@ class Players extends Controller {
     
 
     public function updateProfile() {
-        // Make sure no output has been sent before this point
+        
         if (headers_sent()) {
-            // If headers have been sent, it's too late to send JSON properly
+           
             exit;
         }
         
@@ -32,10 +32,10 @@ class Players extends Controller {
             $data->contactNumber = $_POST['contactNumber'];
             $data->email = $_POST['email'];
             
-            // Get current player data to preserve existing image if no new one is uploaded
+            
             $currentPlayer = $this->playerModel->getPlayerById($data->playerId);
             
-            // Use existing image if no new image is uploaded
+            
             $data->image = $currentPlayer->image;
             
             // Only update image if new one is uploaded

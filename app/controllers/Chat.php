@@ -52,7 +52,7 @@ class Chat extends Controller {
     public function getMessages($sender_id = null, $receiver_id = null) {
         header('Content-Type: application/json');
         
-        // Get parameters from GET request if not passed directly
+        
         $receiver_id = $receiver_id ?? $_GET['receiver_id'] ?? null;
         $sender_id = $sender_id ?? $_SESSION['user_id'] ?? null;
         
@@ -83,39 +83,39 @@ class Chat extends Controller {
             $userId = $_SESSION['user_id'];
     $results = [];
             
-            // Check user role and search accordingly
+           
             if ($_SESSION['user_role'] === 'Coach') {
                 $playerModel = $this->model('M_Player');
         
-                // Get all categories this coach is allocated to
+                
                 $coachAllocationModel = $this->model('M_CoachAllocation');
                 $allocatedCategories = $coachAllocationModel->getCoachCategories($userId);
                 
-                // Get academy players from allocated categories
+                
                 $academyPlayers = [];
                 if (!empty($allocatedCategories)) {
                     $academyPlayerModel = $this->model('M_AcademyPlayer');
                     $academyPlayers = $academyPlayerModel->searchPlayersByCategories($searchTerm, $allocatedCategories);
                 }
                 
-                // Get general players
+                
                 $generalPlayers = $playerModel->searchGeneralPlayers($searchTerm);
                 
-                // Combine results
+                
                 $results = array_merge($academyPlayers, $generalPlayers);
             } 
             elseif ($_SESSION['user_role'] === 'Academy-Player') {
                 $academyPlayerModel = $this->model('M_AcademyPlayer');
         $ageCategory = $academyPlayerModel->getPlayerAgeCategory($userId);
         if ($ageCategory) {
-            // Get coaches allocated to this age category
+            
             $coachAllocationModel = $this->model('M_CoachAllocation');
             $results = $coachAllocationModel->searchCoachesByCategory($searchTerm, $ageCategory);
         }
             }
             
             else {
-                // Players search for coaches
+                
                 $results = $chatModel->searchAllCoaches($searchTerm);
             }
             
@@ -144,7 +144,7 @@ class Chat extends Controller {
     }
     
     public function messages() {
-    // Ensure only JSON is returned
+    
     header('Content-Type: application/json');
     
     if (!isset($_SESSION['user_id'])) {
@@ -162,6 +162,5 @@ class Chat extends Controller {
     exit();
 }
 
-    
     
 }

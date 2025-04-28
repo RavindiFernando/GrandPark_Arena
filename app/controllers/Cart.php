@@ -59,24 +59,22 @@ class Cart extends Controller
     $userId = $_SESSION['user_id'];
     $cartId = $this->cartModel->getActiveCart($userId);
     
-    // Load the inventory model to update quantities
+    
     $inventoryModel = $this->model('M_Inventory');
 
-    // Check if this is a quick order
     $isQuickOrder = isset($_SESSION['quick_order']) && $_SESSION['quick_order'] === true;
 
-    // Get selected items from the session
+    
     $selectedItems = [];
     if (isset($_SESSION['selected_cart_items'])) {
         $selectedItems = $_SESSION['selected_cart_items'];
         error_log('Selected items from session: ' . print_r($selectedItems, true));
     } else if (isset($_GET['items'])) {
-        // Fallback to URL parameters
+      
         $selectedItems = explode(',', $_GET['items']);
         error_log('Selected items from URL: ' . print_r($selectedItems, true));
     } else if ($isQuickOrder) {
-        // For quick orders without selected items, process all items in the cart
-        // (which should only be the one item we just added)
+        
         $allCartItems = $this->cartModel->getCartItems($cartId);
         foreach ($allCartItems as $item) {
             $selectedItems[] = $item->cartItemId;
@@ -98,14 +96,14 @@ class Cart extends Controller
         }
     }
 
-    // If no items were found after filtering, use all items (fallback)
+    
     if (empty($selectedCartItems) && !empty($allCartItems)) {
         error_log('No matching cart items found for the selected IDs, using all items');
         $selectedCartItems = $allCartItems;
         $cartTotal = $this->cartModel->getCartTotal($cartId);
     }
 
-    // If still no items, redirect back
+    
     if (empty($selectedCartItems)) {
         error_log('No cart items found');
         flash('payment_error', 'No items found in cart.');
@@ -122,7 +120,7 @@ class Cart extends Controller
         if ($this->cartModel->createOrder($orderData)) {
             $orderId = $this->cartModel->getLastInsertedOrderId();
 
-            // In the Cart.php controller's paymentSuccess method:
+            
             foreach ($selectedCartItems as $item) {
                 $orderItemData = [
                     'orderId' => $orderId,
@@ -133,19 +131,19 @@ class Cart extends Controller
 
                 $this->cartModel->createOrderItem($orderItemData);
                 
-                // Update inventory quantity
+                
                 $inventoryModel->updateQuantity($item->productId, $item->quantity);
 
-                // Only remove items from cart if it's not a quick order
+                
                 if (!$isQuickOrder) {
                     $this->cartModel->deleteCartItem($item->cartItemId);
                 }
             }
 
-            // Send order confirmation email
+            
             MailHelper::sendOrderConfirmationEmail($userId, $orderId, $cartTotal, $selectedCartItems);
 
-            // Clear the session variables
+           
             unset($_SESSION['selected_cart_items']);
             unset($_SESSION['quick_order']);
 
