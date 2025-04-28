@@ -6,16 +6,16 @@ class Reports extends Controller {
         $this->reportModel = $this->model('M_Report');
     }
 
-    // Add this index method
+   
     public function index() {
-        // Redirect to a default page or show a message
+      
         redirect('Manager/reportGeneration');
     }
 
     public function getMonthlyFeesData() {
-        // Check if it's an AJAX request
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Get the request type (single month or date range)
+            
             $type = isset($_POST['type']) ? $_POST['type'] : 'single';
             
             if ($type === 'range' && isset($_POST['startMonth']) && isset($_POST['endMonth'])) {
@@ -26,7 +26,7 @@ class Reports extends Controller {
                     'endMonth' => $_POST['endMonth']
                 ];
             } else {
-                // Single month request (default)
+                
                 $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');
                 $dateData = [
                     'type' => 'single',
@@ -37,7 +37,7 @@ class Reports extends Controller {
             // Get data from the model
             $data = $this->reportModel->getMonthlyFeesData($dateData);
             
-            // Return as JSON
+       
             header('Content-Type: application/json');
             echo json_encode($data);
             exit;
@@ -45,23 +45,23 @@ class Reports extends Controller {
     }
 
     public function getKitsEquipmentData() {
-        // Add debugging to see if this method is being called
+        
         error_log('getKitsEquipmentData method called');
         
-        // Check if it's an AJAX request
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
-                // Get the month from the request
+               
                 $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');
                 error_log('Month: ' . $month);
                 
-                // Get data from the model
+                
                 $data = $this->reportModel->getKitsEquipmentData($month);
                 
-                // Debug the data
+                
                 error_log('Data: ' . json_encode($data));
                 
-                // Return as JSON
+                
                 header('Content-Type: application/json');
                 echo json_encode($data);
                 exit;
@@ -79,7 +79,7 @@ class Reports extends Controller {
                 exit;
             }
         } else {
-            // Not a POST request
+            
             header('Content-Type: application/json');
             http_response_code(405); // Method Not Allowed
             echo json_encode(['error' => 'Method not allowed']);
@@ -87,19 +87,19 @@ class Reports extends Controller {
         }
     }
 
-    // For date range reports - moved inside the class
+    
     public function getKitsEquipmentDataRange() {
-        // Check if it's an AJAX request
+       
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
-                // Get the date range from the request
+                
                 $startMonth = isset($_POST['startMonth']) ? $_POST['startMonth'] : date('Y-m', strtotime('-3 months'));
                 $endMonth = isset($_POST['endMonth']) ? $_POST['endMonth'] : date('Y-m');
                 
-                // Log the request for debugging
+                
                 error_log("getKitsEquipmentDataRange called with startMonth: $startMonth, endMonth: $endMonth");
                 
-                // Get data from the model
+                
                 $data = $this->reportModel->getKitsEquipmentDataRange($startMonth, $endMonth);
                 
                 // Return as JSON
@@ -129,15 +129,15 @@ class Reports extends Controller {
     }
 
     public function getNewPlayerRegistrationData() {
-        // Check if it's an AJAX request
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Get the month from the request
+           
             $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');
             
-            // Get data from the model
+            
             $data = $this->reportModel->getNewPlayerRegistrationData($month);
             
-            // Return as JSON
+            
             header('Content-Type: application/json');
             echo json_encode($data);
             exit;
@@ -145,7 +145,7 @@ class Reports extends Controller {
     }
 
 
-    // Add this method to the Reports controller class
+   
 public function getNewPlayerRegistrationDataRange() {
     // Check if it's an AJAX request
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -188,7 +188,7 @@ public function getNewPlayerRegistrationDataRange() {
 
     
     public function getPrivateSessionsData() {
-        // Check if it's an AJAX request
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Get the month from the request
             $month = isset($_POST['month']) ? $_POST['month'] : date('Y-m');

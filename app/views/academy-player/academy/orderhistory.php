@@ -77,7 +77,8 @@ authCheck(['Academy-Player','General-Player'])
         }
         
         .modal-content {
-            background-color: #fefefe;
+            background-color: #000;
+            color: #fff;
             margin: 15% auto;
             padding: 20px;
             border: 1px solid #888;
@@ -99,7 +100,7 @@ authCheck(['Academy-Player','General-Player'])
         
         .modal-header h2 {
             margin: 0;
-            color: #333;
+            color: #fff;
             font-size: 1.5rem;
         }
         
@@ -156,8 +157,8 @@ authCheck(['Academy-Player','General-Player'])
         }
         
         .refund-policy {
-            background-color: #fff3cd;
-            border-left: 4px solid #ffc107;
+            background-color: #000;
+            border-left: 4px solid rgb(255, 77, 7);
             padding: 10px 15px;
             margin: 15px 0;
         }

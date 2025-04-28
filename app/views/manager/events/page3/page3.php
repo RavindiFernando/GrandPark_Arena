@@ -309,7 +309,8 @@
     justify-content: center;
     height: auto; /* Let it size naturally */
     margin: 0; /* Remove any margin that might affect centering */
-    padding: 8px 10px; /* Keep your existing padding */
+    padding: 8px 5px; /* Keep your existing padding */
+    margin-right: 10px;
 }
 
 .no-bookings-message {
@@ -353,7 +354,7 @@ acceptButtons.forEach(button => {
             .then(data => {
                 const successMessage = document.createElement('div');
                 successMessage.className = 'alert-success';
-                successMessage.textContent = 'Booking confirmed with payment successfully!';
+                successMessage.textContent = 'Booking confirmed successfully!';
                 document.body.appendChild(successMessage);
 
                 setTimeout(() => {
@@ -549,7 +550,7 @@ if (!empty($data['bookings'])):
                 <span class="k"><?php echo substr(htmlspecialchars($booking->time_from), 0, 5) . " - " . substr(htmlspecialchars($booking->time_to), 0, 5); ?></span>
                 <span> <?php echo "Rs. " . htmlspecialchars($booking->payment); ?></span>
                 <div class="input-group1">
-                    <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Payment</div>
+                    <div class="button-container accept-button" data-id="<?php echo htmlspecialchars($booking->eventId); ?>" >Mark as paid</div>
                     <br>
                 </div>
             </div>

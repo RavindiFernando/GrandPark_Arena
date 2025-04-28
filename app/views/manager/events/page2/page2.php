@@ -621,7 +621,7 @@ function filterByDate() {
                     <div class="button-container accept-button" 
                          data-id="<?php echo htmlspecialchars($booking->eventId); ?>"
                          data-reason="<?php echo !empty($booking->cancel_reason) ? htmlspecialchars($booking->cancel_reason) : 'No reason provided'; ?>">
-                        To Be Collect
+                        To be collected
                     </div>
                     <br>
                 </div>

@@ -12,7 +12,7 @@ class Inventory extends Controller
 {
     $items = $this->inventoryModel->getAllItems();
     
-    // Filter low stock items (quantity < 5)
+    
     $lowStockItems = array_filter($items, function($item) {
         return $item->quantity < 5;
     });
@@ -30,19 +30,19 @@ class Inventory extends Controller
     public function addItem()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Check if all fields are set
+            
             $name = trim($_POST['name'] ?? '');
             $price = trim($_POST['price'] ?? '');
             $quantity = trim($_POST['quantity'] ?? '');
-            $category = $_POST['category'] ?? '';  // New category field
+            $category = $_POST['category'] ?? '';  
 
-            // Check for 'other' category
+           
             if ($category === 'other') {
-                $newCategory = trim($_POST['new-category'] ?? ''); // Get new category if 'other'
+                $newCategory = trim($_POST['new-category'] ?? ''); 
                 if ($newCategory) {
                     $category = $newCategory;
                 } else {
-                    $category = 'Uncategorized';  // Default category if nothing is entered
+                    $category = 'Uncategorized';  
                 }
             }
 
@@ -51,7 +51,7 @@ class Inventory extends Controller
                 exit;
             }
 
-            // Validate and upload image
+            
             $image = $_FILES['image'];
             $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/public/uploads/';
             $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
@@ -65,13 +65,13 @@ class Inventory extends Controller
                 if (move_uploaded_file($image['tmp_name'], $uploadPath)) {
                     $imageURL = 'uploads/' . $newFileName;
 
-                    // Check for duplicate product name in the database
+                    
                     if ($this->inventoryModel->isDuplicateProduct($name)) {
                         echo json_encode(['success' => false, 'error' => 'duplicate', 'message' => 'The product name already exists.']);
                         exit;
                     }
 
-                    // Add item to the database with correct category and image
+                    
                     if ($this->inventoryModel->addItem($name, $price, $quantity, $category, $imageURL)) {
                         echo json_encode(['success' => true]);
                     } else {
@@ -92,13 +92,13 @@ class Inventory extends Controller
     public function updateItem()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Check if all necessary fields are set
+           
             if (!isset($_POST['id'], $_POST['name'], $_POST['price'], $_POST['quantity'])) {
                 echo json_encode(['success' => false, 'message' => 'All fields are required.']);
                 exit;
             }
 
-            // Get existing item data
+            
             $itemId = $_POST['id'];
             $existingItem = $this->inventoryModel->getItemById($itemId);
 
@@ -107,7 +107,7 @@ class Inventory extends Controller
                 exit;
             }
 
-            // Prepare update data
+           
             $itemData = [
                 'id' => $itemId,
                 'name' => trim($_POST['name']),
@@ -116,9 +116,9 @@ class Inventory extends Controller
                 'category' => trim($_POST['category']) // Ensure category is correctly populated
             ];
 
-            // Check if a new image is uploaded
+            
             if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
-                // Validate and upload new image
+                
                 $image = $_FILES['image'];
                 $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/GPA-FrontEnd/public/uploads/';
                 $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
@@ -130,10 +130,10 @@ class Inventory extends Controller
                     $uploadPath = $uploadDir . $newFileName;
 
                     if (move_uploaded_file($image['tmp_name'], $uploadPath)) {
-                        // Update image URL in item data
+                        
                         $itemData['image'] = 'uploads/' . $newFileName;
 
-                        // Optionally delete the old image from the server if it's not the default image
+                        
                         if ($existingItem->image && file_exists($_SERVER['DOCUMENT_ROOT'] . '/' . $existingItem->image)) {
                             unlink($_SERVER['DOCUMENT_ROOT'] . '/' . $existingItem->image);
                         }

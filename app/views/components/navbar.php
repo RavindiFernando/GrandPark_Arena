@@ -94,7 +94,7 @@
                         <ul>
                             <li><a href="/GPA-frontEnd/ManagerEvent"></i> <span class="navbar-text">→View Reservation</span></a></li>
                             <li><a href="/GPA-frontEnd/ManagerEvent/managingvent"></i> <span class="navbar-text">→Refund</span></a></li>
-                            <li><a href="/GPA-frontEnd/ManagerEvent/manualPayment"></i> <span class="navbar-text">→Manual Payment</span></a></li>
+                            <li><a href="/GPA-frontEnd/ManagerEvent/manualPayment"></i> <span class="navbar-text">→Physical payment</span></a></li>
                         </ul>
                     </li>
                     

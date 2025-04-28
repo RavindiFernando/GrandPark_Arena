@@ -24,16 +24,16 @@ class AcademyStore extends Controller {
             $productId = $_POST['productId'];
             $quantity = 1;
             
-            // Check if user already has an active cart
+           
             $cartId = $this->cartModel->getActiveCart($userId);
             
             if (!$cartId) {
-                // Let the trigger handle cartId generation
+               
                 $this->cartModel->createCart(null, $userId);
                 $cartId = $this->cartModel->getActiveCart($userId);
             }
             
-            // Let the trigger handle cartItemId generation
+           
             $product = $this->inventoryModel->getItemById($productId);
             
             if ($this->cartModel->addCartItem(null, $cartId, $productId, $quantity, $product->price)) {
@@ -51,34 +51,34 @@ class AcademyStore extends Controller {
             $isQuickOrder = isset($_POST['quickOrder']) && $_POST['quickOrder'] === 'true';
             
             try {
-                // For quick orders, create a separate cart to avoid mixing with regular cart
+                
                 if ($isQuickOrder) {
-                    // Create a new cart specifically for this quick order
+                   
                     $this->cartModel->createCart(null, $userId);
                     $cartId = $this->cartModel->getActiveCart($userId);
                 } else {
-                    // Check if user already has an active cart
+                    
                     $cartId = $this->cartModel->getActiveCart($userId);
                     
                     if (!$cartId) {
-                        // Let the trigger handle cartId generation
+                        
                         $this->cartModel->createCart(null, $userId);
                         $cartId = $this->cartModel->getActiveCart($userId);
                     }
                 }
                 
-                // Get product details
+               
                 $product = $this->inventoryModel->getItemById($productId);
                 
                 if (!$product) {
                     throw new Exception("Product not found");
                 }
                 
-                // Add item to cart
+                
                 $success = $this->cartModel->addCartItem(null, $cartId, $productId, $quantity, $product->price);
                 
                 if ($success) {
-                    // Get the cart item ID for the item we just added
+                    
                     $cartItems = $this->cartModel->getCartItems($cartId);
                     $cartItemId = null;
                     
@@ -89,7 +89,7 @@ class AcademyStore extends Controller {
                         }
                     }
                     
-                    // Store in session that this is a quick order
+                    
                     if ($isQuickOrder) {
                         $_SESSION['quick_order'] = true;
                         $_SESSION['selected_cart_items'] = [$cartItemId];
@@ -116,7 +116,7 @@ class AcademyStore extends Controller {
             $product = $this->inventoryModel->getItemById($productId);
             
             if ($product) {
-                // Format the response
+               
                 $response = [
                     'id' => $product->id,
                     'name' => $product->name,
@@ -138,7 +138,7 @@ class AcademyStore extends Controller {
     }
     
 
-    // Add this to the AcademyStore controller class
+    
 public function updateInventoryAfterQuickOrder($productId, $quantity) {
     $inventoryModel = $this->model('M_Inventory');
     return $inventoryModel->updateQuantity($productId, $quantity);

@@ -8,7 +8,7 @@ class Payments extends Controller {
 
     public function history($month = null) {
         if (!$month) {
-            $month = date('F'); // Current month if none specified
+            $month = date('F'); 
         }
 
         $data = [
