@@ -85,10 +85,10 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `email`, `password`) VALUES
-(1, 'abinaiakugan@gmail.com', '230469'),
-(2, 'ravindi3@gmail.com', '221053'),
-(3, 'malin@gmail.com', 'ME123'),
-(4, 'kavindu@gmail.com', 'K123456');
+(1, 'user1@example.com', 'changeme'),
+(2, 'user2@example.com', 'changeme'),
+(3, 'user3@example.com', 'changeme'),
+(4, 'user4@example.com', 'changeme');
 
 --
 -- Indexes for dumped tables
