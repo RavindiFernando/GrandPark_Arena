@@ -6,7 +6,7 @@ class NotifyLK {
 
     public function __construct() {
         // Use test credentials for sandbox/test mode
-        $this->apiKey = 'DPNNaBUNFJNbfZOLvj0q'; // Replace with your actual API key
+        $this->apiKey = NOTIFYLK_API_KEY; // defined in app/config/config.local.php
         $this->userId = '29392';      // Replace with your actual User ID
         $this->sandbox = true;                // Set to true for test mode
     }

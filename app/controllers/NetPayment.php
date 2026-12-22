@@ -33,7 +33,7 @@ class NetPayment extends Controller {
         $_SESSION['pending_net_bookings'] = $bookings['bookings'];
 
         // Initialize Stripe API
-        \Stripe\Stripe::setApiKey('sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg');
+        \Stripe\Stripe::setApiKey(STRIPE_SECRET_KEY);
 
         try {
             $session = \Stripe\Checkout\Session::create([
@@ -73,7 +73,7 @@ class NetPayment extends Controller {
         
         try {
             // Initialize Stripe
-            \Stripe\Stripe::setApiKey('sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg');
+            \Stripe\Stripe::setApiKey(STRIPE_SECRET_KEY);
             
             // Retrieve the session from Stripe
             $session = \Stripe\Checkout\Session::retrieve($_GET['session_id']);

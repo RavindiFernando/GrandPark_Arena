@@ -26,7 +26,7 @@ $_SESSION['cart_items'] = isset($_SESSION['cart_items']) ? $_SESSION['cart_items
 // Rest of your existing code...
 
 // Set your Stripe secret key
-$stripe_secret_key = "sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg";
+$stripe_secret_key = STRIPE_SECRET_KEY; // defined in app/config/config.local.php
 
 \Stripe\Stripe::setApiKey($stripe_secret_key);
 
