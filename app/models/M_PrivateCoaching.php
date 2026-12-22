@@ -56,14 +56,12 @@ class M_PrivateCoaching
                               FROM blockedSlots 
                               WHERE venue != "Outdoor"';
                               
-        // Add venue filter if venue is provided
         if (!empty($venue)) {
             $blockedSlotsQuery .= ' AND venue = :venue';
         }
         
         $this->db->query($blockedSlotsQuery);
         
-        // Bind venue parameter if venue is provided
         if (!empty($venue)) {
             $this->db->bind(':venue', $venue);
         }

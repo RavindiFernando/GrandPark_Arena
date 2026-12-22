@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (coachSearchInput) coachSearchInput.value = '';
         if (typeFilter) typeFilter.value = '';
     
-        filterData(); // Re-apply filters to show all data
+        filterData(); 
     }
 
     const overlay = document.createElement('div');
@@ -202,7 +202,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     console.error("Confirm button (confirmYes3) not found in the DOM");
                 }
                 
-                // Set up the onclick event for the No button
                 const cancelButton = document.getElementById('confirmNo3');
                 if (cancelButton) {
                     cancelButton.onclick = function() {
@@ -254,7 +253,6 @@ document.addEventListener("DOMContentLoaded", function () {
                                     refundStatus.textContent = 'Fully';
                                 }
                                 
-                                // Show success message
                                 showModal("Session refund status updated to 'Collected'", true);
                             } else {
                                 showModal("Failed to update refund status. Please try again.", true);
@@ -270,8 +268,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 } else {
                     console.error("Confirm button (confirmYes3) not found in the DOM");
                 }
-                
-                // Set up the onclick event for the No button
                 const cancelButton = document.getElementById('confirmNo4');
                 if (cancelButton) {
                     cancelButton.onclick = function() {
@@ -295,7 +291,6 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
             if (modal) {
                 modal.style.display = 'flex';
                 
-                // Get confirm buttons by their specific IDs based on the modal
                 let confirmId;
                 let noId;
                 let reasonId;
@@ -314,18 +309,15 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                     confirmButton.setAttribute("data-id", sessionId);
                     
                     confirmButton.onclick = function () {
-                        // Create the base request body
                         const requestBody = {
                             status: successMessage
                         };
 
-                        // Add reason only for cancellation
                         if (successMessage === "Cancelled") {
                             const reasonInput = document.getElementById(reasonId);
                             if (reasonInput) {
                                 requestBody.reason = reasonInput.value;
                                 
-                                // Validation: Check if reason is provided
                                 if (!requestBody.reason || requestBody.reason.trim() === "") {
                                     alert("Please provide a cancellation reason");
                                     return;
@@ -345,18 +337,17 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                                 }
 
                                 if (refundRateSelect.value === "full") {
-                                    requestBody.refundRate = 1; // Full refund
+                                    requestBody.refundRate = 1; 
                                 } else if (refundRateSelect.value === "60%") {
-                                    requestBody.refundRate = 0.6; // 60% refund
+                                    requestBody.refundRate = 0.6; 
                                 } else {
-                                    requestBody.refundRate = 0; // No refund
+                                    requestBody.refundRate = 0; 
                                 }
                             }
                         }
                         
                         modal.style.display = 'none';
                         
-                        // Show the processing modal
                         const processingModal = document.getElementById('processingModal');
                         if (processingModal) {
                             processingModal.style.display = 'flex';
@@ -389,7 +380,6 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                         })
                         .catch(error => {
                             console.error("Error:", error);
-                            // Hide the processing modal even if there's an error
                             if (processingModal) {
                                 processingModal.style.display = 'none';
                             }
@@ -402,14 +392,13 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
                 const noButton = document.getElementById(noId);
                 if (noButton) {
                     noButton.onclick = function() {
-                        // Reset modal fields when 'No' is clicked
                         if (reasonId) {
                             document.getElementById(reasonId).value = '';
                         }
                         
                         const refundRateSelect = document.getElementById("refundRate");
                         if (refundRateSelect) {
-                            refundRateSelect.value = ""; // Reset refund rate selection
+                            refundRateSelect.value = ""; 
                         }
                         modal.style.display = 'none';
                     };
@@ -419,7 +408,6 @@ function setupConfirmation(buttonClass, modalId, apiEndpoint, successMessage) {
     });
 }
 
-    // Setup for other buttons
     setupConfirmation(".complete-button", "confirmation", "/GPA-FrontEnd/managerSessions/complete", "Completed");
     setupConfirmation(".cancel-button", "confirmation2", "/GPA-FrontEnd/managerSessions/cancel", "Cancelled");
 

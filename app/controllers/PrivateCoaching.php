@@ -2,12 +2,7 @@
     class PrivateCoaching extends Controller{
         private $privateCoachingModel;
         public function __construct(){
-            // Ensure user is logged in
-            /* if (!isset($_SESSION['userId'])) {
-                http_response_code(401);
-                echo json_encode(['success' => false, 'message' => 'User not logged in']);
-                exit();
-            } */
+
             $this->privateCoachingModel = $this->model('M_PrivateCoaching');
         }
 

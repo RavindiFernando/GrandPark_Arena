@@ -458,7 +458,8 @@ tr:hover {
         
         document.querySelectorAll('.delete-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                const id = Number(e.target.getAttribute('data-id'));
+                /* const id = Number(e.target.getAttribute('data-id')); */
+                const id = Number(e.currentTarget.getAttribute('data-id'));
                 deleteVenue(id);
             });
         });
