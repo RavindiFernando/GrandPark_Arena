@@ -6,7 +6,7 @@
 define('SMTP_HOST', 'smtp.gmail.com'); // Use Gmail SMTP or your preferred SMTP server
 define('SMTP_PORT', 587); // TLS port (587) or SSL port (465)
 define('SMTP_USERNAME', 'grandparkarena@gmail.com'); // Your email address
-define('SMTP_PASSWORD', 'jaje pvmc mgoa xhrx'); // Your email password or app-specific password
+// SMTP_PASSWORD (Gmail app password) is defined in app/config/config.local.php
 define('SMTP_FROM_EMAIL', 'grandparkarena@gmail.com'); // Sender email address
 define('SMTP_FROM_NAME', 'Grand Park Arena'); // Sender name
 

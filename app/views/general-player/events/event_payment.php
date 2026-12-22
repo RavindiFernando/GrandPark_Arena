@@ -21,7 +21,7 @@ if (!$event) {
 $total = $event->payment;
 
 // Set your Stripe secret key using the full namespace
-$stripe_secret_key = "sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg";
+$stripe_secret_key = STRIPE_SECRET_KEY; // defined in app/config/config.local.php
 
 // Initialize Stripe with full namespace reference
 \Stripe\Stripe::setApiKey($stripe_secret_key);

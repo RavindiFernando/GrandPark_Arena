@@ -58,7 +58,7 @@ class AcademyFee extends Controller {
             return;
         }
 
-        \Stripe\Stripe::setApiKey('sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg');
+        \Stripe\Stripe::setApiKey(STRIPE_SECRET_KEY);
 
         try {
             $session = \Stripe\Checkout\Session::create([
@@ -96,7 +96,7 @@ class AcademyFee extends Controller {
             return;
         }
 
-        \Stripe\Stripe::setApiKey('sk_test_51Qk0xIK6OliV3Y3axWQqASIev2DNBhPy6el5yuyweD1MqbFkB0EOewZlAaJTOsTgJ9uXCimqsR36HUGJwaS7w1q3005oOQ6qJg');
+        \Stripe\Stripe::setApiKey(STRIPE_SECRET_KEY);
         $session = \Stripe\Checkout\Session::retrieve($_GET['session_id']);
 
         if ($session->payment_status === 'paid') {
